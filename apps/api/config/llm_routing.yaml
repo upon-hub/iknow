@@ -1,0 +1,10 @@
+# Role → Ollama model mapping.
+# Code routes by task role, never by model name. Update this file to swap
+# models without code changes. Verify exact tags against `ollama list`
+# (or the Ollama Cloud Pro model catalogue) before pinning.
+
+tutor: "gpt-oss:120b"
+classifier: "qwen3:8b"
+marker: "gpt-oss:120b"
+hard_case: "deepseek-r1:32b"
+ingestion_batch: "llama3.3:70b"

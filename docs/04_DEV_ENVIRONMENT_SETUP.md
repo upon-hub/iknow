@@ -203,7 +203,7 @@ For Phase A, **Langfuse Cloud free tier is acceptable** if local self-hosted is 
 cd apps/api
 uv init --package edututor_api
 uv add fastapi uvicorn pydantic pydantic-settings sqlmodel asyncpg redis nats-py
-uv add anthropic openai google-generativeai          # LLM clients
+uv add ollama anthropic openai google-generativeai   # LLM clients (Ollama primary; others optional fallback)
 uv add langfuse opentelemetry-api opentelemetry-sdk opentelemetry-instrumentation-fastapi
 uv add --dev pytest pytest-asyncio httpx ruff mypy alembic
 ```
@@ -312,6 +312,11 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
 
 ```bash
 # === LLM ===
+# Primary: Ollama Cloud Pro (USD $20/mo flat, multi-agent routing)
+OLLAMA_API_KEY=
+OLLAMA_HOST=https://ollama.com
+
+# Optional fallback chain (resilience only, not used by default)
 ANTHROPIC_API_KEY=
 OPENAI_API_KEY=
 GEMINI_API_KEY=

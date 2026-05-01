@@ -1,0 +1,20 @@
+{
+  "name": "edututor",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @edututor/web dev",
+    "dev:api": "uv run --directory apps/api uvicorn edututor_api.main:app --reload --port 8030",
+    "lint:web": "pnpm --filter @edututor/web lint",
+    "typecheck:web": "pnpm --filter @edututor/web typecheck",
+    "test:web": "pnpm --filter @edututor/web test",
+    "lint:api": "uv run --directory apps/api ruff check .",
+    "typecheck:api": "uv run --directory apps/api mypy .",
+    "test:api": "uv run --directory apps/api pytest -m 'not integration'"
+  }
+}

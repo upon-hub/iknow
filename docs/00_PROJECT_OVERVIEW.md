@@ -89,6 +89,9 @@ Endpoints currently modelled:
 | 10 | This session | Maintain 8 separate ATAR conversion tables, never average | Asymmetry across Go8 universities is the actual signal |
 | 11 | This session | Dual cadence recompute — on-event + Saturday 06:00 NZT cron | Immediacy + trajectory both matter |
 | 12 | This session | Credential schema versioning is a first-class module | NCEA reform 2027–2030 means Y9 and Y11 kids sit different qualifications |
+| 13 | 2026-04-30 | Two-path cloud deployment (Path A: Fly.io+Supabase+Ollama for Phase A; Path B: Azure Container Apps for Phase B) | Phase A cost ~NZD $45/mo (down from $80 budget); preserves Phase B enterprise compliance path |
+| 14 | 2026-04-30 | Ollama Cloud Pro replaces Anthropic as primary LLM | Flat USD $20/mo, multi-agent routing (gpt-oss/llama3.3 tutor, qwen3 classifier, deepseek-r1 hard cases). 3 concurrent sessions = Phase A capacity. Anthropic retained as resilience fallback only |
+| 15 | 2026-04-30 | Supabase Free tier for Phase A database | Sydney region (ap-southeast-2) confirmed. pgvector built-in. $0 at 2-student scale. Pause-after-7-days inactivity not a concern with daily use |
 
 ---
 
@@ -117,6 +120,8 @@ Endpoints currently modelled:
 | `03_BUILD_ROADMAP.md` | 16-week build plan, phase exit criteria, risks | Weekly during build |
 | `04_DEV_ENVIRONMENT_SETUP.md` | Local + cloud setup, repo structure, run commands | When stack changes |
 | `05_CLAUDE_CODE_GUIDE.md` | How to use Claude Code on this codebase | When workflows change |
+| `06_CLOUD_DEPLOYMENT_GUIDE.md` | Path A (Fly.io+Supabase+Ollama) and Path B (Azure) deployment, executed Week 14 | When deployment target changes |
+| `07_PLATFORM_SAAS_REFERENCE.md` | 2026 SaaS landscape — project-agnostic vendor reference for future builds | Quarterly pricing re-verification |
 
 ---
 

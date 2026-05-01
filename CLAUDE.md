@@ -15,8 +15,8 @@ Full context: `docs/00_PROJECT_OVERVIEW.md`, `docs/03_BUILD_ROADMAP.md`.
 - **Data:** PostgreSQL 16 + pgvector, Redis 7
 - **Messaging:** NATS with JetStream
 - **Observability:** OpenTelemetry, Langfuse, Grafana
-- **Cloud:** Azure Container Apps, AU-East (Sydney) for NZ data residency
-- **LLM:** Anthropic primary (Sonnet for tutoring turns, Haiku for classification, Opus for hard cases). Fallback: OpenAI GPT-5, Gemini-3
+- **Cloud (Phase A default):** Fly.io (syd) + Supabase (ap-southeast-2) + Upstash Redis + Vercel. **Phase B option:** Azure Container Apps (australiaeast). See `docs/06_CLOUD_DEPLOYMENT_GUIDE.md`.
+- **LLM:** Ollama Cloud Pro multi-agent (gpt-oss/llama3.3 for tutoring, qwen3 for classification, deepseek-r1 for hard-case reasoning). Optional fallback chain: Anthropic Claude → OpenAI → Gemini. All routing via `llm/client.py`; config in `config/llm_routing.yaml`
 
 ## Build Commands
 
@@ -76,7 +76,9 @@ NCEA and NZCE/NZACE are versioned, parallel schemas — not the same thing. Y11 
 
 ### LLM Routing (`llm/client.py`, `llm/routing.py`)
 
-All LLM calls go through `llm/client.py`. No direct provider SDK imports in business logic. Every call traced through Langfuse. Tracing failure must not block user path (fail open on observability).
+All LLM calls go through `llm/client.py`. Primary provider is **Ollama Cloud Pro** (multi-model API). Role-to-model mapping lives in `config/llm_routing.yaml` — code routes by **task role** (tutor / classifier / marker / hard_case / ingestion_batch), not by model name. Fallback chain: Anthropic → OpenAI → Gemini, triggered only when Ollama is unreachable. Pseudonymise PII (student names, emails, DOB) **before** sending to any LLM — the wrapper handles this. Every call traced through Langfuse. Tracing failure must not block user path (fail open on observability).
+
+**Capacity ceiling:** Ollama Pro = 3 concurrent inference streams. Phase A workload (2 students) leaves 1 slot of headroom. When concurrent active sessions ≥ 3 sustained, upgrade Ollama tier or activate Anthropic for overflow.
 
 ## Code Conventions
 
@@ -101,6 +103,7 @@ All LLM calls go through `llm/client.py`. No direct provider SDK imports in busi
 - No gamification beyond streak + 1 free skip/week. No XP, no leaderboards, no dopamine loops — deliberate product decision
 - No sync ORM. All DB access async
 - No direct provider SDK imports in business logic. Route through `llm/client.py`
+- No raw student PII in LLM prompts (names, emails, DOB). Pseudonymise via `llm/client.py` before send — Ollama Cloud inference is on partner GPU clouds outside Sydney
 - Do not reproduce student responses verbatim in parent-facing output
 - Do not treat NCEA and NZCE as the same credential schema
 - No `localStorage` or `sessionStorage` in any frontend artifact code paths
