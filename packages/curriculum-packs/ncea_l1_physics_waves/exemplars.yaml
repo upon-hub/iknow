@@ -1,0 +1,56 @@
+# Calibration exemplars — anchor answers at each band.
+# SOURCE STATUS: PLACEHOLDER — replace with NZQA exemplar answers before trusting.
+exemplars:
+  - id: ex_speed_A
+    concept: wave_speed
+    band: A
+    question: A water wave has frequency 2 Hz and wavelength 3 m. Find its speed.
+    answer: v = f λ = 2 × 3 = 6 m/s.
+
+  - id: ex_speed_E
+    concept: wave_speed
+    band: E
+    question: >-
+      A wave travels from deep to shallow water. Its frequency is 5 Hz. In deep water
+      its wavelength is 0.8 m; in shallow water its speed drops to 2 m/s. Find the
+      shallow-water wavelength and explain the change.
+    answer: >-
+      In deep water v = f λ = 5 × 0.8 = 4 m/s. Frequency is set by the source so it stays
+      5 Hz across the boundary. In shallow water λ = v / f = 2 / 5 = 0.4 m. Because speed
+      falls while frequency is fixed, wavelength must fall in proportion (λ ∝ v), so the
+      wave bunches up — this is also why it refracts towards the normal.
+
+  - id: ex_refraction_M
+    concept: refraction
+    band: M
+    question: Explain why a wave bends when it passes from deep to shallow water.
+    answer: >-
+      The wave slows down in shallow water. Its frequency stays the same, so since v = f λ
+      the wavelength gets shorter. The change in speed across the boundary is what makes the
+      wave change direction (refract).
+
+  - id: ex_refraction_N
+    concept: refraction
+    band: N
+    question: Explain why a wave bends when it passes from deep to shallow water.
+    answer: It bends because the water pushes it and the wind changes its direction.
+
+  - id: ex_reflection_A
+    concept: reflection
+    band: A
+    question: Describe what happens when a wave reflects off a barrier.
+    answer: The wave bounces back off the barrier. The angle it comes in at equals the angle it leaves at.
+
+  - id: ex_diffraction_M
+    concept: diffraction
+    band: M
+    question: Describe how the size of a gap affects diffraction.
+    answer: >-
+      Waves spread out through a gap. The spreading is greatest when the gap is about the same
+      size as the wavelength; if the gap is much bigger than the wavelength the wave barely spreads.
+
+  - id: ex_superposition_A
+    concept: superposition
+    band: A
+    question: What happens when two waves meet?
+    answer: They add together. If crests line up they make a bigger wave; if a crest meets a trough they cancel.
