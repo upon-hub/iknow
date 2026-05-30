@@ -1,12 +1,49 @@
-# EduTutor API — Phase 1 marking spike
+# EduTutor API — Phase 1 (zero-infra runnable slice)
 
-The **first thing built**, because marking reliability is the existential risk
-(see `docs/06_VALUE_VIABILITY_ASSESSMENT.md` §4). If the system can't grade an
-answer the way NZQA would, nothing built on top of it is trustworthy — and we
-want to discover that in days, not weeks.
+A complete, runnable Phase-1 vertical slice with **no infrastructure** — no Docker,
+Postgres, Redis, or NATS. A full tutoring session runs end-to-end and produces a
+mastery projection, persisting events to a plain append-only file.
 
-This spike is **infra-independent**: no Postgres / Redis / NATS. Just curriculum
-data → LLM → grade → measured against a human-graded gold set.
+Built in two parts, risk-first:
+
+1. **Marking spike** — the existential risk (see `docs/06_VALUE_VIABILITY_ASSESSMENT.md`
+   §4). If the system can't grade like NZQA, nothing on top of it is trustworthy.
+2. **Session loop + mastery engine** — the daily product: state machine grades each
+   answer, appends an event, and re-projects mastery on read.
+
+## Run the whole thing end-to-end
+
+```bash
+cd apps/api
+uv sync --extra dev
+
+# full session, offline, no API key, no infra:
+uv run python -m edututor_api.run_session --demo
+
+# real session against Claude:
+ANTHROPIC_API_KEY=... uv run python -m edututor_api.run_session
+```
+
+## How it fits together (all behind the `llm/client.py` boundary)
+
+```
+run_session ─▶ Session (state machine: open→anchor→practice→transfer→close)
+                 ├─ mark_answer ──▶ extract evidence (Haiku) → assign band (Sonnet)
+                 ├─ JsonlEventStore.append  (append-only events.jsonl)
+                 └─ project_concept ◀─ read all events → three-hurdle score + Owned gate
+```
+
+Mastery is **always recomputed from the event store on read** — never cached — so the
+"projection, not source-of-truth" invariant holds with zero infra. Swapping the file
+store for asyncpg later is a drop-in: the interface is already async.
+
+---
+
+## The marking reliability harness
+
+If the system can't grade an answer the way NZQA would, nothing built on top of it
+is trustworthy — so this is validated independently, **infra-independent**: just
+curriculum data → LLM → grade → measured against a human-graded gold set.
 
 ## What it does
 
