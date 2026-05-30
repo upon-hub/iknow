@@ -1,12 +1,15 @@
 """Pipeline wiring — uses the StubLLMClient so it runs offline with no API key.
 
 Verifies: two-call sequencing (extract -> grade), correct model routing, JSON
-parsing robustness, and that a scripted 'examiner' flows through to the report.
+parsing robustness, and that information flows from the extract call through to the
+grade call (the grader sees extracted evidence, never the raw answer — a deliberate
+separation, so the test routes a signal through the evidence to prove the data path).
 """
 
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Any
 
 from edututor_api.curriculum.pack import load_pack
@@ -24,9 +27,8 @@ def _extract_handler(_system: str, _prompt: str) -> dict[str, Any]:
     return {"evidence": [{"criterion_id": "any", "status": "met", "justification": "ok"}]}
 
 
-def _grade_handler_returns(band_code: str):
+def _grade_handler_returns(band_code: str) -> Any:
     def handler(_system: str, _prompt: str) -> dict[str, Any]:
-        # Return inside a markdown fence to also exercise the JSON extractor.
         return {"band": band_code, "reasoning": "scripted", "confidence": 0.9}
 
     return handler
@@ -57,21 +59,39 @@ def test_mark_answer_routes_two_models_in_order() -> None:
     assert [model for model, _, _ in stub.calls] == [EXTRACT_MODEL, GRADE_MODEL]
 
 
-def test_run_eval_against_real_pack_with_perfect_stub() -> None:
-    """Load the actual Wave pack and have the stub 'examiner' echo each gold item's
-    expected band. End-to-end this must yield perfect agreement and flag placeholders."""
+def test_run_eval_against_real_pack_flows_evidence_to_grade() -> None:
+    """Load the actual Wave pack. The extract stub identifies each gold item by its
+    answer (the extract call sees the raw answer) and stamps the expected band into
+    the evidence justification; the grade stub reads that band back out of the prompt
+    (the grade call sees the evidence). End-to-end this proves the extract->grade data
+    path carries information, yields perfect agreement, and flags placeholder data."""
     pack = load_pack("ncea_l1_physics_waves")
-    expected_by_question = {g.question: g.expected_band.code for g in pack.gold_set}
+    band_by_answer = {g.student_answer: g.expected_band.code for g in pack.gold_set}
+    assert len(band_by_answer) == len(pack.gold_set), "gold answers must be unique for this test"
 
-    def perfect_grader(_system: str, prompt: str) -> dict[str, Any]:
-        for question, code in expected_by_question.items():
-            if question[:40] in prompt:
-                return {"band": code, "reasoning": "echo", "confidence": 1.0}
-        raise AssertionError("grader prompt did not contain a known question")
+    def extract_handler(_system: str, prompt: str) -> dict[str, Any]:
+        for answer, code in band_by_answer.items():
+            if answer[:50] in prompt:
+                return {
+                    "evidence": [
+                        {"criterion_id": "x", "status": "met", "justification": f"BAND={code}"}
+                    ]
+                }
+        raise AssertionError("extract prompt did not contain a known student answer")
 
-    stub = StubLLMClient({EXTRACT_MODEL: _extract_handler, GRADE_MODEL: perfect_grader})
+    def grade_handler(_system: str, prompt: str) -> dict[str, Any]:
+        match = re.search(r"BAND=([NAME])", prompt)
+        assert match, "grade prompt did not carry evidence from the extract step"
+        return {"band": match.group(1), "reasoning": "from-evidence", "confidence": 1.0}
+
+    stub = StubLLMClient({EXTRACT_MODEL: extract_handler, GRADE_MODEL: grade_handler})
     report, graded = asyncio.run(
-        run_eval("ncea_l1_physics_waves", llm=stub, model_extract=EXTRACT_MODEL, model_grade=GRADE_MODEL)
+        run_eval(
+            "ncea_l1_physics_waves",
+            llm=stub,
+            model_extract=EXTRACT_MODEL,
+            model_grade=GRADE_MODEL,
+        )
     )
 
     assert report.n == len(pack.gold_set)

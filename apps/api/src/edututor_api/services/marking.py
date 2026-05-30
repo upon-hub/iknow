@@ -17,6 +17,7 @@ import json
 from edututor_api.llm.client import LLMClient
 from edututor_api.models.domain.marking import (
     CriterionEvidence,
+    CriterionStatus,
     Exemplar,
     GradeBand,
     MarkingResult,
@@ -79,7 +80,7 @@ async def extract_rubric_evidence(
     evidence = [
         CriterionEvidence(
             criterion_id=str(e["criterion_id"]),
-            status=status_map[str(e["status"]).lower()],  # type: ignore[arg-type]
+            status=CriterionStatus(status_map[str(e["status"]).lower()]),
             justification=str(e.get("justification", "")),
         )
         for e in raw.get("evidence", [])
