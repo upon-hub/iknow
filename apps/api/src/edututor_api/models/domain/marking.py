@@ -95,7 +95,9 @@ class GoldItem(BaseModel):
     question: str
     student_answer: str
     expected_band: GradeBand
-    source: str = Field(description="'verified' (authoritative) or 'placeholder' (needs NZQA check)")
+    source: str = Field(
+        description="'verified' (authoritative) or 'placeholder' (needs NZQA check)"
+    )
     notes: str = ""
 
 

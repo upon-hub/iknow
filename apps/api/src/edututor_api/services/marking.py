@@ -100,7 +100,11 @@ async def assign_grade_band(
     descriptors = "\n".join(f"{k}: {v}" for k, v in band_descriptors.items())
     evidence_json = json.dumps(
         [
-            {"criterion_id": e.criterion_id, "status": e.status.name.lower(), "why": e.justification}
+            {
+                "criterion_id": e.criterion_id,
+                "status": e.status.name.lower(),
+                "why": e.justification,
+            }
             for e in extraction.evidence
         ],
         indent=2,
