@@ -59,6 +59,22 @@ The customer is the **paying parent**, the user is the **student** — classic d
 
 ---
 
+## 2.5 Competitive reference point — Koji (by Brilliant)
+
+Koji is the sharpest current example of a *differentiated* tutoring-layer product, and it is instructive precisely because it confirms this document's central thesis.
+
+**What it actually is (the buried fact):** Koji is built by **Brilliant.org** (founder Sue Khim) — not a scrappy "MIT/Harvard" startup. The pedagogy headline (Socratic, "never gives the answer", proactive, screen-aware, graphical annotation) is real and good. But the capability that *cannot be cloned in a weekend* — "reaching into the lesson", highlighting, annotating a graph, injecting an intermediate question — works **only because Koji operates inside Brilliant's own ~decade-old library of hand-built interactive lessons.** It explicitly "stays on topic" and refuses anything outside Brilliant's course material.
+
+**The lesson for EduTutor:**
+1. **Koji is *not* a wrapper — but its moat is Brilliant's proprietary interactive content, NOT the AI.** This is the exact pattern this doc argues for: the defensible asset is the *substrate the AI manipulates*, never the AI turn itself. Brilliant's substrate = interactive STEM lessons. EduTutor's substrate = NZ/AU credential-pathway intelligence + longitudinal mastery record. Different substrate, same principle.
+2. **The Socratic "won't give answers" behaviour is table stakes, not a moat.** ChatGPT Study Mode and Gemini Guided Learning already do Socratic refusal; Koji does it too. EduTutor's three-hurdle (Solve/Explain/**Transfer**) is a more rigorous version of the same idea — but pedagogy is a *necessary feature, not a differentiator.* Do not mistake good pedagogy for defensibility.
+3. **Koji is in a different market, and pointedly absent from EduTutor's defensible layers.** It is global, English, STEM-enrichment, consumer-subscription, tied to *no* national exam. It has **no exam-rubric marking, no parent accountability against a school qualification, no multi-year pathway/doors layer, and no credential-schema engine.** It deliberately won't even look outside its own lessons. So Koji competes for the *tutoring turn EduTutor should already be ceding* — and does **not** compete on accountability or credential-pathway, which remain open ground.
+4. **The real warning it sends:** the *interaction bar* for tutoring is rising fast (multimodal, proactive, graphical, screen-aware) and a solo founder cannot out-build Brilliant or the frontier labs here. **Therefore: do not build a tutoring surface to compete with Koji. Ride frontier models for the turn, and architect EduTutor so it could sit *on top of* best-in-class engines (even integrate Brilliant/Koji-class tools) as the accountability + pathway layer over whoever provides the tutoring.**
+
+**Could Brilliant expand down into EduTutor's territory?** Possible, but structurally unlikely: per-country credential intelligence (NCEA, NCEA reform 2027–2030, 8 AU ATAR tables, HSFY/UCAT gating) is low-glamour, low-TAM-per-market, high-maintenance local work that a global venture-scale consumer brand is poorly motivated to do. That mismatch is *why* the credential moat survives. Koji's existence strengthens, not weakens, the §0/§2 conclusion.
+
+---
+
 ## 3. Market sizing — the uncomfortable arithmetic
 
 - **NZ is too small to be a venture business on its own.** ~5M people, Scholarship cohort is low single-digit thousands/year, total NZ secondary ≈ 300k students. Even capturing a generous slice at $249/month, the NZ-only SAM is **single-digit $millions ARR ceiling.** That is an excellent *lifestyle/cashflow business* and a *non-starter for institutional VC.*
