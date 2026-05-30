@@ -11,12 +11,30 @@ Built in two parts, risk-first:
 2. **Session loop + mastery engine** — the daily product: state machine grades each
    answer, appends an event, and re-projects mastery on read.
 
-## Run the whole thing end-to-end
+## Run the demo (the thing you show and sell with)
+
+One command, no Docker, no DB, no API key — a clickable two-panel demo:
 
 ```bash
 cd apps/api
 uv sync --extra dev
+uv run uvicorn edututor_api.main:app --reload --port 8000
+# open http://localhost:8000
+```
 
+Left: a student runs a Wave Behaviour session (Solve → Explain → Transfer), graded
+live. Right: the **parent dashboard** lights up as the concept moves
+Untouched → At Risk → Consolidating → Owned. Grading is answer-responsive even
+offline (good answers earn M/E, wrong physics earns N), so the demo feels real with
+zero secrets. Set `ANTHROPIC_API_KEY` to switch grading to live Claude — the UI shows
+a badge for which mode is active.
+
+`demo-sell-build`: this is the sellable artifact. The parent panel is the value
+proposition — the accountability layer a raw chatbot can't give you.
+
+## Run a session in the terminal (no UI)
+
+```bash
 # full session, offline, no API key, no infra:
 uv run python -m edututor_api.run_session --demo
 
