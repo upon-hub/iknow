@@ -23,6 +23,33 @@ demo. Those only enter at Phase B (productisation), per the roadmap.
 
 ---
 
+## Choosing a host — cost vs ease vs NZ data residency
+
+The app is **one always-on container + a small persistent file** (the JSONL event
+store). That rules out scale-to-zero serverless (Vercel / Cloud Run / Lambda): their
+filesystems are ephemeral and would wipe mastery history. Pick from always-on hosts
+with a persistent disk:
+
+| Platform | ~Monthly | Ease | NZ/AU region | Best for |
+|---|---|---|---|---|
+| **Hetzner CX22** | **~NZ$7** | Easy | EU only ⚠️ | Absolute cheapest, personal pilot only |
+| **DigitalOcean droplet (SYD1)** | **~US$6** | Easy | **Sydney ✅** | **Recommended** — cheap + AU residency |
+| Fly.io | ~US$3–5 + vol | Easy-ish | Sydney ✅ | CLI-first deploys |
+| Railway | ~US$5 + usage | Easiest UI | US/EU ⚠️ | Beginner-friendly, no AU |
+| **Azure Container Apps** | ~US$15–40+ | Harder | Sydney ✅ | **Productisation** (roadmap target) |
+| Vercel / Cloud Run / Lambda | — | Easy | varies | ❌ Avoid: ephemeral disk wipes events |
+
+**Recommendation:** start on a **DigitalOcean Sydney droplet** — cheapest option that
+also keeps data in AU (matters the moment you show a parent). A droplet is just an
+Ubuntu box, so the same `scripts/deploy_ubuntu.sh` runs on it unchanged. Move to
+**Azure Container Apps** only when you productise.
+
+Two scripted cloud paths are provided:
+- `scripts/deploy_droplet.sh` — provisions a DO Sydney droplet + auto-deploys (Option E).
+- `scripts/deploy_azure.sh` — deploys to Azure Container Apps, australiaeast (Option F).
+
+---
+
 ## Option A — One command (any host with Docker)
 
 ```bash
@@ -116,30 +143,70 @@ That's the whole production setup for Phase A: one container + Caddy.
 
 ---
 
-## Option D — Azure (matches the roadmap's AU-East target)
+## Option E — DigitalOcean Sydney droplet (recommended cloud path)
 
-The image is a standard container, so the cheapest path is **Azure Container Apps**
-in `australiaeast` (Sydney — NZ data residency):
+Cheapest always-on option with AU/NZ data residency. The script provisions an Ubuntu
+24.04 droplet in SYD1 and uses cloud-init to auto-run `deploy_ubuntu.sh` on first
+boot — so the box is live with no manual SSH.
 
+**Prerequisites (on your machine):**
+1. Install `doctl` and authenticate: `doctl auth init` (paste a DO API token).
+2. Upload an SSH key to DigitalOcean, then find its id: `doctl compute ssh-key list`.
+
+**Deploy:**
 ```bash
-az group create -n rg-edututor -l australiaeast
-
-az containerapp up \
-  --name edututor-api \
-  --resource-group rg-edututor \
-  --location australiaeast \
-  --source . \
-  --ingress external --target-port 8000 \
-  --env-vars ANTHROPIC_API_KEY=secretref:anthropic-key
+SSH_KEY_ID=12345678 ./scripts/deploy_droplet.sh
+# with live grading + a bigger box:
+SSH_KEY_ID=12345678 ANTHROPIC_API_KEY=sk-ant-... SIZE=s-1vcpu-2gb ./scripts/deploy_droplet.sh
 ```
 
-`az containerapp up` builds from the Dockerfile, pushes to ACR, and deploys. For the
-event store to survive revisions, mount an Azure Files share at
-`/app/apps/api/data` (Container Apps storage), or move to managed Postgres at Phase B
-(the event store interface is already async, so it's a drop-in swap).
+The script prints the public IP. Give it ~3–5 minutes (first boot installs Docker and
+builds the image), then open `http://<ip>:8000`.
 
-> Phase-A reality check: for two students, Options A–C on a $5–10/mo VPS are simpler
-> and cheaper than Azure. Use Azure when you productise and need AU data residency.
+> The `s-1vcpu-1gb` (~US$6/mo) box builds fine but is tight; if the Docker build is
+> killed (OOM), use `SIZE=s-1vcpu-2gb` (~US$12/mo) or build the image elsewhere and
+> pull it.
+
+**HTTPS with a real domain:** point an A record at the droplet IP and add Caddy
+(automatic TLS):
+
+`/etc/caddy/Caddyfile`:
+```
+tutor.example.com {
+    reverse_proxy localhost:8000
+}
+```
+```bash
+sudo apt install -y caddy && sudo systemctl reload caddy
+```
+
+**Destroy when done:** `doctl compute droplet delete edututor`
+
+---
+
+## Option F — Azure Container Apps (productisation target)
+
+The roadmap's AU-East target. **Not the cheapest** — use it when you productise and
+need residency/compliance/scale, not for two students. Scripted:
+
+```bash
+./scripts/deploy_azure.sh
+# with live grading:
+ANTHROPIC_API_KEY=sk-ant-... ./scripts/deploy_azure.sh
+```
+
+What it does: registers providers, creates `rg-edututor` in `australiaeast`, runs
+`az containerapp up` (builds the Dockerfile in the cloud, pushes to ACR, deploys with
+external ingress on port 8000), provisions an **Azure Files share mounted at
+`/app/apps/api/data`** so the event store survives revisions, and wires
+`ANTHROPIC_API_KEY` as a secret if provided. Prints the HTTPS FQDN.
+
+> The volume mount is the one step that may need a confirm in the Portal (Container
+> App → Volumes → add the `edututor-storage` Azure Files mount at
+> `/app/apps/api/data`) depending on CLI version. At Phase B, swapping the JSONL store
+> for managed Postgres is a drop-in — the event-store interface is already async.
+
+**Tear down everything:** `az group delete -n rg-edututor --yes`
 
 ---
 
