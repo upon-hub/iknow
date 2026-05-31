@@ -1,549 +1,185 @@
 # EduTutor AI — Dev Environment Setup
 
-**Audience:** Solo developer (you), executing Phase A on local machine + Azure AU-East.
-**Stack:** Python 3.12 + FastAPI backend, Next.js 15 frontend, Postgres 16 + pgvector, Redis 7, NATS, Langfuse self-hosted (or Cloud for Phase A).
-**Deployment target:** Azure Container Apps in AU-East (Sydney) for NZ data residency.
+**Audience:** Solo developer.
+**Last verified:** 2026-05-31.
+
+> **Read this first.** Phase A is deliberately **zero-infrastructure**: one Python
+> service (`apps/api`), an append-only JSONL event store, and an embedded HTML demo
+> page. There is **no** Postgres / Redis / NATS / Langfuse stack, no Next.js
+> frontend, no Alembic migrations, and no `bootstrap.sh` yet — those belong to the
+> **Phase-B target** described at the end. If a command or path isn't in the
+> "Current setup" section below, it doesn't exist yet. See `docs/07_PROGRESS.md`.
 
 ---
 
-## Prerequisites
+## Prerequisites (current)
 
-| Tool | Version | Install method (macOS) | Notes |
+| Tool | Version | Install | Notes |
 |---|---|---|---|
-| Python | 3.12+ | `brew install python@3.12` | uv handles this too |
-| uv | latest | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Replaces pip, poetry, venv |
-| Node.js | 22 LTS | `brew install node@22` | Voice edge later; frontend now |
-| pnpm | 9+ | `npm i -g pnpm` | Workspace management |
-| Docker Desktop | latest | `brew install --cask docker` | Local stack |
-| PostgreSQL client | 16 | `brew install postgresql@16` | psql for ad hoc work |
-| Azure CLI | latest | `brew install azure-cli` | Deployment |
-| Claude Code | latest | See `05_CLAUDE_CODE_GUIDE.md` | Primary build tool |
-| Git | 2.40+ | `brew install git` | |
-| GitHub CLI | latest | `brew install gh` | PR workflow |
-| direnv | latest | `brew install direnv` | Per-directory env vars |
+| Python | 3.12+ | `uv python install 3.12` | uv manages it |
+| uv | latest | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | replaces pip/venv |
+| Docker | latest | distro package or Docker Desktop | only for containerised run/deploy |
+| Git | 2.40+ | distro package | |
+
+That's all you need to run, test, and demo. No database client, no Node, no cloud
+account.
 
 ---
 
-## Repo Structure
-
-Monorepo. pnpm workspaces for JS, uv workspace for Python. Single git repo, deployable services live as separate Container Apps.
+## Actual repo structure (current)
 
 ```
-edututor/
-├── .github/
-│   └── workflows/
-│       ├── ci.yml                   # lint, typecheck, test on PR
-│       └── deploy.yml               # build + push to ACR, deploy on main
+iknow/
+├── .github/workflows/ci.yml          # ruff + mypy + pytest on every push/PR
 ├── apps/
-│   ├── api/                         # FastAPI backend
-│   │   ├── pyproject.toml
-│   │   ├── src/
-│   │   │   └── edututor_api/
-│   │   │       ├── __init__.py
-│   │   │       ├── main.py
-│   │   │       ├── config.py
-│   │   │       ├── routes/
-│   │   │       ├── services/
-│   │   │       │   ├── session_orchestrator.py
-│   │   │       │   ├── mastery_engine.py
-│   │   │       │   ├── marking_pipeline.py
-│   │   │       │   ├── credential_schema.py
-│   │   │       │   └── pathway_engine.py
-│   │   │       ├── models/
-│   │   │       │   ├── domain/
-│   │   │       │   └── db/
-│   │   │       ├── llm/
-│   │   │       │   ├── client.py
-│   │   │       │   ├── routing.py
-│   │   │       │   └── prompts/
-│   │   │       └── workers/
-│   │   │           ├── recompute_cron.py
-│   │   │           └── event_handlers.py
-│   │   └── tests/
-│   ├── web/                         # Next.js frontend
-│   │   ├── package.json
-│   │   ├── next.config.ts
-│   │   ├── src/
-│   │   │   ├── app/
-│   │   │   │   ├── student/         # student-facing chat surface
-│   │   │   │   └── parent/          # parent dashboard
-│   │   │   ├── components/
-│   │   │   └── lib/
-│   │   └── tests/
-│   └── voice-edge/                  # Node 22, deferred to Phase B
-│       └── package.json
-├── packages/
-│   ├── shared-types/                # TS types shared between web and API
-│   └── curriculum-packs/            # NCEA, CIE, IB packs as data
-│       ├── ncea_l1_physics_2024/
-│       ├── ncea_l1_math_2024/
-│       ├── cie_9702_physics/
-│       └── cie_9709_math/
-├── infra/
-│   ├── docker-compose.yml           # local stack
-│   ├── docker-compose.dev.yml       # overrides for dev
-│   ├── azure/
-│   │   ├── bicep/                   # IaC for Azure resources
-│   │   └── deploy.sh
-│   └── migrations/                  # Alembic migrations
-├── docs/
-│   ├── 00_PROJECT_OVERVIEW.md
-│   ├── 01_PRODUCT_STRATEGY.md
-│   ├── 02_TECHNICAL_ARCHITECTURE.md
-│   ├── 03_BUILD_ROADMAP.md
-│   ├── 04_DEV_ENVIRONMENT_SETUP.md
-│   ├── 05_CLAUDE_CODE_GUIDE.md
-│   └── adr/                         # Architecture Decision Records
+│   └── api/                          # the entire backend + demo UI
+│       ├── pyproject.toml            # deps, managed by uv
+│       ├── uv.lock
+│       ├── Dockerfile                # build context = repo root
+│       ├── README.md
+│       ├── src/edututor_api/
+│       │   ├── main.py               # FastAPI app + serves the demo UI
+│       │   ├── run_session.py        # CLI: run a full session offline
+│       │   ├── config.py
+│       │   ├── api/                  # questions, demo sample answers
+│       │   ├── llm/
+│       │   │   ├── client.py         # ONLY provider-SDK boundary; Protocol + stub
+│       │   │   ├── heuristic.py      # offline answer-responsive grader (no key)
+│       │   │   └── provider.py       # picks live-Claude vs offline
+│       │   ├── models/domain/        # Pydantic v2 domain models
+│       │   ├── services/
+│       │   │   ├── marking.py        # two-call extract -> grade pipeline
+│       │   │   ├── marking_eval.py   # reliability harness (QWK + trust gate)
+│       │   │   ├── mastery_engine.py # event projection, 3-hurdle, Owned gate
+│       │   │   ├── rollup_engine.py  # weekly parent rollup
+│       │   │   ├── session_orchestrator.py  # open->...->close state machine
+│       │   │   └── digest.py         # Saturday digest renderer (text + HTML)
+│       │   ├── storage/event_store.py # append-only JSONL store (async)
+│       │   ├── workers/digest_cron.py # Saturday 06:00 NZT digest worker
+│       │   └── static/demo.html      # the two-panel demo UI
+│       └── tests/                    # pytest, co-located by area
+├── packages/curriculum-packs/
+│   └── ncea_l1_physics_waves/        # pack.yaml, rubric, exemplars, gold_set (PLACEHOLDER)
 ├── scripts/
-│   ├── bootstrap.sh                 # one-shot env setup
-│   ├── seed_curriculum.py           # ingest curriculum packs to DB
-│   └── reset_local_db.sh
-├── CLAUDE.md                        # Claude Code project context
-├── .env.example
-├── .gitignore
-├── pyproject.toml                   # uv workspace root
-├── pnpm-workspace.yaml              # pnpm workspace root
-├── package.json
+│   ├── deploy_ubuntu.sh              # local Ubuntu / Hyper-V VM
+│   ├── deploy_droplet.sh             # DigitalOcean Sydney
+│   └── deploy_azure.sh               # Azure Container Apps (productisation)
+├── docker-compose.yml                # one service, named volume, zero external infra
+├── docs/                             # 00,03,04,05,06,07,08,09 (01,02 never written)
+├── CLAUDE.md
 └── README.md
 ```
 
----
-
-## Local Stack — Docker Compose
-
-`infra/docker-compose.yml`:
-
-```yaml
-version: "3.9"
-
-services:
-  postgres:
-    image: pgvector/pgvector:pg16
-    environment:
-      POSTGRES_DB: edututor
-      POSTGRES_USER: edututor
-      POSTGRES_PASSWORD: localdev_only
-    ports:
-      - "5432:5432"
-    volumes:
-      - pg_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U edututor"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  nats:
-    image: nats:2.10-alpine
-    command: ["-js", "-m", "8222"]
-    ports:
-      - "4222:4222"
-      - "8222:8222"
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:8222/healthz"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  langfuse-db:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_DB: langfuse
-      POSTGRES_USER: langfuse
-      POSTGRES_PASSWORD: localdev_only
-    volumes:
-      - langfuse_pg:/var/lib/postgresql/data
-
-  langfuse:
-    image: langfuse/langfuse:latest
-    depends_on:
-      - langfuse-db
-    environment:
-      DATABASE_URL: postgresql://langfuse:localdev_only@langfuse-db:5432/langfuse
-      NEXTAUTH_SECRET: change_me_local_only
-      SALT: change_me_local_only
-      NEXTAUTH_URL: http://localhost:3001
-    ports:
-      - "3001:3000"
-
-volumes:
-  pg_data:
-  redis_data:
-  langfuse_pg:
-```
-
-**Run:**
-```bash
-cd infra
-docker compose up -d
-docker compose ps    # verify all healthy
-```
-
-For Phase A, **Langfuse Cloud free tier is acceptable** if local self-hosted is fragile. Set `LANGFUSE_HOST=https://cloud.langfuse.com` in `.env` and skip the langfuse services in compose.
+Runtime data (`apps/api/data/events.jsonl`, `data/digests/`) is gitignored and created
+on first run.
 
 ---
 
-## Backend — Python + FastAPI
-
-### Initial setup
+## Setup & run (current)
 
 ```bash
+# one-time
 cd apps/api
-uv init --package edututor_api
-uv add fastapi uvicorn pydantic pydantic-settings sqlmodel asyncpg redis nats-py
-uv add anthropic openai google-generativeai          # LLM clients
-uv add langfuse opentelemetry-api opentelemetry-sdk opentelemetry-instrumentation-fastapi
-uv add --dev pytest pytest-asyncio httpx ruff mypy alembic
-```
+uv sync --extra dev
 
-### `pyproject.toml` (relevant sections)
-
-```toml
-[project]
-name = "edututor-api"
-version = "0.1.0"
-requires-python = ">=3.12"
-
-[tool.ruff]
-line-length = 100
-target-version = "py312"
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "N", "B", "UP", "SIM"]
-
-[tool.mypy]
-python_version = "3.12"
-strict = true
-plugins = ["pydantic.mypy"]
-```
-
-### Run dev server
-
-```bash
-cd apps/api
+# run the app (API + embedded demo UI) -> http://localhost:8000
 uv run uvicorn edututor_api.main:app --reload --port 8000
 ```
 
-### Database migrations
+Open `http://localhost:8000`: left panel runs a student session, right panel is the
+parent dashboard + weekly rollup + Saturday-digest preview. Grading runs **offline by
+default** (heuristic). Set `ANTHROPIC_API_KEY` for live Claude grading.
+
+### Other entry points
+
+```bash
+# a full session in the terminal, offline
+uv run python -m edututor_api.run_session --demo
+
+# generate the weekly digest from stored events
+uv run python -m edututor_api.workers.digest_cron --stdout
+
+# marking reliability eval (needs real NZQA data + a key — see docs/09)
+ANTHROPIC_API_KEY=... uv run python -m edututor_api.services.marking_eval ncea_l1_physics_waves
+```
+
+### The CI gate (run before every commit)
 
 ```bash
 cd apps/api
-uv run alembic init -t async ../../infra/migrations
-# After model changes:
-uv run alembic revision --autogenerate -m "describe change"
-uv run alembic upgrade head
+uv run ruff check .
+uv run mypy .
+uv run pytest
 ```
 
-### Apply pgvector extension on first run
-
-```sql
--- Run once after Postgres comes up
-CREATE EXTENSION IF NOT EXISTS vector;
-CREATE EXTENSION IF NOT EXISTS pg_trgm;     -- for fuzzy concept matching
-```
+CI (`.github/workflows/ci.yml`) runs exactly these on every push/PR.
 
 ---
 
-## Frontend — Next.js 15 + Tailwind 4
-
-### Initial setup
+## Containerised run
 
 ```bash
-cd apps/web
-pnpm create next-app@latest . --typescript --tailwind --app --src-dir --turbopack
-pnpm add @tanstack/react-query zustand
-pnpm add -D @types/node
+# from repo root
+docker compose up --build            # -> http://localhost:8000
+ANTHROPIC_API_KEY=sk-ant-... docker compose up --build   # live grading
 ```
 
-### Install shadcn/ui
+The named volume `edututor_data` persists the event store across restarts.
+
+---
+
+## Environment variables (current)
+
+Only one matters today. Copy `apps/api/.env.example` to `apps/api/.env`:
 
 ```bash
-cd apps/web
-pnpm dlx shadcn@latest init
-pnpm dlx shadcn@latest add button card dialog input form
+ANTHROPIC_API_KEY=           # optional; offline heuristic grading if empty
+# MODEL_EXTRACT / MODEL_GRADE / TEMPERATURE / MAX_TOKENS have sensible defaults
 ```
 
-### Run dev server
-
-```bash
-cd apps/web
-pnpm dev    # localhost:3000
-```
-
-### Connection to API
-
-`apps/web/src/lib/api.ts`:
-
-```typescript
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
-
-export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-  if (!res.ok) {
-    throw new Error(`API ${res.status}: ${await res.text()}`);
-  }
-  return res.json() as Promise<T>;
-}
-```
+Never commit `.env` (it's gitignored).
 
 ---
 
-## Environment Variables
+## Deployment
 
-`.env.example` (committed):
-
-```bash
-# === LLM ===
-ANTHROPIC_API_KEY=
-OPENAI_API_KEY=
-GEMINI_API_KEY=
-
-# === Database ===
-DATABASE_URL=postgresql+asyncpg://edututor:localdev_only@localhost:5432/edututor
-REDIS_URL=redis://localhost:6379/0
-NATS_URL=nats://localhost:4222
-
-# === Observability ===
-LANGFUSE_HOST=http://localhost:3001
-LANGFUSE_PUBLIC_KEY=
-LANGFUSE_SECRET_KEY=
-OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
-
-# === App ===
-ENVIRONMENT=local
-LOG_LEVEL=DEBUG
-SESSION_COST_BUDGET_NZD=0.40
-
-# === Phase A specifics ===
-STUDENT_A_ID=
-STUDENT_B_ID=
-PARENT_USER_ID=
-```
-
-`.env` (gitignored, local secrets) is created from `.env.example` per machine. Use `direnv` to auto-load on `cd`.
-
-For production: secrets stored in Azure Key Vault, injected at Container Apps startup.
+See `docs/08_DEPLOYMENT.md` — local Ubuntu / Hyper-V, DigitalOcean Sydney (recommended
+cloud), and Azure Container Apps, all scripted in `scripts/`.
 
 ---
 
-## Curriculum Pack Format
+## Curriculum pack format
 
-Curriculum packs are data, not code. Stored as versioned directories under `packages/curriculum-packs/`. Each pack contains:
+A pack is data, not code, under `packages/curriculum-packs/<pack_id>/`. The marking
+spike needs four files:
 
 ```
-ncea_l1_physics_2024/
-├── pack.yaml                    # metadata, schema version, valid year range
-├── concepts/
-│   ├── waves/
-│   │   ├── wave_basics.yaml
-│   │   ├── reflection.yaml
-│   │   └── interference.yaml
-│   ├── mechanics/
-│   └── ...
-├── standards/
-│   ├── as90938.yaml             # NCEA achievement standard
-│   └── as90940.yaml
-├── exemplars/                   # NZQA Excellence-level sample answers
-│   └── waves_e8_2024.md
-└── papers/                      # past papers (PDF + extracted text)
-    └── 2024_external.pdf
+ncea_l1_physics_waves/
+├── pack.yaml         # metadata + holistic band descriptors (N/A/M/E) + cluster
+├── rubric.yaml       # markable criteria, with Achieved/Merit/Excellence per criterion
+├── exemplars.yaml    # calibration answers at known bands
+└── gold_set.yaml     # human-graded answers for the reliability eval
 ```
 
-`pack.yaml`:
-
-```yaml
-pack_id: ncea_l1_physics_2024
-schema_version: 1
-credential_schema: ncea_v2024
-valid_from: 2024-01-01
-valid_to: 2027-12-31
-subject: physics
-level: 1
-source: NZQA
-license: crown_copyright_educational_use
-last_updated: 2026-04-29
-```
-
-Concept file:
-
-```yaml
-concept_id: wave_reflection
-cluster: waves
-prerequisites: [wave_basics]
-ncea_standards: [as90938]
-cie_equivalents: [9702_chapter_15_section_3]
-evidence_rules:
-  solve:
-    weight: 0.3
-    examples_pool: papers/2022,2023,2024
-  explain:
-    weight: 0.4
-    rubric: exemplars/waves_e8_2024.md
-  transfer:
-    weight: 0.3
-    examples_pool: cie_9702_unfamiliar_contexts
-mastery_decay_half_life_days: 14
-```
+The bundled pack is **PLACEHOLDER** data (flagged at runtime). Replacing it with
+authoritative NZQA content is the real validation step — see `docs/09_NZQA_DATA_KIT.md`.
 
 ---
 
-## Azure Deployment (Phase A — Light, Phase B — Hardened)
+## Phase-B target stack (NOT built — the locked vision)
 
-### Phase A approach
-- Single Resource Group `rg-edututor-au-east`.
-- Container Apps for API and worker processes.
-- Azure Database for PostgreSQL Flexible Server (Burstable B1ms — small, cheap).
-- Azure Cache for Redis (Basic C0).
-- Azure Container Registry (Basic).
-- Static Web Apps for frontend.
-- Cost target: under NZD $80/month at 2-student usage.
+When Phase A validates and productisation begins, the architecture grows into the
+stack named in `docs/00_PROJECT_OVERVIEW.md`. None of this exists yet; do not assume
+it when working in the codebase:
 
-### Bicep skeleton
+- **Data:** PostgreSQL 16 + pgvector replaces the JSONL store (the event-store
+  interface is already async, so it's a drop-in swap), Redis 7 for cached projections.
+- **Messaging:** NATS/JetStream for event fan-out.
+- **Frontend:** Next.js 15 (App Router) + Tailwind + shadcn/ui, replacing the embedded
+  HTML page. Would live in `apps/web/` with a pnpm workspace.
+- **Migrations:** Alembic, reversible, down-migrations tested in CI.
+- **Observability:** OpenTelemetry → Grafana, Langfuse tracing on every LLM call.
+- **Cloud:** Azure Container Apps in `australiaeast` (Sydney) for NZ data residency.
+- **LLM:** multi-provider routing with OpenAI / Gemini fallback.
 
-`infra/azure/bicep/main.bicep`:
-
-```bicep
-param location string = 'australiaeast'
-param environment string = 'phase-a'
-param projectName string = 'edututor'
-
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
-  name: '${projectName}-law-${environment}'
-  location: location
-  properties: {
-    sku: { name: 'PerGB2018' }
-    retentionInDays: 30
-  }
-}
-
-// ... ACR, Container Apps Environment, Postgres, Redis, etc.
-```
-
-Deployment is **out of scope until Week 14**. Local development is sufficient through Phase 4. Don't burn time on Azure setup before the engine works locally.
-
----
-
-## One-Shot Bootstrap
-
-`scripts/bootstrap.sh`:
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-# Verify prerequisites
-for cmd in docker pnpm uv node python3.12; do
-  command -v "$cmd" >/dev/null 2>&1 || {
-    echo "ERROR: $cmd not found. See docs/04_DEV_ENVIRONMENT_SETUP.md"
-    exit 1
-  }
-done
-
-# Copy env if not present
-[ -f .env ] || cp .env.example .env
-
-# Install JS deps
-pnpm install
-
-# Install Python deps
-uv sync
-
-# Bring up local stack
-cd infra && docker compose up -d && cd ..
-
-# Wait for Postgres
-until docker compose -f infra/docker-compose.yml exec -T postgres pg_isready -U edututor >/dev/null 2>&1; do
-  echo "Waiting for postgres..."
-  sleep 2
-done
-
-# Apply pgvector + run migrations
-docker compose -f infra/docker-compose.yml exec -T postgres psql -U edututor -d edututor \
-  -c "CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_trgm;"
-
-cd apps/api && uv run alembic upgrade head && cd ../..
-
-echo "Bootstrap complete. Next: edit .env with API keys, then run:"
-echo "  pnpm --filter web dev    # frontend on 3000"
-echo "  uv run --directory apps/api uvicorn edututor_api.main:app --reload --port 8000"
-```
-
-`chmod +x scripts/bootstrap.sh` once committed.
-
----
-
-## Run Commands Cheat Sheet
-
-```bash
-# Bring up local stack
-cd infra && docker compose up -d
-
-# Backend
-cd apps/api && uv run uvicorn edututor_api.main:app --reload --port 8000
-
-# Frontend
-cd apps/web && pnpm dev
-
-# Run migrations after model change
-cd apps/api && uv run alembic revision --autogenerate -m "msg" && uv run alembic upgrade head
-
-# Lint + typecheck
-cd apps/api && uv run ruff check . && uv run mypy .
-cd apps/web && pnpm lint && pnpm typecheck
-
-# Tests
-cd apps/api && uv run pytest
-cd apps/web && pnpm test
-
-# Reset local DB (destructive)
-./scripts/reset_local_db.sh
-
-# Tear down stack
-cd infra && docker compose down
-
-# Tear down stack + delete data
-cd infra && docker compose down -v
-```
-
----
-
-## Secret Management Pattern
-
-| Environment | Secret store | Loader |
-|---|---|---|
-| Local dev | `.env` (gitignored) | direnv → process env |
-| CI | GitHub Actions secrets | injected at job start |
-| Azure prod | Azure Key Vault | Container Apps secret references |
-
-**Never commit** `.env`, `*.pem`, API keys, ATAR table source URLs with auth tokens, or student PII. Pre-commit hook with `gitleaks` recommended.
-
----
-
-## What's Deliberately Not Set Up Yet
-
-| Item | Why | When |
-|---|---|---|
-| Azure deployment | Local dev sufficient through Week 13 | Week 14 |
-| Voice edge (Node 22) | Phase A is text-only | Phase B |
-| Multi-tenant auth | Single household | Phase B |
-| Stripe / billing | Personal use | Phase B |
-| Production OTEL → Grafana Cloud | Local Grafana fine for 2 students | Week 14 |
-| CDN / image optimisation | Frontend is internal-only | Phase B |
+Each of these is real work deferred until the Phase-B gate passes (`docs/03_BUILD_ROADMAP.md`).

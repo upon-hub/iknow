@@ -36,7 +36,7 @@ This dual framing is intentional. Architecture is built for productisation; curr
 | Student A | Y11 (2026) | NCEA L1 + CIE depth (9702/9709) | Physics, Math | M5 average | E7 average by Y11 finals |
 | Student B | Y9 (2026) | NCEA L1 prep, IB optionality | Math, Science (foundational) | Unknown — gap detection mode | Concept coverage + habit formation |
 
-Y11 finishes under existing NCEA framework. Y9 will likely sit NZCE (2029) and NZACE (2030) — **different qualification entirely**. System must handle both credential schemas in parallel. See `02_TECHNICAL_ARCHITECTURE.md` § Credential Schema Engine.
+Y11 finishes under existing NCEA framework. Y9 will likely sit NZCE (2029) and NZACE (2030) — **different qualification entirely**. System must handle both credential schemas in parallel. (Credential Schema Engine is a Phase-B component — not yet built; see `CLAUDE.md` § Credential Schema Engine and `docs/09_NZQA_DATA_KIT.md`.)
 
 ---
 
@@ -109,14 +109,22 @@ Endpoints currently modelled:
 
 ## Living Documents (Project Reference Set)
 
-| File | Purpose | Update cadence |
+| File | Purpose | Status |
 |---|---|---|
-| `00_PROJECT_OVERVIEW.md` | This file. Master status. | After every major decision |
-| `01_PRODUCT_STRATEGY.md` | Market, GTM, pricing, risks, metrics | Weekly during active strategy work |
-| `02_TECHNICAL_ARCHITECTURE.md` | Stack, data model, services, AI policy, pack format, credit ledger, privacy | After every architecture decision |
-| `03_BUILD_ROADMAP.md` | 16-week build plan, phase exit criteria, risks | Weekly during build |
-| `04_DEV_ENVIRONMENT_SETUP.md` | Local + cloud setup, repo structure, run commands | When stack changes |
-| `05_CLAUDE_CODE_GUIDE.md` | How to use Claude Code on this codebase | When workflows change |
+| `00_PROJECT_OVERVIEW.md` | This file. Master status + decision log. | ✅ |
+| `01_PRODUCT_STRATEGY.md` | Market, GTM, pricing | ❌ never written → superseded by `06` |
+| `02_TECHNICAL_ARCHITECTURE.md` | Stack, data model, services | ❌ never written → see `04` (current) + `07` (built) |
+| `03_BUILD_ROADMAP.md` | Original 16-week plan, phase exit criteria | ✅ (aspirational; see `07` for actual) |
+| `04_DEV_ENVIRONMENT_SETUP.md` | **Current** setup, repo structure, run commands | ✅ |
+| `05_CLAUDE_CODE_GUIDE.md` | How to use Claude Code on this codebase | ✅ |
+| `06_VALUE_VIABILITY_ASSESSMENT.md` | Market value position, moat, continue/drop | ✅ |
+| `07_PROGRESS.md` | **What is actually built** vs the roadmap | ✅ |
+| `08_DEPLOYMENT.md` | Deploy: local / DigitalOcean / Azure | ✅ |
+| `09_NZQA_DATA_KIT.md` | How to ingest authoritative NZQA gradings | ✅ |
+
+> Earlier references to `01_PRODUCT_STRATEGY.md` / `02_TECHNICAL_ARCHITECTURE.md`
+> elsewhere in the docs are historical — those files were never written. Use `06`
+> (strategy) and `04`+`07` (architecture/build) instead.
 
 ---
 
