@@ -1,7 +1,13 @@
 # EduTutor AI — Claude Code Guide
 
 **Purpose:** Practical patterns for using Claude Code as the primary build tool on this project. Tuned to solo development with limited evening/weekend time.
-**Last verified:** 2026-04-29.
+**Last verified:** 2026-05-31.
+
+> **Note on currency:** the general Claude Code patterns below are evergreen, but some
+> examples were written pre-build and reference Phase-B paths (Postgres, `apps/web`,
+> Alembic, `bootstrap.sh`) that **don't exist yet**. The authoritative, current
+> project context is the real `CLAUDE.md` at the repo root and `docs/07_PROGRESS.md` —
+> not the illustrative CLAUDE.md reproduced in this guide. Phase A is zero-infra.
 
 ---
 
@@ -74,82 +80,14 @@ Or set permanently in `.claude/settings.json` (project-local):
 
 ## Project CLAUDE.md
 
-Place at repo root. This is the persistent context Claude Code loads at every session start.
+The real, authoritative `CLAUDE.md` lives at the repo root and is loaded at every
+session start. **It is the single source of truth — do not copy a second version
+here to drift out of date.** It now clearly separates *built-now (Phase A, zero-infra)*
+from the *Phase-B target stack*, lists the actual build commands (`uv`-based, no
+`pnpm`/`alembic`/`infra/`), and carries the domain invariants. Read it directly.
 
-```markdown
-# EduTutor AI — Claude Code Project Context
-
-## What this project is
-A curriculum-aware learning OS for secondary students. Currently Phase A:
-personal-use system for two pilot students (Y11 NCEA L1, Y9 foundation).
-See docs/00_PROJECT_OVERVIEW.md and docs/03_BUILD_ROADMAP.md for full context.
-
-## Stack
-- Backend: Python 3.12, FastAPI, Pydantic v2, SQLModel, asyncpg
-- Frontend: Next.js 15 (App Router), Tailwind v4, shadcn/ui, TanStack Query
-- Data: PostgreSQL 16 + pgvector, Redis 7
-- Messaging: NATS with JetStream
-- Observability: OpenTelemetry, Langfuse, Grafana
-- Cloud: Azure Container Apps, AU-East (Sydney) for NZ data residency
-- LLM: Anthropic primary (Sonnet for tutoring, Haiku for classification, Opus for hard cases)
-  Fallback: OpenAI GPT-5, Google Gemini-3
-
-## Conventions
-- Python: ruff for lint, mypy strict, type hints mandatory.
-- Domain models: Pydantic v2 in `models/domain/`. DB models: SQLModel in `models/db/`.
-  Keep them separate; use mappers, not single-class dual-purpose models.
-- Async-first throughout the API. No sync DB drivers.
-- Event sourcing for mastery state. Append-only event store.
-  Mastery scores are projections, never source-of-truth.
-- LLM calls always go through `llm/client.py` wrapper. Direct anthropic import is forbidden.
-- Every LLM call traced through Langfuse. Tracing failure must not block the user path
-  (fail open on observability).
-- TypeScript: strict mode. No `any`. Use `unknown` + type guards.
-- Tests co-located: `foo.py` + `test_foo.py`. Pytest, not unittest.
-- Migrations always reversible. Down-migrations tested in CI.
-
-## Domain rules (these are product invariants — do not violate)
-- Mastery score is NEVER shown to students. It is internal-only.
-  Parent-facing display is categorical only ("Owned", "Consolidating", "At Risk").
-- Parent dashboards show weekly rollups only. NEVER per-session data.
-- Three-hurdle mastery model: Solve (0.3) + Explain (0.4) + Transfer (0.3).
-  Concept "Owned" requires score >=0.85 AND >=5 attempts AND >=2 surfaces
-  AND >=7 days since first seen AND passed spaced retest.
-- Mastery decay: exponential, half-life 14 days (tunable per concept).
-- Feasibility check at onboarding refuses over-optimistic plans. Default pessimistic.
-- Door state machine: watching | deprioritised | ruled_out. All transitions logged.
-- Status recompute: on-event (immediate) + Saturday 06:00 NZT cron (trajectory).
-
-## Forbidden patterns
-- Do NOT add gamification beyond streak + 1 free skip per week. No XP, no leaderboards,
-  no dopamine loops. This is deliberate.
-- Do NOT introduce a sync ORM. All DB access async.
-- Do NOT bypass the LLM client wrapper. No direct provider SDKs in business logic.
-- Do NOT reproduce student responses verbatim in parent-facing output.
-- Do NOT treat NCEA and NZCE as the same credential schema. They are versioned and
-  parallel. See `services/credential_schema.py`.
-- Do NOT use `localStorage` or `sessionStorage` in any frontend artifact code paths.
-
-## When in doubt
-- Check docs/02_TECHNICAL_ARCHITECTURE.md for architectural rules.
-- Check docs/00_PROJECT_OVERVIEW.md decision log for "we decided this earlier".
-- If something feels like a product decision (not a code decision), STOP and ask.
-
-## Build commands
-- API dev: `cd apps/api && uv run uvicorn edututor_api.main:app --reload --port 8000`
-- Web dev: `cd apps/web && pnpm dev`
-- Migrations: `cd apps/api && uv run alembic revision --autogenerate -m "msg"`
-- Tests: `cd apps/api && uv run pytest`  /  `cd apps/web && pnpm test`
-- Lint: `uv run ruff check . && uv run mypy .`  /  `pnpm lint && pnpm typecheck`
-
-## Git etiquette
-- Branch naming: `phase{N}/{short-desc}` e.g. `phase1/wave-concept-graph`
-- Commits: Conventional Commits format (feat:, fix:, refactor:, docs:, test:, chore:)
-- Each phase exit-criterion lands as one PR, reviewed by me before merge.
-- Never commit to main directly. Even on solo work — discipline.
-```
-
-Drop this in the repo root. Claude Code reads it at every session start.
+This guide only covers *how to drive Claude Code* on the project; it does not restate
+project context.
 
 ---
 
@@ -382,23 +320,19 @@ The tool is a multiplier. The judgement remains yours.
 
 ---
 
-## Quickstart for Day 1
+## Quickstart (current)
 
 ```bash
-# Clone and bootstrap
-git clone <your-repo-url> edututor && cd edututor
-./scripts/bootstrap.sh
+git clone https://github.com/upon-hub/iknow && cd iknow/apps/api
+uv sync --extra dev
+uv run pytest                                    # confirm the green bar
+uv run uvicorn edututor_api.main:app --reload --port 8000   # http://localhost:8000
 
-# Drop CLAUDE.md from this guide into the repo root
-cp docs/05_CLAUDE_CODE_GUIDE.md.fixtures/CLAUDE.md .   # or write directly
-
-# Launch Claude Code
-claude --model opusplan
-> /context                                # confirm CLAUDE.md loaded
-> Read docs/03_BUILD_ROADMAP.md Phase 1 Week 1.
-> Plan the curriculum ingestion pipeline. Do not write code yet.
-
-# Review plan, push back, refine, then execute.
+# Launch Claude Code from the repo root (CLAUDE.md loads automatically)
+cd .. && claude --model opusplan
+> /context                                       # confirm CLAUDE.md loaded
+> Read docs/07_PROGRESS.md. What is built vs. not? Then propose the next slice.
 ```
 
-By Saturday morning of Week 1 you should have NCEA L1 Physics Wave standards parsed and stored. If not, the plan was wrong, not the tool.
+The real next step is data, not code: replace the placeholder curriculum pack with
+authoritative NZQA content (`docs/09_NZQA_DATA_KIT.md`) and run the marking eval.

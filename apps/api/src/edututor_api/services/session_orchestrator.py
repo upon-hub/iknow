@@ -1,0 +1,135 @@
+"""Session orchestrator — the daily-session state machine.
+
+States (CLAUDE.md): open -> anchor -> standard_practice -> transfer_challenge -> close.
+Each practice/transfer phase grades the student's answer (marking pipeline) and emits
+an append-only AttemptEvent. The orchestrator owns *flow*; it does not own scoring
+(marking pipeline) or mastery (mastery_engine) — those are separate services it calls.
+
+Phase A is chat-only and synchronous; there is no NATS fan-out. Events go straight to
+the event store, and mastery is re-projected on read.
+"""
+
+from __future__ import annotations
+
+import uuid
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from enum import StrEnum
+
+from edututor_api.curriculum.pack import CurriculumPack
+from edututor_api.llm.client import LLMClient
+from edututor_api.models.domain.marking import GradeBand
+from edututor_api.models.domain.mastery import (
+    AttemptEvent,
+    ConceptMastery,
+    Hurdle,
+    Surface,
+)
+from edututor_api.services.marking import mark_answer
+from edututor_api.services.mastery_engine import project_concept
+from edututor_api.storage.event_store import JsonlEventStore
+
+
+class Phase(StrEnum):
+    OPEN = "open"
+    ANCHOR = "anchor"
+    STANDARD_PRACTICE = "standard_practice"
+    TRANSFER_CHALLENGE = "transfer_challenge"
+    CLOSE = "close"
+
+
+# Which hurdle each grading phase exercises.
+_PHASE_HURDLE: dict[Phase, Hurdle] = {
+    Phase.ANCHOR: Hurdle.SOLVE,
+    Phase.STANDARD_PRACTICE: Hurdle.EXPLAIN,
+    Phase.TRANSFER_CHALLENGE: Hurdle.TRANSFER,
+}
+
+_PHASE_ORDER: list[Phase] = [
+    Phase.OPEN,
+    Phase.ANCHOR,
+    Phase.STANDARD_PRACTICE,
+    Phase.TRANSFER_CHALLENGE,
+    Phase.CLOSE,
+]
+
+
+@dataclass
+class TurnResult:
+    phase: Phase
+    band: GradeBand | None
+    reasoning: str
+    next_phase: Phase
+
+
+@dataclass
+class Session:
+    """In-memory session state. Graded turns are persisted as events; this object is
+    just the cursor through the state machine for one sitting."""
+
+    student_id: str
+    concept_id: str
+    pack: CurriculumPack
+    llm: LLMClient
+    store: JsonlEventStore
+    model_extract: str
+    model_grade: str
+    surface: Surface = Surface.CHAT
+    session_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+    phase: Phase = Phase.OPEN
+
+    def _advance(self) -> Phase:
+        idx = _PHASE_ORDER.index(self.phase)
+        self.phase = _PHASE_ORDER[min(idx + 1, len(_PHASE_ORDER) - 1)]
+        return self.phase
+
+    async def submit(self, question: str, student_answer: str) -> TurnResult:
+        """Grade one answer for the current phase, persist the event, advance state."""
+        current = self.phase
+        hurdle = _PHASE_HURDLE.get(current)
+        if hurdle is None:
+            raise ValueError(f"Phase {current} does not accept graded answers")
+
+        result = await mark_answer(
+            question=question,
+            student_answer=student_answer,
+            criteria=self.pack.criteria_for(self.concept_id),
+            band_descriptors=self.pack.band_descriptors,
+            exemplars=self.pack.exemplars_for(self.concept_id),
+            llm=self.llm,
+            model_extract=self.model_extract,
+            model_grade=self.model_grade,
+        )
+
+        await self.store.append(
+            AttemptEvent(
+                student_id=self.student_id,
+                concept_id=self.concept_id,
+                hurdle=hurdle,
+                band=result.band,
+                surface=self.surface,
+                session_id=self.session_id,
+                timestamp=datetime.now(UTC),
+            )
+        )
+        return TurnResult(
+            phase=current,
+            band=result.band,
+            reasoning=result.reasoning,
+            next_phase=self._advance(),
+        )
+
+    def open(self) -> Phase:
+        self.phase = Phase.ANCHOR
+        return self.phase
+
+    def close(self) -> Phase:
+        self.phase = Phase.CLOSE
+        return self.phase
+
+    async def mastery(self) -> ConceptMastery:
+        """Re-project mastery from the full event store — never from a cache."""
+        events = await self.store.read_all(
+            concept_id=self.concept_id, student_id=self.student_id
+        )
+        return project_concept(self.concept_id, events)

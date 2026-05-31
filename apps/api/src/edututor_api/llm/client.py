@@ -1,0 +1,97 @@
+"""LLM boundary.
+
+This is the ONLY module permitted to import a provider SDK (CLAUDE.md invariant:
+"No direct provider SDK imports in business logic"). Business logic depends on the
+``LLMClient`` Protocol, not on Anthropic.
+
+Two implementations:
+- ``AnthropicClient``  — real calls (lazy SDK import; needs an API key).
+- ``StubLLMClient``    — deterministic, offline; lets the pipeline + metrics be
+  tested with no network and no secret.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Callable
+from typing import Any, Protocol, runtime_checkable
+
+_JSON_FENCE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
+_FIRST_OBJECT = re.compile(r"\{.*\}", re.DOTALL)
+
+
+def parse_json_object(text: str) -> dict[str, Any]:
+    """Best-effort extraction of a single JSON object from a model response.
+
+    Tolerates markdown fences and leading/trailing prose. Raises ValueError if no
+    parseable object is found, so callers can fail loudly rather than silently
+    mis-grade.
+    """
+    text = text.strip()
+    for candidate in (text, _extract(_JSON_FENCE, text), _extract(_FIRST_OBJECT, text)):
+        if not candidate:
+            continue
+        try:
+            obj = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict):
+            return obj
+    raise ValueError(f"No JSON object found in model response: {text[:200]!r}")
+
+
+def _extract(pattern: re.Pattern[str], text: str) -> str | None:
+    match = pattern.search(text)
+    return match.group(1) if match and match.groups() else (match.group(0) if match else None)
+
+
+@runtime_checkable
+class LLMClient(Protocol):
+    """Minimal surface the marking pipeline needs."""
+
+    async def complete_json(
+        self, *, system: str, prompt: str, model: str
+    ) -> dict[str, Any]: ...
+
+
+class AnthropicClient:
+    """Real Anthropic client. SDK imported lazily so the stub path needs no install."""
+
+    def __init__(self, api_key: str, *, temperature: float = 0.0, max_tokens: int = 1024) -> None:
+        from anthropic import AsyncAnthropic  # lazy: keep SDK out of import graph
+
+        self._client = AsyncAnthropic(api_key=api_key)
+        self._temperature = temperature
+        self._max_tokens = max_tokens
+
+    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
+        resp = await self._client.messages.create(
+            model=model,
+            max_tokens=self._max_tokens,
+            temperature=self._temperature,
+            system=system,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        text = "".join(block.text for block in resp.content if block.type == "text")
+        return parse_json_object(text)
+
+
+class StubLLMClient:
+    """Deterministic offline client.
+
+    Routes each call to a handler keyed by model id, so tests can script extractor
+    vs grader behaviour independently. Handlers receive (system, prompt) and return
+    the dict the real model would have produced.
+    """
+
+    def __init__(self, handlers: dict[str, Callable[[str, str], dict[str, Any]]]) -> None:
+        self._handlers = handlers
+        self.calls: list[tuple[str, str, str]] = []  # (model, system, prompt)
+
+    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
+        self.calls.append((model, system, prompt))
+        handler = self._handlers.get(model) or self._handlers.get("*")
+        if handler is None:
+            raise KeyError(f"StubLLMClient has no handler for model {model!r}")
+        return handler(system, prompt)

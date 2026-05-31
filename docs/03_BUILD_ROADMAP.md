@@ -1,5 +1,10 @@
 # EduTutor AI — Build Roadmap
 
+> **This is the original aspirational plan, not current status.** The actual build
+> took a leaner, demo-first path (zero-infra MVP) rather than this week-by-week
+> sequence. For *what is actually built*, see **`docs/07_PROGRESS.md`**. Treat the
+> phases below as intent and exit-criteria reference, not a checklist of done work.
+
 **Horizon:** 16 weeks from kickoff to Phase A complete (personal use, validated on own kids).
 **Operating mode:** Solo build, evenings/weekends, with Claude Code as primary execution multiplier.
 **Validation gate:** Term 4 2026 NCEA L1 results for Student A. M5 → E7 movement is the true success metric.
@@ -251,7 +256,7 @@ Runs alongside main build. ~2–3 hours/week.
 - Track NCEA reform consultation outcomes monthly.
 - Document each credential schema as it locks: NCEA L1 (current), NCEA L1 (2027 transition), NZCE (Y12 from 2029), NZACE (Y13 from 2030).
 - Map equivalences and breakpoints between schemas.
-- Maintain schema metadata in `02_TECHNICAL_ARCHITECTURE.md`.
+- Maintain schema metadata in `CLAUDE.md` (the planned `02_TECHNICAL_ARCHITECTURE.md` was never written).
 
 ### Decision points
 - 2026 mid-year: NZQA publishes consultation outcome — does NCEA replacement go ahead?

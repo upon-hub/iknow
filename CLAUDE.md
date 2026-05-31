@@ -6,51 +6,60 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 EduTutor AI — a curriculum-aware learning OS for secondary students. Currently **Phase A**: personal-use system for two pilot students (Y11 NCEA L1, Y9 foundation). Not a chatbot. An accountability and progression system that uses AI as the execution layer.
 
-Full context: `docs/00_PROJECT_OVERVIEW.md`, `docs/03_BUILD_ROADMAP.md`.
+Full context: `docs/00_PROJECT_OVERVIEW.md`, `docs/03_BUILD_ROADMAP.md`. **Current build status: `docs/07_PROGRESS.md`.**
 
 ## Stack
 
-- **Backend:** Python 3.12, FastAPI, Pydantic v2, SQLModel, asyncpg
-- **Frontend:** Next.js 15 (App Router), Tailwind v4, shadcn/ui, TanStack Query
-- **Data:** PostgreSQL 16 + pgvector, Redis 7
-- **Messaging:** NATS with JetStream
-- **Observability:** OpenTelemetry, Langfuse, Grafana
-- **Cloud:** Azure Container Apps, AU-East (Sydney) for NZ data residency
-- **LLM:** Anthropic primary (Sonnet for tutoring turns, Haiku for classification, Opus for hard cases). Fallback: OpenAI GPT-5, Gemini-3
+> **Two layers — do not confuse them:**
+> - **Built now (Phase A, zero-infra):** what actually runs today.
+> - **Target (Phase B, productisation):** the locked vision; *not yet built*. Don't
+>   assume these exist — check `docs/07_PROGRESS.md`.
+
+**Built now (current):**
+- **Backend:** Python 3.12, FastAPI, Pydantic v2 (managed with `uv`)
+- **Event store:** append-only JSONL file (`storage/event_store.py`) — async interface, asyncpg-swappable later
+- **Frontend:** single embedded HTML page served by FastAPI (`static/demo.html`) — no build step
+- **LLM:** Anthropic via `llm/client.py`; offline heuristic grader (`llm/heuristic.py`) when no key
+- **Deploy:** one Docker container, `docker-compose.yml`; scripts in `scripts/`
+
+**Target (Phase B — not built; do not assume present):**
+- SQLModel + asyncpg + PostgreSQL 16 + pgvector (replaces JSONL store)
+- Redis 7, NATS/JetStream, OpenTelemetry + Langfuse + Grafana
+- Next.js 15 frontend (replaces embedded HTML)
+- Azure Container Apps, AU-East (Sydney) for NZ data residency
+- LLM fallback: OpenAI, Gemini
 
 ## Build Commands
 
 ```bash
-# Bring up local stack
-cd infra && docker compose up -d
+# All backend work happens in apps/api with uv.
+cd apps/api && uv sync --extra dev
 
-# Backend dev server
-cd apps/api && uv run uvicorn edututor_api.main:app --reload --port 8000
+# Run the app (API + embedded demo UI) — http://localhost:8000
+uv run uvicorn edututor_api.main:app --reload --port 8000
 
-# Frontend dev server
-cd apps/web && pnpm dev    # localhost:3000
+# Run a full session in the terminal (offline, no key)
+uv run python -m edututor_api.run_session --demo
 
-# Migrations (after model changes)
-cd apps/api && uv run alembic revision --autogenerate -m "describe change"
-cd apps/api && uv run alembic upgrade head
+# Generate the weekly parent digest (Saturday cron worker)
+uv run python -m edututor_api.workers.digest_cron --stdout
 
-# Tests
-cd apps/api && uv run pytest
-cd apps/web && pnpm test
+# Marking reliability eval (needs real NZQA data + ANTHROPIC_API_KEY — see docs/09)
+uv run python -m edututor_api.services.marking_eval ncea_l1_physics_waves
 
-# Run a single test
-cd apps/api && uv run pytest tests/test_mastery_engine.py::test_name -v
+# Tests / lint / typecheck (the CI gate)
+uv run pytest
+uv run pytest tests/test_mastery_engine.py -v      # a single test file
+uv run ruff check . && uv run mypy .
 
-# Lint + typecheck
-cd apps/api && uv run ruff check . && uv run mypy .
-cd apps/web && pnpm lint && pnpm typecheck
+# Containerised run (any host)
+docker compose up --build                          # from repo root
 
-# First-time setup (one-shot)
-./scripts/bootstrap.sh
-
-# Reset local DB (destructive)
-./scripts/reset_local_db.sh
+# Deploy: see docs/08_DEPLOYMENT.md (local Ubuntu / DigitalOcean / Azure)
 ```
+
+> No `infra/` stack, `bootstrap.sh`, `alembic`, or `pnpm`/`apps/web` exist yet — those
+> belong to the Phase-B target stack above. Phase A is deliberately zero-infrastructure.
 
 ## Architecture
 
@@ -66,26 +75,25 @@ cd apps/web && pnpm lint && pnpm typecheck
 - **Weekly Agenda** → chosen by system, rhythm chosen by student
 - **Daily Session** → 10–45 min, state machine: `open → anchor → standard practice → transfer challenge → close`
 
-### Mastery Engine (event-sourced)
+### Mastery Engine (event-sourced) — **built**
 
-The mastery model is the core of the product. Events are append-only (`services/event_handlers.py`). Mastery scores are **projections** from the event store, cached in Redis — never source-of-truth. Three-hurdle scoring: Solve (0.3) + Explain (0.4) + Transfer (0.3). Exponential decay with 14-day half-life per concept.
+The mastery model is the core of the product. Events are append-only (written via `services/session_orchestrator.py` to `storage/event_store.py`). Mastery scores are **projections** computed on read from the event store (`services/mastery_engine.py`) — never source-of-truth, and currently never cached (no Redis yet; recompute-on-read keeps the invariant trivially). Three-hurdle scoring: Solve (0.3) + Explain (0.4) + Transfer (0.3). Exponential decay with 14-day half-life per concept.
 
-### Credential Schema Engine (`services/credential_schema.py`)
+### Credential Schema Engine — **Phase B (not built)**
 
-NCEA and NZCE/NZACE are versioned, parallel schemas — not the same thing. Y11 student (Student A) is bound to `ncea_v2024`. Y9 student (Student B) has schema uncertainty flagged explicitly. Four schemas to maintain in parallel: `ncea_v2024`, `ncea_v2028` (transition), `nzce_v2029`, `nzace_v2030`.
+Planned `services/credential_schema.py`. NCEA and NZCE/NZACE are versioned, parallel schemas — not the same thing. Y11 student (Student A) → `ncea_v2024`. Y9 student (Student B) has schema uncertainty flagged explicitly. Four schemas to maintain in parallel: `ncea_v2024`, `ncea_v2028` (transition), `nzce_v2029`, `nzace_v2030`. Note: the 2024 reform already expired standalone L1 Physics (see `docs/09_NZQA_DATA_KIT.md`).
 
-### LLM Routing (`llm/client.py`, `llm/routing.py`)
+### LLM Boundary (`llm/client.py`) — **built**
 
-All LLM calls go through `llm/client.py`. No direct provider SDK imports in business logic. Every call traced through Langfuse. Tracing failure must not block user path (fail open on observability).
+All LLM calls go through `llm/client.py` (the only module allowed to import a provider SDK). `AnthropicClient` for live calls; `StubLLMClient` / `HeuristicLLMClient` for offline tests and demos; `provider.py` chooses based on whether a key is set. *Phase B:* multi-provider routing and Langfuse tracing (fail-open on observability).
 
 ## Code Conventions
 
-- Python: ruff lint, mypy strict, all type hints mandatory
-- Domain models (Pydantic v2) in `models/domain/`. DB models (SQLModel) in `models/db/`. Separate classes + mappers — never dual-purpose
+- Python: ruff lint, mypy strict, all type hints mandatory — enforced by CI (`.github/workflows/ci.yml`)
+- Domain models (Pydantic v2) live in `models/domain/`. *Phase B:* DB models (SQLModel) in `models/db/`, separate classes + mappers (never dual-purpose)
 - Async-first throughout the API. No sync DB drivers
-- Tests co-located: `foo.py` + `test_foo.py`. pytest, not unittest
-- TypeScript: strict mode. No `any`. Use `unknown` + type guards
-- Migrations must be reversible. Down-migrations tested in CI
+- Tests co-located under `tests/`: `foo.py` + `test_foo.py`. pytest, not unittest
+- *Phase B (when the frontend/DB land):* TypeScript strict (no `any`); reversible migrations, down-migrations tested in CI
 
 ## Domain Invariants — Do Not Violate
 
@@ -105,7 +113,9 @@ All LLM calls go through `llm/client.py`. No direct provider SDK imports in busi
 - Do not treat NCEA and NZCE as the same credential schema
 - No `localStorage` or `sessionStorage` in any frontend artifact code paths
 
-## Subagents (`.claude/agents/`)
+## Subagents (planned — `.claude/agents/` not yet created)
+
+These are designs to create when needed (see `docs/05_CLAUDE_CODE_GUIDE.md` for the definitions), not existing agents:
 
 **`curriculum-validator`** — validates extracted curriculum concept YAMLs against authoritative source documents. Read-only. Spawn when concepts have been extracted but not yet verified.
 
@@ -124,6 +134,11 @@ Voice/vision/whiteboard surfaces, mobile app, multi-tenant isolation, Stripe, au
 
 ## When in Doubt
 
-- Architecture decisions: `docs/02_TECHNICAL_ARCHITECTURE.md`
+- Current build status / what's actually built: `docs/07_PROGRESS.md`
+- Strategy & value position: `docs/06_VALUE_VIABILITY_ASSESSMENT.md`
+- Deployment: `docs/08_DEPLOYMENT.md`
 - Locked decisions: `docs/00_PROJECT_OVERVIEW.md` (Decision Log)
 - If it feels like a product decision rather than a code decision — stop and ask
+
+> Note: `docs/01_PRODUCT_STRATEGY.md` and `docs/02_TECHNICAL_ARCHITECTURE.md` are
+> referenced in older docs but were never written. Use `06`/`07` instead.

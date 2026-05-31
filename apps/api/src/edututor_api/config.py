@@ -1,0 +1,32 @@
+"""Configuration for the marking spike.
+
+Phase-A scope: only what the marking pipeline needs. No DB / Redis / NATS here.
+Model IDs follow the project convention (CLAUDE.md): Haiku for classification-style
+work (rubric extraction), Sonnet for reasoning (grade assignment), Opus reserved for
+hard escalations.
+"""
+
+from __future__ import annotations
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Runtime settings. The API key is optional so the stub path and the metrics
+    tests run with no secrets; it is only required when the real Anthropic client
+    is actually invoked."""
+
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="", extra="ignore")
+
+    anthropic_api_key: str | None = None
+
+    # Two-call marking pipeline: cheap extractor, stronger grader.
+    model_extract: str = "claude-haiku-4-5-20251001"
+    model_grade: str = "claude-sonnet-4-6"
+
+    # Deterministic marking: temperature stays at 0.
+    temperature: float = 0.0
+    max_tokens: int = 1024
+
+
+settings = Settings()

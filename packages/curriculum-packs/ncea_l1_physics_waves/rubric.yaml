@@ -1,0 +1,37 @@
+# Marking-schedule criteria for the Wave Behaviour spike.
+# SOURCE STATUS: PLACEHOLDER — reconstruct from the NZQA marking schedule before trusting.
+criteria:
+  - id: wave_speed_calc
+    concept: wave_speed
+    description: Use the wave equation v = f λ correctly, including rearrangement and units.
+    achieved: Substitutes correctly into v = f λ and gives an answer with correct units.
+    merit: Rearranges v = f λ correctly for an unknown and explains the substitution.
+    excellence: Applies v = f λ within a multi-step problem and justifies each step.
+
+  - id: refraction_mechanism
+    concept: refraction
+    description: Explain refraction in terms of change of speed at a boundary.
+    achieved: States that the wave changes speed (and bends) when entering a new medium.
+    merit: Explains that speed changes, frequency stays constant, so wavelength changes.
+    excellence: Links speed/wavelength change to the direction change and applies to a new context.
+
+  - id: reflection_behaviour
+    concept: reflection
+    description: Describe reflection and the law of reflection.
+    achieved: States that the wave bounces back; angle of incidence relates to angle of reflection.
+    merit: Explains angle of incidence equals angle of reflection measured from the normal.
+    excellence: Applies the law of reflection to predict an outcome in an unfamiliar arrangement.
+
+  - id: diffraction_behaviour
+    concept: diffraction
+    description: Describe diffraction and the effect of gap size relative to wavelength.
+    achieved: States that waves spread out when passing through a gap or around an edge.
+    merit: Explains that diffraction is greatest when the gap is similar in size to the wavelength.
+    excellence: Justifies the degree of diffraction for a given gap/wavelength in a new scenario.
+
+  - id: superposition
+    concept: superposition
+    description: Describe superposition / interference of two waves.
+    achieved: States that waves add (constructive) or cancel (destructive) when they overlap.
+    merit: Explains constructive vs destructive interference in terms of crests and troughs aligning.
+    excellence: Applies superposition to explain an interference pattern in an unfamiliar context.

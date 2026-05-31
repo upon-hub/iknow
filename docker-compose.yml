@@ -1,0 +1,23 @@
+# EduTutor AI — Phase A demo stack.
+# One service, zero external infrastructure (no Postgres/Redis/NATS needed).
+# Append-only event store + digests persist in the named volume.
+#
+#   docker compose up --build        # http://localhost:8000
+#   ANTHROPIC_API_KEY=sk-... docker compose up   # live Claude grading
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: edututor-api
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      # Optional: set to enable live Claude grading. Leave empty for offline demo.
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+    volumes:
+      - edututor_data:/app/apps/api/data
+    restart: unless-stopped
+
+volumes:
+  edututor_data:
