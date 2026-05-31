@@ -22,14 +22,16 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
 from edututor_api.curriculum.pack import load_pack
 from edututor_api.llm.provider import build_llm
 from edututor_api.models.domain.mastery import DisplayState, Surface
+from edututor_api.services.digest import render_html, render_text
 from edututor_api.services.mastery_engine import project_concept
+from edututor_api.services.rollup_engine import build_weekly_rollup
 from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.storage.event_store import JsonlEventStore
 
@@ -190,3 +192,28 @@ async def parent_rollup(student_id: str) -> dict[str, Any]:
         "total_sessions": total_sessions,
         "concepts": cards,
     }
+
+
+@app.get("/api/parent/{student_id}/rollup")
+async def parent_weekly_rollup(student_id: str) -> dict[str, Any]:
+    """Phase-2 weekly rollup: multi-concept, clustered, with trajectory. The model is
+    score-free by construction (see models/domain/rollup.py)."""
+    events = await _store.read_all(student_id=student_id)
+    rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
+    return {"headline": rollup.headline(), **rollup.model_dump(mode="json")}
+
+
+@app.get("/api/parent/{student_id}/digest", response_class=PlainTextResponse)
+async def parent_digest_text(student_id: str) -> str:
+    """Preview the Saturday digest (plain text) for this student."""
+    events = await _store.read_all(student_id=student_id)
+    rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
+    return render_text(rollup)
+
+
+@app.get("/api/parent/{student_id}/digest.html", response_class=HTMLResponse)
+async def parent_digest_html(student_id: str) -> str:
+    """Preview the Saturday digest (HTML email body) for this student."""
+    events = await _store.read_all(student_id=student_id)
+    rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
+    return render_html(rollup)

@@ -31,6 +31,7 @@ def _load_yaml(path: Path) -> Any:
 
 class CurriculumPack(BaseModel):
     pack_id: str
+    cluster: str
     band_descriptors: dict[str, str]
     criteria: list[RubricCriterion]
     exemplars: list[Exemplar]
@@ -44,6 +45,11 @@ class CurriculumPack(BaseModel):
         scoped = [e for e in self.exemplars if e.concept == concept]
         return scoped or self.exemplars
 
+    def concept_clusters(self) -> dict[str, str]:
+        """concept_id -> cluster name. Phase-A packs are single-cluster, so every
+        concept maps to the pack's cluster; multi-cluster packs override per concept."""
+        return {c.concept: self.cluster for c in self.criteria}
+
 
 def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
     base = (root or _packs_root()) / pack_id
@@ -54,6 +60,7 @@ def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
 
     return CurriculumPack(
         pack_id=meta["pack_id"],
+        cluster=str(meta.get("cluster", "general")),
         band_descriptors={str(k): str(v) for k, v in meta["band_descriptors"].items()},
         criteria=[RubricCriterion(**c) for c in rubric["criteria"]],
         exemplars=[

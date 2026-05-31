@@ -125,6 +125,24 @@
       <div class="kv"><div class="k">Owned gate</div><div id="kOwned" class="v">—</div></div>
     </div>
 
+    <!-- Phase 2: weekly rollup across all concepts -->
+    <div style="margin-top:18px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <h2 style="margin:0;">Weekly rollup</h2>
+        <span id="readiness" style="margin-left:auto;font-size:12px;color:var(--muted);">readiness 0%</span>
+      </div>
+      <div style="background:#0e1426;border:1px solid var(--line);border-radius:8px;height:8px;margin:8px 0 12px;overflow:hidden;">
+        <div id="readinessBar" style="height:100%;width:0%;background:var(--owned);transition:width .4s;"></div>
+      </div>
+      <div id="headline" class="sub" style="font-size:13px;color:var(--muted);margin-bottom:10px;">—</div>
+      <div id="conceptGrid"></div>
+      <div class="row" style="margin-top:12px;">
+        <button class="ghost" id="digestBtn">📧 Preview Saturday digest</button>
+      </div>
+      <pre id="digestOut" style="display:none;white-space:pre-wrap;background:#0e1426;border:1px solid var(--line);
+           border-radius:9px;padding:12px;font-size:12px;color:var(--muted);margin-top:10px;"></pre>
+    </div>
+
     <div class="lock">
       🔒 Parent view shows <b>categorical state + weekly rollup only</b> — never the raw
       score, never per-question detail. “Owned” needs ≥5 attempts, ≥2 surfaces, ≥7 days,
@@ -162,6 +180,36 @@ function paintParent(parent){
   $("kOwned").textContent = parent.owned ? "✓ Owned" : "Not yet";
 }
 
+const TRAJ = {improving:"▲", steady:"▬", slipping:"▼", new:"✦"};
+
+async function refreshRollup(){
+  const r = await api("/api/parent/student_a/rollup");
+  $("headline").textContent = r.headline;
+  $("readiness").textContent = "readiness "+r.readiness_pct+"%";
+  $("readinessBar").style.width = r.readiness_pct+"%";
+  let html = "";
+  for(const cl of r.clusters){
+    html += `<div style="font-size:11px;color:var(--muted);text-transform:uppercase;
+             letter-spacing:.5px;margin:8px 0 4px;">${cl.cluster} · ${cl.readiness_pct}% owned</div>`;
+    for(const c of cl.concepts){
+      const k = c.display_state.replace(/\s/g,"");
+      html += `<div style="display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px;">
+        <span class="dot d-${k}" style="width:9px;height:9px;"></span>
+        <span style="flex:1;">${TRAJ[c.trajectory]||""} ${c.concept_id}</span>
+        <span style="color:var(--muted);font-size:12px;">${c.display_state}</span></div>`;
+    }
+  }
+  $("conceptGrid").innerHTML = html;
+}
+
+async function showDigest(){
+  const out = $("digestOut");
+  if(out.style.display==="block"){ out.style.display="none"; return; }
+  const text = await fetch("/api/parent/student_a/digest").then(r=>r.text());
+  out.textContent = text;
+  out.style.display = "block";
+}
+
 const doneSet=new Set();
 
 async function start(){
@@ -193,6 +241,7 @@ async function submit(){
 
   doneSet.add(r.phase);
   paintParent(r.mastery.parent);
+  refreshRollup();
 
   if(r.done){
     renderPhasebar(null, doneSet);
@@ -213,6 +262,8 @@ $("start").onclick=start;
 $("submit").onclick=submit;
 $("fillStrong").onclick=()=>$("answer").value=samples.strong||"";
 $("fillWeak").onclick=()=>$("answer").value=samples.weak||"";
+$("digestBtn").onclick=showDigest;
+refreshRollup();
 
 api("/api/health").then(h=>{
   const b=$("badge");

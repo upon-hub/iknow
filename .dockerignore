@@ -1,0 +1,14 @@
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/node_modules/
+**/data/
+.git/
+.github/
+**/.env
+docs/
+*.md
+!apps/api/README.md
