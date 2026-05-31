@@ -11,7 +11,7 @@ services:
       dockerfile: apps/api/Dockerfile
     image: edututor-api
     ports:
-      - "8000:8000"
+      - "${PORT:-8000}:8000"
     environment:
       # Optional: set to enable live Claude grading. Leave empty for offline demo.
       ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
