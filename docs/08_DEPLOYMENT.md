@@ -184,6 +184,44 @@ sudo apt install -y caddy && sudo systemctl reload caddy
 
 ---
 
+## Option G — Fly.io (Sydney; easiest with AU residency)
+
+Fly auto-builds the `Dockerfile`, runs in Sydney (`syd`) for NZ data residency, and
+the repo ships a ready `fly.toml`. **One app only** — FastAPI serves both the API and
+the embedded UI, so there is *no* separate frontend app to create.
+
+**First-time setup (from repo root):**
+```bash
+# install the CLI once: https://fly.io/docs/flyctl/install/
+fly auth login
+fly launch --no-deploy --copy-config --name edututor --region syd
+fly volumes create edututor_data --region syd --size 1     # persists the event store
+fly deploy
+fly open                                                    # https://edututor.fly.dev
+```
+
+Optional live grading: `fly secrets set ANTHROPIC_API_KEY=sk-ant-...`
+
+### Naming gotcha (why you might see extra apps)
+
+Fly app names are **globally unique** and become your URL. If you ran `fly launch`
+before this config existed, you may have leftover apps:
+- **`iknow-<suffix>`** — Fly's default `<dir>-<random>` name (your folder is `iknow`).
+- **`edututor-web` / `edututor-api`** — from the *old* two-tier idea (separate
+  Next.js web + API). **That split no longer exists** — the app is a single service.
+
+You only need **one** app. Keep `edututor` (matches `fly.toml`) and remove the rest:
+```bash
+fly apps list
+fly apps destroy edututor-web      # orphan from the obsolete two-app layout
+fly apps destroy iknow-me2v8q      # auto-named throwaway
+# keep ONE; if you prefer the name 'edututor-api', set app = "edututor-api" in fly.toml
+```
+
+> Redeploy after changes: `fly deploy`. Data on the volume is untouched by deploys.
+
+---
+
 ## Option F — Azure Container Apps (productisation target)
 
 The roadmap's AU-East target. **Not the cheapest** — use it when you productise and
