@@ -1,26 +1,26 @@
 # Fly.io deployment config for EduTutor AI (Phase A).
 #
-# ONE app named 'iknow' (matches the iknow.co.nz domain). FastAPI serves both the
-# JSON API and the embedded demo UI — there is no separate frontend, so you do NOT
-# need an 'edututor-web'/'edututor-api' app. Delete any leftover apps.
+# ONE app named 'iknownz' (the bare 'iknow' was taken on Fly). FastAPI serves both
+# the JSON API and the embedded demo UI — there is no separate frontend, so you do
+# NOT need an 'edututor-web'/'edututor-api' app. Delete any leftover apps.
 #
 # Region: syd (Sydney) for NZ data residency.
 # State: the append-only JSONL event store lives on a persistent volume mounted at
 #        /app/apps/api/data, so mastery history survives deploys and restarts.
 #
 # First-time setup (from repo root):
-#   fly launch --no-deploy --copy-config --name iknow --region syd
+#   fly launch --no-deploy --copy-config --name iknownz --region syd
 #   fly volumes create iknow_data --region syd --size 1     # 1 GB is plenty
 #   fly deploy
 #
 # Live Claude grading (optional; offline heuristic is the default):
 #   fly secrets set ANTHROPIC_API_KEY=sk-ant-...
 #
-# Open it:  fly open       (https://iknow.fly.dev)
-# Custom domain (iknow.co.nz):
+# Open it:  fly open       (https://iknownz.fly.dev)
+# Custom domain (iknow.co.nz still works regardless of the .fly.dev name):
 #   fly certs add iknow.co.nz        # then add the shown A/AAAA + CNAME DNS records
 
-app = "iknow"
+app = "iknownz"
 primary_region = "syd"
 
 [build]

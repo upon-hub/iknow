@@ -194,10 +194,10 @@ the embedded UI, so there is *no* separate frontend app to create.
 ```bash
 # install the CLI once: https://fly.io/docs/flyctl/install/
 fly auth login
-fly launch --no-deploy --copy-config --name iknow --region syd
+fly launch --no-deploy --copy-config --name iknownz --region syd
 fly volumes create iknow_data --region syd --size 1     # persists the event store
 fly deploy
-fly open                                                 # https://iknow.fly.dev
+fly open                                                 # https://iknownz.fly.dev
 ```
 
 Optional live grading: `fly secrets set ANTHROPIC_API_KEY=sk-ant-...`
