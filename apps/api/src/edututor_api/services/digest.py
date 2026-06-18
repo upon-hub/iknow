@@ -19,7 +19,7 @@ _TRAJECTORY_ICON = {
 
 def render_text(rollup: WeeklyRollup) -> str:
     lines = [
-        "EduTutor — Weekly Summary",
+        "iKnow — Weekly Summary",
         f"Week of {rollup.week_start.date().isoformat()}",
         "",
         rollup.headline(),
@@ -84,7 +84,7 @@ def render_html(rollup: WeeklyRollup) -> str:
     return f"""\
 <div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;
             margin:0 auto;color:#1b2440;">
-  <h2 style="margin:0 0 4px;">EduTutor — Weekly Summary</h2>
+  <h2 style="margin:0 0 4px;">iKnow — Weekly Summary</h2>
   <div style="color:#8a96b3;font-size:13px;">Week of {rollup.week_start.date().isoformat()}</div>
   <p style="font-size:16px;font-weight:600;margin:16px 0 8px;">{rollup.headline()}</p>
   <div style="font-size:13px;color:#5a6275;">

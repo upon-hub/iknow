@@ -1,4 +1,4 @@
-# EduTutor API — Phase A demo image.
+# iKnow — AI Edu Tutor — Phase A demo image.
 # Self-contained: serves the API + embedded demo UI on one port, zero external infra.
 #
 # IMPORTANT: build context is the REPO ROOT (so curriculum packs are included):

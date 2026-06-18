@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# EduTutor AI — provision a DigitalOcean droplet in Sydney and auto-deploy.
+# iKnow — AI Edu Tutor — provision a DigitalOcean droplet in Sydney and auto-deploy.
 #
 # Cheapest always-on option with AU/NZ data residency. Creates an Ubuntu 24.04
 # droplet in SYD1, and a cloud-init script makes it clone this repo and run
@@ -61,7 +61,7 @@ say "Droplet up at ${IP}"
 cat <<EOF
 
 ------------------------------------------------------------------
-Droplet '${NAME}' is provisioning EduTutor. First boot installs Docker
+Droplet '${NAME}' is provisioning iKnow. First boot installs Docker
 and builds the image — give it ~3–5 minutes, then:
 
   Open:   http://${IP}:8000

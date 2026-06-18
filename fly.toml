@@ -1,4 +1,4 @@
-# Fly.io deployment config for EduTutor AI (Phase A).
+# Fly.io deployment config for iKnow — AI Edu Tutor (Phase A).
 #
 # ONE app named 'iknownz' (the bare 'iknow' was taken on Fly). FastAPI serves both
 # the JSON API and the embedded demo UI — there is no separate frontend, so you do

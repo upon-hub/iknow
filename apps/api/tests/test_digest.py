@@ -33,7 +33,7 @@ def _ev(concept: str, hurdle: Hurdle, band: GradeBand, days_ago: float = 0.0) ->
 def test_text_digest_has_headline_and_no_score() -> None:
     rollup = _rollup([_ev("wave_speed", Hurdle.SOLVE, GradeBand.MERIT)])
     text = render_text(rollup)
-    assert "EduTutor" in text
+    assert "iKnow" in text
     assert "Weekly" in text
     # No numeric mastery score anywhere in the parent digest.
     assert "0." not in text or "%" in text  # percentages allowed; raw 0.x scores not

@@ -39,7 +39,7 @@ PACK_ID = "ncea_l1_physics_waves"
 DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "demo.html"
 
-app = FastAPI(title="EduTutor AI — Phase A MVP", version="0.1.0")
+app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0")
 
 # Process-wide singletons. Single-household scale (CLAUDE.md Phase A).
 _llm, _model_extract, _model_grade, _is_live = build_llm()

@@ -1,4 +1,4 @@
-# EduTutor API — Phase 1 (zero-infra runnable slice)
+# iKnow — AI Edu Tutor — API (Phase A, zero-infra runnable slice)
 
 A complete, runnable Phase-1 vertical slice with **no infrastructure** — no Docker,
 Postgres, Redis, or NATS. A full tutoring session runs end-to-end and produces a

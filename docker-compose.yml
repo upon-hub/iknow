@@ -1,4 +1,4 @@
-# EduTutor AI — Phase A demo stack.
+# iKnow — AI Edu Tutor — Phase A demo stack.
 # One service, zero external infrastructure (no Postgres/Redis/NATS needed).
 # Append-only event store + digests persist in the named volume.
 #
