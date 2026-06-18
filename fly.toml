@@ -1,24 +1,26 @@
 # Fly.io deployment config for EduTutor AI (Phase A).
 #
-# ONE app. FastAPI serves both the JSON API and the embedded demo UI — there is no
-# separate frontend, so you do NOT need an 'edututor-web' app. Pick a single name
-# (this file uses 'edututor'); delete any leftover apps.
+# ONE app named 'iknow' (matches the iknow.co.nz domain). FastAPI serves both the
+# JSON API and the embedded demo UI — there is no separate frontend, so you do NOT
+# need an 'edututor-web'/'edututor-api' app. Delete any leftover apps.
 #
 # Region: syd (Sydney) for NZ data residency.
 # State: the append-only JSONL event store lives on a persistent volume mounted at
 #        /app/apps/api/data, so mastery history survives deploys and restarts.
 #
 # First-time setup (from repo root):
-#   fly launch --no-deploy --copy-config --name edututor --region syd
-#   fly volumes create edututor_data --region syd --size 1     # 1 GB is plenty
+#   fly launch --no-deploy --copy-config --name iknow --region syd
+#   fly volumes create iknow_data --region syd --size 1     # 1 GB is plenty
 #   fly deploy
 #
 # Live Claude grading (optional; offline heuristic is the default):
 #   fly secrets set ANTHROPIC_API_KEY=sk-ant-...
 #
-# Open it:  fly open       (https://edututor.fly.dev)
+# Open it:  fly open       (https://iknow.fly.dev)
+# Custom domain (iknow.co.nz):
+#   fly certs add iknow.co.nz        # then add the shown A/AAAA + CNAME DNS records
 
-app = "edututor"
+app = "iknow"
 primary_region = "syd"
 
 [build]
@@ -43,7 +45,7 @@ primary_region = "syd"
 
 # Persistent disk for the event store + generated digests.
 [mounts]
-  source = "edututor_data"
+  source = "iknow_data"
   destination = "/app/apps/api/data"
 
 [[vm]]

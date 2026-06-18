@@ -9,15 +9,15 @@ services:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
-    image: edututor-api
+    image: iknow-api
     ports:
       - "${PORT:-8000}:8000"
     environment:
       # Optional: set to enable live Claude grading. Leave empty for offline demo.
       ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
     volumes:
-      - edututor_data:/app/apps/api/data
+      - iknow_data:/app/apps/api/data
     restart: unless-stopped
 
 volumes:
-  edututor_data:
+  iknow_data:

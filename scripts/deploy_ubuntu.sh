@@ -20,7 +20,7 @@ set -euo pipefail
 # ---- config ---------------------------------------------------------------
 REPO_URL="${REPO_URL:-https://github.com/upon-hub/iknow.git}"
 BRANCH="${BRANCH:-claude/project-value-viability-UAqiP}"
-APP_DIR="${APP_DIR:-/opt/edututor}"
+APP_DIR="${APP_DIR:-/opt/iknow}"
 PORT="${PORT:-8000}"
 ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}"
 
@@ -118,7 +118,7 @@ Done. Useful commands (run in $APP_DIR):
   docker compose up -d --build    # redeploy after 'git pull'
 
 The container restarts automatically on reboot (restart: unless-stopped).
-Event data persists in the 'edututor_data' Docker volume across restarts.
+Event data persists in the 'iknow_data' Docker volume across restarts.
 
 To enable live Claude grading later:
   echo 'ANTHROPIC_API_KEY=sk-ant-...' > $APP_DIR/.env

@@ -17,12 +17,12 @@
 set -euo pipefail
 
 # ---- config ---------------------------------------------------------------
-RG="${RG:-rg-edututor}"
+RG="${RG:-rg-iknow}"
 LOCATION="${LOCATION:-australiaeast}"     # Sydney — NZ data residency
-ENV_NAME="${ENV_NAME:-edututor-env}"
-APP_NAME="${APP_NAME:-edututor-api}"
-SHARE_NAME="${SHARE_NAME:-edututordata}"
-STORAGE_MOUNT="${STORAGE_MOUNT:-edututor-storage}"
+ENV_NAME="${ENV_NAME:-iknow-env}"
+APP_NAME="${APP_NAME:-iknow}"
+SHARE_NAME="${SHARE_NAME:-iknowdata}"
+STORAGE_MOUNT="${STORAGE_MOUNT:-iknow-storage}"
 ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}"
 
 say() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
@@ -52,7 +52,7 @@ az containerapp up \
 # ---- persistent storage for the event store -------------------------------
 # Container Apps filesystems are ephemeral; mount Azure Files so events survive
 # revisions. Create a storage account + share and attach it at /app/apps/api/data.
-STORAGE_ACCT="edututor$(echo "$RG" | md5sum | cut -c1-8)"
+STORAGE_ACCT="iknow$(echo "$RG" | md5sum | cut -c1-8)"
 say "Provisioning Azure Files share for the event store (${STORAGE_ACCT}/${SHARE_NAME})"
 az storage account create -g "$RG" -n "$STORAGE_ACCT" -l "$LOCATION" \
   --sku Standard_LRS -o none

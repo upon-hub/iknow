@@ -17,7 +17,7 @@
 set -euo pipefail
 
 # ---- config ---------------------------------------------------------------
-NAME="${NAME:-edututor}"
+NAME="${NAME:-iknow}"
 REGION="${REGION:-syd1}"                 # Sydney — closest to NZ for data residency
 SIZE="${SIZE:-s-1vcpu-1gb}"              # ~US$6/mo. Bump to s-1vcpu-2gb (~US$12) if builds OOM.
 IMAGE="${IMAGE:-ubuntu-24-04-x64}"
@@ -41,8 +41,8 @@ cat > "$CLOUD_INIT" <<EOF
 package_update: true
 packages: [git]
 runcmd:
-  - git clone --branch ${BRANCH} ${REPO_URL} /opt/edututor
-  - ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY}" BRANCH="${BRANCH}" bash /opt/edututor/scripts/deploy_ubuntu.sh
+  - git clone --branch ${BRANCH} ${REPO_URL} /opt/iknow
+  - ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY}" BRANCH="${BRANCH}" bash /opt/iknow/scripts/deploy_ubuntu.sh
 EOF
 
 # ---- create the droplet ---------------------------------------------------
@@ -66,7 +66,7 @@ and builds the image — give it ~3–5 minutes, then:
 
   Open:   http://${IP}:8000
   SSH:    ssh root@${IP}
-  Logs:   ssh root@${IP} 'cd /opt/edututor && docker compose logs -f'
+  Logs:   ssh root@${IP} 'cd /opt/iknow && docker compose logs -f'
 
 For a real domain + automatic HTTPS, see docs/08_DEPLOYMENT.md (Caddy section)
 and point an A record at ${IP}.

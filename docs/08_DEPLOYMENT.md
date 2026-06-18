@@ -60,7 +60,7 @@ docker compose up --build           # -> http://localhost:8000
 ANTHROPIC_API_KEY=sk-ant-... docker compose up --build
 ```
 
-The named volume `edututor_data` persists events/digests across restarts.
+The named volume `iknow_data` persists events/digests across restarts.
 
 > Note: build pulls `python:3.12-slim` and the `uv` image from public registries.
 > (In a network-restricted sandbox this pull can be blocked; on a normal host it
@@ -87,7 +87,7 @@ Open `http://<host-ip>:8000`. Set `ANTHROPIC_API_KEY` in the environment (or an
 
 ### Run it as a service (systemd, survives reboot)
 
-`/etc/systemd/system/edututor.service`:
+`/etc/systemd/system/iknow.service`:
 
 ```ini
 [Unit]
@@ -105,7 +105,7 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now edututor
+sudo systemctl enable --now iknow
 ```
 
 ### Saturday digest (cron)
@@ -180,7 +180,7 @@ tutor.example.com {
 sudo apt install -y caddy && sudo systemctl reload caddy
 ```
 
-**Destroy when done:** `doctl compute droplet delete edututor`
+**Destroy when done:** `doctl compute droplet delete iknow`
 
 ---
 
@@ -194,13 +194,20 @@ the embedded UI, so there is *no* separate frontend app to create.
 ```bash
 # install the CLI once: https://fly.io/docs/flyctl/install/
 fly auth login
-fly launch --no-deploy --copy-config --name edututor --region syd
-fly volumes create edututor_data --region syd --size 1     # persists the event store
+fly launch --no-deploy --copy-config --name iknow --region syd
+fly volumes create iknow_data --region syd --size 1     # persists the event store
 fly deploy
-fly open                                                    # https://edututor.fly.dev
+fly open                                                 # https://iknow.fly.dev
 ```
 
 Optional live grading: `fly secrets set ANTHROPIC_API_KEY=sk-ant-...`
+
+**Custom domain (iknow.co.nz):**
+```bash
+fly certs add iknow.co.nz          # then add the A/AAAA + _acme-challenge records it prints
+fly certs add www.iknow.co.nz      # optional www
+```
+Fly issues a Let's Encrypt cert automatically once DNS resolves.
 
 ### Naming gotcha (why you might see extra apps)
 
@@ -210,15 +217,53 @@ before this config existed, you may have leftover apps:
 - **`edututor-web` / `edututor-api`** — from the *old* two-tier idea (separate
   Next.js web + API). **That split no longer exists** — the app is a single service.
 
-You only need **one** app. Keep `edututor` (matches `fly.toml`) and remove the rest:
+You only need **one** app named **`iknow`** (matches `fly.toml`). Remove the rest:
 ```bash
 fly apps list
 fly apps destroy edututor-web      # orphan from the obsolete two-app layout
-fly apps destroy iknow-me2v8q      # auto-named throwaway
-# keep ONE; if you prefer the name 'edututor-api', set app = "edututor-api" in fly.toml
+fly apps destroy edututor-api      # obsolete name; we standardise on 'iknow'
+fly apps destroy iknow-me2v8q      # Fly's auto-named throwaway
+# keep ONLY 'iknow' (the name in fly.toml, matching iknow.co.nz)
 ```
 
+> If `fly apps destroy iknow` is needed to free the bare name (e.g. it was taken by a
+> throwaway), destroy it first, then `fly launch ... --name iknow` recreates it clean.
+
 > Redeploy after changes: `fly deploy`. Data on the volume is untouched by deploys.
+
+---
+
+## Cleaning up leftover / abandoned cloud resources
+
+If you tried more than one platform, tear down what you're not using so it stops
+costing money. Run these from your own machine (authenticated CLIs).
+
+**DigitalOcean** — list everything, then delete the droplet and any orphaned volume:
+```bash
+doctl compute droplet list                  # find the droplet (likely named 'iknow' or 'edututor')
+doctl compute droplet delete <name-or-id>
+
+doctl compute volume list                   # orphaned block volumes still bill even with no droplet
+doctl compute volume delete <volume-id>
+
+# if you reserved a floating IP or created a project, also:
+doctl compute reserved-ip list && doctl compute reserved-ip delete <ip>
+```
+
+**Fly.io** — keep only `iknow`:
+```bash
+fly apps list
+fly apps destroy edututor-web edututor-api iknow-me2v8q   # any name that isn't 'iknow'
+fly volumes list -a iknow                                 # confirm one volume remains
+```
+
+**Azure** — one command removes the whole resource group:
+```bash
+az group delete -n rg-iknow --yes
+```
+
+> Rule of thumb: a deleted droplet/app does **not** always delete its attached volume
+> or reserved IP — check those lists explicitly or they keep billing.
 
 ---
 
@@ -233,18 +278,18 @@ need residency/compliance/scale, not for two students. Scripted:
 ANTHROPIC_API_KEY=sk-ant-... ./scripts/deploy_azure.sh
 ```
 
-What it does: registers providers, creates `rg-edututor` in `australiaeast`, runs
+What it does: registers providers, creates `rg-iknow` in `australiaeast`, runs
 `az containerapp up` (builds the Dockerfile in the cloud, pushes to ACR, deploys with
 external ingress on port 8000), provisions an **Azure Files share mounted at
 `/app/apps/api/data`** so the event store survives revisions, and wires
 `ANTHROPIC_API_KEY` as a secret if provided. Prints the HTTPS FQDN.
 
 > The volume mount is the one step that may need a confirm in the Portal (Container
-> App → Volumes → add the `edututor-storage` Azure Files mount at
+> App → Volumes → add the `iknow-storage` Azure Files mount at
 > `/app/apps/api/data`) depending on CLI version. At Phase B, swapping the JSONL store
 > for managed Postgres is a drop-in — the event-store interface is already async.
 
-**Tear down everything:** `az group delete -n rg-edututor --yes`
+**Tear down everything:** `az group delete -n rg-iknow --yes`
 
 ---
 
@@ -264,7 +309,7 @@ the weekly rollup + digest preview should populate.
 
 ```bash
 git pull
-docker compose up --build -d          # or: systemctl restart edututor
+docker compose up --build -d          # or: systemctl restart iknow
 ```
 
 The event store volume is untouched by redeploys, so history is preserved.
