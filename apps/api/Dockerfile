@@ -2,8 +2,8 @@
 # Self-contained: serves the API + embedded demo UI on one port, zero external infra.
 #
 # IMPORTANT: build context is the REPO ROOT (so curriculum packs are included):
-#   docker build -f apps/api/Dockerfile -t edututor-api .
-#   docker run -p 8000:8000 -v edututor_data:/app/apps/api/data edututor-api
+#   docker build -f apps/api/Dockerfile -t iknow-api .
+#   docker run -p 8000:8000 -v iknow_data:/app/apps/api/data iknow-api
 # Or just: docker compose up   (see docker-compose.yml at repo root)
 FROM python:3.12-slim
 
