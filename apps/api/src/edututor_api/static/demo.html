@@ -13,19 +13,27 @@
   * { box-sizing:border-box; }
   body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
          background:var(--bg); color:var(--ink); }
-  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex;
-           align-items:center; gap:14px; }
+  header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex;
+           align-items:center; gap:14px; flex-wrap:wrap; }
   header h1 { font-size:18px; margin:0; font-weight:650; letter-spacing:.2px; }
   header .tag { font-size:12px; color:var(--muted); }
-  .badge { margin-left:auto; font-size:12px; padding:4px 10px; border-radius:999px;
+  .badge { font-size:12px; padding:4px 10px; border-radius:999px;
            border:1px solid var(--line); color:var(--muted); }
   .badge.live { color:var(--owned); border-color:var(--owned); }
-  .wrap { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:18px 24px;
-          max-width:1180px; margin:0 auto; }
+  /* mode switcher */
+  .modes { margin-left:auto; display:flex; gap:6px; background:#0e1426; padding:4px;
+           border-radius:11px; border:1px solid var(--line); }
+  .mode { font:inherit; font-size:13px; font-weight:600; border:0; border-radius:8px;
+          padding:7px 16px; cursor:pointer; background:transparent; color:var(--muted); }
+  .mode.active { background:var(--accent); color:#fff; }
+  .mode.active.parent { background:var(--owned); color:#06281c; }
+  .view { max-width:760px; margin:0 auto; padding:22px 24px; }
+  .view.hidden { display:none; }
   .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px;
-           padding:18px; }
+           padding:18px; margin-bottom:16px; }
   .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.6px;
               color:var(--muted); margin:0 0 14px; }
+  .viewintro { font-size:13px; color:var(--muted); margin:0 0 14px; }
   .phasebar { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
   .pill { font-size:11px; padding:4px 9px; border-radius:999px; border:1px solid var(--line);
           color:var(--muted); }
@@ -34,7 +42,7 @@
   .q { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
        padding:14px; margin-bottom:12px; }
   .q .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
-  textarea { width:100%; min-height:84px; resize:vertical; background:#0e1426; color:var(--ink);
+  textarea { width:100%; min-height:96px; resize:vertical; background:#0e1426; color:var(--ink);
              border:1px solid var(--line); border-radius:10px; padding:11px; font:inherit; }
   .row { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
   button { font:inherit; border:0; border-radius:9px; padding:9px 15px; cursor:pointer;
@@ -51,13 +59,12 @@
   .g-E{background:rgba(62,207,142,.18);color:var(--owned);}
   .turn .meta{font-size:12px;color:var(--muted);}
   .note { font-size:12px; color:var(--muted); margin-top:14px; line-height:1.6; }
-  /* parent panel */
+  /* parent view */
   .state { display:flex; align-items:center; gap:12px; padding:14px; border-radius:11px;
            background:var(--panel2); border:1px solid var(--line); margin-bottom:12px; }
   .dot { width:12px; height:12px; border-radius:50%; flex:0 0 auto; }
   .d-Owned{background:var(--owned);} .d-Consolidating{background:var(--consol);}
   .d-AtRisk{background:var(--risk);} .d-Untouched{background:#475069;}
-  .state .name{font-weight:650;text-transform:capitalize;}
   .state .sub{font-size:12px;color:var(--muted);}
   .bigstate{font-size:22px;font-weight:700;margin:2px 0 0;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
@@ -66,60 +73,38 @@
   .kv .v{font-size:18px;font-weight:650;margin-top:2px;}
   .lock{font-size:11px;color:var(--muted);margin-top:12px;padding:9px;border:1px dashed var(--line);
         border-radius:9px;}
-  .hidden{display:none;}
 </style>
 </head>
 <body>
 <header>
   <h1><span style="color:var(--accent);">i</span>Know&nbsp;<span style="font-weight:400;color:var(--muted);">— AI Edu Tutor</span></h1>
-  <span class="tag">Phase A · NCEA L1 Physics · Wave Behaviour</span>
+  <span class="tag">NCEA L1 · Wave Behaviour</span>
+  <div class="modes">
+    <button class="mode active" id="modeStudent">👩‍🎓 Student</button>
+    <button class="mode parent" id="modeParent">👨‍👩‍👧 Parent</button>
+  </div>
   <span id="badge" class="badge">checking…</span>
 </header>
 
-<div class="wrap">
-  <!-- HOW IT WORKS — plain-English intro so the screen explains itself -->
-  <section class="panel" style="grid-column:1 / -1;">
-    <h2 style="margin-bottom:8px;">How iKnow works</h2>
-    <p style="margin:0 0 10px;color:var(--ink);font-size:14px;">
-      iKnow is <b>not a chatbot</b>. It makes a student practise a topic properly, checks
-      they <i>truly</i> understand it, and quietly tells the parent whether it's working —
-      without nagging or checking homework. Two people, two views:
-    </p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);">
-      <div style="flex:1;min-width:240px;border-left:3px solid var(--accent);padding-left:10px;">
-        <b style="color:var(--ink);">⬅ Left — the student (your kid)</b><br>
-        Answers questions and gets coached through 3 steps: <b>Solve → Explain → Transfer</b>.
-        On their own laptop in real life.
-      </div>
-      <div style="flex:1;min-width:240px;border-left:3px solid var(--owned);padding-left:10px;">
-        <b style="color:var(--ink);">Right — the parent (you) ➡</b><br>
-        Sees only a <b>colour</b> (Owned / Consolidating / At Risk), never the score or the
-        answers. On your phone, once a week.
-      </div>
-    </div>
-    <p style="margin:10px 0 0;color:var(--muted);font-size:12.5px;">
-      👉 <b>Try it:</b> on the left, click <b>Start session → Fill strong → Submit</b> a few
-      times, and watch the parent side on the right light up. (Here both are on one screen so
-      you can see the whole loop; in real use they're on two separate devices.)
-    </p>
-  </section>
-
-  <!-- STUDENT -->
+<!-- ============ STUDENT VIEW ============ -->
+<main class="view" id="studentView">
   <section class="panel">
-    <h2>Student Session <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">— the kid does the work here</span></h2>
+    <h2>Your practice session</h2>
+    <p class="viewintro">
+      Answer each question in your own words. iKnow coaches you through three steps —
+      <b>Solve → Explain → Transfer</b> — and never just hands you the answer.
+    </p>
     <div id="phasebar" class="phasebar"></div>
 
-    <div id="active">
-      <div class="q">
-        <div class="label" id="phaseLabel">—</div>
-        <div id="question" style="margin-top:6px;">Press “Start session”.</div>
-      </div>
-      <textarea id="answer" placeholder="Type the student's answer…"></textarea>
-      <div class="row">
-        <button id="submit" disabled>Submit answer</button>
-        <button class="ghost" id="fillStrong" disabled>Fill strong</button>
-        <button class="ghost" id="fillWeak" disabled>Fill weak</button>
-      </div>
+    <div class="q">
+      <div class="label" id="phaseLabel">Ready when you are</div>
+      <div id="question" style="margin-top:6px;">Press “Start session” to begin.</div>
+    </div>
+    <textarea id="answer" placeholder="Type your answer here…"></textarea>
+    <div class="row">
+      <button id="submit" disabled>Submit answer</button>
+      <button class="ghost" id="fillStrong" disabled>Try a strong example</button>
+      <button class="ghost" id="fillWeak" disabled>Try a weak example</button>
     </div>
 
     <div class="feed" id="feed"></div>
@@ -128,14 +113,20 @@
       <button id="start">Start session</button>
     </div>
     <div class="note">
-      The mastery <b>score is never shown to the student</b> — only the parent panel
-      sees state, and only as a category. Three hurdles per concept: Solve · Explain · Transfer.
+      Your grade is just feedback to learn from — the overall score isn't shown to you, on
+      purpose, so you focus on understanding rather than chasing a number.
     </div>
   </section>
+</main>
 
-  <!-- PARENT -->
+<!-- ============ PARENT VIEW ============ -->
+<main class="view hidden" id="parentView">
   <section class="panel">
-    <h2>Parent Dashboard <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">— you just watch the progress</span></h2>
+    <h2>Progress at a glance</h2>
+    <p class="viewintro">
+      A weekly read on how your child is tracking — no per-question detail, no nagging
+      required. Green is good; amber is consolidating; red is a chance to step in early.
+    </p>
 
     <div class="state">
       <span id="bigdot" class="dot d-Untouched"></span>
@@ -147,45 +138,59 @@
 
     <div class="grid2">
       <div class="kv"><div class="k">Attempts</div><div id="kAttempts" class="v">0</div></div>
-      <div class="kv"><div class="k">Surfaces seen</div><div id="kSurfaces" class="v">0</div></div>
+      <div class="kv"><div class="k">Ways practised</div><div id="kSurfaces" class="v">0</div></div>
       <div class="kv"><div class="k">Days tracked</div><div id="kDays" class="v">0</div></div>
-      <div class="kv"><div class="k">Owned gate</div><div id="kOwned" class="v">—</div></div>
-    </div>
-
-    <!-- Phase 2: weekly rollup across all concepts -->
-    <div style="margin-top:18px;">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <h2 style="margin:0;">Weekly rollup</h2>
-        <span id="readiness" style="margin-left:auto;font-size:12px;color:var(--muted);">readiness 0%</span>
-      </div>
-      <div style="background:#0e1426;border:1px solid var(--line);border-radius:8px;height:8px;margin:8px 0 12px;overflow:hidden;">
-        <div id="readinessBar" style="height:100%;width:0%;background:var(--owned);transition:width .4s;"></div>
-      </div>
-      <div id="headline" class="sub" style="font-size:13px;color:var(--muted);margin-bottom:10px;">—</div>
-      <div id="conceptGrid"></div>
-      <div class="row" style="margin-top:12px;">
-        <button class="ghost" id="digestBtn">📧 Preview Saturday digest</button>
-      </div>
-      <pre id="digestOut" style="display:none;white-space:pre-wrap;background:#0e1426;border:1px solid var(--line);
-           border-radius:9px;padding:12px;font-size:12px;color:var(--muted);margin-top:10px;"></pre>
-    </div>
-
-    <div class="lock">
-      🔒 Parent view shows <b>categorical state + weekly rollup only</b> — never the raw
-      score, never per-question detail. “Owned” needs ≥5 attempts, ≥2 surfaces, ≥7 days,
-      and a passed spaced retest. This is the accountability layer — the part a chatbot can't give you.
+      <div class="kv"><div class="k">Fully owned?</div><div id="kOwned" class="v">—</div></div>
     </div>
   </section>
-</div>
+
+  <section class="panel">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <h2 style="margin:0;">This week</h2>
+      <span id="readiness" style="margin-left:auto;font-size:12px;color:var(--muted);">readiness 0%</span>
+    </div>
+    <div style="background:#0e1426;border:1px solid var(--line);border-radius:8px;height:8px;margin:10px 0 12px;overflow:hidden;">
+      <div id="readinessBar" style="height:100%;width:0%;background:var(--owned);transition:width .4s;"></div>
+    </div>
+    <div id="headline" style="font-size:13px;color:var(--muted);margin-bottom:10px;">—</div>
+    <div id="conceptGrid"></div>
+    <div class="row" style="margin-top:12px;">
+      <button class="ghost" id="digestBtn">📧 Preview the weekly email</button>
+    </div>
+    <pre id="digestOut" style="display:none;white-space:pre-wrap;background:#0e1426;border:1px solid var(--line);
+         border-radius:9px;padding:12px;font-size:12px;color:var(--muted);margin-top:10px;"></pre>
+    <div class="lock">
+      🔒 You see categorical state + a weekly rollup only — never the raw score, never your
+      child's individual answers. “Owned” needs ≥5 attempts, ≥2 ways practised, ≥7 days, and a
+      passed spaced retest. This accountability layer is the part a plain chatbot can't give you.
+    </div>
+  </section>
+</main>
 
 <script>
 const PHASES = [
   ["anchor","Solve"],["standard_practice","Explain"],["transfer_challenge","Transfer"]
 ];
 let sid=null, phase=null, samples={};
-
 const $=id=>document.getElementById(id);
 const api=(p,o)=>fetch(p,{headers:{'Content-Type':'application/json'},...o}).then(r=>r.json());
+
+/* ---- mode switcher: Student <-> Parent on the same page ---- */
+function showStudent(){
+  $("studentView").classList.remove("hidden");
+  $("parentView").classList.add("hidden");
+  $("modeStudent").classList.add("active");
+  $("modeParent").classList.remove("active");
+}
+function showParent(){
+  $("parentView").classList.remove("hidden");
+  $("studentView").classList.add("hidden");
+  $("modeParent").classList.add("active");
+  $("modeStudent").classList.remove("active");
+  refreshRollup();                 // always show the latest when the parent looks
+}
+$("modeStudent").onclick=showStudent;
+$("modeParent").onclick=showParent;
 
 function renderPhasebar(activePhase, doneSet){
   $("phasebar").innerHTML = PHASES.map(([key,label])=>{
@@ -198,13 +203,12 @@ function renderPhasebar(activePhase, doneSet){
 
 function paintParent(parent){
   const stateName = parent.display_state || "Untouched";
-  const key = stateName.replace(/\s/g,"");
   $("bigstate").textContent = stateName;
-  $("bigdot").className = "dot d-"+key;
+  $("bigdot").className = "dot d-"+stateName.replace(/\s/g,"");
   $("kAttempts").textContent = parent.attempts ?? 0;
   $("kSurfaces").textContent = parent.distinct_surfaces ?? 0;
   $("kDays").textContent = (parent.days_since_first_seen ?? 0);
-  $("kOwned").textContent = parent.owned ? "✓ Owned" : "Not yet";
+  $("kOwned").textContent = parent.owned ? "✓ Yes" : "Not yet";
 }
 
 const TRAJ = {improving:"▲", steady:"▬", slipping:"▼", new:"✦"};
@@ -232,8 +236,7 @@ async function refreshRollup(){
 async function showDigest(){
   const out = $("digestOut");
   if(out.style.display==="block"){ out.style.display="none"; return; }
-  const text = await fetch("/api/parent/student_a/digest").then(r=>r.text());
-  out.textContent = text;
+  out.textContent = await fetch("/api/parent/student_a/digest").then(r=>r.text());
   out.style.display = "block";
 }
 
@@ -249,11 +252,10 @@ async function start(){
   $("answer").value="";
   renderPhasebar(phase, doneSet);
   ["submit","fillStrong","fillWeak"].forEach(i=>$(i).disabled=false);
-  $("active").classList.remove("hidden");
   $("start").textContent="Restart session";
 }
 
-function labelFor(ph){ const f=PHASES.find(p=>p[0]===ph); return f?`${f[1]} hurdle`:ph; }
+function labelFor(ph){ const f=PHASES.find(p=>p[0]===ph); return f?`${f[1]} — your turn`:ph; }
 
 async function submit(){
   const ans=$("answer").value.trim();
@@ -267,13 +269,12 @@ async function submit(){
      <div class="meta">${r.reasoning||""}</div></div></div>`);
 
   doneSet.add(r.phase);
-  paintParent(r.mastery.parent);
-  refreshRollup();
+  paintParent(r.mastery.parent);      // keep the parent view current behind the scenes
 
   if(r.done){
     renderPhasebar(null, doneSet);
-    $("phaseLabel").textContent="Session complete";
-    $("question").textContent="All three hurdles done. Start another session to build toward “Owned”.";
+    $("phaseLabel").textContent="Session complete 🎉";
+    $("question").textContent="Nice work — all three steps done. Start another session to build toward “Owned”.";
     $("answer").value="";
   } else {
     phase=r.next_phase; samples=r.sample_answers;
