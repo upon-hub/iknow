@@ -231,6 +231,23 @@ fly apps destroy iknow-me2v8q      # Fly's auto-named throwaway
 
 > Redeploy after changes: `fly deploy`. Data on the volume is untouched by deploys.
 
+### Hands-off auto-deploy (CI/CD)
+
+`.github/workflows/deploy.yml` redeploys to Fly **on every push to `main`, after CI
+passes** — so once it's set up you never run `fly deploy` by hand again.
+
+One-time setup:
+```bash
+fly tokens create deploy -x 999999h        # prints a token
+```
+Then add it as a repo secret: **GitHub → Settings → Secrets and variables → Actions
+→ New repository secret**, name `FLY_API_TOKEN`, paste the token.
+
+That's it. Future `git push` to main → CI (ruff/mypy/pytest) → `flyctl deploy` →
+live. The volume (and its data) is untouched by deploys. Until the secret exists the
+deploy step skips cleanly with a warning (CI itself is unaffected). You can also
+trigger it manually from the **Actions** tab (“Run workflow”).
+
 ---
 
 ## Cleaning up leftover / abandoned cloud resources
