@@ -77,9 +77,36 @@
 </header>
 
 <div class="wrap">
+  <!-- HOW IT WORKS — plain-English intro so the screen explains itself -->
+  <section class="panel" style="grid-column:1 / -1;">
+    <h2 style="margin-bottom:8px;">How iKnow works</h2>
+    <p style="margin:0 0 10px;color:var(--ink);font-size:14px;">
+      iKnow is <b>not a chatbot</b>. It makes a student practise a topic properly, checks
+      they <i>truly</i> understand it, and quietly tells the parent whether it's working —
+      without nagging or checking homework. Two people, two views:
+    </p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);">
+      <div style="flex:1;min-width:240px;border-left:3px solid var(--accent);padding-left:10px;">
+        <b style="color:var(--ink);">⬅ Left — the student (your kid)</b><br>
+        Answers questions and gets coached through 3 steps: <b>Solve → Explain → Transfer</b>.
+        On their own laptop in real life.
+      </div>
+      <div style="flex:1;min-width:240px;border-left:3px solid var(--owned);padding-left:10px;">
+        <b style="color:var(--ink);">Right — the parent (you) ➡</b><br>
+        Sees only a <b>colour</b> (Owned / Consolidating / At Risk), never the score or the
+        answers. On your phone, once a week.
+      </div>
+    </div>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:12.5px;">
+      👉 <b>Try it:</b> on the left, click <b>Start session → Fill strong → Submit</b> a few
+      times, and watch the parent side on the right light up. (Here both are on one screen so
+      you can see the whole loop; in real use they're on two separate devices.)
+    </p>
+  </section>
+
   <!-- STUDENT -->
   <section class="panel">
-    <h2>Student Session</h2>
+    <h2>Student Session <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">— the kid does the work here</span></h2>
     <div id="phasebar" class="phasebar"></div>
 
     <div id="active">
@@ -108,7 +135,7 @@
 
   <!-- PARENT -->
   <section class="panel">
-    <h2>Parent Dashboard <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">— weekly rollup view</span></h2>
+    <h2>Parent Dashboard <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">— you just watch the progress</span></h2>
 
     <div class="state">
       <span id="bigdot" class="dot d-Untouched"></span>
