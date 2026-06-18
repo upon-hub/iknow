@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# EduTutor AI — deploy to Azure Container Apps in australiaeast (Sydney).
+# iKnow — AI Edu Tutor — deploy to Azure Container Apps in australiaeast (Sydney).
 #
 # This is the PRODUCTISATION target (roadmap Week 14), not the cheapest option.
 # Use it when you need AU data residency at scale; for 1–2 students a DigitalOcean

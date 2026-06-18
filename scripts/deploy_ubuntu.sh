@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# EduTutor AI — one-shot deploy for an Ubuntu box (e.g. a Hyper-V VM on Windows).
+# iKnow — AI Edu Tutor — one-shot deploy for an Ubuntu box (e.g. a Hyper-V VM on Windows).
 #
 # Idempotent: safe to re-run. Installs Docker if missing, builds the image, and
 # brings the app up as a restart-on-boot service on port 8000. Zero external infra.
@@ -98,7 +98,7 @@ done
 
 IP="$(hostname -I | awk '{print $1}')"
 if [[ "$ok" -eq 1 ]]; then
-  say "EduTutor is UP"
+  say "iKnow is UP"
   echo "   Local:   http://localhost:${PORT}"
   echo "   On LAN:  http://${IP}:${PORT}   (reach this from your Windows host)"
   curl -fsS "http://localhost:${PORT}/api/health"; echo

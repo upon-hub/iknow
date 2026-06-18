@@ -1,7 +1,7 @@
 [project]
 name = "edututor-api"
 version = "0.1.0"
-description = "EduTutor AI backend — Phase A"
+description = "iKnow — AI Edu Tutor backend (Phase A)"
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.7",
