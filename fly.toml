@@ -26,6 +26,11 @@ primary_region = "syd"
 [build]
   dockerfile = "apps/api/Dockerfile"
 
+# Runs once before each new version goes live — applies DB migrations to Postgres.
+# No-op if DATABASE_URL still points at SQLite (no Postgres attached yet).
+[deploy]
+  release_command = "alembic upgrade head"
+
 [env]
   PORT = "8000"
 

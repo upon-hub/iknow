@@ -23,6 +23,9 @@ RUN uv sync --frozen --no-install-project --no-dev
 
 # App source + curriculum packs (loader resolves ../../packages/curriculum-packs).
 COPY apps/api/src ./src
+# Alembic migrations (run via the Fly release_command before each deploy).
+COPY apps/api/alembic.ini ./alembic.ini
+COPY apps/api/alembic ./alembic
 COPY packages /app/packages
 RUN uv sync --frozen --no-dev
 

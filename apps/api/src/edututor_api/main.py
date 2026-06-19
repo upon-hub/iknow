@@ -18,6 +18,7 @@ Endpoints:
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -26,7 +27,10 @@ from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
+from edututor_api.auth.routes import router as auth_router
+from edututor_api.config import settings
 from edututor_api.curriculum.pack import load_pack
+from edututor_api.db import create_all
 from edututor_api.llm.provider import build_llm
 from edututor_api.models.domain.mastery import DisplayState, Surface
 from edututor_api.services.digest import render_html, render_text
@@ -39,7 +43,19 @@ PACK_ID = "ncea_l1_physics_waves"
 DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "demo.html"
 
-app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0")
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):  # type: ignore[no-untyped-def]
+    # For SQLite dev/CI, ensure tables exist. Production (Postgres) is migrated by
+    # Alembic before the app starts, but create_all is idempotent and safe.
+    if settings.normalized_database_url.startswith("sqlite"):
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        await create_all()
+    yield
+
+
+app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0", lifespan=_lifespan)
+app.include_router(auth_router)
 
 # Process-wide singletons. Single-household scale (CLAUDE.md Phase A).
 _llm, _model_extract, _model_grade, _is_live = build_llm()

@@ -28,5 +28,30 @@ class Settings(BaseSettings):
     temperature: float = 0.0
     max_tokens: int = 1024
 
+    # Database. Production sets DATABASE_URL to a Postgres async DSN
+    # (postgresql+asyncpg://...). When unset we fall back to a local SQLite file so
+    # dev and CI run with no DB server. Fly injects DATABASE_URL automatically when a
+    # Postgres app is attached.
+    database_url: str = "sqlite+aiosqlite:///data/iknow.db"
+
+    # Secret used to sign session cookies. MUST be overridden in production
+    # (set SESSION_SECRET in Fly secrets). The default is only for local dev.
+    session_secret: str = "dev-only-insecure-change-me"
+
+    # Mark session cookies 'secure' (HTTPS-only). True in production; False for local
+    # http dev and tests. Set COOKIE_SECURE=true in Fly secrets.
+    cookie_secure: bool = False
+
+    @property
+    def normalized_database_url(self) -> str:
+        """Accept a plain 'postgresql://' DSN (what Fly/most hosts provide) and
+        upgrade it to the async driver SQLModel needs."""
+        url = self.database_url
+        if url.startswith("postgresql://"):
+            return url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        if url.startswith("postgres://"):
+            return url.replace("postgres://", "postgresql+asyncpg://", 1)
+        return url
+
 
 settings = Settings()
