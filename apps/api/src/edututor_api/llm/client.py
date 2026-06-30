@@ -4,8 +4,9 @@ This is the ONLY module permitted to import a provider SDK (CLAUDE.md invariant:
 "No direct provider SDK imports in business logic"). Business logic depends on the
 ``LLMClient`` Protocol, not on Anthropic.
 
-Two implementations:
-- ``AnthropicClient``  — real calls (lazy SDK import; needs an API key).
+Three implementations:
+- ``AnthropicClient``  — real calls to Anthropic (lazy SDK import; needs an API key).
+- ``OpenAIClient``     — real calls to OpenAI (lazy SDK import; needs an API key).
 - ``StubLLMClient``    — deterministic, offline; lets the pipeline + metrics be
   tested with no network and no secret.
 """
@@ -74,6 +75,35 @@ class AnthropicClient:
             messages=[{"role": "user", "content": prompt}],
         )
         text = "".join(block.text for block in resp.content if block.type == "text")
+        return parse_json_object(text)
+
+
+class OpenAIClient:
+    """Real OpenAI client. SDK imported lazily so the stub path needs no install.
+
+    Implements the same ``LLMClient`` Protocol as ``AnthropicClient``; the marking
+    pipeline is unaware of which provider answered. System + prompt are mapped to
+    OpenAI's chat messages format (system role, then user role).
+    """
+
+    def __init__(self, api_key: str, *, temperature: float = 0.0, max_tokens: int = 1024) -> None:
+        from openai import AsyncOpenAI  # lazy: keep SDK out of import graph
+
+        self._client = AsyncOpenAI(api_key=api_key)
+        self._temperature = temperature
+        self._max_tokens = max_tokens
+
+    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
+        resp = await self._client.chat.completions.create(
+            model=model,
+            max_tokens=self._max_tokens,
+            temperature=self._temperature,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+        )
+        text = resp.choices[0].message.content or ""
         return parse_json_object(text)
 
 

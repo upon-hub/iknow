@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="", extra="ignore")
 
     anthropic_api_key: str | None = None
+    openai_api_key: str | None = None
+
+    # Explicit provider selection. When None, the factory infers from which API key
+    # is set (OpenAI preferred, then Anthropic, else offline heuristic).
+    llm_provider: str | None = None
 
     # Two-call marking pipeline: cheap extractor, stronger grader.
     model_extract: str = "claude-haiku-4-5-20251001"
