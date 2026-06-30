@@ -1,0 +1,121 @@
+gold_set:
+  - id: i01
+    concept: units
+    question: State the SI base units for force.
+    student_answer: "The newton, N, which equals kg·m·s⁻²."
+    expected_band: "3"
+    source: placeholder
+
+  - id: i02
+    concept: units
+    question: State the SI base units for force.
+    student_answer: "Force is measured in newtons."
+    expected_band: "2"
+    source: placeholder
+
+  - id: i03
+    concept: units
+    question: >-
+      Check whether v = √(2gh) is dimensionally homogeneous (v speed, g acceleration, h distance).
+    student_answer: >-
+      Left side: m·s⁻¹. Right side: g is m·s⁻², h is m, so gh is m²·s⁻² and √(gh)
+      is m·s⁻¹. The 2 is dimensionless. Both sides match (m·s⁻¹), so it is
+      dimensionally homogeneous. Necessary but not sufficient for correctness.
+    expected_band: "7"
+    source: placeholder
+
+  - id: i04
+    concept: uncertainty
+    question: >-
+      Length = 4.0 cm ± 0.1 cm, time = 2.0 s ± 0.2 s. Speed = distance/time.
+      Find the speed and its percentage uncertainty.
+    student_answer: >-
+      Speed = 4.0/2.0 = 2.0 cm/s. Fractional uncertainties: 0.1/4.0 = 0.025 and
+      0.2/2.0 = 0.10. For division, add: 0.125 = 12.5%. Absolute = 2.0 × 0.125 =
+      0.25. So v = 2.0 ± 0.3 cm/s.
+    expected_band: "4"
+    source: placeholder
+
+  - id: i05
+    concept: uncertainty
+    question: >-
+      Length = 4.0 cm ± 0.1 cm, time = 2.0 s ± 0.2 s. Speed = distance/time. Find the speed.
+    student_answer: "Speed is 4 over 2 so 2. The uncertainty is small."
+    expected_band: "2"
+    source: placeholder
+
+  - id: i06
+    concept: uncertainty
+    question: >-
+      Length = 4.0 cm ± 0.1 cm, time = 2.0 s ± 0.2 s. Speed = distance/time.
+      Find the speed and its percentage uncertainty.
+    student_answer: >-
+      v = 2.0 cm/s. Fractional uncertainties: 0.025 and 0.10; sum 0.125. Percentage
+      uncertainty 12.5%. v = 2.0 ± 0.25 cm/s. Since the uncertainty begins with 2,
+      we quote one significant figure in it: v = 2.0 ± 0.3 cm/s. The leading digit of
+      the value matches the decimal place of the uncertainty, per IB convention.
+    expected_band: "6"
+    source: placeholder
+
+  - id: i07
+    concept: vectors
+    question: >-
+      A force of 6 N acts due east and 8 N acts due north. Find the magnitude and
+      direction of the resultant.
+    student_answer: >-
+      Magnitude = √(6² + 8²) = √100 = 10 N. Direction: θ = arctan(8/6) = 53° north
+      of east.
+    expected_band: "5"
+    source: placeholder
+
+  - id: i08
+    concept: vectors
+    question: >-
+      A force of 6 N acts due east and 8 N acts due north. Find the magnitude and
+      direction of the resultant.
+    student_answer: "The forces add up to 6 + 8 = 14 N."
+    expected_band: "1"
+    source: placeholder
+
+  - id: i09
+    concept: uncertainty
+    question: Explain the difference between precision and accuracy.
+    student_answer: >-
+      Precision is how close repeated measurements are to each other. Accuracy is how
+      close a measurement is to the true value. You can be precise but not accurate
+      if there is a systematic error.
+    expected_band: "3"
+    source: placeholder
+
+  - id: i10
+    concept: uncertainty
+    question: >-
+      An experiment gives readings consistently 0.5 cm above the true value. Classify
+      the error and explain its effect on precision and accuracy.
+    student_answer: >-
+      A consistent offset is a systematic error. It reduces accuracy (readings are not
+      close to the true value) but does not affect precision (the spread of readings
+      is unchanged). To fix it, calibrate the instrument against a known standard.
+    expected_band: "6"
+    source: placeholder
+
+  - id: i11
+    concept: units
+    question: "Verify the units of kinetic energy, KE = ½mv²."
+    student_answer: >-
+      m is in kg, v is in m·s⁻¹, so v² is m²·s⁻². Then ½mv² has units kg·m²·s⁻²,
+      which is the joule (J). Correct.
+    expected_band: "5"
+    source: placeholder
+
+  - id: i12
+    concept: vectors
+    question: >-
+      Three forces act on a point: 3 N east, 4 N north, and 12 N west. Find the
+      resultant magnitude and direction.
+    student_answer: >-
+      Take east as +x and north as +y. Fx = 3 - 12 = -9 N, Fy = 4 N. Magnitude =
+      √(81 + 16) = √97 ≈ 9.85 N. Direction: θ = arctan(4/9) = 24° north of west
+      (since Fx is negative and Fy positive, the resultant is in the second quadrant).
+    expected_band: "7"
+    source: placeholder

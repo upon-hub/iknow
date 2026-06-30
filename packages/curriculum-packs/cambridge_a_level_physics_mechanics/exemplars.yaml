@@ -1,0 +1,55 @@
+# Calibration exemplars — anchor answers at each band (A*-E scale).
+# SOURCE STATUS: PLACEHOLDER — replace with Cambridge examiner-report exemplars.
+exemplars:
+  - id: ex_kinematics_C
+    concept: kinematics
+    band: C
+    question: A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Find its acceleration and the distance travelled.
+    answer: >-
+      a = (v - u) / t = (25 - 5) / 4.0 = 5.0 m/s². Using s = ut + ½at² =
+      5(4) + ½(5)(16) = 20 + 40 = 60 m. The car travels 60 m.
+
+  - id: ex_kinematics_A_star
+    concept: kinematics
+    band: A*
+    question: >-
+      A projectile is launched at 20 m/s at 30° above the horizontal from ground
+      level. Find the maximum height and the range (take g = 9.81 m/s²).
+    answer: >-
+      Horizontal and vertical components: u_x = 20cos30° = 17.3 m/s,
+      u_y = 20sin30° = 10.0 m/s. At max height v_y = 0, so v_y² = u_y² - 2gs
+      gives s = u_y²/(2g) = 100/19.62 = 5.09 m. Time of flight: t_up = u_y/g =
+      10.0/9.81 = 1.02 s, total flight = 2.04 s. Range = u_x · t = 17.3 × 2.04 =
+      35.3 m. Checks: 30° < 45° so range < max range; units and sig figs correct.
+
+  - id: ex_newton_D
+    concept: newtons_laws
+    band: D
+    question: A 2 kg block is pulled by a 10 N horizontal force on a frictionless surface. Find its acceleration.
+    answer: F = ma so a = F/m = 10/2 = 5. The acceleration is 5.
+
+  - id: ex_newton_B
+    concept: newtons_laws
+    band: B
+    question: >-
+      A 3 kg block on a 30° frictionless incline is released from rest. Find its
+      acceleration down the slope (g = 9.81 m/s²).
+    answer: >-
+      The component of weight parallel to the slope is mg sinθ. By Newton's second
+      law along the slope: a = g sinθ = 9.81 × sin30° = 9.81 × 0.5 = 4.91 m/s²
+      down the incline. The normal component (mg cosθ) is balanced by the contact
+      force so it does not affect motion along the slope.
+
+  - id: ex_momentum_E
+    concept: momentum
+    band: E
+    question: A 2 kg cart moving at 3 m/s collides with a stationary 1 kg cart. They stick together. Find the final velocity.
+    answer: The carts join together and move at some speed after.
+
+  - id: ex_work_energy_C
+    concept: work_energy
+    band: C
+    question: A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m (g = 9.81 m/s²).
+    answer: >-
+      Loss of GPE = gain of KE: mgh = ½mv². So v = √(2gh) = √(2 × 9.81 × 2.0) =
+      √39.2 = 6.26 m/s. Mass cancels, confirming free-fall speed is independent of mass.

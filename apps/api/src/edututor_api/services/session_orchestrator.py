@@ -18,7 +18,6 @@ from enum import StrEnum
 
 from edututor_api.curriculum.pack import CurriculumPack
 from edututor_api.llm.client import LLMClient
-from edututor_api.models.domain.marking import GradeBand
 from edututor_api.models.domain.mastery import (
     AttemptEvent,
     ConceptMastery,
@@ -57,7 +56,8 @@ _PHASE_ORDER: list[Phase] = [
 @dataclass
 class TurnResult:
     phase: Phase
-    band: GradeBand | None
+    band: int | None
+    band_code: str | None
     reasoning: str
     next_phase: Phase
 
@@ -99,6 +99,8 @@ class Session:
             llm=self.llm,
             model_extract=self.model_extract,
             model_grade=self.model_grade,
+            band_def=self.pack.band_definition,
+            schema_name=self.pack.credential_schema,
         )
 
         await self.store.append(
@@ -107,6 +109,7 @@ class Session:
                 concept_id=self.concept_id,
                 hurdle=hurdle,
                 band=result.band,
+                schema_name=self.pack.credential_schema,
                 surface=self.surface,
                 session_id=self.session_id,
                 timestamp=datetime.now(UTC),
@@ -115,6 +118,7 @@ class Session:
         return TurnResult(
             phase=current,
             band=result.band,
+            band_code=self.pack.band_definition.code_of(result.band),
             reasoning=result.reasoning,
             next_phase=self._advance(),
         )

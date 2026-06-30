@@ -7,7 +7,9 @@ Two LLM calls, deliberately separated (BUILD_ROADMAP Phase 1 risk mitigation:
   2. assign_grade_band        — exemplar-anchored band assignment (reasoning, Sonnet).
 
 This module is business logic: it depends on the ``LLMClient`` Protocol only, never
-on a provider SDK.
+on a provider SDK. Marking prompts are parameterised by the credential schema name
+(NCEA, Cambridge A-Level, IB) and the band definition, so the same pipeline works
+for any curriculum pack.
 """
 
 from __future__ import annotations
@@ -19,25 +21,31 @@ from edututor_api.models.domain.marking import (
     CriterionEvidence,
     CriterionStatus,
     Exemplar,
-    GradeBand,
+    GradeBandDefinition,
     MarkingResult,
     RubricCriterion,
     RubricExtraction,
 )
 
-_EXTRACT_SYSTEM = (
-    "You are a meticulous NCEA marker's assistant. You do not assign a grade. You only "
-    "report, criterion by criterion, what evidence the student's answer contains, strictly "
-    "against the marking schedule. Be conservative: if the answer does not clearly show "
-    "something, mark it not_met. Output JSON only."
-)
 
-_GRADE_SYSTEM = (
-    "You are an experienced NCEA examiner. Assign exactly one holistic grade band "
-    "(N, A, M, or E) using the official band descriptors and the worked exemplars as "
-    "calibration anchors. The exemplars define the standard; judge the student against them, "
-    "not against your own expectations. Output JSON only."
-)
+def _extract_system(schema_name: str) -> str:
+    return (
+        f"You are a meticulous {schema_name} marker's assistant. You do not assign a grade. "
+        "You only report, criterion by criterion, what evidence the student's answer contains, "
+        "strictly against the marking schedule. Be conservative: if the answer does not clearly "
+        "show something, mark it not_met. Output JSON only."
+    )
+
+
+def _grade_system(schema_name: str, band_def: GradeBandDefinition) -> str:
+    codes = band_def.codes()
+    codes_str = ", ".join(codes)
+    return (
+        f"You are an experienced {schema_name} examiner. Assign exactly one holistic grade band "
+        f"({codes_str}) using the official band descriptors and the worked exemplars as "
+        "calibration anchors. The exemplars define the standard; judge the student against them, "
+        "not against your own expectations. Output JSON only."
+    )
 
 
 def _criteria_block(criteria: list[RubricCriterion]) -> str:
@@ -51,10 +59,11 @@ def _criteria_block(criteria: list[RubricCriterion]) -> str:
     return "\n".join(lines)
 
 
-def _exemplar_block(exemplars: list[Exemplar]) -> str:
+def _exemplar_block(exemplars: list[Exemplar], band_def: GradeBandDefinition) -> str:
     ordered = sorted(exemplars, key=lambda e: e.band)
     return "\n\n".join(
-        f"[{e.band.code} — {e.band.name}] Q: {e.question}\nExemplar answer: {e.answer}"
+        f"[{band_def.code_of(e.band)} — {band_def.name_of(e.band)}] Q: {e.question}\n"
+        f"Exemplar answer: {e.answer}"
         for e in ordered
     )
 
@@ -66,6 +75,7 @@ async def extract_rubric_evidence(
     criteria: list[RubricCriterion],
     llm: LLMClient,
     model: str,
+    schema_name: str = "ncea_v2024",
 ) -> RubricExtraction:
     prompt = (
         f"QUESTION:\n{question}\n\n"
@@ -75,7 +85,7 @@ async def extract_rubric_evidence(
         '"status": "not_met"|"partial"|"met", "justification": str}]}. '
         "Include every criterion_id exactly once."
     )
-    raw = await llm.complete_json(system=_EXTRACT_SYSTEM, prompt=prompt, model=model)
+    raw = await llm.complete_json(system=_extract_system(schema_name), prompt=prompt, model=model)
     status_map = {"not_met": 0, "partial": 1, "met": 2}
     evidence = [
         CriterionEvidence(
@@ -96,6 +106,8 @@ async def assign_grade_band(
     exemplars: list[Exemplar],
     llm: LLMClient,
     model: str,
+    band_def: GradeBandDefinition,
+    schema_name: str = "ncea_v2024",
 ) -> MarkingResult:
     descriptors = "\n".join(f"{k}: {v}" for k, v in band_descriptors.items())
     evidence_json = json.dumps(
@@ -109,17 +121,19 @@ async def assign_grade_band(
         ],
         indent=2,
     )
+    codes = band_def.codes()
+    codes_quoted = " | ".join(f'"{c}"' for c in codes)
     prompt = (
         f"QUESTION:\n{question}\n\n"
         f"BAND DESCRIPTORS:\n{descriptors}\n\n"
-        f"CALIBRATION EXEMPLARS:\n{_exemplar_block(exemplars)}\n\n"
+        f"CALIBRATION EXEMPLARS:\n{_exemplar_block(exemplars, band_def)}\n\n"
         f"EXTRACTED EVIDENCE FOR THIS ANSWER:\n{evidence_json}\n\n"
-        'Return JSON: {"band": "N"|"A"|"M"|"E", "reasoning": str, '
+        f'Return JSON: {{"band": {codes_quoted}, "reasoning": str, '
         '"confidence": number between 0 and 1}.'
     )
-    raw = await llm.complete_json(system=_GRADE_SYSTEM, prompt=prompt, model=model)
+    raw = await llm.complete_json(system=_grade_system(schema_name, band_def), prompt=prompt, model=model)
     return MarkingResult(
-        band=GradeBand.from_str(str(raw["band"])),
+        band=band_def.from_str(str(raw["band"])),
         reasoning=str(raw.get("reasoning", "")),
         confidence=float(raw.get("confidence", 0.0)),
     )
@@ -135,6 +149,8 @@ async def mark_answer(
     llm: LLMClient,
     model_extract: str,
     model_grade: str,
+    band_def: GradeBandDefinition,
+    schema_name: str = "ncea_v2024",
 ) -> MarkingResult:
     """Full pipeline: extract evidence, then assign a band anchored on exemplars."""
     extraction = await extract_rubric_evidence(
@@ -143,6 +159,7 @@ async def mark_answer(
         criteria=criteria,
         llm=llm,
         model=model_extract,
+        schema_name=schema_name,
     )
     return await assign_grade_band(
         question=question,
@@ -151,4 +168,6 @@ async def mark_answer(
         exemplars=exemplars,
         llm=llm,
         model=model_grade,
+        band_def=band_def,
+        schema_name=schema_name,
     )

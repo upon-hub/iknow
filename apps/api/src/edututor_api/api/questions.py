@@ -1,7 +1,10 @@
-"""Demo question bank: one prompt per graded phase, for the Waves concept.
+"""Demo question bank — legacy fallback for packs without questions.yaml.
 
 Phase A scope is a single concept cluster; this is just enough to drive a full
-session in the demo. Real packs will carry their own question pools.
+session in the demo. Real packs now carry their own question pools in
+``questions.yaml`` (see ``CurriculumPack.questions``). These module-level dicts are
+used only as a fallback when a pack does not define its own questions, so the
+hardcoded Waves demo still works.
 """
 
 from __future__ import annotations

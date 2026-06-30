@@ -1,20 +1,30 @@
 """Curriculum pack loader.
 
 Packs are data, not code (CLAUDE.md): versioned YAML under
-``packages/curriculum-packs/<pack_id>/``. For the marking spike a pack needs four
-files: pack.yaml (metadata + band descriptors), rubric.yaml (criteria),
-exemplars.yaml (calibration anchors), gold_set.yaml (human-graded eval items).
+``packages/curriculum-packs/<pack_id>/``. A pack needs five files:
+pack.yaml (metadata + band descriptors + credential schema), rubric.yaml
+(criteria), exemplars.yaml (calibration anchors), gold_set.yaml
+(human-graded eval items), questions.yaml (phase questions + sample answers).
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from edututor_api.models.domain.marking import Exemplar, GoldItem, GradeBand, RubricCriterion
+from edututor_api.models.domain.marking import (
+    CREDENTIAL_SCHEMAS,
+    Exemplar,
+    GoldItem,
+    GradeBandDefinition,
+    RubricCriterion,
+)
+
+if TYPE_CHECKING:
+    from edututor_api.services.session_orchestrator import Phase
 
 
 def _packs_root() -> Path:
@@ -29,13 +39,64 @@ def _load_yaml(path: Path) -> Any:
         return yaml.safe_load(fh)
 
 
+def _load_yaml_optional(path: Path) -> Any:
+    """Return parsed YAML or None if the file does not exist (optional files)."""
+    if not path.exists():
+        return None
+    with path.open("r", encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+class PackQuestion(BaseModel):
+    """One graded-phase question with optional sample answers (strong/weak)."""
+
+    question: str
+    sample_answers: dict[str, str] = Field(default_factory=dict)
+
+
+class PackQuestions(BaseModel):
+    """Phase-keyed questions for a pack, loaded from questions.yaml."""
+
+    anchor: PackQuestion | None = None
+    standard_practice: PackQuestion | None = None
+    transfer_challenge: PackQuestion | None = None
+
+    def for_phase(self, phase: Phase) -> PackQuestion | None:
+        # Use the phase's string value as the key to avoid a runtime import of
+        # Phase (which would create a circular import with session_orchestrator).
+        return {
+            "anchor": self.anchor,
+            "standard_practice": self.standard_practice,
+            "transfer_challenge": self.transfer_challenge,
+        }.get(str(phase))
+
+    def question_for_phase(self, phase: Phase) -> str | None:
+        pq = self.for_phase(phase)
+        return pq.question if pq else None
+
+    def samples_for_phase(self, phase: Phase) -> dict[str, str]:
+        pq = self.for_phase(phase)
+        return pq.sample_answers if pq else {}
+
+
 class CurriculumPack(BaseModel):
+    """A loaded curriculum pack: metadata + marking data + questions."""
+
     pack_id: str
+    credential_schema: str
+    band_definition: GradeBandDefinition
     cluster: str
+    subject: str = "general"
+    level: int | str = 0
     band_descriptors: dict[str, str]
     criteria: list[RubricCriterion]
     exemplars: list[Exemplar]
     gold_set: list[GoldItem]
+    questions: PackQuestions = Field(default_factory=PackQuestions)
+    title: str = ""
+    description: str = ""
+    source: str = ""
+    last_updated: str = ""
 
     def criteria_for(self, concept: str) -> list[RubricCriterion]:
         scoped = [c for c in self.criteria if c.concept == concept]
@@ -50,6 +111,46 @@ class CurriculumPack(BaseModel):
         concept maps to the pack's cluster; multi-cluster packs override per concept."""
         return {c.concept: self.cluster for c in self.criteria}
 
+    def question_for_phase(self, phase: Phase) -> str | None:
+        return self.questions.question_for_phase(phase)
+
+    def samples_for_phase(self, phase: Phase) -> dict[str, str]:
+        return self.questions.samples_for_phase(phase)
+
+
+def _resolve_band_definition(meta: dict[str, Any]) -> GradeBandDefinition:
+    """Resolve the GradeBandDefinition from pack.yaml.
+
+    If ``credential_schema`` matches a built-in schema name in CREDENTIAL_SCHEMAS,
+    use that. Otherwise, if the pack defines a custom ``bands`` list inline,
+    build a definition from it. Falls back to NCEA.
+    """
+    schema_name = str(meta.get("credential_schema", "ncea_v2024"))
+    if schema_name in CREDENTIAL_SCHEMAS:
+        return CREDENTIAL_SCHEMAS[schema_name]
+    # Allow packs to define custom bands inline.
+    if "bands" in meta:
+        from edututor_api.models.domain.marking import BandEntry
+
+        bands = [BandEntry(**b) for b in meta["bands"]]
+        return GradeBandDefinition(schema_name=schema_name, bands=bands)
+    # Unknown schema name -> default to NCEA but keep the declared name.
+    fallback = CREDENTIAL_SCHEMAS["ncea_v2024"].model_copy(update={"schema_name": schema_name})
+    return fallback
+
+
+def _load_questions(base: Path) -> PackQuestions:
+    """Load questions.yaml if present; otherwise return empty PackQuestions."""
+    raw = _load_yaml_optional(base / "questions.yaml")
+    if not raw:
+        return PackQuestions()
+    phases = raw.get("phases", raw)
+    return PackQuestions(
+        anchor=PackQuestion(**phases["anchor"]) if phases.get("anchor") else None,
+        standard_practice=PackQuestion(**phases["standard_practice"]) if phases.get("standard_practice") else None,
+        transfer_challenge=PackQuestion(**phases["transfer_challenge"]) if phases.get("transfer_challenge") else None,
+    )
+
 
 def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
     base = (root or _packs_root()) / pack_id
@@ -57,17 +158,24 @@ def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
     rubric = _load_yaml(base / "rubric.yaml")
     exemplars = _load_yaml(base / "exemplars.yaml")
     gold = _load_yaml(base / "gold_set.yaml")
+    questions = _load_questions(base)
+
+    band_def = _resolve_band_definition(meta)
 
     return CurriculumPack(
         pack_id=meta["pack_id"],
+        credential_schema=str(meta.get("credential_schema", "ncea_v2024")),
+        band_definition=band_def,
         cluster=str(meta.get("cluster", "general")),
+        subject=str(meta.get("subject", "general")),
+        level=meta.get("level", 0),
         band_descriptors={str(k): str(v) for k, v in meta["band_descriptors"].items()},
         criteria=[RubricCriterion(**c) for c in rubric["criteria"]],
         exemplars=[
             Exemplar(
                 id=e["id"],
                 concept=e["concept"],
-                band=GradeBand.from_str(str(e["band"])),
+                band=band_def.from_str(str(e["band"])),
                 question=e["question"],
                 answer=e["answer"],
             )
@@ -79,10 +187,86 @@ def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
                 concept=g["concept"],
                 question=g["question"],
                 student_answer=g["student_answer"],
-                expected_band=GradeBand.from_str(str(g["expected_band"])),
+                expected_band=band_def.from_str(str(g["expected_band"])),
                 source=g.get("source", "placeholder"),
                 notes=g.get("notes", ""),
             )
             for g in gold["gold_set"]
         ],
+        questions=questions,
+        title=str(meta.get("title", "")),
+        description=str(meta.get("description", "")),
+        source=str(meta.get("source", "")),
+        last_updated=str(meta.get("last_updated", "")),
     )
+
+
+# ---------------------------------------------------------------------------
+# Pack registry — loads all packs under packages/curriculum-packs/ at startup.
+# ---------------------------------------------------------------------------
+class PackRegistry:
+    """In-memory catalogue of all loaded curriculum packs."""
+
+    def __init__(self, *, root: Path | None = None) -> None:
+        self._root = root or _packs_root()
+        self._packs: dict[str, CurriculumPack] = {}
+        self._load_all()
+
+    def _load_all(self) -> None:
+        if not self._root.exists():
+            return
+        for entry in sorted(self._root.iterdir()):
+            if entry.is_dir() and (entry / "pack.yaml").exists():
+                try:
+                    pack = load_pack(entry.name, root=self._root)
+                    self._packs[pack.pack_id] = pack
+                except Exception:
+                    # A broken pack should not prevent the app from starting.
+                    # Log-and-skip; the catalogue endpoint simply omits it.
+                    pass
+
+    def reload(self) -> None:
+        self._packs.clear()
+        self._load_all()
+
+    def get(self, pack_id: str) -> CurriculumPack | None:
+        return self._packs.get(pack_id)
+
+    def require(self, pack_id: str) -> CurriculumPack:
+        pack = self._packs.get(pack_id)
+        if pack is None:
+            raise KeyError(f"Unknown pack_id: {pack_id!r}")
+        return pack
+
+    def list_ids(self) -> list[str]:
+        return sorted(self._packs.keys())
+
+    def all(self) -> list[CurriculumPack]:
+        return [self._packs[k] for k in self.list_ids()]
+
+    def catalogue(self) -> list[dict[str, Any]]:
+        """Lightweight catalogue for the /api/packs endpoint."""
+        out: list[dict[str, Any]] = []
+        for pack in self.all():
+            out.append(
+                {
+                    "pack_id": pack.pack_id,
+                    "title": pack.title or pack.pack_id,
+                    "description": pack.description,
+                    "subject": pack.subject,
+                    "level": pack.level,
+                    "cluster": pack.cluster,
+                    "credential_schema": pack.credential_schema,
+                    "bands": pack.band_definition.codes(),
+                    "num_criteria": len(pack.criteria),
+                    "num_exemplars": len(pack.exemplars),
+                    "num_gold_items": len(pack.gold_set),
+                    "source": pack.source,
+                    "last_updated": pack.last_updated,
+                }
+            )
+        return out
+
+
+def load_registry(*, root: Path | None = None) -> PackRegistry:
+    return PackRegistry(root=root)

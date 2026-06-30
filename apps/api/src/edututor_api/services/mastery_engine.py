@@ -5,19 +5,24 @@ the parent-facing display state. Pure and deterministic (same events + same `now
 same result), which is what makes the mastery-engine-debugger's replay possible.
 
 Scoring model:
-  * Per hurdle, take the most recent attempt's band -> competence in [0,1],
+  * Per hurdle, take the most recent attempt's band (ordinal) -> competence in [0,1],
     then apply exponential decay (14-day half-life) on the age of that attempt.
   * mastery = sum(weight[h] * decayed_score[h]) over the three hurdles.
   * "Owned" gate (all must hold): score >= 0.85 AND attempts >= 5 AND
     distinct surfaces >= 2 AND >= 7 days since first seen AND passed spaced retest.
+
+Band ordinals are interpreted per credential schema: NCEA uses a fixed map
+(0->0.0, 1->0.55, 2->0.8, 3->1.0); other schemas normalise linearly
+(ordinal / (num_bands - 1)).
 """
 
 from __future__ import annotations
 
 from datetime import UTC, datetime
 
+from edututor_api.models.domain.marking import CREDENTIAL_SCHEMAS, GradeBandDefinition
 from edututor_api.models.domain.mastery import (
-    BAND_SCORE,
+    DEFAULT_BAND_SCORE,
     DECAY_HALF_LIFE_DAYS,
     HURDLE_WEIGHTS,
     AttemptEvent,
@@ -32,7 +37,24 @@ OWNED_MIN_SURFACES = 2
 OWNED_MIN_DAYS = 7.0
 CONSOLIDATING_MIN_SCORE = 0.5
 RETEST_MIN_GAP_DAYS = 7.0
-RETEST_MIN_COMPETENCE = 0.8  # Merit-level; a retest must still earn at least this
+RETEST_MIN_COMPETENCE = 0.8  # ~Merit-level; a retest must still earn at least this
+
+
+def _competence(band: int, schema: GradeBandDefinition) -> float:
+    """Map a band ordinal to a [0,1] competence score for the given schema.
+
+    NCEA uses the fixed DEFAULT_BAND_SCORE (so existing behaviour is preserved
+    exactly). Other schemas normalise linearly: ordinal / (num_bands - 1)."""
+    if schema.schema_name == "ncea_v2024" and band in DEFAULT_BAND_SCORE:
+        return DEFAULT_BAND_SCORE[band]
+    max_ord = schema.max_ordinal
+    if max_ord <= 0:
+        return 1.0 if band >= 1 else 0.0
+    return band / max_ord
+
+
+def _schema_for(name: str) -> GradeBandDefinition:
+    return CREDENTIAL_SCHEMAS.get(name) or CREDENTIAL_SCHEMAS["ncea_v2024"]
 
 
 def _decay(score: float, age_days: float) -> float:
@@ -41,10 +63,11 @@ def _decay(score: float, age_days: float) -> float:
 
 def _passed_spaced_retest(events: list[AttemptEvent], first_seen: datetime) -> bool:
     """A retest counts if it happened >= 7 days after first exposure and earned at
-    least Merit — i.e. the student still has it after a gap, not just in the moment."""
+    least ~Merit — i.e. the student still has it after a gap, not just in the moment."""
     for e in events:
         gap = (e.timestamp - first_seen).total_seconds() / 86400.0
-        if gap >= RETEST_MIN_GAP_DAYS and BAND_SCORE[e.band] >= RETEST_MIN_COMPETENCE:
+        schema = _schema_for(e.schema_name)
+        if gap >= RETEST_MIN_GAP_DAYS and _competence(e.band, schema) >= RETEST_MIN_COMPETENCE:
             return True
     return False
 
@@ -84,7 +107,8 @@ def project_concept(
             hurdle_scores[hurdle] = 0.0
             continue
         age = (now - attempt.timestamp).total_seconds() / 86400.0
-        decayed = _decay(BAND_SCORE[attempt.band], age)
+        schema = _schema_for(attempt.schema_name)
+        decayed = _decay(_competence(attempt.band, schema), age)
         hurdle_scores[hurdle] = decayed
         score += weight * decayed
 

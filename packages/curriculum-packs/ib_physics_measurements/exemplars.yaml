@@ -1,0 +1,59 @@
+exemplars:
+  - id: ex_units_3
+    concept: units
+    band: "3"
+    question: State the SI base units for force and explain why the newton is a derived unit.
+    answer: "Force is measured in newtons (N). It is derived because N = kg·m·s⁻², made from the base units kilogram, metre, and second."
+
+  - id: ex_units_7
+    concept: units
+    band: "7"
+    question: >-
+      Check whether the equation v = √(2gh) is dimensionally homogeneous, where v is
+      speed, g is acceleration, and h is distance.
+    answer: >-
+      Units of left side: v has units m·s⁻¹. Units of right side: √(2gh). g has units
+      m·s⁻², h has units m, so gh has units m²·s⁻² and √(gh) has units m·s⁻¹. The
+      factor 2 is dimensionless. Both sides have units m·s⁻¹, so the equation is
+      dimensionally homogeneous. This is a necessary but not sufficient condition for
+      physical correctness — the dimensionless constant could still be wrong.
+
+  - id: ex_uncertainty_4
+    concept: uncertainty
+    band: "4"
+    question: >-
+      A student measures a length as 4.0 cm ± 0.1 cm and a time as 2.0 s ± 0.2 s.
+      Speed = distance/time. Find the speed and its percentage uncertainty.
+    answer: >-
+      Speed = 4.0/2.0 = 2.0 cm/s. Fractional uncertainties: length 0.1/4.0 = 0.025,
+      time 0.2/2.0 = 0.10. For division, add fractional uncertainties: total = 0.025
+      + 0.10 = 0.125 = 12.5%. Absolute uncertainty = 2.0 × 0.125 = 0.25 cm/s.
+      Result: v = 2.0 ± 0.3 cm/s (to 1 sig fig in the uncertainty).
+
+  - id: ex_uncertainty_2
+    concept: uncertainty
+    band: "2"
+    question: >-
+      A student measures a length as 4.0 cm ± 0.1 cm and a time as 2.0 s ± 0.2 s.
+      Speed = distance/time. Find the speed.
+    answer: "Speed is 4 divided by 2 which is 2. The uncertainty is small I think."
+
+  - id: ex_vectors_5
+    concept: vectors
+    band: "5"
+    question: >-
+      A force of 6 N acts due east and a force of 8 N acts due north. Find the
+      magnitude and direction of the resultant.
+    answer: >-
+      Components: Fx = 6 N, Fy = 8 N. Magnitude = √(6² + 8²) = √(36 + 64) = √100 =
+      10 N. Direction: tan θ = Fy/Fx = 8/6 = 1.33, so θ = arctan(1.33) = 53° north
+      of east. Resultant is 10 N at 53° above the horizontal (eastward).
+
+  - id: ex_precision_3
+    concept: uncertainty
+    band: "3"
+    question: Explain the difference between precision and accuracy.
+    answer: >-
+      Precision is how close repeated measurements are to each other (small spread).
+      Accuracy is how close a measurement is to the true value. A measurement can be
+      precise but not accurate if there is a systematic error.

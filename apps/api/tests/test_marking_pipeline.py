@@ -2,8 +2,10 @@
 
 Verifies: two-call sequencing (extract -> grade), correct model routing, JSON
 parsing robustness, and that information flows from the extract call through to the
-grade call (the grader sees extracted evidence, never the raw answer — a deliberate
-separation, so the test routes a signal through the evidence to prove the data path).
+grade call (the extract call sees the raw answer) and stamps the expected band into
+the evidence justification; the grade stub reads that band back out of the prompt
+(the grade call sees the evidence). End-to-end this proves the extract->grade data
+path carries information, yields perfect agreement, and flags placeholder data.
 """
 
 from __future__ import annotations
@@ -14,12 +16,16 @@ from typing import Any
 
 from edututor_api.curriculum.pack import load_pack
 from edututor_api.llm.client import StubLLMClient, parse_json_object
-from edututor_api.models.domain.marking import GradeBand
+from edututor_api.models.domain.marking import CREDENTIAL_SCHEMAS
 from edututor_api.services.marking import mark_answer
 from edututor_api.services.marking_eval import run_eval
 
 EXTRACT_MODEL = "stub-extract"
 GRADE_MODEL = "stub-grade"
+
+# NCEA ordinals.
+N, A, M, E = 0, 1, 2, 3
+NCEA = CREDENTIAL_SCHEMAS["ncea_v2024"]
 
 
 def _extract_handler(_system: str, _prompt: str) -> dict[str, Any]:
@@ -53,9 +59,11 @@ def test_mark_answer_routes_two_models_in_order() -> None:
             llm=stub,
             model_extract=EXTRACT_MODEL,
             model_grade=GRADE_MODEL,
+            band_def=NCEA,
+            schema_name="ncea_v2024",
         )
     )
-    assert result.band is GradeBand.MERIT
+    assert result.band == M  # "M" -> ordinal 2
     assert [model for model, _, _ in stub.calls] == [EXTRACT_MODEL, GRADE_MODEL]
 
 
@@ -66,7 +74,10 @@ def test_run_eval_against_real_pack_flows_evidence_to_grade() -> None:
     (the grade call sees the evidence). End-to-end this proves the extract->grade data
     path carries information, yields perfect agreement, and flags placeholder data."""
     pack = load_pack("ncea_l1_physics_waves")
-    band_by_answer = {g.student_answer: g.expected_band.code for g in pack.gold_set}
+    band_by_answer = {
+        g.student_answer: pack.band_definition.code_of(g.expected_band)
+        for g in pack.gold_set
+    }
     assert len(band_by_answer) == len(pack.gold_set), "gold answers must be unique for this test"
 
     def extract_handler(_system: str, prompt: str) -> dict[str, Any]:
@@ -99,3 +110,32 @@ def test_run_eval_against_real_pack_flows_evidence_to_grade() -> None:
     assert report.quadratic_weighted_kappa == 1.0
     assert report.placeholder_warning is True  # gold set is placeholder data
     assert len(graded) == len(pack.gold_set)
+
+
+def test_cambridge_pack_loads_and_bands_resolve() -> None:
+    """The Cambridge A-Level pack should load and its band definition should
+    resolve A*-E codes to ordinals 0-5 (and back)."""
+    pack = load_pack("cambridge_a_level_physics_mechanics")
+    assert pack.credential_schema == "cambridge_v2024"
+    bd = pack.band_definition
+    assert bd.codes() == ["E", "D", "C", "B", "A", "A*"]
+    assert bd.from_str("A*") == 5
+    assert bd.from_str("E") == 0
+    assert bd.code_of(3) == "B"
+    # Gold items should have ordinals in range.
+    for g in pack.gold_set:
+        assert 0 <= g.expected_band <= 5
+
+
+def test_ib_pack_loads_and_bands_resolve() -> None:
+    """The IB pack should load and its band definition should resolve 1-7 codes
+    to ordinals 0-6 (and back)."""
+    pack = load_pack("ib_physics_measurements")
+    assert pack.credential_schema == "ib_v2024"
+    bd = pack.band_definition
+    assert bd.codes() == ["1", "2", "3", "4", "5", "6", "7"]
+    assert bd.from_str("7") == 6
+    assert bd.from_str("1") == 0
+    assert bd.code_of(4) == "5"
+    for g in pack.gold_set:
+        assert 0 <= g.expected_band <= 6

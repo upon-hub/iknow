@@ -1,0 +1,116 @@
+# Gold set — human-graded answers used to measure marking reliability.
+# Cambridge A-Level scale: A*, A, B, C, D, E.
+#
+# SOURCE STATUS: PLACEHOLDER. Every `expected_band` here is the author's best guess,
+# NOT an authoritative Cambridge grading. The eval will FLAG this until you:
+#   1. Replace these with real student answers + Cambridge examiner gradings, and
+#   2. Set `source: verified` on each item.
+gold_set:
+  - id: c01
+    concept: kinematics
+    question: A car accelerates uniformly from rest to 30 m/s in 6.0 s. Find its acceleration.
+    student_answer: "a = (v - u)/t = 30/6.0 = 5.0 m/s²."
+    expected_band: C
+    source: placeholder
+
+  - id: c02
+    concept: kinematics
+    question: A car accelerates uniformly from rest to 30 m/s in 6.0 s. Find its acceleration.
+    student_answer: "It goes faster, maybe 5 or so."
+    expected_band: E
+    source: placeholder
+
+  - id: c03
+    concept: kinematics
+    question: A car accelerates uniformly from rest to 30 m/s in 6.0 s. Find the distance travelled.
+    student_answer: >-
+      s = ut + ½at² = 0 + ½(5.0)(6.0)² = ½ × 5 × 36 = 90 m. Cross-check with
+      v² = u² + 2as: 900 = 0 + 2(5)s -> s = 90 m. Consistent.
+    expected_band: A
+    source: placeholder
+
+  - id: c04
+    concept: newtons_laws
+    question: A 5 kg block is pushed with 20 N on a frictionless surface. Find its acceleration.
+    student_answer: "a = F/m = 20/5 = 4 m/s²."
+    expected_band: C
+    source: placeholder
+
+  - id: c05
+    concept: newtons_laws
+    question: A 5 kg block is pushed with 20 N on a frictionless surface. Find its acceleration.
+    student_answer: "The block moves because of the force. It accelerates."
+    expected_band: E
+    source: placeholder
+
+  - id: c06
+    concept: newtons_laws
+    question: >-
+      A 2 kg block on a frictionless 30° incline is released. Find its acceleration
+      (g = 9.81 m/s²).
+    student_answer: >-
+      Resolving weight: component along slope = mg sin30° = 2 × 9.81 × 0.5 = 9.81 N.
+      By Newton II, a = F/m = 9.81/2 = 4.91 m/s² down the slope. The perpendicular
+      component mg cos30° is balanced by the normal reaction, so it does not
+      contribute to acceleration along the slope.
+    expected_band: B
+    source: placeholder
+
+  - id: c07
+    concept: momentum
+    question: >-
+      A 3 kg cart at 4 m/s collides with a stationary 1 kg cart. They stick together.
+      Find the final velocity.
+    student_answer: >-
+      Momentum before = 3 × 4 + 1 × 0 = 12 kg·m/s. After collision combined mass is
+      4 kg, so v = 12/4 = 3 m/s in the original direction.
+    expected_band: C
+    source: placeholder
+
+  - id: c08
+    concept: momentum
+    question: >-
+      A 3 kg cart at 4 m/s collides with a stationary 1 kg cart. They stick together.
+      Find the final velocity.
+    student_answer: "They move together at the same speed as before, 4 m/s."
+    expected_band: E
+    source: placeholder
+
+  - id: c09
+    concept: momentum
+    question: >-
+      A 2 kg ball moving at 5 m/s hits a wall and rebounds at 3 m/s. Find the impulse
+      on the ball.
+    student_answer: >-
+      Impulse = change in momentum = m(v_final - v_initial). Taking initial direction
+      as positive: Δp = 2((-3) - 5) = 2 × (-8) = -16 kg·m/s. The impulse on the ball
+      is 16 kg·m/s in the direction away from the wall (the negative sign). By
+      Newton's third law the impulse on the wall is equal and opposite.
+    expected_band: A
+    source: placeholder
+
+  - id: c10
+    concept: work_energy
+    question: A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m (g = 9.81 m/s²).
+    student_answer: "v = √(2gh) = √(2 × 9.81 × 2.0) = √39.2 = 6.26 m/s."
+    expected_band: C
+    source: placeholder
+
+  - id: c11
+    concept: work_energy
+    question: >-
+      A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m,
+      and explain why the mass does not affect the result (g = 9.81 m/s²).
+    student_answer: >-
+      Loss of GPE = gain of KE: mgh = ½mv². The mass m appears on both sides and
+      cancels, so v = √(2gh) = √(2 × 9.81 × 2.0) = 6.26 m/s regardless of mass.
+      This is why all objects in free fall (ignoring air resistance) accelerate at g.
+    expected_band: B
+    source: placeholder
+
+  - id: c12
+    concept: work_energy
+    question: A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m (g = 9.81 m/s²).
+    student_answer: "It falls and gets faster. The speed is about 6 I think."
+    expected_band: E
+    source: placeholder

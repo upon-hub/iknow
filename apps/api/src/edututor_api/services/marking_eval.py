@@ -4,7 +4,7 @@ Runs the pipeline over a human-graded gold set and computes ordinal-agreement
 metrics. The headline statistic is **quadratic weighted kappa (QWK)** — the standard
 measure of agreement on an ordinal scale (used for automated essay/grade scoring),
 because it (a) corrects for chance agreement and (b) penalises gross disagreements
-(N-vs-E) far more than adjacent ones (M-vs-E). Exact agreement alone is misleading.
+far more than adjacent ones. Exact agreement alone is misleading.
 
 CLI:  uv run python -m edututor_api.services.marking_eval ncea_l1_physics_waves
 """
@@ -17,20 +17,27 @@ import sys
 from edututor_api.config import settings
 from edututor_api.curriculum.pack import CurriculumPack, load_pack
 from edututor_api.llm.client import AnthropicClient, LLMClient
-from edututor_api.models.domain.marking import EvalReport, GoldItem, GradeBand, GradedItem
+from edututor_api.models.domain.marking import (
+    EvalReport,
+    GoldItem,
+    GradeBandDefinition,
+    GradedItem,
+)
 from edututor_api.services.marking import mark_answer
 
-_BANDS = list(GradeBand)
-_MAX_DIST = len(_BANDS) - 1  # 3
 
-
-def quadratic_weighted_kappa(pairs: list[tuple[GradeBand, GradeBand]]) -> float:
-    """QWK over (expected, predicted) pairs. Returns 1.0 for perfect agreement,
-    0.0 for chance-level, negative for systematic disagreement."""
+def quadratic_weighted_kappa(
+    pairs: list[tuple[int, int]], *, num_bands: int
+) -> float:
+    """QWK over (expected, predicted) ordinal pairs. Returns 1.0 for perfect
+    agreement, 0.0 for chance-level, negative for systematic disagreement."""
     n = len(pairs)
     if n == 0:
         return 0.0
-    k = len(_BANDS)
+    k = num_bands
+    max_dist = k - 1
+    if max_dist <= 0:
+        return 1.0
     observed = [[0.0] * k for _ in range(k)]
     exp_marg = [0.0] * k
     pred_marg = [0.0] * k
@@ -43,7 +50,7 @@ def quadratic_weighted_kappa(pairs: list[tuple[GradeBand, GradeBand]]) -> float:
     den = 0.0
     for i in range(k):
         for j in range(k):
-            w = ((i - j) ** 2) / (_MAX_DIST**2)
+            w = ((i - j) ** 2) / (max_dist**2)
             expected = exp_marg[i] * pred_marg[j] / n
             num += w * observed[i][j]
             den += w * expected
@@ -52,29 +59,33 @@ def quadratic_weighted_kappa(pairs: list[tuple[GradeBand, GradeBand]]) -> float:
     return 1.0 - num / den
 
 
-def compute_report(graded: list[GradedItem], *, any_placeholder: bool) -> EvalReport:
+def compute_report(
+    graded: list[GradedItem], *, any_placeholder: bool, band_def: GradeBandDefinition
+) -> EvalReport:
     pairs = [(g.item.expected_band, g.predicted.band) for g in graded]
     n = len(pairs)
     exact = sum(1 for e, p in pairs if e == p) / n if n else 0.0
-    adjacent = sum(1 for e, p in pairs if abs(int(e) - int(p)) <= 1) / n if n else 0.0
+    adjacent = sum(1 for e, p in pairs if abs(e - p) <= 1) / n if n else 0.0
 
+    codes = band_def.codes()
     confusion: dict[str, dict[str, int]] = {
-        e.code: {p.code: 0 for p in _BANDS} for e in _BANDS
+        band_def.code_of(i): {band_def.code_of(j): 0 for j in band_def.ordinals()}
+        for i in band_def.ordinals()
     }
     for e, p in pairs:
-        confusion[e.code][p.code] += 1
+        confusion[band_def.code_of(e)][band_def.code_of(p)] += 1
 
     per_band_recall: dict[str, float] = {}
-    for band in _BANDS:
-        total = sum(1 for e, _ in pairs if e == band)
-        hit = sum(1 for e, p in pairs if e == band and p == band)
-        per_band_recall[band.code] = (hit / total) if total else float("nan")
+    for ordinal in band_def.ordinals():
+        total = sum(1 for e, _ in pairs if e == ordinal)
+        hit = sum(1 for e, p in pairs if e == ordinal and p == ordinal)
+        per_band_recall[band_def.code_of(ordinal)] = (hit / total) if total else float("nan")
 
     return EvalReport(
         n=n,
         exact_agreement=exact,
         adjacent_agreement=adjacent,
-        quadratic_weighted_kappa=quadratic_weighted_kappa(pairs),
+        quadratic_weighted_kappa=quadratic_weighted_kappa(pairs, num_bands=band_def.num_bands),
         confusion=confusion,
         per_band_recall=per_band_recall,
         placeholder_warning=any_placeholder,
@@ -94,6 +105,8 @@ async def grade_gold_set(
             llm=llm,
             model_extract=model_extract,
             model_grade=model_grade,
+            band_def=pack.band_definition,
+            schema_name=pack.credential_schema,
         )
         return GradedItem(item=item, predicted=predicted)
 
@@ -108,10 +121,14 @@ async def run_eval(
         pack, llm=llm, model_extract=model_extract, model_grade=model_grade
     )
     any_placeholder = any(g.item.source != "verified" for g in graded)
-    return compute_report(graded, any_placeholder=any_placeholder), graded
+    return (
+        compute_report(graded, any_placeholder=any_placeholder, band_def=pack.band_definition),
+        graded,
+    )
 
 
-def _render(report: EvalReport, graded: list[GradedItem]) -> str:
+def _render(report: EvalReport, graded: list[GradedItem], band_def: GradeBandDefinition) -> str:
+    codes = band_def.codes()
     lines = [
         "=" * 64,
         "MARKING RELIABILITY REPORT",
@@ -126,9 +143,11 @@ def _render(report: EvalReport, graded: list[GradedItem]) -> str:
     for code, recall in report.per_band_recall.items():
         shown = "n/a" if recall != recall else f"{recall:.1%}"  # NaN check
         lines.append(f"    {code}: {shown}")
-    lines += ["", "  confusion (rows=expected, cols=predicted):", "      N    A    M    E"]
-    for e_code, row in report.confusion.items():
-        cells = "".join(f"{row[c]:>5}" for c in ("N", "A", "M", "E"))
+    header = "      " + "".join(f"{c:>5}" for c in codes)
+    lines += ["", "  confusion (rows=expected, cols=predicted):", header]
+    for e_code in codes:
+        row = report.confusion.get(e_code, {})
+        cells = "".join(f"{row.get(c, 0):>5}" for c in codes)
         lines.append(f"   {e_code}{cells}")
     lines.append("")
     misses = [g for g in graded if g.item.expected_band != g.predicted.band]
@@ -136,8 +155,8 @@ def _render(report: EvalReport, graded: list[GradedItem]) -> str:
         lines.append(f"  disagreements ({len(misses)}):")
         for g in misses:
             lines.append(
-                f"    {g.item.id}: expected {g.item.expected_band.code} "
-                f"got {g.predicted.band.code} (conf {g.predicted.confidence:.2f})"
+                f"    {g.item.id}: expected {band_def.code_of(g.item.expected_band)} "
+                f"got {band_def.code_of(g.predicted.band)} (conf {g.predicted.confidence:.2f})"
             )
     lines.append("")
     gate = "PASS" if report.passes() else "FAIL"
@@ -147,7 +166,7 @@ def _render(report: EvalReport, graded: list[GradedItem]) -> str:
             "",
             "  *** WARNING: gold set contains PLACEHOLDER gradings. ***",
             "  These numbers validate the MECHANISM only. Replace expected_band values",
-            "  with authoritative NZQA marking-schedule gradings before trusting them,",
+            "  with authoritative marking-schedule gradings before trusting them,",
             "  then re-run. (Spawn the curriculum-validator subagent to verify.)",
         ]
     lines.append("=" * 64)
@@ -164,6 +183,7 @@ def main() -> int:
             file=sys.stderr,
         )
         return 2
+    pack = load_pack(pack_id)
     llm = AnthropicClient(
         settings.anthropic_api_key,
         temperature=settings.temperature,
@@ -177,7 +197,7 @@ def main() -> int:
             model_grade=settings.model_grade,
         )
     )
-    print(_render(report, graded))
+    print(_render(report, graded, pack.band_definition))
     return 0 if report.passes() else 1
 
 

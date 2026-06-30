@@ -1,0 +1,30 @@
+# Marking-schedule criteria for Cambridge A-Level Mechanics.
+# SOURCE STATUS: PLACEHOLDER — reconstruct from Cambridge examiner reports.
+criteria:
+  - id: newtons_second_law
+    concept: newtons_laws
+    description: Apply F = ma correctly, including resolving forces along an axis.
+    achieved: States F = ma and substitutes values for a single force along one axis.
+    merit: Resolves forces into components and applies F_net = ma to find acceleration.
+    excellence: Solves a multi-body or inclined-plane problem, justifying force resolution and sign conventions.
+
+  - id: kinematics_equations
+    concept: kinematics
+    description: Use the suvat equations for constant acceleration motion.
+    achieved: Selects and substitutes into one suvat equation correctly.
+    merit: Chooses the appropriate suvat equation for a two-step problem and solves for the unknown.
+    excellence: Applies suvat in a projectile or multi-stage problem with correct vector treatment.
+
+  - id: momentum_conservation
+    concept: momentum
+    description: Apply conservation of momentum to collisions and explosions.
+    achieved: States that total momentum is conserved and substitutes into p = mv.
+    merit: Solves a one-dimensional collision for an unknown velocity, accounting for direction.
+    excellence: Analyses a two-object interaction (collision or explosion) with correct sign handling and relates to Newton's third law.
+
+  - id: work_energy
+    concept: work_energy
+    description: Apply the work-energy theorem and conservation of energy.
+    achieved: Calculates work done (W = Fs) or kinetic energy (KE = ½mv²) for a straightforward case.
+    merit: Equates loss of gravitational PE to gain in KE for a body descending, solving for speed.
+    excellence: Applies energy conservation including work done against friction, with correct energy accounting and interpretation.

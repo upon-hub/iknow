@@ -1,0 +1,25 @@
+phases:
+  anchor:
+    question: "State the SI base units for force and explain why the newton is a derived unit."
+    sample_answers:
+      strong: "Force is in newtons (N). N = kg·m·s⁻², derived from the base units kilogram, metre, and second."
+      weak: "Force is just measured in newtons."
+  standard_practice:
+    question: >-
+      A length is measured as 4.0 cm ± 0.1 cm and a time as 2.0 s ± 0.2 s.
+      Speed = distance/time. Find the speed and its percentage uncertainty.
+    sample_answers:
+      strong: >-
+        v = 4.0/2.0 = 2.0 cm/s. Fractional uncertainties: 0.1/4.0 = 0.025 and
+        0.2/2.0 = 0.10. For division, add: 0.125 = 12.5%. v = 2.0 ± 0.3 cm/s.
+      weak: "Speed is 2 cm/s. The uncertainty is small."
+  transfer_challenge:
+    question: >-
+      Three forces act on a point: 3 N east, 4 N north, and 12 N west. Find the
+      resultant magnitude and direction, explaining your component arithmetic.
+    sample_answers:
+      strong: >-
+        Take east as +x, north as +y. Fx = 3 - 12 = -9 N, Fy = 4 N. Magnitude =
+        √(81 + 16) = √97 ≈ 9.85 N. Direction: arctan(4/9) = 24° north of west
+        (second quadrant, since x is negative and y is positive).
+      weak: "The forces add to 3 + 4 + 12 = 19 N."

@@ -7,11 +7,15 @@
 # `source: verified`. Spawn the `curriculum-validator` subagent to check against
 # the NZQA source documents.
 pack_id: ncea_l1_physics_waves
-schema_version: 1
+schema_version: 2
 credential_schema: ncea_v2024
 subject: physics
 level: 1
 cluster: waves
+title: NCEA Level 1 Physics — Wave Behaviour
+description: >-
+  New Zealand NCEA Level 1 Physics achievement standard covering wave behaviour:
+  wave equation, refraction, reflection, diffraction, and superposition.
 source: PLACEHOLDER_pending_NZQA_verification
 license: crown_copyright_educational_use
 last_updated: 2026-05-30

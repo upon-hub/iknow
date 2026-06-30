@@ -1,0 +1,33 @@
+# Phase questions + sample answers for the Cambridge A-Level Mechanics pack.
+phases:
+  anchor:
+    question: "A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Calculate its acceleration and the distance travelled."
+    sample_answers:
+      strong: >-
+        a = (v - u)/t = (25 - 5)/4.0 = 5.0 m/s². Distance: s = ut + ½at² =
+        5(4) + ½(5)(16) = 20 + 40 = 60 m.
+      weak: "The car goes faster so the acceleration is about 5."
+  standard_practice:
+    question: >-
+      A 2 kg block rests on a frictionless 30° incline. Explain how you would find
+      its acceleration down the slope and state the result (g = 9.81 m/s²).
+    sample_answers:
+      strong: >-
+        Resolve weight into components: the component along the slope is mg sinθ.
+        By Newton's second law along the slope, a = g sinθ = 9.81 × sin30° =
+        9.81 × 0.5 = 4.91 m/s². The perpendicular component mg cosθ is balanced
+        by the normal reaction so does not affect motion along the slope.
+      weak: "It slides down because of gravity, so a = g = 9.81 m/s²."
+  transfer_challenge:
+    question: >-
+      A 3 kg cart moving at 4 m/s collides with a stationary 1 kg cart; they stick
+      together. Use conservation of momentum to find the final velocity, and
+      explain how this relates to Newton's third law.
+    sample_answers:
+      strong: >-
+        Momentum before = 3×4 + 1×0 = 12 kg·m/s. After, combined mass is 4 kg, so
+        v = 12/4 = 3 m/s. The 1 kg cart gained 3 kg·m/s of momentum; the 3 kg cart
+        lost 3 kg·m/s (from 12 to 9). The impulses are equal and opposite, which is
+        Newton's third law: the force the moving cart exerts on the stationary one
+        equals the force the stationary one exerts back, for the same contact time.
+      weak: "They move together at 4 m/s because the big cart pushes the small one."

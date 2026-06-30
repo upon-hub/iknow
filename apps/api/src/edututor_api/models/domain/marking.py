@@ -1,8 +1,15 @@
 """Domain models for marking (Pydantic v2).
 
-NCEA grading is an ordinal scale: Not Achieved < Achieved < Merit < Excellence.
-The ordinal value matters — "adjacent" disagreements (e.g. M vs E) are far less
-serious than "gross" ones (e.g. N vs E), and the reliability metrics weight by it.
+Grading is an ordinal scale whose bands are defined per credential schema
+(NCEA: Not Achieved < Achieved < Merit < Excellence; Cambridge: E < D < C < B < A < A*;
+IB: 1 < 2 < ... < 7). The ordinal value matters — "adjacent" disagreements
+(e.g. M vs E) are far less serious than "gross" ones (e.g. N vs E), and the
+reliability metrics weight by it.
+
+``GradeBand`` is retained as an IntEnum for NCEA backward-compatibility (tests,
+heuristic grader, BAND_SCORE mapping). ``GradeBandDefinition`` is the
+data-driven generalisation: it maps band codes/names to ordinals and is loaded
+from ``pack.yaml`` via the ``credential_schema`` field.
 """
 
 from __future__ import annotations
@@ -12,8 +19,13 @@ from enum import IntEnum
 from pydantic import BaseModel, Field
 
 
+# ---------------------------------------------------------------------------
+# Legacy NCEA IntEnum — kept for backward compatibility with the heuristic
+# grader, mastery BAND_SCORE, and existing tests.  New code should use
+# GradeBandDefinition / CREDENTIAL_SCHEMAS instead.
+# ---------------------------------------------------------------------------
 class GradeBand(IntEnum):
-    """NCEA grade bands as an ordinal scale."""
+    """NCEA grade bands as an ordinal scale (legacy)."""
 
     NOT_ACHIEVED = 0
     ACHIEVED = 1
@@ -38,6 +50,119 @@ class GradeBand(IntEnum):
         raise ValueError(f"Unrecognised grade band: {raw!r}")
 
 
+# ---------------------------------------------------------------------------
+# Data-driven band definitions
+# ---------------------------------------------------------------------------
+class BandEntry(BaseModel):
+    """One band on the ordinal scale."""
+
+    code: str = Field(description="Short code, e.g. 'N', 'A*', '7'")
+    name: str = Field(description="Human-readable name, e.g. 'Not Achieved'")
+    ordinal: int = Field(ge=0, description="Position on the ordinal scale (0 = lowest)")
+
+
+class GradeBandDefinition(BaseModel):
+    """A complete ordinal band definition for one credential schema.
+
+    Loaded from ``pack.yaml`` (or the ``CREDENTIAL_SCHEMAS`` registry) and used
+    throughout the marking pipeline so that the same code works for NCEA,
+    Cambridge A-Level, and IB.
+    """
+
+    schema_name: str
+    bands: list[BandEntry]
+
+    @property
+    def num_bands(self) -> int:
+        return len(self.bands)
+
+    @property
+    def max_ordinal(self) -> int:
+        return len(self.bands) - 1
+
+    def code_of(self, ordinal: int) -> str:
+        for b in self.bands:
+            if b.ordinal == ordinal:
+                return b.code
+        raise ValueError(f"No band with ordinal {ordinal} in schema {self.schema_name!r}")
+
+    def name_of(self, ordinal: int) -> str:
+        for b in self.bands:
+            if b.ordinal == ordinal:
+                return b.name
+        raise ValueError(f"No band with ordinal {ordinal} in schema {self.schema_name!r}")
+
+    def from_str(self, raw: str) -> int:
+        """Parse a band code or name to its ordinal value.  Case-insensitive."""
+        key = raw.strip().upper()
+        for b in self.bands:
+            if b.code.upper() == key or b.name.upper() == key or b.name.replace("_", " ").upper() == key:
+                return b.ordinal
+        raise ValueError(
+            f"Unrecognised grade band {raw!r} for schema {self.schema_name!r}. "
+            f"Valid codes: {self.codes()}"
+        )
+
+    def codes(self) -> list[str]:
+        """All band codes, ordered by ordinal."""
+        return [b.code for b in sorted(self.bands, key=lambda x: x.ordinal)]
+
+    def names(self) -> list[str]:
+        return [b.name for b in sorted(self.bands, key=lambda x: x.ordinal)]
+
+    def ordinals(self) -> list[int]:
+        return list(range(len(self.bands)))
+
+    def __iter__(self):  # type: ignore[override]
+        return iter(self.ordinals())
+
+    def __len__(self) -> int:
+        return len(self.bands)
+
+
+# ---------------------------------------------------------------------------
+# Built-in credential schemas — referenced by pack.yaml's credential_schema
+# field.  Packs can also define custom bands inline (loaded by load_pack).
+# ---------------------------------------------------------------------------
+CREDENTIAL_SCHEMAS: dict[str, GradeBandDefinition] = {
+    "ncea_v2024": GradeBandDefinition(
+        schema_name="ncea_v2024",
+        bands=[
+            BandEntry(code="N", name="NOT_ACHIEVED", ordinal=0),
+            BandEntry(code="A", name="ACHIEVED", ordinal=1),
+            BandEntry(code="M", name="MERIT", ordinal=2),
+            BandEntry(code="E", name="EXCELLENCE", ordinal=3),
+        ],
+    ),
+    "cambridge_v2024": GradeBandDefinition(
+        schema_name="cambridge_v2024",
+        bands=[
+            BandEntry(code="E", name="GRADE_E", ordinal=0),
+            BandEntry(code="D", name="GRADE_D", ordinal=1),
+            BandEntry(code="C", name="GRADE_C", ordinal=2),
+            BandEntry(code="B", name="GRADE_B", ordinal=3),
+            BandEntry(code="A", name="GRADE_A", ordinal=4),
+            BandEntry(code="A*", name="GRADE_A_STAR", ordinal=5),
+        ],
+    ),
+    "ib_v2024": GradeBandDefinition(
+        schema_name="ib_v2024",
+        bands=[
+            BandEntry(code="1", name="GRADE_1", ordinal=0),
+            BandEntry(code="2", name="GRADE_2", ordinal=1),
+            BandEntry(code="3", name="GRADE_3", ordinal=2),
+            BandEntry(code="4", name="GRADE_4", ordinal=3),
+            BandEntry(code="5", name="GRADE_5", ordinal=4),
+            BandEntry(code="6", name="GRADE_6", ordinal=5),
+            BandEntry(code="7", name="GRADE_7", ordinal=6),
+        ],
+    ),
+}
+
+
+# ---------------------------------------------------------------------------
+# Marking domain models (band fields are now ordinal ints)
+# ---------------------------------------------------------------------------
 class CriterionStatus(IntEnum):
     NOT_MET = 0
     PARTIAL = 1
@@ -49,7 +174,7 @@ class RubricCriterion(BaseModel):
 
     id: str
     concept: str
-    description: str
+    description: str = Field(description="What an Achieved-level response shows for this criterion")
     achieved: str = Field(description="What an Achieved-level response shows for this criterion")
     merit: str = Field(description="What a Merit-level response shows")
     excellence: str = Field(description="What an Excellence-level response shows")
@@ -70,9 +195,9 @@ class RubricExtraction(BaseModel):
 
 
 class MarkingResult(BaseModel):
-    """Output of the second pipeline call — the assigned band."""
+    """Output of the second pipeline call — the assigned band (ordinal int)."""
 
-    band: GradeBand
+    band: int
     reasoning: str
     confidence: float = Field(ge=0.0, le=1.0)
 
@@ -82,7 +207,7 @@ class Exemplar(BaseModel):
 
     id: str
     concept: str
-    band: GradeBand
+    band: int  # ordinal within the pack's credential schema
     question: str
     answer: str
 
@@ -94,9 +219,9 @@ class GoldItem(BaseModel):
     concept: str
     question: str
     student_answer: str
-    expected_band: GradeBand
+    expected_band: int  # ordinal within the pack's credential schema
     source: str = Field(
-        description="'verified' (authoritative) or 'placeholder' (needs NZQA check)"
+        description="'verified' (authoritative) or 'placeholder' (needs official check)"
     )
     notes: str = ""
 
@@ -119,7 +244,7 @@ class EvalReport(BaseModel):
     per_band_recall: dict[str, float]
     placeholder_warning: bool = Field(
         description="True if any gold item is unverified placeholder data — metrics are "
-        "mechanism-only until real NZQA gradings replace them"
+        "mechanism-only until real gradings replace them"
     )
 
     def passes(self, *, min_exact: float = 0.85, min_kappa: float = 0.80) -> bool:

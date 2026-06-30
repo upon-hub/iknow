@@ -11,7 +11,9 @@ hold with no DB/Redis/NATS.
 Endpoints:
   GET  /                      -> demo UI
   GET  /api/health            -> liveness + whether grading is live Claude or offline
-  POST /api/session           -> start a session, returns first question
+  GET  /api/packs             -> catalogue of all loaded curriculum packs
+  GET  /api/packs/{pack_id}   -> full detail for one pack
+  POST /api/session           -> start a session (accepts pack_id), returns first question
   POST /api/session/{id}/turn -> submit an answer, get the grade + next question
   GET  /api/parent/{student}  -> parent-safe rollup (categorical states only)
 """
@@ -31,7 +33,7 @@ from edututor_api.auth.models import UserResponse
 from edututor_api.auth.routes import router as auth_router
 from edututor_api.auth.service import init_auth
 from edututor_api.config import settings
-from edututor_api.curriculum.pack import load_pack
+from edututor_api.curriculum.pack import PackRegistry, load_pack
 from edututor_api.llm.provider import build_llm
 from edututor_api.models.domain.mastery import DisplayState, Surface
 from edututor_api.services.digest import render_html, render_text
@@ -40,7 +42,7 @@ from edututor_api.services.rollup_engine import build_weekly_rollup
 from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.storage.event_store import JsonlEventStore
 
-PACK_ID = "ncea_l1_physics_waves"
+DEFAULT_PACK_ID = "ncea_l1_physics_waves"
 DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "demo.html"
 
@@ -48,7 +50,7 @@ app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0")
 
 # Process-wide singletons. Single-household scale (CLAUDE.md Phase A).
 _llm, _model_extract, _model_grade, _is_live = build_llm()
-_pack = load_pack(PACK_ID)
+_registry = PackRegistry()  # loads every pack under packages/curriculum-packs/
 _store = JsonlEventStore(DATA_DIR / "events.jsonl")
 _sessions: dict[str, Session] = {}
 
@@ -60,10 +62,13 @@ app.include_router(auth_router)
 
 class StartRequest(BaseModel):
     student_id: str = "student_a"
+    pack_id: str | None = None  # optional; defaults to DEFAULT_PACK_ID
 
 
 class StartResponse(BaseModel):
     session_id: str
+    pack_id: str
+    credential_schema: str
     concept_id: str
     phase: Phase
     question: str
@@ -107,6 +112,18 @@ def _mastery_payload(student_id: str, concept_id: str, events: list[Any]) -> dic
     }
 
 
+def _question_for_phase(pack: Any, phase: Phase) -> str:
+    """Use the pack's question if it has one; otherwise fall back to the legacy
+    hardcoded PHASE_QUESTIONS (so old demo behaviour is preserved)."""
+    q = pack.question_for_phase(phase)
+    return q if q is not None else PHASE_QUESTIONS.get(phase, "")
+
+
+def _samples_for_phase(pack: Any, phase: Phase) -> dict[str, str]:
+    s = pack.samples_for_phase(phase)
+    return s if s else SAMPLE_ANSWERS.get(phase, {})
+
+
 @app.get("/", response_class=HTMLResponse)
 async def index() -> str:
     return _UI.read_text(encoding="utf-8")
@@ -117,8 +134,41 @@ async def health() -> dict[str, Any]:
     return {
         "status": "ok",
         "grading": "live-claude" if _is_live else "offline-heuristic",
-        "pack": PACK_ID,
-        "concept": _pack.criteria[0].concept,
+        "packs_loaded": _registry.list_ids(),
+        "default_pack": DEFAULT_PACK_ID,
+    }
+
+
+@app.get("/api/packs")
+async def list_packs() -> dict[str, Any]:
+    """Catalogue of all loaded curriculum packs."""
+    return {"packs": _registry.catalogue(), "default": DEFAULT_PACK_ID}
+
+
+@app.get("/api/packs/{pack_id}")
+async def get_pack(pack_id: str) -> dict[str, Any]:
+    """Full detail for one pack."""
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    return {
+        "pack_id": pack.pack_id,
+        "title": pack.title or pack.pack_id,
+        "description": pack.description,
+        "subject": pack.subject,
+        "level": pack.level,
+        "cluster": pack.cluster,
+        "credential_schema": pack.credential_schema,
+        "bands": [
+            {"code": b.code, "name": b.name, "ordinal": b.ordinal}
+            for b in sorted(pack.band_definition.bands, key=lambda x: x.ordinal)
+        ],
+        "band_descriptors": pack.band_descriptors,
+        "criteria": [c.model_dump() for c in pack.criteria],
+        "num_exemplars": len(pack.exemplars),
+        "num_gold_items": len(pack.gold_set),
+        "source": pack.source,
+        "last_updated": pack.last_updated,
     }
 
 
@@ -129,11 +179,15 @@ async def start_session(
 ) -> StartResponse:
     # Authenticated student id replaces the old hardcoded "student_a".
     student_id = user.id if user.role == "student" else req.student_id
-    concept = _pack.criteria[0].concept
+    pack_id = req.pack_id or DEFAULT_PACK_ID
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    concept = pack.criteria[0].concept
     session = Session(
         student_id=student_id,
         concept_id=concept,
-        pack=_pack,
+        pack=pack,
         llm=_llm,
         store=_store,
         model_extract=_model_extract,
@@ -144,10 +198,12 @@ async def start_session(
     _sessions[session.session_id] = session
     return StartResponse(
         session_id=session.session_id,
+        pack_id=pack.pack_id,
+        credential_schema=pack.credential_schema,
         concept_id=concept,
         phase=session.phase,
-        question=PHASE_QUESTIONS[session.phase],
-        sample_answers=SAMPLE_ANSWERS[session.phase],
+        question=_question_for_phase(pack, session.phase),
+        sample_answers=_samples_for_phase(pack, session.phase),
     )
 
 
@@ -156,25 +212,32 @@ async def submit_turn(session_id: str, req: TurnRequest) -> TurnResponse:
     session = _sessions.get(session_id)
     if session is None:
         raise HTTPException(status_code=404, detail="unknown session")
-    if session.phase not in PHASE_QUESTIONS:
+    pack = session.pack
+    # Build the phase->question map from the pack (with legacy fallback).
+    phases_in_play = {
+        Phase.ANCHOR: _question_for_phase(pack, Phase.ANCHOR),
+        Phase.STANDARD_PRACTICE: _question_for_phase(pack, Phase.STANDARD_PRACTICE),
+        Phase.TRANSFER_CHALLENGE: _question_for_phase(pack, Phase.TRANSFER_CHALLENGE),
+    }
+    if session.phase not in phases_in_play:
         raise HTTPException(status_code=409, detail="session already complete")
 
-    question = PHASE_QUESTIONS[session.phase]
+    question = phases_in_play[session.phase]
     turn = await session.submit(question, req.answer)
 
-    done = turn.next_phase not in PHASE_QUESTIONS
+    done = turn.next_phase not in phases_in_play
     if done:
         session.close()
 
     events = await _store.read_all(concept_id=session.concept_id, student_id=session.student_id)
     return TurnResponse(
         phase=turn.phase,
-        band=turn.band.code if turn.band is not None else None,
+        band=turn.band_code,
         reasoning=turn.reasoning,
         next_phase=turn.next_phase,
         done=done,
-        next_question=None if done else PHASE_QUESTIONS[turn.next_phase],
-        sample_answers=None if done else SAMPLE_ANSWERS[turn.next_phase],
+        next_question=None if done else phases_in_play.get(turn.next_phase),
+        sample_answers=None if done else _samples_for_phase(pack, turn.next_phase),
         mastery=_mastery_payload(session.student_id, session.concept_id, events),
     )
 
@@ -220,7 +283,10 @@ async def parent_weekly_rollup(
     """Phase-2 weekly rollup: multi-concept, clustered, with trajectory. The model is
     score-free by construction (see models/domain/rollup.py). Parents only."""
     events = await _store.read_all(student_id=student_id)
-    rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
+    # Use the default pack's concept clusters for the rollup mapping.
+    default_pack = _registry.get(DEFAULT_PACK_ID)
+    clusters = default_pack.concept_clusters() if default_pack else {}
+    rollup = build_weekly_rollup(student_id, events, concept_clusters=clusters)
     return {"headline": rollup.headline(), **rollup.model_dump(mode="json")}
 
 
@@ -231,7 +297,9 @@ async def parent_digest_text(
 ) -> str:
     """Preview the Saturday digest (plain text) for this student. Parents only."""
     events = await _store.read_all(student_id=student_id)
-    rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
+    default_pack = _registry.get(DEFAULT_PACK_ID)
+    clusters = default_pack.concept_clusters() if default_pack else {}
+    rollup = build_weekly_rollup(student_id, events, concept_clusters=clusters)
     return render_text(rollup)
 
 
@@ -242,5 +310,7 @@ async def parent_digest_html(
 ) -> str:
     """Preview the Saturday digest (HTML email body) for this student. Parents only."""
     events = await _store.read_all(student_id=student_id)
-    rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
+    default_pack = _registry.get(DEFAULT_PACK_ID)
+    clusters = default_pack.concept_clusters() if default_pack else {}
+    rollup = build_weekly_rollup(student_id, events, concept_clusters=clusters)
     return render_html(rollup)

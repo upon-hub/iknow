@@ -4,6 +4,11 @@ Event-sourced: attempts are append-only facts. Mastery is a *projection* compute
 from events, never stored as source-of-truth (CLAUDE.md invariant). The three-hurdle
 model (Solve 0.3 / Explain 0.4 / Transfer 0.3) and the "Owned" gate live here as the
 domain's core vocabulary.
+
+Bands are now ordinal ints (data-driven credential schemas). For NCEA the ordinals
+0..3 map to N/A/M/E and BAND_SCORE gives the competence value for each. Packs using
+non-NCEA schemas must supply their own band-score map; the default NCEA map is kept
+here for backward compatibility with the heuristic grader and tests.
 """
 
 from __future__ import annotations
@@ -12,8 +17,6 @@ from datetime import datetime
 from enum import StrEnum
 
 from pydantic import BaseModel, Field
-
-from edututor_api.models.domain.marking import GradeBand
 
 
 class Hurdle(StrEnum):
@@ -29,12 +32,14 @@ HURDLE_WEIGHTS: dict[Hurdle, float] = {
     Hurdle.TRANSFER: 0.3,
 }
 
-# A grade band on a hurdle maps to a [0,1] competence score for that hurdle.
-BAND_SCORE: dict[GradeBand, float] = {
-    GradeBand.NOT_ACHIEVED: 0.0,
-    GradeBand.ACHIEVED: 0.55,
-    GradeBand.MERIT: 0.8,
-    GradeBand.EXCELLENCE: 1.0,
+# Default NCEA band -> competence score. Bands are now ordinal ints.
+# For NCEA: 0=N (0.0), 1=A (0.55), 2=M (0.8), 3=E (1.0).
+# Other schemas normalise linearly by ordinal (see mastery_engine).
+DEFAULT_BAND_SCORE: dict[int, float] = {
+    0: 0.0,
+    1: 0.55,
+    2: 0.8,
+    3: 1.0,
 }
 
 DECAY_HALF_LIFE_DAYS = 14.0
@@ -52,13 +57,18 @@ class Surface(StrEnum):
 
 class AttemptEvent(BaseModel):
     """An append-only fact: a student attempted one hurdle of one concept and was
-    graded. This is the unit of the event store."""
+    graded. This is the unit of the event store.
+
+    ``band`` is the ordinal int within the pack's credential schema (0 = lowest).
+    ``schema_name`` records which credential schema the ordinal belongs to, so a
+    multi-curriculum store can be interpreted correctly."""
 
     event_type: str = "attempt"
     student_id: str
     concept_id: str
     hurdle: Hurdle
-    band: GradeBand
+    band: int
+    schema_name: str = "ncea_v2024"
     surface: Surface = Surface.CHAT
     session_id: str
     timestamp: datetime

@@ -1,22 +1,29 @@
 """Metric correctness — pure, offline, no LLM. These guard the statistic that the
-whole 'can we trust marking' decision rests on, so they must be exact."""
+whole 'can we trust marking' decision rests on, so they must be exact.
+
+Uses NCEA ordinals (0=N, 1=A, 2=M, 3=E) directly as ints, matching the new
+data-driven band model. The CREDENTIAL_SCHEMAS registry supplies the
+GradeBandDefinition used by compute_report for code lookups.
+"""
 
 from __future__ import annotations
 
 import math
 
 from edututor_api.models.domain.marking import (
+    CREDENTIAL_SCHEMAS,
     GoldItem,
-    GradeBand,
     GradedItem,
     MarkingResult,
 )
 from edututor_api.services.marking_eval import compute_report, quadratic_weighted_kappa
 
-B = GradeBand
+# NCEA ordinals.
+N, A, M, E = 0, 1, 2, 3
+BAND_DEF = CREDENTIAL_SCHEMAS["ncea_v2024"]
 
 
-def _graded(expected: GradeBand, predicted: GradeBand, _id: str = "x") -> GradedItem:
+def _graded(expected: int, predicted: int, _id: str = "x") -> GradedItem:
     return GradedItem(
         item=GoldItem(
             id=_id,
@@ -31,29 +38,31 @@ def _graded(expected: GradeBand, predicted: GradeBand, _id: str = "x") -> Graded
 
 
 def test_perfect_agreement_kappa_is_one() -> None:
-    pairs = [(B.NOT_ACHIEVED, B.NOT_ACHIEVED), (B.MERIT, B.MERIT), (B.EXCELLENCE, B.EXCELLENCE)]
-    assert quadratic_weighted_kappa(pairs) == 1.0
+    pairs = [(N, N), (M, M), (E, E)]
+    assert quadratic_weighted_kappa(pairs, num_bands=BAND_DEF.num_bands) == 1.0
 
 
 def test_gross_disagreement_penalised_more_than_adjacent() -> None:
-    base = [(b, b) for b in (B.NOT_ACHIEVED, B.ACHIEVED, B.MERIT, B.EXCELLENCE)] * 3
-    adjacent = base + [(B.MERIT, B.EXCELLENCE)]
-    gross = base + [(B.NOT_ACHIEVED, B.EXCELLENCE)]
-    assert quadratic_weighted_kappa(adjacent) > quadratic_weighted_kappa(gross)
+    base = [(b, b) for b in (N, A, M, E)] * 3
+    adjacent = base + [(M, E)]
+    gross = base + [(N, E)]
+    assert quadratic_weighted_kappa(adjacent, num_bands=BAND_DEF.num_bands) > quadratic_weighted_kappa(
+        gross, num_bands=BAND_DEF.num_bands
+    )
 
 
 def test_empty_is_zero() -> None:
-    assert quadratic_weighted_kappa([]) == 0.0
+    assert quadratic_weighted_kappa([], num_bands=BAND_DEF.num_bands) == 0.0
 
 
 def test_report_counts_and_rates() -> None:
     graded = [
-        _graded(B.ACHIEVED, B.ACHIEVED, "g1"),
-        _graded(B.ACHIEVED, B.MERIT, "g2"),  # adjacent miss
-        _graded(B.EXCELLENCE, B.EXCELLENCE, "g3"),
-        _graded(B.NOT_ACHIEVED, B.EXCELLENCE, "g4"),  # gross miss
+        _graded(A, A, "g1"),
+        _graded(A, M, "g2"),  # adjacent miss
+        _graded(E, E, "g3"),
+        _graded(N, E, "g4"),  # gross miss
     ]
-    report = compute_report(graded, any_placeholder=False)
+    report = compute_report(graded, any_placeholder=False, band_def=BAND_DEF)
 
     assert report.n == 4
     assert math.isclose(report.exact_agreement, 0.5)
@@ -65,8 +74,8 @@ def test_report_counts_and_rates() -> None:
 
 
 def test_trust_gate_is_strict() -> None:
-    good = [_graded(b, b, f"g{i}") for i, b in enumerate(list(B) * 5)]
-    assert compute_report(good, any_placeholder=False).passes()
+    good = [_graded(b, b, f"g{i}") for i, b in enumerate([N, A, M, E] * 5)]
+    assert compute_report(good, any_placeholder=False, band_def=BAND_DEF).passes()
 
-    sloppy = [_graded(B.MERIT, B.ACHIEVED, f"s{i}") for i in range(10)]
-    assert not compute_report(sloppy, any_placeholder=False).passes()
+    sloppy = [_graded(M, A, f"s{i}") for i in range(10)]
+    assert not compute_report(sloppy, any_placeholder=False, band_def=BAND_DEF).passes()

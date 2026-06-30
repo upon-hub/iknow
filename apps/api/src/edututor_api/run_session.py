@@ -94,7 +94,7 @@ async def run(*, demo: bool) -> None:
     print(f"open -> {session.open()}")
     for question, answer in _SCRIPT:
         turn = await session.submit(question, answer)
-        band = turn.band.code if turn.band is not None else "-"
+        band = turn.band_code if turn.band_code is not None else "-"
         print(f"  [{turn.phase.value}] graded {band}  -> next: {turn.next_phase.value}")
     print(f"close -> {session.close()}")
 
