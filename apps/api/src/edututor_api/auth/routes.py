@@ -68,9 +68,8 @@ async def login(body: UserLogin, response: Response) -> UserResponse:
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
-async def logout(response: Response) -> Response:
+async def logout(response: Response) -> None:
     _clear_session_cookie(response)
-    return response
 
 
 @router.get("/me", response_model=UserResponse)
