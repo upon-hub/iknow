@@ -33,5 +33,10 @@ class Settings(BaseSettings):
     temperature: float = 0.0
     max_tokens: int = 1024
 
+    # Auth / S1.
+    environment: str = "development"  # "production" enables secure cookies
+    session_secret: str = "dev-only-change-me-in-production"
+    auth_db_path: str = "data/users.db"
+
 
 settings = Settings()

@@ -21,11 +21,16 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
+from edututor_api.auth.dependency import current_parent, current_user
+from edututor_api.auth.models import UserResponse
+from edututor_api.auth.routes import router as auth_router
+from edututor_api.auth.service import init_auth
+from edututor_api.config import settings
 from edututor_api.curriculum.pack import load_pack
 from edututor_api.llm.provider import build_llm
 from edututor_api.models.domain.mastery import DisplayState, Surface
@@ -46,6 +51,11 @@ _llm, _model_extract, _model_grade, _is_live = build_llm()
 _pack = load_pack(PACK_ID)
 _store = JsonlEventStore(DATA_DIR / "events.jsonl")
 _sessions: dict[str, Session] = {}
+
+# Auth: point the SQLite store + JWT secret at the configured values.
+init_auth(db_path=settings.auth_db_path, secret=settings.session_secret)
+
+app.include_router(auth_router)
 
 
 class StartRequest(BaseModel):
@@ -113,10 +123,15 @@ async def health() -> dict[str, Any]:
 
 
 @app.post("/api/session", response_model=StartResponse)
-async def start_session(req: StartRequest) -> StartResponse:
+async def start_session(
+    req: StartRequest,
+    user: UserResponse = Depends(current_user),
+) -> StartResponse:
+    # Authenticated student id replaces the old hardcoded "student_a".
+    student_id = user.id if user.role == "student" else req.student_id
     concept = _pack.criteria[0].concept
     session = Session(
-        student_id=req.student_id,
+        student_id=student_id,
         concept_id=concept,
         pack=_pack,
         llm=_llm,
@@ -165,9 +180,12 @@ async def submit_turn(session_id: str, req: TurnRequest) -> TurnResponse:
 
 
 @app.get("/api/parent/{student_id}")
-async def parent_rollup(student_id: str) -> dict[str, Any]:
+async def parent_rollup(
+    student_id: str,
+    _parent: UserResponse = Depends(current_parent),
+) -> dict[str, Any]:
     """Parent dashboard data — categorical states only, no raw scores, no per-turn
-    detail (CLAUDE.md invariants)."""
+    detail (CLAUDE.md invariants). Only parents can reach this route."""
     events = await _store.read_all(student_id=student_id)
     concepts = sorted({e.concept_id for e in events})
 
@@ -195,25 +213,34 @@ async def parent_rollup(student_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/parent/{student_id}/rollup")
-async def parent_weekly_rollup(student_id: str) -> dict[str, Any]:
+async def parent_weekly_rollup(
+    student_id: str,
+    _parent: UserResponse = Depends(current_parent),
+) -> dict[str, Any]:
     """Phase-2 weekly rollup: multi-concept, clustered, with trajectory. The model is
-    score-free by construction (see models/domain/rollup.py)."""
+    score-free by construction (see models/domain/rollup.py). Parents only."""
     events = await _store.read_all(student_id=student_id)
     rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
     return {"headline": rollup.headline(), **rollup.model_dump(mode="json")}
 
 
 @app.get("/api/parent/{student_id}/digest", response_class=PlainTextResponse)
-async def parent_digest_text(student_id: str) -> str:
-    """Preview the Saturday digest (plain text) for this student."""
+async def parent_digest_text(
+    student_id: str,
+    _parent: UserResponse = Depends(current_parent),
+) -> str:
+    """Preview the Saturday digest (plain text) for this student. Parents only."""
     events = await _store.read_all(student_id=student_id)
     rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
     return render_text(rollup)
 
 
 @app.get("/api/parent/{student_id}/digest.html", response_class=HTMLResponse)
-async def parent_digest_html(student_id: str) -> str:
-    """Preview the Saturday digest (HTML email body) for this student."""
+async def parent_digest_html(
+    student_id: str,
+    _parent: UserResponse = Depends(current_parent),
+) -> str:
+    """Preview the Saturday digest (HTML email body) for this student. Parents only."""
     events = await _store.read_all(student_id=student_id)
     rollup = build_weekly_rollup(student_id, events, concept_clusters=_pack.concept_clusters())
     return render_html(rollup)
