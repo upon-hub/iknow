@@ -6,298 +6,496 @@
 <title>iKnow — AI Edu Tutor</title>
 <style>
   :root {
-    --bg:#0b1020; --panel:#141b30; --panel2:#1b2440; --ink:#e8ecf5; --muted:#8a96b3;
-    --line:#26314f; --accent:#5b8cff; --owned:#3ecf8e; --consol:#f0b429; --risk:#ff6b6b;
-    --untouched:#475069;
+    color-scheme: light;
+    --canvas:#f7f3ea;
+    --canvas-2:#eef6ef;
+    --surface:#fffdf7;
+    --surface-soft:#faf6ea;
+    --ink:#17211c;
+    --muted:#667267;
+    --line:#e3dccb;
+    --student:#26735f;
+    --student-2:#dff2e9;
+    --parent:#a5642f;
+    --parent-2:#f6e8d6;
+    --gold:#d79f26;
+    --risk:#c95045;
+    --shadow:0 20px 60px rgba(49, 67, 49, .12);
   }
   * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-         background:var(--bg); color:var(--ink); }
-  header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex;
-           align-items:center; gap:14px; flex-wrap:wrap; }
-  header h1 { font-size:18px; margin:0; font-weight:650; letter-spacing:.2px; }
-  header .tag { font-size:12px; color:var(--muted); }
-  .badge { font-size:12px; padding:4px 10px; border-radius:999px;
-           border:1px solid var(--line); color:var(--muted); }
-  .badge.live { color:var(--owned); border-color:var(--owned); }
-  /* mode switcher */
-  .modes { margin-left:auto; display:flex; gap:6px; background:#0e1426; padding:4px;
-           border-radius:11px; border:1px solid var(--line); }
-  .mode { font:inherit; font-size:13px; font-weight:600; border:0; border-radius:8px;
-          padding:7px 16px; cursor:pointer; background:transparent; color:var(--muted); }
-  .mode.active { background:var(--accent); color:#fff; }
-  .mode.active.parent { background:var(--owned); color:#06281c; }
-  .view { max-width:760px; margin:0 auto; padding:22px 24px; }
-  .view.hidden { display:none; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px;
-           padding:18px; margin-bottom:16px; }
-  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.6px;
-              color:var(--muted); margin:0 0 14px; }
-  .viewintro { font-size:13px; color:var(--muted); margin:0 0 14px; }
-  .phasebar { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
-  .pill { font-size:11px; padding:4px 9px; border-radius:999px; border:1px solid var(--line);
-          color:var(--muted); }
-  .pill.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .pill.done { border-color:var(--owned); color:var(--owned); }
-  .q { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
-       padding:14px; margin-bottom:12px; }
-  .q .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
-  textarea { width:100%; min-height:96px; resize:vertical; background:#0e1426; color:var(--ink);
-             border:1px solid var(--line); border-radius:10px; padding:11px; font:inherit; }
-  .row { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
-  button { font:inherit; border:0; border-radius:9px; padding:9px 15px; cursor:pointer;
-           background:var(--accent); color:#fff; font-weight:600; }
-  button.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:500; }
-  button:disabled { opacity:.4; cursor:not-allowed; }
-  .feed { margin-top:6px; }
-  .turn { display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
-  .grade { font-weight:700; width:26px; height:26px; border-radius:7px; display:grid;
-           place-items:center; flex:0 0 auto; font-size:13px; }
-  .g-N{background:rgba(255,107,107,.18);color:var(--risk);}
-  .g-A{background:rgba(91,140,255,.18);color:var(--accent);}
-  .g-M{background:rgba(240,180,41,.18);color:var(--consol);}
-  .g-E{background:rgba(62,207,142,.18);color:var(--owned);}
-  .turn .meta{font-size:12px;color:var(--muted);}
-  .note { font-size:12px; color:var(--muted); margin-top:14px; line-height:1.6; }
-  /* parent view */
-  .state { display:flex; align-items:center; gap:12px; padding:14px; border-radius:11px;
-           background:var(--panel2); border:1px solid var(--line); margin-bottom:12px; }
-  .dot { width:12px; height:12px; border-radius:50%; flex:0 0 auto; }
-  .d-Owned{background:var(--owned);} .d-Consolidating{background:var(--consol);}
-  .d-AtRisk{background:var(--risk);} .d-Untouched{background:#475069;}
-  .state .sub{font-size:12px;color:var(--muted);}
-  .bigstate{font-size:22px;font-weight:700;margin:2px 0 0;}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
-  .kv{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;}
-  .kv .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
-  .kv .v{font-size:18px;font-weight:650;margin-top:2px;}
-  .lock{font-size:11px;color:var(--muted);margin-top:12px;padding:9px;border:1px dashed var(--line);
-        border-radius:9px;}
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0;
+    font:15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 6%, rgba(38,115,95,.16), transparent 32rem),
+      radial-gradient(circle at 88% 0%, rgba(165,100,47,.16), transparent 30rem),
+      linear-gradient(135deg, var(--canvas), var(--canvas-2));
+    min-height:100vh;
+  }
+  button, textarea { font:inherit; }
+  button { border:0; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  .app-shell { width:min(1180px, calc(100% - 32px)); margin:0 auto; padding:22px 0 42px; }
+  .topbar {
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:14px 16px; margin-bottom:18px;
+    border:1px solid rgba(227,220,203,.9); border-radius:26px;
+    background:rgba(255,253,247,.78); backdrop-filter:blur(18px); box-shadow:var(--shadow);
+  }
+  .brand { display:flex; align-items:center; gap:12px; min-width:230px; }
+  .mark {
+    width:42px; height:42px; border-radius:16px; display:grid; place-items:center;
+    color:white; font-weight:850; letter-spacing:-.06em;
+    background:linear-gradient(135deg, var(--student), #8fbf7a);
+    box-shadow:0 12px 28px rgba(38,115,95,.25);
+  }
+  h1 { margin:0; font-size:19px; letter-spacing:-.02em; }
+  .tagline { color:var(--muted); font-size:12px; margin-top:1px; }
+  .badge {
+    margin-left:auto; padding:8px 12px; border-radius:999px; font-size:12px; font-weight:750;
+    border:1px solid var(--line); color:var(--muted); background:rgba(255,253,247,.7);
+  }
+  .badge.live { color:var(--student); border-color:rgba(38,115,95,.4); background:var(--student-2); }
+  .profile-tabs { display:flex; gap:7px; padding:5px; border:1px solid var(--line); background:#f4efe2; border-radius:18px; }
+  .mode {
+    padding:9px 14px; border-radius:14px; color:var(--muted); background:transparent; font-weight:800;
+    display:flex; gap:8px; align-items:center;
+  }
+  .mode.active { color:white; background:var(--student); box-shadow:0 10px 22px rgba(38,115,95,.22); }
+  .mode.parent.active { background:var(--parent); box-shadow:0 10px 22px rgba(165,100,47,.2); }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:18px; align-items:stretch; }
+  .card {
+    position:relative; overflow:hidden; border:1px solid rgba(227,220,203,.9); border-radius:30px;
+    background:rgba(255,253,247,.86); box-shadow:var(--shadow);
+  }
+  .card::before {
+    content:""; position:absolute; inset:0 0 auto; height:5px;
+    background:linear-gradient(90deg, var(--student), #8fbf7a, var(--gold), var(--parent));
+  }
+  .card-inner { position:relative; padding:24px; }
+  .eyebrow { color:var(--student); font-size:12px; font-weight:850; letter-spacing:.14em; text-transform:uppercase; }
+  .parent-view .eyebrow { color:var(--parent); }
+  h2 { margin:7px 0 8px; font-size:clamp(26px, 4vw, 46px); line-height:1.03; letter-spacing:-.055em; }
+  h3 { margin:0 0 10px; font-size:18px; letter-spacing:-.02em; }
+  p { margin:0; }
+  .lede { max-width:56ch; color:#48554b; font-size:16px; }
+  .course-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .chip {
+    border:1px solid var(--line); border-radius:999px; padding:7px 11px; color:#4e5a51;
+    background:rgba(255,255,255,.54); font-size:12px; font-weight:750;
+  }
+  .profile-card {
+    display:grid; grid-template-columns:auto 1fr; gap:13px; align-items:center;
+    margin-top:18px; padding:14px; border-radius:22px; background:var(--student-2); border:1px solid rgba(38,115,95,.16);
+  }
+  .parent-view .profile-card { background:var(--parent-2); border-color:rgba(165,100,47,.18); }
+  .avatar { width:48px; height:48px; border-radius:18px; display:grid; place-items:center; font-size:24px; background:white; }
+  .profile-name { font-weight:850; }
+  .profile-note { color:var(--muted); font-size:12px; }
+  .workspace { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:18px; margin-top:18px; }
+  .panel { border:1px solid var(--line); border-radius:28px; background:rgba(255,253,247,.84); box-shadow:var(--shadow); overflow:hidden; }
+  .panel-head { padding:19px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .panel-body { padding:18px 20px 20px; }
+  .phasebar { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:15px 0; }
+  .pill {
+    border:1px solid var(--line); border-radius:16px; padding:10px 11px; background:rgba(255,255,255,.56);
+    color:var(--muted); font-weight:800; font-size:12px; text-align:center;
+  }
+  .pill.active { background:var(--student); color:white; border-color:var(--student); }
+  .pill.done { background:var(--student-2); color:var(--student); border-color:rgba(38,115,95,.28); }
+  .question-card {
+    padding:17px; border-radius:22px; background:linear-gradient(145deg, #ffffff, var(--surface-soft));
+    border:1px solid var(--line); margin-bottom:12px;
+  }
+  .label { color:var(--student); font-size:12px; font-weight:850; letter-spacing:.11em; text-transform:uppercase; }
+  #question { margin-top:7px; font-size:17px; }
+  textarea {
+    width:100%; min-height:122px; resize:vertical; border:1px solid var(--line); border-radius:22px;
+    background:#fffefa; color:var(--ink); padding:15px 16px; outline:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  textarea:focus { border-color:rgba(38,115,95,.55); box-shadow:0 0 0 4px rgba(38,115,95,.11); }
+  .row { display:flex; gap:9px; margin-top:11px; align-items:center; flex-wrap:wrap; }
+  .btn-primary, .btn-ghost, .btn-parent {
+    min-height:42px; padding:10px 16px; border-radius:15px; font-weight:850;
+  }
+  .btn-primary { background:var(--student); color:white; box-shadow:0 12px 26px rgba(38,115,95,.24); }
+  .btn-parent { background:var(--parent); color:white; box-shadow:0 12px 26px rgba(165,100,47,.2); }
+  .btn-ghost { background:#fffefa; color:#526055; border:1px solid var(--line); }
+  .feed { display:grid; gap:10px; margin-top:16px; }
+  .turn { display:grid; grid-template-columns:auto 1fr; gap:11px; align-items:start; padding:13px; border:1px solid var(--line); border-radius:18px; background:#fffefa; }
+  .grade { width:34px; height:34px; border-radius:13px; display:grid; place-items:center; font-weight:900; }
+  .g-N{background:#fae2df;color:var(--risk);} .g-A{background:#e6f0db;color:#597c37;}
+  .g-M{background:#fff1c9;color:#96680d;} .g-E{background:var(--student-2);color:var(--student);}
+  .meta { color:var(--muted); font-size:13px; margin-top:3px; }
+  .note { color:var(--muted); font-size:12px; line-height:1.6; margin-top:13px; }
+  .side-stack { display:grid; gap:14px; }
+  .state-card { padding:16px; border-radius:22px; background:#fffefa; border:1px solid var(--line); }
+  .state-line { display:flex; align-items:center; gap:12px; }
+  .dot { width:13px; height:13px; border-radius:999px; flex:none; }
+  .d-Owned{background:var(--student);} .d-Consolidating{background:var(--gold);}
+  .d-AtRisk{background:var(--risk);} .d-Untouched{background:#aab5a9;}
+  .bigstate { font-size:26px; font-weight:900; letter-spacing:-.04em; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:13px; }
+  .kv { padding:13px; border-radius:18px; background:rgba(255,255,255,.64); border:1px solid var(--line); }
+  .k { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:850; }
+  .v { font-size:20px; font-weight:900; margin-top:2px; }
+  .progress-track { height:10px; border-radius:999px; overflow:hidden; background:#eee6d6; border:1px solid var(--line); }
+  .progress-fill { height:100%; width:0%; background:linear-gradient(90deg, var(--parent), var(--gold), var(--student)); transition:width .35s ease; }
+  .concept-list { display:grid; gap:7px; margin-top:12px; }
+  .concept-row { display:flex; align-items:center; gap:9px; padding:8px 0; border-bottom:1px solid rgba(227,220,203,.72); font-size:13px; }
+  .concept-row:last-child { border-bottom:0; }
+  .cluster-title { margin-top:12px; color:var(--parent); font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:900; }
+  .digest { display:none; white-space:pre-wrap; background:#fffefa; border:1px solid var(--line); border-radius:18px; padding:13px; font-size:12px; color:#4f5b53; margin-top:12px; max-height:260px; overflow:auto; }
+  .lock { margin-top:12px; padding:12px; border:1px dashed rgba(165,100,47,.32); border-radius:18px; color:#6b5a47; background:rgba(246,232,214,.58); font-size:12px; }
+  .hidden { display:none !important; }
+  .toast { min-height:20px; color:var(--muted); font-size:12px; margin-top:10px; }
+  .error { color:var(--risk); }
+  @media (max-width: 860px) {
+    .hero, .workspace { grid-template-columns:1fr; }
+    .badge { margin-left:0; }
+    .profile-tabs { width:100%; }
+    .mode { flex:1; justify-content:center; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1><span style="color:var(--accent);">i</span>Know&nbsp;<span style="font-weight:400;color:var(--muted);">— AI Edu Tutor</span></h1>
-  <span class="tag">NCEA L1 · Wave Behaviour</span>
-  <div class="modes">
-    <button class="mode active" id="modeStudent">👩‍🎓 Student</button>
-    <button class="mode parent" id="modeParent">👨‍👩‍👧 Parent</button>
-  </div>
-  <span id="badge" class="badge">checking…</span>
-</header>
-
-<!-- ============ STUDENT VIEW ============ -->
-<main class="view" id="studentView">
-  <section class="panel">
-    <h2>Your practice session</h2>
-    <p class="viewintro">
-      Answer each question in your own words. iKnow coaches you through three steps —
-      <b>Solve → Explain → Transfer</b> — and never just hands you the answer.
-    </p>
-    <div id="phasebar" class="phasebar"></div>
-
-    <div class="q">
-      <div class="label" id="phaseLabel">Ready when you are</div>
-      <div id="question" style="margin-top:6px;">Press “Start session” to begin.</div>
-    </div>
-    <textarea id="answer" placeholder="Type your answer here…"></textarea>
-    <div class="row">
-      <button id="submit" disabled>Submit answer</button>
-      <button class="ghost" id="fillStrong" disabled>Try a strong example</button>
-      <button class="ghost" id="fillWeak" disabled>Try a weak example</button>
-    </div>
-
-    <div class="feed" id="feed"></div>
-
-    <div class="row" style="margin-top:14px;">
-      <button id="start">Start session</button>
-    </div>
-    <div class="note">
-      Your grade is just feedback to learn from — the overall score isn't shown to you, on
-      purpose, so you focus on understanding rather than chasing a number.
-    </div>
-  </section>
-</main>
-
-<!-- ============ PARENT VIEW ============ -->
-<main class="view hidden" id="parentView">
-  <section class="panel">
-    <h2>Progress at a glance</h2>
-    <p class="viewintro">
-      A weekly read on how your child is tracking — no per-question detail, no nagging
-      required. Green is good; amber is consolidating; red is a chance to step in early.
-    </p>
-
-    <div class="state">
-      <span id="bigdot" class="dot d-Untouched"></span>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">iK</div>
       <div>
-        <div class="sub">Wave Behaviour</div>
-        <div id="bigstate" class="bigstate">Untouched</div>
+        <h1>iKnow <span style="font-weight:500;color:var(--muted);">— AI Edu Tutor</span></h1>
+        <div class="tagline">NCEA L1 · Wave Behaviour · 2026 learning profile</div>
       </div>
     </div>
+    <nav class="profile-tabs" aria-label="Profile switcher">
+      <button class="mode active" id="modeStudent" type="button">👩‍🎓 Student</button>
+      <button class="mode parent" id="modeParent" type="button">👨‍👩‍👧 Parent</button>
+    </nav>
+    <span id="badge" class="badge">Preparing learning space…</span>
+  </header>
 
-    <div class="grid2">
-      <div class="kv"><div class="k">Attempts</div><div id="kAttempts" class="v">0</div></div>
-      <div class="kv"><div class="k">Ways practised</div><div id="kSurfaces" class="v">0</div></div>
-      <div class="kv"><div class="k">Days tracked</div><div id="kDays" class="v">0</div></div>
-      <div class="kv"><div class="k">Fully owned?</div><div id="kOwned" class="v">—</div></div>
+  <section class="hero" id="studentHero">
+    <div class="card">
+      <div class="card-inner">
+        <div class="eyebrow">Student coach</div>
+        <h2>Calm practice that teaches the next move.</h2>
+        <p class="lede">Solve one idea, explain it clearly, then transfer it to a new situation. iKnow keeps the score hidden and turns each answer into useful feedback.</p>
+        <div class="course-strip">
+          <span class="chip">Solve → Explain → Transfer</span>
+          <span class="chip">No leaderboard</span>
+          <span class="chip">Parent-safe progress</span>
+        </div>
+        <div class="profile-card">
+          <div class="avatar">🌊</div>
+          <div>
+            <div class="profile-name">Mia's Wave Behaviour workspace</div>
+            <div class="profile-note" id="studentProfileNote">Creating demo student profile…</div>
+          </div>
+        </div>
+      </div>
     </div>
+    <aside class="card">
+      <div class="card-inner">
+        <div class="eyebrow">What the student sees</div>
+        <h3>Feedback, not marks</h3>
+        <p class="lede">The interface is intentionally warm, low-pressure, and school-sector appropriate: clear task, short feedback, visible learning phase, no raw score.</p>
+        <div class="note">This page uses the real API with a demo student account. If live model keys are absent, grading stays in demo-safe mode instead of failing.</div>
+      </div>
+    </aside>
   </section>
 
-  <section class="panel">
-    <div style="display:flex;align-items:center;gap:8px;">
-      <h2 style="margin:0;">This week</h2>
-      <span id="readiness" style="margin-left:auto;font-size:12px;color:var(--muted);">readiness 0%</span>
+  <section class="hero hidden parent-view" id="parentHero">
+    <div class="card">
+      <div class="card-inner">
+        <div class="eyebrow">Parent profile</div>
+        <h2>A weekly signal without exposing the child's answers.</h2>
+        <p class="lede">Parents get categorical state, trend, and next support cue. They do not see the raw score or per-question student responses.</p>
+        <div class="profile-card">
+          <div class="avatar">🏡</div>
+          <div>
+            <div class="profile-name">Family learning view</div>
+            <div class="profile-note" id="parentProfileNote">Switching securely between demo profiles as needed.</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div style="background:#0e1426;border:1px solid var(--line);border-radius:8px;height:8px;margin:10px 0 12px;overflow:hidden;">
-      <div id="readinessBar" style="height:100%;width:0%;background:var(--owned);transition:width .4s;"></div>
-    </div>
-    <div id="headline" style="font-size:13px;color:var(--muted);margin-bottom:10px;">—</div>
-    <div id="conceptGrid"></div>
-    <div class="row" style="margin-top:12px;">
-      <button class="ghost" id="digestBtn">📧 Preview the weekly email</button>
-    </div>
-    <pre id="digestOut" style="display:none;white-space:pre-wrap;background:#0e1426;border:1px solid var(--line);
-         border-radius:9px;padding:12px;font-size:12px;color:var(--muted);margin-top:10px;"></pre>
-    <div class="lock">
-      🔒 You see categorical state + a weekly rollup only — never the raw score, never your
-      child's individual answers. “Owned” needs ≥5 attempts, ≥2 ways practised, ≥7 days, and a
-      passed spaced retest. This accountability layer is the part a plain chatbot can't give you.
-    </div>
+    <aside class="card">
+      <div class="card-inner">
+        <div class="eyebrow">What the parent sees</div>
+        <h3>Owned · Consolidating · At Risk</h3>
+        <p class="lede">A calm education dashboard: enough to support learning, not enough to pressure a child with marks.</p>
+      </div>
+    </aside>
   </section>
-</main>
+
+  <main class="workspace" id="studentView">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Practice session</div>
+          <h3>Your next three steps</h3>
+        </div>
+        <button class="btn-primary" id="start" type="button">Start session</button>
+      </div>
+      <div class="panel-body">
+        <div id="phasebar" class="phasebar"></div>
+        <div class="question-card">
+          <div class="label" id="phaseLabel">Ready when you are</div>
+          <div id="question">Press “Start session” to begin.</div>
+        </div>
+        <textarea id="answer" placeholder="Type your answer here…"></textarea>
+        <div class="row">
+          <button class="btn-primary" id="submit" type="button" disabled>Submit answer</button>
+          <button class="btn-ghost" id="fillStrong" type="button" disabled>Try a strong example</button>
+          <button class="btn-ghost" id="fillWeak" type="button" disabled>Try a weak example</button>
+        </div>
+        <div class="toast" id="studentStatus"></div>
+        <div class="feed" id="feed"></div>
+        <div class="note">Your grade is feedback to learn from. The overall score is deliberately hidden so you focus on understanding rather than chasing a number.</div>
+      </div>
+    </section>
+
+    <aside class="side-stack">
+      <section class="panel">
+        <div class="panel-body">
+          <div class="eyebrow">Learning contract</div>
+          <h3>iKnow does not hand you the answer.</h3>
+          <p class="lede">It asks for your reasoning first, then coaches the missing concept. That is the difference between a tutor and a chatbot shortcut.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-body">
+          <div class="eyebrow">Privacy rule</div>
+          <h3>Parents see progress states only.</h3>
+          <p class="lede">No raw marks. No copied student answers. Just enough signal to support the next week of learning.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <main class="workspace hidden parent-view" id="parentView">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Progress at a glance</div>
+          <h3>Wave Behaviour</h3>
+        </div>
+        <button class="btn-parent" id="refreshParent" type="button">Refresh</button>
+      </div>
+      <div class="panel-body">
+        <div class="state-card">
+          <div class="state-line">
+            <span id="bigdot" class="dot d-Untouched"></span>
+            <div>
+              <div class="k">Current state</div>
+              <div id="bigstate" class="bigstate">Untouched</div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="kv"><div class="k">Attempts</div><div id="kAttempts" class="v">0</div></div>
+            <div class="kv"><div class="k">Ways practised</div><div id="kSurfaces" class="v">0</div></div>
+            <div class="kv"><div class="k">Days tracked</div><div id="kDays" class="v">0</div></div>
+            <div class="kv"><div class="k">Fully owned?</div><div id="kOwned" class="v">—</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-body">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div>
+            <div class="eyebrow">This week</div>
+            <h3 style="margin-bottom:0;">Family rollup</h3>
+          </div>
+          <span id="readiness" class="chip" style="margin-left:auto;">readiness 0%</span>
+        </div>
+        <div class="progress-track" style="margin:13px 0 10px;"><div id="readinessBar" class="progress-fill"></div></div>
+        <div id="headline" class="note">Start a practice session to generate a parent-safe weekly signal.</div>
+        <div id="conceptGrid" class="concept-list"></div>
+        <button class="btn-ghost" id="digestBtn" type="button" style="margin-top:13px;">Preview weekly email</button>
+        <pre id="digestOut" class="digest"></pre>
+        <div class="lock">🔒 Parent surfaces show categorical state + weekly rollup only — never raw score, never individual student answers.</div>
+      </div>
+    </aside>
+  </main>
+</div>
 
 <script>
-const PHASES = [
-  ["anchor","Solve"],["standard_practice","Explain"],["transfer_challenge","Transfer"]
-];
-let sid=null, phase=null, samples={};
-const $=id=>document.getElementById(id);
-const api=(p,o)=>fetch(p,{headers:{'Content-Type':'application/json'},...o}).then(r=>r.json());
+const PHASES = [["anchor","Solve"],["standard_practice","Explain"],["transfer_challenge","Transfer"]];
+const DEMO = {
+  student:{email:"demo.student@iknow.co.nz", password:"iknow-demo-2026", name:"Mia Student", role:"student"},
+  parent:{email:"demo.parent@iknow.co.nz", password:"iknow-demo-2026", name:"Mia Parent", role:"parent"}
+};
+let sid=null, phase=null, samples={}, activeRole=null, activeUser=null, studentId=null;
+const doneSet = new Set();
+const $ = id => document.getElementById(id);
 
-/* ---- mode switcher: Student <-> Parent on the same page ---- */
-function showStudent(){
-  $("studentView").classList.remove("hidden");
-  $("parentView").classList.add("hidden");
-  $("modeStudent").classList.add("active");
-  $("modeParent").classList.remove("active");
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>'"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[ch]));
 }
-function showParent(){
-  $("parentView").classList.remove("hidden");
-  $("studentView").classList.add("hidden");
-  $("modeParent").classList.add("active");
-  $("modeStudent").classList.remove("active");
-  refreshRollup();                 // always show the latest when the parent looks
-}
-$("modeStudent").onclick=showStudent;
-$("modeParent").onclick=showParent;
 
-function renderPhasebar(activePhase, doneSet){
+async function api(path, options={}){
+  const headers = {"Content-Type":"application/json", ...(options.headers || {})};
+  const res = await fetch(path, {credentials:"same-origin", ...options, headers});
+  const type = res.headers.get("content-type") || "";
+  const body = type.includes("application/json") ? await res.json() : await res.text();
+  if(!res.ok){
+    const detail = body && body.detail ? body.detail : body;
+    throw new Error(detail || `${res.status} ${res.statusText}`);
+  }
+  return body;
+}
+
+async function login(profile){
+  return api("/auth/login", {method:"POST", body:JSON.stringify({email:profile.email, password:profile.password})});
+}
+async function register(profile){
+  return api("/auth/register", {method:"POST", body:JSON.stringify(profile)});
+}
+async function ensureRole(role){
+  if(activeRole === role && activeUser) return activeUser;
+  const profile = DEMO[role];
+  let user;
+  try { user = await login(profile); }
+  catch(_err) { user = await register(profile); }
+  activeRole = role; activeUser = user;
+  if(role === "student"){
+    studentId = user.id;
+    $("studentProfileNote").textContent = `Signed in as ${user.name} · ${user.email}`;
+  } else {
+    $("parentProfileNote").textContent = `Signed in as ${user.name} · parent-safe view`;
+  }
+  return user;
+}
+
+function setStatus(id, text, isError=false){
+  const el=$(id); el.textContent=text || ""; el.classList.toggle("error", !!isError);
+}
+function setStudentBusy(busy){
+  ["start","submit","fillStrong","fillWeak"].forEach(id=>$(id).disabled = busy || (id!=="start" && !sid));
+}
+function labelFor(ph){ const f=PHASES.find(p=>p[0]===ph); return f ? `${f[1]} — your turn` : (ph || "Ready when you are"); }
+function renderPhasebar(activePhase, done){
   $("phasebar").innerHTML = PHASES.map(([key,label])=>{
     let cls="pill";
-    if(doneSet.has(key)) cls+=" done";
-    else if(key===activePhase) cls+=" active";
+    if(done.has(key)) cls += " done";
+    else if(key === activePhase) cls += " active";
     return `<span class="${cls}">${label}</span>`;
   }).join("");
 }
-
-function paintParent(parent){
+function paintParent(parent={}){
   const stateName = parent.display_state || "Untouched";
   $("bigstate").textContent = stateName;
-  $("bigdot").className = "dot d-"+stateName.replace(/\s/g,"");
+  $("bigdot").className = "dot d-" + stateName.replace(/\s/g, "");
   $("kAttempts").textContent = parent.attempts ?? 0;
   $("kSurfaces").textContent = parent.distinct_surfaces ?? 0;
-  $("kDays").textContent = (parent.days_since_first_seen ?? 0);
-  $("kOwned").textContent = parent.owned ? "✓ Yes" : "Not yet";
+  $("kDays").textContent = parent.days_since_first_seen ?? 0;
+  $("kOwned").textContent = parent.owned ? "Yes" : "Not yet";
+}
+
+async function showStudent(){
+  $("studentHero").classList.remove("hidden"); $("studentView").classList.remove("hidden");
+  $("parentHero").classList.add("hidden"); $("parentView").classList.add("hidden");
+  $("modeStudent").classList.add("active"); $("modeParent").classList.remove("active");
+  setStatus("studentStatus", "Preparing student profile…");
+  try { await ensureRole("student"); setStatus("studentStatus", "Ready for practice."); }
+  catch(err){ setStatus("studentStatus", `Could not prepare student profile: ${err.message}`, true); }
+}
+async function showParent(){
+  $("parentHero").classList.remove("hidden"); $("parentView").classList.remove("hidden");
+  $("studentHero").classList.add("hidden"); $("studentView").classList.add("hidden");
+  $("modeParent").classList.add("active"); $("modeStudent").classList.remove("active");
+  await refreshRollup();
 }
 
 const TRAJ = {improving:"▲", steady:"▬", slipping:"▼", new:"✦"};
-
 async function refreshRollup(){
-  const r = await api("/api/parent/student_a/rollup");
-  $("headline").textContent = r.headline;
-  $("readiness").textContent = "readiness "+r.readiness_pct+"%";
-  $("readinessBar").style.width = r.readiness_pct+"%";
-  let html = "";
-  for(const cl of r.clusters){
-    html += `<div style="font-size:11px;color:var(--muted);text-transform:uppercase;
-             letter-spacing:.5px;margin:8px 0 4px;">${cl.cluster} · ${cl.readiness_pct}% owned</div>`;
-    for(const c of cl.concepts){
-      const k = c.display_state.replace(/\s/g,"");
-      html += `<div style="display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px;">
-        <span class="dot d-${k}" style="width:9px;height:9px;"></span>
-        <span style="flex:1;">${TRAJ[c.trajectory]||""} ${c.concept_id}</span>
-        <span style="color:var(--muted);font-size:12px;">${c.display_state}</span></div>`;
+  try {
+    if(!studentId){ await ensureRole("student"); }
+    await ensureRole("parent");
+    const summary = await api(`/api/parent/${studentId}`);
+    if(summary.concepts && summary.concepts.length){ paintParent(summary.concepts[0]); }
+    const r = await api(`/api/parent/${studentId}/rollup`);
+    $("headline").textContent = r.headline || "No weekly trend yet — start with one practice session.";
+    $("readiness").textContent = `readiness ${r.readiness_pct ?? 0}%`;
+    $("readinessBar").style.width = `${r.readiness_pct ?? 0}%`;
+    const clusters = r.clusters || [];
+    let html = "";
+    for(const cl of clusters){
+      html += `<div class="cluster-title">${escapeHtml(cl.cluster)} · ${cl.readiness_pct ?? 0}% owned</div>`;
+      for(const c of (cl.concepts || [])){
+        const state = c.display_state || "Untouched";
+        const k = state.replace(/\s/g, "");
+        html += `<div class="concept-row"><span class="dot d-${k}" style="width:10px;height:10px;"></span><span style="flex:1;">${escapeHtml(TRAJ[c.trajectory]||"")} ${escapeHtml(c.concept_id)}</span><span style="color:var(--muted);font-size:12px;">${escapeHtml(state)}</span></div>`;
+      }
     }
+    $("conceptGrid").innerHTML = html || `<div class="note">No concept attempts yet.</div>`;
+  } catch(err){
+    $("headline").textContent = `Parent rollup unavailable: ${err.message}`;
+    $("headline").classList.add("error");
   }
-  $("conceptGrid").innerHTML = html;
 }
-
 async function showDigest(){
   const out = $("digestOut");
-  if(out.style.display==="block"){ out.style.display="none"; return; }
-  out.textContent = await fetch("/api/parent/student_a/digest").then(r=>r.text());
-  out.style.display = "block";
+  if(out.style.display === "block"){ out.style.display="none"; return; }
+  try {
+    if(!studentId){ await ensureRole("student"); }
+    await ensureRole("parent");
+    out.textContent = await api(`/api/parent/${studentId}/digest`, {headers:{"Accept":"text/plain"}});
+    out.style.display = "block";
+  } catch(err){ out.textContent = `Digest unavailable: ${err.message}`; out.style.display = "block"; }
 }
-
-const doneSet=new Set();
 
 async function start(){
-  doneSet.clear();
-  const r=await api("/api/session",{method:"POST",body:JSON.stringify({student_id:"student_a"})});
-  sid=r.session_id; phase=r.phase; samples=r.sample_answers;
-  $("feed").innerHTML="";
-  $("phaseLabel").textContent = labelFor(phase);
-  $("question").textContent = r.question;
-  $("answer").value="";
-  renderPhasebar(phase, doneSet);
-  ["submit","fillStrong","fillWeak"].forEach(i=>$(i).disabled=false);
-  $("start").textContent="Restart session";
+  setStudentBusy(true); setStatus("studentStatus", "Starting a fresh session…");
+  try {
+    const user = await ensureRole("student");
+    doneSet.clear();
+    const r = await api("/api/session", {method:"POST", body:JSON.stringify({student_id:user.id})});
+    sid=r.session_id; phase=r.phase; samples=r.sample_answers || {};
+    $("feed").innerHTML=""; $("phaseLabel").textContent=labelFor(phase); $("question").textContent=r.question;
+    $("answer").value=""; renderPhasebar(phase, doneSet); $("start").textContent="Restart session";
+    setStatus("studentStatus", "Session live. Answer in your own words.");
+  } catch(err){ setStatus("studentStatus", `Session could not start: ${err.message}`, true); sid=null; }
+  setStudentBusy(false);
 }
-
-function labelFor(ph){ const f=PHASES.find(p=>p[0]===ph); return f?`${f[1]} — your turn`:ph; }
-
 async function submit(){
   const ans=$("answer").value.trim();
-  if(!ans) return;
-  ["submit","fillStrong","fillWeak"].forEach(i=>$(i).disabled=true);
-  const r=await api(`/api/session/${sid}/turn`,{method:"POST",body:JSON.stringify({answer:ans})});
-
-  $("feed").insertAdjacentHTML("afterbegin",
-    `<div class="turn"><div class="grade g-${r.band||'N'}">${r.band||'?'}</div>
-     <div><div>${labelFor(r.phase)}</div>
-     <div class="meta">${r.reasoning||""}</div></div></div>`);
-
-  doneSet.add(r.phase);
-  paintParent(r.mastery.parent);      // keep the parent view current behind the scenes
-
-  if(r.done){
-    renderPhasebar(null, doneSet);
-    $("phaseLabel").textContent="Session complete 🎉";
-    $("question").textContent="Nice work — all three steps done. Start another session to build toward “Owned”.";
-    $("answer").value="";
-  } else {
-    phase=r.next_phase; samples=r.sample_answers;
-    $("phaseLabel").textContent=labelFor(phase);
-    $("question").textContent=r.next_question;
-    $("answer").value="";
-    renderPhasebar(phase, doneSet);
-    ["submit","fillStrong","fillWeak"].forEach(i=>$(i).disabled=false);
-  }
+  if(!ans || !sid) return;
+  setStudentBusy(true); setStatus("studentStatus", "Reading your reasoning…");
+  try {
+    const r = await api(`/api/session/${sid}/turn`, {method:"POST", body:JSON.stringify({answer:ans})});
+    $("feed").insertAdjacentHTML("afterbegin", `<div class="turn"><div class="grade g-${escapeHtml(r.band||'N')}">${escapeHtml(r.band||'?')}</div><div><div>${escapeHtml(labelFor(r.phase))}</div><div class="meta">${escapeHtml(r.reasoning||"")}</div></div></div>`);
+    doneSet.add(r.phase); paintParent(r.mastery && r.mastery.parent);
+    if(r.done){
+      renderPhasebar(null, doneSet); $("phaseLabel").textContent="Session complete";
+      $("question").textContent="Nice work — all three steps are done. Start another session to build toward Owned.";
+      $("answer").value=""; sid=null; samples={}; setStatus("studentStatus", "Complete. Parent rollup has been updated.");
+    } else {
+      phase=r.next_phase; samples=r.sample_answers || {}; $("phaseLabel").textContent=labelFor(phase); $("question").textContent=r.next_question;
+      $("answer").value=""; renderPhasebar(phase, doneSet); setStatus("studentStatus", "Feedback saved. Continue to the next step.");
+    }
+  } catch(err){ setStatus("studentStatus", `Could not submit answer: ${err.message}`, true); }
+  setStudentBusy(false);
 }
 
-$("start").onclick=start;
-$("submit").onclick=submit;
-$("fillStrong").onclick=()=>$("answer").value=samples.strong||"";
-$("fillWeak").onclick=()=>$("answer").value=samples.weak||"";
-$("digestBtn").onclick=showDigest;
-refreshRollup();
-
+$("modeStudent").onclick=showStudent; $("modeParent").onclick=showParent;
+$("start").onclick=start; $("submit").onclick=submit;
+$("fillStrong").onclick=()=>{$("answer").value=samples.strong||"";};
+$("fillWeak").onclick=()=>{$("answer").value=samples.weak||"";};
+$("refreshParent").onclick=refreshRollup; $("digestBtn").onclick=showDigest;
+renderPhasebar(null, doneSet);
 api("/api/health").then(h=>{
   const b=$("badge");
-  if(h.grading==="live-claude"){ b.textContent="● Live Claude grading"; b.classList.add("live"); }
-  else { b.textContent="● Offline demo grading"; }
-});
+  if(h.grading === "live-claude"){ b.textContent="Live AI grading"; b.classList.add("live"); }
+  else { b.textContent="Demo-safe AI grading"; }
+}).catch(()=>{$("badge").textContent="API status unavailable";});
+showStudent();
 </script>
 </body>
 </html>

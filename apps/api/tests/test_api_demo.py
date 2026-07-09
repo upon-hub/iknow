@@ -69,6 +69,18 @@ def test_health_reports_offline_grading(client: TestClient) -> None:
     assert body["grading"] == "offline-heuristic"
 
 
+def test_demo_ui_is_2026_profile_shell_not_legacy_dark_demo(client: TestClient) -> None:
+    html = client.get("/").text
+    assert "2026 learning profile" in html
+    assert "Student coach" in html
+    assert "Parent profile" in html
+    assert "ensureRole(\"student\")" in html
+    assert "demo.student@iknow.co.nz" in html
+    assert "Demo-safe AI grading" in html
+    assert "#0b1020" not in html
+    assert "Offline demo grading" not in html
+
+
 def test_full_session_flow_and_grading_is_answer_responsive(client: TestClient) -> None:
     _register_student(client)
     start = client.post("/api/session", json={"student_id": "student_a"}).json()
