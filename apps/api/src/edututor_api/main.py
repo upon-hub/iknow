@@ -20,10 +20,11 @@ Endpoints:
 
 from __future__ import annotations
 
+import base64
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 
@@ -34,7 +35,7 @@ from edututor_api.auth.routes import router as auth_router
 from edututor_api.auth.service import init_auth
 from edututor_api.config import settings
 from edututor_api.curriculum.pack import PackRegistry, load_pack
-from edututor_api.llm.provider import build_llm
+from edututor_api.llm.provider import build_llm, build_vision_client
 from edututor_api.models.domain.mastery import DisplayState, Surface
 from edututor_api.services.digest import render_html, render_text
 from edututor_api.services.mastery_engine import project_concept
@@ -45,11 +46,21 @@ from edututor_api.storage.event_store import JsonlEventStore
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
 DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "demo.html"
+VISION_SYSTEM_PROMPT = (
+    "You are iKnow, an education-focused vision evaluator. Analyze student work "
+    "from images clearly and constructively. Identify visible reasoning, mistakes, "
+    "misconceptions, and useful next learning steps."
+)
+VISION_DEFAULT_PROMPT = (
+    "Analyze this image for educational evaluation. Describe the visible work, "
+    "identify any mistakes or misconceptions, and suggest next learning steps."
+)
 
 app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0")
 
 # Process-wide singletons. Single-household scale (CLAUDE.md Phase A).
 _llm, _model_extract, _model_grade, _is_live = build_llm()
+_vision_client = build_vision_client()
 _registry = PackRegistry()  # loads every pack under packages/curriculum-packs/
 _store = JsonlEventStore(DATA_DIR / "events.jsonl")
 _sessions: dict[str, Session] = {}
@@ -134,6 +145,7 @@ async def health() -> dict[str, Any]:
     return {
         "status": "ok",
         "grading": "live-claude" if _is_live else "offline-heuristic",
+        "vision": "live-azure-foundry" if _vision_client is not None else "not-configured",
         "packs_loaded": _registry.list_ids(),
         "default_pack": DEFAULT_PACK_ID,
     }
@@ -170,6 +182,45 @@ async def get_pack(pack_id: str) -> dict[str, Any]:
         "source": pack.source,
         "last_updated": pack.last_updated,
     }
+
+
+@app.post("/api/vision")
+async def analyze_vision(
+    image: UploadFile = File(...),
+    prompt: str | None = Form(default=None),
+) -> dict[str, str]:
+    """Analyze an uploaded image with Azure Foundry GPT-5 Nano vision."""
+    if _vision_client is None:
+        raise HTTPException(status_code=503, detail="Azure Foundry vision is not configured")
+
+    content_type = image.content_type or ""
+    if content_type and not content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="uploaded file must be an image")
+
+    try:
+        image_bytes = await image.read()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="could not read uploaded image") from exc
+    finally:
+        await image.close()
+
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail="uploaded image is empty")
+
+    text_prompt = prompt.strip() if prompt and prompt.strip() else VISION_DEFAULT_PROMPT
+    image_base64 = base64.b64encode(image_bytes).decode("ascii")
+
+    try:
+        analysis = await _vision_client.complete_vision(
+            system=VISION_SYSTEM_PROMPT,
+            prompt=text_prompt,
+            image_base64=image_base64,
+            model=settings.azure_foundry_vision_model,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"vision analysis failed: {exc}") from exc
+
+    return {"analysis": analysis, "model": settings.azure_foundry_vision_model}
 
 
 @app.post("/api/session", response_model=StartResponse)

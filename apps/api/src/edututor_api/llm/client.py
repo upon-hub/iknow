@@ -13,6 +13,7 @@ Three implementations:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 from collections.abc import Callable
@@ -105,6 +106,59 @@ class OpenAIClient:
         )
         text = resp.choices[0].message.content or ""
         return parse_json_object(text)
+
+
+class AzureVisionClient:
+    """Azure Foundry vision client for image evaluation.
+
+    The OpenAI SDK import is lazy to keep provider packages out of import-time
+    business logic. Azure Foundry exposes OpenAI-compatible chat completions at the
+    configured endpoint, and ``deployment_name`` is the deployed model id.
+    """
+
+    def __init__(
+        self,
+        azure_endpoint: str,
+        api_key: str,
+        deployment_name: str = "gpt-5-nano",
+        *,
+        max_tokens: int = 1024,
+    ) -> None:
+        from openai import AzureOpenAI  # lazy: keep SDK out of import graph
+
+        self._client = AzureOpenAI(
+            api_key=api_key,
+            base_url=azure_endpoint.rstrip("/"),
+            api_version="preview",
+        )
+        self._deployment_name = deployment_name
+        self._max_tokens = max_tokens
+
+    async def complete_vision(
+        self, *, system: str, prompt: str, image_base64: str, model: str
+    ) -> str:
+        selected_model = model or self._deployment_name
+        resp = await asyncio.to_thread(
+            self._client.chat.completions.create,
+            model=selected_model,
+            max_completion_tokens=self._max_tokens,
+            messages=[
+                {"role": "system", "content": system},
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt},
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:image/jpeg;base64,{image_base64}",
+                            },
+                        },
+                    ],
+                },
+            ],
+        )
+        return resp.choices[0].message.content or ""
 
 
 class StubLLMClient:

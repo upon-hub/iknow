@@ -10,8 +10,10 @@ Keeps that branch out of the request path and the orchestrator.
 
 from __future__ import annotations
 
+import os
+
 from edututor_api.config import settings
-from edututor_api.llm.client import AnthropicClient, LLMClient, OpenAIClient
+from edututor_api.llm.client import AnthropicClient, AzureVisionClient, LLMClient, OpenAIClient
 from edututor_api.llm.heuristic import HeuristicLLMClient
 
 
@@ -47,3 +49,20 @@ def build_llm() -> tuple[LLMClient, str, str, bool]:
 
     heuristic = HeuristicLLMClient(extract_model="extract", grade_model="grade")
     return heuristic, "extract", "grade", False
+
+
+
+def build_vision_client() -> AzureVisionClient | None:
+    """Return an Azure Foundry vision client when the required env is configured."""
+    api_key = os.getenv("AZURE_FOUNDRY_API_KEY") or settings.azure_foundry_api_key
+    azure_endpoint = os.getenv("AZURE_FOUNDRY_BASE_URL") or settings.azure_foundry_base_url
+    deployment_name = os.getenv("AZURE_FOUNDRY_VISION_MODEL") or settings.azure_foundry_vision_model
+
+    if not api_key or not azure_endpoint:
+        return None
+
+    return AzureVisionClient(
+        azure_endpoint=azure_endpoint,
+        api_key=api_key,
+        deployment_name=deployment_name or "gpt-5-nano",
+    )

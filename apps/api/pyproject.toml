@@ -11,6 +11,7 @@ dependencies = [
     "openai>=1.40",
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.20",
     "passlib[argon2]>=1.7",
     "python-jose[cryptography]>=3.3",
     "aiosqlite>=0.20",

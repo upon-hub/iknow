@@ -20,6 +20,9 @@ class Settings(BaseSettings):
 
     anthropic_api_key: str | None = None
     openai_api_key: str | None = None
+    azure_foundry_api_key: str | None = None
+    azure_foundry_base_url: str | None = None
+    azure_foundry_vision_model: str = "gpt-5-nano"
 
     # Explicit provider selection. When None, the factory infers from which API key
     # is set (OpenAI preferred, then Anthropic, else offline heuristic).
