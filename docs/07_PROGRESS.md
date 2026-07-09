@@ -23,8 +23,7 @@ uv run uvicorn edututor_api.main:app --reload --port 8000
 docker compose up --build
 ```
 
-Quality bar: **38 tests pass, ruff clean, mypy strict clean.** CI enforces this on
-every push/PR. **Deploy-ready** for local Ubuntu / VPS / Azure — see
+Quality bar: **tests pass, ruff clean, mypy strict clean** when run locally. GitHub Actions CI is intentionally disabled. **Deploy-ready** for local Ubuntu / VPS / Azure — see
 [`docs/08_DEPLOYMENT.md`](08_DEPLOYMENT.md). Verified live end-to-end.
 
 ---
@@ -44,7 +43,6 @@ every push/PR. **Deploy-ready** for local Ubuntu / VPS / Azure — see
 | **Offline demo grader** | ✅ Done | `llm/heuristic.py` — answer-responsive, no key needed |
 | **Parent weekly rollup** (Phase 2) | ✅ Done | `services/rollup_engine.py` — multi-concept, clustered, trajectory, readiness %, intervention windows |
 | **Saturday digest** | ✅ Done | `services/digest.py` (text+HTML) + `workers/digest_cron.py` (cron) |
-| **CI** | ✅ Done | `.github/workflows/ci.yml` — ruff + mypy + pytest on every push/PR |
 | **Deploy packaging** | ✅ Done | `Dockerfile` + `docker-compose.yml` + `docs/08_DEPLOYMENT.md` (local/VPS/Azure) |
 
 ### Invariants honoured from day one

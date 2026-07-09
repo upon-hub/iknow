@@ -34,7 +34,6 @@ with a persistent disk:
 |---|---|---|---|---|
 | **Hetzner CX22** | **~NZ$7** | Easy | EU only ⚠️ | Absolute cheapest, personal pilot only |
 | **DigitalOcean droplet (SYD1)** | **~US$6** | Easy | **Sydney ✅** | **Recommended** — cheap + AU residency |
-| Fly.io | ~US$3–5 + vol | Easy-ish | Sydney ✅ | CLI-first deploys |
 | Railway | ~US$5 + usage | Easiest UI | US/EU ⚠️ | Beginner-friendly, no AU |
 | **Azure Container Apps** | ~US$15–40+ | Harder | Sydney ✅ | **Productisation** (roadmap target) |
 | Vercel / Cloud Run / Lambda | — | Easy | varies | ❌ Avoid: ephemeral disk wipes events |
@@ -184,69 +183,9 @@ sudo apt install -y caddy && sudo systemctl reload caddy
 
 ---
 
-## Option G — Fly.io (Sydney; easiest with AU residency)
+## Removed option — Fly.io
 
-Fly auto-builds the `Dockerfile`, runs in Sydney (`syd`) for NZ data residency, and
-the repo ships a ready `fly.toml`. **One app only** — FastAPI serves both the API and
-the embedded UI, so there is *no* separate frontend app to create.
-
-**First-time setup (from repo root):**
-```bash
-# install the CLI once: https://fly.io/docs/flyctl/install/
-fly auth login
-fly launch --no-deploy --copy-config --name iknownz --region syd
-fly volumes create iknow_data --region syd --size 1     # persists the event store
-fly deploy
-fly open                                                 # https://iknownz.fly.dev
-```
-
-Optional live grading: `fly secrets set ANTHROPIC_API_KEY=sk-ant-...`
-
-**Custom domain (iknow.co.nz):**
-```bash
-fly certs add iknow.co.nz          # then add the A/AAAA + _acme-challenge records it prints
-fly certs add www.iknow.co.nz      # optional www
-```
-Fly issues a Let's Encrypt cert automatically once DNS resolves.
-
-### Naming gotcha (why you might see extra apps)
-
-Fly app names are **globally unique** and become your URL. If you ran `fly launch`
-before this config existed, you may have leftover apps:
-- **`iknow-<suffix>`** — Fly's default `<dir>-<random>` name (your folder is `iknow`).
-- **`edututor-web` / `edututor-api`** — from the *old* two-tier idea (separate
-  Next.js web + API). **That split no longer exists** — the app is a single service.
-
-You only need **one** app named **`iknow`** (matches `fly.toml`). Remove the rest:
-```bash
-fly apps list
-fly apps destroy edututor-web      # orphan from the obsolete two-app layout
-fly apps destroy edututor-api      # obsolete name; we standardise on 'iknow'
-fly apps destroy iknow-me2v8q      # Fly's auto-named throwaway
-# keep ONLY 'iknow' (the name in fly.toml, matching iknow.co.nz)
-```
-
-> If `fly apps destroy iknow` is needed to free the bare name (e.g. it was taken by a
-> throwaway), destroy it first, then `fly launch ... --name iknow` recreates it clean.
-
-> Redeploy after changes: `fly deploy`. Data on the volume is untouched by deploys.
-
-### Hands-off auto-deploy (CI/CD)
-
-`.github/workflows/deploy.yml` redeploys to Fly **on every push to `main`, after CI
-passes** — so once it's set up you never run `fly deploy` by hand again.
-
-One-time setup:
-```bash
-fly tokens create deploy -x 999999h        # prints a token
-```
-Then add it as a repo secret: **GitHub → Settings → Secrets and variables → Actions
-→ New repository secret**, name `FLY_API_TOKEN`, paste the token.
-
-That's it. Future `git push` to main → CI (ruff/mypy/pytest) → `flyctl deploy` →
-live. The volume (and its data) is untouched by deploys. Until the secret exists the
-deploy step skips cleanly with a warning (CI itself is unaffected). You can also
-trigger it manually from the **Actions** tab (“Run workflow”).
+Fly.io deployment has been decommissioned for this repo. The root `fly.toml` and GitHub Actions auto-deploy workflows were removed because the live service now runs on the forecast VM behind Cloudflare/Caddy. Do not recreate Fly auto-deploy unless this deployment strategy is explicitly changed.
 
 ---
 
@@ -265,13 +204,6 @@ doctl compute volume delete <volume-id>
 
 # if you reserved a floating IP or created a project, also:
 doctl compute reserved-ip list && doctl compute reserved-ip delete <ip>
-```
-
-**Fly.io** — keep only `iknow`:
-```bash
-fly apps list
-fly apps destroy edututor-web edututor-api iknow-me2v8q   # any name that isn't 'iknow'
-fly volumes list -a iknow                                 # confirm one volume remains
 ```
 
 **Azure** — one command removes the whole resource group:

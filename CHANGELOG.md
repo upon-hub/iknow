@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## [Unreleased] - 2026-07-09
 
+### Removed — Obsolete GitHub/Fly deploy automation
+- Removed `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, and root `fly.toml`; Fly.io is no longer the deployment path.
+- Updated docs to state GitHub Actions CI/deploy is intentionally disabled and deployment is handled by the forecast VM Docker/Caddy/Cloudflare path.
+
 ### Added — Vision Support (Azure Foundry gpt-5-nano)
 - **POST /api/vision endpoint** (commit 7181415) — accepts image upload, base64-encodes, sends to Azure Foundry gpt-5-nano ($0.05/1M tokens) for analysis. Returns {analysis, model}. 100x cheaper than GPT-5.5 for image tasks.
 - **AzureVisionClient** in llm/client.py — lazy-imported AzureOpenAI SDK, sends image_url multimodal content. Follows existing Protocol-based pattern.

@@ -34,7 +34,7 @@ Anti-patterns this avoids:
 - Anthropic API key + budget alerts configured.
 - Azure subscription + AU-East resource group provisioned (deployment infra later).
 - `.env.example` and secret management pattern locked.
-- CI skeleton (GitHub Actions: lint, typecheck, test).
+- Local quality gate documented: lint, typecheck, test before handoff.
 
 ### Exit criteria
 - `docker compose up` brings full local stack online.

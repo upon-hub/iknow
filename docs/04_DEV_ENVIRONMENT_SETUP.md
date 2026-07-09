@@ -30,7 +30,6 @@ account.
 
 ```
 iknow/
-├── .github/workflows/ci.yml          # ruff + mypy + pytest on every push/PR
 ├── apps/
 │   └── api/                          # the entire backend + demo UI
 │       ├── pyproject.toml            # deps, managed by uv
@@ -86,9 +85,7 @@ uv sync --extra dev
 uv run uvicorn edututor_api.main:app --reload --port 8000
 ```
 
-Open `http://localhost:8000`: left panel runs a student session, right panel is the
-parent dashboard + weekly rollup + Saturday-digest preview. Grading runs **offline by
-default** (heuristic). Set `ANTHROPIC_API_KEY` for live Claude grading.
+Open `http://localhost:8000`: the embedded page runs the learner-first practice flow and exposes parent proof as a secondary layer. Grading uses the configured backend provider; set provider keys in the deployment environment.
 
 ### Other entry points
 
@@ -103,7 +100,7 @@ uv run python -m edututor_api.workers.digest_cron --stdout
 ANTHROPIC_API_KEY=... uv run python -m edututor_api.services.marking_eval ncea_l1_physics_waves
 ```
 
-### The CI gate (run before every commit)
+### Local quality gate (run before every commit)
 
 ```bash
 cd apps/api
@@ -112,7 +109,7 @@ uv run mypy .
 uv run pytest
 ```
 
-CI (`.github/workflows/ci.yml`) runs exactly these on every push/PR.
+GitHub Actions CI is intentionally disabled for this repo; run these locally before committing.
 
 ---
 

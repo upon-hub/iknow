@@ -47,7 +47,7 @@ uv run python -m edututor_api.workers.digest_cron --stdout
 # Marking reliability eval (needs real NZQA data + ANTHROPIC_API_KEY — see docs/09)
 uv run python -m edututor_api.services.marking_eval ncea_l1_physics_waves
 
-# Tests / lint / typecheck (the CI gate)
+# Tests / lint / typecheck (local quality gate)
 uv run pytest
 uv run pytest tests/test_mastery_engine.py -v      # a single test file
 uv run ruff check . && uv run mypy .
@@ -89,7 +89,7 @@ All LLM calls go through `llm/client.py` (the only module allowed to import a pr
 
 ## Code Conventions
 
-- Python: ruff lint, mypy strict, all type hints mandatory — enforced by CI (`.github/workflows/ci.yml`)
+- Python: ruff lint, mypy strict, all type hints mandatory — run the local quality gate before commits; GitHub Actions CI is intentionally disabled
 - Domain models (Pydantic v2) live in `models/domain/`. *Phase B:* DB models (SQLModel) in `models/db/`, separate classes + mappers (never dual-purpose)
 - Async-first throughout the API. No sync DB drivers
 - Tests co-located under `tests/`: `foo.py` + `test_foo.py`. pytest, not unittest
@@ -126,7 +126,7 @@ These are designs to create when needed (see `docs/05_CLAUDE_CODE_GUIDE.md` for 
 - Branch naming: `phase{N}/{short-desc}` e.g. `phase1/wave-concept-graph`
 - Commits: Conventional Commits format (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`)
 - Each phase exit-criterion lands as one PR before merge to main
-- Never commit directly to main
+- Never commit directly to main unless explicitly doing operational cleanup on this private repo
 
 ## What's Out of Scope for Phase A
 
