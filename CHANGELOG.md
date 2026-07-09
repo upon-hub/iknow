@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [Unreleased] - 2026-07-09
+
+### Added — Vision Support (Azure Foundry gpt-5-nano)
+- **POST /api/vision endpoint** (commit 7181415) — accepts image upload, base64-encodes, sends to Azure Foundry gpt-5-nano ($0.05/1M tokens) for analysis. Returns {analysis, model}. 100x cheaper than GPT-5.5 for image tasks.
+- **AzureVisionClient** in llm/client.py — lazy-imported AzureOpenAI SDK, sends image_url multimodal content. Follows existing Protocol-based pattern.
+- **build_vision_client()** in llm/provider.py — reads AZURE_FOUNDRY_API_KEY + AZURE_FOUNDRY_BASE_URL from env.
+- **Config** (config.py) — added azure_foundry_api_key, azure_foundry_base_url, azure_foundry_vision_model (default: gpt-5-nano).
+- **docker-compose.yml** — passes AZURE_FOUNDRY env vars to container.
+- **Health endpoint** now reports vision status.
+
+### Infrastructure — Model Routing
+- Text/reasoning stays on gpt-5.5 ($5/1M), image evaluation uses gpt-5-nano ($0.05/1M)
+- gpt-4o-mini deprecated — gpt-5-nano is the replacement for cheap vision tasks
+
+---
 
 ## [Unreleased] - 2026-07-08
 
