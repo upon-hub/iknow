@@ -1,0 +1,473 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iKnow — parent dashboard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ef;
+      --panel: #fff;
+      --ink: #2a1f16;
+      --muted: #6d6259;
+      --line: #eadfce;
+      --accent: #a96b36;
+      --accent-soft: #fcf2e6;
+      --green: #2d7a58;
+      --blue: #3568c8;
+      --danger: #bb4040;
+      --shadow: 0 18px 55px rgba(61,39,20,.08);
+      --status-top: #4a2f19;
+      --status-bottom: #6a4121;
+    }
+    html[data-theme="light"] {
+      --bg: #f6f3ef;
+      --panel: #fff;
+      --ink: #2a1f16;
+      --muted: #6d6259;
+      --line: #eadfce;
+      --accent: #a96b36;
+      --accent-soft: #fcf2e6;
+      --green: #2d7a58;
+      --blue: #3568c8;
+      --danger: #bb4040;
+      --shadow: 0 18px 55px rgba(61,39,20,.08);
+      --status-top: #4a2f19;
+      --status-bottom: #6a4121;
+    }
+    html[data-theme="dark"] {
+      --bg: #16120e;
+      --panel: #221b14;
+      --ink: #f5ede4;
+      --muted: #b8a99b;
+      --line: #3d3227;
+      --accent: #d4955b;
+      --accent-soft: #3d2615;
+      --green: #5ecf96;
+      --blue: #6aa1ff;
+      --danger: #ff6b6b;
+      --shadow: 0 18px 55px rgba(0,0,0,.35);
+      --status-top: #2b1c11;
+      --status-bottom: #3d2715;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16120e;
+        --panel: #221b14;
+        --ink: #f5ede4;
+        --muted: #b8a99b;
+        --line: #3d3227;
+        --accent: #d4955b;
+        --accent-soft: #3d2615;
+        --green: #5ecf96;
+        --blue: #6aa1ff;
+        --danger: #ff6b6b;
+        --shadow: 0 18px 55px rgba(0,0,0,.35);
+        --status-top: #2b1c11;
+        --status-bottom: #3d2715;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; background: linear-gradient(180deg, var(--panel) 0, var(--bg) 100%); color: var(--ink); }
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 1000;
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      display: grid; place-items: center; font-size: 18px; cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 44px; }
+    .hero, .panel, .card { background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 24px; box-shadow: var(--shadow); }
+    .hero { padding: 24px; display:grid; grid-template-columns: 1.2fr .8fr; gap: 16px; align-items: stretch; }
+    h1 { margin: 8px 0 10px; font-size: clamp(30px, 5vw, 54px); line-height: .96; }
+    .lede { margin:0; color: var(--muted); line-height: 1.6; max-width: 62ch; }
+    .badge { display:inline-flex; width: fit-content; align-items:center; gap:8px; padding: 8px 12px; border-radius:999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; }
+    .status { padding: 20px; border-radius: 22px; background: linear-gradient(180deg, var(--status-top), var(--status-bottom)); color: #fff; display:grid; gap:12px; }
+    .status .small { opacity:.86; font-size:13px; line-height:1.5; }
+    .chiprow, .buttonrow { display:flex; flex-wrap: wrap; gap: 10px; }
+    .btn, button { border:0; border-radius: 15px; padding: 12px 15px; font: inherit; font-weight: 800; cursor:pointer; }
+    .btn.primary { background: var(--panel); color: var(--ink); }
+    .btn.secondary { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.18); }
+    .btn.ghost { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); }
+    .layout { display:grid; grid-template-columns: 290px minmax(0,1fr); gap: 16px; margin-top: 18px; }
+    .panel { padding: 18px; }
+    .panel h2 { margin: 0 0 8px; font-size: 25px; }
+    .panel p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .toolbar { display:flex; gap:10px; flex-wrap: wrap; margin: 14px 0 0; }
+    .toolbar .btn { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); }
+    .toolbar .btn.active { background: var(--accent); color:var(--panel); }
+    .sidebar { display:grid; gap: 14px; align-content: start; }
+    .card { padding: 14px; }
+    .card h3 { margin:0 0 8px; font-size: 18px; }
+    .child-list { display:grid; gap: 10px; margin-top: 12px; }
+    .child-item { border: 1px solid var(--line); border-radius: 18px; padding: 12px; background:var(--panel); cursor:pointer; }
+    .child-item.active { border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: var(--accent-soft); }
+    .child-item strong { display:block; }
+    .child-item small { color: var(--muted); }
+    .main { display:grid; gap: 16px; }
+    .summary-grid { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .summary { padding: 14px; border-radius: 18px; border:1px solid var(--line); background:var(--panel); }
+    .summary b { display:block; font-size: 26px; margin-bottom: 2px; }
+    .summary span { color: var(--muted); font-size: 13px; }
+    .two-col { display:grid; grid-template-columns: 1.05fr .95fr; gap: 16px; }
+    .stack { display:grid; gap: 12px; }
+    .detail { border:1px solid var(--line); border-radius: 18px; background:var(--panel); padding: 14px; }
+    .detail .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .detail .value { margin-top: 4px; font-weight: 800; }
+    .rollup-headline { font-size: 18px; font-weight: 800; line-height: 1.5; }
+    .cluster { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+    .cluster-title { font-weight: 800; margin-bottom: 8px; }
+    .concept-row { display:flex; align-items:center; gap: 10px; padding: 8px 0; border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent); }
+    .concept-row:first-child { border-top: 0; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display:inline-block; }
+    .d-untouched, .d-Untouched { background:#c5b4a1; }
+    .d-started, .d-Started { background: var(--blue); }
+    .d-growing, .d-Growing { background: #d6a73c; }
+    .d-owned, .d-Owned { background: var(--green); }
+    .d-mastered, .d-Mastered { background: #5d34a6; }
+    .form { display:grid; gap: 10px; }
+    label { display:grid; gap: 7px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    input, textarea, select {
+      width:100%; border:1px solid var(--line); border-radius: 14px; padding: 12px 13px; font: inherit; background:var(--panel); color: var(--ink);
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .msg { min-height: 20px; font-size: 13px; font-weight: 700; }
+    .msg.error { color: var(--danger); }
+    .msg.ok { color: var(--green); }
+    .muted { color: var(--muted); }
+    .hide { display:none !important; }
+    .pillrow { display:flex; gap:8px; flex-wrap: wrap; }
+    .pill { border:1px solid var(--line); background:var(--panel); border-radius:999px; padding: 9px 12px; font-weight: 800; cursor:pointer; }
+    .pill.active { background: var(--accent); color:var(--panel); border-color: var(--accent); }
+    .toggle { display:flex; gap:8px; flex-wrap: wrap; }
+    .digest { white-space: pre-wrap; font-family: inherit; border:1px solid var(--line); border-radius: 16px; background:var(--panel); padding: 14px; display:none; }
+    @media (max-width: 980px) {
+      .hero, .layout, .two-col, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badge">Parent dashboard</div>
+        <h1>Weekly learning without exposing the child’s answers.</h1>
+        <p class="lede">Pick a child, see the score-free rollup, inspect the concept list, preview the digest email, and update child profiles in one place.</p>
+        <div class="toolbar">
+          <a class="btn ghost" href="/">Back to sign-in</a>
+          <button class="btn ghost" id="refreshAllBtn" type="button">Refresh</button>
+          <button class="btn ghost" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </div>
+      <aside class="status">
+        <div id="statusBadge" class="badge">Loading…</div>
+        <div>
+          <strong id="userName">Not signed in</strong>
+          <div class="small" id="userMeta">Sign in as a parent to use the dashboard.</div>
+        </div>
+        <div class="chiprow" id="childChips"></div>
+      </aside>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="card">
+          <h3>Your children</h3>
+          <p>Select a child to see the latest parent-safe rollup.</p>
+          <div class="child-list" id="childList"></div>
+        </section>
+        <section class="card">
+          <h3>Selected child</h3>
+          <div class="detail"><div class="label">Name</div><div class="value" id="selectedName">None</div></div>
+          <div class="detail"><div class="label">Curriculum</div><div class="value" id="selectedCurriculum">—</div></div>
+          <div class="detail"><div class="label">Focus</div><div class="value" id="selectedFocus">—</div></div>
+          <div class="detail"><div class="label">Notes</div><div class="value muted" id="selectedNotes">Choose a child profile to populate the dashboard.</div></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="panel">
+          <h2>Overview</h2>
+          <p>These numbers are category-only. No raw score or per-answer detail appears here.</p>
+          <div class="summary-grid" id="summaryGrid"></div>
+        </section>
+
+        <section class="two-col">
+          <section class="panel">
+            <h2>Weekly rollup</h2>
+            <p id="rollupHeadline" class="rollup-headline">Choose a child to load the latest rollup.</p>
+            <div class="stack" id="clusterList"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Child profile editor</h2>
+            <p>Create a new child profile or update the selected one.</p>
+            <div class="toggle" style="margin: 14px 0 8px;">
+              <button class="pill active" type="button" data-form-mode="create">Create</button>
+              <button class="pill" type="button" data-form-mode="edit">Edit selected</button>
+            </div>
+            <form class="form" id="childForm">
+              <label>Name <input id="childName" type="text" placeholder="Child name"></label>
+              <label>Email <input id="childEmail" type="email" placeholder="Optional email"></label>
+              <div class="two-col" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+                <label>Curriculum <input id="childCurriculum" type="text" placeholder="e.g. NCEA L1"></label>
+                <label>Level <input id="childLevel" type="text" placeholder="e.g. l1"></label>
+              </div>
+              <label>Focus <input id="childFocus" type="text" placeholder="e.g. waves and light"></label>
+              <label>Notes <textarea id="childNotes" placeholder="Context, goals, or support notes"></textarea></label>
+              <button class="btn primary" type="submit" id="saveChildBtn">Save profile</button>
+              <div id="childMsg" class="msg"></div>
+            </form>
+          </section>
+        </section>
+
+        <section class="panel">
+          <h2>Digest preview</h2>
+          <p>Use this to preview the Sunday-style summary that parents can share or save.</p>
+          <div class="buttonrow" style="margin-top:14px;">
+            <button class="btn ghost" id="digestBtn" type="button">Toggle digest</button>
+            <button class="btn ghost" id="loadRollupBtn" type="button">Reload rollup</button>
+          </div>
+          <div class="digest" id="digestOut"></div>
+          <div id="dashboardMsg" class="msg"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const state = { user: null, children: [], selectedId: null, mode: 'create', digestOpen: false };
+
+    async function api(path, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      const response = await fetch(path, { credentials: 'same-origin', ...options, headers });
+      const contentType = response.headers.get('content-type') || '';
+      const body = contentType.includes('application/json') ? await response.json() : await response.text();
+      if (!response.ok) throw new Error(body && body.detail ? body.detail : body || `${response.status} ${response.statusText}`);
+      return body;
+    }
+
+    function setMsg(id, text, kind = '') {
+      const el = $(id);
+      el.textContent = text || '';
+      el.className = kind ? `msg ${kind}` : 'msg';
+    }
+
+    function summaryItems(payload) {
+      const summary = payload?.summary || {};
+      return [
+        ['Untouched', summary.Untouched ?? summary.untouched ?? 0],
+        ['Started', summary.Started ?? summary.started ?? 0],
+        ['Growing', summary.Growing ?? summary.growing ?? 0],
+        ['Owned', summary.Owned ?? summary.owned ?? 0],
+      ];
+    }
+
+    function renderChildren() {
+      const list = $('childList');
+      const chips = $('childChips');
+      list.innerHTML = '';
+      chips.innerHTML = '';
+      if (!state.children.length) {
+        list.innerHTML = '<div class="detail muted">No child profiles yet.</div>';
+        return;
+      }
+      state.children.forEach((child, index) => {
+        const active = child.id === state.selectedId;
+        const item = document.createElement('div');
+        item.className = `child-item${active ? ' active' : ''}`;
+        item.innerHTML = `<strong>${escapeHtml(child.name)}</strong><small>${escapeHtml(child.curriculum || 'No curriculum')} · ${escapeHtml(child.level || 'No level')}</small>`;
+        item.addEventListener('click', () => selectChild(child.id));
+        list.appendChild(item);
+        if (index < 4) {
+          const chip = document.createElement('button');
+          chip.className = `pill${active ? ' active' : ''}`;
+          chip.type = 'button';
+          chip.textContent = child.name;
+          chip.addEventListener('click', () => selectChild(child.id));
+          chips.appendChild(chip);
+        }
+      });
+    }
+
+    function renderSelectedChild() {
+      const child = state.children.find((c) => c.id === state.selectedId);
+      $('selectedName').textContent = child ? child.name : 'None';
+      $('selectedCurriculum').textContent = child ? `${child.curriculum || '—'} · ${child.level || '—'}` : '—';
+      $('selectedFocus').textContent = child ? (child.subject_focus || '—') : '—';
+      $('selectedNotes').textContent = child ? (child.notes || '—') : 'Choose a child profile to populate the dashboard.';
+      if (child) {
+        $('childName').value = child.name || '';
+        $('childEmail').value = child.email || '';
+        $('childCurriculum').value = child.curriculum || '';
+        $('childLevel').value = child.level || '';
+        $('childFocus').value = child.subject_focus || '';
+        $('childNotes').value = child.notes || '';
+      }
+    }
+
+    function renderModeButtons() {
+      document.querySelectorAll('[data-form-mode]').forEach((btn) => btn.classList.toggle('active', btn.dataset.formMode === state.mode));
+      $('saveChildBtn').textContent = state.mode === 'edit' ? 'Update selected profile' : 'Save profile';
+    }
+
+    async function selectChild(childId) {
+      state.selectedId = childId;
+      renderChildren();
+      renderSelectedChild();
+      await loadDashboard();
+    }
+
+    async function loadProfile() {
+      const user = await api('/auth/me');
+      state.user = user;
+      $('userName').textContent = user.name;
+      $('userMeta').textContent = `${user.email} · ${user.role}`;
+      $('statusBadge').textContent = user.role === 'parent' ? 'Parent account ready' : 'Signed in, but not a parent';
+      $('logoutBtn').disabled = false;
+      return user;
+    }
+
+    async function loadChildren() {
+      const payload = await api('/auth/profiles');
+      state.children = payload.children || [];
+      if (!state.selectedId && state.children.length) state.selectedId = state.children[0].id;
+      if (state.selectedId && !state.children.some((child) => child.id === state.selectedId)) state.selectedId = state.children[0]?.id || null;
+      renderChildren();
+      renderSelectedChild();
+      renderModeButtons();
+    }
+
+    async function loadDashboard() {
+      if (!state.selectedId) {
+        $('summaryGrid').innerHTML = '<div class="detail muted">Create a child profile to see rollup data.</div>';
+        $('clusterList').innerHTML = '<div class="detail muted">No child selected.</div>';
+        $('rollupHeadline').textContent = 'Choose a child to load the latest rollup.';
+        $('digestOut').style.display = 'none';
+        return;
+      }
+      const [summary, rollup, digest] = await Promise.all([
+        api(`/api/parent/${state.selectedId}`),
+        api(`/api/parent/${state.selectedId}/rollup`),
+        api(`/api/parent/${state.selectedId}/digest`, { headers: { Accept: 'text/plain' } }),
+      ]);
+      $('summaryGrid').innerHTML = summaryItems(summary).map(([label, value]) => `<div class="summary"><b>${escapeHtml(value)}</b><span>${escapeHtml(label)}</span></div>`).join('');
+      $('rollupHeadline').textContent = rollup.headline || 'No weekly trend yet.';
+      $('clusterList').innerHTML = (rollup.clusters || []).map((cluster) => {
+        const concepts = (cluster.concepts || []).map((concept) => {
+          const cls = `dot d-${String(concept.display_state || 'Untouched').replace(/\s/g, '')}`;
+          return `<div class="concept-row"><span class="${cls}"></span><span style="flex:1;">${escapeHtml(concept.concept_id)}</span><strong>${escapeHtml(concept.display_state || '')}</strong></div>`;
+        }).join('');
+        return `<div class="cluster"><div class="cluster-title">${escapeHtml(cluster.cluster)} · ${escapeHtml(cluster.readiness_pct ?? 0)}% owned</div>${concepts || '<div class="muted">No concepts yet.</div>'}</div>`;
+      }).join('') || '<div class="detail muted">No concept data yet.</div>';
+      $('digestOut').textContent = digest;
+      if (state.digestOpen) $('digestOut').style.display = 'block';
+      setMsg('dashboardMsg', 'Dashboard refreshed.', 'ok');
+    }
+
+    async function loadAll() {
+      try {
+        await loadProfile();
+        await loadChildren();
+        await loadDashboard();
+        $('statusBadge').textContent = 'Dashboard loaded';
+      } catch (err) {
+        $('statusBadge').textContent = 'Sign in required';
+        $('userMeta').textContent = err.message;
+        $('summaryGrid').innerHTML = '<div class="detail muted">Sign in as a parent to view the dashboard.</div>';
+        $('clusterList').innerHTML = '<div class="detail muted">Sign in as a parent to view the dashboard.</div>';
+        $('logoutBtn').disabled = true;
+      }
+    }
+
+    async function saveChild(event) {
+      event.preventDefault();
+      const payload = {
+        name: $('childName').value.trim(),
+        email: $('childEmail').value.trim() || null,
+        curriculum: $('childCurriculum').value.trim(),
+        level: $('childLevel').value.trim(),
+        subject_focus: $('childFocus').value.trim(),
+        notes: $('childNotes').value.trim(),
+      };
+      try {
+        if (state.mode === 'edit' && state.selectedId) {
+          const updated = await api(`/auth/children/${state.selectedId}`, { method: 'PATCH', body: JSON.stringify(payload) });
+          state.selectedId = updated.id;
+          setMsg('childMsg', 'Profile updated.', 'ok');
+        } else {
+          const created = await api('/auth/children', { method: 'POST', body: JSON.stringify(payload) });
+          state.selectedId = created.id;
+          setMsg('childMsg', 'Profile created.', 'ok');
+        }
+        await loadChildren();
+        await loadDashboard();
+      } catch (err) {
+        setMsg('childMsg', err.message, 'error');
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[ch]));
+    }
+
+    document.querySelectorAll('[data-form-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.formMode;
+        renderModeButtons();
+      });
+    });
+    $('childForm').addEventListener('submit', saveChild);
+    $('digestBtn').addEventListener('click', () => {
+      state.digestOpen = !state.digestOpen;
+      $('digestOut').style.display = state.digestOpen ? 'block' : 'none';
+    });
+    $('loadRollupBtn').addEventListener('click', async () => {
+      try { await loadDashboard(); } catch (err) { setMsg('dashboardMsg', err.message, 'error'); }
+    });
+    $('refreshAllBtn').addEventListener('click', loadAll);
+    $('logoutBtn').addEventListener('click', async () => {
+      try { await api('/auth/logout', { method: 'POST' }); } catch (_err) {}
+      state.user = null;
+      state.children = [];
+      state.selectedId = null;
+      $('userName').textContent = 'Not signed in';
+      $('userMeta').textContent = 'Sign in as a parent to use the dashboard.';
+      $('statusBadge').textContent = 'Signed out';
+      $('logoutBtn').disabled = true;
+      renderChildren();
+      renderSelectedChild();
+      setMsg('dashboardMsg', 'Signed out.', 'ok');
+    });
+
+    loadAll();
+  </script>
+
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      function icon(){
+        const dark = root.getAttribute('data-theme') === 'dark' || (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        btn.textContent = dark ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      btn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (!current) { root.setAttribute('data-theme', systemDark ? 'light' : 'dark'); }
+        else { root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark'); }
+        icon();
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', icon);
+      icon();
+    })();
+  </script>
+
+</body>
+</html>

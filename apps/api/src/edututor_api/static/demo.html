@@ -1,501 +1,678 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>iKnow — AI Edu Tutor</title>
-<style>
-  :root {
-    color-scheme: light;
-    --canvas:#f7f3ea;
-    --canvas-2:#eef6ef;
-    --surface:#fffdf7;
-    --surface-soft:#faf6ea;
-    --ink:#17211c;
-    --muted:#667267;
-    --line:#e3dccb;
-    --student:#26735f;
-    --student-2:#dff2e9;
-    --parent:#a5642f;
-    --parent-2:#f6e8d6;
-    --gold:#d79f26;
-    --risk:#c95045;
-    --shadow:0 20px 60px rgba(49, 67, 49, .12);
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    margin:0;
-    font:15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-    color:var(--ink);
-    background:
-      radial-gradient(circle at 12% 6%, rgba(38,115,95,.16), transparent 32rem),
-      radial-gradient(circle at 88% 0%, rgba(165,100,47,.16), transparent 30rem),
-      linear-gradient(135deg, var(--canvas), var(--canvas-2));
-    min-height:100vh;
-  }
-  button, textarea { font:inherit; }
-  button { border:0; cursor:pointer; }
-  button:disabled { opacity:.55; cursor:not-allowed; }
-  .app-shell { width:min(1180px, calc(100% - 32px)); margin:0 auto; padding:22px 0 42px; }
-  .topbar {
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-    padding:14px 16px; margin-bottom:18px;
-    border:1px solid rgba(227,220,203,.9); border-radius:26px;
-    background:rgba(255,253,247,.78); backdrop-filter:blur(18px); box-shadow:var(--shadow);
-  }
-  .brand { display:flex; align-items:center; gap:12px; min-width:230px; }
-  .mark {
-    width:42px; height:42px; border-radius:16px; display:grid; place-items:center;
-    color:white; font-weight:850; letter-spacing:-.06em;
-    background:linear-gradient(135deg, var(--student), #8fbf7a);
-    box-shadow:0 12px 28px rgba(38,115,95,.25);
-  }
-  h1 { margin:0; font-size:19px; letter-spacing:-.02em; }
-  .tagline { color:var(--muted); font-size:12px; margin-top:1px; }
-  .badge {
-    margin-left:auto; padding:8px 12px; border-radius:999px; font-size:12px; font-weight:750;
-    border:1px solid var(--line); color:var(--muted); background:rgba(255,253,247,.7);
-  }
-  .badge.live { color:var(--student); border-color:rgba(38,115,95,.4); background:var(--student-2); }
-  .profile-tabs { display:flex; gap:7px; padding:5px; border:1px solid var(--line); background:#f4efe2; border-radius:18px; }
-  .mode {
-    padding:9px 14px; border-radius:14px; color:var(--muted); background:transparent; font-weight:800;
-    display:flex; gap:8px; align-items:center;
-  }
-  .mode.active { color:white; background:var(--student); box-shadow:0 10px 22px rgba(38,115,95,.22); }
-  .mode.parent.active { background:var(--parent); box-shadow:0 10px 22px rgba(165,100,47,.2); }
-  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:18px; align-items:stretch; }
-  .card {
-    position:relative; overflow:hidden; border:1px solid rgba(227,220,203,.9); border-radius:30px;
-    background:rgba(255,253,247,.86); box-shadow:var(--shadow);
-  }
-  .card::before {
-    content:""; position:absolute; inset:0 0 auto; height:5px;
-    background:linear-gradient(90deg, var(--student), #8fbf7a, var(--gold), var(--parent));
-  }
-  .card-inner { position:relative; padding:24px; }
-  .eyebrow { color:var(--student); font-size:12px; font-weight:850; letter-spacing:.14em; text-transform:uppercase; }
-  .parent-view .eyebrow { color:var(--parent); }
-  h2 { margin:7px 0 8px; font-size:clamp(26px, 4vw, 46px); line-height:1.03; letter-spacing:-.055em; }
-  h3 { margin:0 0 10px; font-size:18px; letter-spacing:-.02em; }
-  p { margin:0; }
-  .lede { max-width:56ch; color:#48554b; font-size:16px; }
-  .course-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
-  .chip {
-    border:1px solid var(--line); border-radius:999px; padding:7px 11px; color:#4e5a51;
-    background:rgba(255,255,255,.54); font-size:12px; font-weight:750;
-  }
-  .profile-card {
-    display:grid; grid-template-columns:auto 1fr; gap:13px; align-items:center;
-    margin-top:18px; padding:14px; border-radius:22px; background:var(--student-2); border:1px solid rgba(38,115,95,.16);
-  }
-  .parent-view .profile-card { background:var(--parent-2); border-color:rgba(165,100,47,.18); }
-  .avatar { width:48px; height:48px; border-radius:18px; display:grid; place-items:center; font-size:24px; background:white; }
-  .profile-name { font-weight:850; }
-  .profile-note { color:var(--muted); font-size:12px; }
-  .workspace { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:18px; margin-top:18px; }
-  .panel { border:1px solid var(--line); border-radius:28px; background:rgba(255,253,247,.84); box-shadow:var(--shadow); overflow:hidden; }
-  .panel-head { padding:19px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .panel-body { padding:18px 20px 20px; }
-  .phasebar { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:15px 0; }
-  .pill {
-    border:1px solid var(--line); border-radius:16px; padding:10px 11px; background:rgba(255,255,255,.56);
-    color:var(--muted); font-weight:800; font-size:12px; text-align:center;
-  }
-  .pill.active { background:var(--student); color:white; border-color:var(--student); }
-  .pill.done { background:var(--student-2); color:var(--student); border-color:rgba(38,115,95,.28); }
-  .question-card {
-    padding:17px; border-radius:22px; background:linear-gradient(145deg, #ffffff, var(--surface-soft));
-    border:1px solid var(--line); margin-bottom:12px;
-  }
-  .label { color:var(--student); font-size:12px; font-weight:850; letter-spacing:.11em; text-transform:uppercase; }
-  #question { margin-top:7px; font-size:17px; }
-  textarea {
-    width:100%; min-height:122px; resize:vertical; border:1px solid var(--line); border-radius:22px;
-    background:#fffefa; color:var(--ink); padding:15px 16px; outline:none;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
-  }
-  textarea:focus { border-color:rgba(38,115,95,.55); box-shadow:0 0 0 4px rgba(38,115,95,.11); }
-  .row { display:flex; gap:9px; margin-top:11px; align-items:center; flex-wrap:wrap; }
-  .btn-primary, .btn-ghost, .btn-parent {
-    min-height:42px; padding:10px 16px; border-radius:15px; font-weight:850;
-  }
-  .btn-primary { background:var(--student); color:white; box-shadow:0 12px 26px rgba(38,115,95,.24); }
-  .btn-parent { background:var(--parent); color:white; box-shadow:0 12px 26px rgba(165,100,47,.2); }
-  .btn-ghost { background:#fffefa; color:#526055; border:1px solid var(--line); }
-  .feed { display:grid; gap:10px; margin-top:16px; }
-  .turn { display:grid; grid-template-columns:auto 1fr; gap:11px; align-items:start; padding:13px; border:1px solid var(--line); border-radius:18px; background:#fffefa; }
-  .grade { width:34px; height:34px; border-radius:13px; display:grid; place-items:center; font-weight:900; }
-  .g-N{background:#fae2df;color:var(--risk);} .g-A{background:#e6f0db;color:#597c37;}
-  .g-M{background:#fff1c9;color:#96680d;} .g-E{background:var(--student-2);color:var(--student);}
-  .meta { color:var(--muted); font-size:13px; margin-top:3px; }
-  .note { color:var(--muted); font-size:12px; line-height:1.6; margin-top:13px; }
-  .side-stack { display:grid; gap:14px; }
-  .state-card { padding:16px; border-radius:22px; background:#fffefa; border:1px solid var(--line); }
-  .state-line { display:flex; align-items:center; gap:12px; }
-  .dot { width:13px; height:13px; border-radius:999px; flex:none; }
-  .d-Owned{background:var(--student);} .d-Consolidating{background:var(--gold);}
-  .d-AtRisk{background:var(--risk);} .d-Untouched{background:#aab5a9;}
-  .bigstate { font-size:26px; font-weight:900; letter-spacing:-.04em; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:13px; }
-  .kv { padding:13px; border-radius:18px; background:rgba(255,255,255,.64); border:1px solid var(--line); }
-  .k { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:850; }
-  .v { font-size:20px; font-weight:900; margin-top:2px; }
-  .progress-track { height:10px; border-radius:999px; overflow:hidden; background:#eee6d6; border:1px solid var(--line); }
-  .progress-fill { height:100%; width:0%; background:linear-gradient(90deg, var(--parent), var(--gold), var(--student)); transition:width .35s ease; }
-  .concept-list { display:grid; gap:7px; margin-top:12px; }
-  .concept-row { display:flex; align-items:center; gap:9px; padding:8px 0; border-bottom:1px solid rgba(227,220,203,.72); font-size:13px; }
-  .concept-row:last-child { border-bottom:0; }
-  .cluster-title { margin-top:12px; color:var(--parent); font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:900; }
-  .digest { display:none; white-space:pre-wrap; background:#fffefa; border:1px solid var(--line); border-radius:18px; padding:13px; font-size:12px; color:#4f5b53; margin-top:12px; max-height:260px; overflow:auto; }
-  .lock { margin-top:12px; padding:12px; border:1px dashed rgba(165,100,47,.32); border-radius:18px; color:#6b5a47; background:rgba(246,232,214,.58); font-size:12px; }
-  .hidden { display:none !important; }
-  .toast { min-height:20px; color:var(--muted); font-size:12px; margin-top:10px; }
-  .error { color:var(--risk); }
-  @media (max-width: 860px) {
-    .hero, .workspace { grid-template-columns:1fr; }
-    .badge { margin-left:0; }
-    .profile-tabs { width:100%; }
-    .mode { flex:1; justify-content:center; }
-  }
-</style>
-</head>
-<body>
-<div class="app-shell">
-  <header class="topbar">
-    <div class="brand">
-      <div class="mark">iK</div>
-      <div>
-        <h1>iKnow <span style="font-weight:500;color:var(--muted);">— AI Edu Tutor</span></h1>
-        <div class="tagline">NCEA L1 · Wave Behaviour · 2026 learning profile</div>
-      </div>
-    </div>
-    <nav class="profile-tabs" aria-label="Profile switcher">
-      <button class="mode active" id="modeStudent" type="button">👩‍🎓 Student</button>
-      <button class="mode parent" id="modeParent" type="button">👨‍👩‍👧 Parent</button>
-    </nav>
-    <span id="badge" class="badge">Preparing learning space…</span>
-  </header>
-
-  <section class="hero" id="studentHero">
-    <div class="card">
-      <div class="card-inner">
-        <div class="eyebrow">Student coach</div>
-        <h2>Calm practice that teaches the next move.</h2>
-        <p class="lede">Solve one idea, explain it clearly, then transfer it to a new situation. iKnow keeps the score hidden and turns each answer into useful feedback.</p>
-        <div class="course-strip">
-          <span class="chip">Solve → Explain → Transfer</span>
-          <span class="chip">No leaderboard</span>
-          <span class="chip">Parent-safe progress</span>
-        </div>
-        <div class="profile-card">
-          <div class="avatar">🌊</div>
-          <div>
-            <div class="profile-name">Mia's Wave Behaviour workspace</div>
-            <div class="profile-note" id="studentProfileNote">Creating demo student profile…</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <aside class="card">
-      <div class="card-inner">
-        <div class="eyebrow">What the student sees</div>
-        <h3>Feedback, not marks</h3>
-        <p class="lede">The interface is intentionally warm, low-pressure, and school-sector appropriate: clear task, short feedback, visible learning phase, no raw score.</p>
-        <div class="note">This page uses the real API with a demo student account. If live model keys are absent, grading stays in demo-safe mode instead of failing.</div>
-      </div>
-    </aside>
-  </section>
-
-  <section class="hero hidden parent-view" id="parentHero">
-    <div class="card">
-      <div class="card-inner">
-        <div class="eyebrow">Parent profile</div>
-        <h2>A weekly signal without exposing the child's answers.</h2>
-        <p class="lede">Parents get categorical state, trend, and next support cue. They do not see the raw score or per-question student responses.</p>
-        <div class="profile-card">
-          <div class="avatar">🏡</div>
-          <div>
-            <div class="profile-name">Family learning view</div>
-            <div class="profile-note" id="parentProfileNote">Switching securely between demo profiles as needed.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <aside class="card">
-      <div class="card-inner">
-        <div class="eyebrow">What the parent sees</div>
-        <h3>Owned · Consolidating · At Risk</h3>
-        <p class="lede">A calm education dashboard: enough to support learning, not enough to pressure a child with marks.</p>
-      </div>
-    </aside>
-  </section>
-
-  <main class="workspace" id="studentView">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <div class="eyebrow">Practice session</div>
-          <h3>Your next three steps</h3>
-        </div>
-        <button class="btn-primary" id="start" type="button">Start session</button>
-      </div>
-      <div class="panel-body">
-        <div id="phasebar" class="phasebar"></div>
-        <div class="question-card">
-          <div class="label" id="phaseLabel">Ready when you are</div>
-          <div id="question">Press “Start session” to begin.</div>
-        </div>
-        <textarea id="answer" placeholder="Type your answer here…"></textarea>
-        <div class="row">
-          <button class="btn-primary" id="submit" type="button" disabled>Submit answer</button>
-          <button class="btn-ghost" id="fillStrong" type="button" disabled>Try a strong example</button>
-          <button class="btn-ghost" id="fillWeak" type="button" disabled>Try a weak example</button>
-        </div>
-        <div class="toast" id="studentStatus"></div>
-        <div class="feed" id="feed"></div>
-        <div class="note">Your grade is feedback to learn from. The overall score is deliberately hidden so you focus on understanding rather than chasing a number.</div>
-      </div>
-    </section>
-
-    <aside class="side-stack">
-      <section class="panel">
-        <div class="panel-body">
-          <div class="eyebrow">Learning contract</div>
-          <h3>iKnow does not hand you the answer.</h3>
-          <p class="lede">It asks for your reasoning first, then coaches the missing concept. That is the difference between a tutor and a chatbot shortcut.</p>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="panel-body">
-          <div class="eyebrow">Privacy rule</div>
-          <h3>Parents see progress states only.</h3>
-          <p class="lede">No raw marks. No copied student answers. Just enough signal to support the next week of learning.</p>
-        </div>
-      </section>
-    </aside>
-  </main>
-
-  <main class="workspace hidden parent-view" id="parentView">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <div class="eyebrow">Progress at a glance</div>
-          <h3>Wave Behaviour</h3>
-        </div>
-        <button class="btn-parent" id="refreshParent" type="button">Refresh</button>
-      </div>
-      <div class="panel-body">
-        <div class="state-card">
-          <div class="state-line">
-            <span id="bigdot" class="dot d-Untouched"></span>
-            <div>
-              <div class="k">Current state</div>
-              <div id="bigstate" class="bigstate">Untouched</div>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="kv"><div class="k">Attempts</div><div id="kAttempts" class="v">0</div></div>
-            <div class="kv"><div class="k">Ways practised</div><div id="kSurfaces" class="v">0</div></div>
-            <div class="kv"><div class="k">Days tracked</div><div id="kDays" class="v">0</div></div>
-            <div class="kv"><div class="k">Fully owned?</div><div id="kOwned" class="v">—</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <aside class="panel">
-      <div class="panel-body">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div>
-            <div class="eyebrow">This week</div>
-            <h3 style="margin-bottom:0;">Family rollup</h3>
-          </div>
-          <span id="readiness" class="chip" style="margin-left:auto;">readiness 0%</span>
-        </div>
-        <div class="progress-track" style="margin:13px 0 10px;"><div id="readinessBar" class="progress-fill"></div></div>
-        <div id="headline" class="note">Start a practice session to generate a parent-safe weekly signal.</div>
-        <div id="conceptGrid" class="concept-list"></div>
-        <button class="btn-ghost" id="digestBtn" type="button" style="margin-top:13px;">Preview weekly email</button>
-        <pre id="digestOut" class="digest"></pre>
-        <div class="lock">🔒 Parent surfaces show categorical state + weekly rollup only — never raw score, never individual student answers.</div>
-      </div>
-    </aside>
-  </main>
-</div>
-
-<script>
-const PHASES = [["anchor","Solve"],["standard_practice","Explain"],["transfer_challenge","Transfer"]];
-const DEMO = {
-  student:{email:"demo.student@iknow.co.nz", password:"iknow-demo-2026", name:"Mia Student", role:"student"},
-  parent:{email:"demo.parent@iknow.co.nz", password:"iknow-demo-2026", name:"Mia Parent", role:"parent"}
-};
-let sid=null, phase=null, samples={}, activeRole=null, activeUser=null, studentId=null;
-const doneSet = new Set();
-const $ = id => document.getElementById(id);
-
-function escapeHtml(value){
-  return String(value ?? "").replace(/[&<>'"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[ch]));
-}
-
-async function api(path, options={}){
-  const headers = {"Content-Type":"application/json", ...(options.headers || {})};
-  const res = await fetch(path, {credentials:"same-origin", ...options, headers});
-  const type = res.headers.get("content-type") || "";
-  const body = type.includes("application/json") ? await res.json() : await res.text();
-  if(!res.ok){
-    const detail = body && body.detail ? body.detail : body;
-    throw new Error(detail || `${res.status} ${res.statusText}`);
-  }
-  return body;
-}
-
-async function login(profile){
-  return api("/auth/login", {method:"POST", body:JSON.stringify({email:profile.email, password:profile.password})});
-}
-async function register(profile){
-  return api("/auth/register", {method:"POST", body:JSON.stringify(profile)});
-}
-async function ensureRole(role){
-  if(activeRole === role && activeUser) return activeUser;
-  const profile = DEMO[role];
-  let user;
-  try { user = await login(profile); }
-  catch(_err) { user = await register(profile); }
-  activeRole = role; activeUser = user;
-  if(role === "student"){
-    studentId = user.id;
-    $("studentProfileNote").textContent = `Signed in as ${user.name} · ${user.email}`;
-  } else {
-    $("parentProfileNote").textContent = `Signed in as ${user.name} · parent-safe view`;
-  }
-  return user;
-}
-
-function setStatus(id, text, isError=false){
-  const el=$(id); el.textContent=text || ""; el.classList.toggle("error", !!isError);
-}
-function setStudentBusy(busy){
-  ["start","submit","fillStrong","fillWeak"].forEach(id=>$(id).disabled = busy || (id!=="start" && !sid));
-}
-function labelFor(ph){ const f=PHASES.find(p=>p[0]===ph); return f ? `${f[1]} — your turn` : (ph || "Ready when you are"); }
-function renderPhasebar(activePhase, done){
-  $("phasebar").innerHTML = PHASES.map(([key,label])=>{
-    let cls="pill";
-    if(done.has(key)) cls += " done";
-    else if(key === activePhase) cls += " active";
-    return `<span class="${cls}">${label}</span>`;
-  }).join("");
-}
-function paintParent(parent={}){
-  const stateName = parent.display_state || "Untouched";
-  $("bigstate").textContent = stateName;
-  $("bigdot").className = "dot d-" + stateName.replace(/\s/g, "");
-  $("kAttempts").textContent = parent.attempts ?? 0;
-  $("kSurfaces").textContent = parent.distinct_surfaces ?? 0;
-  $("kDays").textContent = parent.days_since_first_seen ?? 0;
-  $("kOwned").textContent = parent.owned ? "Yes" : "Not yet";
-}
-
-async function showStudent(){
-  $("studentHero").classList.remove("hidden"); $("studentView").classList.remove("hidden");
-  $("parentHero").classList.add("hidden"); $("parentView").classList.add("hidden");
-  $("modeStudent").classList.add("active"); $("modeParent").classList.remove("active");
-  setStatus("studentStatus", "Preparing student profile…");
-  try { await ensureRole("student"); setStatus("studentStatus", "Ready for practice."); }
-  catch(err){ setStatus("studentStatus", `Could not prepare student profile: ${err.message}`, true); }
-}
-async function showParent(){
-  $("parentHero").classList.remove("hidden"); $("parentView").classList.remove("hidden");
-  $("studentHero").classList.add("hidden"); $("studentView").classList.add("hidden");
-  $("modeParent").classList.add("active"); $("modeStudent").classList.remove("active");
-  await refreshRollup();
-}
-
-const TRAJ = {improving:"▲", steady:"▬", slipping:"▼", new:"✦"};
-async function refreshRollup(){
-  try {
-    if(!studentId){ await ensureRole("student"); }
-    await ensureRole("parent");
-    const summary = await api(`/api/parent/${studentId}`);
-    if(summary.concepts && summary.concepts.length){ paintParent(summary.concepts[0]); }
-    const r = await api(`/api/parent/${studentId}/rollup`);
-    $("headline").textContent = r.headline || "No weekly trend yet — start with one practice session.";
-    $("readiness").textContent = `readiness ${r.readiness_pct ?? 0}%`;
-    $("readinessBar").style.width = `${r.readiness_pct ?? 0}%`;
-    const clusters = r.clusters || [];
-    let html = "";
-    for(const cl of clusters){
-      html += `<div class="cluster-title">${escapeHtml(cl.cluster)} · ${cl.readiness_pct ?? 0}% owned</div>`;
-      for(const c of (cl.concepts || [])){
-        const state = c.display_state || "Untouched";
-        const k = state.replace(/\s/g, "");
-        html += `<div class="concept-row"><span class="dot d-${k}" style="width:10px;height:10px;"></span><span style="flex:1;">${escapeHtml(TRAJ[c.trajectory]||"")} ${escapeHtml(c.concept_id)}</span><span style="color:var(--muted);font-size:12px;">${escapeHtml(state)}</span></div>`;
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iKnow — sign in</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7f4;
+      --panel: #ffffff;
+      --ink: #173126;
+      --muted: #5f6f67;
+      --line: #dbe4dd;
+      --student: #23755f;
+      --student-soft: #e9f6f1;
+      --parent: #a96b36;
+      --parent-soft: #fdf3e8;
+      --accent: #2f6fed;
+      --danger: #bf3f3f;
+      --shadow: 0 16px 50px rgba(23,49,38,.08);
+      --status-top: #183227;
+      --status-bottom: #224737;
+      font-synthesis-weight: none;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7f4;
+      --panel: #ffffff;
+      --ink: #173126;
+      --muted: #5f6f67;
+      --line: #dbe4dd;
+      --student: #23755f;
+      --student-soft: #e9f6f1;
+      --parent: #a96b36;
+      --parent-soft: #fdf3e8;
+      --accent: #2f6fed;
+      --danger: #bf3f3f;
+      --shadow: 0 16px 50px rgba(23,49,38,.08);
+      --status-top: #183227;
+      --status-bottom: #224737;
+    }
+    html[data-theme="dark"] {
+      --bg: #0d1511;
+      --panel: #162820;
+      --ink: #e8f3ec;
+      --muted: #9db2a8;
+      --line: #2a3f35;
+      --student: #4cc9a8;
+      --student-soft: #14352b;
+      --parent: #e2a76e;
+      --parent-soft: #3d2615;
+      --accent: #6aa1ff;
+      --danger: #ff6b6b;
+      --shadow: 0 16px 50px rgba(0,0,0,.35);
+      --status-top: #0f1f19;
+      --status-bottom: #1a2e25;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1511;
+        --panel: #162820;
+        --ink: #e8f3ec;
+        --muted: #9db2a8;
+        --line: #2a3f35;
+        --student: #4cc9a8;
+        --student-soft: #14352b;
+        --parent: #e2a76e;
+        --parent-soft: #3d2615;
+        --accent: #6aa1ff;
+        --danger: #ff6b6b;
+        --shadow: 0 16px 50px rgba(0,0,0,.35);
+        --status-top: #0f1f19;
+        --status-bottom: #1a2e25;
       }
     }
-    $("conceptGrid").innerHTML = html || `<div class="note">No concept attempts yet.</div>`;
-  } catch(err){
-    $("headline").textContent = `Parent rollup unavailable: ${err.message}`;
-    $("headline").classList.add("error");
-  }
-}
-async function showDigest(){
-  const out = $("digestOut");
-  if(out.style.display === "block"){ out.style.display="none"; return; }
-  try {
-    if(!studentId){ await ensureRole("student"); }
-    await ensureRole("parent");
-    out.textContent = await api(`/api/parent/${studentId}/digest`, {headers:{"Accept":"text/plain"}});
-    out.style.display = "block";
-  } catch(err){ out.textContent = `Digest unavailable: ${err.message}`; out.style.display = "block"; }
-}
-
-async function start(){
-  setStudentBusy(true); setStatus("studentStatus", "Starting a fresh session…");
-  try {
-    const user = await ensureRole("student");
-    doneSet.clear();
-    const r = await api("/api/session", {method:"POST", body:JSON.stringify({student_id:user.id})});
-    sid=r.session_id; phase=r.phase; samples=r.sample_answers || {};
-    $("feed").innerHTML=""; $("phaseLabel").textContent=labelFor(phase); $("question").textContent=r.question;
-    $("answer").value=""; renderPhasebar(phase, doneSet); $("start").textContent="Restart session";
-    setStatus("studentStatus", "Session live. Answer in your own words.");
-  } catch(err){ setStatus("studentStatus", `Session could not start: ${err.message}`, true); sid=null; }
-  setStudentBusy(false);
-}
-async function submit(){
-  const ans=$("answer").value.trim();
-  if(!ans || !sid) return;
-  setStudentBusy(true); setStatus("studentStatus", "Reading your reasoning…");
-  try {
-    const r = await api(`/api/session/${sid}/turn`, {method:"POST", body:JSON.stringify({answer:ans})});
-    $("feed").insertAdjacentHTML("afterbegin", `<div class="turn"><div class="grade g-${escapeHtml(r.band||'N')}">${escapeHtml(r.band||'?')}</div><div><div>${escapeHtml(labelFor(r.phase))}</div><div class="meta">${escapeHtml(r.reasoning||"")}</div></div></div>`);
-    doneSet.add(r.phase); paintParent(r.mastery && r.mastery.parent);
-    if(r.done){
-      renderPhasebar(null, doneSet); $("phaseLabel").textContent="Session complete";
-      $("question").textContent="Nice work — all three steps are done. Start another session to build toward Owned.";
-      $("answer").value=""; sid=null; samples={}; setStatus("studentStatus", "Complete. Parent rollup has been updated.");
-    } else {
-      phase=r.next_phase; samples=r.sample_answers || {}; $("phaseLabel").textContent=labelFor(phase); $("question").textContent=r.next_question;
-      $("answer").value=""; renderPhasebar(phase, doneSet); setStatus("studentStatus", "Feedback saved. Continue to the next step.");
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at top, var(--panel) 0, var(--bg) 60%);
+      color: var(--ink);
     }
-  } catch(err){ setStatus("studentStatus", `Could not submit answer: ${err.message}`, true); }
-  setStudentBusy(false);
-}
+    a { color: inherit; }
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 1000;
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      display: grid; place-items: center; font-size: 18px; cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 48px; }
+    .hero {
+      display: grid; grid-template-columns: 1.4fr .9fr; gap: 18px;
+      align-items: stretch; margin-bottom: 18px;
+    }
+    .hero, .panel, .step { background: color-mix(in srgb, var(--panel) 82%, transparent); backdrop-filter: blur(10px); }
+    .hero-card, .panel, .step {
+      border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); border-radius: 26px; box-shadow: var(--shadow);
+    }
+    .hero-card { padding: 28px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; color: var(--muted); font-weight: 800; }
+    h1 { margin: 10px 0 12px; font-size: clamp(32px, 5vw, 60px); line-height: .95; }
+    .lede { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .kpi { padding: 14px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+    .kpi b { display: block; font-size: 14px; margin-bottom: 4px; }
+    .kpi span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .status-card {
+      padding: 24px; border-radius: 26px;
+      background: linear-gradient(180deg, var(--status-top), var(--status-bottom));
+      color: #f7fff9; display: grid; gap: 14px; align-content: space-between;
+    }
+    .badge { display: inline-flex; width: fit-content; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 13px; }
+    .badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #70f0b6; box-shadow: 0 0 0 4px rgba(112,240,182,.15); }
+    .badge.offline::before { background: #ffd86f; box-shadow: 0 0 0 4px rgba(255,216,111,.18); }
+    .user-chip { display:flex; align-items:center; gap:10px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.1); }
+    .avatar { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.12); font-size: 18px; }
+    .user-chip strong { display: block; }
+    .user-chip small { display:block; opacity:.78; }
+    .link-row { display:flex; gap:10px; flex-wrap: wrap; }
+    .btn, button {
+      border: 0; border-radius: 16px; padding: 12px 15px; font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .btn.primary { background: #ffffff; color: #163226; }
+    .btn.secondary { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.16); }
+    .btn.ghost { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); }
+    .steps { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 22px; }
+    .step { padding: 16px 18px; }
+    .step strong { display:block; margin-bottom: 6px; }
+    .step span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .step.active { border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 9%, transparent); }
+    .grid { display:grid; grid-template-columns: 1.02fr .98fr; gap: 16px; }
+    .panel { padding: 20px; }
+    .panel h2 { margin: 0 0 8px; font-size: 26px; }
+    .panel p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .pillbar { display:flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
+    .pill {
+      padding: 10px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-weight: 800;
+    }
+    .pill.active { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+    .pill.small { padding: 8px 10px; font-weight: 700; font-size: 13px; }
+    .forms { display:grid; gap: 14px; }
+    .auth-form, .mini-card, .notice, .session-box, .field-grid, .profile-card {
+      border: 1px solid var(--line); border-radius: 20px; background: var(--panel);
+    }
+    .auth-form { padding: 16px; display:grid; gap: 12px; }
+    .field-grid { padding: 14px; display:grid; gap: 12px; }
+    .field-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label { display:grid; gap: 7px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; font: inherit; background: var(--panel); color: var(--ink);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .msg { font-size: 13px; font-weight: 700; min-height: 20px; }
+    .msg.error { color: var(--danger); }
+    .msg.ok { color: var(--student); }
+    .auth-actions { display:flex; gap: 8px; flex-wrap: wrap; }
+    .auth-actions .pill { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+    .auth-actions .pill.active { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+    .toggle-row { display:flex; gap:8px; flex-wrap: wrap; margin-top: 10px; }
+    .mode-switch { display:flex; gap:8px; flex-wrap: wrap; margin: 12px 0 6px; }
+    .mode-switch .pill { background: color-mix(in srgb, var(--student) 6%, transparent); }
+    .mode-switch .pill.student.active { background: var(--student); border-color: var(--student); color: var(--panel); }
+    .mode-switch .pill.parent.active { background: var(--parent); border-color: var(--parent); color: var(--panel); }
+    .split { display:grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
+    .session-box { padding: 16px; display:grid; gap: 12px; }
+    .question { font-size: 18px; line-height: 1.45; font-weight: 750; }
+    .phasebar { display:flex; flex-wrap: wrap; gap: 8px; }
+    .phasebar .pill.done { background: var(--student-soft); color: var(--student); border-color: color-mix(in srgb, var(--student) 20%, transparent); }
+    .phasebar .pill.active { background: var(--student); color: var(--panel); border-color: var(--student); }
+    .feed { display:grid; gap: 10px; }
+    .turn { display:grid; grid-template-columns: 44px 1fr; gap: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: color-mix(in srgb, var(--panel) 60%, transparent); }
+    .grade { width: 44px; height: 44px; border-radius: 14px; display:grid; place-items:center; font-weight: 900; color:#fff; }
+    .g-A { background:#2c7d5b; } .g-M { background:#3568c8; } .g-E { background:#7a48c7; } .g-N { background:#b23b3b; }
+    .meta { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .mini-card { padding: 14px; }
+    .dashboard-cta { background: linear-gradient(180deg, var(--parent-soft), var(--panel)); border-color: color-mix(in srgb, var(--parent) 16%, transparent); }
+    .stack { display:grid; gap: 12px; }
+    .hide { display:none !important; }
+    .footer-note { margin-top: 14px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 980px) {
+      .hero, .grid, .split, .steps, .kpis, .field-grid.two { grid-template-columns: 1fr; }
+    }
 
-$("modeStudent").onclick=showStudent; $("modeParent").onclick=showParent;
-$("start").onclick=start; $("submit").onclick=submit;
-$("fillStrong").onclick=()=>{$("answer").value=samples.strong||"";};
-$("fillWeak").onclick=()=>{$("answer").value=samples.weak||"";};
-$("refreshParent").onclick=refreshRollup; $("digestBtn").onclick=showDigest;
-renderPhasebar(null, doneSet);
-api("/api/health").then(h=>{
-  const b=$("badge");
-  if(h.grading === "live-claude"){ b.textContent="Live AI grading"; b.classList.add("live"); }
-  else { b.textContent="Demo-safe AI grading"; }
-}).catch(()=>{$("badge").textContent="API status unavailable";});
-showStudent();
-</script>
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">iKnow auth</div>
+        <h1>A cleaner sign-in flow for students and parents.</h1>
+        <p class="lede">Pick a role, choose what you want to do, then sign in, create an account, or reset a password without the old all-in-one demo clutter.</p>
+        <div class="kpis">
+          <div class="kpi"><b>Step 1</b><span>Choose student or parent mode.</span></div>
+          <div class="kpi"><b>Step 2</b><span>Sign in, register, or request a reset token.</span></div>
+          <div class="kpi"><b>Step 3</b><span>Launch practice or open the parent dashboard.</span></div>
+        </div>
+      </div>
+      <aside class="status-card">
+        <div id="apiBadge" class="badge offline">Checking API…</div>
+        <div class="user-chip" id="userChip">
+          <div class="avatar">👋</div>
+          <div>
+            <strong id="userTitle">Not signed in</strong>
+            <small id="userSubtitle">Choose a role to start.</small>
+          </div>
+        </div>
+        <div class="link-row">
+          <a class="btn primary" href="/parent-dashboard">Open parent dashboard</a>
+          <button class="btn secondary" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="steps">
+      <div class="step active" id="stepRole"><strong>1. Pick a role</strong><span>Choose the view you want to prepare: student practice or parent oversight.</span></div>
+      <div class="step" id="stepAuth"><strong>2. Authenticate</strong><span>Switch between sign in, create account, or password reset without leaving the page.</span></div>
+      <div class="step" id="stepLaunch"><strong>3. Launch</strong><span>Jump into practice or move to the parent dashboard once the account is ready.</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Authentication</h2>
+        <p id="authIntro">Sign in with your existing account or create a new one in one clean flow.</p>
+        <div class="mode-switch">
+          <button class="pill student active" id="roleStudent" type="button">Student</button>
+          <button class="pill parent" id="roleParent" type="button">Parent</button>
+        </div>
+        <div class="auth-actions">
+          <button class="pill active" data-auth="login" type="button">Sign in</button>
+          <button class="pill" data-auth="register" type="button">Create account</button>
+          <button class="pill" data-auth="reset-request" type="button">Password reset</button>
+          <button class="pill" data-auth="reset-confirm" type="button">Confirm reset</button>
+        </div>
+        <form class="auth-form" id="authForm">
+          <div id="loginFields" class="field-grid two">
+            <label>Email <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Password <input id="password" type="password" autocomplete="current-password" placeholder="********" required></label>
+          </div>
+          <div id="registerFields" class="field-grid two hide">
+            <label>Name <input id="name" type="text" autocomplete="name" placeholder="Your name"></label>
+            <label>Role
+              <select id="roleField">
+                <option value="student">student</option>
+                <option value="parent">parent</option>
+              </select>
+            </label>
+            <label>Email <input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+            <label>Password <input id="registerPassword" type="password" autocomplete="new-password" placeholder="at least 8 characters"></label>
+          </div>
+          <div id="resetRequestFields" class="field-grid hide">
+            <label>Email <input id="resetEmail" type="email" placeholder="you@example.com"></label>
+            <div class="hint">We return a demo-safe reset token in the response so the flow can be verified without email infrastructure.</div>
+          </div>
+          <div id="resetConfirmFields" class="field-grid two hide">
+            <label>Reset token <input id="resetToken" type="text" placeholder="rst_xxx.secret"></label>
+            <label>New password <input id="newPassword" type="password" placeholder="new password"></label>
+          </div>
+          <button class="btn primary" id="authSubmit" type="submit">Sign in</button>
+          <div id="authMessage" class="msg"></div>
+        </form>
+      </section>
+
+      <section class="panel dashboard-cta">
+        <h2>Launch space</h2>
+        <p>This side stays simple: students can start practice; parents can open the full dashboard after signing in.</p>
+        <div class="stack" style="margin-top: 14px;">
+          <div class="mini-card">
+            <strong>Current account</strong>
+            <div class="hint" id="currentAccount">No signed-in user yet.</div>
+          </div>
+          <div class="mini-card" id="parentSummary">
+            <strong>Parent dashboard</strong>
+            <div class="hint" id="parentSummaryText">Sign in as a parent to see child profile names here.</div>
+          </div>
+          <div class="mini-card" id="studentSummary">
+            <strong>Student practice</strong>
+            <div class="hint">Keep the learning flow on this page once you have a student account.</div>
+            <div class="toggle-row">
+              <button class="pill small" type="button" id="loadPacksBtn">Load packs</button>
+              <select id="packSelect" style="min-width: 220px;"></select>
+            </div>
+          </div>
+        </div>
+        <div class="footer-note">The parent dashboard now lives at <code>/parent-dashboard</code>.</div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:16px;">
+      <div class="split">
+        <div>
+          <h2>Student practice</h2>
+          <p>Start a session, answer in your own words, and get immediate feedback.</p>
+          <div class="toggle-row">
+            <button class="pill small" id="startBtn" type="button">Start session</button>
+            <button class="pill small" id="fillStrongBtn" type="button">Fill strong answer</button>
+            <button class="pill small" id="fillWeakBtn" type="button">Fill weak answer</button>
+          </div>
+          <div id="studentMessage" class="msg"></div>
+          <div class="session-box">
+            <div class="phasebar" id="phasebar"></div>
+            <div class="hint" id="phaseLabel">Ready to start.</div>
+            <div class="question" id="question">Choose a pack and start a practice session.</div>
+            <textarea id="answer" placeholder="Write your answer here…"></textarea>
+            <div class="toggle-row">
+              <button class="pill small" id="submitBtn" type="button">Submit answer</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2>Feedback</h2>
+          <div id="feed" class="feed"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DEMO = {
+      student: { email: 'demo.student@iknow.co.nz', password: 'iknow-demo-2026', name: 'Mia Student', role: 'student' },
+      parent: { email: 'demo.parent@iknow.co.nz', password: 'iknow-demo-2026', name: 'Mia Parent', role: 'parent' },
+    };
+    const PHASES = [['anchor', 'Solve'], ['standard_practice', 'Explain'], ['transfer_challenge', 'Transfer']];
+    const state = { role: 'student', authAction: 'login', user: null, packs: [], selectedPackId: null, sessionId: null, phase: null, sampleAnswers: {}, done: new Set() };
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[ch]));
+    }
+
+    async function api(path, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      const response = await fetch(path, { credentials: 'same-origin', ...options, headers });
+      const contentType = response.headers.get('content-type') || '';
+      const body = contentType.includes('application/json') ? await response.json() : await response.text();
+      if (!response.ok) {
+        throw new Error(body && body.detail ? body.detail : body || `${response.status} ${response.statusText}`);
+      }
+      return body;
+    }
+
+    function setMessage(id, text, kind = '') {
+      const el = $(id);
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = kind ? `msg ${kind}` : 'msg';
+    }
+
+    function renderStepState() {
+      $('stepRole').classList.toggle('active', !!state.role);
+      $('stepAuth').classList.toggle('active', true);
+      $('stepLaunch').classList.toggle('active', !!state.user);
+    }
+
+    function renderRole() {
+      $('roleStudent').classList.toggle('active', state.role === 'student');
+      $('roleParent').classList.toggle('active', state.role === 'parent');
+      $('roleField').value = state.role;
+      $('authIntro').textContent = state.role === 'student'
+        ? 'Student sign-in keeps the practice flow open on this page.'
+        : 'Parent sign-in unlocks the real dashboard at /parent-dashboard.';
+      $('currentAccount').textContent = state.user
+        ? `${state.user.name} · ${state.user.email} · ${state.user.role}`
+        : 'No signed-in user yet.';
+      $('stepLaunch').classList.toggle('active', !!state.user);
+    }
+
+    function renderAuthFields() {
+      const action = state.authAction;
+      document.querySelectorAll('[data-auth]').forEach((btn) => btn.classList.toggle('active', btn.dataset.auth === action));
+      $('loginFields').classList.toggle('hide', action !== 'login');
+      $('registerFields').classList.toggle('hide', action !== 'register');
+      $('resetRequestFields').classList.toggle('hide', action !== 'reset-request');
+      $('resetConfirmFields').classList.toggle('hide', action !== 'reset-confirm');
+      $('authSubmit').textContent = ({
+        login: 'Sign in',
+        register: 'Create account',
+        'reset-request': 'Send reset token',
+        'reset-confirm': 'Confirm password reset',
+      })[action];
+    }
+
+    function renderBadge() {
+      $('apiBadge').textContent = state.user ? 'API connected' : 'Checking API…';
+    }
+
+    function renderPacks() {
+      const select = $('packSelect');
+      select.innerHTML = '';
+      if (!state.packs.length) {
+        const opt = document.createElement('option');
+        opt.textContent = 'Load packs first';
+        opt.value = '';
+        select.appendChild(opt);
+        select.disabled = true;
+        return;
+      }
+      select.disabled = false;
+      state.packs.forEach((pack) => {
+        const opt = document.createElement('option');
+        opt.value = pack.pack_id;
+        opt.textContent = `${pack.title || pack.pack_id}`;
+        select.appendChild(opt);
+      });
+      if (state.selectedPackId) select.value = state.selectedPackId;
+    }
+
+    function renderPhasebar(activePhase) {
+      $('phasebar').innerHTML = PHASES.map(([key, label]) => {
+        let cls = 'pill small';
+        if (state.done.has(key)) cls += ' done';
+        else if (key === activePhase) cls += ' active';
+        return `<span class="${cls}">${label}</span>`;
+      }).join('');
+    }
+
+    function labelFor(phase) {
+      const found = PHASES.find(([key]) => key === phase);
+      return found ? `${found[1]} — your turn` : 'Ready to start';
+    }
+
+    async function loadPacks() {
+      const payload = await api('/api/packs');
+      state.packs = payload.packs || [];
+      state.selectedPackId = payload.default || state.packs[0]?.pack_id || null;
+      renderPacks();
+      $('studentMessage').textContent = state.selectedPackId ? `Selected pack: ${state.selectedPackId}` : 'No packs available.';
+    }
+
+    async function loadAuthState() {
+      try {
+        const user = await api('/auth/me');
+        state.user = user;
+        state.role = user.role;
+        $('apiBadge').textContent = user.role === 'parent' ? 'Parent account ready' : 'Student account ready';
+        $('userTitle').textContent = user.name;
+        $('userSubtitle').textContent = `${user.email} · ${user.role}`;
+        $('logoutBtn').disabled = false;
+        if (user.role === 'parent') {
+          const profiles = await api('/auth/profiles');
+          $('parentSummaryText').textContent = profiles.children.length
+            ? profiles.children.map((c) => c.name).join(', ')
+            : 'No child profiles yet — open the dashboard to add one.';
+        } else {
+          $('parentSummaryText').textContent = 'Sign in as a parent to see child profile names here.';
+        }
+      } catch (_err) {
+        state.user = null;
+        $('logoutBtn').disabled = true;
+        $('userTitle').textContent = 'Not signed in';
+        $('userSubtitle').textContent = 'Choose a role to start.';
+      }
+      renderRole();
+      renderStepState();
+      renderBadge();
+    }
+
+    async function loginOrRegister() {
+      if (state.authAction === 'login') {
+        const payload = { email: $('email').value.trim(), password: $('password').value };
+        return api('/auth/login', { method: 'POST', body: JSON.stringify(payload) });
+      }
+      if (state.authAction === 'register') {
+        const payload = {
+          email: $('registerEmail').value.trim(),
+          password: $('registerPassword').value,
+          name: $('name').value.trim(),
+          role: $('roleField').value,
+        };
+        return api('/auth/register', { method: 'POST', body: JSON.stringify(payload) });
+      }
+      if (state.authAction === 'reset-request') {
+        return api('/auth/password-reset/request', {
+          method: 'POST',
+          body: JSON.stringify({ email: $('resetEmail').value.trim() }),
+        });
+      }
+      return api('/auth/password-reset/confirm', {
+        method: 'POST',
+        body: JSON.stringify({ token: $('resetToken').value.trim(), new_password: $('newPassword').value }),
+      });
+    }
+
+    async function refreshUserAfterAuth(user) {
+      state.user = user;
+      state.role = user.role;
+      $('apiBadge').textContent = user.role === 'parent' ? 'Parent account ready' : 'Student account ready';
+      $('userTitle').textContent = user.name;
+      $('userSubtitle').textContent = `${user.email} · ${user.role}`;
+      $('logoutBtn').disabled = false;
+      if (user.role === 'student') {
+        await loadPacks();
+      }
+      if (user.role === 'parent') {
+        try {
+          const profiles = await api('/auth/profiles');
+          $('parentSummaryText').textContent = profiles.children.length
+            ? profiles.children.map((c) => c.name).join(', ')
+            : 'No child profiles yet — open the dashboard to add one.';
+        } catch (err) {
+          $('parentSummaryText').textContent = `Could not load children: ${err.message}`;
+        }
+      }
+      renderRole();
+      renderStepState();
+    }
+
+    async function startSession() {
+      if (!state.user) {
+        setMessage('studentMessage', 'Sign in as a student first.', 'error');
+        return;
+      }
+      if (state.user.role !== 'student') {
+        setMessage('studentMessage', 'Switch to a student account before starting practice.', 'error');
+        return;
+      }
+      setMessage('studentMessage', 'Starting a new session…');
+      try {
+        const payload = await api('/api/session', {
+          method: 'POST',
+          body: JSON.stringify({ student_id: state.user.id, pack_id: state.selectedPackId }),
+        });
+        state.sessionId = payload.session_id;
+        state.phase = payload.phase;
+        state.sampleAnswers = payload.sample_answers || {};
+        state.done.clear();
+        $('question').textContent = payload.question;
+        $('answer').value = '';
+        $('phaseLabel').textContent = labelFor(payload.phase);
+        renderPhasebar(payload.phase);
+        setMessage('studentMessage', 'Session started.');
+      } catch (err) {
+        setMessage('studentMessage', err.message, 'error');
+      }
+    }
+
+    async function submitAnswer() {
+      if (!state.sessionId) {
+        setMessage('studentMessage', 'Start a session first.', 'error');
+        return;
+      }
+      const answer = $('answer').value.trim();
+      if (!answer) {
+        setMessage('studentMessage', 'Write an answer before submitting.', 'error');
+        return;
+      }
+      try {
+        const turn = await api(`/api/session/${state.sessionId}/turn`, {
+          method: 'POST',
+          body: JSON.stringify({ answer }),
+        });
+        state.done.add(turn.phase);
+        $('feed').insertAdjacentHTML('afterbegin', `<div class="turn"><div class="grade g-${escapeHtml(turn.band || 'N')}">${escapeHtml(turn.band || '?')}</div><div><strong>${escapeHtml(turn.phase)}</strong><div class="meta">${escapeHtml(turn.reasoning || '')}</div></div></div>`);
+        if (turn.done) {
+          $('question').textContent = 'Session complete. Start another one to keep building toward ownership.';
+          $('phaseLabel').textContent = 'Session complete';
+          state.sessionId = null;
+          state.sampleAnswers = {};
+          renderPhasebar(null);
+          setMessage('studentMessage', 'Finished.');
+        } else {
+          state.phase = turn.next_phase;
+          state.sampleAnswers = turn.sample_answers || {};
+          $('question').textContent = turn.next_question;
+          $('phaseLabel').textContent = labelFor(turn.next_phase);
+          renderPhasebar(turn.next_phase);
+          setMessage('studentMessage', 'Feedback saved.');
+        }
+        $('answer').value = '';
+      } catch (err) {
+        setMessage('studentMessage', err.message, 'error');
+      }
+    }
+
+    document.querySelectorAll('[data-auth]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.authAction = btn.dataset.auth;
+        renderAuthFields();
+        renderStepState();
+      });
+    });
+
+    $('roleStudent').addEventListener('click', () => { state.role = 'student'; renderRole(); renderStepState(); });
+    $('roleParent').addEventListener('click', () => { state.role = 'parent'; renderRole(); renderStepState(); });
+    $('authForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      try {
+        const result = await loginOrRegister();
+        if (state.authAction === 'login' || state.authAction === 'register') {
+          await refreshUserAfterAuth(result);
+          setMessage('authMessage', state.authAction === 'login' ? 'Signed in.' : 'Account created.', 'ok');
+        } else if (state.authAction === 'reset-request') {
+          setMessage('authMessage', `Reset token: ${result.reset_token || result.message || 'returned by API'}`, 'ok');
+        } else {
+          setMessage('authMessage', result.message || 'Password reset complete. Please sign in again.', 'ok');
+        }
+      } catch (err) {
+        setMessage('authMessage', err.message, 'error');
+      }
+    });
+    $('logoutBtn').addEventListener('click', async () => {
+      try { await api('/auth/logout', { method: 'POST' }); } catch (_err) {}
+      state.user = null;
+      state.sessionId = null;
+      $('userTitle').textContent = 'Not signed in';
+      $('userSubtitle').textContent = 'Choose a role to start.';
+      $('parentSummaryText').textContent = 'Sign in as a parent to see child profile names here.';
+      $('logoutBtn').disabled = true;
+      renderRole();
+      renderStepState();
+      setMessage('authMessage', 'Signed out.', 'ok');
+    });
+    $('loadPacksBtn').addEventListener('click', async () => {
+      try {
+        await loadPacks();
+        setMessage('studentMessage', 'Packs loaded.', 'ok');
+      } catch (err) {
+        setMessage('studentMessage', err.message, 'error');
+      }
+    });
+    $('packSelect').addEventListener('change', (event) => {
+      state.selectedPackId = event.target.value;
+      setMessage('studentMessage', `Selected pack: ${state.selectedPackId}`, 'ok');
+    });
+    $('startBtn').addEventListener('click', startSession);
+    $('submitBtn').addEventListener('click', submitAnswer);
+    $('fillStrongBtn').addEventListener('click', () => { $('answer').value = state.sampleAnswers.strong || ''; });
+    $('fillWeakBtn').addEventListener('click', () => { $('answer').value = state.sampleAnswers.weak || ''; });
+    $('apiBadge').textContent = 'Loading…';
+
+    (async () => {
+      renderAuthFields();
+      renderRole();
+      renderStepState();
+      renderPhasebar(null);
+      $('logoutBtn').disabled = true;
+      try {
+        const health = await api('/api/health');
+        $('apiBadge').textContent = health.grading?.startsWith('live-') ? 'Live AI grading' : 'Demo-safe AI grading';
+        if (!health.grading?.startsWith('live-')) $('apiBadge').classList.add('offline');
+      } catch (_err) {
+        $('apiBadge').textContent = 'API unavailable';
+        $('apiBadge').classList.add('offline');
+      }
+      await loadAuthState();
+      if (state.user?.role === 'student') {
+        await loadPacks();
+      }
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      function icon(){
+        const dark = root.getAttribute('data-theme') === 'dark' || (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        btn.textContent = dark ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      btn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (!current) { root.setAttribute('data-theme', systemDark ? 'light' : 'dark'); }
+        else { root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark'); }
+        icon();
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', icon);
+      icon();
+    })();
+  </script>
+
 </body>
 </html>
