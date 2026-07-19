@@ -46,6 +46,7 @@ from edututor_api.storage.event_store import JsonlEventStore
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
 DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "demo.html"
+_PARENT_UI = Path(__file__).parent / "static" / "parent-dashboard.html"
 VISION_SYSTEM_PROMPT = (
     "You are iKnow, an education-focused vision evaluator. Analyze student work "
     "from images clearly and constructively. Identify visible reasoning, mistakes, "
@@ -138,6 +139,11 @@ def _samples_for_phase(pack: Any, phase: Phase) -> dict[str, str]:
 @app.get("/", response_class=HTMLResponse)
 async def index() -> str:
     return _UI.read_text(encoding="utf-8")
+
+
+@app.get("/parent-dashboard", response_class=HTMLResponse)
+async def parent_dashboard() -> str:
+    return _PARENT_UI.read_text(encoding="utf-8")
 
 
 @app.get("/api/health")
