@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice — iKnow</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b1110;
+      --panel: #111a18;
+      --ink: #e8f2ee;
+      --muted: #8aa89d;
+      --line: #223833;
+      --accent: #33d6a8;
+      --accent-dim: #1a5546;
+      --danger: #ff6b6b;
+      --shadow: 0 24px 80px rgba(0,0,0,.40);
+      font-synthesis-weight: none;
+    }
+    html[data-theme="light"] {
+      --bg: #f5f8f7;
+      --panel: #ffffff;
+      --ink: #0b1c17;
+      --muted: #5f7972;
+      --line: #d8e5e0;
+      --accent: #0e8a6a;
+      --accent-dim: #d3f2ea;
+      --danger: #bf3f3f;
+      --shadow: 0 18px 60px rgba(11,28,23,.10);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f8f7;
+        --panel: #ffffff;
+        --ink: #0b1c17;
+        --muted: #5f7972;
+        --line: #d8e5e0;
+        --accent: #0e8a6a;
+        --accent-dim: #d3f2ea;
+        --danger: #bf3f3f;
+        --shadow: 0 18px 60px rgba(11,28,23,.10);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; text-decoration: none; }
+    .theme-toggle {
+      position: fixed; top: 16px; right: 16px; z-index: 1000;
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      display: grid; place-items: center; font-size: 18px; cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .header {
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .header-inner {
+      max-width: 980px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display:inline-flex; align-items:center; gap: 10px; font-weight: 900; font-size: 18px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 50%, transparent); }
+    .nav { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+    .nav a { color: var(--accent); font-weight: 700; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 20px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 24px;
+      background: var(--panel); box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 22px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .setup { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    label { display: grid; gap: 7px; font-size: 13px; font-weight: 700; }
+    select, input, textarea {
+      border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+      font: inherit; background: color-mix(in srgb, var(--panel) 80%, transparent); color: var(--ink);
+      min-width: 260px;
+    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { min-height: 140px; width: 100%; resize: vertical; }
+    .btn {
+      padding: 12px 18px; border-radius: 14px; font-weight: 800; font-size: 14px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      cursor: pointer; transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #041611; border-color: var(--accent); }
+    .btn.primary:hover { background: color-mix(in srgb, #fff 12%, var(--accent)); }
+    .btn.secondary { background: transparent; }
+    .phasebar { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--panel); font-size: 13px; font-weight: 700;
+    }
+    .pill.done { background: var(--accent-dim); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+    .pill.active { background: var(--accent); color: #041611; border-color: var(--accent); }
+    .question { font-size: 18px; line-height: 1.5; font-weight: 750; margin: 8px 0 14px; }
+    .hint { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .msg { font-size: 13px; font-weight: 700; min-height: 20px; }
+    .msg.error { color: var(--danger); }
+    .msg.ok { color: var(--accent); }
+    .feed { display: grid; gap: 14px; }
+    .turn { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: color-mix(in srgb, var(--panel) 70%, transparent); }
+    .turn .meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .turn .grade { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 8px; margin-bottom: 8px; }
+    .grade.A { background: var(--accent-dim); color: var(--accent); }
+    .grade.M { background: color-mix(in srgb, #3568c8 18%, transparent); color: #6aa1ff; }
+    .grade.E { background: color-mix(in srgb, #7a48c7 18%, transparent); color: #c49aff; }
+    .grade.N { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+    .empty { color: var(--muted); font-size: 14px; }
+    .hide { display: none !important; }
+    @media (max-width: 640px) {
+      .header-inner { padding: 12px 16px; }
+      .wrap { padding: 20px 16px 40px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span>iKnow</a>
+      <nav class="nav">
+        <span id="userName">…</span>
+        <a href="/parent-dashboard" id="parentLink" style="display:none;">Dashboard</a>
+        <a href="#" id="signoutBtn">Sign out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="setupCard">
+      <h2>Start a session</h2>
+      <p>Choose a curriculum pack and begin practising.</p>
+      <div class="setup" style="margin-top: 18px;">
+        <label>Pack
+          <select id="packSelect"></select>
+        </label>
+        <button class="btn primary" id="startBtn" type="button">Start session</button>
+        <button class="btn secondary" id="loadPacksBtn" type="button">Reload packs</button>
+      </div>
+      <div class="msg" id="setupMsg"></div>
+    </section>
+
+    <section class="card hide" id="sessionCard">
+      <div class="phasebar" id="phasebar"></div>
+      <div class="hint" id="phaseLabel">Ready to start</div>
+      <div class="question" id="question">Choose a pack and start a session.</div>
+
+      <textarea id="answer" placeholder="Write your answer here…"></textarea>
+
+      <div class="actions">
+        <button class="btn primary" id="submitBtn" type="button">Submit answer</button>
+        </div>
+      <div class="msg" id="sessionMsg"></div>
+    </section>
+
+    <section class="card" id="feedbackCard">
+      <h2>Feedback</h2>
+      <div id="feed" class="feed">
+        <div class="empty">No answers yet. Start a session and submit your first response.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const PHASES = [['anchor', 'Solve'], ['standard_practice', 'Explain'], ['transfer_challenge', 'Transfer']];
+    const state = { user: null, packs: [], selectedPackId: null, sessionId: null, phase: null, done: new Set() };
+
+    async function api(path, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      const response = await fetch(path, { credentials: 'same-origin', ...options, headers });
+      const contentType = response.headers.get('content-type') || '';
+      const body = contentType.includes('application/json') ? await response.json() : await response.text();
+      if (!response.ok) {
+        if (response.status === 401) { window.location.href = '/auth?role=student'; throw new Error('Please sign in again.'); }
+        throw new Error(body?.detail || body || `${response.status} ${response.statusText}`);
+      }
+      return body;
+    }
+
+    function msg(id, text, kind = '') {
+      const el = $(id);
+      el.textContent = text || '';
+      el.className = kind ? `msg ${kind}` : 'msg';
+    }
+
+    function renderUser(user) {
+      $('userName').textContent = `${user.name || user.email} · ${user.role}`;
+      $('parentLink').style.display = user.role === 'parent' ? 'inline' : 'none';
+    }
+
+    function renderPacks() {
+      const sel = $('packSelect');
+      sel.innerHTML = '';
+      if (!state.packs.length) {
+        const opt = document.createElement('option');
+        opt.textContent = 'Load packs first';
+        opt.value = '';
+        sel.appendChild(opt);
+        sel.disabled = true;
+        return;
+      }
+      sel.disabled = false;
+      state.packs.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.pack_id;
+        opt.textContent = p.title || p.pack_id;
+        sel.appendChild(opt);
+      });
+      if (state.selectedPackId) sel.value = state.selectedPackId;
+    }
+
+    function renderPhasebar(active) {
+      $('phasebar').innerHTML = PHASES.map(([key, label]) => {
+        let cls = 'pill';
+        if (state.done.has(key)) cls += ' done';
+        else if (key === active) cls += ' active';
+        return `<span class="${cls}">${label}</span>`;
+      }).join('');
+    }
+
+    function phaseLabel(phase) {
+      const found = PHASES.find(([k]) => k === phase);
+      return found ? `${found[1]} — your turn` : 'Ready to start';
+    }
+
+    function addFeedback(turn) {
+      const feed = $('feed');
+      if (feed.querySelector('.empty')) feed.innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'turn';
+      const grade = turn.band || 'N';
+      const gradeText = { A: 'Achieved', M: 'Merit', E: 'Excellence', N: 'Not achieved' }[grade] || grade;
+      div.innerHTML = `
+        <div class="meta">Phase: ${phaseLabel(turn.phase)}</div>
+        <div class="grade ${grade}">${grade}: ${gradeText}</div>
+        <p>${turn.reasoning || 'No feedback available.'}</p>
+      `;
+      feed.prepend(div);
+    }
+
+    async function loadPacks() {
+      try {
+        const payload = await api('/api/packs');
+        state.packs = payload.packs || [];
+        state.selectedPackId = payload.default || state.packs[0]?.pack_id || null;
+        renderPacks();
+        msg('setupMsg', state.selectedPackId ? `Loaded ${state.packs.length} pack(s).` : 'No packs available.', 'ok');
+      } catch (e) {
+        msg('setupMsg', e.message, 'error');
+      }
+    }
+
+    async function loadUser() {
+      try {
+        state.user = await api('/auth/me');
+        renderUser(state.user);
+      } catch (e) {
+        window.location.href = '/auth?role=student';
+      }
+    }
+
+    $('startBtn').addEventListener('click', async () => {
+      msg('setupMsg', '', '');
+      const packId = $('packSelect').value;
+      if (!packId) { msg('setupMsg', 'Select a pack first.', 'error'); return; }
+      try {
+        const res = await api('/api/session', {
+          method: 'POST',
+          body: JSON.stringify({ student_id: state.user.id || 'student_a', pack_id: packId }),
+        });
+        state.sessionId = res.session_id;
+        state.phase = res.phase;
+        state.done.clear();
+        $('question').textContent = res.question || 'No question returned.';
+        $('phaseLabel').textContent = phaseLabel(res.phase);
+        $('answer').value = '';
+        renderPhasebar(res.phase);
+        $('sessionCard').classList.remove('hide');
+        msg('setupMsg', `Session started: ${res.pack_id}`, 'ok');
+      } catch (e) {
+        msg('setupMsg', e.message, 'error');
+      }
+    });
+
+    $('submitBtn').addEventListener('click', async () => {
+      msg('sessionMsg', '', '');
+      if (!state.sessionId) { msg('sessionMsg', 'Start a session first.', 'error'); return; }
+      const answer = $('answer').value.trim();
+      if (!answer) { msg('sessionMsg', 'Enter an answer.', 'error'); return; }
+      $('submitBtn').disabled = true;
+      try {
+        const res = await api(`/api/session/${state.sessionId}/turn`, {
+          method: 'POST',
+          body: JSON.stringify({ answer }),
+        });
+        state.done.add(state.phase);
+        state.phase = res.next_phase;
+        addFeedback(res);
+        if (res.done) {
+          $('question').textContent = 'Session complete. Great work.';
+          $('phaseLabel').textContent = 'Done';
+          $('sessionCard').classList.add('hide');
+          msg('sessionMsg', 'Session complete.', 'ok');
+        } else {
+          $('question').textContent = res.next_question || 'Next question…';
+          $('phaseLabel').textContent = phaseLabel(res.next_phase);
+          $('answer').value = '';
+          renderPhasebar(res.next_phase);
+          msg('sessionMsg', `Band: ${res.band || 'N'}. Keep going.`, 'ok');
+        }
+      } catch (e) {
+        msg('sessionMsg', e.message, 'error');
+      } finally {
+        $('submitBtn').disabled = false;
+      }
+    });
+
+        
+    $('loadPacksBtn').addEventListener('click', loadPacks);
+    $('packSelect').addEventListener('change', () => { state.selectedPackId = $('packSelect').value; });
+
+    $('signoutBtn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try { await api('/auth/logout', { method: 'POST' }); } catch (_err) {}
+      window.location.href = '/';
+    });
+
+    const themeToggle = $('themeToggle');
+    const stored = localStorage.getItem('iknow-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let isDark = stored ? stored === 'dark' : prefersDark;
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('iknow-theme', isDark ? 'dark' : 'light');
+    }
+    themeToggle.addEventListener('click', () => { isDark = !isDark; applyTheme(); });
+    applyTheme();
+
+    loadUser().then(loadPacks);
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iKnow — sign in</title>
+  <title>iKnow — AI Edu Tutor</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -191,7 +191,7 @@
   <div class="wrap">
     <section class="hero">
       <div class="hero-card">
-        <div class="eyebrow">iKnow auth</div>
+        <div class="eyebrow">iKnow</div>
         <h1>A cleaner sign-in flow for students and parents.</h1>
         <p class="lede">Pick a role, choose what you want to do, then sign in, create an account, or reset a password without the old all-in-one demo clutter.</p>
         <div class="kpis">
@@ -297,9 +297,7 @@
           <p>Start a session, answer in your own words, and get immediate feedback.</p>
           <div class="toggle-row">
             <button class="pill small" id="startBtn" type="button">Start session</button>
-            <button class="pill small" id="fillStrongBtn" type="button">Fill strong answer</button>
-            <button class="pill small" id="fillWeakBtn" type="button">Fill weak answer</button>
-          </div>
+            </div>
           <div id="studentMessage" class="msg"></div>
           <div class="session-box">
             <div class="phasebar" id="phasebar"></div>
@@ -320,10 +318,6 @@
   </div>
 
   <script>
-    const DEMO = {
-      student: { email: 'demo.student@iknow.co.nz', password: 'iknow-demo-2026', name: 'Mia Student', role: 'student' },
-      parent: { email: 'demo.parent@iknow.co.nz', password: 'iknow-demo-2026', name: 'Mia Parent', role: 'parent' },
-    };
     const PHASES = [['anchor', 'Solve'], ['standard_practice', 'Explain'], ['transfer_challenge', 'Transfer']];
     const state = { role: 'student', authAction: 'login', user: null, packs: [], selectedPackId: null, sessionId: null, phase: null, sampleAnswers: {}, done: new Set() };
     const $ = (id) => document.getElementById(id);
@@ -628,9 +622,7 @@
     });
     $('startBtn').addEventListener('click', startSession);
     $('submitBtn').addEventListener('click', submitAnswer);
-    $('fillStrongBtn').addEventListener('click', () => { $('answer').value = state.sampleAnswers.strong || ''; });
-    $('fillWeakBtn').addEventListener('click', () => { $('answer').value = state.sampleAnswers.weak || ''; });
-    $('apiBadge').textContent = 'Loading…';
+            $('apiBadge').textContent = 'Loading…';
 
     (async () => {
       renderAuthFields();
@@ -640,7 +632,7 @@
       $('logoutBtn').disabled = true;
       try {
         const health = await api('/api/health');
-        $('apiBadge').textContent = health.grading?.startsWith('live-') ? 'Live AI grading' : 'Demo-safe AI grading';
+        $('apiBadge').textContent = health.grading === 'live' ? 'Live AI grading' : 'AI grading (heuristic)';
         if (!health.grading?.startsWith('live-')) $('apiBadge').classList.add('offline');
       } catch (_err) {
         $('apiBadge').textContent = 'API unavailable';

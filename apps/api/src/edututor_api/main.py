@@ -1,19 +1,18 @@
-"""FastAPI app — the MVP demo surface.
+"""iKnow production FastAPI app.
 
-One process, one command, zero infrastructure:
-    uv run uvicorn edututor_api.main:app --reload --port 8000
-
-Serves both the JSON API and an embedded two-panel demo UI (student session on the
-left, parent dashboard on the right). Events persist to an append-only JSONL file;
-mastery is re-projected on every read (never cached) — the architecture's invariants
-hold with no DB/Redis/NATS.
+Serves the iKnow AI tutor: authenticated student practice sessions and parent
+progress dashboards. Events persist to an append-only JSONL file; mastery is
+re-projected on every read (never cached).
 
 Endpoints:
-  GET  /                      -> demo UI
-  GET  /api/health            -> liveness + whether grading is live Claude or offline
+  GET  /                      -> landing page
+  GET  /auth                  -> sign in / register
+  GET  /practice              -> authenticated student practice UI
+  GET  /parent-dashboard      -> authenticated parent dashboard
+  GET  /api/health            -> liveness + feature flags
   GET  /api/packs             -> catalogue of all loaded curriculum packs
   GET  /api/packs/{pack_id}   -> full detail for one pack
-  POST /api/session           -> start a session (accepts pack_id), returns first question
+  POST /api/session           -> start a session (pack_id), returns first question
   POST /api/session/{id}/turn -> submit an answer, get the grade + next question
   GET  /api/parent/{student}  -> parent-safe rollup (categorical states only)
 """
@@ -25,10 +24,10 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
 from edututor_api.auth.dependency import current_parent, current_user
 from edututor_api.auth.models import UserResponse
 from edututor_api.auth.routes import router as auth_router
@@ -45,8 +44,7 @@ from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
 DATA_DIR = Path("data")
-_UI = Path(__file__).parent / "static" / "demo.html"
-_PARENT_UI = Path(__file__).parent / "static" / "parent-dashboard.html"
+_STATIC_DIR = Path(__file__).parent / "static"
 VISION_SYSTEM_PROMPT = (
     "You are iKnow, an education-focused vision evaluator. Analyze student work "
     "from images clearly and constructively. Identify visible reasoning, mistakes, "
@@ -70,10 +68,10 @@ _sessions: dict[str, Session] = {}
 init_auth(db_path=settings.auth_db_path, secret=settings.session_secret)
 
 app.include_router(auth_router)
+app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
 
 
 class StartRequest(BaseModel):
-    student_id: str = "student_a"
     pack_id: str | None = None  # optional; defaults to DEFAULT_PACK_ID
 
 
@@ -84,7 +82,6 @@ class StartResponse(BaseModel):
     concept_id: str
     phase: Phase
     question: str
-    sample_answers: dict[str, str]
 
 
 class TurnRequest(BaseModel):
@@ -98,7 +95,6 @@ class TurnResponse(BaseModel):
     next_phase: Phase
     done: bool
     next_question: str | None
-    sample_answers: dict[str, str] | None
     mastery: dict[str, Any]
 
 
@@ -125,33 +121,41 @@ def _mastery_payload(student_id: str, concept_id: str, events: list[Any]) -> dic
 
 
 def _question_for_phase(pack: Any, phase: Phase) -> str:
-    """Use the pack's question if it has one; otherwise fall back to the legacy
-    hardcoded PHASE_QUESTIONS (so old demo behaviour is preserved)."""
+    """Return the pack's question for this phase."""
     q = pack.question_for_phase(phase)
-    return q if q is not None else PHASE_QUESTIONS.get(phase, "")
-
-
-def _samples_for_phase(pack: Any, phase: Phase) -> dict[str, str]:
-    s = pack.samples_for_phase(phase)
-    return s if s else SAMPLE_ANSWERS.get(phase, {})
+    if q is None:
+        raise HTTPException(status_code=500, detail=f"pack {pack.pack_id} has no question for {phase}")
+    return q
 
 
 @app.get("/", response_class=HTMLResponse)
 async def index() -> str:
-    return _UI.read_text(encoding="utf-8")
+    return (_STATIC_DIR / "index.html").read_text(encoding="utf-8")
+
+
+@app.get("/auth", response_class=HTMLResponse)
+async def auth_page() -> str:
+    return (_STATIC_DIR / "auth.html").read_text(encoding="utf-8")
+
+
+@app.get("/practice", response_class=HTMLResponse)
+async def practice_page(user: UserResponse = Depends(current_user)) -> str:
+    if user.role.value != "student":
+        raise HTTPException(status_code=403, detail="students only")
+    return (_STATIC_DIR / "practice.html").read_text(encoding="utf-8")
 
 
 @app.get("/parent-dashboard", response_class=HTMLResponse)
-async def parent_dashboard() -> str:
-    return _PARENT_UI.read_text(encoding="utf-8")
+async def parent_dashboard(_parent: UserResponse = Depends(current_parent)) -> str:
+    return (_STATIC_DIR / "parent-dashboard.html").read_text(encoding="utf-8")
 
 
 @app.get("/api/health")
 async def health() -> dict[str, Any]:
     return {
         "status": "ok",
-        "grading": "live-claude" if _is_live else "offline-heuristic",
-        "vision": "live-azure-foundry" if _vision_client is not None else "not-configured",
+        "grading": "live" if _is_live else "heuristic",
+        "vision": "live" if _vision_client is not None else "disabled",
         "packs_loaded": _registry.list_ids(),
         "default_pack": DEFAULT_PACK_ID,
     }
@@ -234,8 +238,9 @@ async def start_session(
     req: StartRequest,
     user: UserResponse = Depends(current_user),
 ) -> StartResponse:
-    # Authenticated student id replaces the old hardcoded "student_a".
-    student_id = user.id if user.role == "student" else req.student_id
+    if user.role.value != "student":
+        raise HTTPException(status_code=403, detail="students only")
+    student_id = user.id
     pack_id = req.pack_id or DEFAULT_PACK_ID
     pack = _registry.get(pack_id)
     if pack is None:
@@ -260,7 +265,6 @@ async def start_session(
         concept_id=concept,
         phase=session.phase,
         question=_question_for_phase(pack, session.phase),
-        sample_answers=_samples_for_phase(pack, session.phase),
     )
 
 
@@ -294,7 +298,6 @@ async def submit_turn(session_id: str, req: TurnRequest) -> TurnResponse:
         next_phase=turn.next_phase,
         done=done,
         next_question=None if done else phases_in_play.get(turn.next_phase),
-        sample_answers=None if done else _samples_for_phase(pack, turn.next_phase),
         mastery=_mastery_payload(session.student_id, session.concept_id, events),
     )
 

@@ -85,7 +85,7 @@ def test_session_with_cambridge_pack(client: TestClient) -> None:
     # Submit a strong answer; band should be a Cambridge code (A*-E).
     turn = client.post(
         f"/api/session/{start['session_id']}/turn",
-        json={"answer": start["sample_answers"]["strong"]},
+        json={"answer": "The object accelerates because a resultant force acts on it; by Newton\u0027s second law F=ma, so acceleration is proportional to force and inversely proportional to mass."},
     ).json()
     assert turn["band"] in {"A*", "A", "B", "C", "D", "E"}
     assert turn["next_phase"] == "standard_practice"
@@ -101,7 +101,7 @@ def test_session_with_ib_pack(client: TestClient) -> None:
 
     turn = client.post(
         f"/api/session/{start['session_id']}/turn",
-        json={"answer": start["sample_answers"]["strong"]},
+        json={"answer": "The object accelerates because a resultant force acts on it; by Newton\u0027s second law F=ma, so acceleration is proportional to force and inversely proportional to mass."},
     ).json()
     # Band should be an IB code (1-7).
     assert turn["band"] in {"1", "2", "3", "4", "5", "6", "7"}
@@ -122,6 +122,6 @@ def test_default_pack_still_works(client: TestClient) -> None:
     # Strong answer -> at least Achieved on the N/A/M/E scale.
     turn = client.post(
         f"/api/session/{start['session_id']}/turn",
-        json={"answer": start["sample_answers"]["strong"]},
+        json={"answer": "The object accelerates because a resultant force acts on it; by Newton\u0027s second law F=ma, so acceleration is proportional to force and inversely proportional to mass."},
     ).json()
     assert turn["band"] in {"A", "M", "E"}
