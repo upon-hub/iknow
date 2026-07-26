@@ -1,0 +1,17 @@
+pack_id: ib_myp_mathematics_linear
+credential_schema: ib_v2024
+cluster: linear_relationships
+subject: math
+level: myp
+title: IB MYP Mathematics — Linear Relationships
+description: Junior-level IB mathematics for equations, graph reading, and proportional reasoning.
+source: placeholder
+last_updated: 2026-07-16
+band_descriptors:
+  1: Band 1 - Emerging with support.
+  2: Band 2 - Basic recall and partial steps.
+  3: Band 3 - Secure one-step reasoning.
+  4: Band 4 - Clear multi-step routine work.
+  5: Band 5 - Strong application with explanation.
+  6: Band 6 - Consistent accuracy across contexts.
+  7: Band 7 - Confident, precise, and flexible reasoning.

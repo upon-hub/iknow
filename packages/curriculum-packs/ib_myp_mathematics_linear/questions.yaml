@@ -1,0 +1,27 @@
+anchor:
+  question: >-
+    Solve 4x + 7 = 31, then check the answer by substituting it back into the equation.
+  sample_answers:
+    strong: >-
+      4x = 24 so x = 6. Check: 4(6) + 7 = 24 + 7 = 31, so the solution is correct.
+    weak: "x = 6 because 31 minus 7 is 24 and 24 divided by 4 is 6."
+standard_practice:
+  question: >-
+    A taxi fare is modelled by C = 2.50t + 4, where t is the number of kilometres.
+    Explain the gradient and intercept, then calculate the cost for 8 km.
+  sample_answers:
+    strong: >-
+      The gradient 2.50 means the cost increases by $2.50 per kilometre. The intercept 4
+      means there is a fixed start fee of $4. For 8 km, C = 2.50(8) + 4 = 24.
+    weak: "It starts at 4 and goes up by 2.5 each kilometre, so 8 km costs 24."
+transfer_challenge:
+  question: >-
+    Two internet plans are given by A = 18 + 0.6n and B = 10 + 1.2n, where n is the
+    number of gigabytes used. Explain which plan is cheaper for light users and find
+    the point where the plans cost the same.
+  sample_answers:
+    strong: >-
+      Plan B is cheaper for light use because it has the lower fixed fee. Set the
+      expressions equal: 18 + 0.6n = 10 + 1.2n. Then 8 = 0.6n, so n = 13.33... GB.
+      After that point Plan A becomes cheaper because its rate per GB is lower.
+    weak: "One plan is cheaper at first and they match somewhere around 13 GB."

@@ -1,0 +1,31 @@
+anchor:
+  question: >-
+    A train travels 180 km in 3 hours. Calculate the average speed, then explain what
+    the answer means for the journey.
+  sample_answers:
+    strong: >-
+      average speed = distance / time = 180 / 3 = 60 km/h. It means the train covers
+      60 kilometres each hour on average over the whole trip.
+    weak: "It is 60 because 180 divided by 3 is 60."
+standard_practice:
+  question: >-
+    A 4 kg trolley has a resultant force of 14 N acting on it. Explain how to find the
+    acceleration, and describe what would happen if the mass doubled while the force stayed the same.
+  sample_answers:
+    strong: >-
+      Use F = ma, so a = F / m = 14 / 4 = 3.5 m/s². If the mass doubled and the force
+      stayed the same, the acceleration would halve because acceleration is inversely
+      proportional to mass for a fixed force.
+    weak: "You divide force by mass, and bigger mass means smaller acceleration."
+transfer_challenge:
+  question: >-
+    A speed-time graph rises evenly from 0 m/s to 20 m/s in 8 s, stays flat for 6 s,
+    then drops back to 0 m/s in 4 s. Explain the meaning of the gradients and flat
+    section, and describe how you would find the distance travelled from the graph.
+  sample_answers:
+    strong: >-
+      The gradient gives acceleration, so the rising section shows positive acceleration
+      and the falling section shows deceleration. The flat section means constant speed.
+      The distance is the area under the graph, so I would split it into shapes and add
+      them together.
+    weak: "The steep bits mean acceleration and the flat bit means it keeps going."

@@ -12,6 +12,7 @@
 #
 # Optional env:
 #   ANTHROPIC_API_KEY=sk-ant-...   # enables live Claude grading (omit for offline demo)
+#   AZURE_FOUNDRY_API_KEY=...      # enables live Azure Foundry grading (omit for offline demo)
 #   PORT=8000                      # host port to expose (default 8000)
 #   REPO_URL=...                   # override clone URL
 #   BRANCH=...                     # override branch
@@ -23,6 +24,9 @@ BRANCH="${BRANCH:-claude/project-value-viability-UAqiP}"
 APP_DIR="${APP_DIR:-/opt/iknow}"
 PORT="${PORT:-8000}"
 ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}"
+AZURE_FOUNDRY_API_KEY="${AZURE_FOUNDRY_API_KEY:-}"
+AZURE_FOUNDRY_BASE_URL="${AZURE_FOUNDRY_BASE_URL:-https://aifunday.services.ai.azure.com/openai/v1}"
+LLM_PROVIDER="${LLM_PROVIDER:-}"
 
 say() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33m[!] %s\033[0m\n' "$*"; }
@@ -74,14 +78,22 @@ fi
 
 # ---- 4. write the env file (key optional) ---------------------------------
 ENV_FILE="$APP_DIR/.env"
-if [[ -n "$ANTHROPIC_API_KEY" ]]; then
+if [[ -n "$AZURE_FOUNDRY_API_KEY" ]]; then
+  say "Writing AZURE_FOUNDRY_API_KEY to $ENV_FILE (live Azure Foundry grading)"
+  LLM_PROVIDER="${LLM_PROVIDER:-azure}"
+elif [[ -n "$ANTHROPIC_API_KEY" ]]; then
   say "Writing ANTHROPIC_API_KEY to $ENV_FILE (live Claude grading)"
-  printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" > "$ENV_FILE"
-  chmod 600 "$ENV_FILE"
+  LLM_PROVIDER="${LLM_PROVIDER:-anthropic}"
 else
-  say "No ANTHROPIC_API_KEY given — running in offline demo mode"
-  printf 'ANTHROPIC_API_KEY=\n' > "$ENV_FILE"
+  say "No API key given — running in offline demo mode"
 fi
+{
+  printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY"
+  printf 'AZURE_FOUNDRY_API_KEY=%s\n' "$AZURE_FOUNDRY_API_KEY"
+  printf 'AZURE_FOUNDRY_BASE_URL=%s\n' "$AZURE_FOUNDRY_BASE_URL"
+  printf 'LLM_PROVIDER=%s\n' "$LLM_PROVIDER"
+} > "$ENV_FILE"
+chmod 600 "$ENV_FILE"
 
 # ---- 5. build + run via compose -------------------------------------------
 say "Building and starting the container (port $PORT)"
@@ -120,7 +132,7 @@ Done. Useful commands (run in $APP_DIR):
 The container restarts automatically on reboot (restart: unless-stopped).
 Event data persists in the 'iknow_data' Docker volume across restarts.
 
-To enable live Claude grading later:
+To enable live grading later:
   echo 'ANTHROPIC_API_KEY=sk-ant-...' > $APP_DIR/.env
   cd $APP_DIR && docker compose up -d
 ------------------------------------------------------------------

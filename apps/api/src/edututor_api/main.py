@@ -15,7 +15,14 @@ Endpoints:
   GET  /api/packs/{pack_id}   -> full detail for one pack
   POST /api/session           -> start a session (accepts pack_id), returns first question
   POST /api/session/{id}/turn -> submit an answer, get the grade + next question
+  GET  /api/subjects          -> subject -> system -> pack tree
+  GET  /api/pack/{id}/concept/{cid} -> micro-lesson for one concept
+  POST /api/chat/{session_id}  -> tutor chat turn with hint ladder
+  GET  /api/chat/practice/{pid}/{cid} -> micro-lesson + practice question
+  GET  /api/chat/memory/{pack_id} -> learner-state projection
   GET  /api/parent/{student}  -> parent-safe rollup (categorical states only)
+  GET  /api/parent/children   -> linked children
+  POST /api/parent/children/link -> link a child by email
 """
 
 from __future__ import annotations
@@ -26,16 +33,22 @@ from typing import Any
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, PlainTextResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
 from edututor_api.auth.dependency import current_parent, current_user
 from edututor_api.auth.models import UserResponse
 from edututor_api.auth.routes import router as auth_router
-from edututor_api.auth.service import init_auth
+from edututor_api.auth.service import (
+    init_auth,
+    link_child_by_email,
+    list_linked_children_for_parent,
+    unlink_child,
+)
 from edututor_api.config import settings
-from edututor_api.curriculum.pack import PackRegistry, load_pack
+from edututor_api.curriculum.pack import PackRegistry
 from edututor_api.llm.provider import build_llm, build_vision_client
+from edututor_api.models.domain import ConceptContent, compute_learner_state
 from edututor_api.models.domain.mastery import DisplayState, Surface
 from edututor_api.services.digest import render_html, render_text
 from edututor_api.services.mastery_engine import project_concept
@@ -44,8 +57,14 @@ from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
+_VISIBLE_LEVELS = {"1", "l1", "igcse", "myp"}
+
+
+def _is_visible_pack(pack: Any) -> bool:
+    return str(pack.level).lower() in _VISIBLE_LEVELS
 DATA_DIR = Path("data")
-_UI = Path(__file__).parent / "static" / "demo.html"
+_UI = Path(__file__).parent / "static" / "index.html"
+_PARENT_UI = Path(__file__).parent / "static" / "parent-dashboard.html"
 VISION_SYSTEM_PROMPT = (
     "You are iKnow, an education-focused vision evaluator. Analyze student work "
     "from images clearly and constructively. Identify visible reasoning, mistakes, "
@@ -59,7 +78,7 @@ VISION_DEFAULT_PROMPT = (
 app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0")
 
 # Process-wide singletons. Single-household scale (CLAUDE.md Phase A).
-_llm, _model_extract, _model_grade, _is_live = build_llm()
+_llm, _model_extract, _model_grade, _is_live, _provider_name = build_llm()
 _vision_client = build_vision_client()
 _registry = PackRegistry()  # loads every pack under packages/curriculum-packs/
 _store = JsonlEventStore(DATA_DIR / "events.jsonl")
@@ -101,6 +120,69 @@ class TurnResponse(BaseModel):
     mastery: dict[str, Any]
 
 
+class ChatStartRequest(BaseModel):
+    pack_id: str | None = None
+
+
+class ChatStartResponse(BaseModel):
+    session_id: str
+    pack_id: str
+    concept_id: str
+    credential_schema: str
+    question: str
+    sample_answers: dict[str, str]
+    welcome: str
+
+
+class ChatMessageRequest(BaseModel):
+    message: str
+    mode: str = "chat"  # chat | hint | explain | practice
+    concept_id: str | None = None
+
+
+class ChatMessageResponse(BaseModel):
+    role: str = "assistant"
+    content: str
+    mode: str = "chat"
+    concept_id: str | None = None
+    hint_index: int | None = None
+    practice: dict[str, Any] | None = None
+
+
+class PracticeResponse(BaseModel):
+    found: bool
+    concept_id: str
+    title: str
+    question: str
+    sample_answers: dict[str, str] | None = None
+    explanation: str | None = None
+    worked_example: str | None = None
+    your_turn_question: str | None = None
+    verification_question: str | None = None
+    hint_ladder: list[str] = Field(default_factory=list)
+    source_ref: str | None = None
+
+
+class DiagnosticRequest(BaseModel):
+    answers: dict[str, str]
+
+
+class DiagnosticResponse(BaseModel):
+    pack_id: str
+    concept_states: dict[str, str]
+    weak_concepts: list[str]
+    untouched_concepts: list[str]
+    next_focus: str | None
+
+
+class ChildrenResponse(BaseModel):
+    children: list[dict[str, Any]]
+
+
+class LinkChildRequest(BaseModel):
+    student_email: str
+
+
 def _mastery_payload(student_id: str, concept_id: str, events: list[Any]) -> dict[str, Any]:
     """Internal + parent-safe views in one payload. The raw score is included only
     under an explicit 'internal' key so the UI can keep it out of the parent panel."""
@@ -135,9 +217,86 @@ def _samples_for_phase(pack: Any, phase: Phase) -> dict[str, str]:
     return s if s else SAMPLE_ANSWERS.get(phase, {})
 
 
+def _extract_text_from_llm_json(raw: dict[str, Any]) -> str:
+    """Best-effort extraction of a text response from an LLM JSON payload."""
+    for key in ("response", "answer", "content", "reply", "text"):
+        value = raw.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    if len(raw) == 1:
+        value = next(iter(raw.values()))
+        if isinstance(value, str):
+            return value.strip()
+    return "I\'m not sure how to answer that. Try asking for a hint or a practice question."
+
+
+def _concept_clusters_for_rollups() -> dict[str, str]:
+    """Combine concept->cluster mappings across every loaded pack."""
+    clusters: dict[str, str] = {}
+    for pack in _registry.all():
+        clusters.update(pack.concept_clusters())
+    return clusters
+
+
+def _build_tutor_system_prompt(
+    pack: Any,
+    concept_id: str | None,
+    learner_state: dict[str, Any] | None,
+    content: ConceptContent | None,
+) -> str:
+    """Strict tutor prompt enforcing hint ladder, tone, and source citation."""
+    concept_title = (concept_id or "").replace("_", " ").title()
+    source_note = (
+        f"Cite this source when relevant: {content.source_ref}."
+        if content and content.source_ref
+        else ""
+    )
+    memory_note = ""
+    if learner_state:
+        last = learner_state.get("last_concept_id")
+        next_focus = learner_state.get("next_focus")
+        if last:
+            memory_note += f"\nThe student was last working on {last.replace('_', ' ').title()}."
+        if next_focus:
+            memory_note += f"\nSuggested next focus: {next_focus.replace('_', ' ').title()}."
+    default_ladder = [
+        "simpler question",
+        "first step only",
+        "worked example",
+        "answer + immediate follow-up",
+    ]
+    ladder = content.hint_ladder if content and content.hint_ladder else default_ladder
+    return f"""You are iKnow, a calm secondary-school tutor. Follow these rules exactly:
+
+1. Never say "As an AI", "That\'s a great question",
+   "Let me know if you need anything", or similar filler.
+2. Give one clear core idea first (one sentence).
+3. Then a short worked example if it helps.
+4. Then a your-turn question for the student to try.
+5. If the student is stuck, escalate through hints only -- never jump to the final answer.
+6. Feedback must be specific to what the student wrote, not generic praise.
+7. Use plain English; avoid jargon unless the curriculum requires it.{memory_note}
+{source_note}
+
+Current pack: {pack.title or pack.pack_id}. Current concept: {concept_title or "general"}.
+
+Hint-ladder enforcement:
+- If the user asks for the answer directly, refuse and give the next hint instead.
+- Only reveal the final answer after the student has received at least the
+  first three hints or produced a valid attempt.
+- The hint ladder for this concept is: {ladder}."""
+
+
 @app.get("/", response_class=HTMLResponse)
 async def index() -> str:
     return _UI.read_text(encoding="utf-8")
+
+
+@app.get("/parent-dashboard", response_class=HTMLResponse)
+async def parent_dashboard() -> str:
+    if not _PARENT_UI.exists():
+        raise HTTPException(status_code=404, detail="parent dashboard not available")
+    return _PARENT_UI.read_text(encoding="utf-8")
 
 
 @app.get("/api/health")
@@ -155,6 +314,31 @@ async def health() -> dict[str, Any]:
 async def list_packs() -> dict[str, Any]:
     """Catalogue of all loaded curriculum packs."""
     return {"packs": _registry.catalogue(), "default": DEFAULT_PACK_ID}
+
+
+@app.get("/api/subjects")
+async def list_subjects() -> dict[str, Any]:
+    """Hierarchical subject -> system -> pack tree for the student chooser."""
+    by_subject: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for pack in _registry.all():
+        if not _is_visible_pack(pack):
+            continue
+        by_subject.setdefault(pack.subject, {}).setdefault(pack.cluster, []).append(
+            {
+                "pack_id": pack.pack_id,
+                "title": pack.title or pack.pack_id,
+                "level": pack.level,
+                "credential_schema": pack.credential_schema,
+            }
+        )
+    subjects = [
+        {
+            "subject": subject,
+            "systems": [{"system": system, "packs": packs} for system, packs in systems.items()],
+        }
+        for subject, systems in sorted(by_subject.items())
+    ]
+    return {"subjects": subjects, "default_pack": DEFAULT_PACK_ID}
 
 
 @app.get("/api/packs/{pack_id}")
@@ -184,9 +368,24 @@ async def get_pack(pack_id: str) -> dict[str, Any]:
     }
 
 
+@app.get("/api/packs/{pack_id}/concepts")
+async def list_pack_concepts(pack_id: str) -> dict[str, Any]:
+    """Concept chooser for a pack: ids + descriptions."""
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    concepts = []
+    seen: set[str] = set()
+    for c in pack.criteria:
+        if c.concept and c.concept not in seen:
+            seen.add(c.concept)
+            concepts.append({"concept_id": c.concept, "description": c.description or c.achieved})
+    return {"pack_id": pack.pack_id, "concepts": concepts}
+
+
 @app.post("/api/vision")
 async def analyze_vision(
-    image: UploadFile = File(...),
+    image: UploadFile = File(...),  # noqa: B008
     prompt: str | None = Form(default=None),
 ) -> dict[str, str]:
     """Analyze an uploaded image with Azure Foundry GPT-5 Nano vision."""
@@ -226,7 +425,7 @@ async def analyze_vision(
 @app.post("/api/session", response_model=StartResponse)
 async def start_session(
     req: StartRequest,
-    user: UserResponse = Depends(current_user),
+    user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> StartResponse:
     # Authenticated student id replaces the old hardcoded "student_a".
     student_id = user.id if user.role == "student" else req.student_id
@@ -293,10 +492,289 @@ async def submit_turn(session_id: str, req: TurnRequest) -> TurnResponse:
     )
 
 
+
+
+@app.get("/api/pack/{pack_id}/concept/{concept_id}")
+async def concept_detail(pack_id: str, concept_id: str) -> dict[str, Any]:
+    """Full micro-lesson for a concept: explanation, worked example, your-turn,
+    verification, hint ladder, and source_ref."""
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    detail = pack.concept_detail(concept_id)
+    if detail is None:
+        raise HTTPException(status_code=404, detail=f"unknown concept: {concept_id}")
+    return detail
+
+
+@app.post("/api/chat/start", response_model=ChatStartResponse)
+async def chat_start(
+    req: ChatStartRequest,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> ChatStartResponse:
+    """Start a lightweight chat-practice session for one concept."""
+    pack_id = req.pack_id or DEFAULT_PACK_ID
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    concept_id = pack.concepts[0]
+    session = Session(
+        student_id=user.id,
+        concept_id=concept_id,
+        pack=pack,
+        llm=_llm,
+        store=_store,
+        model_extract=_model_extract,
+        model_grade=_model_grade,
+        surface=Surface.CHAT,
+    )
+    session.open()
+    _sessions[session.session_id] = session
+    content = pack.content_for(concept_id)
+    default_q = "What would you like to work on?"
+    question = default_q
+    if content:
+        question = content.your_turn_question or content.verification_question or default_q
+    return ChatStartResponse(
+        session_id=session.session_id,
+        pack_id=pack.pack_id,
+        concept_id=concept_id,
+        credential_schema=pack.credential_schema,
+        question=question,
+        sample_answers=_samples_for_phase(pack, session.phase),
+        welcome=f"Let\'s work on {concept_id.replace('_', ' ').title()}.",
+    )
+
+
+@app.post("/api/chat/{session_id}")
+async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResponse:
+    """Tutor chat turn with hint-ladder enforcement and optional practice push."""
+    session = _sessions.get(session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="unknown session")
+    pack = session.pack
+    concept_id = req.concept_id or session.concept_id
+    content = pack.content_for(concept_id)
+    learner_state = (await compute_learner_state(
+        student_id=session.student_id,
+        pack=pack,
+        store=_store,
+    )).model_dump(mode="json")
+    system_prompt = _build_tutor_system_prompt(pack, concept_id, learner_state, content)
+    user_message = req.message
+    if req.mode == "hint":
+        user_message = "Please give me the next hint."
+    elif req.mode == "explain":
+        user_message = "Explain this concept from the beginning with a worked example."
+    elif req.mode == "practice":
+        user_message = "Give me a practice question to try on my own."
+    try:
+        raw_reply = await _llm.complete(system=system_prompt, prompt=user_message)  # type: ignore[attr-defined]
+    except Exception as exc:
+        raw_reply = {
+            "text": f"I'm having trouble thinking through that right now. Try rephrasing? ({exc})"
+        }
+    reply_text = (
+        _extract_text_from_llm_json(raw_reply) if isinstance(raw_reply, dict) else str(raw_reply)
+    )
+    practice: dict[str, Any] | None = None
+    hint_index: int | None = None
+    wants_practice = req.mode == "practice" or ("practice" in req.message.lower())
+    if content and req.mode in ("practice", "chat") and wants_practice:
+        practice = {
+            "concept_id": concept_id,
+            "title": concept_id.replace("_", " ").title(),
+            "question": content.your_turn_question or "Try applying what we just covered.",
+            "sample_answers": {},
+            "explanation": content.explanation,
+            "worked_example": content.worked_example,
+            "your_turn_question": content.your_turn_question,
+            "verification_question": content.verification_question,
+            "hint_ladder": content.hint_ladder,
+            "source_ref": content.source_ref,
+        }
+    if content and req.mode == "hint":
+        concept_events = await _store.read_all(concept_id=concept_id, student_id=session.student_id)
+        hint_index = len(concept_events) % max(1, len(content.hint_ladder))
+    return ChatMessageResponse(
+        role="assistant",
+        content=reply_text,
+        mode=req.mode,
+        concept_id=concept_id,
+        hint_index=hint_index,
+        practice=practice,
+    )
+
+
+@app.get("/api/chat/practice/{pack_id}/{concept_id}")
+async def chat_practice(pack_id: str, concept_id: str) -> PracticeResponse:
+    """Stand-alone micro-lesson + your-turn question for a concept."""
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    content = pack.content_for(concept_id)
+    detail = pack.concept_detail(concept_id)
+    if content is None or detail is None:
+        return PracticeResponse(
+            found=False,
+            concept_id=concept_id,
+            title=concept_id.replace("_", " ").title(),
+            question="",
+        )
+    return PracticeResponse(
+        found=True,
+        concept_id=concept_id,
+        title=concept_id.replace("_", " ").title(),
+        question=content.your_turn_question or content.verification_question or "",
+        sample_answers={},
+        explanation=content.explanation,
+        worked_example=content.worked_example,
+        your_turn_question=content.your_turn_question,
+        verification_question=content.verification_question,
+        hint_ladder=content.hint_ladder,
+        source_ref=content.source_ref,
+    )
+
+
+@app.get("/api/diagnostic/{pack_id}")
+async def get_diagnostic(
+    pack_id: str,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> dict[str, Any]:
+    """Fetch diagnostic probe questions for every pack concept."""
+    if user.role != "student":
+        raise HTTPException(status_code=403, detail="students only")
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    concepts = pack.concepts
+    questions = {}
+    for concept_id in concepts:
+        content = pack.content_for(concept_id)
+        questions[concept_id] = (
+            content.your_turn_question or content.verification_question or "Apply this concept."
+        ) if content else "Apply this concept."
+    return {"pack_id": pack_id, "concepts": concepts, "questions": questions}
+
+
+@app.post("/api/diagnostic/{pack_id}")
+async def submit_diagnostic(
+    pack_id: str,
+    req: DiagnosticRequest,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> DiagnosticResponse:
+    """Offline diagnostic: score short answers and return gap map + next focus."""
+    if user.role != "student":
+        raise HTTPException(status_code=403, detail="students only")
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    concepts = pack.concepts[:3]
+    states: dict[str, str] = {}
+    weak: list[str] = []
+    for concept_id in concepts:
+        content = pack.content_for(concept_id)
+        q = (content.your_turn_question or content.verification_question or "") if content else ""
+        ans = req.answers.get(concept_id, "").strip()
+        if not q or not ans:
+            states[concept_id] = "unknown"
+            weak.append(concept_id)
+        elif len(ans) < 5 or ("=" not in ans and not any(c.isdigit() for c in ans)):
+            states[concept_id] = "struggling"
+            weak.append(concept_id)
+        else:
+            states[concept_id] = "ok"
+    untouched = [c for c in pack.concepts if c not in states]
+    next_focus = weak[0] if weak else (untouched[0] if untouched else None)
+    return DiagnosticResponse(
+        pack_id=pack_id,
+        concept_states=states,
+        weak_concepts=weak,
+        untouched_concepts=untouched,
+        next_focus=next_focus,
+    )
+
+
+@app.get("/api/chat/memory/{pack_id}")
+async def chat_memory(
+    pack_id: str,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> dict[str, Any]:
+    """Learner-state projection for the current student on a pack."""
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    assert pack is not None
+    state = await compute_learner_state(student_id=user.id, pack=pack, store=_store)
+    return state.model_dump(mode="json")
+
+
+@app.get("/api/parent/{student_id}/concepts")
+async def parent_concepts(
+    student_id: str,
+    _parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> dict[str, Any]:
+    """Concept-level learner state for the parent dashboard."""
+    pack = _registry.get(DEFAULT_PACK_ID)
+    if pack is None:
+        raise HTTPException(status_code=404, detail="default pack not loaded")
+    assert pack is not None
+    state = await compute_learner_state(student_id=student_id, pack=pack, store=_store)
+    return state.model_dump(mode="json")
+
+
+@app.post("/api/parent/children/link")
+async def link_child(
+    req: LinkChildRequest,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> dict[str, Any]:
+    """Parent links their account to a child by the child\'s email."""
+    try:
+        result = await link_child_by_email(parent, req.student_email.strip().lower())
+        return {
+            "linked": True,
+            "id": result.id,
+            "email": result.email,
+            "linked_user_id": result.linked_user_id,
+            "linked_email": result.email,
+        }
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/api/parent/children")
+async def list_linked_children(
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> ChildrenResponse:
+    """List all children linked to the authenticated parent."""
+    rows = await list_linked_children_for_parent(parent)
+    children = [
+        {
+            "id": row.id,
+            "linked_user_id": row.linked_user_id,
+            "email": row.email,
+            "role": "student",
+            "display_name": row.name,
+        }
+        for row in rows
+    ]
+    return ChildrenResponse(children=children)
+
+
+@app.delete("/api/parent/children/{child_user_id}")
+async def delete_linked_child(
+    child_user_id: str,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> dict[str, Any]:
+    """Unlink a child from the authenticated parent."""
+    await unlink_child(parent, child_user_id)
+    return {"status": "unlinked", "linked": False, "linked_user_id": child_user_id}
+
+
 @app.get("/api/parent/{student_id}")
 async def parent_rollup(
     student_id: str,
-    _parent: UserResponse = Depends(current_parent),
+    _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> dict[str, Any]:
     """Parent dashboard data — categorical states only, no raw scores, no per-turn
     detail (CLAUDE.md invariants). Only parents can reach this route."""
@@ -318,18 +796,27 @@ async def parent_rollup(
         )
 
     total_sessions = len({e.session_id for e in events})
+    # Compute learner-state projection to enrich parent dashboard.
+    pack = _registry.get(DEFAULT_PACK_ID) or _registry.require(DEFAULT_PACK_ID)
+    learner_state = await compute_learner_state(
+        student_id=student_id,
+        pack=pack,
+        store=_store,
+    )
     return {
         "student_id": student_id,
         "summary": counts,
         "total_sessions": total_sessions,
         "concepts": cards,
+        "time_spent_minutes": learner_state.time_spent_minutes,
+        "next_focus": learner_state.next_focus,
     }
 
 
 @app.get("/api/parent/{student_id}/rollup")
 async def parent_weekly_rollup(
     student_id: str,
-    _parent: UserResponse = Depends(current_parent),
+    _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> dict[str, Any]:
     """Phase-2 weekly rollup: multi-concept, clustered, with trajectory. The model is
     score-free by construction (see models/domain/rollup.py). Parents only."""
@@ -344,7 +831,7 @@ async def parent_weekly_rollup(
 @app.get("/api/parent/{student_id}/digest", response_class=PlainTextResponse)
 async def parent_digest_text(
     student_id: str,
-    _parent: UserResponse = Depends(current_parent),
+    _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> str:
     """Preview the Saturday digest (plain text) for this student. Parents only."""
     events = await _store.read_all(student_id=student_id)
@@ -357,7 +844,7 @@ async def parent_digest_text(
 @app.get("/api/parent/{student_id}/digest.html", response_class=HTMLResponse)
 async def parent_digest_html(
     student_id: str,
-    _parent: UserResponse = Depends(current_parent),
+    _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> str:
     """Preview the Saturday digest (HTML email body) for this student. Parents only."""
     events = await _store.read_all(student_id=student_id)

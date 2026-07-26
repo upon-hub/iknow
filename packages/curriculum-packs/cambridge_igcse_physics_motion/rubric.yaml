@@ -1,0 +1,19 @@
+criteria:
+  - id: speed_calc
+    concept: motion
+    description: Use v = d / t in simple motion calculations.
+    achieved: Correctly identifies the quantities and performs a straightforward speed calculation.
+    merit: Uses the formula correctly with units and a clear working step.
+    excellence: Explains the calculation cleanly, with units, rearrangement, and interpretation.
+  - id: force_balance
+    concept: forces
+    description: Relate force, mass, and acceleration in Newtonian motion.
+    achieved: States that a bigger force gives a bigger acceleration or uses F = ma in a simple case.
+    merit: Applies F = ma correctly in a one-step scenario.
+    excellence: Connects resultant force, mass, and acceleration in a clear explanation.
+  - id: graph_interpretation
+    concept: graphs
+    description: Read a speed-time graph and interpret slope or area.
+    achieved: Reads a basic feature of the graph correctly.
+    merit: Interprets gradient or area with some working.
+    excellence: Interprets the graph fully and explains the physics meaning.

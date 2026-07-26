@@ -7,8 +7,8 @@ JSONL file, and printing the mastery projection afterwards.
   # offline smoke run (scripted grader, no key, no infra):
   uv run python -m edututor_api.run_session --demo
 
-  # real run against Claude:
-  ANTHROPIC_API_KEY=... uv run python -m edututor_api.run_session
+  # real run against live provider:
+  uv run python -m edututor_api.run_session
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from edututor_api.config import settings
 from edututor_api.curriculum.pack import load_pack
-from edututor_api.llm.client import AnthropicClient, LLMClient, StubLLMClient
+from edututor_api.llm.client import LLMClient, StubLLMClient
+from edututor_api.llm.provider import build_llm
 from edututor_api.models.domain.mastery import Surface
 from edututor_api.services.session_orchestrator import Session
 from edututor_api.storage.event_store import JsonlEventStore
@@ -68,14 +68,13 @@ async def run(*, demo: bool) -> None:
         model_extract, model_grade = "stub-extract", "stub-grade"
         store_path = Path(tempfile.mkdtemp()) / "events.jsonl"
     else:
-        if not settings.anthropic_api_key:
-            raise SystemExit("ANTHROPIC_API_KEY not set. Use --demo for the offline run.")
-        llm = AnthropicClient(
-            settings.anthropic_api_key,
-            temperature=settings.temperature,
-            max_tokens=settings.max_tokens,
-        )
-        model_extract, model_grade = settings.model_extract, settings.model_grade
+        llm, model_extract, model_grade, is_live, provider = build_llm()
+        if not is_live:
+            raise SystemExit(
+                "No live LLM provider configured. Set OPENAI_API_KEY, AZURE_FOUNDRY_API_KEY, "
+                "or ANTHROPIC_API_KEY, or use --demo for the offline run."
+            )
+        print(f"Using live provider: {provider}")
         store_path = Path("data") / "events.jsonl"
 
     store = JsonlEventStore(store_path)

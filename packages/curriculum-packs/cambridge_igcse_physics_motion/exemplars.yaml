@@ -1,0 +1,16 @@
+exemplars:
+  - id: e01
+    concept: motion
+    band: E
+    question: A runner covers 120 m in 15 s. Calculate their speed.
+    answer: speed = distance / time = 120 / 15 = 8 m/s.
+  - id: e02
+    concept: forces
+    band: B
+    question: A 2 kg object accelerates at 3 m/s². Calculate the resultant force.
+    answer: F = ma = 2 × 3 = 6 N.
+  - id: e03
+    concept: graphs
+    band: A*
+    question: A speed-time graph is a straight line from 0 m/s to 20 m/s in 10 s. Explain the motion.
+    answer: The speed increases steadily, so the acceleration is constant and the gradient is 2 m/s².

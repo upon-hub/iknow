@@ -1,0 +1,31 @@
+gold_set:
+  - id: g01
+    concept: equations
+    question: Solve 4x - 7 = 25.
+    student_answer: 4x = 32, so x = 8.
+    expected_band: 4
+    source: placeholder
+  - id: g02
+    concept: equations
+    question: Solve 4x - 7 = 25.
+    student_answer: x = 8.
+    expected_band: 2
+    source: placeholder
+  - id: g03
+    concept: graphs
+    question: What does the y-intercept of a graph tell you?
+    student_answer: It tells you where the line crosses the y-axis.
+    expected_band: 4
+    source: placeholder
+  - id: g04
+    concept: proportionality
+    question: If 3 drinks cost 9 dollars, how much do 7 drinks cost?
+    student_answer: "7 drinks cost 21 dollars because one drink is 3 dollars."
+    expected_band: 5
+    source: placeholder
+  - id: g05
+    concept: proportionality
+    question: If 3 drinks cost 9 dollars, how much do 7 drinks cost?
+    student_answer: "21."
+    expected_band: 2
+    source: placeholder

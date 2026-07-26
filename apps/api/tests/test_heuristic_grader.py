@@ -6,7 +6,7 @@ Uses NCEA ordinal constants (0=N, 1=A, 2=M, 3=E) from the heuristic module.
 
 from __future__ import annotations
 
-from edututor_api.llm.heuristic import A, M, N, E, score_answer
+from edututor_api.llm.heuristic import A, E, M, N, score_answer
 
 
 def test_correct_calculation_with_units_scores_well() -> None:
@@ -42,7 +42,7 @@ def test_ordinal_constants_match_legacy_enum() -> None:
     so mastery BAND_SCORE and the heuristic grader stay aligned."""
     from edututor_api.models.domain.marking import GradeBand
 
-    assert N == int(GradeBand.NOT_ACHIEVED)
-    assert A == int(GradeBand.ACHIEVED)
-    assert M == int(GradeBand.MERIT)
-    assert E == int(GradeBand.EXCELLENCE)
+    assert int(GradeBand.NOT_ACHIEVED) == N
+    assert int(GradeBand.ACHIEVED) == A
+    assert int(GradeBand.MERIT) == M
+    assert int(GradeBand.EXCELLENCE) == E

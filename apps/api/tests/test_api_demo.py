@@ -19,6 +19,9 @@ from fastapi.testclient import TestClient
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     # Point the store at a temp file and ensure no API key -> heuristic grading.
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("AZURE_FOUNDRY_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
     import edututor_api.main as main
     from edututor_api.auth.service import init_auth
     from edututor_api.storage.event_store import JsonlEventStore
@@ -31,12 +34,12 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
         yield c
 
 
-def _register_student(client: TestClient) -> dict:
+def _register_student(client: TestClient, email: str = "student@example.com") -> dict:
     """Register a student and return the user body (cookie auto-set on client)."""
     return client.post(
         "/auth/register",
         json={
-            "email": "student@example.com",
+            "email": email,
             "password": "password123",
             "name": "Test Student",
             "role": "student",
@@ -44,12 +47,12 @@ def _register_student(client: TestClient) -> dict:
     ).json()
 
 
-def _register_parent(client: TestClient) -> dict:
+def _register_parent(client: TestClient, email: str = "parent@example.com") -> dict:
     """Register a parent and return the user body (cookie auto-set on client)."""
     return client.post(
         "/auth/register",
         json={
-            "email": "parent@example.com",
+            "email": email,
             "password": "password123",
             "name": "Test Parent",
             "role": "parent",
@@ -69,21 +72,30 @@ def test_health_reports_offline_grading(client: TestClient) -> None:
     assert body["grading"] == "offline-heuristic"
 
 
-def test_demo_ui_is_2026_profile_shell_not_legacy_dark_demo(client: TestClient) -> None:
+def test_demo_ui_is_student_tutor_surface(client: TestClient) -> None:
     html = client.get("/").text
-    assert "2026 learning profile" in html
-    assert "Student coach" in html
-    assert "Parent profile" in html
-    assert "ensureRole(\"student\")" in html
-    assert "demo.student@iknow.co.nz" in html
-    assert "Demo-safe AI grading" in html
-    assert "#0b1020" not in html
-    assert "Offline demo grading" not in html
+    assert "iKnow" in html
+    assert "Subjects" in html
+    assert "Send" in html or "send" in html.lower()
+    assert "Message iKnow" in html
+    assert "Messages" in html
+    # No legacy all-in-one demo clutter remains
+    assert "A cleaner sign-in flow for students and parents." not in html
+    assert "Password reset" not in html
+    assert "authActions" not in html
+
+
+def test_parent_dashboard_page_renders_dashboard_shell(client: TestClient) -> None:
+    html = client.get("/parent-dashboard").text
+    assert "Weekly learning without exposing the child’s answers." in html
+    assert "Child profile editor" in html
+    assert "Weekly rollup" in html
+    assert "Digest preview" in html
 
 
 def test_full_session_flow_and_grading_is_answer_responsive(client: TestClient) -> None:
     _register_student(client)
-    start = client.post("/api/session", json={"student_id": "student_a"}).json()
+    start = client.post("/api/session", json={}).json()
     sid = start["session_id"]
     assert start["phase"] == "anchor"
 
@@ -114,7 +126,7 @@ def test_parent_rollup_is_score_free(client: TestClient) -> None:
     # Start a session as the student, then switch to the parent to view rollup.
     student = _register_student(client)
     student_id = student["id"]
-    start = client.post("/api/session", json={"student_id": "student_a"}).json()
+    start = client.post("/api/session", json={}).json()
     sid = start["session_id"]
     client.post(f"/api/session/{sid}/turn", json={"answer": start["sample_answers"]["strong"]})
 
@@ -130,7 +142,7 @@ def test_parent_rollup_is_score_free(client: TestClient) -> None:
 
 def test_turn_payload_keeps_raw_score_out_of_parent_view(client: TestClient) -> None:
     _register_student(client)
-    start = client.post("/api/session", json={"student_id": "student_a"}).json()
+    start = client.post("/api/session", json={}).json()
     sid = start["session_id"]
     turn = client.post(
         f"/api/session/{sid}/turn", json={"answer": start["sample_answers"]["strong"]}
@@ -144,7 +156,7 @@ def test_unauthenticated_session_is_rejected(client: TestClient) -> None:
     """Without a session cookie, /api/session must 401."""
     # Use a fresh client with no cookies by clearing them.
     client.cookies.clear()
-    resp = client.post("/api/session", json={"student_id": "student_a"})
+    resp = client.post("/api/session", json={})
     assert resp.status_code == 401
 
 
@@ -168,3 +180,120 @@ def test_logout_clears_session(client: TestClient) -> None:
     assert client.get("/auth/me").status_code == 200
     client.post("/auth/logout")
     assert client.get("/auth/me").status_code == 401
+
+
+def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
+    body = client.get("/api/subjects").json()
+    assert "subjects" in body
+    assert body["default_pack"] == "ncea_l1_physics_waves"
+    subjects = {s["subject"] for s in body["subjects"]}
+    assert "physics" in subjects
+    assert "math" in subjects
+
+
+def test_pack_concepts_endpoint_lists_concepts(client: TestClient) -> None:
+    body = client.get("/api/packs/ncea_l1_physics_waves/concepts").json()
+    assert body["pack_id"] == "ncea_l1_physics_waves"
+    concepts = [c["concept_id"] for c in body["concepts"]]
+    assert "wave_speed" in concepts
+    assert "refraction" in concepts
+
+
+def test_diagnostic_endpoints_require_student(client: TestClient) -> None:
+    # Unauthenticated / parent must be rejected.
+    assert client.get("/api/diagnostic/ncea_l1_physics_waves").status_code == 401
+    _register_parent(client)
+    assert client.get("/api/diagnostic/ncea_l1_physics_waves").status_code == 403
+
+
+def test_diagnostic_flow_produces_gap_map(client: TestClient) -> None:
+    _register_student(client)
+    fetch = client.get("/api/diagnostic/ncea_l1_physics_waves").json()
+    assert fetch["pack_id"] == "ncea_l1_physics_waves"
+    assert "wave_speed" in fetch["questions"]
+
+    # Submit one strong and one weak answer, leave the rest blank.
+    answers = {
+        "wave_speed": "v = f λ = 2 × 3 = 6 m/s",
+    }
+    result = client.post(
+        "/api/diagnostic/ncea_l1_physics_waves", json={"answers": answers}
+    ).json()
+    assert result["pack_id"] == "ncea_l1_physics_waves"
+    assert "concept_states" in result
+    assert "wave_speed" in result["concept_states"]
+    assert result["next_focus"] is not None
+    # Unanswered concepts stay untouched/weak.
+    assert any(c in result["untouched_concepts"] for c in fetch["concepts"])
+
+
+def test_pack_concept_detail_returns_micro_lesson(client: TestClient) -> None:
+    body = client.get("/api/pack/ncea_l1_physics_waves/concept/wave_speed").json()
+    assert body["concept_id"] == "wave_speed"
+    assert "explanation" in body
+    assert "worked_example" in body
+    assert "your_turn_question" in body
+    assert "hint_ladder" in body
+    assert body["source_ref"].startswith("NCEA")
+
+
+def test_chat_memory_returns_learner_state(client: TestClient) -> None:
+    _register_student(client)
+    mem = client.get("/api/chat/memory/ncea_l1_physics_waves").json()
+    assert mem["pack_id"] == "ncea_l1_physics_waves"
+    assert "concept_states" in mem
+    assert "weak_concepts" in mem
+    assert "untouched_concepts" in mem
+    assert "next_focus" in mem
+    assert "time_spent_minutes" in mem
+
+
+def test_chat_practice_returns_hint_ladder(client: TestClient) -> None:
+    _register_student(client)
+    body = client.get("/api/chat/practice/ncea_l1_physics_waves/wave_speed").json()
+    assert body["found"] is True
+    assert body["concept_id"] == "wave_speed"
+    assert body["hint_ladder"]
+    assert "source_ref" in body
+
+
+def test_chat_turn_requires_student_and_session(client: TestClient) -> None:
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": "ncea_l1_physics_waves"}).json()
+    sid = start["session_id"]
+    resp = client.post(f"/api/chat/{sid}", json={"message": "Explain this"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["role"] == "assistant"
+    assert body["content"]
+    assert body["concept_id"] == start["concept_id"]
+
+
+def test_parent_linking_and_dashboard(client: TestClient) -> None:
+    student = _register_student(client, email="student2@example.com")
+    _ = _register_parent(client, email="parent2@example.com")
+
+    # Link child by email.
+    link = client.post(
+        "/api/parent/children/link", json={"student_email": "student2@example.com"}
+    ).json()
+    assert link["linked_user_id"] == student["id"]
+    assert link["email"] == "student2@example.com"
+
+    # List children.
+    children = client.get("/api/parent/children").json()["children"]
+    assert any(c["id"] == link["id"] for c in children)
+
+    # Parent rollup includes time spent and next focus.
+    rollup = client.get(f"/api/parent/{student['id']}").json()
+    assert rollup["student_id"] == student["id"]
+    assert "time_spent_minutes" in rollup
+    assert "next_focus" in rollup
+
+    # Unlink child.
+    unlink = client.delete(
+        f"/api/parent/children/{link['id']}"
+    ).json()
+    assert unlink["status"] == "unlinked"
+    children = client.get("/api/parent/children").json()["children"]
+    assert not any(c["id"] == link["id"] for c in children)

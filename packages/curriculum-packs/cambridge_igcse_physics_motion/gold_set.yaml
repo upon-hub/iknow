@@ -1,0 +1,31 @@
+gold_set:
+  - id: g01
+    concept: motion
+    question: A cyclist travels 180 m in 30 s. Find the speed.
+    student_answer: speed = distance / time = 180 / 30 = 6 m/s.
+    expected_band: A
+    source: placeholder
+  - id: g02
+    concept: forces
+    question: A 5 kg trolley accelerates at 2 m/s². Calculate the force.
+    student_answer: F = ma = 5 × 2 = 10 N.
+    expected_band: A
+    source: placeholder
+  - id: g03
+    concept: forces
+    question: A larger resultant force acts on the same mass. What happens to acceleration?
+    student_answer: The acceleration increases because F = ma and the mass is unchanged.
+    expected_band: B
+    source: placeholder
+  - id: g04
+    concept: graphs
+    question: On a speed-time graph, what does a steeper slope mean?
+    student_answer: It means greater acceleration.
+    expected_band: A
+    source: placeholder
+  - id: g05
+    concept: graphs
+    question: On a speed-time graph, what does a horizontal line mean?
+    student_answer: Constant speed, so the acceleration is zero.
+    expected_band: A
+    source: placeholder

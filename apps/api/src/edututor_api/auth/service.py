@@ -9,7 +9,8 @@ Postgres later (S1 target) is a drop-in.
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timedelta, timezone
+import secrets
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -18,21 +19,26 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 from edututor_api.auth.models import (
+    ChildProfileCreate,
+    ChildProfileResponse,
+    ChildProfileUpdate,
+    PasswordResetResponse,
+    ProfilesResponse,
     Role,
     UserCreate,
     UserResponse,
+    new_child_id,
+    new_reset_token_id,
     new_user_id,
     utcnow,
 )
 
 # ---- config -----------------------------------------------------------------
 
-# The secret used to sign session JWTs. In production this MUST be set via env.
-# We default to a dev-only constant so the app runs out of the box; the tests
-# override it via init_auth().
 _DEFAULT_SECRET = "dev-only-secret-change-me"
 JWT_ALG = "HS256"
 SESSION_TTL = timedelta(days=7)
+RESET_TTL = timedelta(hours=24)
 
 _pwd = CryptContext(schemes=["argon2"], deprecated="auto")
 
@@ -47,6 +53,7 @@ _initialised = False
 def init_auth(*, db_path: Path | str | None = None, secret: str | None = None) -> None:
     """Configure the auth singletons. Safe to call repeatedly; tests use this
     to point the DB at a temp file."""
+
     global _secret, _db_path, _initialised
     if db_path is not None:
         _db_path = Path(db_path)
@@ -56,7 +63,8 @@ def init_auth(*, db_path: Path | str | None = None, secret: str | None = None) -
 
 
 async def _ensure_schema() -> None:
-    """Create the users table if it doesn't exist (idempotent)."""
+    """Create the auth tables if they don't exist (idempotent)."""
+
     global _initialised
     if _initialised:
         return
@@ -77,6 +85,54 @@ async def _ensure_schema() -> None:
                 )
                 """
             )
+            await db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS child_profiles (
+                    id               TEXT PRIMARY KEY,
+                    parent_id        TEXT NOT NULL,
+                    name             TEXT NOT NULL,
+                    email            TEXT,
+                    curriculum       TEXT NOT NULL DEFAULT '',
+                    level            TEXT NOT NULL DEFAULT '',
+                    subject_focus    TEXT NOT NULL DEFAULT '',
+                    notes            TEXT NOT NULL DEFAULT '',
+                    linked_user_id   TEXT,
+                    created_at       TEXT NOT NULL,
+                    updated_at       TEXT NOT NULL,
+                    FOREIGN KEY(parent_id) REFERENCES users(id)
+                )
+                """
+            )
+            await db.execute(
+                "CREATE INDEX IF NOT EXISTS idx_child_profiles_parent ON child_profiles(parent_id)"
+            )
+            await db.execute(
+                """CREATE UNIQUE INDEX IF NOT EXISTS idx_child_profiles_email
+                ON child_profiles(email)"""
+            )
+            await db.execute(
+                """CREATE UNIQUE INDEX IF NOT EXISTS idx_child_profiles_linked_user
+                ON child_profiles(linked_user_id)"""
+            )
+            await db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS password_reset_tokens (
+                    id            TEXT PRIMARY KEY,
+                    user_id       TEXT NOT NULL,
+                    token_hash    TEXT NOT NULL,
+                    created_at    TEXT NOT NULL,
+                    expires_at    TEXT NOT NULL,
+                    consumed_at   TEXT,
+                    FOREIGN KEY(user_id) REFERENCES users(id)
+                )
+                """
+            )
+            await db.execute(
+                "CREATE INDEX IF NOT EXISTS idx_reset_user ON password_reset_tokens(user_id)"
+            )
+            await db.execute(
+                "CREATE INDEX IF NOT EXISTS idx_reset_expiry ON password_reset_tokens(expires_at)"
+            )
             await db.commit()
         _initialised = True
 
@@ -89,11 +145,28 @@ def _verify_password(password: str, hashed: str) -> bool:
     return _pwd.verify(password, hashed)
 
 
+def _child_row_to_response(row: aiosqlite.Row) -> ChildProfileResponse:
+    return ChildProfileResponse(
+        id=row["id"],
+        parent_id=row["parent_id"],
+        name=row["name"],
+        email=row["email"],
+        curriculum=row["curriculum"],
+        level=row["level"],
+        subject_focus=row["subject_focus"],
+        notes=row["notes"],
+        linked_user_id=row["linked_user_id"],
+        created_at=datetime.fromisoformat(row["created_at"]),
+        updated_at=datetime.fromisoformat(row["updated_at"]),
+    )
+
+
 # ---- token (JWT) helpers ----------------------------------------------------
 
 def create_session_token(user: UserResponse) -> str:
     """Sign a JWT carrying the user id + role. Expires in SESSION_TTL."""
-    now = datetime.now(timezone.utc)
+
+    now = datetime.now(UTC)
     payload: dict[str, Any] = {
         "sub": user.id,
         "email": user.email,
@@ -107,6 +180,7 @@ def create_session_token(user: UserResponse) -> str:
 
 def verify_session_token(token: str) -> dict[str, Any] | None:
     """Return the decoded claims if the token is valid, else None."""
+
     try:
         claims = jwt.decode(token, _secret, algorithms=[JWT_ALG])
     except JWTError:
@@ -116,8 +190,26 @@ def verify_session_token(token: str) -> dict[str, Any] | None:
 
 # ---- CRUD -------------------------------------------------------------------
 
+async def get_user_by_email(email: str) -> UserResponse | None:
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT * FROM users WHERE email = ?", (email,))
+        row = await cur.fetchone()
+    if row is None:
+        return None
+    return UserResponse(
+        id=row["id"],
+        email=row["email"],
+        role=Role(row["role"]),
+        name=row["name"],
+        created_at=datetime.fromisoformat(row["created_at"]),
+    )
+
+
 async def register_user(data: UserCreate) -> UserResponse:
     """Create a new user. Raises ValueError on duplicate email."""
+
     await _ensure_schema()
     user = UserResponse(
         id=new_user_id(),
@@ -140,6 +232,15 @@ async def register_user(data: UserCreate) -> UserResponse:
                     user.created_at.isoformat(),
                 ),
             )
+            await db.execute(
+                """
+                UPDATE child_profiles
+                   SET linked_user_id = ?, updated_at = ?
+                 WHERE email = ?
+                   AND linked_user_id IS NULL
+                """,
+                (user.id, utcnow().isoformat(), user.email),
+            )
             await db.commit()
         except aiosqlite.IntegrityError as exc:
             raise ValueError(f"email already registered: {data.email}") from exc
@@ -148,6 +249,7 @@ async def register_user(data: UserCreate) -> UserResponse:
 
 async def authenticate_user(email: str, password: str) -> UserResponse | None:
     """Verify credentials; return the user on success, None on failure."""
+
     await _ensure_schema()
     async with aiosqlite.connect(_db_path) as db:
         db.row_factory = aiosqlite.Row
@@ -174,6 +276,7 @@ async def authenticate_user(email: str, password: str) -> UserResponse | None:
 
 async def get_user_by_id(user_id: str) -> UserResponse | None:
     """Look up a user by id (used by the session dependency)."""
+
     await _ensure_schema()
     async with aiosqlite.connect(_db_path) as db:
         db.row_factory = aiosqlite.Row
@@ -189,3 +292,347 @@ async def get_user_by_id(user_id: str) -> UserResponse | None:
         name=row["name"],
         created_at=datetime.fromisoformat(row["created_at"]),
     )
+
+
+async def create_child_profile(
+    parent: UserResponse, data: ChildProfileCreate
+) -> ChildProfileResponse:
+    """Create a child profile owned by a parent."""
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    now = utcnow()
+    linked_user_id: str | None = None
+    if data.email is not None:
+        existing = await get_user_by_email(data.email)
+        if existing is not None:
+            linked_user_id = existing.id
+    child = ChildProfileResponse(
+        id=new_child_id(),
+        parent_id=parent.id,
+        name=data.name,
+        email=data.email,
+        curriculum=data.curriculum,
+        level=data.level,
+        subject_focus=data.subject_focus,
+        notes=data.notes,
+        linked_user_id=linked_user_id,
+        created_at=now,
+        updated_at=now,
+    )
+    async with aiosqlite.connect(_db_path) as db:
+        try:
+            await db.execute(
+                """
+                INSERT INTO child_profiles (
+                    id, parent_id, name, email, curriculum, level,
+                    subject_focus, notes, linked_user_id, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    child.id,
+                    child.parent_id,
+                    child.name,
+                    child.email,
+                    child.curriculum,
+                    child.level,
+                    child.subject_focus,
+                    child.notes,
+                    child.linked_user_id,
+                    child.created_at.isoformat(),
+                    child.updated_at.isoformat(),
+                ),
+            )
+            await db.commit()
+        except aiosqlite.IntegrityError as exc:
+            raise ValueError("child profile already exists for that email") from exc
+    return child
+
+
+async def update_child_profile(
+    parent: UserResponse, child_id: str, data: ChildProfileUpdate
+) -> ChildProfileResponse:
+    """Patch a child profile owned by the current parent."""
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            "SELECT * FROM child_profiles WHERE id = ? AND parent_id = ?",
+            (child_id, parent.id),
+        )
+        row = await cur.fetchone()
+        if row is None:
+            raise LookupError("child profile not found")
+        existing = _child_row_to_response(row)
+        updated = ChildProfileResponse(
+            id=existing.id,
+            parent_id=existing.parent_id,
+            name=data.name or existing.name,
+            email=data.email if data.email is not None else existing.email,
+            curriculum=data.curriculum if data.curriculum is not None else existing.curriculum,
+            level=data.level if data.level is not None else existing.level,
+            subject_focus=(
+                data.subject_focus if data.subject_focus is not None else existing.subject_focus
+            ),
+            notes=data.notes if data.notes is not None else existing.notes,
+            linked_user_id=existing.linked_user_id,
+            created_at=existing.created_at,
+            updated_at=utcnow(),
+        )
+        try:
+            await db.execute(
+                """
+                UPDATE child_profiles
+                   SET name = ?, email = ?, curriculum = ?, level = ?,
+                       subject_focus = ?, notes = ?, updated_at = ?
+                 WHERE id = ? AND parent_id = ?
+                """,
+                (
+                    updated.name,
+                    updated.email,
+                    updated.curriculum,
+                    updated.level,
+                    updated.subject_focus,
+                    updated.notes,
+                    updated.updated_at.isoformat(),
+                    child_id,
+                    parent.id,
+                ),
+            )
+            if updated.email and updated.linked_user_id is None:
+                cur = await db.execute(
+                    "SELECT id FROM users WHERE email = ?",
+                    (updated.email,),
+                )
+                linked = await cur.fetchone()
+                if linked is not None:
+                    await db.execute(
+                        """
+                        UPDATE child_profiles
+                           SET linked_user_id = ?, updated_at = ?
+                         WHERE id = ? AND parent_id = ?
+                        """,
+                        (linked[0], utcnow().isoformat(), child_id, parent.id),
+                    )
+                    updated = updated.model_copy(
+                        update={"linked_user_id": linked[0], "updated_at": utcnow()}
+                    )
+            await db.commit()
+        except aiosqlite.IntegrityError as exc:
+            raise ValueError("child profile update failed") from exc
+    return updated
+
+
+async def list_child_profiles_for_user(user: UserResponse) -> list[ChildProfileResponse]:
+    """Return parent-owned child profiles, or linked profiles for a student."""
+
+    await _ensure_schema()
+    query = (
+        "SELECT * FROM child_profiles WHERE parent_id = ? ORDER BY created_at DESC"
+        if user.role == Role.PARENT
+        else "SELECT * FROM child_profiles WHERE linked_user_id = ? ORDER BY created_at DESC"
+    )
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(query, (user.id,))
+        rows = await cur.fetchall()
+    return [_child_row_to_response(row) for row in rows]
+
+
+async def get_child_profile_by_id(child_id: str) -> ChildProfileResponse | None:
+    """Fetch a child profile by id."""
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT * FROM child_profiles WHERE id = ?", (child_id,))
+        row = await cur.fetchone()
+    if row is None:
+        return None
+    return _child_row_to_response(row)
+
+
+async def get_profiles_bundle(user: UserResponse) -> ProfilesResponse:
+    """Current user plus any visible child profiles."""
+
+    return ProfilesResponse(user=user, children=await list_child_profiles_for_user(user))
+
+
+async def request_password_reset(email: str) -> PasswordResetResponse:
+    """Create a one-time password reset token.
+
+    In production this would be emailed, but the API returns the token too so the
+    demo UI and tests can exercise the full flow without mail infrastructure.
+    """
+
+    await _ensure_schema()
+    user = await get_user_by_email(email)
+    if user is None:
+        return PasswordResetResponse(
+            status="ok",
+            message="If the account exists, a reset token has been created.",
+            reset_token=None,
+        )
+
+    token_id = new_reset_token_id()
+    secret = secrets.token_urlsafe(24)
+    token = f"{token_id}.{secret}"
+    now = utcnow()
+    expires = now + RESET_TTL
+    async with aiosqlite.connect(_db_path) as db:
+        await db.execute(
+            """
+            INSERT INTO password_reset_tokens (
+                id, user_id, token_hash, created_at, expires_at, consumed_at
+            ) VALUES (?, ?, ?, ?, ?, NULL)
+            """,
+            (token_id, user.id, _hash_password(secret), now.isoformat(), expires.isoformat()),
+        )
+        await db.commit()
+    return PasswordResetResponse(
+        status="ok",
+        message="Reset token generated. Use it to confirm the password change.",
+        reset_token=token,
+    )
+
+
+
+
+def _invalid_token_response() -> PasswordResetResponse:
+    return PasswordResetResponse(status="error", message="Invalid reset token", reset_token=None)
+
+
+def _used_token_response() -> PasswordResetResponse:
+    return PasswordResetResponse(
+        status="error", message="Reset token already used", reset_token=None
+    )
+
+
+def _expired_token_response() -> PasswordResetResponse:
+    return PasswordResetResponse(status="error", message="Reset token expired", reset_token=None)
+async def confirm_password_reset(token: str, new_password: str) -> PasswordResetResponse:
+    """Redeem a reset token and update the user's password."""
+
+    await _ensure_schema()
+    if "." not in token:
+        return _invalid_token_response()
+    token_id, secret = token.split(".", 1)
+    now = utcnow()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT * FROM password_reset_tokens WHERE id = ?", (token_id,))
+        row = await cur.fetchone()
+        if row is None:
+            return _invalid_token_response()
+        if row["consumed_at"] is not None:
+            return _used_token_response()
+        if datetime.fromisoformat(row["expires_at"]) < now:
+            return _expired_token_response()
+        if not _verify_password(secret, row["token_hash"]):
+            return _invalid_token_response()
+        await db.execute(
+            "UPDATE users SET password_hash = ? WHERE id = ?",
+            (_hash_password(new_password), row["user_id"]),
+        )
+        await db.execute(
+            "UPDATE password_reset_tokens SET consumed_at = ? WHERE id = ?",
+            (now.isoformat(), token_id),
+        )
+        await db.commit()
+    return PasswordResetResponse(
+        status="ok",
+        message="Password updated successfully.",
+        reset_token=None,
+    )
+
+
+async def link_child_by_email(parent: UserResponse, student_email: str) -> ChildProfileResponse:
+    """Create or update a child profile linking an existing student account."""
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    student = await get_user_by_email(student_email)
+    if student is None:
+        raise LookupError("no student account with that email")
+    if student.role != Role.STUDENT:
+        raise LookupError("that email belongs to a parent account, not a student")
+
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        # If a profile already exists for this parent+student, return it.
+        cur = await db.execute(
+            "SELECT * FROM child_profiles WHERE parent_id = ? AND linked_user_id = ?",
+            (parent.id, student.id),
+        )
+        row = await cur.fetchone()
+        if row is not None:
+            return _child_row_to_response(row)
+
+        now = utcnow()
+        child_id = new_child_id()
+        await db.execute(
+            """
+            INSERT INTO child_profiles (
+                id, parent_id, name, email, curriculum, level,
+                subject_focus, notes, linked_user_id, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                child_id,
+                parent.id,
+                student.name,
+                student.email,
+                "",
+                "",
+                "",
+                "",
+                student.id,
+                now.isoformat(),
+                now.isoformat(),
+            ),
+        )
+        await db.commit()
+        cur = await db.execute("SELECT * FROM child_profiles WHERE id = ?", (child_id,))
+        row = await cur.fetchone()
+    if row is None:
+        raise RuntimeError("failed to create linked child profile")
+    return _child_row_to_response(row)
+
+
+async def unlink_child(parent: UserResponse, child_id: str) -> None:
+    """Remove a parent-owned child profile."""
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        cur = await db.execute(
+            "DELETE FROM child_profiles WHERE id = ? AND parent_id = ?",
+            (child_id, parent.id),
+        )
+        await db.commit()
+        if cur.rowcount == 0:
+            raise LookupError("child profile not found")
+
+
+async def list_linked_children_for_parent(parent: UserResponse) -> list[ChildProfileResponse]:
+    """Return the parent's child profiles that are linked to real student accounts."""
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            """SELECT * FROM child_profiles
+               WHERE parent_id = ? AND linked_user_id IS NOT NULL
+               ORDER BY created_at DESC""",
+            (parent.id,),
+        )
+        rows = await cur.fetchall()
+    return [_child_row_to_response(row) for row in rows]

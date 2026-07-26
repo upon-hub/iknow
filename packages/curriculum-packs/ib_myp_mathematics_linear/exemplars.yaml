@@ -1,0 +1,16 @@
+exemplars:
+  - id: e01
+    concept: equations
+    band: 1
+    question: Solve 3x + 5 = 20.
+    answer: 3x = 15, so x = 5.
+  - id: e02
+    concept: graphs
+    band: 4
+    question: A line passes through (0, 2) and (4, 10). Find the gradient.
+    answer: gradient = (10 - 2) / (4 - 0) = 2.
+  - id: e03
+    concept: proportionality
+    band: 6
+    question: If 5 notebooks cost 15 dollars, how much do 8 notebooks cost?
+    answer: One notebook costs 3 dollars, so 8 cost 24 dollars.

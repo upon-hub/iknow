@@ -55,7 +55,8 @@ iknow/
 │       │   │   └── digest.py         # Saturday digest renderer (text + HTML)
 │       │   ├── storage/event_store.py # append-only JSONL store (async)
 │       │   ├── workers/digest_cron.py # Saturday 06:00 NZT digest worker
-│       │   └── static/demo.html      # the two-panel demo UI
+│       │   └── static/index.html      # the two-panel live UI
+│       │   └── static/parent-dashboard.html  # parent view
 │       └── tests/                    # pytest, co-located by area
 ├── packages/curriculum-packs/
 │   └── ncea_l1_physics_waves/        # pack.yaml, rubric, exemplars, gold_set (PLACEHOLDER)

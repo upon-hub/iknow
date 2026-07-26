@@ -4,9 +4,10 @@ This is the ONLY module permitted to import a provider SDK (CLAUDE.md invariant:
 "No direct provider SDK imports in business logic"). Business logic depends on the
 ``LLMClient`` Protocol, not on Anthropic.
 
-Three implementations:
+Four implementations:
 - ``AnthropicClient``  — real calls to Anthropic (lazy SDK import; needs an API key).
 - ``OpenAIClient``     — real calls to OpenAI (lazy SDK import; needs an API key).
+- ``AzureChatClient``  — real calls to Azure Foundry / Azure OpenAI-compatible chat.
 - ``StubLLMClient``    — deterministic, offline; lets the pipeline + metrics be
   tested with no network and no secret.
 """
@@ -96,6 +97,47 @@ class OpenAIClient:
 
     async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
         resp = await self._client.chat.completions.create(
+            model=model,
+            max_tokens=self._max_tokens,
+            temperature=self._temperature,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+        )
+        text = resp.choices[0].message.content or ""
+        return parse_json_object(text)
+
+
+class AzureChatClient:
+    """Azure Foundry chat client for tutoring / grading calls.
+
+    Azure Foundry exposes an OpenAI-compatible chat-completions API. The caller
+    supplies the deployed model name via ``model``; when omitted, the provider layer
+    falls back to a sensible Azure deployment name.
+    """
+
+    def __init__(
+        self,
+        azure_endpoint: str,
+        api_key: str,
+        *,
+        temperature: float = 0.0,
+        max_tokens: int = 1024,
+    ) -> None:
+        from openai import AzureOpenAI  # lazy: keep SDK out of import graph
+
+        self._client = AzureOpenAI(
+            api_key=api_key,
+            base_url=azure_endpoint.rstrip("/"),
+            api_version="preview",
+        )
+        self._temperature = temperature
+        self._max_tokens = max_tokens
+
+    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
+        resp = await asyncio.to_thread(
+            self._client.chat.completions.create,
             model=model,
             max_tokens=self._max_tokens,
             temperature=self._temperature,

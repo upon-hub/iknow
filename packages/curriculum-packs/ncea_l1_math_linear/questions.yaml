@@ -1,0 +1,30 @@
+# Phase questions + sample answers for the NCEA L1 Mathematics Linear Relationships pack.
+phases:
+  anchor:
+    question: >-
+      A gym charges a $5 joining fee plus $3 per visit. Write an equation for the total
+      cost C after v visits, then solve it when the bill is $20.
+    sample_answers:
+      strong: >-
+        C = 3v + 5. If C = 20, then 3v + 5 = 20, so 3v = 15 and v = 5 visits.
+      weak: "It is 5 visits because 20 minus 5 is 15 and 15 divided by 3 is 5."
+  standard_practice:
+    question: >-
+      A line on a graph has gradient 2 and y-intercept 3. Explain what each value means
+      in a real situation and describe how the graph would change if the gradient increased.
+    sample_answers:
+      strong: >-
+        The gradient 2 means the value increases by 2 for every 1 step in x. The y-intercept
+        3 means the line starts at 3 when x = 0. If the gradient increased, the line would
+        rise more steeply and the rate of change would be larger.
+      weak: "The gradient is the slope and the intercept is where it crosses the axis."
+  transfer_challenge:
+    question: >-
+      A taxi costs $4 to start plus $2 per kilometre, while a ride-share costs $8 to start
+      plus $1.50 per kilometre. Write both rules, then explain when each plan is cheaper.
+    sample_answers:
+      strong: >-
+        Taxi: C = 2k + 4. Ride-share: C = 1.5k + 8. For short trips the taxi is cheaper
+        because it has the lower start fee. Solve 2k + 4 = 1.5k + 8 to get k = 8 km, so
+        after 8 km the ride-share becomes cheaper because its gradient is smaller.
+      weak: "The taxi is cheaper at first and the ride-share wins later, around 8 km."

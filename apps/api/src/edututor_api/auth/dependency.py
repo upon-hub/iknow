@@ -14,7 +14,7 @@ from edututor_api.auth.service import get_user_by_id, verify_session_token
 SESSION_COOKIE = "iknow_session"
 
 
-async def current_user(iknow_session: str | None = Cookie(default=None)) -> "CurrentUser":
+async def current_user(iknow_session: str | None = Cookie(default=None)) -> CurrentUser:
     """Resolve the authenticated user from the session cookie."""
     if not iknow_session:
         raise HTTPException(
@@ -42,7 +42,7 @@ async def current_user(iknow_session: str | None = Cookie(default=None)) -> "Cur
     return user
 
 
-async def current_parent(user: CurrentUser = Depends(current_user)) -> CurrentUser:
+async def current_parent(user: CurrentUser = Depends(current_user)) -> CurrentUser:  # noqa: B008
     """Layered guard: only parents pass."""
     if user.role != Role.PARENT:
         raise HTTPException(

@@ -39,7 +39,7 @@ Quality bar: **tests pass, ruff clean, mypy strict clean** when run locally. Git
 | **Event store** | ✅ Done (zero-infra) | `storage/event_store.py` — append-only JSONL; async, asyncpg-swappable |
 | **Session orchestrator** (state machine) | ✅ Done | `services/session_orchestrator.py` — open→anchor→practice→transfer→close |
 | **Curriculum pack loader** | ✅ Done | `curriculum/pack.py` + `packages/curriculum-packs/ncea_l1_physics_waves/` |
-| **HTTP API + demo UI** | ✅ Done | `main.py` + `static/demo.html` — student + parent panels |
+| **HTTP API + live UI** | ✅ Done | `main.py` + `static/index.html` — student + parent panels |
 | **Offline demo grader** | ✅ Done | `llm/heuristic.py` — answer-responsive, no key needed |
 | **Parent weekly rollup** (Phase 2) | ✅ Done | `services/rollup_engine.py` — multi-concept, clustered, trajectory, readiness %, intervention windows |
 | **Saturday digest** | ✅ Done | `services/digest.py` (text+HTML) + `workers/digest_cron.py` (cron) |

@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any
 import yaml
 from pydantic import BaseModel, Field
 
+from edututor_api.models.domain.concept_content import ConceptContent
 from edututor_api.models.domain.marking import (
     CREDENTIAL_SCHEMAS,
     Exemplar,
@@ -22,6 +23,12 @@ from edututor_api.models.domain.marking import (
     GradeBandDefinition,
     RubricCriterion,
 )
+
+VISIBLE_LEVELS = {"1", "l1", "igcse", "myp"}
+
+
+def _is_visible_pack(pack: CurriculumPack) -> bool:
+    return str(pack.level).lower() in VISIBLE_LEVELS
 
 if TYPE_CHECKING:
     from edututor_api.services.session_orchestrator import Phase
@@ -93,6 +100,7 @@ class CurriculumPack(BaseModel):
     exemplars: list[Exemplar]
     gold_set: list[GoldItem]
     questions: PackQuestions = Field(default_factory=PackQuestions)
+    concepts_content: dict[str, ConceptContent] = Field(default_factory=dict)
     title: str = ""
     description: str = ""
     source: str = ""
@@ -110,6 +118,43 @@ class CurriculumPack(BaseModel):
         """concept_id -> cluster name. Phase-A packs are single-cluster, so every
         concept maps to the pack's cluster; multi-cluster packs override per concept."""
         return {c.concept: self.cluster for c in self.criteria}
+
+    @property
+    def concepts(self) -> list[str]:
+        """Distinct concept ids covered by this pack's criteria, in declaration order."""
+        seen: set[str] = set()
+        out: list[str] = []
+        for c in self.criteria:
+            if c.concept and c.concept not in seen:
+                seen.add(c.concept)
+                out.append(c.concept)
+        return out
+
+    def concept_detail(self, concept_id: str) -> dict[str, Any] | None:
+        """Lightweight concept metadata for the UI: description from the first matching
+        criterion and any per-concept content declared in the pack."""
+        scoped = [c for c in self.criteria if c.concept == concept_id]
+        if not scoped:
+            return None
+        description = scoped[0].description or scoped[0].achieved or ""
+        content = self.concepts_content.get(concept_id)
+        detail: dict[str, Any] = {
+            "concept_id": concept_id,
+            "cluster": self.cluster,
+            "description": description,
+        }
+        if content is not None:
+            detail["explanation"] = content.explanation
+            detail["worked_example"] = content.worked_example
+            detail["your_turn_question"] = content.your_turn_question
+            detail["verification_question"] = content.verification_question
+            detail["hint_ladder"] = content.hint_ladder
+            detail["source_ref"] = content.source_ref
+        return detail
+
+    def content_for(self, concept_id: str) -> ConceptContent | None:
+        """Return the full micro-lesson content for a concept, if the pack provides it."""
+        return self.concepts_content.get(concept_id)
 
     def question_for_phase(self, phase: Phase) -> str | None:
         return self.questions.question_for_phase(phase)
@@ -139,17 +184,32 @@ def _resolve_band_definition(meta: dict[str, Any]) -> GradeBandDefinition:
     return fallback
 
 
-def _load_questions(base: Path) -> PackQuestions:
-    """Load questions.yaml if present; otherwise return empty PackQuestions."""
+def _load_questions(base: Path) -> tuple[PackQuestions, dict[str, ConceptContent]]:
+    """Load questions.yaml if present; return phase questions + optional concept content."""
     raw = _load_yaml_optional(base / "questions.yaml")
     if not raw:
-        return PackQuestions()
+        return PackQuestions(), {}
     phases = raw.get("phases", raw)
-    return PackQuestions(
-        anchor=PackQuestion(**phases["anchor"]) if phases.get("anchor") else None,
-        standard_practice=PackQuestion(**phases["standard_practice"]) if phases.get("standard_practice") else None,
-        transfer_challenge=PackQuestion(**phases["transfer_challenge"]) if phases.get("transfer_challenge") else None,
+    anchor = PackQuestion(**phases["anchor"]) if phases.get("anchor") else None
+    standard = (
+        PackQuestion(**phases["standard_practice"])
+        if phases.get("standard_practice")
+        else None
     )
+    transfer = (
+        PackQuestion(**phases["transfer_challenge"])
+        if phases.get("transfer_challenge")
+        else None
+    )
+    questions = PackQuestions(
+        anchor=anchor,
+        standard_practice=standard,
+        transfer_challenge=transfer,
+    )
+    concepts_content: dict[str, ConceptContent] = {}
+    for concept_id, fields in (raw.get("concepts") or {}).items():
+        concepts_content[concept_id] = ConceptContent(concept_id=concept_id, **fields)
+    return questions, concepts_content
 
 
 def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
@@ -158,7 +218,7 @@ def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
     rubric = _load_yaml(base / "rubric.yaml")
     exemplars = _load_yaml(base / "exemplars.yaml")
     gold = _load_yaml(base / "gold_set.yaml")
-    questions = _load_questions(base)
+    questions, concepts_content = _load_questions(base)
 
     band_def = _resolve_band_definition(meta)
 
@@ -194,6 +254,7 @@ def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
             for g in gold["gold_set"]
         ],
         questions=questions,
+        concepts_content=concepts_content,
         title=str(meta.get("title", "")),
         description=str(meta.get("description", "")),
         source=str(meta.get("source", "")),
@@ -245,9 +306,16 @@ class PackRegistry:
         return [self._packs[k] for k in self.list_ids()]
 
     def catalogue(self) -> list[dict[str, Any]]:
-        """Lightweight catalogue for the /api/packs endpoint."""
+        """Lightweight catalogue for the /api/packs endpoint.
+
+        Only junior-facing packs are exposed in the chooser. Senior packs still
+        load for backward compatibility and direct access, but they stay out of
+        the default student flow.
+        """
         out: list[dict[str, Any]] = []
         for pack in self.all():
+            if not _is_visible_pack(pack):
+                continue
             out.append(
                 {
                     "pack_id": pack.pack_id,

@@ -71,7 +71,7 @@ cd apps/api
 # offline mechanism check (no key) — proves the pipeline + metric work:
 uv run pytest -q
 
-# real reliability run — needs ANTHROPIC_API_KEY for live Claude grading:
+# real reliability run — needs ANTHROPIC_API_KEY or AZURE_FOUNDRY_API_KEY for live grading:
 ANTHROPIC_API_KEY=sk-ant-... uv run python -m edututor_api.services.marking_eval ncea_l1_physics_waves
 ```
 

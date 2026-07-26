@@ -18,7 +18,7 @@ Full context: `docs/00_PROJECT_OVERVIEW.md`, `docs/03_BUILD_ROADMAP.md`. **Curre
 **Built now (current):**
 - **Backend:** Python 3.12, FastAPI, Pydantic v2 (managed with `uv`)
 - **Event store:** append-only JSONL file (`storage/event_store.py`) — async interface, asyncpg-swappable later
-- **Frontend:** single embedded HTML page served by FastAPI (`static/demo.html`) — no build step
+- **Frontend:** single embedded HTML page served by FastAPI (`static/index.html`) — no build step
 - **LLM:** Anthropic via `llm/client.py`; offline heuristic grader (`llm/heuristic.py`) when no key
 - **Deploy:** one Docker container, `docker-compose.yml`; scripts in `scripts/`
 

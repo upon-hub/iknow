@@ -14,9 +14,9 @@ from __future__ import annotations
 import asyncio
 import sys
 
-from edututor_api.config import settings
 from edututor_api.curriculum.pack import CurriculumPack, load_pack
-from edututor_api.llm.client import AnthropicClient, LLMClient
+from edututor_api.llm.client import LLMClient
+from edututor_api.llm.provider import build_llm
 from edututor_api.models.domain.marking import (
     EvalReport,
     GoldItem,
@@ -67,7 +67,6 @@ def compute_report(
     exact = sum(1 for e, p in pairs if e == p) / n if n else 0.0
     adjacent = sum(1 for e, p in pairs if abs(e - p) <= 1) / n if n else 0.0
 
-    codes = band_def.codes()
     confusion: dict[str, dict[str, int]] = {
         band_def.code_of(i): {band_def.code_of(j): 0 for j in band_def.ordinals()}
         for i in band_def.ordinals()
@@ -128,7 +127,6 @@ async def run_eval(
 
 
 def _render(report: EvalReport, graded: list[GradedItem], band_def: GradeBandDefinition) -> str:
-    codes = band_def.codes()
     lines = [
         "=" * 64,
         "MARKING RELIABILITY REPORT",
@@ -175,26 +173,23 @@ def _render(report: EvalReport, graded: list[GradedItem], band_def: GradeBandDef
 
 def main() -> int:
     pack_id = sys.argv[1] if len(sys.argv) > 1 else "ncea_l1_physics_waves"
-    if not settings.anthropic_api_key:
+    llm, model_extract, model_grade, is_live, provider = build_llm()
+    if not is_live:
         print(
-            "ANTHROPIC_API_KEY not set. This runs the REAL marking pipeline against Claude.\n"
-            "Set it in apps/api/.env (see .env.example), then re-run:\n"
+            "No live LLM provider configured. Set OPENAI_API_KEY, AZURE_FOUNDRY_API_KEY,\n"
+            "or ANTHROPIC_API_KEY before running this real marking evaluation.\n"
             f"  uv run python -m edututor_api.services.marking_eval {pack_id}",
             file=sys.stderr,
         )
         return 2
+    print(f"Using live provider: {provider}")
     pack = load_pack(pack_id)
-    llm = AnthropicClient(
-        settings.anthropic_api_key,
-        temperature=settings.temperature,
-        max_tokens=settings.max_tokens,
-    )
     report, graded = asyncio.run(
         run_eval(
             pack_id,
             llm=llm,
-            model_extract=settings.model_extract,
-            model_grade=settings.model_grade,
+            model_extract=model_extract,
+            model_grade=model_grade,
         )
     )
     print(_render(report, graded, pack.band_definition))

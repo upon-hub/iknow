@@ -6,16 +6,16 @@ digests) lives in a single mounted volume. This makes it deployable anywhere:
 local Ubuntu, a cheap VPS, or Azure.
 
 > Grading runs **offline** by default (answer-responsive heuristic, no secret needed),
-> so a demo works the moment the container is up. Set `ANTHROPIC_API_KEY` to switch
-> to live Claude grading.
+> so a demo works the moment the container is up. Set `ANTHROPIC_API_KEY` or
+> `AZURE_FOUNDRY_API_KEY` to switch to live grading.
 
 ---
 
 ## What you need from the start (minimum)
 
-| To run the demo | To run with live Claude grading |
+| To run the demo | To run with live grading |
 |---|---|
-| Docker (or Python 3.12 + uv) | the above **+** an `ANTHROPIC_API_KEY` |
+| Docker (or Python 3.12 + uv) | the above **+** an `ANTHROPIC_API_KEY` or `AZURE_FOUNDRY_API_KEY` |
 | A host with a free port (8000) | (optional) a domain + reverse proxy for HTTPS |
 
 Nothing else. No managed DB, no message broker, no cloud account required for the

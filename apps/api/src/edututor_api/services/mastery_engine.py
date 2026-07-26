@@ -22,8 +22,8 @@ from datetime import UTC, datetime
 
 from edututor_api.models.domain.marking import CREDENTIAL_SCHEMAS, GradeBandDefinition
 from edututor_api.models.domain.mastery import (
-    DEFAULT_BAND_SCORE,
     DECAY_HALF_LIFE_DAYS,
+    DEFAULT_BAND_SCORE,
     HURDLE_WEIGHTS,
     AttemptEvent,
     ConceptMastery,

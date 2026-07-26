@@ -1,0 +1,41 @@
+# Calibration exemplars — anchor answers at each band.
+# SOURCE STATUS: PLACEHOLDER — replace with official exemplar answers before trusting.
+exemplars:
+  - id: ex_equation_A
+    concept: linear_equations
+    band: A
+    question: Solve 3x + 5 = 20.
+    answer: 3x = 15, so x = 5.
+
+  - id: ex_equation_E
+    concept: linear_equations
+    band: E
+    question: >-
+      Solve 2(3x - 4) = 16 and explain why each step is valid.
+    answer: >-
+      Divide the problem into inverse operations: 2(3x - 4) = 16 means 3x - 4 = 8,
+      then 3x = 12, so x = 4. Each step preserves equality because the same operation
+      is applied to both sides.
+
+  - id: ex_gradient_M
+    concept: gradient_and_rate
+    band: M
+    question: A straight line has gradient 2 and y-intercept 3. Explain what this means.
+    answer: >-
+      The gradient 2 means the output increases by 2 for every 1 increase in x. The
+      y-intercept 3 means the line crosses the y-axis at 3 when x = 0.
+
+  - id: ex_graph_A
+    concept: graphing_linear_relationships
+    band: A
+    question: Read the y-intercept from a graph of y = 4x - 1.
+    answer: The y-intercept is -1.
+
+  - id: ex_graph_E
+    concept: graphing_linear_relationships
+    band: E
+    question: Compare the graphs of y = 2x + 1 and y = 2x + 5.
+    answer: >-
+      They have the same gradient so they are parallel. The second graph is shifted up by 4
+      because the intercept changes from 1 to 5, which changes the starting value but not the
+      rate of change.

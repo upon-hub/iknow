@@ -1,20 +1,32 @@
-"""Auth router: POST /auth/register, POST /auth/login, POST /auth/logout, GET /auth/me.
-
-Session tokens are signed JWTs carried in an httponly cookie (iknow_session).
-Logout clears the cookie client-side; the JWT is stateless so no server-side
-revocation list is needed for S1.
-"""
+"""Auth router: register, login, logout, me, child profiles, password reset."""
 
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 
-from edututor_api.auth.dependency import SESSION_COOKIE, current_user
-from edututor_api.auth.models import UserCreate, UserLogin, UserResponse
+from edututor_api.auth.dependency import SESSION_COOKIE, current_parent, current_user
+from edututor_api.auth.models import (
+    ChildProfileCreate,
+    ChildProfileResponse,
+    ChildProfileUpdate,
+    PasswordResetConfirm,
+    PasswordResetRequest,
+    PasswordResetResponse,
+    ProfilesResponse,
+    UserCreate,
+    UserLogin,
+    UserResponse,
+)
 from edututor_api.auth.service import (
     authenticate_user,
+    confirm_password_reset,
+    create_child_profile,
     create_session_token,
+    get_profiles_bundle,
+    list_child_profiles_for_user,
     register_user,
+    request_password_reset,
+    update_child_profile,
 )
 from edututor_api.config import settings
 
@@ -73,5 +85,54 @@ async def logout(response: Response) -> None:
 
 
 @router.get("/me", response_model=UserResponse)
-async def me(user: UserResponse = Depends(current_user)) -> UserResponse:
+async def me(user: UserResponse = Depends(current_user)) -> UserResponse:  # noqa: B008
     return user
+
+
+@router.get("/profiles", response_model=ProfilesResponse)
+async def profiles(user: UserResponse = Depends(current_user)) -> ProfilesResponse:  # noqa: B008
+    return await get_profiles_bundle(user)
+
+
+@router.post("/children", response_model=ChildProfileResponse, status_code=status.HTTP_201_CREATED)
+async def create_child(
+    body: ChildProfileCreate,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> ChildProfileResponse:
+    try:
+        return await create_child_profile(parent, body)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+
+
+@router.patch("/children/{child_id}", response_model=ChildProfileResponse)
+async def edit_child(
+    child_id: str,
+    body: ChildProfileUpdate,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> ChildProfileResponse:
+    try:
+        return await update_child_profile(parent, child_id, body)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+
+
+@router.get("/children", response_model=list[ChildProfileResponse])
+async def children(user: UserResponse = Depends(current_user)) -> list[ChildProfileResponse]:  # noqa: B008
+    return await list_child_profiles_for_user(user)
+
+
+@router.post("/password-reset/request", response_model=PasswordResetResponse)
+async def password_reset_request(body: PasswordResetRequest) -> PasswordResetResponse:
+    return await request_password_reset(body.email)
+
+
+@router.post("/password-reset/confirm", response_model=PasswordResetResponse)
+async def password_reset_confirm(body: PasswordResetConfirm) -> PasswordResetResponse:
+    return await confirm_password_reset(body.token, body.new_password)

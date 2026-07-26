@@ -74,7 +74,14 @@ say "Attaching the volume at /app/apps/api/data"
 echo "  (If the volume mount needs manual confirmation, see docs/08_DEPLOYMENT.md)"
 
 # ---- secrets --------------------------------------------------------------
-if [[ -n "$ANTHROPIC_API_KEY" ]]; then
+if [[ -n "$AZURE_FOUNDRY_API_KEY" ]]; then
+  say "Setting AZURE_FOUNDRY_API_KEY secret (live Azure Foundry grading)"
+  az containerapp secret set -n "$APP_NAME" -g "$RG" \
+    --secrets azure-foundry-key="$AZURE_FOUNDRY_API_KEY" -o none
+  az containerapp update -n "$APP_NAME" -g "$RG" \
+    --set-env-vars "AZURE_FOUNDRY_API_KEY=secretref:azure-foundry-key" \
+                   "AZURE_FOUNDRY_BASE_URL=${AZURE_FOUNDRY_BASE_URL:-https://aifunday.services.ai.azure.com/openai/v1}" -o none
+elif [[ -n "$ANTHROPIC_API_KEY" ]]; then
   say "Setting ANTHROPIC_API_KEY secret (live Claude grading)"
   az containerapp secret set -n "$APP_NAME" -g "$RG" \
     --secrets anthropic-key="$ANTHROPIC_API_KEY" -o none

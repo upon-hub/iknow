@@ -1,0 +1,23 @@
+# Marking-schedule criteria for the NCEA L1 Mathematics linear relationships pack.
+# SOURCE STATUS: PLACEHOLDER — verify against the official NZQA standard before trusting.
+criteria:
+  - id: solve_linear_equation
+    concept: linear_equations
+    description: Solve a straightforward linear equation and show the rearrangement.
+    achieved: Uses correct inverse operations and gives the correct value for the variable.
+    merit: Solves the equation correctly and explains the rearrangement step.
+    excellence: Solves the equation and justifies why the method works in context.
+
+  - id: interpret_gradient
+    concept: gradient_and_rate
+    description: Interpret gradient as rate of change from a line or table.
+    achieved: Identifies the gradient or a simple rate of change correctly.
+    merit: Explains what the gradient means in words using the context.
+    excellence: Links gradient, intercept, and context to justify the model behaviour.
+
+  - id: connect_graph_and_equation
+    concept: graphing_linear_relationships
+    description: Connect an equation with a graph and read intercepts or points.
+    achieved: Reads one correct point or intercept from a graph.
+    merit: Explains how the graph matches the equation or table.
+    excellence: Uses multiple representations to justify the relationship and predictions.

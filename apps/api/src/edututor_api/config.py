@@ -13,8 +13,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     """Runtime settings. The API key is optional so the stub path and the metrics
-    tests run with no secrets; it is only required when the real Anthropic client
-    is actually invoked."""
+    tests run with no secrets; it is only required when a real provider client is
+    actually invoked."""
 
     model_config = SettingsConfigDict(env_file=".env", env_prefix="", extra="ignore")
 
@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     azure_foundry_vision_model: str = "gpt-5-nano"
 
     # Explicit provider selection. When None, the factory infers from which API key
-    # is set (OpenAI preferred, then Anthropic, else offline heuristic).
+    # is set (OpenAI preferred, then Azure Foundry, then Anthropic, else offline heuristic).
     llm_provider: str | None = None
 
     # Two-call marking pipeline: cheap extractor, stronger grader.

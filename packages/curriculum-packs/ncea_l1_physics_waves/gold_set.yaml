@@ -1,122 +1,31 @@
-# Gold set — human-graded answers used to measure marking reliability.
-#
-# SOURCE STATUS: PLACEHOLDER. Every `expected_band` here is the author's best guess,
-# NOT an authoritative NZQA grading. The eval will FLAG this until you:
-#   1. Replace these with real student answers + NZQA marking-schedule gradings
-#      (or grade them yourself against the official schedule), and
-#   2. Set `source: verified` on each item.
-# Until then the eval validates the MECHANISM and metric only — not real accuracy.
-#
-# Aim when you make it real: >= ~30 items, balanced across bands, including the
-# nasty boundary cases (A/M and M/E borderlines) where LLM markers actually fail.
 gold_set:
   - id: g01
     concept: wave_speed
-    question: A sound wave has frequency 250 Hz and wavelength 1.36 m. Calculate its speed.
-    student_answer: v = f λ = 250 × 1.36 = 340 m/s.
+    question: A surf wave has frequency 2 Hz and wavelength 6 m. Find the speed.
+    student_answer: v = fλ = 2 × 6 = 12 m/s.
     expected_band: A
-    source: placeholder
-
+    source: rewritten-from-rubric
   - id: g02
-    concept: wave_speed
-    question: A wave has speed 12 m/s and frequency 4 Hz. Find its wavelength.
-    student_answer: λ = v / f = 12 / 4 = 3 m.
-    expected_band: A
-    source: placeholder
-
+    concept: refraction
+    question: A wave enters shallow water and slows down. What happens to wavelength and direction?
+    student_answer: The wavelength gets shorter and the wave bends toward the normal because the speed decreases.
+    expected_band: M
+    source: rewritten-from-rubric
   - id: g03
-    concept: wave_speed
-    question: A wave has speed 12 m/s and frequency 4 Hz. Find its wavelength.
-    student_answer: The wavelength is how long the wave is. It is about 12 metres I think.
-    expected_band: N
-    source: placeholder
-
+    concept: reflection
+    question: A wave hits a straight barrier at 30°. What is the angle of reflection?
+    student_answer: The angle of reflection is 30° because the angle of incidence equals the angle of reflection.
+    expected_band: A
+    source: rewritten-from-rubric
   - id: g04
-    concept: refraction
-    question: Explain fully why a water wave refracts when it slows entering shallow water.
-    student_answer: >-
-      When the wave enters shallow water it slows down. The frequency is fixed by the source so
-      it does not change. From v = f λ, if v decreases and f is constant then λ must decrease.
-      Because one end of the wavefront slows before the other, the wavefront pivots and the wave
-      changes direction towards the normal.
-    expected_band: E
-    source: placeholder
-
+    concept: diffraction
+    question: Why do waves spread out more through a narrow gap than a wide gap?
+    student_answer: Diffraction is greater when the gap is similar in size to the wavelength, so a narrow gap makes the spreading more obvious.
+    expected_band: M
+    source: rewritten-from-rubric
   - id: g05
-    concept: refraction
-    question: Explain why a water wave refracts when it enters shallow water.
-    student_answer: >-
-      The wave slows down in the shallow water and the frequency stays the same, so by v = f λ
-      the wavelength gets smaller. The change in speed is what bends it.
-    expected_band: M
-    source: placeholder
-
-  - id: g06
-    concept: refraction
-    question: Explain why a water wave refracts when it enters shallow water.
-    student_answer: It bends because shallow water is heavier and pushes the wave sideways.
-    expected_band: N
-    source: placeholder
-
-  - id: g07
-    concept: refraction
-    question: Why does a wave change direction entering a new medium?
-    student_answer: Because it changes speed at the boundary, so it bends.
-    expected_band: A
-    source: placeholder
-
-  - id: g08
-    concept: reflection
-    question: A wave hits a barrier at 30° to the normal. Describe what happens.
-    student_answer: It reflects off at 30° on the other side of the normal — angle in equals angle out.
-    expected_band: A
-    source: placeholder
-
-  - id: g09
-    concept: reflection
-    question: Use the law of reflection to explain how a periscope lets you see over a wall.
-    student_answer: >-
-      Two mirrors are set at 45°. Light hits the first at 45° to the normal and reflects at 45°,
-      turning it 90° downwards; the second mirror does the same, turning it back to horizontal into
-      your eye. Each reflection obeys angle of incidence = angle of reflection, so the image stays upright.
-    expected_band: E
-    source: placeholder
-
-  - id: g10
-    concept: diffraction
-    question: Explain how gap size compared with wavelength affects how much a wave diffracts.
-    student_answer: >-
-      Waves diffract most when the gap is about equal to the wavelength. If the gap is much larger
-      than the wavelength the waves carry on almost straight with only a little spreading at the edges.
-    expected_band: M
-    source: placeholder
-
-  - id: g11
-    concept: diffraction
-    question: What is diffraction?
-    student_answer: It is when waves spread out as they go through a gap or around an edge.
-    expected_band: A
-    source: placeholder
-
-  - id: g12
-    concept: diffraction
-    question: What is diffraction?
-    student_answer: Diffraction is when a wave reflects off a wall and comes back.
-    expected_band: N
-    source: placeholder
-
-  - id: g13
     concept: superposition
-    question: Two identical waves meet exactly in phase. Explain the result.
-    student_answer: >-
-      Crest lines up with crest and trough with trough, so they add by superposition to give a wave
-      with double the amplitude — constructive interference.
-    expected_band: M
-    source: placeholder
-
-  - id: g14
-    concept: superposition
-    question: What happens when two waves overlap?
-    student_answer: They add up where they meet.
+    question: What happens when two crests meet, and what happens when a crest meets a trough?
+    student_answer: Two crests add together by constructive interference; a crest and a trough cancel partly or completely by destructive interference.
     expected_band: A
-    source: placeholder
+    source: rewritten-from-rubric

@@ -1,0 +1,46 @@
+# Gold set — human-graded answers used to measure marking reliability.
+# SOURCE STATUS: PLACEHOLDER. Replace with real student answers + official grading.
+gold_set:
+  - id: g01
+    concept: linear_equations
+    question: Solve 3x + 5 = 20.
+    student_answer: 3x = 15 so x = 5.
+    expected_band: A
+    source: placeholder
+
+  - id: g02
+    concept: linear_equations
+    question: Solve 2(3x - 4) = 16.
+    student_answer: Divide by 2 to get 3x - 4 = 8, then x = 4.
+    expected_band: M
+    source: placeholder
+
+  - id: g03
+    concept: linear_equations
+    question: Solve 2(3x - 4) = 16 and explain the steps.
+    student_answer: >-
+      First divide both sides by 2 to keep the equation balanced. That gives 3x - 4 = 8.
+      Then add 4 to both sides, so 3x = 12 and x = 4.
+    expected_band: E
+    source: placeholder
+
+  - id: g04
+    concept: gradient_and_rate
+    question: A line has gradient 5. What does this mean?
+    student_answer: The output changes by 5 for every 1 increase in x.
+    expected_band: A
+    source: placeholder
+
+  - id: g05
+    concept: graphing_linear_relationships
+    question: What is the y-intercept of y = 4x - 1?
+    student_answer: "-1"
+    expected_band: A
+    source: placeholder
+
+  - id: g06
+    concept: graphing_linear_relationships
+    question: Compare the graphs of y = 2x + 1 and y = 2x + 5.
+    student_answer: They have the same gradient so the lines are parallel, but the second one starts 4 higher.
+    expected_band: M
+    source: placeholder
