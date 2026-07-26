@@ -221,6 +221,14 @@
   .composer { display:flex; gap:10px; align-items:flex-end; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:10px; box-shadow:0 8px 30px rgba(31,35,40,.06); }
   .composer textarea { flex:1; border:0; outline:0; resize:none; min-height:44px; max-height:150px; padding:10px 8px; background:transparent; }
   .composer-hint { margin-top:8px; font-size:12px; color:var(--muted); }
+  .composer-actions { display:flex; align-items:flex-end; gap:8px; }
+  .attach-btn {
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--muted);
+    display:grid; place-items:center; font-size:22px; line-height:1; flex:0 0 auto; padding:0 0 2px;
+  }
+  .attach-btn:hover { border-color:var(--line-strong); color:var(--ink); }
+  .attach-btn input { display:none; }
+  .attach-hint { font-size:12px; color:var(--muted); padding:4px 0 0 4px; }
   .back-row { margin-bottom:16px; }
   .system-list { display:grid; gap:24px; margin-top:22px; }
   .system-block { text-align:left; }
@@ -842,15 +850,14 @@ function renderChat() {
           <button class="chip" id="hintChip" onclick="showHint()" style="display:none">Show hint</button>
           <button class="chip" id="followUpChip" onclick="showFollowUp()" style="display:none">Try another</button>
         </div>
-        <div class="composer-tools">
-          <button class="chip" onclick="openImagePicker()">Paste image or upload</button>
-          <span class="composer-hint">Paste a screenshot or photo of homework for step-by-step help.</span>
-          <input id="imageInput" type="file" accept="image/*" hidden onchange="handleImageSelect(this)" />
-        </div>
-        <div class="composer">
-          <textarea id="chatInput" placeholder="Message iKnow…" onpaste="handleComposerPaste(event)" oninput="autoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+        <div class="composer" onpaste="handleComposerPaste(event)">
+          <button class="attach-btn" aria-label="Upload or paste image" title="Upload or paste a homework image" onclick="openImagePicker()">+
+            <input id="imageInput" type="file" accept="image/*" onchange="handleImageSelect(this)" />
+          </button>
+          <textarea id="chatInput" placeholder="Message iKnow or paste a screenshot…" oninput="autoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
           <button class="btn accent" id="sendBtn" onclick="sendChat()">Send</button>
         </div>
+        <div class="attach-hint">Paste a screenshot or photo of homework for step-by-step help.</div>
       </div>
     </div>
   `);
@@ -902,7 +909,14 @@ async function loadPracticeQuestion() {
     const q = await api(`/api/chat/practice/${activeCourse.pack_id}/${target}`);
     activePracticeQuestion = q;
     if (!q.found) {
-      bar.innerHTML = `<div class="practice-card"><div class="practice-q">No practice question for ${escapeHtml(conceptTitle(target))} yet. Ask the tutor to practise this topic.</div></div>`;
+      bar.innerHTML = '';
+      activePracticeQuestion = null;
+      // Add a single tutor bubble suggesting the student asks for practice, instead of a banner.
+      const already = chatMessages.some(m => m.role === 'assistant' && m.content.includes('I don\'t have a ready-made question'));
+      if (!already) {
+        const conceptName = escapeHtml(conceptTitle(target));
+        chatMessages.push({ role:'assistant', content: `I don’t have a ready-made question for ${conceptName} yet. Ask me “Can you give me a practice question on ${conceptName}?” and I’ll write one for you on the spot.` });
+      }
       return;
     }
     bar.innerHTML = `<div class="practice-card">
@@ -976,7 +990,11 @@ function scrollMessages() {
 
 function openImagePicker() {
   const input = $('imageInput');
-  if (input) input.click();
+  if (input) {
+    input.click();
+    // prevent the parent button click from doing anything else
+    event && event.preventDefault && event.preventDefault();
+  }
 }
 
 function buildVisionPrompt() {
