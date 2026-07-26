@@ -28,6 +28,8 @@ Endpoints:
 from __future__ import annotations
 
 import base64
+import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -49,8 +51,9 @@ from edututor_api.config import settings
 from edututor_api.curriculum.pack import PackRegistry
 from edututor_api.llm.provider import build_llm, build_vision_client
 from edututor_api.models.domain import ConceptContent, compute_learner_state
-from edututor_api.models.domain.mastery import DisplayState, Surface
+from edututor_api.models.domain.mastery import AttemptEvent, DisplayState, Hurdle, Surface
 from edututor_api.services.digest import render_html, render_text
+from edututor_api.services.marking import mark_answer
 from edututor_api.services.mastery_engine import project_concept
 from edututor_api.services.rollup_engine import build_weekly_rollup
 from edututor_api.services.session_orchestrator import Phase, Session
@@ -173,6 +176,11 @@ class DiagnosticResponse(BaseModel):
     weak_concepts: list[str]
     untouched_concepts: list[str]
     next_focus: str | None
+    visual_score: dict[str, Any] | None = None
+    framing: str = (
+        "Answer based on what you know right now. "
+        "Getting questions wrong is expected — it helps me build the right lessons for you."
+    )
 
 
 class ChildrenResponse(BaseModel):
@@ -649,12 +657,25 @@ async def get_diagnostic(
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
     concepts = pack.concepts
     questions = {}
+    descriptions = {}
     for concept_id in concepts:
         content = pack.content_for(concept_id)
         questions[concept_id] = (
             content.your_turn_question or content.verification_question or "Apply this concept."
         ) if content else "Apply this concept."
-    return {"pack_id": pack_id, "concepts": concepts, "questions": questions}
+        detail = pack.concept_detail(concept_id)
+        descriptions[concept_id] = detail.get("description", "") if detail else ""
+    return {
+        "pack_id": pack_id,
+        "concepts": concepts,
+        "questions": questions,
+        "descriptions": descriptions,
+        "framing": (
+            "This is a baseline check, not an exam. "
+            "Answer with your current understanding — "
+            "wrong answers are necessary so I can map your gaps."
+        ),
+    }
 
 
 @app.post("/api/diagnostic/{pack_id}")
@@ -663,35 +684,91 @@ async def submit_diagnostic(
     req: DiagnosticRequest,
     user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> DiagnosticResponse:
-    """Offline diagnostic: score short answers and return gap map + next focus."""
+    """Offline diagnostic: score short answers against the pack rubric/exemplars,
+    persist AttemptEvents, then return a gap map + next focus."""
     if user.role != "student":
         raise HTTPException(status_code=403, detail="students only")
     pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+
     concepts = pack.concepts[:3]
+    session_id = uuid.uuid4().hex
+    now = datetime.now(UTC)
     states: dict[str, str] = {}
     weak: list[str] = []
+    untouched: list[str] = []
+
     for concept_id in concepts:
         content = pack.content_for(concept_id)
-        q = (content.your_turn_question or content.verification_question or "") if content else ""
-        ans = req.answers.get(concept_id, "").strip()
-        if not q or not ans:
-            states[concept_id] = "unknown"
+        question = (
+            (content.your_turn_question or content.verification_question or "")
+            if content else ""
+        )
+        answer = req.answers.get(concept_id, "").strip()
+        if not question or not answer or len(answer) < 5:
+            states[concept_id] = DisplayState.UNTOUCHED.value
             weak.append(concept_id)
-        elif len(ans) < 5 or ("=" not in ans and not any(c.isdigit() for c in ans)):
-            states[concept_id] = "struggling"
+            continue
+
+        result = await mark_answer(
+            question=question,
+            student_answer=answer,
+            criteria=pack.criteria_for(concept_id),
+            band_descriptors=pack.band_descriptors,
+            exemplars=pack.exemplars_for(concept_id),
+            llm=_llm,
+            model_extract=_model_extract,
+            model_grade=_model_grade,
+            band_def=pack.band_definition,
+            schema_name=pack.credential_schema,
+        )
+
+        await _store.append(
+            AttemptEvent(
+                student_id=user.id,
+                concept_id=concept_id,
+                hurdle=Hurdle.SOLVE,
+                band=result.band,
+                schema_name=pack.credential_schema,
+                surface=Surface.QUIZ,
+                session_id=session_id,
+                timestamp=now,
+            )
+        )
+
+        # Project mastery immediately so the gap map matches the rest of the app.
+        events = await _store.read_all(concept_id=concept_id, student_id=user.id)
+        mastery = project_concept(concept_id, events)
+        states[concept_id] = mastery.display_state.value
+        if mastery.display_state in (DisplayState.AT_RISK, DisplayState.UNTOUCHED):
             weak.append(concept_id)
-        else:
-            states[concept_id] = "ok"
+
+    # Any concepts not in the diagnostic are untouched.
     untouched = [c for c in pack.concepts if c not in states]
+    for c in untouched:
+        states[c] = DisplayState.UNTOUCHED.value
+
     next_focus = weak[0] if weak else (untouched[0] if untouched else None)
+
+    known = [c for c in pack.concepts if states.get(c) == DisplayState.OWNED.value]
+    consolidating = [c for c in pack.concepts if states.get(c) == DisplayState.CONSOLIDATING.value]
+
+    visual_score = {
+        "known": len(known),
+        "consolidating": len(consolidating),
+        "weak": len(weak),
+        "untouched": len(untouched),
+        "total": len(pack.concepts),
+    }
+
     return DiagnosticResponse(
         pack_id=pack_id,
         concept_states=states,
         weak_concepts=weak,
         untouched_concepts=untouched,
         next_focus=next_focus,
+        visual_score=visual_score,
     )
 
 

@@ -46,8 +46,100 @@
   button { cursor:pointer; }
   .hidden { display:none !important; }
 
+  .subject-head {
+    padding: 10px 8px 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .side-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .course-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 8px 10px;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .course-btn:hover { background: var(--surface); border-color: var(--line); }
+  .course-btn.active { background: var(--surface); border-color: var(--accent); }
+  .course-name { font-size: 13px; font-weight: 650; }
+  .course-meta { font-size: 11px; color: var(--muted); }
+  .course-initial { display: none; }
+
+  /* Collapsed sidebar: keep parent/child hierarchy readable */
+  .app-shell.sidebar-hidden .subject-head {
+    padding: 8px 0 4px;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    border-top: 1px solid var(--line);
+    cursor: default;
+  }
+  .app-shell.sidebar-hidden .subject-head:first-of-type { border-top: 0; }
+  .app-shell.sidebar-hidden .subject-head .side-title { display: none; }
+  .app-shell.sidebar-hidden .subject-head::before {
+    content: attr(data-initial);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .app-shell.sidebar-hidden .course-btn {
+    width: 44px;
+    min-height: 44px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .app-shell.sidebar-hidden .course-btn .course-name { display: none; }
+  .app-shell.sidebar-hidden .course-btn .course-meta { display: none; }
+  .app-shell.sidebar-hidden .course-btn .course-initial {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
   .app-shell { display:grid; grid-template-columns: 270px minmax(0,1fr) 260px; height:100%; overflow:hidden; transition:grid-template-columns .22s ease; }
   .app-shell.sidebar-hidden { grid-template-columns: 64px minmax(0,1fr) 260px; }
+  .app-shell.sidebar-hidden .sidebar { display:flex; flex-direction:column; overflow:hidden; }
+  .app-shell.sidebar-hidden .sidebar-top { padding:12px 0; border-bottom:1px solid var(--line); }
+  .app-shell.sidebar-hidden .sidebar-inner { flex:1; overflow:hidden; padding:8px 4px; display:flex; flex-direction:column; gap:6px; align-items:center; }
+  .app-shell.sidebar-hidden .course-list { display:flex; flex-direction:column; gap:6px; }
+  /* Collapsed sidebar course styling consolidated above */
+  .app-shell.sidebar-hidden .sidebar-footer { padding:8px 4px; flex-direction:column; gap:6px; align-items:center; border-top:1px solid var(--line); }
+  .app-shell.sidebar-hidden .sidebar-footer .profile-card { padding:6px; justify-content:center; }
+  .app-shell.sidebar-hidden .sidebar-footer .profile-card .profile-text { display:none; }
+  .app-shell.sidebar-hidden .sidebar-footer .controls { flex-direction:column; gap:6px; align-items:center; }
+  .app-shell.sidebar-hidden .sidebar-footer .theme-toggle,
+  .app-shell.sidebar-hidden .sidebar-footer .collapse-toggle { width:36px; height:36px; font-size:18px; padding:0; display:grid; place-items:center; }
+
   .app-shell.no-progress { grid-template-columns: 270px minmax(0,1fr); height:100%; }
   .app-shell.no-progress.sidebar-hidden { grid-template-columns: 64px minmax(0,1fr); }
   .sidebar {
@@ -107,26 +199,9 @@
   .profile-menu button { width:100%; text-align:left; background:transparent; border:0; color:var(--ink); padding:8px; font-size:13px; cursor:pointer; border-radius:8px; }
   .profile-menu button:hover { background:var(--surface-soft); color:var(--accent); }
   .progress-pane { background:var(--surface); border-left:1px solid var(--line); padding:20px; overflow-y:auto; height:100%; }
-  .collapsed-subjects {
-    display:none;
-    flex-direction:column;
-    align-items:center;
-    gap:14px;
-    padding:14px 0;
-  }
-  .app-shell.sidebar-hidden .collapsed-subjects { display:flex; }
-  .app-shell.sidebar-hidden .sidebar-inner,
   .app-shell.sidebar-hidden .sidebar-top .brand-title { display:none; }
   .app-shell.sidebar-hidden .sidebar-top { justify-content:center; border-bottom:0; }
-  .app-shell.sidebar-hidden .sidebar-footer { padding:10px 4px; justify-content:center; }
-  .app-shell.sidebar-hidden .sidebar-footer .profile-card .profile-text,
-  .app-shell.sidebar-hidden .sidebar-footer .theme-toggle { display:none; }
-  .app-shell.sidebar-hidden .sidebar-footer .profile-card { justify-content:center; padding:4px; }
-  .app-shell.sidebar-hidden .sidebar-footer .controls { flex-direction:column; gap:10px; }
-  .collapsed-dot {
-    width:10px; height:10px; border-radius:50%; cursor:pointer;
-  }
-  .collapsed-dot:hover { transform:scale(1.15); }
+  .app-shell.sidebar-hidden .sidebar-footer .profile-card .profile-text { display:none; }
 
 
   .btn {
@@ -162,13 +237,13 @@
     overflow:hidden;
     box-shadow:var(--shadow);
   }
-  .auth-hero { padding:42px; background:linear-gradient(135deg,#fff 0%,#f0f8f6 100%); border-right:1px solid var(--line); }
+  .auth-hero { padding:42px; background:var(--surface); border-right:1px solid var(--line); }
   .eyebrow { font-size:12px; color:var(--accent); font-weight:750; text-transform:uppercase; letter-spacing:.08em; margin-bottom:16px; }
   .auth-hero h1 { margin:0; font-size:42px; line-height:1.05; letter-spacing:-.045em; max-width:560px; }
   .auth-hero p { margin:18px 0 0; color:var(--muted); font-size:16px; max-width:540px; }
   .principles { display:grid; gap:10px; margin-top:28px; }
-  .principle { display:flex; gap:10px; align-items:flex-start; color:#3f444b; font-size:14px; }
-  .tick { width:22px; height:22px; flex:0 0 auto; border-radius:50%; background:#dff4ef; color:var(--accent); display:grid; place-items:center; font-weight:800; }
+  .principle { display:flex; gap:10px; align-items:flex-start; color:var(--ink); font-size:14px; }
+  .tick { width:22px; height:22px; flex:0 0 auto; border-radius:50%; background:var(--accent-dim); color:var(--accent); display:grid; place-items:center; font-weight:800; }
   .auth-form { padding:34px; }
   .tabs { display:flex; background:var(--surface-soft); border-radius:14px; padding:4px; margin-bottom:18px; }
   .tab { flex:1; border:0; background:transparent; border-radius:11px; padding:9px; color:var(--muted); font-weight:680; }
@@ -272,6 +347,37 @@
   .state-risk { background:#ffe0e0; color:#7a1f1f; }
   .state-untouched { background:#f2f4f7; color:#555; }
 
+  /* Diagnostic + gap map */
+  .diagnostic-wrap, .gap-wrap { max-width: 720px; margin: 0 auto; padding: 24px; }
+  .diagnostic-banner { background: var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:18px; }
+  .diagnostic-banner strong { display:block; margin-bottom:4px; }
+  .diagnostic-banner p { margin:0; color:var(--muted); font-size:13px; }
+  .diagnostic-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .diagnostic-concept { font-weight: 700; font-size:15px; margin-bottom: 4px; }
+  .diagnostic-desc { color: var(--muted); font-size:12px; margin-bottom:10px; }
+  .diagnostic-q { color: var(--ink); margin-bottom: 10px; line-height:1.5; }
+  .diagnostic-answer { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; color: var(--ink); resize: vertical; min-height:80px; }
+  .diagnostic-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .gap-section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; }
+  .gap-head { font-weight: 700; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; }
+  .gap-head.weak { background: rgba(180,35,24,0.10); color: var(--danger); }
+  .gap-head.untouched { background: rgba(107,111,118,0.12); color: var(--muted); }
+  .gap-head.consolidating { background: rgba(180,132,0,0.12); color: #8a6500; }
+  .gap-head.known { background: rgba(15,118,110,0.10); color: var(--accent); }
+  .gap-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--line); }
+  .gap-row:last-child { border-bottom:0; }
+  .gap-name { font-size:13px; }
+  .gap-state { font-size:11px; padding:2px 8px; border-radius:99px; }
+  .next-focus { background:#f1f5ff; border:1px solid #d1daff; border-radius:12px; padding:12px 14px; font-size:14px; margin:12px 0; }
+  .score-bars { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin:16px 0; }
+  .score-bar { text-align:center; }
+  .score-bar .num { font-size:22px; font-weight:760; }
+  .score-bar .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .score-bar.known .num { color: var(--accent); }
+  .score-bar.consolidating .num { color: #b48a00; }
+  .score-bar.weak .num { color: var(--danger); }
+  .score-bar.untouched .num { color: var(--muted); }
+
   
   .head-actions { display:flex; gap:8px; }
   .practice-bar { margin:0 0 10px; }
@@ -295,25 +401,35 @@
     .status-pill { display:none; }
   }
 
-/* Diagnostic + gap map */
-.diagnostic-wrap, .gap-wrap { max-width: 760px; margin: 0 auto; padding: 24px; }
-.diagnostic-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-.diagnostic-concept { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-.diagnostic-q { color: var(--muted); margin-bottom: 10px; }
-.diagnostic-answer { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: var(--text); resize: vertical; }
-.diagnostic-actions { display: flex; gap: 12px; margin-top: 20px; }
-.pack-card { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0; overflow: hidden; }
-.pack-card-main { padding: 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; flex: 1; }
-.gap-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 12px 0; }
-.gap-head { font-weight: 700; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; }
-.gap-head.weak { background: rgba(239,68,68,0.12); color: #ef4444; }
-.gap-head.known { background: rgba(34,197,94,0.12); color: #22c55e; }
-.gap-row { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-.gap-row:last-child { border-bottom: none; }
-.gap-row.weak .gap-state, .gap-row.untouched .gap-state { color: #ef4444; }
-.gap-row.known .gap-state { color: #22c55e; }
-.next-focus { background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
-.gap-actions { display: flex; gap: 12px; margin-top: 20px; }
+  /* KaTeX math rendering in chat bubbles */
+  .katex-display { margin: .6em 0 !important; }
+  .katex { font-size: 1.06em; }
+  .bubble p { margin: 0 0 .55em 0; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble ul, .bubble ol { margin: .4em 0 .6em 1.2em; padding-left: .4em; }
+  .bubble li { margin: .2em 0; }
+  .bubble code {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: .92em;
+  }
+  .bubble pre {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    margin: .5em 0;
+  }
+  .bubble pre code { background: transparent; border: 0; padding: 0; }
+  .bubble table { border-collapse: collapse; margin: .6em 0; font-size: .95em; }
+  .bubble th, .bubble td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; }
+  .bubble th { background: var(--surface-soft); font-weight: 650; }
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 </style>
 </head>
 <body>
@@ -421,7 +537,6 @@ function _subjectLabel(subject) { return _SUBJECT_LABELS[subject] || subject.rep
 function normaliseCluster(cluster) {
   return String(cluster || '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
-
 async function checkHealth() {
   try {
     healthInfo = await api('/api/health');
@@ -451,15 +566,10 @@ async function checkAuth() {
   }
 }
 
-function renderUserArea() {
-  if (!currentUser) { $('userArea').innerHTML = ''; return; }
-  $('userArea').innerHTML = '';
-}
 
 function showAuth(mode = authMode) {
   authMode = mode;
   currentUser = null;
-  renderUserArea();
   const isLogin = authMode === 'login';
   $('app').innerHTML = `
     <section class="auth-shell">
@@ -538,6 +648,13 @@ async function doLogout() {
   chatMessages = [];
   activeConcept = null;
   clearStudentState();
+  // Reset theme to system preference on logout
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = prefersDark ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('iknow-theme', theme);
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = prefersDark ? '☀️' : '🌙';
   showAuth('login');
 }
 
@@ -595,17 +712,7 @@ function toggleSidebar() {
   const hidden = shell.classList.contains('sidebar-hidden');
   localStorage.setItem('iknow-sidebar-hidden', hidden ? 'true' : 'false');
   const toggle = shell.querySelector('.collapse-toggle');
-  if (toggle) toggle.textContent = hidden ? '⇒' : '⇐';
-  const collapsed = shell.querySelector('.collapsed-subjects');
-  if (collapsed) collapsed.style.display = hidden ? 'flex' : 'none';
-}
-
-function startChatFromSubject(subjectKey) {
-  const subject = subjects.find(s => s.subject === subjectKey);
-  if (!subject) return;
-  const system = subject.systems && subject.systems[0];
-  const pack = system && system.packs && system.packs[0];
-  if (pack) startChat(pack.pack_id);
+  if (toggle) toggle.textContent = hidden ? '→' : '←';
 }
 
 function toggleProfileMenu() {
@@ -622,7 +729,6 @@ function toggleSidebarSubject(subject) {
 
 async function bootAuthed() {
   await checkAuth();
-  renderUserArea();
   if (!currentUser) { showAuth('login'); return; }
   if (currentUser.role === 'parent') { showParentHome(); return; }
   await loadSubjects();
@@ -653,13 +759,14 @@ function renderStudentShell(content) {
     return { subject, subjectCourses };
   });
   const coursesHtml = subjectItems.map(({subject, subjectCourses}) => `
-    <div class="subject-head" style="margin-top:10px; cursor:pointer" onclick="toggleSidebarSubject('${escapeHtml(subject.subject)}')">
+    <div class="subject-head" data-initial="${escapeHtml(subject.label.charAt(0).toUpperCase())}" style="margin-top:10px; cursor:pointer" onclick="toggleSidebarSubject('${escapeHtml(subject.subject)}')">
       <div class="side-title">${escapeHtml(subject.label)}</div>
     </div>
     <div class="subject-courses" id="sidebar-subject-${escapeHtml(subject.subject)}" style="display:${activeCourse && activeCourse.subject === subject.subject ? 'block' : 'none'}">
       ${subjectCourses.map(course => `
         <button class="course-btn ${activeCourse && activeCourse.pack_id === course.pack_id ? 'active' : ''}" onclick="startChat('${escapeHtml(course.pack_id)}')">
           <span class="course-name">${escapeHtml(course.cluster_label)}</span>
+          <span class="course-initial">${escapeHtml(course.cluster_label.charAt(0))}</span>
           <span class="course-meta">${escapeHtml(courseLabel(course))}</span>
         </button>
       `).join('')}
@@ -674,7 +781,7 @@ function renderStudentShell(content) {
       </div>
       <div class="progress-section">
         <div class="progress-label">Concepts</div>
-        ${renderConceptList(activeCourse.concepts || [])}
+        ${conceptListHtml(activeCourse.concepts || [], activePackMemory)}
       </div>
     </aside>
   ` : '';
@@ -692,9 +799,6 @@ function renderStudentShell(content) {
     </div>
   `;
 
-  const collapsedDots = subjectItems.map(({subject}, i) => `
-    <div class="collapsed-dot" title="${escapeHtml(subject.label)}" style="background:hsl(${(i*60+150)%360},65%,45%)" onclick="if(!document.querySelector('.app-shell').classList.contains('sidebar-hidden')) return; toggleSidebar(); setTimeout(()=>startChatFromSubject('${escapeHtml(subject.subject)}'), 220)"></div>
-  `).join('');
 
   $('app').innerHTML = `
     <div class="app-shell ${hasProgress ? '' : 'no-progress'} ${sidebarHidden ? 'sidebar-hidden' : ''}">
@@ -706,18 +810,16 @@ function renderStudentShell(content) {
           </div>
         </div>
         <div class="sidebar-inner">
-          <div class="side-title">Subjects</div>
           <div class="course-list">${coursesHtml}</div>
-          <div style="flex:1"></div>
-          <div class="sidebar-footer">
-            ${profileHtml}
-            <div class="controls">
-              <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">${localStorage.getItem('iknow-theme') === 'dark' ? '☀️' : '🌙'}</button>
-              <button class="collapse-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">${sidebarHidden ? '⇒' : '⇐'}</button>
-            </div>
+        </div>
+        <div class="sidebar-footer">
+          ${profileHtml}
+          <div class="controls">
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">${localStorage.getItem('iknow-theme') === 'dark' ? '☀️' : '🌙'}</button>
+            <button class="collapse-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">${sidebarHidden ? '→' : '←'}</button>
           </div>
         </div>
-        <div class="collapsed-subjects" style="display:${sidebarHidden ? 'flex' : 'none'}">${collapsedDots}</div>
+
       </aside>
       <section class="main-pane">${content}</section>
       ${progressHtml}
@@ -759,14 +861,10 @@ function showSubjectHome(subjectKey) {
             <div class="system-title">${escapeHtml(system.label)}</div>
             <div class="quick-grid">
               ${(system.packs || []).map(pack => `
-                
-                <div class="pack-card quick-card">
-                  <div class="pack-card-main" onclick="startChat('${escapeHtml(pack.pack_id)}')">
-                    <strong>${escapeHtml(normaliseCluster(pack.cluster))}</strong>
-                    <span>${escapeHtml(pack.level ? (pack.level + '') : '')}</span>
-                  </div>
-                  <button class="btn text small" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">Start diagnostic</button>
-                </div>
+                <button class="quick-card" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">
+                  <strong>${escapeHtml(normaliseCluster(pack.cluster))}</strong>
+                  <span>${escapeHtml(pack.level ? (pack.level + '') : '')}</span>
+                </button>
               `).join('')}
             </div>
           </div>
@@ -776,9 +874,9 @@ function showSubjectHome(subjectKey) {
   `);
 }
 
-async function startChat(packId, initialConcept) {
+async function startChat(packId, focusConcept) {
   activeCourse = courses.find(c => c.pack_id === packId) || null;
-  activeConcept = initialConcept || null;
+  activeConcept = focusConcept || null;
   chatSessionId = null;
   chatMessages = [];
   activePackMemory = null;
@@ -795,7 +893,7 @@ async function startChat(packId, initialConcept) {
         cluster_label: normaliseCluster(packRes.cluster),
         system_label: packRes.system_label || '',
         level: packRes.level,
-        concepts: packRes.concepts || [],
+        concepts: packRes.criteria ? packRes.criteria.map(c => c.concept).filter(Boolean).filter((v,i,a) => a.indexOf(v) === i) : (packRes.concepts || []),
       };
     }
     if (!activeCourse.concepts) {
@@ -808,7 +906,10 @@ async function startChat(packId, initialConcept) {
     }
     const res = await api('/api/chat/start', { method:'POST', body:JSON.stringify({ pack_id: packId }) });
     chatSessionId = res.session_id;
-    chatMessages = [{ role:'assistant', content: res.welcome || 'I’m ready. What would you like to work on?' }];
+    const welcome = focusConcept
+      ? `Let\'s focus on ${conceptTitle(focusConcept)}. I\'ve already mapped this as a gap — we\'ll build from there.`
+      : (res.welcome || 'I\'m ready. What would you like to work on?');
+    chatMessages = [{ role:'assistant', content: welcome }];
     saveStudentState();
     renderChat();
   } catch (e) {
@@ -820,6 +921,128 @@ async function startChat(packId, initialConcept) {
       </div>
     `);
   }
+}
+
+async function startDiagnostic(packId) {
+  activeCourse = courses.find(c => c.pack_id === packId) || null;
+  activeConcept = null;
+  chatSessionId = null;
+  chatMessages = [];
+  activePackMemory = null;
+  renderStudentShell(`<div class="empty-state"><p>Loading quick check…</p></div>`);
+  try {
+    if (!activeCourse) {
+      const packRes = await api(`/api/packs/${packId}`);
+      activeCourse = {
+        pack_id: packRes.pack_id,
+        subject: packRes.subject,
+        subject_label: _subjectLabel(packRes.subject),
+        cluster: packRes.cluster,
+        cluster_label: normaliseCluster(packRes.cluster),
+        system_label: packRes.system_label || '',
+        level: packRes.level,
+        concepts: packRes.criteria ? packRes.criteria.map(c => c.concept).filter(Boolean).filter((v,i,a) => a.indexOf(v) === i) : (packRes.concepts || []),
+      };
+    }
+    const diag = await api(`/api/diagnostic/${packId}`);
+    renderDiagnostic(diag);
+  } catch (e) {
+    renderStudentShell(`
+      <div class="empty-state">
+        <h2>I could not load the quick check.</h2>
+        <p>${escapeHtml(e.message)}. Try another course or sign in again.</p>
+        <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
+      </div>
+    `);
+  }
+}
+
+function renderDiagnostic(diag) {
+  const concepts = diag.concepts || [];
+  const questions = diag.questions || {};
+  const descriptions = diag.descriptions || {};
+  const framing = diag.framing || 'Answer with your current understanding. Wrong answers help me map your gaps.';
+  renderStudentShell(`
+    <div class="diagnostic-wrap">
+      <div class="back-row"><button class="btn text small" onclick="showStudentHome()">← All subjects</button></div>
+      <h2>Quick check: ${escapeHtml(activeCourse.cluster_label || normaliseCluster(activeCourse.cluster))}</h2>
+      <div class="diagnostic-banner">
+        <strong>Baseline check, not an exam</strong>
+        <p>${escapeHtml(framing)}</p>
+      </div>
+      <form id="diagnosticForm" onsubmit="event.preventDefault(); submitDiagnostic('${escapeHtml(activeCourse.pack_id)}');">
+        ${concepts.map(c => `
+          <div class="diagnostic-item">
+            <div class="diagnostic-concept">${escapeHtml(conceptTitle(c))}</div>
+            <div class="diagnostic-desc">${escapeHtml(descriptions[c] || '')}</div>
+            <div class="diagnostic-q">${escapeHtml(questions[c] || 'Apply this concept.')}</div>
+            <textarea class="diagnostic-answer" data-concept="${escapeHtml(c)}" placeholder="Type your answer based on what you know right now…" rows="3"></textarea>
+          </div>
+        `).join('')}
+        <div class="diagnostic-actions">
+          <button class="btn accent" type="submit">See my gap map</button>
+          <button class="btn secondary" type="button" onclick="startChat('${escapeHtml(activeCourse.pack_id)}')">Skip for now</button>
+        </div>
+      </form>
+    </div>
+  `);
+}
+
+async function submitDiagnostic(packId) {
+  const answers = {};
+  document.querySelectorAll('.diagnostic-answer').forEach(el => {
+    answers[el.dataset.concept] = el.value;
+  });
+  renderStudentShell(`<div class="empty-state"><p>Grading your answers…</p></div>`);
+  try {
+    const result = await api(`/api/diagnostic/${encodeURIComponent(packId)}`, { method:'POST', body: JSON.stringify({answers}) });
+    renderGapMap(result);
+  } catch (e) {
+    renderStudentShell(`<div class="empty-state"><h2>Could not submit quick check</h2><p>${escapeHtml(e.message)}</p><button class="btn secondary" onclick="startDiagnostic('${escapeHtml(packId)}')">Try again</button></div>`);
+  }
+}
+
+function renderGapMap(result) {
+  const states = result.concept_states || {};
+  const weak = result.weak_concepts || [];
+  const untouched = result.untouched_concepts || [];
+  const next = result.next_focus;
+  const known = Object.keys(states).filter(c => states[c] === 'Owned');
+  const consolidating = Object.keys(states).filter(c => states[c] === 'Consolidating');
+  const score = result.visual_score || { known: known.length, consolidating: consolidating.length, weak: weak.length, untouched: untouched.length, total: Object.keys(states).length || (known.length + weak.length + untouched.length) };
+
+  const statePills = (list, labelClass) => list.map(c => `
+    <div class="gap-row">
+      <span class="gap-name">${escapeHtml(conceptTitle(c))}</span>
+      <span class="gap-state ${stateClass(states[c] || 'Untouched')}">${escapeHtml(stateLabel(states[c] || 'Untouched'))}</span>
+    </div>
+  `).join('');
+
+  renderStudentShell(`
+    <div class="gap-wrap">
+      <div class="back-row"><button class="btn text small" onclick="showStudentHome()">← All subjects</button></div>
+      <h2>Your gap map</h2>
+      <p>Strong topics are set aside. We will build your lessons around the gaps below.</p>
+      ${next ? `<div class="next-focus"><strong>Next focus:</strong> ${escapeHtml(conceptTitle(next))}</div>` : ''}
+
+      <div class="score-bars">
+        <div class="score-bar known"><div class="num">${score.known}</div><div class="label">Known</div></div>
+        <div class="score-bar consolidating"><div class="num">${score.consolidating}</div><div class="label">Getting there</div></div>
+        <div class="score-bar weak"><div class="num">${score.weak}</div><div class="label">Needs work</div></div>
+        <div class="score-bar untouched"><div class="num">${score.untouched}</div><div class="label">Not started</div></div>
+      </div>
+
+      ${weak.length ? `<div class="gap-section"><div class="gap-head weak">Needs work</div>${statePills(weak, 'weak')}</div>` : ''}
+      ${untouched.length ? `<div class="gap-section"><div class="gap-head untouched">Not started</div>${statePills(untouched, 'untouched')}</div>` : ''}
+      ${consolidating.length ? `<div class="gap-section"><div class="gap-head consolidating">Getting there</div>${statePills(consolidating, 'consolidating')}</div>` : ''}
+      ${known.length ? `<div class="gap-section"><div class="gap-head known">Known</div>${statePills(known, 'known')}</div>` : ''}
+
+      <div class="diagnostic-actions">
+        ${next ? `<button class="btn accent" onclick="startChat('${escapeHtml(result.pack_id)}', '${escapeHtml(next)}')">Learn ${escapeHtml(conceptTitle(next))}</button>` : ''}
+        <button class="btn secondary" onclick="showStudentHome()">Pick another topic</button>
+      </div>
+    </div>
+  `);
 }
 
 function renderChat() {
@@ -862,6 +1085,7 @@ function renderChat() {
     </div>
   `);
   scrollMessages();
+  renderMathInMessages();
   loadPracticeQuestion();
   const input = $('chatInput');
   if (input) input.focus();
@@ -873,12 +1097,60 @@ function renderChat() {
 
 function renderMessage(message) {
   const who = message.role === 'user' ? 'You' : 'iK';
+  const raw = message.content || '';
+  // For user messages, keep plain escaped text so pasted LaTeX stays literal.
+  // For assistant, render Markdown + LaTeX.
+  const html = message.role === 'user'
+    ? escapeHtml(raw).replace(/\n/g, '<br>')
+    : formatTutorReply(raw);
   return `
     <div class="msg ${message.role === 'user' ? 'user' : 'assistant'}">
       <div class="avatar">${who}</div>
-      <div class="bubble">${escapeHtml(message.content)}${message.imageUrl ? `<div class="message-media"><img src="${escapeHtml(message.imageUrl)}" alt="Homework image" /></div>` : ''}</div>
+      <div class="bubble">${html}${message.imageUrl ? `<div class="message-media"><img src="${escapeHtml(message.imageUrl)}" alt="Homework image" /></div>` : ''}</div>
     </div>
   `;
+}
+
+function formatTutorReply(raw) {
+  if (!window.marked) return escapeHtml(raw).replace(/\n/g, '<br>');
+  // Protect LaTeX math blocks from Markdown parser by replacing them with placeholders.
+  const inlineMath = [];
+  const displayMath = [];
+  let md = raw
+    .replace(/\\\((.*?)\\\)/g, (m, tex) => {
+      inlineMath.push(tex);
+      return '\x00I' + (inlineMath.length - 1) + '\x00';
+    })
+    .replace(/\\\[(.*?)\\\]/gs, (m, tex) => {
+      displayMath.push(tex);
+      return '\x00D' + (displayMath.length - 1) + '\x00';
+    });
+  // Run Markdown on the text-only body.
+  let html = window.marked.parse(md, { breaks: true, gfm: true });
+  // Restore and render math using KaTeX directly.
+  html = html.replace(/\x00I(\d+)\x00/g, (_, i) => renderKaTeX(inlineMath[+i], false));
+  html = html.replace(/\x00D(\d+)\x00/g, (_, i) => renderKaTeX(displayMath[+i], true));
+  return html;
+}
+
+function renderKaTeX(tex, display) {
+  if (!window.katex) {
+    return '<span class="math-fallback">' + escapeHtml((display ? '\[' : '\(') + tex + (display ? '\]' : '\)')) + '</span>';
+  }
+  try {
+    return window.katex.renderToString(tex, {
+      displayMode: display,
+      throwOnError: false,
+      strict: false,
+      output: 'html',
+    });
+  } catch (e) {
+    return '<span class="math-fallback">' + escapeHtml((display ? '\[' : '\(') + tex + (display ? '\]' : '\)')) + '</span>';
+  }
+}
+
+function renderMathInMessages() {
+  // All math is already rendered inline by formatTutorReply.
 }
 
 function usePrompt(text) {
@@ -888,7 +1160,6 @@ function usePrompt(text) {
   autoGrow(input);
   input.focus();
 }
-
 async function refreshMemory() {
   if (!activeCourse || !activeCourse.pack_id) return;
   await loadPackMemory(activeCourse.pack_id);
@@ -1062,7 +1333,6 @@ async function sendChat() {
 }
 
 async function showParentHome() {
-  renderUserArea();
   $('app').innerHTML = `
     <div class="parent-wrap">
       <section class="parent-hero">
@@ -1157,90 +1427,7 @@ function toggleTheme() {
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('iknow-theme', next);
   const btn = document.getElementById('themeToggle');
-  if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
-}
-
-
-/* ---------- Diagnostic + gap map ---------- */
-async function startDiagnostic(packId) {
-  activeCourse = courses.find(c => c.pack_id === packId) || null;
-  renderStudentShell(`<div class="empty-state"><p>Loading quick-check questions…</p></div>`);
-  try {
-    const data = await api(`/api/diagnostic/${encodeURIComponent(packId)}`);
-    renderDiagnostic(packId, data);
-  } catch (e) {
-    renderStudentShell(`<div class="empty-state"><h2>Could not load diagnostic</h2><p>${escapeHtml(e.message)}</p><button class="btn secondary" onclick="showSubjectHome('${escapeHtml(activeCourse ? activeCourse.subject : '')}')">Back</button></div>`);
-  }
-}
-
-function renderDiagnostic(packId, data) {
-  const concepts = data.concepts || [];
-  const questions = data.questions || {};
-  renderStudentShell(`
-    <div class="diagnostic-wrap">
-      <div class="back-row"><button class="btn text small" onclick="showStudentHome()">← All subjects</button></div>
-      <h2>Quick check</h2>
-      <p>Answer one short question per concept so iKnow can map what to teach first.</p>
-      <form id="diagnosticForm" onsubmit="event.preventDefault(); submitDiagnostic('${escapeHtml(packId)}');">
-        ${concepts.map(c => `
-          <div class="diagnostic-item">
-            <div class="diagnostic-concept">${escapeHtml(conceptTitle(c))}</div>
-            <div class="diagnostic-q">${escapeHtml(questions[c] || 'Describe what you know about this topic.')}</div>
-            <textarea class="diagnostic-answer" data-concept="${escapeHtml(c)}" placeholder="Type your answer…" rows="3"></textarea>
-          </div>
-        `).join('')}
-        <div class="diagnostic-actions">
-          <button class="btn accent" type="submit">See my gap map</button>
-          <button class="btn secondary" type="button" onclick="showStudentHome()">Skip for now</button>
-        </div>
-      </form>
-    </div>
-  `);
-}
-
-async function submitDiagnostic(packId) {
-  const answers = {};
-  document.querySelectorAll('.diagnostic-answer').forEach(el => {
-    answers[el.dataset.concept] = el.value;
-  });
-  renderStudentShell(`<div class="empty-state"><p>Grading your answers…</p></div>`);
-  try {
-    const result = await api(`/api/diagnostic/${encodeURIComponent(packId)}`, { method:'POST', body: JSON.stringify({answers}) });
-    renderGapMap(result);
-  } catch (e) {
-    renderStudentShell(`<div class="empty-state"><h2>Could not submit diagnostic</h2><p>${escapeHtml(e.message)}</p><button class="btn secondary" onclick="startDiagnostic('${escapeHtml(packId)}')">Try again</button></div>`);
-  }
-}
-
-function renderGapMap(result) {
-  const states = result.concept_states || {};
-  const weak = result.weak_concepts || [];
-  const untouched = result.untouched_concepts || [];
-  const next = result.next_focus;
-  const known = Object.keys(states).filter(c => !weak.includes(c) && !untouched.includes(c));
-  const statePills = (list, labelClass) => list.map(c => `
-    <div class="gap-row ${labelClass}">
-      <span class="gap-name">${escapeHtml(conceptTitle(c))}</span>
-      <span class="gap-state">${escapeHtml(states[c] || 'Untouched')}</span>
-    </div>
-  `).join('');
-  renderStudentShell(`
-    <div class="gap-wrap">
-      <div class="back-row"><button class="btn text small" onclick="showStudentHome()">← All subjects</button></div>
-      <h2>Your gap map</h2>
-      <p>Weak topics become your next lessons. Strong topics are revisited later for review.</p>
-      ${next ? `<div class="next-focus"><strong>Next focus:</strong> ${escapeHtml(conceptTitle(next))}</div>` : ''}
-      <div class="gap-section">
-        <div class="gap-head weak">Weak / untouched</div>
-        ${statePills(weak, 'weak')} ${statePills(untouched, 'untouched')}
-      </div>
-      ${known.length ? `<div class="gap-section"><div class="gap-head known">Known</div>${statePills(known, 'known')}</div>` : ''}
-      <div class="gap-actions">
-        ${next ? `<button class="btn accent" onclick="startChat('${escapeHtml(result.pack_id)}', '${escapeHtml(next)}')">Learn ${escapeHtml(conceptTitle(next))}</button>` : ''}
-        <button class="btn secondary" onclick="showStudentHome()">Pick another topic</button>
-      </div>
-    </div>
-  `);
+  if (btn) btn.textContent = next === 'dark' ? 'Dark' : 'Light';
 }
 
 (async function init() {
@@ -1261,5 +1448,8 @@ function renderGapMap(result) {
   }
 })();
 </script>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
 </body>
-</html>
