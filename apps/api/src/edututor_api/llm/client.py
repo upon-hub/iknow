@@ -163,7 +163,7 @@ class AzureVisionClient:
         self,
         azure_endpoint: str,
         api_key: str,
-        deployment_name: str = "gpt-5-nano",
+        deployment_name: str = "gpt-5.4-nano",
         *,
         max_tokens: int = 1024,
     ) -> None:

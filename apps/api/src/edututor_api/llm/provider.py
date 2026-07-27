@@ -97,5 +97,5 @@ def build_vision_client() -> AzureVisionClient | None:
     return AzureVisionClient(
         azure_endpoint=azure_endpoint,
         api_key=api_key,
-        deployment_name=deployment_name or "gpt-5-nano",
+        deployment_name=deployment_name or "gpt-5.4-nano",
     )
