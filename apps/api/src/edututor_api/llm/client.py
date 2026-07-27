@@ -110,11 +110,13 @@ class OpenAIClient:
 
 
 class AzureChatClient:
-    """Azure Foundry chat client for tutoring / grading calls.
+    """Azure AI Foundry chat client for tutoring / grading calls.
 
-    Azure Foundry exposes an OpenAI-compatible chat-completions API. The caller
-    supplies the deployed model name via ``model``; when omitted, the provider layer
-    falls back to a sensible Azure deployment name.
+    Azure AI Foundry exposes an OpenAI-compatible chat-completions endpoint at
+    ``{endpoint}/openai/v1``. The standard ``openai.OpenAI`` client is used (not
+    ``AzureOpenAI``) because the Foundry endpoint is OpenAI-compatible, not Azure
+    OpenAI — ``AzureOpenAI`` constructs ``/openai/deployments/{model}/`` URLs that
+    double the path and return 404.
     """
 
     def __init__(
@@ -125,12 +127,11 @@ class AzureChatClient:
         temperature: float = 0.0,
         max_tokens: int = 1024,
     ) -> None:
-        from openai import AzureOpenAI  # lazy: keep SDK out of import graph
+        from openai import OpenAI  # lazy: keep SDK out of import graph
 
-        self._client = AzureOpenAI(
+        self._client = OpenAI(
             api_key=api_key,
             base_url=azure_endpoint.rstrip("/"),
-            api_version="preview",
         )
         self._temperature = temperature
         self._max_tokens = max_tokens
@@ -139,7 +140,7 @@ class AzureChatClient:
         resp = await asyncio.to_thread(
             self._client.chat.completions.create,
             model=model,
-            max_tokens=self._max_tokens,
+            max_completion_tokens=self._max_tokens,
             temperature=self._temperature,
             messages=[
                 {"role": "system", "content": system},
@@ -151,11 +152,11 @@ class AzureChatClient:
 
 
 class AzureVisionClient:
-    """Azure Foundry vision client for image evaluation.
+    """Azure AI Foundry vision client for image evaluation.
 
-    The OpenAI SDK import is lazy to keep provider packages out of import-time
-    business logic. Azure Foundry exposes OpenAI-compatible chat completions at the
-    configured endpoint, and ``deployment_name`` is the deployed model id.
+    The ``openai.OpenAI`` client (not ``AzureOpenAI``) is used because Azure AI
+    Foundry exposes an OpenAI-compatible endpoint — ``AzureOpenAI`` would construct
+    ``/openai/deployments/{model}/`` URLs that 404 on the Foundry endpoint.
     """
 
     def __init__(
@@ -166,12 +167,11 @@ class AzureVisionClient:
         *,
         max_tokens: int = 1024,
     ) -> None:
-        from openai import AzureOpenAI  # lazy: keep SDK out of import graph
+        from openai import OpenAI  # lazy: keep SDK out of import graph
 
-        self._client = AzureOpenAI(
+        self._client = OpenAI(
             api_key=api_key,
             base_url=azure_endpoint.rstrip("/"),
-            api_version="preview",
         )
         self._deployment_name = deployment_name
         self._max_tokens = max_tokens

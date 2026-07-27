@@ -311,7 +311,7 @@ async def parent_dashboard() -> str:
 async def health() -> dict[str, Any]:
     return {
         "status": "ok",
-        "grading": "live-claude" if _is_live else "offline-heuristic",
+        "grading": f"live-{_provider_name}" if _is_live else "offline-heuristic",
         "vision": "live-azure-foundry" if _vision_client is not None else "not-configured",
         "packs_loaded": _registry.list_ids(),
         "default_pack": DEFAULT_PACK_ID,
