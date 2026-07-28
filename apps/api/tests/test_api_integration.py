@@ -76,7 +76,7 @@ def test_health_reports_offline_grading(client: TestClient) -> None:
     assert body["grading"] == "offline-heuristic"
 
 
-def test_demo_ui_is_student_tutor_surface(client: TestClient) -> None:
+def test_ui_is_student_tutor_surface(client: TestClient) -> None:
     html = client.get("/").text
     assert "iKnow" in html
     assert "Subjects" in html
