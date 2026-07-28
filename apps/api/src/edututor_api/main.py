@@ -60,7 +60,7 @@ from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
-_VISIBLE_LEVELS = {"1", "l1", "igcse", "myp"}
+_VISIBLE_LEVELS = {"1", "l1", "igcse", "myp", "a_level", "sl", "as"}
 
 
 def _is_visible_pack(pack: Any) -> bool:
