@@ -189,6 +189,12 @@ def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
     subjects = {s["subject"] for s in body["subjects"]}
     assert "physics" in subjects
     assert "math" in subjects
+    math = next(s for s in body["subjects"] if s["subject"] == "math")
+    assert math["label"] == "Math"
+    assert math["systems"][0]["label"] == "Linear Relationships"
+    physics = next(s for s in body["subjects"] if s["subject"] == "physics")
+    assert physics["label"] == "Physics"
+    assert any(sys["label"] == "Waves" for sys in physics["systems"])
 
 
 def test_pack_concepts_endpoint_lists_concepts(client: TestClient) -> None:

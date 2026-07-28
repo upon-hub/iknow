@@ -339,10 +339,22 @@ async def list_subjects() -> dict[str, Any]:
                 "credential_schema": pack.credential_schema,
             }
         )
+
+    def _humanise(value: str) -> str:
+        return value.replace("_", " ").title()
+
     subjects = [
         {
             "subject": subject,
-            "systems": [{"system": system, "packs": packs} for system, packs in systems.items()],
+            "label": _humanise(subject),
+            "systems": [
+                {
+                    "system": system,
+                    "label": _humanise(system),
+                    "packs": packs,
+                }
+                for system, packs in systems.items()
+            ],
         }
         for subject, systems in sorted(by_subject.items())
     ]

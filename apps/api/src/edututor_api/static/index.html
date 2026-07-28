@@ -460,10 +460,19 @@ async function api(path, options = {}) {
   }
   if (!res.ok) {
     if (res.status === 401 && path !== '/auth/me') showAuth();
-    const detail = body && body.detail ? body.detail : (typeof body === 'string' ? body : res.statusText);
-    throw new Error(detail || 'Request failed');
+    const detail = extractErrorMessage(body) || res.statusText || `Request failed (HTTP ${res.status})`;
+    throw new Error(detail);
   }
   return body;
+}
+
+function extractErrorMessage(body) {
+  if (!body) return null;
+  if (typeof body === 'string') return body;
+  if (body.detail) return typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail);
+  if (body.message) return typeof body.message === 'string' ? body.message : JSON.stringify(body.message);
+  if (Array.isArray(body) && body.length && body[0].msg) return body.map(x => x.msg).join('; ');
+  try { return JSON.stringify(body); } catch { return null; }
 }
 
 function escapeHtml(value) {
@@ -658,26 +667,37 @@ async function doLogout() {
   showAuth('login');
 }
 
-async function loadSubjects() {
-  const data = await api('/api/subjects');
-  subjects = data.subjects || [];
-  courses = [];
-  for (const subject of subjects) {
-    for (const system of subject.systems || []) {
-      for (const pack of system.packs || []) {
-        courses.push({
-          ...pack,
-          subject: subject.subject,
-          subject_label: subject.label,
-          system_label: system.label,
-          cluster_label: normaliseCluster(pack.cluster)
-        });
-      }
-    }
-  }
-  return courses;
+function _subjectLabel(subject) {
+  const labels = { math: 'Mathematics', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', english: 'English' };
+  return labels[subject] || subject.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
+function safeInitial(value) {
+  return String(value || '').charAt(0).toUpperCase();
+}
+
+function loadSubjects() {
+  return api('/api/subjects').then(data => {
+    subjects = data.subjects || [];
+    courses = [];
+    for (const subject of subjects) {
+      const subjectLabel = subject.label || _subjectLabel(subject.subject);
+      for (const system of subject.systems || []) {
+        const systemLabel = system.label || _subjectLabel(system.system);
+        for (const pack of system.packs || []) {
+          courses.push({
+            ...pack,
+            subject: subject.subject,
+            subject_label: subjectLabel,
+            system_label: systemLabel,
+            cluster_label: normaliseCluster(pack.cluster)
+          });
+        }
+      }
+    }
+    return courses;
+  });
+}
 
 function saveStudentState() {
   if (!currentUser || currentUser.role !== 'student') return;
@@ -758,20 +778,22 @@ function renderStudentShell(content) {
     const subjectCourses = courses.filter(c => c.subject === subject.subject);
     return { subject, subjectCourses };
   });
-  const coursesHtml = subjectItems.map(({subject, subjectCourses}) => `
-    <div class="subject-head" data-initial="${escapeHtml(subject.label.charAt(0).toUpperCase())}" style="margin-top:10px; cursor:pointer" onclick="toggleSidebarSubject('${escapeHtml(subject.subject)}')">
-      <div class="side-title">${escapeHtml(subject.label)}</div>
+  const coursesHtml = subjectItems.map(({subject, subjectCourses}) => {
+    const subjectLabel = subject.label || _subjectLabel(subject.subject);
+    return `
+    <div class="subject-head" data-initial="${escapeHtml(safeInitial(subjectLabel))}" style="margin-top:10px; cursor:pointer" onclick="toggleSidebarSubject('${escapeHtml(subject.subject)}')">
+      <div class="side-title">${escapeHtml(subjectLabel)}</div>
     </div>
     <div class="subject-courses" id="sidebar-subject-${escapeHtml(subject.subject)}" style="display:${activeCourse && activeCourse.subject === subject.subject ? 'block' : 'none'}">
       ${subjectCourses.map(course => `
         <button class="course-btn ${activeCourse && activeCourse.pack_id === course.pack_id ? 'active' : ''}" onclick="startChat('${escapeHtml(course.pack_id)}')">
           <span class="course-name">${escapeHtml(course.cluster_label)}</span>
-          <span class="course-initial">${escapeHtml(course.cluster_label.charAt(0))}</span>
+          <span class="course-initial">${escapeHtml(safeInitial(course.cluster_label))}</span>
           <span class="course-meta">${escapeHtml(courseLabel(course))}</span>
         </button>
       `).join('')}
     </div>
-  `).join('');
+  `;}).join('');
 
   const progressHtml = activeCourse ? `
     <aside class="progress-pane">
@@ -833,12 +855,14 @@ function showStudentHome() {
       <h2>What do you want to understand today?</h2>
       <p>Pick a subject, then choose the course you are studying.</p>
       <div class="quick-grid">
-        ${subjects.map(subject => `
+        ${subjects.map(subject => {
+          const subjectLabel = subject.label || _subjectLabel(subject.subject);
+          return `
           <button class="quick-card" onclick="showSubjectHome('${escapeHtml(subject.subject)}')">
-            <strong>${escapeHtml(subject.label)}</strong>
+            <strong>${escapeHtml(subjectLabel)}</strong>
             <span>${(subject.systems || []).reduce((n, s) => n + (s.packs || []).length, 0)} courses</span>
           </button>
-        `).join('')}
+        `;}).join('')}
       </div>
     </div>
   `);
@@ -853,12 +877,12 @@ function showSubjectHome(subjectKey) {
       <div class="back-row">
         <button class="btn text small" onclick="showStudentHome()">← All subjects</button>
       </div>
-      <h2>${escapeHtml(subject.label)}</h2>
+      <h2>${escapeHtml(subject.label || _subjectLabel(subject.subject))}</h2>
       <p>Choose your qualification and topic.</p>
       <div class="system-list">
         ${systems.map(system => `
           <div class="system-block">
-            <div class="system-title">${escapeHtml(system.label)}</div>
+            <div class="system-title">${escapeHtml(system.label || _subjectLabel(system.system))}</div>
             <div class="quick-grid">
               ${(system.packs || []).map(pack => `
                 <button class="quick-card" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">
