@@ -835,14 +835,18 @@ async function loadSubjects() {
     const subjectLabel = subject.label || _subjectLabel(subject.subject);
     for (const system of subject.systems || []) {
       const systemLabel = system.label || _subjectLabel(system.system);
-      for (const pack of system.packs || []) {
-        courses.push({
-          ...pack,
-          subject: subject.subject,
-          subject_label: subjectLabel,
-          system_label: systemLabel,
-          cluster_label: normaliseCluster(pack.cluster)
-        });
+      for (const topic of system.topics || []) {
+        const topicLabel = topic.label || normaliseCluster(topic.topic);
+        for (const pack of topic.packs || []) {
+          courses.push({
+            ...pack,
+            subject: subject.subject,
+            subject_label: subjectLabel,
+            system_label: systemLabel,
+            cluster_label: topicLabel,
+            cluster: topic.topic,
+          });
+        }
       }
     }
   }
@@ -1026,7 +1030,7 @@ function showStudentHome() {
           return `
           <button class="quick-card" onclick="showSubjectHome('${escapeHtml(subject.subject)}')">
             <strong>${escapeHtml(subjectLabel)}</strong>
-            <span>${(subject.systems || []).reduce((n, s) => n + (s.packs || []).length, 0)} courses</span>
+            <span>${(subject.systems || []).reduce((n, s) => n + (s.topics || []).reduce((m, t) => m + (t.packs || []).length, 0), 0)} courses</span>
           </button>
         `;}).join('')}
       </div>
@@ -1084,7 +1088,7 @@ function showOnboarding() {
             ${subjects.map(subject => `
               <div class="subject-card" data-value="${escapeHtml(subject.subject)}" onclick="toggleSubject('${escapeHtml(subject.subject)}')">
                 <div class="subject-title">${escapeHtml(subject.label || _subjectLabel(subject.subject))}</div>
-                <div class="subject-count">${(subject.systems || []).reduce((n, s) => n + (s.packs || []).length, 0)} courses</div>
+                <div class="subject-count">${(subject.systems || []).reduce((n, s) => n + (s.topics || []).reduce((m, t) => m + (t.packs || []).length, 0), 0)} courses</div>
               </div>
             `).join('')}
           </div>
@@ -1177,10 +1181,12 @@ async function goToPackStep() {
     const matchedPacks = [];
     tree.forEach(subject => {
       (subject.systems || []).forEach(system => {
-        (system.packs || []).forEach(pack => {
-          if (onboardingState.selected_subjects.includes(subject.subject)) {
-            matchedPacks.push({ ...pack, subject: subject.subject, subject_label: subject.label });
-          }
+        (system.topics || []).forEach(topic => {
+          (topic.packs || []).forEach(pack => {
+            if (onboardingState.selected_subjects.includes(subject.subject)) {
+              matchedPacks.push({ ...pack, subject: subject.subject, subject_label: subject.label, topic_label: topic.label });
+            }
+          });
         });
       });
     });
@@ -1189,7 +1195,7 @@ async function goToPackStep() {
       <div class="pack-grid">
         ${matchedPacks.map(pack => `
           <div class="pack-card" data-value="${escapeHtml(pack.pack_id)}" onclick="togglePack('${escapeHtml(pack.pack_id)}')">
-            <div class="pack-title">${escapeHtml(pack.title || normaliseCluster(pack.cluster))}</div>
+            <div class="pack-title">${escapeHtml(pack.topic_label || pack.title || normaliseCluster(pack.cluster))}</div>
             <div class="pack-meta">${escapeHtml(pack.subject_label || _subjectLabel(pack.subject))} · ${escapeHtml(pack.level || '')}</div>
             <span class="pack-badge">${escapeHtml(pack.difficulty_band || 'Standard')}</span>
           </div>
@@ -1473,17 +1479,19 @@ function showSubjectHome(subjectKey) {
         <button class="btn text small" onclick="showStudentHome()">← All subjects</button>
       </div>
       <h2>${escapeHtml(subject.label || _subjectLabel(subject.subject))}</h2>
-      <p>Choose your qualification and topic.</p>
+      <p>Choose your qualification path and topic.</p>
       <div class="system-list">
         ${systems.map(system => `
           <div class="system-block">
             <div class="system-title">${escapeHtml(system.label || _subjectLabel(system.system))}</div>
             <div class="quick-grid">
-              ${(system.packs || []).map(pack => `
-                <button class="quick-card" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">
-                  <strong>${escapeHtml(normaliseCluster(pack.cluster))}</strong>
-                  <span>${escapeHtml(pack.level ? (pack.level + '') : '')}</span>
-                </button>
+              ${(system.topics || []).map(topic => `
+                ${(topic.packs || []).map(pack => `
+                  <button class="quick-card" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">
+                    <strong>${escapeHtml(topic.label || normaliseCluster(topic.topic))}</strong>
+                    <span>${escapeHtml(pack.level ? (pack.level + '') : '')}</span>
+                  </button>
+                `).join('')}
               `).join('')}
             </div>
           </div>

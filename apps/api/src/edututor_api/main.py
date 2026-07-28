@@ -406,12 +406,15 @@ async def list_packs() -> dict[str, Any]:
 
 @app.get("/api/subjects")
 async def list_subjects() -> dict[str, Any]:
-    """Hierarchical subject -> system -> pack tree for the student chooser."""
-    by_subject: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    """Hierarchical subject -> curriculum path -> topic cluster -> pack tree."""
+    by_subject: dict[str, Any] = {}
     for pack in _registry.all():
         if not _is_visible_pack(pack):
             continue
-        by_subject.setdefault(pack.subject, {}).setdefault(pack.cluster, []).append(
+        curriculum = _pack_curriculum(pack) or pack.credential_schema
+        by_subject.setdefault(pack.subject, {}).setdefault(curriculum, {}).setdefault(
+            pack.cluster, []
+        ).append(
             {
                 "pack_id": pack.pack_id,
                 "title": pack.title or pack.pack_id,
@@ -423,17 +426,29 @@ async def list_subjects() -> dict[str, Any]:
     def _humanise(value: str) -> str:
         return value.replace("_", " ").title()
 
+    def _path_label(curriculum: str) -> str:
+        return {"ncea": "NCEA", "cambridge": "Cambridge", "ib": "IB"}.get(
+            curriculum, _humanise(curriculum)
+        )
+
     subjects = [
         {
             "subject": subject,
             "label": _humanise(subject),
             "systems": [
                 {
-                    "system": system,
-                    "label": _humanise(system),
-                    "packs": packs,
+                    "system": curriculum,
+                    "label": _path_label(curriculum),
+                    "topics": [
+                        {
+                            "topic": topic,
+                            "label": _humanise(topic),
+                            "packs": packs,
+                        }
+                        for topic, packs in sorted(topics.items())
+                    ],
                 }
-                for system, packs in systems.items()
+                for curriculum, topics in sorted(systems.items())
             ],
         }
         for subject, systems in sorted(by_subject.items())
@@ -442,9 +457,12 @@ async def list_subjects() -> dict[str, Any]:
 
 
 def _build_subject_tree(packs: list[Any]) -> list[dict[str, Any]]:
-    by_subject: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    by_subject: dict[str, Any] = {}
     for pack in packs:
-        by_subject.setdefault(pack.subject, {}).setdefault(pack.cluster, []).append(
+        curriculum = _pack_curriculum(pack) or pack.credential_schema
+        by_subject.setdefault(pack.subject, {}).setdefault(curriculum, {}).setdefault(
+            pack.cluster, []
+        ).append(
             {
                 "pack_id": pack.pack_id,
                 "title": pack.title or pack.pack_id,
@@ -457,17 +475,29 @@ def _build_subject_tree(packs: list[Any]) -> list[dict[str, Any]]:
     def _humanise(value: str) -> str:
         return value.replace("_", " ").title()
 
+    def _path_label(curriculum: str) -> str:
+        return {"ncea": "NCEA", "cambridge": "Cambridge", "ib": "IB"}.get(
+            curriculum, _humanise(curriculum)
+        )
+
     return [
         {
             "subject": subject,
             "label": _humanise(subject),
             "systems": [
                 {
-                    "system": system,
-                    "label": _humanise(system),
-                    "packs": packs,
+                    "system": curriculum,
+                    "label": _path_label(curriculum),
+                    "topics": [
+                        {
+                            "topic": topic,
+                            "label": _humanise(topic),
+                            "packs": packs,
+                        }
+                        for topic, packs in sorted(topics.items())
+                    ],
                 }
-                for system, packs in systems.items()
+                for curriculum, topics in sorted(systems.items())
             ],
         }
         for subject, systems in sorted(by_subject.items())
