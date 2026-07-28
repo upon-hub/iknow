@@ -107,10 +107,11 @@
     color:var(--muted);
     font-size:11px;
     font-weight:800;
-    display:grid;
+    display:none;
     place-items:center;
     margin-bottom:4px;
   }
+  .app-shell.sidebar-hidden .subject-head .subject-initial { display:grid; }
   .app-shell.sidebar-hidden .course-btn {
     width:48px;
     min-height:48px;
@@ -131,7 +132,7 @@
     place-items:center;
     width:32px;
     height:32px;
-    border-radius:10px;
+    border-radius:50%;
     background:var(--surface);
     border:1px solid var(--line);
     color:var(--ink);
@@ -190,7 +191,7 @@
   .sidebar-toggle:hover { background:var(--bg); }
   .sidebar-inner { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; min-height:0; }
   .sidebar-footer { padding:10px 12px; border-top:1px solid var(--line); display:flex; align-items:center; gap:8px; }
-  .sidebar-footer .profile-card { flex:1; min-width:0; }
+  .sidebar-footer .profile-wrap { flex:1; min-width:0; }
   .sidebar-footer .controls { display:flex; align-items:center; gap:6px; }
   .theme-toggle, .collapse-toggle {
     width:28px; height:28px; border-radius:8px;
@@ -199,15 +200,17 @@
     transition: background .12s ease, border-color .12s ease;
   }
   .theme-toggle:hover, .collapse-toggle:hover { background:var(--bg); border-color:var(--line-strong); }
-  .profile-card { display:flex; align-items:center; gap:10px; cursor:pointer; padding:8px; border-radius:12px; transition: background .12s ease; }
+  .profile-wrap { position:relative; flex:1; min-width:0; display:flex; flex-direction:column; }
+  .app-shell.sidebar-hidden .sidebar-footer .profile-wrap { flex:0 0 auto; width:auto; }
+  .profile-card { display:flex; align-items:center; gap:10px; cursor:pointer; padding:8px; border-radius:12px; transition: background .12s ease; width:100%; }
   .profile-card:hover { background:var(--surface); }
-  .profile-card.open { background:var(--surface); }
+  .profile-wrap.open .profile-card { background:var(--surface); }
   .profile-avatar { width:32px; height:32px; border-radius:10px; background:var(--accent); color:var(--accent-ink); font-weight:800; display:grid; place-items:center; flex:0 0 auto; font-size:13px; }
   .profile-text { flex:1; min-width:0; }
   .profile-name { font-weight:760; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .profile-role { font-size:11px; color:var(--muted); text-transform:capitalize; }
-  .profile-menu { display:none; padding-top:8px; }
-  .profile-card.open + .profile-menu { display:block; }
+  .profile-menu { display:none; position:absolute; bottom:calc(100% + 8px); left:0; width:100%; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px; box-shadow:var(--shadow); z-index:20; }
+  .profile-wrap.open .profile-menu { display:block; }
   .profile-menu button { width:100%; text-align:left; background:transparent; border:0; color:var(--ink); padding:8px; font-size:13px; cursor:pointer; border-radius:8px; transition: background .12s ease, color .12s ease; }
   .profile-menu button:hover { background:var(--surface-soft); color:var(--accent); }
   .progress-pane { background:var(--surface); border-left:1px solid var(--line); padding:20px; overflow-y:auto; height:100%; }
@@ -421,7 +424,7 @@
     letter-spacing:0.04em; color:var(--accent); background:var(--accent-dim); padding:3px 7px; border-radius:999px;
   }
   .setup-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
-  .settings-wrap { max-width:640px; margin:0 auto; padding:34px 24px; }
+  .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; }
   .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:18px; }
   .settings-group h3 { margin:0 0 16px; font-size:16px; }
   .settings-row { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
@@ -894,9 +897,42 @@ function toggleSidebar() {
 }
 
 function toggleProfileMenu() {
-  const card = $('profileCard');
-  if (card) card.classList.toggle('open');
+  const wrap = $('profileWrap');
+  const menu = $('profileMenu');
+  if (!wrap || !menu) return;
+  const isOpen = wrap.classList.toggle('open');
+  if (isOpen) {
+    const shell = document.querySelector('.app-shell');
+    const hidden = shell && shell.classList.contains('sidebar-hidden');
+    if (hidden) {
+      const rect = wrap.getBoundingClientRect();
+      menu.style.position = 'fixed';
+      menu.style.left = (rect.right + 8) + 'px';
+      menu.style.top = rect.top + 'px';
+      menu.style.width = '160px';
+      menu.style.bottom = 'auto';
+    } else {
+      menu.style.position = '';
+      menu.style.left = '';
+      menu.style.top = '';
+      menu.style.width = '';
+      menu.style.bottom = '';
+    }
+    menu.style.display = 'block';
+  } else {
+    menu.style.display = 'none';
+  }
 }
+
+document.addEventListener('click', (e) => {
+  const wrap = $('profileWrap');
+  const menu = $('profileMenu');
+  if (!wrap || !menu || !wrap.classList.contains('open')) return;
+  if (!wrap.contains(e.target)) {
+    wrap.classList.remove('open');
+    menu.style.display = 'none';
+  }
+});
 
 function toggleSidebarSubject(subject) {
   const el = $(`sidebar-subject-${subject}`);
@@ -977,16 +1013,18 @@ function renderStudentShell(content) {
   ` : '';
 
   const profileHtml = `
-    <div class="profile-card" id="profileCard" onclick="toggleProfileMenu()">
-      <div class="profile-avatar">${escapeHtml((currentUser.name || 'S').slice(0,1).toUpperCase())}</div>
-      <div class="profile-text">
-        <div class="profile-name">${escapeHtml(currentUser.name || '')}</div>
-        <div class="profile-role">${escapeHtml(currentUser.role || '')}</div>
+    <div class="profile-wrap" id="profileWrap">
+      <div class="profile-card" id="profileCard" onclick="toggleProfileMenu()">
+        <div class="profile-avatar">${escapeHtml((currentUser.name || 'S').slice(0,1).toUpperCase())}</div>
+        <div class="profile-text">
+          <div class="profile-name">${escapeHtml(currentUser.name || '')}</div>
+          <div class="profile-role">${escapeHtml(currentUser.role || '')}</div>
+        </div>
       </div>
-    </div>
-    <div class="profile-menu" id="profileMenu">
-      <button onclick="showSettings(); event.stopPropagation();">Settings</button>
-      <button onclick="doLogout(); event.stopPropagation();">Sign out</button>
+      <div class="profile-menu" id="profileMenu">
+        <button onclick="showSettings(); event.stopPropagation();">Settings</button>
+        <button onclick="doLogout(); event.stopPropagation();">Sign out</button>
+      </div>
     </div>
   `;
 
@@ -2053,7 +2091,7 @@ function toggleTheme() {
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('iknow-theme', next);
   const btn = document.getElementById('themeToggle');
-  if (btn) btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+  if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
 }
 
 (async function init() {

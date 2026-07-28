@@ -201,7 +201,10 @@ def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
     assert any(topic["label"] == "Linear Relationships" for topic in ncea["topics"])
     physics = next(s for s in body["subjects"] if s["subject"] == "physics")
     assert physics["label"] == "Physics"
-    assert any(sys["label"] == "NCEA" and any(t["label"] == "Waves" for t in sys["topics"]) for sys in physics["systems"])
+    assert any(
+        sys["label"] == "NCEA" and any(t["label"] == "Waves" for t in sys["topics"])
+        for sys in physics["systems"]
+    )
 
 
 def test_pack_concepts_endpoint_lists_concepts(client: TestClient) -> None:
