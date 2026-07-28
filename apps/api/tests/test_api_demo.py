@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -34,9 +35,9 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
         yield c
 
 
-def _register_student(client: TestClient, email: str = "student@example.com") -> dict:
+def _register_student(client: TestClient, email: str = "student@example.com") -> dict[str, Any]:
     """Register a student and return the user body (cookie auto-set on client)."""
-    return client.post(
+    body: dict[str, Any] = client.post(
         "/auth/register",
         json={
             "email": email,
@@ -45,11 +46,12 @@ def _register_student(client: TestClient, email: str = "student@example.com") ->
             "role": "student",
         },
     ).json()
+    return body
 
 
-def _register_parent(client: TestClient, email: str = "parent@example.com") -> dict:
+def _register_parent(client: TestClient, email: str = "parent@example.com") -> dict[str, Any]:
     """Register a parent and return the user body (cookie auto-set on client)."""
-    return client.post(
+    body: dict[str, Any] = client.post(
         "/auth/register",
         json={
             "email": email,
@@ -58,12 +60,14 @@ def _register_parent(client: TestClient, email: str = "parent@example.com") -> d
             "role": "parent",
         },
     ).json()
+    return body
 
 
-def _login(client: TestClient, email: str) -> dict:
-    return client.post(
+def _login(client: TestClient, email: str) -> dict[str, Any]:
+    body: dict[str, Any] = client.post(
         "/auth/login", json={"email": email, "password": "password123"}
     ).json()
+    return body
 
 
 def test_health_reports_offline_grading(client: TestClient) -> None:

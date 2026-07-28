@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from enum import StrEnum
+from typing import Any
 from uuid import uuid4
 
 from pydantic import BaseModel, EmailStr, Field
@@ -21,6 +22,34 @@ class Role(StrEnum):
     STUDENT = "student"
 
 
+class Curriculum(StrEnum):
+    """Senior-secondary curriculum paths available to students."""
+
+    NCEA = "ncea"
+    CAMBRIDGE = "cambridge"
+    IB = "ib"
+
+
+class YearLevel(StrEnum):
+    """Secondary year levels supported by the platform."""
+
+    Y09 = "year_9"
+    Y10 = "year_10"
+    Y11 = "year_11"
+    Y12 = "year_12"
+    Y13 = "year_13"
+
+
+def _valid_year_for_curriculum(curriculum: str, year_level: str) -> bool:
+    """Enforce curriculum-specific start years."""
+
+    if curriculum == "ncea":
+        return year_level in {"year_11", "year_12", "year_13"}
+    if curriculum == "ib":
+        return year_level in {"year_12", "year_13"}
+    return True
+
+
 class UserCreate(BaseModel):
     """POST /auth/register body."""
 
@@ -28,6 +57,8 @@ class UserCreate(BaseModel):
     password: str = Field(min_length=8, max_length=128)
     name: str = Field(min_length=1, max_length=120)
     role: Role = Role.STUDENT
+    curriculum: Curriculum = Curriculum.NCEA
+    year_level: YearLevel = YearLevel.Y11
 
 
 class UserLogin(BaseModel):
@@ -44,7 +75,28 @@ class UserResponse(BaseModel):
     email: EmailStr
     role: Role
     name: str
+    curriculum: str | None = None
+    year_level: str | None = None
     created_at: datetime
+
+
+class StudentProfileSetup(BaseModel):
+    """Body for the student profile-setup endpoint."""
+
+    curriculum: Curriculum | None = None
+    year_level: YearLevel | None = None
+    selected_subjects: list[str] = Field(default_factory=list, max_length=20)
+    selected_pack_ids: list[str] = Field(default_factory=list, max_length=20)
+
+
+class StudentProfileResponse(BaseModel):
+    """Read-model of the student's chosen path and courses."""
+
+    curriculum: str | None
+    year_level: str | None
+    selected_subjects: list[str]
+    selected_pack_ids: list[str]
+    suggested_packs: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class ChildProfileCreate(BaseModel):

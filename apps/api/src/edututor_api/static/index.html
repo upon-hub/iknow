@@ -7,54 +7,60 @@
 <style>
   :root {
     color-scheme: light;
-    --bg:#f7f7f4;
+    --bg:#f6f6f3;
     --surface:#ffffff;
-    --surface-soft:#f1f0ea;
-    --ink:#202123;
-    --muted:#6b6f76;
-    --line:#dfddd4;
-    --line-strong:#c9c6bb;
+    --surface-soft:#f4f3ef;
+    --ink:#1b1c1e;
+    --muted:#5f6369;
+    --line:#e6e4dd;
+    --line-strong:#d3d1c8;
     --accent:#0f766e;
+    --accent-light:rgba(15,118,110,.12);
+    --accent-dim:rgba(15,118,110,.08);
     --accent-ink:#ffffff;
-    --danger:#b42318;
-    --radius:18px;
-    --shadow:0 18px 55px rgba(31, 35, 40, .08);
+    --danger:#c41c1c;
+    --radius:16px;
+    --shadow:0 20px 60px rgba(31,35,40,.08);
   }
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg:#18191b;
-    --surface:#202226;
-    --surface-soft:#2a2d32;
-    --ink:#f4f4f2;
+    --bg:#0d0d0e;
+    --surface:#161618;
+    --surface-soft:#1f1f22;
+    --ink:#f3f3f2;
     --muted:#9ba0a7;
-    --line:#363a41;
-    --line-strong:#4a4f57;
-    --accent:#2bbfa8;
-    --accent-ink:#0d1514;
+    --line:#2a2a2e;
+    --line-strong:#3e3e44;
+    --accent:#34d4ba;
+    --accent-light:rgba(52,212,186,.18);
+    --accent-dim:rgba(52,212,186,.12);
+    --accent-ink:#081211;
     --danger:#ff7b72;
-    --shadow:0 18px 55px rgba(0, 0, 0, .25);
+    --shadow:0 24px 70px rgba(0,0,0,.35);
   }
   * { box-sizing:border-box; }
+  html { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
   html, body { min-height:100%; height:100%; }
   body {
     margin:0;
-    font:15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font:14.5px/1.55 "Inter", "SF Pro Display", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background:var(--bg);
     color:var(--ink);
+    letter-spacing:-0.01em;
   }
   button, input, textarea, select { font:inherit; }
   button { cursor:pointer; }
   .hidden { display:none !important; }
 
   .subject-head {
-    padding: 10px 8px 4px;
+    padding: 12px 8px 6px;
     cursor: pointer;
     user-select: none;
   }
   .side-title {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--muted);
   }
@@ -64,70 +70,81 @@
     background: transparent;
     border: 1px solid transparent;
     border-radius: 12px;
-    padding: 8px 10px;
+    padding: 9px 10px;
     color: var(--ink);
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
+    transition: background .12s ease, border-color .12s ease, transform .12s ease;
   }
-  .course-btn:hover { background: var(--surface); border-color: var(--line); }
-  .course-btn.active { background: var(--surface); border-color: var(--accent); }
+  .course-btn:hover { background: var(--surface); border-color: var(--line); transform: translateX(2px); }
+  .course-btn.active { background: var(--accent-light); border-color: var(--accent); }
   .course-name { font-size: 13px; font-weight: 650; }
   .course-meta { font-size: 11px; color: var(--muted); }
   .course-initial { display: none; }
+  .subject-code, .course-code { font-size:8px; font-weight:700; color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; max-width:42px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:none; }
 
   /* Collapsed sidebar: keep parent/child hierarchy readable */
   .app-shell.sidebar-hidden .subject-head {
-    padding: 8px 0 4px;
-    width: 100%;
-    display: grid;
-    place-items: center;
-    border-top: 1px solid var(--line);
-    cursor: default;
+    padding:10px 0 8px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    border-top:1px solid var(--line);
+    cursor:default;
+    min-height:56px;
   }
   .app-shell.sidebar-hidden .subject-head:first-of-type { border-top: 0; }
-  .app-shell.sidebar-hidden .subject-head .side-title { display: none; }
-  .app-shell.sidebar-hidden .subject-head::before {
-    content: attr(data-initial);
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
+  .app-shell.sidebar-hidden .subject-head .side-title { display:none; }
+  .app-shell.sidebar-hidden .subject-head .subject-code { display:block; }
+  .subject-initial {
+    width:28px;
+    height:28px;
+    border-radius:8px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:11px;
+    font-weight:800;
+    display:grid;
+    place-items:center;
+    margin-bottom:4px;
   }
   .app-shell.sidebar-hidden .course-btn {
-    width: 44px;
-    min-height: 44px;
-    padding: 6px 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    margin: 0 auto;
-    overflow: hidden;
+    width:48px;
+    min-height:48px;
+    padding:6px 4px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    margin:0 auto;
+    overflow:hidden;
+    border-radius:14px;
   }
-  .app-shell.sidebar-hidden .course-btn .course-name { display: none; }
-  .app-shell.sidebar-hidden .course-btn .course-meta { display: none; }
+  .app-shell.sidebar-hidden .course-btn .course-name { display:none; }
+  .app-shell.sidebar-hidden .course-btn .course-meta { display:none; }
   .app-shell.sidebar-hidden .course-btn .course-initial {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: 12px;
-    font-weight: 800;
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:32px;
+    border-radius:10px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-size:13px;
+    font-weight:800;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
   }
+  .app-shell.sidebar-hidden .course-btn .course-code { display:block; }
+  .app-shell.sidebar-hidden .course-btn.active { background:var(--accent-light); border-color:var(--accent); }
+  .app-shell.sidebar-hidden .course-btn.active .course-initial { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
 
   .app-shell { display:grid; grid-template-columns: 270px minmax(0,1fr) 260px; height:100%; overflow:hidden; transition:grid-template-columns .22s ease; }
-  .app-shell.sidebar-hidden { grid-template-columns: 64px minmax(0,1fr) 260px; }
+  .app-shell.sidebar-hidden { grid-template-columns: 72px minmax(0,1fr) 260px; }
   .app-shell.sidebar-hidden .sidebar { display:flex; flex-direction:column; overflow:hidden; }
   .app-shell.sidebar-hidden .sidebar-top { padding:12px 0; border-bottom:1px solid var(--line); }
   .app-shell.sidebar-hidden .sidebar-inner { flex:1; overflow:hidden; padding:8px 4px; display:flex; flex-direction:column; gap:6px; align-items:center; }
@@ -141,7 +158,7 @@
   .app-shell.sidebar-hidden .sidebar-footer .collapse-toggle { width:36px; height:36px; font-size:18px; padding:0; display:grid; place-items:center; }
 
   .app-shell.no-progress { grid-template-columns: 270px minmax(0,1fr); height:100%; }
-  .app-shell.no-progress.sidebar-hidden { grid-template-columns: 64px minmax(0,1fr); }
+  .app-shell.no-progress.sidebar-hidden { grid-template-columns: 72px minmax(0,1fr); }
   .sidebar {
     border-right:1px solid var(--line);
     background:var(--surface-soft);
@@ -175,28 +192,23 @@
   .sidebar-footer { padding:10px 12px; border-top:1px solid var(--line); display:flex; align-items:center; gap:8px; }
   .sidebar-footer .profile-card { flex:1; min-width:0; }
   .sidebar-footer .controls { display:flex; align-items:center; gap:6px; }
-  .theme-toggle {
-    width:28px; height:28px; border-radius:8px;
-    border:1px solid var(--line); background:var(--surface); color:var(--ink);
-    display:grid; place-items:center; font-size:12px; font-weight:700; cursor:pointer;
-  }
-  .theme-toggle:hover { background:var(--bg); }
-  .collapse-toggle {
+  .theme-toggle, .collapse-toggle {
     width:28px; height:28px; border-radius:8px;
     border:1px solid var(--line); background:var(--surface); color:var(--ink);
     display:grid; place-items:center; font-size:14px; cursor:pointer;
+    transition: background .12s ease, border-color .12s ease;
   }
-  .collapse-toggle:hover { background:var(--bg); }
-  .profile-card { display:flex; align-items:center; gap:10px; cursor:pointer; padding:8px; border-radius:12px; }
+  .theme-toggle:hover, .collapse-toggle:hover { background:var(--bg); border-color:var(--line-strong); }
+  .profile-card { display:flex; align-items:center; gap:10px; cursor:pointer; padding:8px; border-radius:12px; transition: background .12s ease; }
   .profile-card:hover { background:var(--surface); }
   .profile-card.open { background:var(--surface); }
-  .profile-avatar { width:32px; height:32px; border-radius:10px; background:var(--accent); color:var(--accent-ink); font-weight:800; display:grid; place-items:center; flex:0 0 auto; }
+  .profile-avatar { width:32px; height:32px; border-radius:10px; background:var(--accent); color:var(--accent-ink); font-weight:800; display:grid; place-items:center; flex:0 0 auto; font-size:13px; }
   .profile-text { flex:1; min-width:0; }
   .profile-name { font-weight:760; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .profile-role { font-size:11px; color:var(--muted); text-transform:capitalize; }
   .profile-menu { display:none; padding-top:8px; }
   .profile-card.open + .profile-menu { display:block; }
-  .profile-menu button { width:100%; text-align:left; background:transparent; border:0; color:var(--ink); padding:8px; font-size:13px; cursor:pointer; border-radius:8px; }
+  .profile-menu button { width:100%; text-align:left; background:transparent; border:0; color:var(--ink); padding:8px; font-size:13px; cursor:pointer; border-radius:8px; transition: background .12s ease, color .12s ease; }
   .profile-menu button:hover { background:var(--surface-soft); color:var(--accent); }
   .progress-pane { background:var(--surface); border-left:1px solid var(--line); padding:20px; overflow-y:auto; height:100%; }
   .app-shell.sidebar-hidden .sidebar-top .brand-title { display:none; }
@@ -211,13 +223,23 @@
     font-weight:650;
     background:var(--ink);
     color:white;
+    cursor:pointer;
+    transition: transform .08s ease, filter .12s ease, background .12s ease, border-color .12s ease;
   }
+  .btn:active { transform:scale(.98); }
   .btn:hover { filter:brightness(.96); }
   .btn:disabled { opacity:.45; cursor:not-allowed; }
   .btn.secondary { background:var(--surface); color:var(--ink); border-color:var(--line); }
+  .btn.secondary:hover { background:var(--surface-soft); border-color:var(--line-strong); }
   .btn.text { background:transparent; color:var(--muted); border-color:transparent; padding:8px 10px; }
+  .btn.text:hover { color:var(--ink); background:var(--surface-soft); }
   .btn.accent { background:var(--accent); color:var(--accent-ink); }
+  .btn.accent:hover { filter:brightness(1.05); }
   .btn.small { padding:6px 10px; border-radius:10px; font-size:13px; }
+  .btn.danger { background:var(--danger); color:white; }
+  .btn.danger:hover { filter:brightness(1.05); }
+  .btn.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent-light); }
+  .btn.ghost:hover { background:var(--accent-light); }
 
   #app { min-height:100vh; height:100%; margin:0; }
   .auth-shell {
@@ -237,25 +259,29 @@
     overflow:hidden;
     box-shadow:var(--shadow);
   }
-  .auth-hero { padding:42px; background:var(--surface); border-right:1px solid var(--line); }
-  .eyebrow { font-size:12px; color:var(--accent); font-weight:750; text-transform:uppercase; letter-spacing:.08em; margin-bottom:16px; }
-  .auth-hero h1 { margin:0; font-size:42px; line-height:1.05; letter-spacing:-.045em; max-width:560px; }
-  .auth-hero p { margin:18px 0 0; color:var(--muted); font-size:16px; max-width:540px; }
+  .auth-hero { padding:42px; background:var(--surface-soft); border-right:1px solid var(--line); }
+  .eyebrow { font-size:11px; color:var(--accent); font-weight:750; text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px; }
+  .auth-hero h1 { margin:0; font-size:40px; line-height:1.08; letter-spacing:-.04em; max-width:560px; font-weight:760; }
+  .auth-hero p { margin:18px 0 0; color:var(--muted); font-size:16px; max-width:540px; line-height:1.55; }
   .principles { display:grid; gap:10px; margin-top:28px; }
   .principle { display:flex; gap:10px; align-items:flex-start; color:var(--ink); font-size:14px; }
   .tick { width:22px; height:22px; flex:0 0 auto; border-radius:50%; background:var(--accent-dim); color:var(--accent); display:grid; place-items:center; font-weight:800; }
   .auth-form { padding:34px; }
   .tabs { display:flex; background:var(--surface-soft); border-radius:14px; padding:4px; margin-bottom:18px; }
-  .tab { flex:1; border:0; background:transparent; border-radius:11px; padding:9px; color:var(--muted); font-weight:680; }
+  .tab { flex:1; border:0; background:transparent; border-radius:11px; padding:9px; color:var(--muted); font-weight:680; cursor:pointer; transition: background .12s ease, color .12s ease, box-shadow .12s ease; }
   .tab.active { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
   .field { margin:12px 0; }
   .field label { display:block; font-size:12px; color:var(--muted); margin:0 0 6px; font-weight:700; }
   .field input, .field select, .field textarea {
     width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink);
     border-radius:13px; padding:11px 12px; outline:none;
+    transition: border-color .15s ease, box-shadow .15s ease;
   }
-  .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(15,118,110,.12); }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+  .field input::placeholder, .field textarea::placeholder { color:var(--muted); opacity:.7; }
+  .field select { appearance:none; background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%236b6f76' d='M6 8L1 3h10z'/%3e%3c/svg%3e"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
   .error { min-height:20px; color:var(--danger); font-size:13px; margin:6px 0 10px; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
 
 
 
@@ -278,12 +304,11 @@
   .quick-card span { color:var(--muted); font-size:13px; }
 
   .chat { height:100%; display:flex; flex-direction:column; overflow:hidden; }
-  .chat-head { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; }
-  .chat-head-main { flex:1; min-width:0; }
-  .chat-title { font-weight:760; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .chat-sub { color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chat-head { padding:16px 22px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; }
+  .chat-title { font-weight:760; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:17px; }
+  .chat-sub { color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
   .messages { flex:1 1 auto; overflow-y:auto; min-height:0; padding:28px max(24px, calc((100% - 780px)/2)); display:flex; flex-direction:column; gap:18px; }
-  .msg { display:flex; gap:12px; align-items:flex-start; }
+  .msg { display:flex; gap:12px; align-items:flex-start; max-width:860px; margin:0 auto; width:100%; }
   .avatar { width:30px; height:30px; border-radius:9px; flex:0 0 auto; display:grid; place-items:center; font-weight:800; font-size:13px; background:var(--surface-soft); color:var(--muted); }
   .msg.user { flex-direction:row-reverse; }
   .msg.user .avatar { background:var(--ink); color:white; }
@@ -292,8 +317,9 @@
   .message-media { margin-top:10px; }
   .message-media img { display:block; max-width:320px; width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 8px 24px rgba(31,35,40,.08); }
   .composer-wrap { flex:0 0 auto; padding:16px max(18px, calc((100% - 820px)/2)) 20px; border-top:1px solid var(--line); background:var(--bg); }
-  .composer-tools { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
-  .composer { display:flex; gap:10px; align-items:flex-end; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:10px; box-shadow:0 8px 30px rgba(31,35,40,.06); }
+  .composer { display:flex; gap:10px; align-items:flex-end; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:10px; box-shadow:0 8px 30px rgba(31,35,40,.06); transition: border-color .15s ease, box-shadow .15s ease; }
+  .composer:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+
   .composer textarea { flex:1; border:0; outline:0; resize:none; min-height:44px; max-height:150px; padding:10px 8px; background:transparent; }
   .composer-hint { margin-top:8px; font-size:12px; color:var(--muted); }
   .composer-actions { display:flex; align-items:flex-end; gap:8px; }
@@ -323,7 +349,7 @@
   .child-top { display:flex; align-items:center; gap:10px; }
   .child-name { font-weight:760; }
   .child-email { color:var(--muted); font-size:13px; }
-  .summary-lines { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:7px; color:var(--muted); }
+  .summary-lines { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:7px; color:#3f444b; }
   .summary-lines li { display:flex; gap:8px; align-items:flex-start; }
   .summary-dot { width:7px; height:7px; border-radius:99px; background:var(--accent); margin-top:8px; flex:0 0 auto; }
 
@@ -332,24 +358,83 @@
   .progress-title { font-weight:760; font-size:17px; }
   .progress-sub { color:var(--muted); font-size:13px; margin-top:2px; }
   .memory-block { margin-bottom:18px; }
-  .next-up { background:var(--surface-soft); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
+  .next-up { background:#f1f5ff; border:1px solid #d1daff; border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
   .review-queue { margin-top:10px; }
   .rq-title { font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
   .rq-item { font-size:13px; padding:6px 0; border-bottom:1px solid var(--line); }
   .concept-list { display:grid; gap:8px; }
-  .concept-pill { display:flex; justify-content:space-between; align-items:center; width:100%; text-align:left; border:1px solid var(--line); border-radius:12px; padding:9px 11px; background:var(--surface); cursor:pointer; }
-  .concept-pill:hover { border-color:var(--accent); }
-  .concept-pill.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-light); }
+  .concept-pill { display:flex; justify-content:space-between; align-items:center; width:100%; text-align:left; border:1px solid var(--line); border-radius:12px; padding:9px 11px; background:var(--surface); cursor:pointer; transition: border-color .12s ease, background .12s ease; }
+  .concept-pill:hover { border-color:var(--accent); background:var(--surface-soft); }
+  .concept-pill.active { border-color:var(--accent); background:var(--accent-light); }
   .concept-name { font-size:13px; font-weight:620; }
-  .concept-state { font-size:11px; padding:2px 7px; border-radius:99px; }
-  .state-owned { background: rgba(15,118,110,0.16); color: var(--accent); }
-  .state-consolidating { background: rgba(180,132,0,0.16); color: #b48a00; }
-  .state-risk { background: rgba(180,35,24,0.16); color: var(--danger); }
-  .state-untouched { background: var(--surface-soft); color: var(--muted); }
-  [data-theme="dark"] .state-consolidating { color: #e6b422; }
-  [data-theme="dark"] .state-risk { color: #ff7b72; }
+  .concept-state { font-size:11px; padding:3px 8px; border-radius:999px; font-weight:650; }
+  .state-owned { background:#d4f4d4; color:#1a5c1a; }
+  .state-consolidating { background:#fff4d4; color:#6b4c00; }
+  .state-risk { background:#ffe0e0; color:#7a1f1f; }
+  .state-untouched { background:#f2f4f7; color:#555; }
+  [data-theme="dark"] .state-owned { background:#1a3d24; color:#7ee08a; }
+  [data-theme="dark"] .state-consolidating { background:#3d3214; color:#f0c94c; }
+  [data-theme="dark"] .state-risk { background:#3d1515; color:#ff9a9a; }
+  [data-theme="dark"] .state-untouched { background:#2a2a2e; color:#a0a0a0; }
 
-  /* Diagnostic + gap map */
+  /* Profile chooser + settings */
+  .setup-wrap { max-width:720px; margin:0 auto; padding:34px 24px; }
+  .setup-head { margin-bottom:24px; }
+  .setup-head h2 { margin:0; font-size:28px; letter-spacing:-.035em; }
+  .setup-head p { color:var(--muted); margin:8px 0 0; font-size:15px; }
+  .setup-step { display:none; }
+  .setup-step.active { display:block; }
+  .setup-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:16px; }
+  .setup-card h3 { margin:0 0 14px; font-size:16px; }
+  .setup-card p { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .option-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
+  .option-card {
+    border:1px solid var(--line); border-radius:14px; padding:14px; cursor:pointer;
+    background:var(--surface); transition: border-color .12s ease, background .12s ease, transform .08s ease;
+    text-align:center;
+  }
+  .option-card:hover { border-color:var(--line-strong); background:var(--surface-soft); }
+  .option-card.selected { border-color:var(--accent); background:var(--accent-light); }
+  .option-card .option-title { font-weight:720; font-size:14px; margin-bottom:4px; }
+  .option-card .option-sub { font-size:12px; color:var(--muted); }
+  .subject-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+  .subject-card {
+    border:1px solid var(--line); border-radius:14px; padding:14px; cursor:pointer;
+    background:var(--surface); transition: border-color .12s ease, background .12s ease;
+  }
+  .subject-card:hover { border-color:var(--line-strong); background:var(--surface-soft); }
+  .subject-card.selected { border-color:var(--accent); background:var(--accent-light); }
+  .subject-card .subject-title { font-weight:720; font-size:15px; margin-bottom:4px; }
+  .subject-card .subject-count { font-size:12px; color:var(--muted); }
+  .pack-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; }
+  .pack-card {
+    border:1px solid var(--line); border-radius:14px; padding:14px; cursor:pointer;
+    background:var(--surface); transition: border-color .12s ease, background .12s ease;
+    text-align:left;
+  }
+  .pack-card:hover { border-color:var(--line-strong); background:var(--surface-soft); }
+  .pack-card.selected { border-color:var(--accent); background:var(--accent-light); }
+  .pack-card .pack-title { font-weight:700; font-size:14px; margin-bottom:4px; }
+  .pack-card .pack-meta { font-size:12px; color:var(--muted); }
+  .pack-card .pack-badge {
+    display:inline-block; margin-top:8px; font-size:10px; font-weight:750; text-transform:uppercase;
+    letter-spacing:0.04em; color:var(--accent); background:var(--accent-dim); padding:3px 7px; border-radius:999px;
+  }
+  .setup-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+  .settings-wrap { max-width:640px; margin:0 auto; padding:34px 24px; }
+  .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:18px; }
+  .settings-group h3 { margin:0 0 16px; font-size:16px; }
+  .settings-row { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+  .settings-row:last-child { margin-bottom:0; }
+  .settings-row label { font-size:12px; color:var(--muted); font-weight:700; }
+  .settings-row input, .settings-row select {
+    border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--bg); color:var(--ink);
+    outline:none; transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .settings-row input:focus, .settings-row select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+  .settings-row .value { font-size:14px; padding:10px 0; }
+  .danger-zone { border-color:var(--danger); }
+  .danger-zone h3 { color:var(--danger); }
   .diagnostic-wrap, .gap-wrap { max-width: 720px; margin: 0 auto; padding: 24px; }
   .diagnostic-banner { background: var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:18px; }
   .diagnostic-banner strong { display:block; margin-bottom:4px; }
@@ -359,13 +444,13 @@
   .diagnostic-desc { color: var(--muted); font-size:12px; margin-bottom:10px; }
   .diagnostic-q { color: var(--ink); margin-bottom: 10px; line-height:1.5; }
   .diagnostic-answer { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; color: var(--ink); resize: vertical; min-height:80px; }
+
   .diagnostic-actions { display: flex; gap: 10px; margin-top: 18px; }
   .gap-section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; }
   .gap-head { font-weight: 700; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; }
   .gap-head.weak { background: rgba(180,35,24,0.10); color: var(--danger); }
   .gap-head.untouched { background: rgba(107,111,118,0.12); color: var(--muted); }
-  .gap-head.consolidating { background: rgba(180,132,0,0.12); color: #b48a00; }
-  [data-theme="dark"] .gap-head.consolidating { color: #e6b422; }
+  .gap-head.consolidating { background: rgba(180,132,0,0.12); color: #8a6500; }
   .gap-head.known { background: rgba(15,118,110,0.10); color: var(--accent); }
   .gap-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--line); }
   .gap-row:last-child { border-bottom:0; }
@@ -382,11 +467,10 @@
   .score-bar.untouched .num { color: var(--muted); }
 
   
-  .head-actions { display:flex; gap:8px; }
-  .practice-bar { margin:0 0 10px; }
-  .practice-card { background:var(--surface-soft); border:1px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .next-up { background:var(--accent-light); border:1px solid var(--accent-light); border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
+  .practice-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
   .practice-label { font-weight:700; font-size:14px; color:var(--accent); }
-  .practice-q { font-size:13px; color:var(--ink); flex:1; min-width:180px; }
+  .practice-q { font-size:13px; color:var(--muted); flex:1; min-width:180px; }
 
   @media (max-width: 820px) {
     .auth-card { grid-template-columns:1fr; }
@@ -402,6 +486,15 @@
     .app-shell { height:auto; }
     .quick-grid { grid-template-columns:1fr; }
     .status-pill { display:none; }
+  }
+  @media (max-width: 480px) {
+    .auth-shell { padding:16px; }
+    .auth-form { padding:22px; }
+    .messages { padding:14px; }
+    .composer-wrap { padding:12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
   }
 
   /* KaTeX math rendering in chat bubbles */
@@ -544,11 +637,15 @@ function courseLabel(course) {
   return [course.system_label, course.level ? `Level ${course.level}` : '', course.cluster_label].filter(Boolean).join(' · ');
 }
 
-function _subjectLabel(subject) { return _SUBJECT_LABELS[subject] || subject.replace(/_/g, " ").title(); }
+function _subjectLabel(subject) {
+  const labels = { math: 'Mathematics', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', english: 'English' };
+  return labels[subject] || subject.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
 
 function normaliseCluster(cluster) {
   return String(cluster || '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
+
 async function checkHealth() {
   try {
     healthInfo = await api('/api/health');
@@ -616,10 +713,31 @@ function showAuth(mode = authMode) {
           </div>
           <div class="field ${isLogin ? 'hidden' : ''}">
             <label>Account type</label>
-            <select id="authRole">
+            <select id="authRole" onchange="onAuthRoleChange()">
               <option value="student">Student — learn with the tutor</option>
               <option value="parent">Parent — see linked-child summaries</option>
             </select>
+          </div>
+          <div id="studentProfileFields" class="${isLogin ? 'hidden' : ''}">
+            <div class="field">
+              <label>Curriculum path</label>
+              <select id="authCurriculum">
+                <option value="ncea">NCEA</option>
+                <option value="cambridge">Cambridge</option>
+                <option value="ib">IB</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Year level</label>
+              <select id="authYearLevel">
+                <option value="year_9">Year 9</option>
+                <option value="year_10">Year 10</option>
+                <option value="year_11">Year 11</option>
+                <option value="year_12">Year 12</option>
+                <option value="year_13">Year 13</option>
+              </select>
+              <div class="hint" id="yearHint">NCEA starts at Year 11. Cambridge IGCSE fits Years 10–11.</div>
+            </div>
           </div>
           <button class="btn accent" style="width:100%" onclick="handleAuthSubmit()">${isLogin ? 'Sign in' : 'Create account'}</button>
           <button class="btn text" style="width:100%;margin-top:8px" onclick="showAuth('${isLogin ? 'register' : 'login'}')">
@@ -641,7 +759,12 @@ async function handleAuthSubmit() {
       const name = $('authName').value.trim();
       const role = $('authRole').value;
       if (!name || !email || password.length < 8) throw new Error('Enter a name, valid email, and password of at least 8 characters.');
-      await api('/auth/register', { method:'POST', body:JSON.stringify({ name, email, password, role }) });
+      const payload = { name, email, password, role };
+      if (role === 'student') {
+        payload.curriculum = $('authCurriculum').value;
+        payload.year_level = $('authYearLevel').value;
+      }
+      await api('/auth/register', { method:'POST', body:JSON.stringify(payload) });
     } else {
       if (!email || !password) throw new Error('Enter your email and password.');
       await api('/auth/login', { method:'POST', body:JSON.stringify({ email, password }) });
@@ -650,6 +773,13 @@ async function handleAuthSubmit() {
   } catch (e) {
     err.textContent = e.message;
   }
+}
+
+function onAuthRoleChange() {
+  const role = $('authRole').value;
+  const block = $('studentProfileFields');
+  if (!block) return;
+  block.classList.toggle('hidden', role !== 'student');
 }
 
 async function doLogout() {
@@ -676,30 +806,47 @@ function _subjectLabel(subject) {
 }
 
 function safeInitial(value) {
-  return String(value || '').charAt(0).toUpperCase();
+  const s = String(value || '').trim();
+  return s ? s.charAt(0).toUpperCase() : '?';
 }
 
-function loadSubjects() {
-  return api('/api/subjects').then(data => {
+function shortCode(value) {
+  const s = String(value || '').trim();
+  if (!s) return '';
+  // For cluster names like "igcse_mathematics_core" produce "IGCSE".
+  const parts = s.split(/[_\s]+/).filter(Boolean);
+  const first = parts[0] || s;
+  if (first.length <= 5) return first.toUpperCase();
+  // Use acronym of consonants for longer names (e.g. "Mechanics" -> "MCH").
+  const consonants = s.replace(/[^a-zA-Z]/g, '').replace(/[aeiouAEIOU]/g, '').slice(0, 3).toUpperCase();
+  return consonants || first.slice(0, 3).toUpperCase();
+}
+
+async function loadSubjects() {
+  try {
+    const data = await api('/api/subjects/me');
     subjects = data.subjects || [];
-    courses = [];
-    for (const subject of subjects) {
-      const subjectLabel = subject.label || _subjectLabel(subject.subject);
-      for (const system of subject.systems || []) {
-        const systemLabel = system.label || _subjectLabel(system.system);
-        for (const pack of system.packs || []) {
-          courses.push({
-            ...pack,
-            subject: subject.subject,
-            subject_label: subjectLabel,
-            system_label: systemLabel,
-            cluster_label: normaliseCluster(pack.cluster)
-          });
-        }
+  } catch {
+    const data = await api('/api/subjects');
+    subjects = data.subjects || [];
+  }
+  courses = [];
+  for (const subject of subjects) {
+    const subjectLabel = subject.label || _subjectLabel(subject.subject);
+    for (const system of subject.systems || []) {
+      const systemLabel = system.label || _subjectLabel(system.system);
+      for (const pack of system.packs || []) {
+        courses.push({
+          ...pack,
+          subject: subject.subject,
+          subject_label: subjectLabel,
+          system_label: systemLabel,
+          cluster_label: normaliseCluster(pack.cluster)
+        });
       }
     }
-    return courses;
-  });
+  }
+  return courses;
 }
 
 function saveStudentState() {
@@ -731,11 +878,15 @@ function clearStudentState() {
 function toggleSidebar() {
   const shell = document.querySelector('.app-shell');
   if (!shell) return;
+  const wasHidden = shell.classList.contains('sidebar-hidden');
   shell.classList.toggle('sidebar-hidden');
-  const hidden = shell.classList.contains('sidebar-hidden');
+  const hidden = !wasHidden;
   localStorage.setItem('iknow-sidebar-hidden', hidden ? 'true' : 'false');
   const toggle = shell.querySelector('.collapse-toggle');
   if (toggle) toggle.textContent = hidden ? '→' : '←';
+  // Re-render sidebar so initial/code badges update
+  const active = activeCourse;
+  renderSidebar(active);
 }
 
 function toggleProfileMenu() {
@@ -774,29 +925,39 @@ async function bootAuthed() {
   showStudentHome();
 }
 
-function renderStudentShell(content) {
-  const hasProgress = !!activeCourse;
-  const sidebarHidden = localStorage.getItem('iknow-sidebar-hidden') === 'true';
+function renderSidebar(activeCourseForHighlight) {
   const subjectItems = subjects.map(subject => {
     const subjectCourses = courses.filter(c => c.subject === subject.subject);
     return { subject, subjectCourses };
   });
+  const active = activeCourseForHighlight || activeCourse;
+  const sidebarHidden = localStorage.getItem('iknow-sidebar-hidden') === 'true';
   const coursesHtml = subjectItems.map(({subject, subjectCourses}) => {
     const subjectLabel = subject.label || _subjectLabel(subject.subject);
     return `
     <div class="subject-head" data-initial="${escapeHtml(safeInitial(subjectLabel))}" style="margin-top:10px; cursor:pointer" onclick="toggleSidebarSubject('${escapeHtml(subject.subject)}')">
+      <div class="subject-initial">${escapeHtml(safeInitial(subjectLabel))}</div>
       <div class="side-title">${escapeHtml(subjectLabel)}</div>
+      <div class="subject-code">${escapeHtml(shortCode(subject.subject))}</div>
     </div>
-    <div class="subject-courses" id="sidebar-subject-${escapeHtml(subject.subject)}" style="display:block">
+    <div class="subject-courses" id="sidebar-subject-${escapeHtml(subject.subject)}" style="display:${active && active.subject === subject.subject ? 'block' : 'none'}">
       ${subjectCourses.map(course => `
-        <button class="course-btn ${activeCourse && activeCourse.pack_id === course.pack_id ? 'active' : ''}" onclick="startChat('${escapeHtml(course.pack_id)}')">
+        <button class="course-btn ${active && active.pack_id === course.pack_id ? 'active' : ''}" onclick="startChat('${escapeHtml(course.pack_id)}')">
           <span class="course-name">${escapeHtml(course.cluster_label)}</span>
           <span class="course-initial">${escapeHtml(safeInitial(course.cluster_label))}</span>
+          <span class="course-code">${escapeHtml(shortCode(course.cluster))}</span>
           <span class="course-meta">${escapeHtml(courseLabel(course))}</span>
         </button>
       `).join('')}
     </div>
   `;}).join('');
+  const list = document.querySelector('.course-list');
+  if (list) list.innerHTML = coursesHtml;
+}
+
+function renderStudentShell(content) {
+  const hasProgress = !!activeCourse;
+  const sidebarHidden = localStorage.getItem('iknow-sidebar-hidden') === 'true';
 
   const progressHtml = activeCourse ? `
     <aside class="progress-pane">
@@ -820,6 +981,7 @@ function renderStudentShell(content) {
       </div>
     </div>
     <div class="profile-menu" id="profileMenu">
+      <button onclick="showSettings(); event.stopPropagation();">Settings</button>
       <button onclick="doLogout(); event.stopPropagation();">Sign out</button>
     </div>
   `;
@@ -835,7 +997,7 @@ function renderStudentShell(content) {
           </div>
         </div>
         <div class="sidebar-inner">
-          <div class="course-list">${coursesHtml}</div>
+          <div class="course-list"></div>
         </div>
         <div class="sidebar-footer">
           ${profileHtml}
@@ -850,6 +1012,7 @@ function renderStudentShell(content) {
       ${progressHtml}
     </div>
   `;
+  renderSidebar(activeCourse);
 }
 
 function showStudentHome() {
@@ -867,8 +1030,437 @@ function showStudentHome() {
           </button>
         `;}).join('')}
       </div>
+      <div style="margin-top:28px">
+        <button class="btn secondary" onclick="showOnboarding()">⚙️ Set up my profile &amp; courses</button>
+      </div>
     </div>
   `);
+}
+
+function showOnboarding() {
+  renderStudentShell(`
+    <div class="setup-wrap" id="onboarding">
+      <div class="setup-head">
+        <div class="back-row">
+          <button class="btn text small" onclick="showStudentHome()">← Back</button>
+        </div>
+        <h2>Set up your profile</h2>
+        <p>Pick your curriculum path, year level, and courses so iKnow can show the right topics.</p>
+      </div>
+      <div class="setup-step active" id="step-curriculum">
+        <div class="setup-card">
+          <h3>Which curriculum path are you on?</h3>
+          <p>This sets the qualification iKnow uses for grading and examples.</p>
+          <div class="option-grid" id="curriculumOptions">
+            ${[['ncea','NCEA','New Zealand'],['cambridge','Cambridge','CIE / CAIE'],['ib','IB','International Baccalaureate']].map(([value,title,sub]) => `
+              <div class="option-card" data-value="${value}" onclick="selectCurriculum('${value}')">
+                <div class="option-title">${escapeHtml(title)}</div>
+                <div class="option-sub">${escapeHtml(sub)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="setup-card">
+          <h3>What year level?</h3>
+          <div class="option-grid" id="yearOptions">
+            ${[['year_9','Year 9','Foundation / MYP'],['year_10','Year 10','IGCSE prep'],['year_11','Year 11','NCEA L1 / IGCSE'],['year_12','Year 12','NCEA L2 / AS / SL'],['year_13','Year 13','NCEA L3 / A2 / HL']].map(([value,title,sub]) => `
+              <div class="option-card" data-value="${value}" onclick="selectYearLevel('${value}')">
+                <div class="option-title">${escapeHtml(title)}</div>
+                <div class="option-sub">${escapeHtml(sub)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="setup-actions">
+          <button class="btn secondary" onclick="showStudentHome()">Skip</button>
+          <button class="btn accent" id="toSubjectsBtn" onclick="goToSubjectStep()">Continue</button>
+        </div>
+      </div>
+      <div class="setup-step" id="step-subjects">
+        <div class="setup-card">
+          <h3>Choose your subjects</h3>
+          <p>Select the subjects you want to study. We’ll pick the matching courses next.</p>
+          <div class="subject-grid" id="subjectOptions">
+            ${subjects.map(subject => `
+              <div class="subject-card" data-value="${escapeHtml(subject.subject)}" onclick="toggleSubject('${escapeHtml(subject.subject)}')">
+                <div class="subject-title">${escapeHtml(subject.label || _subjectLabel(subject.subject))}</div>
+                <div class="subject-count">${(subject.systems || []).reduce((n, s) => n + (s.packs || []).length, 0)} courses</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="setup-actions">
+          <button class="btn secondary" onclick="showStep('curriculum')">Back</button>
+          <button class="btn accent" id="toPacksBtn" onclick="goToPackStep()">Continue</button>
+        </div>
+      </div>
+      <div class="setup-step" id="step-packs">
+        <div class="setup-card">
+          <h3>Pick your courses</h3>
+          <p>These match your curriculum and year band. Add or remove anything later in Settings.</p>
+          <div id="packOptions"></div>
+        </div>
+        <div class="setup-actions">
+          <button class="btn secondary" onclick="showStep('subjects')">Back</button>
+          <button class="btn accent" id="saveProfileBtn" onclick="saveOnboarding()">Save profile &amp; start assessment</button>
+        </div>
+      </div>
+    </div>
+  `);
+  initOnboardingState();
+}
+
+let onboardingState = { curriculum:'ncea', year_level:'year_11', selected_subjects:[], selected_packs:[], subjects:[] };
+
+function initOnboardingState() {
+  onboardingState.subjects = subjects || [];
+  if (currentUser.curriculum) onboardingState.curriculum = currentUser.curriculum;
+  if (currentUser.year_level) onboardingState.year_level = currentUser.year_level;
+  updateCurriculumUI();
+  updateYearUI();
+}
+
+function selectCurriculum(value) {
+  onboardingState.curriculum = value;
+  updateCurriculumUI();
+}
+
+function updateCurriculumUI() {
+  document.querySelectorAll('#curriculumOptions .option-card').forEach(el => {
+    el.classList.toggle('selected', el.dataset.value === onboardingState.curriculum);
+  });
+}
+
+function selectYearLevel(value) {
+  onboardingState.year_level = value;
+  updateYearUI();
+}
+
+function updateYearUI() {
+  document.querySelectorAll('#yearOptions .option-card').forEach(el => {
+    el.classList.toggle('selected', el.dataset.value === onboardingState.year_level);
+  });
+}
+
+function goToSubjectStep() {
+  showStep('subjects');
+}
+
+function showStep(name) {
+  document.querySelectorAll('.setup-step').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(`step-${name}`);
+  if (target) target.classList.add('active');
+}
+
+function toggleSubject(subject) {
+  const set = new Set(onboardingState.selected_subjects);
+  if (set.has(subject)) set.delete(subject); else set.add(subject);
+  onboardingState.selected_subjects = Array.from(set);
+  document.querySelectorAll('#subjectOptions .subject-card').forEach(el => {
+    el.classList.toggle('selected', set.has(el.dataset.value));
+  });
+}
+
+async function goToPackStep() {
+  if (!onboardingState.selected_subjects.length) {
+    alert('Choose at least one subject.');
+    return;
+  }
+  showStep('packs');
+  const holder = $('packOptions');
+  if (!holder) return;
+  holder.innerHTML = '<p>Loading matching courses…</p>';
+  try {
+    const data = await api(`/api/subjects/me?curriculum=${onboardingState.curriculum}&year=${onboardingState.year_level}`);
+    // Prefer /api/subjects/me filtered by current profile, fallback to full catalogue.
+    const tree = data.subjects || subjects || [];
+    const matchedPacks = [];
+    tree.forEach(subject => {
+      (subject.systems || []).forEach(system => {
+        (system.packs || []).forEach(pack => {
+          if (onboardingState.selected_subjects.includes(subject.subject)) {
+            matchedPacks.push({ ...pack, subject: subject.subject, subject_label: subject.label });
+          }
+        });
+      });
+    });
+    onboardingState.packChoices = matchedPacks;
+    holder.innerHTML = matchedPacks.length ? `
+      <div class="pack-grid">
+        ${matchedPacks.map(pack => `
+          <div class="pack-card" data-value="${escapeHtml(pack.pack_id)}" onclick="togglePack('${escapeHtml(pack.pack_id)}')">
+            <div class="pack-title">${escapeHtml(pack.title || normaliseCluster(pack.cluster))}</div>
+            <div class="pack-meta">${escapeHtml(pack.subject_label || _subjectLabel(pack.subject))} · ${escapeHtml(pack.level || '')}</div>
+            <span class="pack-badge">${escapeHtml(pack.difficulty_band || 'Standard')}</span>
+          </div>
+        `).join('')}
+      </div>
+    ` : '<p style="color:var(--muted)">No courses matched your choices yet. Save the profile and more packs will appear as they are added.</p>';
+    updatePackUI();
+  } catch (e) {
+    holder.innerHTML = `<p style="color:var(--danger)">${escapeHtml(e.message)}</p>`;
+  }
+}
+
+function togglePack(packId) {
+  const set = new Set(onboardingState.selected_packs);
+  if (set.has(packId)) set.delete(packId); else set.add(packId);
+  onboardingState.selected_packs = Array.from(set);
+  updatePackUI();
+}
+
+function updatePackUI() {
+  const set = new Set(onboardingState.selected_packs);
+  document.querySelectorAll('#packOptions .pack-card').forEach(el => {
+    el.classList.toggle('selected', set.has(el.dataset.value));
+  });
+}
+
+async function saveOnboarding() {
+  const btn = $('saveProfileBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+  try {
+    const res = await api('/api/onboarding/profile', {
+      method:'POST',
+      body: JSON.stringify({
+        curriculum: onboardingState.curriculum,
+        year_level: onboardingState.year_level,
+        selected_subjects: onboardingState.selected_subjects,
+        selected_pack_ids: onboardingState.selected_packs,
+      }),
+    });
+    // Refresh user claim to reflect new curriculum/year.
+    currentUser = await api('/auth/me');
+    await loadSubjects();
+    if (res.diagnostic_queue && res.diagnostic_queue.length) {
+      startOnboardingDiagnostics(res.diagnostic_queue);
+    } else {
+      showStudentHome();
+    }
+  } catch (e) {
+    alert('Could not save profile: ' + e.message);
+    if (btn) { btn.disabled = false; btn.textContent = 'Save profile & start assessment'; }
+  }
+}
+
+function startOnboardingDiagnostics(queue) {
+  window.__diagnosticQueue = queue;
+  window.__diagnosticIndex = 0;
+  nextOnboardingDiagnostic();
+}
+
+function nextOnboardingDiagnostic() {
+  const queue = window.__diagnosticQueue || [];
+  const idx = window.__diagnosticIndex || 0;
+  if (idx >= queue.length) {
+    showStudentHome();
+    return;
+  }
+  const item = queue[idx];
+  activeCourse = courses.find(c => c.pack_id === item.pack_id) || {
+    pack_id: item.pack_id,
+    subject_label: item.subject,
+    cluster_label: normaliseCluster(item.title),
+    system_label: '',
+    level: '',
+    concepts: item.first_concept ? [item.first_concept] : [],
+  };
+  renderStudentShell(`
+    <div class="diagnostic-wrap">
+      <div class="back-row">
+        <button class="btn text small" onclick="showStudentHome()">Skip all checks</button>
+      </div>
+      <h2>Baseline check: ${escapeHtml(item.title)}</h2>
+      <p>Question ${idx + 1} of ${queue.length} · ${escapeHtml(item.difficulty_band)}</p>
+      <div class="diagnostic-banner">
+        <strong>This is not an exam</strong>
+        <p>Answer with your current understanding. Wrong answers are useful — they tell me exactly what to teach you first.</p>
+      </div>
+      <div class="diagnostic-item">
+        <div class="diagnostic-q">${escapeHtml(item.sample_question || 'Apply this concept.')}</div>
+        <textarea class="diagnostic-answer" id="onboardingAnswer" rows="4" placeholder="Type your answer based on what you know…"></textarea>
+      </div>
+      <div class="diagnostic-actions">
+        <button class="btn accent" onclick="submitOnboardingDiagnostic('${escapeHtml(item.pack_id)}')">${idx < queue.length - 1 ? 'Next check →' : 'See my gap map'}</button>
+      </div>
+    </div>
+  `);
+}
+
+async function submitOnboardingDiagnostic(packId) {
+  const answer = $('onboardingAnswer').value.trim();
+  if (!answer) return;
+  const idx = window.__diagnosticIndex || 0;
+  const queue = window.__diagnosticQueue || [];
+  const item = queue[idx];
+  const answers = item && item.first_concept ? { [item.first_concept]: answer } : {};
+  renderStudentShell(`<div class="empty-state"><p>Grading your answer…</p></div>`);
+  try {
+    const result = await api(`/api/diagnostic/${encodeURIComponent(packId)}`, { method:'POST', body: JSON.stringify({answers}) });
+    window.__diagnosticIndex = idx + 1;
+    if (window.__diagnosticIndex >= queue.length) {
+      renderGapMap(result);
+    } else {
+      nextOnboardingDiagnostic();
+    }
+  } catch (e) {
+    renderStudentShell(`<div class="empty-state"><h2>Could not submit check</h2><p>${escapeHtml(e.message)}</p><button class="btn secondary" onclick="nextOnboardingDiagnostic()">Continue</button></div>`);
+  }
+}
+
+async function showSettings() {
+  let profile = {};
+  try { profile = await api('/auth/profile'); } catch {}
+  const passwordResetHtml = `
+    <div class="settings-group">
+      <h3>Password</h3>
+      <div class="settings-row">
+        <label>Current password</label>
+        <input type="password" id="currentPassword" placeholder="••••••••" />
+      </div>
+      <div class="settings-row">
+        <label>New password (at least 8 characters)</label>
+        <input type="password" id="newPassword" placeholder="New password" />
+      </div>
+      <div class="settings-row">
+        <label>Confirm new password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm new password" />
+      </div>
+      <div id="passwordError" class="error"></div>
+      <button class="btn accent" onclick="changePassword()">Update password</button>
+    </div>
+  `;
+  const profileHtml = `
+    <div class="settings-group">
+      <h3>Profile</h3>
+      <div class="settings-row">
+        <label>Name</label>
+        <input type="text" id="settingsName" value="${escapeHtml(currentUser.name || '')}" />
+      </div>
+      <div class="settings-row">
+        <label>Email</label>
+        <div class="value">${escapeHtml(currentUser.email || '')}</div>
+      </div>
+      <div class="settings-row">
+        <label>Curriculum path</label>
+        <select id="settingsCurriculum">
+          ${[['ncea','NCEA'],['cambridge','Cambridge'],['ib','IB']].map(([value,label]) => `
+            <option value="${value}" ${profile.curriculum === value ? 'selected' : ''}>${escapeHtml(label)}</option>
+          `).join('')}
+        </select>
+      </div>
+      <div class="settings-row">
+        <label>Year level</label>
+        <select id="settingsYear">
+          ${[['year_9','Year 9'],['year_10','Year 10'],['year_11','Year 11'],['year_12','Year 12'],['year_13','Year 13']].map(([value,label]) => `
+            <option value="${value}" ${profile.year_level === value ? 'selected' : ''}>${escapeHtml(label)}</option>
+          `).join('')}
+        </select>
+      </div>
+      <div id="profileError" class="error"></div>
+      <button class="btn accent" onclick="saveSettingsProfile()">Save profile</button>
+    </div>
+  `;
+  let coursesHtml = '<p style="color:var(--muted)">No courses selected.</p>';
+  if (profile.selected_pack_ids && profile.selected_pack_ids.length) {
+    coursesHtml = `<div class="concept-list" style="margin-top:10px">
+      ${profile.selected_pack_ids.map(pid => {
+        const c = courses.find(x => x.pack_id === pid);
+        return `<div class="concept-pill" style="cursor:default">
+          <span class="concept-name">${escapeHtml(c ? c.cluster_label : pid)}</span>
+          <button class="btn text small" onclick="removePackFromProfile('${escapeHtml(pid)}')">Remove</button>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+  renderStudentShell(`
+    <div class="settings-wrap">
+      <div class="back-row">
+        <button class="btn text small" onclick="${activeCourse ? 'renderChat()' : 'showStudentHome()'}">← Back</button>
+      </div>
+      <h2>Settings</h2>
+      ${profileHtml}
+      <div class="settings-group">
+        <h3>My courses</h3>
+        ${coursesHtml}
+        <button class="btn ghost" style="margin-top:12px" onclick="showOnboarding()">Edit courses / add more</button>
+      </div>
+      ${passwordResetHtml}
+      <div class="settings-group danger-zone">
+        <h3>Account</h3>
+        <button class="btn danger" onclick="doLogout()">Sign out</button>
+      </div>
+    </div>
+  `);
+}
+
+async function saveSettingsProfile() {
+  const name = $('settingsName').value.trim();
+  const curriculum = $('settingsCurriculum').value;
+  const yearLevel = $('settingsYear').value;
+  const err = $('profileError');
+  err.textContent = '';
+  try {
+    await api('/auth/profile', {
+      method:'PATCH',
+      body: JSON.stringify({
+        curriculum,
+        year_level: yearLevel,
+        selected_subjects: currentUser.role === 'student' ? (onboardingState.selected_subjects || []) : [],
+        selected_pack_ids: currentUser.selected_pack_ids || [],
+      }),
+    });
+    if (name && name !== currentUser.name) {
+      // Name endpoint does not exist; ignore for now.
+    }
+    currentUser = await api('/auth/me');
+    await loadSubjects();
+    showSettings();
+  } catch (e) {
+    err.textContent = e.message;
+  }
+}
+
+async function removePackFromProfile(packId) {
+  try {
+    const profile = await api('/auth/profile');
+    const packs = (profile.selected_pack_ids || []).filter(id => id !== packId);
+    await api('/auth/profile', {
+      method:'PATCH',
+      body: JSON.stringify({
+        curriculum: profile.curriculum,
+        year_level: profile.year_level,
+        selected_subjects: profile.selected_subjects || [],
+        selected_pack_ids: packs,
+      }),
+    });
+    currentUser = await api('/auth/me');
+    await loadSubjects();
+    showSettings();
+  } catch (e) {
+    alert('Could not remove course: ' + e.message);
+  }
+}
+
+async function changePassword() {
+  const current = $('currentPassword').value;
+  const newPass = $('newPassword').value;
+  const confirm = $('confirmPassword').value;
+  const err = $('passwordError');
+  err.textContent = '';
+  if (newPass.length < 8) { err.textContent = 'Password must be at least 8 characters.'; return; }
+  if (newPass !== confirm) { err.textContent = 'New passwords do not match.'; return; }
+  try {
+    await api('/auth/reset-password', { method:'POST', body: JSON.stringify({ current_password: current, new_password: newPass }) });
+    $('currentPassword').value = '';
+    $('newPassword').value = '';
+    $('confirmPassword').value = '';
+    err.textContent = 'Password updated.';
+    err.style.color = 'var(--accent)';
+  } catch (e) {
+    err.textContent = e.message;
+    err.style.color = '';
+  }
 }
 
 function showSubjectHome(subjectKey) {
@@ -1090,7 +1682,6 @@ function renderChat() {
       <div class="messages" id="messages">
         ${chatMessages.map(renderMessage).join('')}
       </div>
-      
       <div class="composer-wrap">
         <div class="practice-bar" id="practiceBar"></div>
         <div class="helper-row">
@@ -1454,7 +2045,7 @@ function toggleTheme() {
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('iknow-theme', next);
   const btn = document.getElementById('themeToggle');
-  if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
+  if (btn) btn.textContent = next === 'dark' ? 'Dark' : 'Light';
 }
 
 (async function init() {

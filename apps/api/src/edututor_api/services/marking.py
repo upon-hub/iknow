@@ -131,10 +131,14 @@ async def assign_grade_band(
         f'Return JSON: {{"band": {codes_quoted}, "reasoning": str, '
         '"confidence": number between 0 and 1}.'
     )
-    raw = await llm.complete_json(system=_grade_system(schema_name, band_def), prompt=prompt, model=model)
+    raw = await llm.complete_json(
+        system=_grade_system(schema_name, band_def),
+        prompt=prompt,
+        model=model,
+    )
     return MarkingResult(
         band=band_def.from_str(str(raw["band"])),
-        reasoning=str(raw.get("reasoning", "")),
+        reasoning=raw.get("reasoning", ""),
         confidence=float(raw.get("confidence", 0.0)),
     )
 

@@ -13,6 +13,9 @@ from edututor_api.auth.models import (
     PasswordResetRequest,
     PasswordResetResponse,
     ProfilesResponse,
+    Role,
+    StudentProfileResponse,
+    StudentProfileSetup,
     UserCreate,
     UserLogin,
     UserResponse,
@@ -23,10 +26,12 @@ from edututor_api.auth.service import (
     create_child_profile,
     create_session_token,
     get_profiles_bundle,
+    get_student_profile,
     list_child_profiles_for_user,
     register_user,
     request_password_reset,
     update_child_profile,
+    update_student_profile,
 )
 from edututor_api.config import settings
 
@@ -92,6 +97,28 @@ async def me(user: UserResponse = Depends(current_user)) -> UserResponse:  # noq
 @router.get("/profiles", response_model=ProfilesResponse)
 async def profiles(user: UserResponse = Depends(current_user)) -> ProfilesResponse:  # noqa: B008
     return await get_profiles_bundle(user)
+
+
+@router.get("/profile", response_model=StudentProfileResponse)
+async def read_student_profile(
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> StudentProfileResponse:
+    if user.role != Role.STUDENT:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="students only")
+    return StudentProfileResponse(**await get_student_profile(user))
+
+
+@router.patch("/profile", response_model=StudentProfileResponse)
+async def edit_student_profile(
+    body: StudentProfileSetup,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> StudentProfileResponse:
+    if user.role != Role.STUDENT:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="students only")
+    try:
+        return StudentProfileResponse(**await update_student_profile(user, body))
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
 
 @router.post("/children", response_model=ChildProfileResponse, status_code=status.HTTP_201_CREATED)

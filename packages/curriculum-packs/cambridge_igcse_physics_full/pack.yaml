@@ -14,10 +14,10 @@ license: educational_use
 last_updated: 2026-07-19
 
 band_descriptors:
-  N: "Not Achieved: does not meet the Achieved criteria. Significant errors or missing reasoning."
-  A: "Achieved: demonstrates understanding by correctly applying a concept in a straightforward context."
-  M: "Merit: demonstrates in-depth understanding by explaining and linking ideas in a multi-step context."
-  E: "Excellence: demonstrates comprehensive understanding by justifying, evaluating, or applying concepts in unfamiliar or integrated contexts."
+  N: Not Achieved: does not meet the Achieved criteria. Significant errors or missing reasoning.
+  A: Achieved: demonstrates understanding by correctly applying a concept in a straightforward context.
+  M: Merit: demonstrates in-depth understanding by explaining and linking ideas in a multi-step context.
+  E: Excellence: demonstrates comprehensive understanding by justifying, evaluating, or applying concepts in unfamiliar or integrated contexts.
 
 criteria:
   - id: kinematics

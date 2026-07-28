@@ -16,9 +16,9 @@ Endpoints:
   POST /api/session           -> start a session (accepts pack_id), returns first question
   POST /api/session/{id}/turn -> submit an answer, get the grade + next question
   GET  /api/subjects          -> subject -> system -> pack tree
+  GET  /api/subjects/me       -> subject tree filtered by the student's profile
   GET  /api/pack/{id}/concept/{cid} -> micro-lesson for one concept
   POST /api/chat/{session_id}  -> tutor chat turn with hint ladder
-  GET  /api/chat/practice/{pid}/{cid} -> micro-lesson + practice question
   GET  /api/chat/memory/{pack_id} -> learner-state projection
   GET  /api/parent/{student}  -> parent-safe rollup (categorical states only)
   GET  /api/parent/children   -> linked children
@@ -39,7 +39,12 @@ from pydantic import BaseModel, Field
 
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
 from edututor_api.auth.dependency import current_parent, current_user
-from edututor_api.auth.models import UserResponse
+from edututor_api.auth.models import (
+    Curriculum,
+    StudentProfileSetup,
+    UserResponse,
+    YearLevel,
+)
 from edututor_api.auth.routes import router as auth_router
 from edututor_api.auth.service import (
     init_auth,
@@ -60,14 +65,73 @@ from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
-_VISIBLE_LEVELS = {"1", "l1", "igcse", "myp", "a_level", "sl", "as"}
+_VISIBLE_LEVELS = {"1", "l1", "igcse", "myp"}
+
+# Curriculum path taxonomy: each schema maps to its broad senior path.
+_CURRICULUM_PATHS: dict[str, str] = {
+    "ncea_v2024": "ncea",
+    "cambridge_v2024": "cambridge",
+    "ib_v2024": "ib",
+}
+
+# Approximate year band for a pack based on its declared level.
+_LEVEL_YEAR_MAP: dict[str, int] = {
+    "myp": 9,
+    "igcse": 10,
+    "l1": 11,
+    "1": 11,
+    "as": 12,
+    "a_level": 13,
+    "sl": 12,
+    "hl": 13,
+}
+
+
+def _pack_year_level(pack: Any) -> int:
+    level = str(pack.level).lower()
+    if level in _LEVEL_YEAR_MAP:
+        return _LEVEL_YEAR_MAP[level]
+    # Numeric levels are treated literally if plausible.
+    try:
+        n = int(level)
+        if 9 <= n <= 13:
+            return n
+    except ValueError:
+        pass
+    return 11
+
+
+def _pack_curriculum(pack: Any) -> str:
+    return _CURRICULUM_PATHS.get(pack.credential_schema, "")
 
 
 def _is_visible_pack(pack: Any) -> bool:
     return str(pack.level).lower() in _VISIBLE_LEVELS
+
+
+def _is_profile_match(pack: Any, user: UserResponse) -> bool:
+    """A pack matches a student profile if the curriculum path and approximate
+    year band align. Defaults to True for profiles that have not been set up yet.
+    """
+
+    if user.role != "student" or not user.curriculum or not user.year_level:
+        return _is_visible_pack(pack)
+    curriculum = _pack_curriculum(pack)
+    if curriculum and curriculum != user.curriculum:
+        return False
+    year_band = _pack_year_level(pack)
+    try:
+        user_year = int(user.year_level.split("_")[-1])
+    except ValueError:
+        user_year = 11
+    # Allow one year below the pack's typical band (foundation/revision) and one above (stretch).
+    return user_year - 1 <= year_band <= user_year + 1
+
+
 DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "index.html"
 _PARENT_UI = Path(__file__).parent / "static" / "parent-dashboard.html"
+
 VISION_SYSTEM_PROMPT = (
     "You are iKnow, an education-focused vision evaluator. Analyze student work "
     "from images clearly and constructively. Identify visible reasoning, mistakes, "
@@ -168,6 +232,21 @@ class PracticeResponse(BaseModel):
 
 class DiagnosticRequest(BaseModel):
     answers: dict[str, str]
+
+
+class OnboardingProfileRequest(BaseModel):
+    curriculum: str
+    year_level: str
+    selected_subjects: list[str] = Field(default_factory=list)
+    selected_pack_ids: list[str] = Field(default_factory=list)
+
+
+class OnboardingProfileResponse(BaseModel):
+    curriculum: str
+    year_level: str
+    selected_subjects: list[str]
+    selected_pack_ids: list[str]
+    diagnostic_queue: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class DiagnosticResponse(BaseModel):
@@ -359,6 +438,69 @@ async def list_subjects() -> dict[str, Any]:
         for subject, systems in sorted(by_subject.items())
     ]
     return {"subjects": subjects, "default_pack": DEFAULT_PACK_ID}
+
+
+def _build_subject_tree(packs: list[Any]) -> list[dict[str, Any]]:
+    by_subject: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for pack in packs:
+        by_subject.setdefault(pack.subject, {}).setdefault(pack.cluster, []).append(
+            {
+                "pack_id": pack.pack_id,
+                "title": pack.title or pack.pack_id,
+                "level": pack.level,
+                "credential_schema": pack.credential_schema,
+                "difficulty_band": _difficulty_label(pack),
+            }
+        )
+
+    def _humanise(value: str) -> str:
+        return value.replace("_", " ").title()
+
+    return [
+        {
+            "subject": subject,
+            "label": _humanise(subject),
+            "systems": [
+                {
+                    "system": system,
+                    "label": _humanise(system),
+                    "packs": packs,
+                }
+                for system, packs in systems.items()
+            ],
+        }
+        for subject, systems in sorted(by_subject.items())
+    ]
+
+
+def _difficulty_label(pack: Any) -> str:
+    """Map pack level + curriculum to a simple difficulty label for the assessment prompt."""
+
+    year = _pack_year_level(pack)
+    if year <= 9:
+        return "Foundation"
+    if year == 10:
+        return "Core"
+    if year == 11:
+        return "Level 1 / IGCSE"
+    if year == 12:
+        return "Level 2 / AS / SL"
+    return "Level 3 / A2 / HL"
+
+
+@app.get("/api/subjects/me")
+async def list_subjects_for_me(
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> dict[str, Any]:
+    """Subject tree filtered by the authenticated student's profile.
+
+    Returns every pack when the user has no profile set, so the page can still
+    show a complete chooser during onboarding.
+    """
+    if user.role != "student":
+        raise HTTPException(status_code=403, detail="students only")
+    all_packs = [p for p in _registry.all() if _is_profile_match(p, user)]
+    return {"subjects": _build_subject_tree(all_packs), "default_pack": DEFAULT_PACK_ID}
 
 
 @app.get("/api/packs/{pack_id}")
@@ -778,6 +920,60 @@ async def submit_diagnostic(
         untouched_concepts=untouched,
         next_focus=next_focus,
         visual_score=visual_score,
+    )
+
+
+@app.post("/api/onboarding/profile", response_model=OnboardingProfileResponse)
+async def save_onboarding_profile(
+    req: OnboardingProfileRequest,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> OnboardingProfileResponse:
+    """Persist the student's chosen curriculum, year, and subjects, then return a
+    queue of baseline diagnostics so the UI can run them back-to-back.
+    """
+    if user.role != "student":
+        raise HTTPException(status_code=403, detail="students only")
+    from edututor_api.auth.service import update_student_profile
+
+    try:
+        profile = await update_student_profile(
+            user,
+            StudentProfileSetup(
+                curriculum=Curriculum(req.curriculum) if req.curriculum else None,
+                year_level=YearLevel(req.year_level) if req.year_level else None,
+                selected_subjects=req.selected_subjects,
+                selected_pack_ids=req.selected_pack_ids,
+            ),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    diagnostic_queue = []
+    for pack_id in profile["selected_pack_ids"][:3]:
+        pack = _registry.get(pack_id)
+        if pack is None:
+            continue
+        content = pack.content_for(pack.concepts[0]) if pack.concepts else None
+        diagnostic_queue.append(
+            {
+                "pack_id": pack_id,
+                "title": pack.title or pack.pack_id,
+                "subject": pack.subject,
+                "difficulty_band": _difficulty_label(pack),
+                "first_concept": pack.concepts[0] if pack.concepts else None,
+                "sample_question": (
+                    (content.your_turn_question or content.verification_question or "")
+                    if content else ""
+                ),
+            }
+        )
+
+    return OnboardingProfileResponse(
+        curriculum=profile["curriculum"],
+        year_level=profile["year_level"],
+        selected_subjects=profile["selected_subjects"],
+        selected_pack_ids=profile["selected_pack_ids"],
+        diagnostic_queue=diagnostic_queue,
     )
 
 

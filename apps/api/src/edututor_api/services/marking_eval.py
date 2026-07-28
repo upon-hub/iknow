@@ -138,6 +138,7 @@ def _render(report: EvalReport, graded: list[GradedItem], band_def: GradeBandDef
         "",
         "  per-band recall:",
     ]
+    codes = list(report.per_band_recall.keys())
     for code, recall in report.per_band_recall.items():
         shown = "n/a" if recall != recall else f"{recall:.1%}"  # NaN check
         lines.append(f"    {code}: {shown}")
@@ -173,7 +174,7 @@ def _render(report: EvalReport, graded: list[GradedItem], band_def: GradeBandDef
 
 def main() -> int:
     pack_id = sys.argv[1] if len(sys.argv) > 1 else "ncea_l1_physics_waves"
-    llm, model_extract, model_grade, is_live, provider = build_llm()
+    llm, model_extract, model_grade, _, is_live, provider = build_llm()
     if not is_live:
         print(
             "No live LLM provider configured. Set OPENAI_API_KEY, AZURE_FOUNDRY_API_KEY,\n"

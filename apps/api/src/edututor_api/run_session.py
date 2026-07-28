@@ -68,7 +68,7 @@ async def run(*, demo: bool) -> None:
         model_extract, model_grade = "stub-extract", "stub-grade"
         store_path = Path(tempfile.mkdtemp()) / "events.jsonl"
     else:
-        llm, model_extract, model_grade, is_live, provider = build_llm()
+        llm, model_extract, model_grade, _, is_live, provider = build_llm()
         if not is_live:
             raise SystemExit(
                 "No live LLM provider configured. Set OPENAI_API_KEY, AZURE_FOUNDRY_API_KEY, "

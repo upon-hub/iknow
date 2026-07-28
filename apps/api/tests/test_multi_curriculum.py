@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -34,8 +35,8 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
         yield c
 
 
-def _register_student(client: TestClient) -> dict:
-    return client.post(
+def _register_student(client: TestClient) -> dict[str, Any]:
+    body: dict[str, Any] = client.post(
         "/auth/register",
         json={
             "email": "student@example.com",
@@ -44,6 +45,7 @@ def _register_student(client: TestClient) -> dict:
             "role": "student",
         },
     ).json()
+    return body
 
 
 def test_packs_catalogue_lists_only_junior_packs(client: TestClient) -> None:

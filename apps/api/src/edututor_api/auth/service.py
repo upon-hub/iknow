@@ -25,8 +25,10 @@ from edututor_api.auth.models import (
     PasswordResetResponse,
     ProfilesResponse,
     Role,
+    StudentProfileSetup,
     UserCreate,
     UserResponse,
+    _valid_year_for_curriculum,
     new_child_id,
     new_reset_token_id,
     new_user_id,
@@ -81,7 +83,27 @@ async def _ensure_schema() -> None:
                     password_hash TEXT NOT NULL,
                     role          TEXT NOT NULL CHECK (role IN ('parent','student')),
                     name          TEXT NOT NULL,
+                    curriculum    TEXT NOT NULL DEFAULT 'ncea',
+                    year_level    TEXT NOT NULL DEFAULT 'year_11',
                     created_at    TEXT NOT NULL
+                )
+                """
+            )
+            await db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS user_subjects (
+                    user_id     TEXT NOT NULL,
+                    subject     TEXT NOT NULL,
+                    PRIMARY KEY (user_id, subject)
+                )
+                """
+            )
+            await db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS user_packs (
+                    user_id     TEXT NOT NULL,
+                    pack_id     TEXT NOT NULL,
+                    PRIMARY KEY (user_id, pack_id)
                 )
                 """
             )
@@ -138,11 +160,11 @@ async def _ensure_schema() -> None:
 
 
 def _hash_password(password: str) -> str:
-    return _pwd.hash(password)
+    return str(_pwd.hash(password))
 
 
 def _verify_password(password: str, hashed: str) -> bool:
-    return _pwd.verify(password, hashed)
+    return bool(_pwd.verify(password, hashed))
 
 
 def _child_row_to_response(row: aiosqlite.Row) -> ChildProfileResponse:
@@ -172,63 +194,62 @@ def create_session_token(user: UserResponse) -> str:
         "email": user.email,
         "role": user.role.value,
         "name": user.name,
+        "curriculum": user.curriculum,
+        "year_level": user.year_level,
         "iat": int(now.timestamp()),
         "exp": int((now + SESSION_TTL).timestamp()),
     }
-    return jwt.encode(payload, _secret, algorithm=JWT_ALG)
+    return str(jwt.encode(payload, _secret, algorithm=JWT_ALG))
 
 
 def verify_session_token(token: str) -> dict[str, Any] | None:
     """Return the decoded claims if the token is valid, else None."""
 
     try:
-        claims = jwt.decode(token, _secret, algorithms=[JWT_ALG])
+        claims: dict[str, Any] = jwt.decode(token, _secret, algorithms=[JWT_ALG])
+        return claims
     except JWTError:
         return None
-    return claims
 
 
 # ---- CRUD -------------------------------------------------------------------
 
-async def get_user_by_email(email: str) -> UserResponse | None:
-    await _ensure_schema()
-    async with aiosqlite.connect(_db_path) as db:
-        db.row_factory = aiosqlite.Row
-        cur = await db.execute("SELECT * FROM users WHERE email = ?", (email,))
-        row = await cur.fetchone()
-    if row is None:
-        return None
-    return UserResponse(
-        id=row["id"],
-        email=row["email"],
-        role=Role(row["role"]),
-        name=row["name"],
-        created_at=datetime.fromisoformat(row["created_at"]),
-    )
-
-
 async def register_user(data: UserCreate) -> UserResponse:
-    """Create a new user. Raises ValueError on duplicate email."""
+    """Create a new user. Raises ValueError on duplicate email or mismatched path/year."""
 
     await _ensure_schema()
+    if data.role == Role.STUDENT:
+        cur = data.curriculum.value if data.curriculum else None
+        yr = data.year_level.value if data.year_level else None
+        if cur and yr and not _valid_year_for_curriculum(cur, yr):
+            raise ValueError(
+                f"{cur.upper()} is not offered for {yr.replace('_', ' ').title()}"
+            )
     user = UserResponse(
         id=new_user_id(),
         email=data.email,
         role=data.role,
         name=data.name,
+        curriculum=data.curriculum.value if data.role == Role.STUDENT else None,
+        year_level=data.year_level.value if data.role == Role.STUDENT else None,
         created_at=utcnow(),
     )
     async with aiosqlite.connect(_db_path) as db:
         try:
             await db.execute(
-                "INSERT INTO users (id, email, password_hash, role, name, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
+                """
+                INSERT INTO users (
+                    id, email, password_hash, role, name, curriculum, year_level, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
                 (
                     user.id,
                     user.email,
                     _hash_password(data.password),
                     user.role.value,
                     user.name,
+                    user.curriculum or "ncea",
+                    user.year_level or "year_11",
                     user.created_at.isoformat(),
                 ),
             )
@@ -245,6 +266,18 @@ async def register_user(data: UserCreate) -> UserResponse:
         except aiosqlite.IntegrityError as exc:
             raise ValueError(f"email already registered: {data.email}") from exc
     return user
+
+
+async def _row_to_user_response(row: aiosqlite.Row) -> UserResponse:
+    return UserResponse(
+        id=row["id"],
+        email=row["email"],
+        role=Role(row["role"]),
+        name=row["name"],
+        curriculum=row["curriculum"],
+        year_level=row["year_level"],
+        created_at=datetime.fromisoformat(row["created_at"]),
+    )
 
 
 async def authenticate_user(email: str, password: str) -> UserResponse | None:
@@ -265,13 +298,7 @@ async def authenticate_user(email: str, password: str) -> UserResponse | None:
     if not _verify_password(password, row["password_hash"]):
         return None
 
-    return UserResponse(
-        id=row["id"],
-        email=row["email"],
-        role=Role(row["role"]),
-        name=row["name"],
-        created_at=datetime.fromisoformat(row["created_at"]),
-    )
+    return await _row_to_user_response(row)
 
 
 async def get_user_by_id(user_id: str) -> UserResponse | None:
@@ -285,13 +312,86 @@ async def get_user_by_id(user_id: str) -> UserResponse | None:
 
     if row is None:
         return None
-    return UserResponse(
-        id=row["id"],
-        email=row["email"],
-        role=Role(row["role"]),
-        name=row["name"],
-        created_at=datetime.fromisoformat(row["created_at"]),
-    )
+    return await _row_to_user_response(row)
+
+
+async def get_user_by_email(email: str) -> UserResponse | None:
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT * FROM users WHERE email = ?", (email,))
+        row = await cur.fetchone()
+    if row is None:
+        return None
+    return await _row_to_user_response(row)
+
+
+async def get_student_profile(user: UserResponse) -> dict[str, Any]:
+    """Return the student's chosen curriculum, year level, subjects, and packs."""
+
+    await _ensure_schema()
+    selected_subjects: list[str] = []
+    selected_packs: list[str] = []
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT subject FROM user_subjects WHERE user_id = ?", (user.id,))
+        selected_subjects = [row["subject"] for row in await cur.fetchall()]
+        cur = await db.execute("SELECT pack_id FROM user_packs WHERE user_id = ?", (user.id,))
+        selected_packs = [row["pack_id"] for row in await cur.fetchall()]
+    return {
+        "curriculum": user.curriculum,
+        "year_level": user.year_level,
+        "selected_subjects": selected_subjects,
+        "selected_pack_ids": selected_packs,
+    }
+
+
+async def update_student_profile(
+    user: UserResponse,
+    data: StudentProfileSetup,
+) -> dict[str, Any]:
+    """Persist the student's chosen curriculum, year level, subjects, and packs.
+
+    Validates that the declared curriculum is available for the year level and
+    that selected packs exist and match the chosen curriculum when possible.
+    """
+
+    await _ensure_schema()
+    curriculum = (data.curriculum.value if data.curriculum else user.curriculum) or "ncea"
+    year_level = (data.year_level.value if data.year_level else user.year_level) or "year_11"
+    if user.role == Role.STUDENT and not _valid_year_for_curriculum(curriculum, year_level):
+        raise ValueError(
+            f"{curriculum.upper()} is not offered for {year_level.replace('_', ' ').title()}"
+        )
+
+    selected_subjects = list(dict.fromkeys(data.selected_subjects))[:20]
+    selected_packs = list(dict.fromkeys(data.selected_pack_ids))[:20]
+
+    async with aiosqlite.connect(_db_path) as db:
+        await db.execute(
+            "UPDATE users SET curriculum = ?, year_level = ? WHERE id = ?",
+            (curriculum, year_level, user.id),
+        )
+        await db.execute("DELETE FROM user_subjects WHERE user_id = ?", (user.id,))
+        await db.executemany(
+            "INSERT INTO user_subjects (user_id, subject) VALUES (?, ?)",
+            [(user.id, s) for s in selected_subjects],
+        )
+        await db.execute("DELETE FROM user_packs WHERE user_id = ?", (user.id,))
+        await db.executemany(
+            "INSERT INTO user_packs (user_id, pack_id) VALUES (?, ?)",
+            [(user.id, p) for p in selected_packs],
+        )
+        await db.commit()
+
+    # Refresh the user claim in-memory so callers see the new values.
+    updated_user = user.model_copy(update={"curriculum": curriculum, "year_level": year_level})
+    return {
+        "curriculum": updated_user.curriculum,
+        "year_level": updated_user.year_level,
+        "selected_subjects": selected_subjects,
+        "selected_pack_ids": selected_packs,
+    }
 
 
 async def create_child_profile(

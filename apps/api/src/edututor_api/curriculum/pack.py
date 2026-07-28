@@ -24,7 +24,7 @@ from edututor_api.models.domain.marking import (
     RubricCriterion,
 )
 
-VISIBLE_LEVELS = {"1", "l1", "igcse", "myp", "a_level", "sl", "as"}
+VISIBLE_LEVELS = {"1", "l1", "igcse", "myp"}
 
 
 def _is_visible_pack(pack: CurriculumPack) -> bool:

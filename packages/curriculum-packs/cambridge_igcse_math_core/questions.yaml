@@ -1,18 +1,1 @@
-# PLACEHOLDER - replace with verified phase questions before trusting.
-questions:
-  phases:
-    anchor:
-      question: What would you like to work on?
-      sample_answers:
-        strong: A clear response.
-        weak: A partial response.
-    standard_practice:
-      question: Try a similar problem and show your working.
-      sample_answers:
-        strong: Correct working.
-        weak: Some working.
-    transfer_challenge:
-      question: Apply this idea to a new context.
-      sample_answers:
-        strong: Correct transfer.
-        weak: Partial transfer.
+# TODO: add anchor / standard_practice / transfer_challenge questions once source standard is verified.

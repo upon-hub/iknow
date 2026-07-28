@@ -46,9 +46,9 @@ def test_gross_disagreement_penalised_more_than_adjacent() -> None:
     base = [(b, b) for b in (N, A, M, E)] * 3
     adjacent = base + [(M, E)]
     gross = base + [(N, E)]
-    assert quadratic_weighted_kappa(adjacent, num_bands=BAND_DEF.num_bands) > quadratic_weighted_kappa(
-        gross, num_bands=BAND_DEF.num_bands
-    )
+    adjacent_kappa = quadratic_weighted_kappa(adjacent, num_bands=BAND_DEF.num_bands)
+    gross_kappa = quadratic_weighted_kappa(gross, num_bands=BAND_DEF.num_bands)
+    assert adjacent_kappa > gross_kappa
 
 
 def test_empty_is_zero() -> None:

@@ -14,6 +14,7 @@ from ``pack.yaml`` via the ``credential_schema`` field.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from enum import IntEnum
 
 from pydantic import BaseModel, Field
@@ -96,11 +97,11 @@ class GradeBandDefinition(BaseModel):
         """Parse a band code or name to its ordinal value.  Case-insensitive."""
         key = raw.strip().upper()
         for b in self.bands:
-            if b.code.upper() == key or b.name.upper() == key or b.name.replace("_", " ").upper() == key:
+            names = {b.code.upper(), b.name.upper(), b.name.replace("_", " ").upper()}
+            if key in names:
                 return b.ordinal
         raise ValueError(
-            f"Unrecognised grade band {raw!r} for schema {self.schema_name!r}. "
-            f"Valid codes: {self.codes()}"
+            f"unknown band {raw!r}; expected one of: {[b.code for b in self.bands]}"
         )
 
     def codes(self) -> list[str]:
@@ -113,7 +114,7 @@ class GradeBandDefinition(BaseModel):
     def ordinals(self) -> list[int]:
         return list(range(len(self.bands)))
 
-    def __iter__(self):  # type: ignore[override]
+    def __iter__(self) -> Iterator[int]:  # type: ignore[override]
         return iter(self.ordinals())
 
     def __len__(self) -> int:
