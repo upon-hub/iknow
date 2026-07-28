@@ -155,6 +155,21 @@ async def _ensure_schema() -> None:
             await db.execute(
                 "CREATE INDEX IF NOT EXISTS idx_reset_expiry ON password_reset_tokens(expires_at)"
             )
+            # Migrate pre-onboarding DBs that are missing profile columns.
+            for column, sql_type, default in (
+                ("curriculum", "TEXT", "'ncea'"),
+                ("year_level", "TEXT", "'year_11'"),
+            ):
+                try:
+                    await db.execute(
+                        f"ALTER TABLE users ADD COLUMN {column} {sql_type} "
+                        f"NOT NULL DEFAULT {default}"
+                    )
+                except aiosqlite.OperationalError as exc:
+                    if "duplicate column" in str(exc).lower():
+                        pass
+                    else:
+                        raise
             await db.commit()
         _initialised = True
 
