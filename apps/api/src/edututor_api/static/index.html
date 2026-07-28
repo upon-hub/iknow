@@ -251,7 +251,7 @@
   .field { margin:12px 0; }
   .field label { display:block; font-size:12px; color:var(--muted); margin:0 0 6px; font-weight:700; }
   .field input, .field select, .field textarea {
-    width:100%; border:1px solid var(--line); background:#fff; color:var(--ink);
+    width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink);
     border-radius:13px; padding:11px 12px; outline:none;
   }
   .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(15,118,110,.12); }
@@ -323,7 +323,7 @@
   .child-top { display:flex; align-items:center; gap:10px; }
   .child-name { font-weight:760; }
   .child-email { color:var(--muted); font-size:13px; }
-  .summary-lines { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:7px; color:#3f444b; }
+  .summary-lines { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:7px; color:var(--muted); }
   .summary-lines li { display:flex; gap:8px; align-items:flex-start; }
   .summary-dot { width:7px; height:7px; border-radius:99px; background:var(--accent); margin-top:8px; flex:0 0 auto; }
 
@@ -332,7 +332,7 @@
   .progress-title { font-weight:760; font-size:17px; }
   .progress-sub { color:var(--muted); font-size:13px; margin-top:2px; }
   .memory-block { margin-bottom:18px; }
-  .next-up { background:#f1f5ff; border:1px solid #d1daff; border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
+  .next-up { background:var(--surface-soft); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
   .review-queue { margin-top:10px; }
   .rq-title { font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
   .rq-item { font-size:13px; padding:6px 0; border-bottom:1px solid var(--line); }
@@ -342,10 +342,12 @@
   .concept-pill.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-light); }
   .concept-name { font-size:13px; font-weight:620; }
   .concept-state { font-size:11px; padding:2px 7px; border-radius:99px; }
-  .state-owned { background:#d4f4d4; color:#1a5c1a; }
-  .state-consolidating { background:#fff4d4; color:#6b4c00; }
-  .state-risk { background:#ffe0e0; color:#7a1f1f; }
-  .state-untouched { background:#f2f4f7; color:#555; }
+  .state-owned { background: rgba(15,118,110,0.16); color: var(--accent); }
+  .state-consolidating { background: rgba(180,132,0,0.16); color: #b48a00; }
+  .state-risk { background: rgba(180,35,24,0.16); color: var(--danger); }
+  .state-untouched { background: var(--surface-soft); color: var(--muted); }
+  [data-theme="dark"] .state-consolidating { color: #e6b422; }
+  [data-theme="dark"] .state-risk { color: #ff7b72; }
 
   /* Diagnostic + gap map */
   .diagnostic-wrap, .gap-wrap { max-width: 720px; margin: 0 auto; padding: 24px; }
@@ -362,7 +364,8 @@
   .gap-head { font-weight: 700; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; }
   .gap-head.weak { background: rgba(180,35,24,0.10); color: var(--danger); }
   .gap-head.untouched { background: rgba(107,111,118,0.12); color: var(--muted); }
-  .gap-head.consolidating { background: rgba(180,132,0,0.12); color: #8a6500; }
+  .gap-head.consolidating { background: rgba(180,132,0,0.12); color: #b48a00; }
+  [data-theme="dark"] .gap-head.consolidating { color: #e6b422; }
   .gap-head.known { background: rgba(15,118,110,0.10); color: var(--accent); }
   .gap-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--line); }
   .gap-row:last-child { border-bottom:0; }
@@ -381,9 +384,9 @@
   
   .head-actions { display:flex; gap:8px; }
   .practice-bar { margin:0 0 10px; }
-  .practice-card { background:#f1f5ff; border:1px solid #d1daff; border-radius:14px; padding:12px 14px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
-  .practice-label { font-weight:700; font-size:14px; color:#2b3a7a; }
-  .practice-q { font-size:13px; color:#334155; flex:1; min-width:180px; }
+  .practice-card { background:var(--surface-soft); border:1px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .practice-label { font-weight:700; font-size:14px; color:var(--accent); }
+  .practice-q { font-size:13px; color:var(--ink); flex:1; min-width:180px; }
 
   @media (max-width: 820px) {
     .auth-card { grid-template-columns:1fr; }
@@ -784,7 +787,7 @@ function renderStudentShell(content) {
     <div class="subject-head" data-initial="${escapeHtml(safeInitial(subjectLabel))}" style="margin-top:10px; cursor:pointer" onclick="toggleSidebarSubject('${escapeHtml(subject.subject)}')">
       <div class="side-title">${escapeHtml(subjectLabel)}</div>
     </div>
-    <div class="subject-courses" id="sidebar-subject-${escapeHtml(subject.subject)}" style="display:${activeCourse && activeCourse.subject === subject.subject ? 'block' : 'none'}">
+    <div class="subject-courses" id="sidebar-subject-${escapeHtml(subject.subject)}" style="display:block">
       ${subjectCourses.map(course => `
         <button class="course-btn ${activeCourse && activeCourse.pack_id === course.pack_id ? 'active' : ''}" onclick="startChat('${escapeHtml(course.pack_id)}')">
           <span class="course-name">${escapeHtml(course.cluster_label)}</span>
@@ -1451,7 +1454,7 @@ function toggleTheme() {
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('iknow-theme', next);
   const btn = document.getElementById('themeToggle');
-  if (btn) btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+  if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
 }
 
 (async function init() {
