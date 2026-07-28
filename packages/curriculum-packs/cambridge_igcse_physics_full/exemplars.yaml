@@ -1,1 +1,27 @@
-# TODO: add verified exemplar responses once source standard is verified.
+# PLACEHOLDER - replace with verified exemplars before trusting.
+exemplars:
+- id: ex_kinematics_band
+  concept: kinematics
+  band: C
+  question: Apply kinematics.
+  answer: A clear, correct answer for kinematics.
+- id: ex_forces_band
+  concept: forces
+  band: C
+  question: Apply forces.
+  answer: A clear, correct answer for forces.
+- id: ex_energy_band
+  concept: energy
+  band: C
+  question: Apply energy.
+  answer: A clear, correct answer for energy.
+- id: ex_waves_intro_band
+  concept: waves_intro
+  band: C
+  question: Apply waves intro.
+  answer: A clear, correct answer for waves intro.
+- id: ex_electricity_intro_band
+  concept: electricity_intro
+  band: C
+  question: Apply electricity intro.
+  answer: A clear, correct answer for electricity intro.

@@ -1,1 +1,26 @@
-# TODO: add verified rubric mappings once source standard is verified.
+# SOURCE STATUS: PLACEHOLDER — replace with verified rubric before trusting.
+criteria:
+- id: number_operations
+  concept: number_operations
+  description: Perform calculations with fractions, decimals, and percentages.
+  achieved: Performs a correct calculation with a calculator.
+  merit: Chooses appropriate exact or rounded forms and shows working.
+  excellence: Explains the reasonableness of the answer in context.
+- id: ratio_proportion
+  concept: ratio_and_proportion
+  description: Solve ratio and proportion problems.
+  achieved: Divides a quantity in a given ratio.
+  merit: Solves multi-step ratio or proportion problems.
+  excellence: Justifies the method and checks units/scale are consistent.
+- id: basic_algebra
+  concept: basic_algebra
+  description: Simplify expressions and solve linear equations.
+  achieved: Collects like terms or solves a one-step equation.
+  merit: Simplifies expressions with brackets and solves two-step equations.
+  excellence: Rearranges formulas and explains each algebraic step.
+- id: linear_graphs
+  concept: linear_graphs
+  description: Plot and interpret straight-line graphs.
+  achieved: Plots a line from a table of values.
+  merit: Finds gradient and intercept from a graph or equation.
+  excellence: Links equation, table, and graph to solve problems.

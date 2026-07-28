@@ -195,7 +195,7 @@ def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
     assert "math" in subjects
     math = next(s for s in body["subjects"] if s["subject"] == "math")
     assert math["label"] == "Math"
-    assert math["systems"][0]["label"] == "Linear Relationships"
+    assert any(sys["label"] == "Linear Relationships" for sys in math["systems"])
     physics = next(s for s in body["subjects"] if s["subject"] == "physics")
     assert physics["label"] == "Physics"
     assert any(sys["label"] == "Waves" for sys in physics["systems"])
