@@ -81,7 +81,7 @@ VISION_DEFAULT_PROMPT = (
 app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0")
 
 # Process-wide singletons. Single-household scale (CLAUDE.md Phase A).
-_llm, _model_extract, _model_grade, _is_live, _provider_name = build_llm()
+_llm, _model_chat, _model_extract, _model_grade, _is_live, _provider_name = build_llm()
 _vision_client = build_vision_client()
 _registry = PackRegistry()  # loads every pack under packages/curriculum-packs/
 _store = JsonlEventStore(DATA_DIR / "events.jsonl")
@@ -589,14 +589,11 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
     elif req.mode == "practice":
         user_message = "Give me a practice question to try on my own."
     try:
-        raw_reply = await _llm.complete(system=system_prompt, prompt=user_message)  # type: ignore[attr-defined]
+        reply_text = await _llm.complete(
+            system=system_prompt, prompt=user_message, model=_model_chat
+        )
     except Exception as exc:
-        raw_reply = {
-            "text": f"I'm having trouble thinking through that right now. Try rephrasing? ({exc})"
-        }
-    reply_text = (
-        _extract_text_from_llm_json(raw_reply) if isinstance(raw_reply, dict) else str(raw_reply)
-    )
+        reply_text = f"I'm having trouble thinking through that right now. Try rephrasing? ({exc})"
     practice: dict[str, Any] | None = None
     hint_index: int | None = None
     wants_practice = req.mode == "practice" or ("practice" in req.message.lower())

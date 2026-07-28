@@ -147,10 +147,34 @@ class HeuristicLLMClient:
     def __init__(self, *, extract_model: str, grade_model: str) -> None:
         self.extract_model = extract_model
         self.grade_model = grade_model
-        self.calls: list[tuple[str, str]] = []
+        self.calls: list[tuple[str, str, str]] = []
+
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        """Offline, deterministic chat response for demo/tutor mode without secrets."""
+        self.calls.append((model, system, prompt))
+        lowered = prompt.lower()
+        if "hint" in lowered:
+            return (
+                "Hint: start by identifying the variables you know and "
+                "the quantity you need to find."
+            )
+        if "practice" in lowered:
+            return (
+                "Here’s a practice question: If a wave has frequency 5 Hz "
+                "and wavelength 2 m, what is its speed?"
+            )
+        if "explain" in lowered:
+            return (
+                "Let’s break this down. First, recall the key definition. "
+                "Then I’ll show you a worked example, then you try one."
+            )
+        return (
+            "I see. Let’s work through this step by step — "
+            "what do you think the first step should be?"
+        )
 
     async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
-        self.calls.append((model, prompt))
+        self.calls.append((model, system, prompt))
         if model == self.extract_model:
             return self._extract(prompt)
         return self._grade(prompt)

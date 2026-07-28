@@ -53,6 +53,10 @@ def _extract(pattern: re.Pattern[str], text: str) -> str | None:
 class LLMClient(Protocol):
     """Minimal surface the marking pipeline needs."""
 
+    async def complete(
+        self, *, system: str, prompt: str, model: str
+    ) -> str: ...
+
     async def complete_json(
         self, *, system: str, prompt: str, model: str
     ) -> dict[str, Any]: ...
@@ -67,6 +71,16 @@ class AnthropicClient:
         self._client = AsyncAnthropic(api_key=api_key)
         self._temperature = temperature
         self._max_tokens = max_tokens
+
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        resp = await self._client.messages.create(
+            model=model,
+            max_tokens=self._max_tokens,
+            temperature=self._temperature,
+            system=system,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        return "".join(block.text for block in resp.content if block.type == "text")
 
     async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
         resp = await self._client.messages.create(
@@ -94,6 +108,18 @@ class OpenAIClient:
         self._client = AsyncOpenAI(api_key=api_key)
         self._temperature = temperature
         self._max_tokens = max_tokens
+
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        resp = await self._client.chat.completions.create(
+            model=model,
+            max_tokens=self._max_tokens,
+            temperature=self._temperature,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+        )
+        return resp.choices[0].message.content or ""
 
     async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
         resp = await self._client.chat.completions.create(
@@ -136,17 +162,34 @@ class AzureChatClient:
         self._temperature = temperature
         self._max_tokens = max_tokens
 
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        def _call() -> Any:
+            return self._client.chat.completions.create(
+                model=model,
+                max_completion_tokens=self._max_tokens,
+                temperature=self._temperature,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": prompt},
+                ],
+            )
+
+        resp = await asyncio.to_thread(_call)
+        return resp.choices[0].message.content or ""
+
     async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
-        resp = await asyncio.to_thread(
-            self._client.chat.completions.create,
-            model=model,
-            max_completion_tokens=self._max_tokens,
-            temperature=self._temperature,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": prompt},
-            ],
-        )
+        def _call() -> Any:
+            return self._client.chat.completions.create(
+                model=model,
+                max_completion_tokens=self._max_tokens,
+                temperature=self._temperature,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": prompt},
+                ],
+            )
+
+        resp = await asyncio.to_thread(_call)
         text = resp.choices[0].message.content or ""
         return parse_json_object(text)
 
@@ -180,26 +223,29 @@ class AzureVisionClient:
         self, *, system: str, prompt: str, image_base64: str, model: str
     ) -> str:
         selected_model = model or self._deployment_name
-        resp = await asyncio.to_thread(
-            self._client.chat.completions.create,
-            model=selected_model,
-            max_completion_tokens=self._max_tokens,
-            messages=[
-                {"role": "system", "content": system},
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": prompt},
-                        {
-                            "type": "image_url",
-                            "image_url": {
-                                "url": f"data:image/jpeg;base64,{image_base64}",
+
+        def _call() -> Any:
+            return self._client.chat.completions.create(
+                model=selected_model,
+                max_completion_tokens=self._max_tokens,
+                messages=[
+                    {"role": "system", "content": system},
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": prompt},
+                            {
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": f"data:image/jpeg;base64,{image_base64}",
+                                },
                             },
-                        },
-                    ],
-                },
-            ],
-        )
+                        ],
+                    },
+                ],
+            )
+
+        resp = await asyncio.to_thread(_call)
         return resp.choices[0].message.content or ""
 
 
@@ -221,3 +267,15 @@ class StubLLMClient:
         if handler is None:
             raise KeyError(f"StubLLMClient has no handler for model {model!r}")
         return handler(system, prompt)
+
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        result = await self.complete_json(system=system, prompt=prompt, model=model)
+        for key in ("response", "answer", "content", "reply", "text"):
+            value = result.get(key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+        if len(result) == 1:
+            value = next(iter(result.values()))
+            if isinstance(value, str):
+                return value.strip()
+        return "I'm not sure how to answer that. Try asking for a hint or a practice question."

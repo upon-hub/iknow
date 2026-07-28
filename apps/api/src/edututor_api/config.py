@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     # is set (OpenAI preferred, then Azure Foundry, then Anthropic, else offline heuristic).
     llm_provider: str | None = None
 
+    # Chat model used by the tutor chat endpoint (plain text, not structured JSON).
+    model_chat: str = "claude-haiku-4-5-20251001"
+
     # Two-call marking pipeline: cheap extractor, stronger grader.
     model_extract: str = "claude-haiku-4-5-20251001"
     model_grade: str = "claude-sonnet-4-6"

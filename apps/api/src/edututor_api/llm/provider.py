@@ -26,7 +26,12 @@ from edututor_api.llm.client import (
 from edututor_api.llm.heuristic import HeuristicLLMClient
 
 
-def _azure_models() -> tuple[str, str]:
+def _azure_models() -> tuple[str, str, str]:
+    chat = (
+        os.getenv("AZURE_FOUNDRY_MODEL_CHAT")
+        or os.getenv("AZURE_FOUNDRY_MODEL")
+        or "gpt-5.4-nano"
+    )
     extract = (
         os.getenv("AZURE_FOUNDRY_MODEL_EXTRACT")
         or os.getenv("AZURE_FOUNDRY_MODEL")
@@ -37,11 +42,11 @@ def _azure_models() -> tuple[str, str]:
         or os.getenv("AZURE_FOUNDRY_MODEL")
         or "gpt-5.5"
     )
-    return extract, grade
+    return chat, extract, grade
 
 
-def build_llm() -> tuple[LLMClient, str, str, bool, str]:
-    """Return (client, extract_model, grade_model, is_live, provider_name).
+def build_llm() -> tuple[LLMClient, str, str, str, bool, str]:
+    """Return (client, chat_model, extract_model, grade_model, is_live, provider_name).
 
     ``is_live`` is True only when a real provider key is configured — the UI shows a
     badge so a demo audience knows whether grading is live or offline heuristic.
@@ -56,33 +61,47 @@ def build_llm() -> tuple[LLMClient, str, str, bool, str]:
     provider = (settings.llm_provider or "").strip().lower() or None
 
     if provider == "openai" or (provider is None and settings.openai_api_key):
-        client = OpenAIClient(
+        openai_client = OpenAIClient(
             settings.openai_api_key or "",
             temperature=settings.temperature,
             max_tokens=settings.max_tokens,
         )
-        return client, settings.model_extract, settings.model_grade, True, "openai"
+        return (
+            openai_client,
+            settings.model_chat,
+            settings.model_extract,
+            settings.model_grade,
+            True,
+            "openai",
+        )
 
     if provider == "azure" or (provider is None and settings.azure_foundry_api_key):
-        client = AzureChatClient(
+        azure_client = AzureChatClient(
             os.getenv("AZURE_FOUNDRY_BASE_URL") or settings.azure_foundry_base_url or "",
             os.getenv("AZURE_FOUNDRY_API_KEY") or settings.azure_foundry_api_key or "",
             temperature=settings.temperature,
             max_tokens=settings.max_tokens,
         )
-        extract_model, grade_model = _azure_models()
-        return client, extract_model, grade_model, True, "azure-foundry"
+        chat_model, extract_model, grade_model = _azure_models()
+        return azure_client, chat_model, extract_model, grade_model, True, "azure-foundry"
 
     if provider == "anthropic" or (provider is None and settings.anthropic_api_key):
-        client = AnthropicClient(
+        anthropic_client = AnthropicClient(
             settings.anthropic_api_key or "",
             temperature=settings.temperature,
             max_tokens=settings.max_tokens,
         )
-        return client, settings.model_extract, settings.model_grade, True, "anthropic"
+        return (
+            anthropic_client,
+            settings.model_chat,
+            settings.model_extract,
+            settings.model_grade,
+            True,
+            "anthropic",
+        )
 
     heuristic = HeuristicLLMClient(extract_model="extract", grade_model="grade")
-    return heuristic, "extract", "grade", False, "offline-heuristic"
+    return heuristic, "chat", "extract", "grade", False, "offline-heuristic"
 
 
 def build_vision_client() -> AzureVisionClient | None:
