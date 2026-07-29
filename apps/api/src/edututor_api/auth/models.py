@@ -84,7 +84,12 @@ class UserResponse(BaseModel):
 
 
 class StudentProfileSetup(BaseModel):
-    """Body for the student profile-setup endpoint."""
+    """Body for the student profile-setup endpoint.
+
+    `curriculum` and `year_level` are optional defaults; the actual profile is
+    the list of selected packs (and the subjects they imply). Mixed paths and
+    mixed years are allowed.
+    """
 
     curriculum: Curriculum | None = None
     year_level: YearLevel | None = None
@@ -93,7 +98,7 @@ class StudentProfileSetup(BaseModel):
 
 
 class StudentProfileResponse(BaseModel):
-    """Read-model of the student's chosen path and courses."""
+    """Read-model of the student's chosen courses."""
 
     curriculum: str | None
     year_level: str | None

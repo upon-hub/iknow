@@ -68,6 +68,16 @@ DEFAULT_PACK_ID = "ncea_l1_physics_waves"
 _VISIBLE_LEVELS = {"1", "l1", "igcse", "myp", "a_level", "sl", "as"}
 
 
+def _subject_label(subject: str) -> str:
+    labels = {"math": "Math", "physics": "Physics", "science": "Science"}
+    return labels.get(subject, subject.replace("_", " ").title())
+
+
+def _system_label(system: str) -> str:
+    labels = {"ncea": "NCEA", "cambridge": "Cambridge", "ib": "IB"}
+    return labels.get(system, system.replace("_", " ").title())
+
+
 # Curriculum path taxonomy: each schema maps to its broad senior path.
 _CURRICULUM_PATHS: dict[str, str] = {
     "ncea_v2024": "ncea",
@@ -226,15 +236,15 @@ class DiagnosticRequest(BaseModel):
 
 
 class OnboardingProfileRequest(BaseModel):
-    curriculum: str
-    year_level: str
+    curriculum: str | None = None
+    year_level: str | None = None
     selected_subjects: list[str] = Field(default_factory=list)
     selected_pack_ids: list[str] = Field(default_factory=list)
 
 
 class OnboardingProfileResponse(BaseModel):
-    curriculum: str
-    year_level: str
+    curriculum: str | None = None
+    year_level: str | None = None
     selected_subjects: list[str]
     selected_pack_ids: list[str]
     diagnostic_queue: list[dict[str, Any]] = Field(default_factory=list)
@@ -1074,13 +1084,45 @@ async def delete_linked_child(
     return {"status": "unlinked", "linked": False, "linked_user_id": child_user_id}
 
 
+@app.get("/api/parent/{student_id}/courses")
+async def parent_courses(
+    student_id: str,
+    _parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> dict[str, Any]:
+    """Read-only list of a linked student's selected courses, for the parent overview."""
+
+    from edututor_api.auth.service import get_student_profile, get_user_by_id
+
+    user = await get_user_by_id(student_id)
+    if user is None or user.role != "student":
+        raise HTTPException(status_code=404, detail="student not found")
+    profile = await get_student_profile(user)
+    selected_pack_ids = profile.get("selected_pack_ids", [])
+    course_rows = []
+    for pack_id in selected_pack_ids:
+        pack = _registry.get(pack_id)
+        if pack is None:
+            continue
+        course_rows.append(
+            {
+                "pack_id": pack_id,
+                "subject": _subject_label(pack.subject),
+                "system": _system_label(pack.credential_schema),
+                "level": pack.level,
+                "title": pack.title,
+            }
+        )
+    return {"courses": course_rows}
+
+
 @app.get("/api/parent/{student_id}")
 async def parent_rollup(
     student_id: str,
     _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> dict[str, Any]:
     """Parent dashboard data — categorical states only, no raw scores, no per-turn
-    detail (CLAUDE.md invariants). Only parents can reach this route."""
+    detail (CLAUDE.md invariants). Only parents can reach this route.
+    """
     events = await _store.read_all(student_id=student_id)
     concepts = sorted({e.concept_id for e in events})
 

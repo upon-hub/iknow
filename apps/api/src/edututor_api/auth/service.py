@@ -365,20 +365,22 @@ async def update_student_profile(
     user: UserResponse,
     data: StudentProfileSetup,
 ) -> dict[str, Any]:
-    """Persist the student's chosen curriculum, year level, subjects, and packs.
+    """Persist the student's default curriculum/year and chosen courses.
 
-    Validates that the declared curriculum is available for the year level and
-    that selected packs exist and match the chosen curriculum when possible.
+    Mixed-path / mixed-year profiles are allowed. `curriculum` and `year_level`
+    only update when explicitly supplied, so callers can change packs without
+    touching defaults. Subjects are inferred from the selected packs but can
+    also be supplied explicitly.
     """
 
     await _ensure_schema()
-    curriculum = (data.curriculum.value if data.curriculum else user.curriculum) or "ncea"
-    year_level = (data.year_level.value if data.year_level else user.year_level) or "year_11"
-    # Mixed-path / mixed-year profiles are allowed; only validate when both fields
-    # are explicitly supplied.
+
+    # Optional defaults: only overwrite when caller explicitly supplies them.
+    curriculum = data.curriculum.value if data.curriculum else None
+    year_level = data.year_level.value if data.year_level else None
     if (
-        data.curriculum
-        and data.year_level
+        curriculum
+        and year_level
         and user.role == Role.STUDENT
         and not _valid_year_for_curriculum(curriculum, year_level)
     ):
@@ -390,10 +392,20 @@ async def update_student_profile(
     selected_packs = list(dict.fromkeys(data.selected_pack_ids))[:20]
 
     async with aiosqlite.connect(_db_path) as db:
-        await db.execute(
-            "UPDATE users SET curriculum = ?, year_level = ? WHERE id = ?",
-            (curriculum, year_level, user.id),
-        )
+        if curriculum is not None or year_level is not None:
+            updates = []
+            params: list[Any] = []
+            if curriculum is not None:
+                updates.append("curriculum = ?")
+                params.append(curriculum)
+            if year_level is not None:
+                updates.append("year_level = ?")
+                params.append(year_level)
+            params.append(user.id)
+            await db.execute(
+                f"UPDATE users SET {', '.join(updates)} WHERE id = ?",
+                params,
+            )
         await db.execute("DELETE FROM user_subjects WHERE user_id = ?", (user.id,))
         await db.executemany(
             "INSERT INTO user_subjects (user_id, subject) VALUES (?, ?)",
@@ -406,8 +418,13 @@ async def update_student_profile(
         )
         await db.commit()
 
-    # Refresh the user claim in-memory so callers see the new values.
-    updated_user = user.model_copy(update={"curriculum": curriculum, "year_level": year_level})
+    # Refresh the in-memory claim with whatever was persisted.
+    update: dict[str, Any] = {}
+    if curriculum is not None:
+        update["curriculum"] = curriculum
+    if year_level is not None:
+        update["year_level"] = year_level
+    updated_user = user.model_copy(update=update)
     return {
         "curriculum": updated_user.curriculum,
         "year_level": updated_user.year_level,
