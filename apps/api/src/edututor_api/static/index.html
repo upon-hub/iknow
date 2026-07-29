@@ -144,7 +144,7 @@
   .app-shell.sidebar-hidden .course-btn.active { background:var(--accent-light); border-color:var(--accent); }
   .app-shell.sidebar-hidden .course-btn.active .course-initial { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
 
-  .app-shell { display:grid; grid-template-columns: 270px minmax(0,1fr) 260px; height:100%; overflow:hidden; transition:grid-template-columns .22s ease; }
+  .app-shell { display:grid; grid-template-columns: 270px minmax(0,1fr) 260px; height:100vh; max-height:100vh; overflow:hidden; transition:grid-template-columns .22s ease; }
   .app-shell.sidebar-hidden { grid-template-columns: 72px minmax(0,1fr) 260px; }
   .app-shell.sidebar-hidden .sidebar { display:flex; flex-direction:column; overflow:hidden; }
   .app-shell.sidebar-hidden .sidebar-top { padding:12px 0; border-bottom:1px solid var(--line); }
@@ -158,9 +158,9 @@
   .app-shell.sidebar-hidden .sidebar-footer .theme-toggle,
   .app-shell.sidebar-hidden .sidebar-footer .collapse-toggle { width:36px; height:36px; font-size:18px; padding:0; display:grid; place-items:center; }
 
-  .app-shell.no-progress { grid-template-columns: 270px minmax(0,1fr); height:auto; min-height:100vh; overflow:visible; }
+  .app-shell.no-progress { grid-template-columns: 270px minmax(0,1fr); }
   .app-shell.no-progress.sidebar-hidden { grid-template-columns: 72px minmax(0,1fr); }
-  .app-shell.no-progress .main-pane { overflow-y:auto; min-height:0; }
+  .app-shell.no-progress .main-pane { overflow-y:auto; }
   .main-pane { min-width:0; display:flex; flex-direction:column; height:100%; overflow:hidden; }
   .sidebar {
     border-right:1px solid var(--line);
@@ -398,12 +398,10 @@
   .setup-head { margin-bottom:24px; }
   .setup-head h2 { margin:0; font-size:28px; letter-spacing:-.035em; }
   .setup-head p { color:var(--muted); margin:8px 0 0; font-size:15px; }
-  .course-manager { width:min(960px,100%); margin:0 auto; padding:34px 24px; overflow-y:auto; height:100%; }
-  .cm-head { margin-bottom:20px; }
-  .cm-head h2 { margin:0; font-size:26px; letter-spacing:-.035em; }
-  .cm-head p { color:var(--muted); margin:8px 0 0; font-size:14px; }
-  .cm-accordion { display:flex; flex-direction:column; gap:16px; }
-  .cm-group { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .course-manager { width:min(960px,100%); margin:0 auto; padding:34px 24px; overflow-y:auto; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  .cm-head { margin-bottom:20px; flex:0 0 auto; }
+  .cm-accordion { display:flex; flex-direction:column; gap:12px; overflow-y:auto; flex:1 1 auto; min-height:0; padding-right:4px; }
+  .cm-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); flex:0 0 auto; flex-wrap:wrap; }
   .cm-group-head {
     width:100%; text-align:left; background:transparent; border:0; padding:16px 18px; cursor:pointer;
     display:flex; align-items:center; gap:14px;
@@ -502,15 +500,15 @@
   .pack-group { margin-bottom:18px; }
   .pack-group-title { font-size:12px; font-weight:750; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin:14px 0 8px; }
   .setup-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
-  .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; }
-  .settings-tabs { display:flex; gap:8px; margin-bottom:22px; border-bottom:1px solid var(--line); }
+  .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; overflow-y:auto; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  .settings-tabs { display:flex; gap:8px; margin-bottom:22px; border-bottom:1px solid var(--line); flex:0 0 auto; }
   .settings-tab {
     background:transparent; border:0; border-bottom:2px solid transparent; padding:10px 14px;
     font-size:14px; font-weight:700; color:var(--muted); cursor:pointer; transition:color .12s ease, border-color .12s ease;
   }
   .settings-tab:hover { color:var(--ink); }
   .settings-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
-  .settings-panels { display:grid; gap:18px; }
+  .settings-panels { display:grid; gap:18px; overflow-y:auto; flex:1 1 auto; min-height:0; padding-right:4px; }
   .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
   .settings-group h3 { margin:0 0 16px; font-size:16px; }
   .settings-row { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
