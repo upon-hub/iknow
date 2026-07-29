@@ -503,7 +503,15 @@
   .pack-group-title { font-size:12px; font-weight:750; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin:14px 0 8px; }
   .setup-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
   .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; }
-  .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:18px; }
+  .settings-tabs { display:flex; gap:8px; margin-bottom:22px; border-bottom:1px solid var(--line); }
+  .settings-tab {
+    background:transparent; border:0; border-bottom:2px solid transparent; padding:10px 14px;
+    font-size:14px; font-weight:700; color:var(--muted); cursor:pointer; transition:color .12s ease, border-color .12s ease;
+  }
+  .settings-tab:hover { color:var(--ink); }
+  .settings-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .settings-panels { display:grid; gap:18px; }
+  .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
   .settings-group h3 { margin:0 0 16px; font-size:16px; }
   .settings-row { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
   .settings-row:last-child { margin-bottom:0; }
@@ -514,8 +522,29 @@
   }
   .settings-row input:focus, .settings-row select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
   .settings-row .value { font-size:14px; padding:10px 0; }
-  .danger-zone { border-color:var(--danger); }
-  .danger-zone h3 { color:var(--danger); }
+  .settings-row .value.muted { color:var(--muted); }
+  .settings-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+  .settings-head h3 { margin:0; }
+  .settings-foot { display:flex; justify-content:flex-end; gap:10px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+  .course-list-grid { display:flex; flex-direction:column; gap:10px; }
+  .course-list-item {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--bg);
+  }
+  .course-list-item .course-info { display:flex; flex-direction:column; gap:2px; }
+  .course-list-item .course-title { font-weight:720; font-size:14px; }
+  .course-list-item .course-meta { font-size:12px; color:var(--muted); }
+  .course-list-empty { color:var(--muted); font-size:14px; padding:6px 0; }
+  .account-action { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .account-action .action-label { display:flex; flex-direction:column; gap:2px; }
+  .account-action .action-title { font-weight:720; font-size:14px; }
+  .account-action .action-sub { font-size:12px; color:var(--muted); }
+  .account-action + .account-action { margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+  .btn.ghost-danger { color:var(--danger); border:1px solid var(--danger); background:transparent; }
+  .btn.ghost-danger:hover { background:rgba(180,35,24,0.08); }
+  .password-status { font-size:13px; margin-top:8px; }
+  .password-status.ok { color:var(--accent); }
+  .password-status.err { color:var(--danger); }
   .diagnostic-wrap, .gap-wrap { max-width: 720px; margin: 0 auto; padding: 24px; overflow-y: auto; height: 100%; }
   .gap-wrap { height: auto; min-height: 100%; }
   .diagnostic-banner { background: var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:18px; }
@@ -1550,28 +1579,10 @@ async function submitOnboardingDiagnostic(packId) {
 async function showSettings() {
   let profile = {};
   try { profile = await api('/auth/profile'); } catch {}
-  const passwordResetHtml = `
-    <div class="settings-group">
-      <h3>Password</h3>
-      <div class="settings-row">
-        <label>Current password</label>
-        <input type="password" id="currentPassword" placeholder="••••••••" />
-      </div>
-      <div class="settings-row">
-        <label>New password (at least 8 characters)</label>
-        <input type="password" id="newPassword" placeholder="New password" />
-      </div>
-      <div class="settings-row">
-        <label>Confirm new password</label>
-        <input type="password" id="confirmPassword" placeholder="Confirm new password" />
-      </div>
-      <div id="passwordError" class="error"></div>
-      <button class="btn accent" onclick="changePassword()">Update password</button>
-    </div>
-  `;
+
   const profileHtml = `
     <div class="settings-group">
-      <h3>Profile</h3>
+      <div class="settings-head"><h3>Profile</h3></div>
       <div class="settings-row">
         <label>Name</label>
         <div class="value">${escapeHtml(currentUser.name || '')}</div>
@@ -1580,41 +1591,104 @@ async function showSettings() {
         <label>Email</label>
         <div class="value">${escapeHtml(currentUser.email || '')}</div>
       </div>
+      <div class="settings-row">
+        <label>Default curriculum</label>
+        <div class="value muted">${escapeHtml(profile.curriculum ? (profile.curriculum.toUpperCase()) : 'Not set')}</div>
+      </div>
+      <div class="settings-row">
+        <label>Default year level</label>
+        <div class="value muted">${escapeHtml(profile.year_level ? profile.year_level.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Not set')}</div>
+      </div>
     </div>
   `;
-  let coursesHtml = '<p style="color:var(--muted)">No courses selected.</p>';
+
+  let coursesHtml = '<div class="course-list-empty">No courses selected. Add courses to start learning.</div>';
   if (profile.selected_pack_ids && profile.selected_pack_ids.length) {
-    coursesHtml = `<div class="concept-list" style="margin-top:10px">
+    coursesHtml = `<div class="course-list-grid">
       ${profile.selected_pack_ids.map(pid => {
         const c = courses.find(x => x.pack_id === pid);
-        return `<div class="concept-pill" style="cursor:default;align-items:flex-start">
-          <span class="concept-name">${escapeHtml(c ? `${c.subject_label} · ${c.system_label} · ${c.cluster_label}` : pid)}</span>
-          <button class="btn text small" style="margin-left:8px" onclick="removePackFromProfile('${escapeHtml(pid)}')">Remove</button>
+        const title = c ? `${c.subject_label} · ${c.system_label} · ${c.cluster_label || c.title}` : pid;
+        const meta = c ? `${c.system_label} ${c.level ? '· ' + c.level.toUpperCase() : ''}` : '';
+        return `<div class="course-list-item">
+          <div class="course-info">
+            <span class="course-title">${escapeHtml(title)}</span>
+            <span class="course-meta">${escapeHtml(meta)}</span>
+          </div>
+          <button class="btn text small" onclick="removePackFromProfile('${escapeHtml(pid)}')">Remove</button>
         </div>`;
       }).join('')}
     </div>`;
   }
+
+  const coursesCard = `
+    <div class="settings-group">
+      <div class="settings-head">
+        <h3>My courses</h3>
+        <button class="btn accent small" onclick="openCourseManager({ backToHome: false })">+ Add courses</button>
+      </div>
+      ${coursesHtml}
+    </div>
+  `;
+
+  const passwordCard = `
+    <div class="settings-group">
+      <div class="settings-head"><h3>Password</h3></div>
+      <div class="settings-row">
+        <label>Current password</label>
+        <input type="password" id="currentPassword" placeholder="••••••••" />
+      </div>
+      <div class="settings-row">
+        <label>New password</label>
+        <input type="password" id="newPassword" placeholder="At least 8 characters" />
+      </div>
+      <div class="settings-row">
+        <label>Confirm new password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-type new password" />
+      </div>
+      <div id="passwordStatus" class="password-status err" style="display:none"></div>
+      <div class="settings-foot">
+        <button class="btn accent" onclick="changePassword()">Update password</button>
+      </div>
+    </div>
+  `;
+
+  const accountCard = `
+    <div class="settings-group">
+      <div class="settings-head"><h3>Account</h3></div>
+      <div class="account-action">
+        <div class="action-label">
+          <span class="action-title">Sign out</span>
+          <span class="action-sub">Log out of iKnow on this device.</span>
+        </div>
+        <button class="btn ghost-danger" onclick="doLogout()">Sign out</button>
+      </div>
+    </div>
+  `;
+
+  const userPanel = `<div class="settings-panels">${profileHtml}${passwordCard}${accountCard}</div>`;
+  const coursePanel = `<div class="settings-panels">${coursesCard}</div>`;
+  const defaultTab = window.__settingsTab || 'courses';
+
   renderStudentShell(`
     <div class="settings-wrap">
       <div class="back-row">
         <button class="btn text small" onclick="${activeCourse ? 'renderChat()' : 'showStudentHome()'}">← Back</button>
       </div>
       <h2>Settings</h2>
-      ${profileHtml}
-      <div class="settings-group">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h3 style="margin:0;">My courses</h3>
-          <button class="btn accent small" onclick="openCourseManager({ backToHome: false })">+ Add courses</button>
-        </div>
-        ${coursesHtml}
+      <div class="settings-tabs">
+        <button class="settings-tab ${defaultTab === 'courses' ? 'active' : ''}" onclick="switchSettingsTab('courses')">My courses</button>
+        <button class="settings-tab ${defaultTab === 'user' ? 'active' : ''}" onclick="switchSettingsTab('user')">User account</button>
       </div>
-      ${passwordResetHtml}
-      <div class="settings-group danger-zone">
-        <h3>Account</h3>
-        <button class="btn danger" onclick="doLogout()">Sign out</button>
+      <div id="settingsPanel">
+        ${defaultTab === 'courses' ? coursePanel : userPanel}
       </div>
     </div>
   `);
+}
+
+function switchSettingsTab(tab) {
+  window.__settingsTab = tab;
+  showSettings();
 }
 
 async function removePackFromProfile(packId) {
@@ -1641,20 +1715,21 @@ async function changePassword() {
   const current = $('currentPassword').value;
   const newPass = $('newPassword').value;
   const confirm = $('confirmPassword').value;
-  const err = $('passwordError');
-  err.textContent = '';
-  if (newPass.length < 8) { err.textContent = 'Password must be at least 8 characters.'; return; }
-  if (newPass !== confirm) { err.textContent = 'New passwords do not match.'; return; }
+  const status = $('passwordStatus');
+  status.style.display = 'block';
+  status.className = 'password-status err';
+  if (!current) { status.textContent = 'Enter your current password.'; return; }
+  if (newPass.length < 8) { status.textContent = 'New password must be at least 8 characters.'; return; }
+  if (newPass !== confirm) { status.textContent = 'New passwords do not match.'; return; }
   try {
     await api('/auth/reset-password', { method:'POST', body: JSON.stringify({ current_password: current, new_password: newPass }) });
     $('currentPassword').value = '';
     $('newPassword').value = '';
     $('confirmPassword').value = '';
-    err.textContent = 'Password updated.';
-    err.style.color = 'var(--accent)';
+    status.textContent = 'Password updated.';
+    status.className = 'password-status ok';
   } catch (e) {
-    err.textContent = e.message;
-    err.style.color = '';
+    status.textContent = e.message;
   }
 }
 
