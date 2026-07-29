@@ -396,11 +396,13 @@
   .setup-head { margin-bottom:24px; }
   .setup-head h2 { margin:0; font-size:28px; letter-spacing:-.035em; }
   .setup-head p { color:var(--muted); margin:8px 0 0; font-size:15px; }
-  .course-manager { max-width:960px; margin:0 auto; padding:34px 24px; }
+  .course-manager { max-width:960px; margin:0 auto; padding:34px 24px; overflow-y:auto; height:100%; }
   .cm-head { margin-bottom:20px; }
   .cm-head h2 { margin:0; font-size:26px; letter-spacing:-.035em; }
   .cm-head p { color:var(--muted); margin:8px 0 0; font-size:14px; }
-  .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .filter-group { margin-bottom:14px; }
+  .filter-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
+  .filter-bar { display:flex; flex-wrap:wrap; gap:8px; }
   .filter-chip {
     border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:13px;
     background:var(--surface); color:var(--ink); cursor:pointer; transition:border-color .12s ease, background .12s ease;
@@ -469,7 +471,7 @@
   .pack-group { margin-bottom:18px; }
   .pack-group-title { font-size:12px; font-weight:750; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin:14px 0 8px; }
   .setup-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
-  .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; }
+  .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; overflow-y:auto; height:100%; }
   .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:18px; }
   .settings-group h3 { margin:0 0 16px; font-size:16px; }
   .settings-row { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
@@ -583,7 +585,8 @@
 let currentUser = null;
 let healthInfo = null;
 let subjects = [];
-let courses = [];
+let courses = [];      // selected profile courses (sidebar / settings / chat)
+let catalogue = [];    // full catalogue for course manager
 let activeCourse = null;
 let chatSessionId = null;
 let chatMessages = [];
@@ -591,6 +594,7 @@ let authMode = 'login';
 let activePackMemory = null;
 let activeConcept = null;
 let activePracticeQuestion = null;
+let onboardingState = { selected_packs: [], visibleSubjects: [], visibleSystems: [], backToHome: true };
 
 const $ = (id) => document.getElementById(id);
 
@@ -872,33 +876,81 @@ function shortCode(value) {
 
 async function loadSubjects() {
   try {
-    const data = await api('/api/subjects/me');
-    subjects = data.subjects || [];
+    const data = await api('/api/profile/courses');
+    courses = data.courses || [];
   } catch {
-    const data = await api('/api/subjects');
-    subjects = data.subjects || [];
+    courses = [];
   }
-  courses = [];
-  for (const subject of subjects) {
-    const subjectLabel = subject.label || _subjectLabel(subject.subject);
-    for (const system of subject.systems || []) {
-      const systemLabel = system.label || _subjectLabel(system.system);
-      for (const topic of system.topics || []) {
-        const topicLabel = topic.label || normaliseCluster(topic.topic);
-        for (const pack of topic.packs || []) {
-          courses.push({
-            ...pack,
-            subject: subject.subject,
-            subject_label: subjectLabel,
-            system_label: systemLabel,
-            cluster_label: topicLabel,
-            cluster: topic.topic,
-          });
+  subjects = [];
+  const bySubject = {};
+  for (const c of courses) {
+    bySubject[c.subject] = bySubject[c.subject] || { subject: c.subject, label: c.subject_label, systems: {} };
+    bySubject[c.subject].systems[c.system] = bySubject[c.subject].systems[c.system] || { system: c.system, label: c.system_label, topics: {} };
+    bySubject[c.subject].systems[c.system].topics[c.cluster] = bySubject[c.subject].systems[c.system].topics[c.cluster] || { topic: c.cluster, label: c.cluster_label, packs: [] };
+    bySubject[c.subject].systems[c.system].topics[c.cluster].packs.push(c);
+  }
+  subjects = Object.values(bySubject).map(s => ({
+    ...s,
+    systems: Object.values(s.systems).map(sys => ({
+      ...sys,
+      topics: Object.values(sys.topics)
+    }))
+  }));
+  return courses;
+}
+
+async function loadCatalogue() {
+  try {
+    const data = await api('/api/subjects/me');
+    catalogue = [];
+    subjects = data.subjects || [];
+    for (const subject of subjects) {
+      const subjectLabel = subject.label || _subjectLabel(subject.subject);
+      for (const system of subject.systems || []) {
+        const systemLabel = system.label || _subjectLabel(system.system);
+        for (const topic of system.topics || []) {
+          const topicLabel = topic.label || normaliseCluster(topic.topic);
+          for (const pack of topic.packs || []) {
+            catalogue.push({
+              ...pack,
+              subject: subject.subject,
+              subject_label: subjectLabel,
+              system: system.system,
+              system_label: systemLabel,
+              cluster_label: topicLabel,
+              cluster: topic.topic,
+            });
+          }
         }
       }
     }
+    return catalogue;
+  } catch {
+    const data = await api('/api/subjects');
+    subjects = data.subjects || [];
+    catalogue = [];
+    for (const subject of subjects) {
+      const subjectLabel = subject.label || _subjectLabel(subject.subject);
+      for (const system of subject.systems || []) {
+        const systemLabel = system.label || _subjectLabel(system.system);
+        for (const topic of system.topics || []) {
+          const topicLabel = topic.label || normaliseCluster(topic.topic);
+          for (const pack of topic.packs || []) {
+            catalogue.push({
+              ...pack,
+              subject: subject.subject,
+              subject_label: subjectLabel,
+              system: system.system,
+              system_label: systemLabel,
+              cluster_label: topicLabel,
+              cluster: topic.topic,
+            });
+          }
+        }
+      }
+    }
+    return catalogue;
   }
-  return courses;
 }
 
 function saveStudentState() {
@@ -990,7 +1042,12 @@ async function bootAuthed() {
   await checkAuth();
   if (!currentUser) { showAuth('login'); return; }
   if (currentUser.role === 'parent') { showParentHome(); return; }
+  await loadCatalogue();
   await loadSubjects();
+  if (!subjects.length) {
+    showOnboarding();
+    return;
+  }
   const saved = loadStudentState();
   if (saved && saved.activeCourse) {
     activeCourse = courses.find(c => c.pack_id === saved.activeCourse.pack_id) || saved.activeCourse;
@@ -1129,7 +1186,8 @@ function showOnboarding() {
 }
 
 async function openCourseManager(opts = {}) {
-  onboardingState = { selected_packs: [], visibleSubjects: [], backToHome: !!opts.backToHome };
+  onboardingState = { selected_packs: [], visibleSubjects: [], visibleSystems: [], backToHome: !!opts.backToHome };
+  if (!catalogue.length) await loadCatalogue();
   try {
     const profile = await api('/auth/profile');
     onboardingState.selected_packs = profile.selected_pack_ids || [];
@@ -1142,22 +1200,35 @@ async function openCourseManager(opts = {}) {
 }
 
 function renderCourseManager({ backAction, saveLabel, onSave }) {
-  if (!courses.length) {
+  if (!catalogue.length) {
     renderStudentShell(`<div class="empty-state"><p>Loading courses…</p></div>`);
     return;
   }
-  const visible = new Set(onboardingState.visibleSubjects || []);
+  const visibleSubjects = new Set(onboardingState.visibleSubjects || []);
+  const visibleSystems = new Set(onboardingState.visibleSystems || []);
   const selected = new Set(onboardingState.selected_packs);
-  const chips = subjects.map(s => {
-    const active = visible.size === 0 || visible.has(s.subject);
-    return `<button class="filter-chip ${visible.has(s.subject) ? 'active' : ''}" onclick="toggleFilterSubject('${escapeHtml(s.subject)}')">${escapeHtml(s.label || _subjectLabel(s.subject))}</button>`;
+  const allSystems = Array.from(new Set(catalogue.map(c => c.system))).sort();
+  const allSubjects = Array.from(new Set(catalogue.map(c => c.subject))).sort();
+  const systemChips = allSystems.map(sys => {
+    const label = catalogue.find(c => c.system === sys)?.system_label || _subjectLabel(sys);
+    return `<button class="filter-chip ${visibleSystems.has(sys) ? 'active' : ''}" onclick="toggleFilterSystem('${escapeHtml(sys)}')">${escapeHtml(label)}</button>`;
   }).join('');
-  const sections = [];
-  for (const subject of subjects) {
-    if (visible.size && !visible.has(subject.subject)) continue;
-    const subjectCourses = courses.filter(c => c.subject === subject.subject);
-    if (!subjectCourses.length) continue;
-    const cards = subjectCourses.map(c => {
+  const subjectChips = allSubjects.map(s => {
+    const label = catalogue.find(c => c.subject === s)?.subject_label || _subjectLabel(s);
+    return `<button class="filter-chip ${visibleSubjects.has(s) ? 'active' : ''}" onclick="toggleFilterSubject('${escapeHtml(s)}')">${escapeHtml(label)}</button>`;
+  }).join('');
+  const filtered = catalogue.filter(c => {
+    const subjectMatch = visibleSubjects.size === 0 || visibleSubjects.has(c.subject);
+    const systemMatch = visibleSystems.size === 0 || visibleSystems.has(c.system);
+    return subjectMatch && systemMatch;
+  });
+  const bySubject = {};
+  for (const c of filtered) {
+    bySubject[c.subject] = bySubject[c.subject] || { subject: c.subject, label: c.subject_label, courses: [] };
+    bySubject[c.subject].courses.push(c);
+  }
+  const sections = Object.values(bySubject).sort((a, b) => (a.label || '').localeCompare(b.label || '')).map(group => {
+    const cards = group.courses.sort((a, b) => (a.system_label || '').localeCompare(b.system_label || '')).map(c => {
       const isSelected = selected.has(c.pack_id);
       return `
         <div class="course-card ${isSelected ? 'selected' : ''}" data-pack="${escapeHtml(c.pack_id)}" onclick="toggleCourse('${escapeHtml(c.pack_id)}')">
@@ -1167,18 +1238,12 @@ function renderCourseManager({ backAction, saveLabel, onSave }) {
           <span class="course-path">${escapeHtml(c.system_label)} · ${escapeHtml(c.level || '')}</span>
         </div>`;
     }).join('');
-    sections.push(`
+    return `
       <div class="course-section">
-        <div class="course-section-title">${escapeHtml(subject.label || _subjectLabel(subject.subject))}</div>
+        <div class="course-section-title">${escapeHtml(group.label || _subjectLabel(group.subject))}</div>
         <div class="course-grid">${cards}</div>
-      </div>`);
-  }
-  const selectedSubjects = Array.from(new Set(
-    onboardingState.selected_packs.map(pid => {
-      const c = courses.find(x => x.pack_id === pid);
-      return c ? c.subject : null;
-    }).filter(Boolean)
-  ));
+      </div>`;
+  });
   renderStudentShell(`
     <div class="course-manager">
       <div class="back-row"><button class="btn text small" onclick="${backAction}">← Back</button></div>
@@ -1186,8 +1251,15 @@ function renderCourseManager({ backAction, saveLabel, onSave }) {
         <h2>Choose your courses</h2>
         <p>Pick any mix of subjects, curriculum paths, and year levels. You can change these at any time in Settings.</p>
       </div>
-      <div class="filter-bar">${chips}</div>
-      ${sections.length ? sections.join('') : '<p class="empty-filter">Select a subject to see available courses.</p>'}
+      <div class="filter-group">
+        <div class="filter-label">Curriculum path</div>
+        <div class="filter-bar">${systemChips || '<span class="empty-filter">No paths available</span>'}</div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Subject</div>
+        <div class="filter-bar">${subjectChips || '<span class="empty-filter">No subjects available</span>'}</div>
+      </div>
+      ${sections.length ? sections.join('') : '<p class="empty-filter">Select a curriculum path and/or subject to see available courses.</p>'}
       <div class="cm-actions">
         <div class="count"><span id="selectedCount">${selected.size}</span> course${selected.size === 1 ? '' : 's'} selected</div>
         <div style="display:flex;gap:10px;">
@@ -1199,11 +1271,19 @@ function renderCourseManager({ backAction, saveLabel, onSave }) {
   `);
 }
 
+function toggleFilterSystem(system) {
+  const set = new Set(onboardingState.visibleSystems || []);
+  if (set.has(system)) set.delete(system); else set.add(system);
+  onboardingState.visibleSystems = Array.from(set);
+  const back = onboardingState.backToHome ? 'showStudentHome()' : 'showSettings()';
+  const save = onboardingState.backToHome ? 'saveOnboarding()' : 'saveSettingsCourses()';
+  renderCourseManager({ backAction: back, saveLabel: onboardingState.backToHome ? 'Save courses & start' : 'Save courses', onSave: save });
+}
+
 function toggleFilterSubject(subject) {
   const set = new Set(onboardingState.visibleSubjects || []);
   if (set.has(subject)) set.delete(subject); else set.add(subject);
   onboardingState.visibleSubjects = Array.from(set);
-  // Re-render preserving scroll is tricky; re-render is fast enough here.
   const back = onboardingState.backToHome ? 'showStudentHome()' : 'showSettings()';
   const save = onboardingState.backToHome ? 'saveOnboarding()' : 'saveSettingsCourses()';
   renderCourseManager({ backAction: back, saveLabel: onboardingState.backToHome ? 'Save courses & start' : 'Save courses', onSave: save });
@@ -1223,7 +1303,7 @@ async function saveCourseSelection() {
   const selectedSet = new Set(onboardingState.selected_packs);
   const selectedSubjects = Array.from(new Set(
     Array.from(selectedSet).map(pid => {
-      const c = courses.find(x => x.pack_id === pid);
+      const c = catalogue.find(x => x.pack_id === pid);
       return c ? c.subject : null;
     }).filter(Boolean)
   ));
@@ -1242,6 +1322,7 @@ async function saveOnboarding() {
   try {
     const res = await saveCourseSelection();
     currentUser = await api('/auth/me');
+    await loadCatalogue();
     await loadSubjects();
     if (res.diagnostic_queue && res.diagnostic_queue.length) {
       startOnboardingDiagnostics(res.diagnostic_queue);
@@ -1260,6 +1341,7 @@ async function saveSettingsCourses() {
   try {
     await saveCourseSelection();
     currentUser = await api('/auth/me');
+    await loadCatalogue();
     await loadSubjects();
     showSettings();
   } catch (e) {
@@ -1415,6 +1497,7 @@ async function removePackFromProfile(packId) {
       }),
     });
     currentUser = await api('/auth/me');
+    await loadCatalogue();
     await loadSubjects();
     showSettings();
   } catch (e) {

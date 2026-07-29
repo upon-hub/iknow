@@ -15,8 +15,9 @@ Endpoints:
   GET  /api/packs/{pack_id}   -> full detail for one pack
   POST /api/session           -> start a session (accepts pack_id), returns first question
   POST /api/session/{id}/turn -> submit an answer, get the grade + next question
-  GET  /api/subjects          -> subject -> system -> pack tree
-  GET  /api/subjects/me       -> subject tree filtered by the student's profile
+  GET  /api/subjects          -> full subject -> system -> pack catalogue
+  GET  /api/subjects/me       -> same catalogue, student-authenticated
+  GET  /api/profile/courses   -> only the courses selected in the student's profile
   GET  /api/pack/{id}/concept/{cid} -> micro-lesson for one concept
   POST /api/chat/{session_id}  -> tutor chat turn with hint ladder
   GET  /api/chat/memory/{pack_id} -> learner-state projection
@@ -519,18 +520,56 @@ def _difficulty_label(pack: Any) -> str:
     return "Level 3 / A2 / HL"
 
 
+def _normalise_cluster(cluster: str) -> str:
+    return str(cluster or "").replace("_", " ").title()
+
+
+@app.get("/api/profile/courses")
+async def list_profile_courses(
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> dict[str, Any]:
+    """Return the courses currently selected in the student's profile.
+
+    This drives the sidebar and the Settings "My courses" view. It is different
+    from /api/subjects (full catalogue) and /api/subjects/me (all visible packs).
+    """
+    if user.role != "student":
+        raise HTTPException(status_code=403, detail="students only")
+
+    from edututor_api.auth.service import get_student_profile
+
+    profile = await get_student_profile(user)
+    selected_pack_ids = profile.get("selected_pack_ids", [])
+    course_rows = []
+    for pack_id in selected_pack_ids:
+        pack = _registry.get(pack_id)
+        if pack is None:
+            continue
+        course_rows.append(
+            {
+                "pack_id": pack_id,
+                "subject": pack.subject,
+                "subject_label": _subject_label(pack.subject),
+                "system": _pack_curriculum(pack) or pack.credential_schema,
+                "system_label": _system_label(pack.credential_schema),
+                "cluster": pack.cluster,
+                "cluster_label": _normalise_cluster(pack.cluster),
+                "level": pack.level,
+                "title": pack.title,
+                "credential_schema": pack.credential_schema,
+            }
+        )
+    return {"courses": course_rows}
+
+
 @app.get("/api/subjects/me")
 async def list_subjects_for_me(
     user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> dict[str, Any]:
-    """Subject tree filtered by the authenticated student's profile.
-
-    Returns every pack when the user has no profile set, so the page can still
-    show a complete chooser during onboarding.
-    """
+    """Full catalogue for the current student (no profile filtering)."""
     if user.role != "student":
         raise HTTPException(status_code=403, detail="students only")
-    all_packs = [p for p in _registry.all() if _is_profile_match(p, user)]
+    all_packs = [p for p in _registry.all() if _is_visible_pack(p)]
     return {"subjects": _build_subject_tree(all_packs), "default_pack": DEFAULT_PACK_ID}
 
 
