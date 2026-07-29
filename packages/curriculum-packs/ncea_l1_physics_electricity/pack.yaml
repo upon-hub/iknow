@@ -1,0 +1,17 @@
+pack_id: ncea_l1_physics_electricity
+schema_version: 2
+credential_schema: ncea_v2024
+subject: science
+level: l1
+cluster: electricity
+title: "NCEA Level 1 Science \u2014 Electricity and Magnetism"
+description: "PLACEHOLDER skeleton pack for NCEA Level 1 Science \u2014 Electricity\
+  \ and Magnetism. Content has not yet been verified against an official source."
+source: PLACEHOLDER
+license: educational_use
+last_updated: '2026-07-29'
+band_descriptors:
+  N: 'Not Achieved: insufficient evidence of understanding.'
+  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
+  M: 'Merit: demonstrates in-depth understanding and application.'
+  E: 'Excellence: comprehensive understanding with insightful synthesis.'

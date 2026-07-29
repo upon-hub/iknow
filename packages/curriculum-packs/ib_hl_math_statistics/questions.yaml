@@ -1,0 +1,29 @@
+phases:
+  anchor:
+    question: 'Calculate the mean of the data set: 4, 7, 8, 9, 12.'
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  standard_practice:
+    question: A bag contains 3 red and 5 blue marbles. One marble is drawn at random.
+      Find the probability of drawing red.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  transfer_challenge:
+    question: A survey of 50 students finds a mean study time of 6.2 hours with standard
+      deviation 1.5. Interpret the spread of the data.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+concepts:
+  statistics:
+    explanation: 'TODO: write a concise explanation of statistics.'
+    worked_example: 'TODO: write a worked example for statistics.'
+    your_turn_question: 'TODO: write a your-turn question for statistics.'
+    verification_question: 'TODO: write a verification question for statistics.'
+    hint_ladder:
+    - 'TODO: write a first hint.'
+    - 'TODO: write a second hint.'
+    - 'TODO: write a worked hint.'
+    source_ref: PLACEHOLDER

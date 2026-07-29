@@ -1,0 +1,29 @@
+phases:
+  anchor:
+    question: A car accelerates from rest to 10 m/s in 5 s. Calculate its acceleration.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  standard_practice:
+    question: A 2 kg mass is acted on by a net force of 8 N. Calculate its acceleration
+      using Newton's second law.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  transfer_challenge:
+    question: A ball is thrown vertically upward at 15 m/s. Use energy or kinematics
+      to find the maximum height reached.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+concepts:
+  mechanics:
+    explanation: 'TODO: write a concise explanation of mechanics.'
+    worked_example: 'TODO: write a worked example for mechanics.'
+    your_turn_question: 'TODO: write a your-turn question for mechanics.'
+    verification_question: 'TODO: write a verification question for mechanics.'
+    hint_ladder:
+    - 'TODO: write a first hint.'
+    - 'TODO: write a second hint.'
+    - 'TODO: write a worked hint.'
+    source_ref: PLACEHOLDER

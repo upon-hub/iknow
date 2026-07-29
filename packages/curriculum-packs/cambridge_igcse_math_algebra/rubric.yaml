@@ -1,0 +1,13 @@
+criteria:
+- id: algebra_conceptual_understanding
+  concept: algebra
+  description: Demonstrate understanding of key algebra ideas.
+  achieved: States one relevant definition or fact.
+  merit: Explains how the key idea applies in a familiar context.
+  excellence: Synthesises multiple ideas to explain or predict in an unfamiliar context.
+- id: algebra_problem_solving
+  concept: algebra
+  description: Apply algebra knowledge to solve problems.
+  achieved: Follows a given procedure with some accuracy.
+  merit: Selects and applies appropriate procedures correctly.
+  excellence: Chooses efficient strategies and justifies reasoning.

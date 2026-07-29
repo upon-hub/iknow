@@ -10,7 +10,7 @@ pack_id: ncea_l1_physics_waves
 schema_version: 2
 credential_schema: ncea_v2024
 subject: science
-level: 1
+level: l1
 cluster: waves
 title: NCEA Level 1 Science — Wave Behaviour
 description: >-

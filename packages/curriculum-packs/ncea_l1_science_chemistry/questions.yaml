@@ -1,0 +1,28 @@
+phases:
+  anchor:
+    question: 'Balance the equation: CH4 + O2 -> CO2 + H2O.'
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  standard_practice:
+    question: Calculate the molar mass of NaCl given Na = 23.0 and Cl = 35.5.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  transfer_challenge:
+    question: A student reacts magnesium with hydrochloric acid. Explain how they
+      could maximise the rate of reaction.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+concepts:
+  chemistry:
+    explanation: 'TODO: write a concise explanation of chemistry.'
+    worked_example: 'TODO: write a worked example for chemistry.'
+    your_turn_question: 'TODO: write a your-turn question for chemistry.'
+    verification_question: 'TODO: write a verification question for chemistry.'
+    hint_ladder:
+    - 'TODO: write a first hint.'
+    - 'TODO: write a second hint.'
+    - 'TODO: write a worked hint.'
+    source_ref: PLACEHOLDER

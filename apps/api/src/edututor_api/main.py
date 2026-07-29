@@ -89,7 +89,7 @@ _CURRICULUM_PATHS: dict[str, str] = {
 _LEVEL_YEAR_MAP: dict[str, int] = {
     "year_9": 9,
     "year_10": 10,
-    "myp": 9,
+    "myp": 10,
     "igcse": 10,
     "l1": 11,
     "1": 11,

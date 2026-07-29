@@ -1,0 +1,17 @@
+pack_id: ncea_l3_physics_waves
+schema_version: 2
+credential_schema: ncea_v2024
+subject: physics
+level: l3
+cluster: waves
+title: "NCEA Level 3 Physics \u2014 Waves"
+description: "PLACEHOLDER skeleton pack for NCEA Level 3 Physics \u2014 Waves. Content\
+  \ has not yet been verified against an official source."
+source: PLACEHOLDER
+license: educational_use
+last_updated: '2026-07-29'
+band_descriptors:
+  N: 'Not Achieved: insufficient evidence of understanding.'
+  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
+  M: 'Merit: demonstrates in-depth understanding and application.'
+  E: 'Excellence: comprehensive understanding with insightful synthesis.'

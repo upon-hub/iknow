@@ -1,0 +1,20 @@
+pack_id: ib_hl_math_algebra
+schema_version: 2
+credential_schema: ib_v2024
+subject: math
+level: hl
+cluster: algebra
+title: "IB HL Mathematics \u2014 Algebra"
+description: "PLACEHOLDER skeleton pack for IB HL Mathematics \u2014 Algebra. Content\
+  \ has not yet been verified against an official source."
+source: PLACEHOLDER
+license: educational_use
+last_updated: '2026-07-29'
+band_descriptors:
+  '1': 'Band 1: minimal or irrelevant response.'
+  '2': 'Band 2: limited, partially relevant response.'
+  '3': 'Band 3: some relevant knowledge with significant gaps.'
+  '4': 'Band 4: adequate understanding of basic content.'
+  '5': 'Band 5: good understanding and application in familiar contexts.'
+  '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
+  '7': 'Band 7: sophisticated, accurate, and insightful response.'

@@ -1,0 +1,30 @@
+phases:
+  anchor:
+    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
+      resistance.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  standard_practice:
+    question: "Two 4 \u03A9 resistors are connected in series to a 12 V battery. Calculate\
+      \ the current in the circuit."
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  transfer_challenge:
+    question: Explain why the total resistance of resistors in parallel is less than
+      the smallest individual resistance.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+concepts:
+  electricity:
+    explanation: 'TODO: write a concise explanation of electricity.'
+    worked_example: 'TODO: write a worked example for electricity.'
+    your_turn_question: 'TODO: write a your-turn question for electricity.'
+    verification_question: 'TODO: write a verification question for electricity.'
+    hint_ladder:
+    - 'TODO: write a first hint.'
+    - 'TODO: write a second hint.'
+    - 'TODO: write a worked hint.'
+    source_ref: PLACEHOLDER

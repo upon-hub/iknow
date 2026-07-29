@@ -1,0 +1,28 @@
+phases:
+  anchor:
+    question: Name the three main types of rock.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  standard_practice:
+    question: Describe one way sedimentary rock can be formed.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+  transfer_challenge:
+    question: Explain how plate tectonics can lead to volcanic activity at a destructive
+      boundary.
+    sample_answers:
+      strong: 'TODO: author a strong sample answer.'
+      weak: 'TODO: author a weak sample answer.'
+concepts:
+  earth_science:
+    explanation: 'TODO: write a concise explanation of earth_science.'
+    worked_example: 'TODO: write a worked example for earth_science.'
+    your_turn_question: 'TODO: write a your-turn question for earth_science.'
+    verification_question: 'TODO: write a verification question for earth_science.'
+    hint_ladder:
+    - 'TODO: write a first hint.'
+    - 'TODO: write a second hint.'
+    - 'TODO: write a worked hint.'
+    source_ref: PLACEHOLDER

@@ -1,0 +1,19 @@
+pack_id: cambridge_a_level_science_earth_science
+schema_version: 2
+credential_schema: cambridge_v2024
+subject: science
+level: a_level
+cluster: earth_science
+title: "Cambridge A-Level Science \u2014 Earth Science"
+description: "PLACEHOLDER skeleton pack for Cambridge A-Level Science \u2014 Earth\
+  \ Science. Content has not yet been verified against an official source."
+source: PLACEHOLDER
+license: educational_use
+last_updated: '2026-07-29'
+band_descriptors:
+  E: 'Grade E: basic recall of some relevant ideas.'
+  D: 'Grade D: limited understanding of straightforward concepts.'
+  C: 'Grade C: sound understanding of core content and routine procedures.'
+  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
+  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
+  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'

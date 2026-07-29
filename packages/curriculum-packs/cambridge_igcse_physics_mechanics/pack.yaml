@@ -1,0 +1,19 @@
+pack_id: cambridge_igcse_physics_mechanics
+schema_version: 2
+credential_schema: cambridge_v2024
+subject: science
+level: igcse
+cluster: mechanics
+title: "Cambridge IGCSE Science \u2014 Mechanics"
+description: "PLACEHOLDER skeleton pack for Cambridge IGCSE Science \u2014 Mechanics.\
+  \ Content has not yet been verified against an official source."
+source: PLACEHOLDER
+license: educational_use
+last_updated: '2026-07-29'
+band_descriptors:
+  E: 'Grade E: basic recall of some relevant ideas.'
+  D: 'Grade D: limited understanding of straightforward concepts.'
+  C: 'Grade C: sound understanding of core content and routine procedures.'
+  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
+  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
+  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
