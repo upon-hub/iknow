@@ -111,22 +111,12 @@ def _is_visible_pack(pack: Any) -> bool:
 
 
 def _is_profile_match(pack: Any, user: UserResponse) -> bool:
-    """A pack matches a student profile if the curriculum path and approximate
-    year band align. Defaults to True for profiles that have not been set up yet.
-    """
+    """A pack matches a student profile if it is a visible pack.
 
-    if user.role != "student" or not user.curriculum or not user.year_level:
-        return _is_visible_pack(pack)
-    curriculum = _pack_curriculum(pack)
-    if curriculum and curriculum != user.curriculum:
-        return False
-    year_band = _pack_year_level(pack)
-    try:
-        user_year = int(user.year_level.split("_")[-1])
-    except ValueError:
-        user_year = 11
-    # Allow one year below the pack's typical band (foundation/revision) and one above (stretch).
-    return user_year - 1 <= year_band <= user_year + 1
+    Students can freely mix subjects, curriculum paths, and year levels, so we
+    no longer filter by a single declared curriculum or year band.
+    """
+    return _is_visible_pack(pack)
 
 
 DATA_DIR = Path("data")

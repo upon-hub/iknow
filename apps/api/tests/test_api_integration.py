@@ -192,6 +192,7 @@ def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
     assert body["default_pack"] == "ncea_l1_physics_waves"
     subjects = {s["subject"] for s in body["subjects"]}
     assert "physics" in subjects
+    assert "science" in subjects
     assert "math" in subjects
     math = next(s for s in body["subjects"] if s["subject"] == "math")
     assert math["label"] == "Math"
@@ -199,12 +200,17 @@ def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
     assert any(sys["label"] == "NCEA" for sys in math["systems"])
     ncea = next(sys for sys in math["systems"] if sys["label"] == "NCEA")
     assert any(topic["label"] == "Linear Relationships" for topic in ncea["topics"])
-    physics = next(s for s in body["subjects"] if s["subject"] == "physics")
-    assert physics["label"] == "Physics"
+    # Lower-year physics topics are grouped under Science (Year 9-11).
+    science = next(s for s in body["subjects"] if s["subject"] == "science")
+    assert science["label"] == "Science"
     assert any(
         sys["label"] == "NCEA" and any(t["label"] == "Waves" for t in sys["topics"])
-        for sys in physics["systems"]
+        for sys in science["systems"]
     )
+    # Upper-year physics topics remain under Physics (Year 12+).
+    physics = next(s for s in body["subjects"] if s["subject"] == "physics")
+    assert physics["label"] == "Physics"
+    assert any(sys["label"] == "Cambridge" for sys in physics["systems"])
 
 
 def test_pack_concepts_endpoint_lists_concepts(client: TestClient) -> None:

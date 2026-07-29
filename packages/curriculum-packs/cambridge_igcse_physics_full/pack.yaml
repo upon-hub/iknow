@@ -3,10 +3,10 @@
 pack_id: cambridge_igcse_physics_full
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: physics
+subject: science
 level: igcse
 cluster: igcse_physics
-title: Cambridge IGCSE Physics — Full Course
+title: Cambridge IGCSE Science — Physics Strand
 description: >-
   Complete IGCSE Physics coverage matching Khan Academy high-school physics breadth: motion, forces, energy, waves, light, electricity, and magnetism.
 source: PLACEHOLDER_pending_source_verification
