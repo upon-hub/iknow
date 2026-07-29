@@ -1345,9 +1345,9 @@ function pathIcon(system) {
 }
 
 function levelLabel(level, system) {
-  const raw = String(level || '');
-  if (!raw || raw === 'All levels') return 'All levels';
-  const ncea = { l1: 'Level 1', l2: 'Level 2', l3: 'Level 3', l4: 'Level 4' };
+  const raw = String(level || '').toLowerCase().trim();
+  if (!raw || raw === 'all levels') return 'All levels';
+  const ncea = { '1': 'Level 1', 'l1': 'Level 1', '2': 'Level 2', 'l2': 'Level 2', '3': 'Level 3', 'l3': 'Level 3', '4': 'Level 4', 'l4': 'Level 4' };
   if (ncea[raw]) return ncea[raw];
   if (raw === 'igcse') return 'IGCSE';
   if (raw === 'as') return 'AS Level';
@@ -1360,10 +1360,18 @@ function levelLabel(level, system) {
 }
 
 function levelSort(level) {
-  const raw = String(level || '');
-  const order = ['year_9','year_10','myp','igcse','l1','as','a_level','sl','hl','l2','l3'];
-  const idx = order.indexOf(raw);
-  return idx === -1 ? 999 : idx;
+  const raw = String(level || '').toLowerCase().trim();
+  // Map to approximate year band so ordering is stable and path-agnostic.
+  const year = {
+    'year_9': 9, 'myp': 9,
+    'year_10': 10, 'igcse': 10,
+    'l1': 11, '1': 11,
+    'as': 12, 'sl': 12, 'l2': 12,
+    'a_level': 13, 'hl': 13, 'l3': 13,
+  }[raw];
+  if (year !== undefined) return year;
+  const n = parseInt(raw.replace(/^l/, '').replace(/_/g, ''), 10);
+  return (!isNaN(n) && n >= 1 && n <= 13) ? n : 999;
 }
 
 function browseToSubject(subject) {

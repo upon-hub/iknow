@@ -24,12 +24,6 @@ from edututor_api.models.domain.marking import (
     RubricCriterion,
 )
 
-VISIBLE_LEVELS = {"1", "l1", "igcse", "myp", "a_level", "sl", "as"}
-
-
-def _is_visible_pack(pack: CurriculumPack) -> bool:
-    return str(pack.level).lower() in VISIBLE_LEVELS
-
 if TYPE_CHECKING:
     from edututor_api.services.session_orchestrator import Phase
 
@@ -308,14 +302,11 @@ class PackRegistry:
     def catalogue(self) -> list[dict[str, Any]]:
         """Lightweight catalogue for the /api/packs endpoint.
 
-        Only junior-facing packs are exposed in the chooser. Senior packs still
-        load for backward compatibility and direct access, but they stay out of
-        the default student flow.
+        All loaded packs are exposed so students can freely browse subjects,
+        curriculum paths, and year levels without a hardcoded visibility gate.
         """
         out: list[dict[str, Any]] = []
         for pack in self.all():
-            if not _is_visible_pack(pack):
-                continue
             out.append(
                 {
                     "pack_id": pack.pack_id,

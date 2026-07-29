@@ -66,7 +66,6 @@ from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
-_VISIBLE_LEVELS = {"1", "l1", "igcse", "myp", "a_level", "sl", "as"}
 
 
 def _subject_label(subject: str) -> str:
@@ -88,6 +87,8 @@ _CURRICULUM_PATHS: dict[str, str] = {
 
 # Approximate year band for a pack based on its declared level.
 _LEVEL_YEAR_MAP: dict[str, int] = {
+    "year_9": 9,
+    "year_10": 10,
     "myp": 9,
     "igcse": 10,
     "l1": 11,
@@ -96,6 +97,8 @@ _LEVEL_YEAR_MAP: dict[str, int] = {
     "a_level": 13,
     "sl": 12,
     "hl": 13,
+    "l2": 12,
+    "l3": 13,
 }
 
 
@@ -115,19 +118,6 @@ def _pack_year_level(pack: Any) -> int:
 
 def _pack_curriculum(pack: Any) -> str:
     return _CURRICULUM_PATHS.get(pack.credential_schema, "")
-
-
-def _is_visible_pack(pack: Any) -> bool:
-    return str(pack.level).lower() in _VISIBLE_LEVELS
-
-
-def _is_profile_match(pack: Any, user: UserResponse) -> bool:
-    """A pack matches a student profile if it is a visible pack.
-
-    Students can freely mix subjects, curriculum paths, and year levels, so we
-    no longer filter by a single declared curriculum or year band.
-    """
-    return _is_visible_pack(pack)
 
 
 DATA_DIR = Path("data")
@@ -410,8 +400,6 @@ async def list_subjects() -> dict[str, Any]:
     """Hierarchical subject -> curriculum path -> topic cluster -> pack tree."""
     by_subject: dict[str, Any] = {}
     for pack in _registry.all():
-        if not _is_visible_pack(pack):
-            continue
         curriculum = _pack_curriculum(pack) or pack.credential_schema
         by_subject.setdefault(pack.subject, {}).setdefault(curriculum, {}).setdefault(
             pack.cluster, []
@@ -569,7 +557,7 @@ async def list_subjects_for_me(
     """Full catalogue for the current student (no profile filtering)."""
     if user.role != "student":
         raise HTTPException(status_code=403, detail="students only")
-    all_packs = [p for p in _registry.all() if _is_visible_pack(p)]
+    all_packs = list(_registry.all())
     return {"subjects": _build_subject_tree(all_packs), "default_pack": DEFAULT_PACK_ID}
 
 
