@@ -91,6 +91,7 @@ class StudentProfileSetup(BaseModel):
     mixed years are allowed.
     """
 
+    name: str | None = Field(default=None, min_length=1, max_length=120)
     curriculum: Curriculum | None = None
     year_level: YearLevel | None = None
     selected_subjects: list[str] = Field(default_factory=list, max_length=20)
@@ -164,6 +165,13 @@ class PasswordResetResponse(BaseModel):
     status: str
     message: str
     reset_token: str | None = None
+
+
+class ChangePasswordBody(BaseModel):
+    """Change password while logged in."""
+
+    current_password: str = Field(min_length=1)
+    new_password: str = Field(min_length=8, max_length=128)
 
 
 class ProfilesResponse(BaseModel):

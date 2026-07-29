@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 
 from edututor_api.auth.dependency import SESSION_COOKIE, current_parent, current_user
 from edututor_api.auth.models import (
+    ChangePasswordBody,
     ChildProfileCreate,
     ChildProfileResponse,
     ChildProfileUpdate,
@@ -13,7 +14,6 @@ from edututor_api.auth.models import (
     PasswordResetRequest,
     PasswordResetResponse,
     ProfilesResponse,
-    Role,
     StudentProfileResponse,
     StudentProfileSetup,
     UserCreate,
@@ -22,6 +22,7 @@ from edututor_api.auth.models import (
 )
 from edututor_api.auth.service import (
     authenticate_user,
+    change_password,
     confirm_password_reset,
     create_child_profile,
     create_session_token,
@@ -77,16 +78,17 @@ async def login(body: UserLogin, response: Response) -> UserResponse:
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="invalid email or password",
+            detail="Invalid email or password.",
         )
     token = create_session_token(user)
     _set_session_cookie(response, token)
     return user
 
 
-@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
-async def logout(response: Response) -> None:
+@router.post("/logout")
+async def logout(response: Response) -> dict[str, str]:
     _clear_session_cookie(response)
+    return {"status": "ok"}
 
 
 @router.get("/me", response_model=UserResponse)
@@ -103,8 +105,6 @@ async def profiles(user: UserResponse = Depends(current_user)) -> ProfilesRespon
 async def read_student_profile(
     user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> StudentProfileResponse:
-    if user.role != Role.STUDENT:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="students only")
     return StudentProfileResponse(**await get_student_profile(user))
 
 
@@ -113,46 +113,10 @@ async def edit_student_profile(
     body: StudentProfileSetup,
     user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> StudentProfileResponse:
-    if user.role != Role.STUDENT:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="students only")
     try:
         return StudentProfileResponse(**await update_student_profile(user, body))
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
-
-
-@router.post("/children", response_model=ChildProfileResponse, status_code=status.HTTP_201_CREATED)
-async def create_child(
-    body: ChildProfileCreate,
-    parent: UserResponse = Depends(current_parent),  # noqa: B008
-) -> ChildProfileResponse:
-    try:
-        return await create_child_profile(parent, body)
-    except PermissionError as exc:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
-    except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
-
-
-@router.patch("/children/{child_id}", response_model=ChildProfileResponse)
-async def edit_child(
-    child_id: str,
-    body: ChildProfileUpdate,
-    parent: UserResponse = Depends(current_parent),  # noqa: B008
-) -> ChildProfileResponse:
-    try:
-        return await update_child_profile(parent, child_id, body)
-    except PermissionError as exc:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
-    except LookupError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
-    except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
-
-
-@router.get("/children", response_model=list[ChildProfileResponse])
-async def children(user: UserResponse = Depends(current_user)) -> list[ChildProfileResponse]:  # noqa: B008
-    return await list_child_profiles_for_user(user)
 
 
 @router.post("/password-reset/request", response_model=PasswordResetResponse)
@@ -162,4 +126,42 @@ async def password_reset_request(body: PasswordResetRequest) -> PasswordResetRes
 
 @router.post("/password-reset/confirm", response_model=PasswordResetResponse)
 async def password_reset_confirm(body: PasswordResetConfirm) -> PasswordResetResponse:
-    return await confirm_password_reset(body.token, body.new_password)
+    try:
+        return await confirm_password_reset(body.token, body.new_password)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+
+@router.post("/change-password", response_model=PasswordResetResponse)
+async def edit_password(
+    body: ChangePasswordBody,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> PasswordResetResponse:
+    try:
+        return await change_password(user, body)
+    except (LookupError, ValueError) as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+
+@router.post("/children", response_model=ChildProfileResponse, status_code=status.HTTP_201_CREATED)
+async def create_child(
+    body: ChildProfileCreate,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> ChildProfileResponse:
+    return await create_child_profile(parent, body)
+
+
+@router.patch("/children/{child_id}", response_model=ChildProfileResponse)
+async def update_child(
+    child_id: str,
+    body: ChildProfileUpdate,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> ChildProfileResponse:
+    return await update_child_profile(parent, child_id, body)
+
+
+@router.get("/children", response_model=list[ChildProfileResponse])
+async def list_children(
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> list[ChildProfileResponse]:
+    return await list_child_profiles_for_user(user)

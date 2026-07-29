@@ -521,11 +521,13 @@
     outline:none; transition: border-color .15s ease, box-shadow .15s ease;
   }
   .settings-row input:focus, .settings-row select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+  .settings-row input:read-only, .settings-row select:read-only { background:var(--surface-soft); color:var(--muted); }
   .settings-row .value { font-size:14px; padding:10px 0; }
   .settings-row .value.muted { color:var(--muted); }
   .settings-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
   .settings-head h3 { margin:0; }
   .settings-foot { display:flex; justify-content:flex-end; gap:10px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+  .settings-foot .hint { margin-right:auto; font-size:13px; color:var(--muted); }
   .course-list-grid { display:flex; flex-direction:column; gap:10px; }
   .course-list-item {
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -1581,25 +1583,45 @@ async function showSettings() {
   try { profile = await api('/auth/profile'); } catch {}
 
   const profileHtml = `
-    <div class="settings-group">
-      <div class="settings-head"><h3>Profile</h3></div>
+    <form class="settings-group" id="profileForm" onsubmit="event.preventDefault(); saveProfile();">
+      <div class="settings-head">
+        <h3>Profile</h3>
+        <button type="button" class="btn text small" id="editProfileBtn" onclick="toggleProfileEdit(true)">Edit</button>
+      </div>
       <div class="settings-row">
         <label>Name</label>
-        <div class="value">${escapeHtml(currentUser.name || '')}</div>
+        <input type="text" id="profileName" value="${escapeHtml(currentUser.name || '')}" readonly />
       </div>
       <div class="settings-row">
         <label>Email</label>
-        <div class="value">${escapeHtml(currentUser.email || '')}</div>
+        <input type="email" id="profileEmail" value="${escapeHtml(currentUser.email || '')}" readonly />
       </div>
       <div class="settings-row">
         <label>Default curriculum</label>
-        <div class="value muted">${escapeHtml(profile.curriculum ? (profile.curriculum.toUpperCase()) : 'Not set')}</div>
+        <select id="profileCurriculum" disabled>
+          <option value="" ${!profile.curriculum ? 'selected' : ''}>Not set</option>
+          <option value="ncea" ${profile.curriculum === 'ncea' ? 'selected' : ''}>NCEA</option>
+          <option value="cambridge" ${profile.curriculum === 'cambridge' ? 'selected' : ''}>Cambridge</option>
+          <option value="ib" ${profile.curriculum === 'ib' ? 'selected' : ''}>IB</option>
+        </select>
       </div>
       <div class="settings-row">
         <label>Default year level</label>
-        <div class="value muted">${escapeHtml(profile.year_level ? profile.year_level.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Not set')}</div>
+        <select id="profileYearLevel" disabled>
+          <option value="" ${!profile.year_level ? 'selected' : ''}>Not set</option>
+          <option value="year_9" ${profile.year_level === 'year_9' ? 'selected' : ''}>Year 9</option>
+          <option value="year_10" ${profile.year_level === 'year_10' ? 'selected' : ''}>Year 10</option>
+          <option value="year_11" ${profile.year_level === 'year_11' ? 'selected' : ''}>Year 11</option>
+          <option value="year_12" ${profile.year_level === 'year_12' ? 'selected' : ''}>Year 12</option>
+          <option value="year_13" ${profile.year_level === 'year_13' ? 'selected' : ''}>Year 13</option>
+        </select>
       </div>
-    </div>
+      <div class="settings-foot" id="profileActions" style="display:none">
+        <span class="hint" id="profileStatus"></span>
+        <button type="button" class="btn text small" onclick="toggleProfileEdit(false)">Cancel</button>
+        <button type="submit" class="btn accent">Save profile</button>
+      </div>
+    </form>
   `;
 
   let coursesHtml = '<div class="course-list-empty">No courses selected. Add courses to start learning.</div>';
@@ -1722,7 +1744,7 @@ async function changePassword() {
   if (newPass.length < 8) { status.textContent = 'New password must be at least 8 characters.'; return; }
   if (newPass !== confirm) { status.textContent = 'New passwords do not match.'; return; }
   try {
-    await api('/auth/reset-password', { method:'POST', body: JSON.stringify({ current_password: current, new_password: newPass }) });
+    await api('/auth/change-password', { method:'POST', body: JSON.stringify({ current_password: current, new_password: newPass }) });
     $('currentPassword').value = '';
     $('newPassword').value = '';
     $('confirmPassword').value = '';
@@ -1730,6 +1752,53 @@ async function changePassword() {
     status.className = 'password-status ok';
   } catch (e) {
     status.textContent = e.message;
+  }
+}
+
+function toggleProfileEdit(editing) {
+  const name = $('profileName');
+  const curriculum = $('profileCurriculum');
+  const yearLevel = $('profileYearLevel');
+  const actions = $('profileActions');
+  const editBtn = $('editProfileBtn');
+  if (!name || !actions) return;
+  name.readOnly = !editing;
+  curriculum.disabled = !editing;
+  yearLevel.disabled = !editing;
+  actions.style.display = editing ? 'flex' : 'none';
+  if (editBtn) editBtn.style.display = editing ? 'none' : 'inline-block';
+  if (!editing) {
+    showSettings();
+  }
+}
+
+async function saveProfile() {
+  const name = $('profileName').value.trim();
+  const curriculum = $('profileCurriculum').value;
+  const yearLevel = $('profileYearLevel').value;
+  const status = $('profileStatus');
+  if (!name) { status.textContent = 'Name is required.'; status.style.color = 'var(--danger)'; return; }
+  try {
+    await api('/auth/profile', {
+      method: 'PATCH',
+      body: JSON.stringify({
+        name,
+        curriculum: curriculum || null,
+        year_level: yearLevel || null,
+        selected_subjects: [],
+        selected_pack_ids: [],
+      }),
+    });
+    currentUser = await api('/auth/me');
+    status.textContent = 'Profile saved.';
+    status.style.color = 'var(--accent)';
+    setTimeout(() => {
+      window.__settingsTab = 'user';
+      showSettings();
+    }, 800);
+  } catch (e) {
+    status.textContent = e.message;
+    status.style.color = 'var(--danger)';
   }
 }
 

@@ -19,6 +19,7 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 from edututor_api.auth.models import (
+    ChangePasswordBody,
     ChildProfileCreate,
     ChildProfileResponse,
     ChildProfileUpdate,
@@ -392,9 +393,12 @@ async def update_student_profile(
     selected_packs = list(dict.fromkeys(data.selected_pack_ids))[:20]
 
     async with aiosqlite.connect(_db_path) as db:
-        if curriculum is not None or year_level is not None:
+        if curriculum is not None or year_level is not None or data.name is not None:
             updates = []
             params: list[Any] = []
+            if data.name is not None:
+                updates.append("name = ?")
+                params.append(data.name)
             if curriculum is not None:
                 updates.append("curriculum = ?")
                 params.append(curriculum)
@@ -420,6 +424,8 @@ async def update_student_profile(
 
     # Refresh the in-memory claim with whatever was persisted.
     update: dict[str, Any] = {}
+    if data.name is not None:
+        update["name"] = data.name
     if curriculum is not None:
         update["curriculum"] = curriculum
     if year_level is not None:
@@ -680,6 +686,30 @@ async def confirm_password_reset(token: str, new_password: str) -> PasswordReset
         await db.execute(
             "UPDATE password_reset_tokens SET consumed_at = ? WHERE id = ?",
             (now.isoformat(), token_id),
+        )
+        await db.commit()
+    return PasswordResetResponse(
+        status="ok",
+        message="Password updated successfully.",
+        reset_token=None,
+    )
+
+
+async def change_password(user: UserResponse, body: ChangePasswordBody) -> PasswordResetResponse:
+    """Change the logged-in user's password after verifying the current one."""
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT password_hash FROM users WHERE id = ?", (user.id,))
+        row = await cur.fetchone()
+        if row is None:
+            raise LookupError("user not found")
+        if not _verify_password(body.current_password, row["password_hash"]):
+            raise ValueError("current password is incorrect")
+        await db.execute(
+            "UPDATE users SET password_hash = ? WHERE id = ?",
+            (_hash_password(body.new_password), user.id),
         )
         await db.commit()
     return PasswordResetResponse(
