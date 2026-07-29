@@ -41,7 +41,10 @@ class YearLevel(StrEnum):
 
 
 def _valid_year_for_curriculum(curriculum: str, year_level: str) -> bool:
-    """Enforce curriculum-specific start years."""
+    """Enforce curriculum-specific start years.
+
+    Kept for legacy registration defaults; mixed-path profiles are now allowed.
+    """
 
     if curriculum == "ncea":
         return year_level in {"year_11", "year_12", "year_13"}

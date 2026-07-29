@@ -374,7 +374,14 @@ async def update_student_profile(
     await _ensure_schema()
     curriculum = (data.curriculum.value if data.curriculum else user.curriculum) or "ncea"
     year_level = (data.year_level.value if data.year_level else user.year_level) or "year_11"
-    if user.role == Role.STUDENT and not _valid_year_for_curriculum(curriculum, year_level):
+    # Mixed-path / mixed-year profiles are allowed; only validate when both fields
+    # are explicitly supplied.
+    if (
+        data.curriculum
+        and data.year_level
+        and user.role == Role.STUDENT
+        and not _valid_year_for_curriculum(curriculum, year_level)
+    ):
         raise ValueError(
             f"{curriculum.upper()} is not offered for {year_level.replace('_', ' ').title()}"
         )

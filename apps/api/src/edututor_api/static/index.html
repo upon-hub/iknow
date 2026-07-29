@@ -434,6 +434,8 @@
     display:inline-block; margin-top:8px; font-size:10px; font-weight:750; text-transform:uppercase;
     letter-spacing:0.04em; color:var(--accent); background:var(--accent-dim); padding:3px 7px; border-radius:999px;
   }
+  .pack-group { margin-bottom:18px; }
+  .pack-group-title { font-size:12px; font-weight:750; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin:14px 0 8px; }
   .setup-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
   .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; }
   .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:18px; }
@@ -1148,11 +1150,11 @@ function showOnboarding() {
         </div>
       </div>
       <div class="setup-step" id="step-packs">
-        <div class="setup-card">
-          <h3>Pick your courses</h3>
-          <p>These match your curriculum and year band. Add or remove anything later in Settings.</p>
-          <div id="packOptions"></div>
-        </div>
+      <div class="setup-card">
+        <h3>Pick your courses</h3>
+        <p>Choose any mix of curricula, years, and topics. Lower-year physics (Year 9–11) sits under <strong>Science</strong>; senior physics (Year 12+) sits under <strong>Physics</strong>. You can add or remove anything later in Settings.</p>
+        <div id="packOptions"></div>
+      </div>
         <div class="setup-actions">
           <button class="btn secondary" onclick="showStep('subjects')">Back</button>
           <button class="btn accent" id="saveProfileBtn" onclick="saveOnboarding()">Save profile &amp; start assessment</button>
@@ -1165,12 +1167,26 @@ function showOnboarding() {
 
 let onboardingState = { curriculum:'ncea', year_level:'year_11', selected_subjects:[], selected_packs:[], subjects:[] };
 
-function initOnboardingState() {
+async function initOnboardingState() {
   onboardingState.subjects = subjects || [];
   if (currentUser.curriculum) onboardingState.curriculum = currentUser.curriculum;
   if (currentUser.year_level) onboardingState.year_level = currentUser.year_level;
+  // Pre-fill existing profile selections so users can add/remove courses without starting over.
+  try {
+    const profile = await api('/auth/profile');
+    onboardingState.selected_subjects = profile.selected_subjects || [];
+    onboardingState.selected_packs = profile.selected_pack_ids || [];
+  } catch {}
   updateCurriculumUI();
   updateYearUI();
+  updateSubjectUI();
+}
+
+function updateSubjectUI() {
+  const set = new Set(onboardingState.selected_subjects);
+  document.querySelectorAll('#subjectOptions .subject-card').forEach(el => {
+    el.classList.toggle('selected', set.has(el.dataset.value));
+  });
 }
 
 function selectCurriculum(value) {
@@ -1222,35 +1238,50 @@ async function goToPackStep() {
   showStep('packs');
   const holder = $('packOptions');
   if (!holder) return;
-  holder.innerHTML = '<p>Loading matching courses…</p>';
+  holder.innerHTML = '<p>Loading courses…</p>';
   try {
-    const data = await api(`/api/subjects/me?curriculum=${onboardingState.curriculum}&year=${onboardingState.year_level}`);
-    // Prefer /api/subjects/me filtered by current profile, fallback to full catalogue.
+    // Fetch the full catalogue so students can freely mix curricula and year levels.
+    const data = await api('/api/subjects');
     const tree = data.subjects || subjects || [];
+    // Lower-year physics strands are classified as 'science'; treat them as physics for selection.
+    const subjectAliases = { physics: ['physics', 'science'], science: ['science', 'physics'] };
+    const chosenSubjects = new Set(onboardingState.selected_subjects.flatMap(s => subjectAliases[s] || [s]));
     const matchedPacks = [];
     tree.forEach(subject => {
       (subject.systems || []).forEach(system => {
         (system.topics || []).forEach(topic => {
           (topic.packs || []).forEach(pack => {
-            if (onboardingState.selected_subjects.includes(subject.subject)) {
-              matchedPacks.push({ ...pack, subject: subject.subject, subject_label: subject.label, topic_label: topic.label });
+            if (chosenSubjects.has(subject.subject)) {
+              matchedPacks.push({ ...pack, subject: subject.subject, subject_label: subject.label, topic_label: topic.label, system_label: system.label });
             }
           });
         });
       });
     });
     onboardingState.packChoices = matchedPacks;
-    holder.innerHTML = matchedPacks.length ? `
-      <div class="pack-grid">
-        ${matchedPacks.map(pack => `
-          <div class="pack-card" data-value="${escapeHtml(pack.pack_id)}" onclick="togglePack('${escapeHtml(pack.pack_id)}')">
-            <div class="pack-title">${escapeHtml(pack.topic_label || pack.title || normaliseCluster(pack.cluster))}</div>
-            <div class="pack-meta">${escapeHtml(pack.subject_label || _subjectLabel(pack.subject))} · ${escapeHtml(pack.level || '')}</div>
-            <span class="pack-badge">${escapeHtml(pack.difficulty_band || 'Standard')}</span>
+    if (matchedPacks.length) {
+      const grouped = {};
+      matchedPacks.forEach(pack => {
+        const key = `${pack.subject_label || _subjectLabel(pack.subject)} · ${pack.system_label || ''}`;
+        (grouped[key] ||= []).push(pack);
+      });
+      holder.innerHTML = Object.entries(grouped).map(([key, packs]) => `
+        <div class="pack-group">
+          <div class="pack-group-title">${escapeHtml(key)}</div>
+          <div class="pack-grid">
+            ${packs.map(pack => `
+              <div class="pack-card" data-value="${escapeHtml(pack.pack_id)}" onclick="togglePack('${escapeHtml(pack.pack_id)}')">
+                <div class="pack-title">${escapeHtml(pack.topic_label || pack.title || normaliseCluster(pack.cluster))}</div>
+                <div class="pack-meta">${escapeHtml(pack.level || '')} · ${escapeHtml(pack.title || '')}</div>
+                <span class="pack-badge">${escapeHtml(pack.difficulty_band || 'Standard')}</span>
+              </div>
+            `).join('')}
           </div>
-        `).join('')}
-      </div>
-    ` : '<p style="color:var(--muted)">No courses matched your choices yet. Save the profile and more packs will appear as they are added.</p>';
+        </div>
+      `).join('');
+    } else {
+      holder.innerHTML = '<p style="color:var(--muted)">No courses matched your choices yet. Save the profile and more packs will appear as they are added.</p>';
+    }
     updatePackUI();
   } catch (e) {
     holder.innerHTML = `<p style="color:var(--danger)">${escapeHtml(e.message)}</p>`;
@@ -1390,30 +1421,17 @@ async function showSettings() {
       <h3>Profile</h3>
       <div class="settings-row">
         <label>Name</label>
-        <input type="text" id="settingsName" value="${escapeHtml(currentUser.name || '')}" />
+        <div class="value">${escapeHtml(currentUser.name || '')}</div>
       </div>
       <div class="settings-row">
         <label>Email</label>
         <div class="value">${escapeHtml(currentUser.email || '')}</div>
       </div>
       <div class="settings-row">
-        <label>Curriculum path</label>
-        <select id="settingsCurriculum">
-          ${[['ncea','NCEA'],['cambridge','Cambridge'],['ib','IB']].map(([value,label]) => `
-            <option value="${value}" ${profile.curriculum === value ? 'selected' : ''}>${escapeHtml(label)}</option>
-          `).join('')}
-        </select>
+        <label>Curriculum / Year</label>
+        <div class="value">${escapeHtml((profile.curriculum || 'ncea').toUpperCase())} · ${escapeHtml((profile.year_level || 'year_11').replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase()))}</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">You can mix NCEA, Cambridge, and IB, and choose different year levels for each course below.</p>
       </div>
-      <div class="settings-row">
-        <label>Year level</label>
-        <select id="settingsYear">
-          ${[['year_9','Year 9'],['year_10','Year 10'],['year_11','Year 11'],['year_12','Year 12'],['year_13','Year 13']].map(([value,label]) => `
-            <option value="${value}" ${profile.year_level === value ? 'selected' : ''}>${escapeHtml(label)}</option>
-          `).join('')}
-        </select>
-      </div>
-      <div id="profileError" class="error"></div>
-      <button class="btn accent" onclick="saveSettingsProfile()">Save profile</button>
     </div>
   `;
   let coursesHtml = '<p style="color:var(--muted)">No courses selected.</p>';
@@ -1422,7 +1440,7 @@ async function showSettings() {
       ${profile.selected_pack_ids.map(pid => {
         const c = courses.find(x => x.pack_id === pid);
         return `<div class="concept-pill" style="cursor:default">
-          <span class="concept-name">${escapeHtml(c ? c.cluster_label : pid)}</span>
+          <span class="concept-name">${escapeHtml(c ? `${c.subject_label} · ${c.system_label} · ${c.cluster_label}` : pid)}</span>
           <button class="btn text small" onclick="removePackFromProfile('${escapeHtml(pid)}')">Remove</button>
         </div>`;
       }).join('')}
@@ -1447,33 +1465,6 @@ async function showSettings() {
       </div>
     </div>
   `);
-}
-
-async function saveSettingsProfile() {
-  const name = $('settingsName').value.trim();
-  const curriculum = $('settingsCurriculum').value;
-  const yearLevel = $('settingsYear').value;
-  const err = $('profileError');
-  err.textContent = '';
-  try {
-    await api('/auth/profile', {
-      method:'PATCH',
-      body: JSON.stringify({
-        curriculum,
-        year_level: yearLevel,
-        selected_subjects: currentUser.role === 'student' ? (onboardingState.selected_subjects || []) : [],
-        selected_pack_ids: currentUser.selected_pack_ids || [],
-      }),
-    });
-    if (name && name !== currentUser.name) {
-      // Name endpoint does not exist; ignore for now.
-    }
-    currentUser = await api('/auth/me');
-    await loadSubjects();
-    showSettings();
-  } catch (e) {
-    err.textContent = e.message;
-  }
 }
 
 async function removePackFromProfile(packId) {
