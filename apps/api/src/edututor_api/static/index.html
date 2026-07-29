@@ -1160,11 +1160,11 @@ function renderSidebar(activeCourseForHighlight) {
   if (list) list.innerHTML = coursesHtml;
 }
 
-function renderStudentShell(content) {
-  const hasProgress = !!activeCourse;
+function renderStudentShell(content, opts = {}) {
+  const hasProgress = !!activeCourse && !opts.noProgress;
   const sidebarHidden = localStorage.getItem('iknow-sidebar-hidden') === 'true';
 
-  const progressHtml = activeCourse ? `
+  const progressHtml = hasProgress ? `
     <aside class="progress-pane">
       <div class="progress-head">
         <div class="progress-title">${escapeHtml(activeCourse.cluster_label)}</div>
@@ -1342,7 +1342,7 @@ function renderCourseManager({ backAction, saveLabel, onSave }) {
         </div>
       </div>
     </div>
-  `);
+  `, { noProgress: true });
 }
 
 function selectedPacksCount(systems, selected) {
@@ -1703,7 +1703,7 @@ async function showSettings() {
         ${defaultTab === 'courses' ? coursePanel : userPanel}
       </div>
     </div>
-  `);
+  `, { noProgress: true });
 }
 
 function switchSettingsTab(tab) {
