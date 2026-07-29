@@ -398,10 +398,26 @@
   .setup-head { margin-bottom:24px; }
   .setup-head h2 { margin:0; font-size:28px; letter-spacing:-.035em; }
   .setup-head p { color:var(--muted); margin:8px 0 0; font-size:15px; }
-  .course-manager { max-width:960px; margin:0 auto; padding:34px 24px; }
+  .course-manager { width:min(960px,100%); margin:0 auto; padding:34px 24px; overflow-y:auto; height:100%; }
   .cm-head { margin-bottom:20px; }
   .cm-head h2 { margin:0; font-size:26px; letter-spacing:-.035em; }
   .cm-head p { color:var(--muted); margin:8px 0 0; font-size:14px; }
+  .cm-breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:20px; }
+  .cm-crumb { font-size:13px; color:var(--muted); cursor:pointer; padding:6px 10px; border-radius:10px; background:transparent; border:0; }
+  .cm-crumb:hover { color:var(--accent); background:var(--surface-soft); }
+  .cm-crumb.active { color:var(--ink); font-weight:700; background:var(--surface); }
+  .cm-crumb-sep { color:var(--line-strong); font-size:13px; }
+  .browse-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:12px; }
+  .browse-tile {
+    border:1px solid var(--line); border-radius:16px; padding:22px 18px; cursor:pointer;
+    background:var(--surface); transition:border-color .12s ease, background .12s ease, transform .08s ease;
+    text-align:left; min-height:120px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .browse-tile:hover { border-color:var(--line-strong); background:var(--surface-soft); transform:translateY(-1px); }
+  .browse-tile .tile-icon { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-size:20px; margin-bottom:12px; background:var(--accent-light); color:var(--accent); }
+  .browse-tile .tile-title { font-weight:760; font-size:16px; margin-bottom:4px; }
+  .browse-tile .tile-sub { font-size:13px; color:var(--muted); line-height:1.35; }
+  .browse-tile .tile-arrow { margin-top:auto; padding-top:12px; font-size:18px; color:var(--muted); }
   .filter-group { margin-bottom:14px; }
   .filter-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
   .filter-bar { display:flex; flex-wrap:wrap; gap:8px; }
@@ -597,6 +613,7 @@ let activePackMemory = null;
 let activeConcept = null;
 let activePracticeQuestion = null;
 let onboardingState = { selected_packs: [], visibleSubjects: [], visibleSystems: [], backToHome: true };
+let browseState = { step: 'subjects', subject: null, system: null, level: null };
 
 const $ = (id) => document.getElementById(id);
 
@@ -1189,6 +1206,7 @@ function showOnboarding() {
 
 async function openCourseManager(opts = {}) {
   onboardingState = { selected_packs: [], visibleSubjects: [], visibleSystems: [], backToHome: !!opts.backToHome };
+  browseState = { step: 'subjects', subject: null, system: null, level: null };
   if (!catalogue.length) await loadCatalogue();
   try {
     const profile = await api('/auth/profile');
@@ -1206,31 +1224,91 @@ function renderCourseManager({ backAction, saveLabel, onSave }) {
     renderStudentShell(`<div class="empty-state"><p>Loading courses…</p></div>`);
     return;
   }
-  const visibleSubjects = new Set(onboardingState.visibleSubjects || []);
-  const visibleSystems = new Set(onboardingState.visibleSystems || []);
   const selected = new Set(onboardingState.selected_packs);
-  const allSystems = Array.from(new Set(catalogue.map(c => c.system))).sort();
-  const allSubjects = Array.from(new Set(catalogue.map(c => c.subject))).sort();
-  const systemChips = allSystems.map(sys => {
-    const label = catalogue.find(c => c.system === sys)?.system_label || _subjectLabel(sys);
-    return `<button class="filter-chip ${visibleSystems.has(sys) ? 'active' : ''}" onclick="toggleFilterSystem('${escapeHtml(sys)}')">${escapeHtml(label)}</button>`;
-  }).join('');
-  const subjectChips = allSubjects.map(s => {
-    const label = catalogue.find(c => c.subject === s)?.subject_label || _subjectLabel(s);
-    return `<button class="filter-chip ${visibleSubjects.has(s) ? 'active' : ''}" onclick="toggleFilterSubject('${escapeHtml(s)}')">${escapeHtml(label)}</button>`;
-  }).join('');
-  const filtered = catalogue.filter(c => {
-    const subjectMatch = visibleSubjects.size === 0 || visibleSubjects.has(c.subject);
-    const systemMatch = visibleSystems.size === 0 || visibleSystems.has(c.system);
-    return subjectMatch && systemMatch;
-  });
-  const bySubject = {};
-  for (const c of filtered) {
-    bySubject[c.subject] = bySubject[c.subject] || { subject: c.subject, label: c.subject_label, courses: [] };
-    bySubject[c.subject].courses.push(c);
+
+  // Build a rich browse tree: subject -> system -> level -> [packs]
+  const tree = {};
+  for (const c of catalogue) {
+    const subject = c.subject;
+    const system = c.system;
+    const level = c.level || 'All levels';
+    tree[subject] = tree[subject] || { subject, label: c.subject_label, systems: {} };
+    tree[subject].systems[system] = tree[subject].systems[system] || { system, label: c.system_label, levels: {} };
+    tree[subject].systems[system].levels[level] = tree[subject].systems[system].levels[level] || { level, label: levelLabel(level, c.system), packs: [] };
+    tree[subject].systems[system].levels[level].packs.push(c);
   }
-  const sections = Object.values(bySubject).sort((a, b) => (a.label || '').localeCompare(b.label || '')).map(group => {
-    const cards = group.courses.sort((a, b) => (a.system_label || '').localeCompare(b.system_label || '')).map(c => {
+
+  const crumbs = [];
+  if (browseState.subject) {
+    const subj = tree[browseState.subject];
+    crumbs.push({ step: 'subjects', label: subj.label });
+    if (browseState.system) {
+      const sys = subj.systems[browseState.system];
+      crumbs.push({ step: 'paths', label: sys.label });
+      if (browseState.level) {
+        const lvl = sys.levels[browseState.level];
+        crumbs.push({ step: 'levels', label: lvl.label });
+      }
+    }
+  }
+
+  let body = '';
+  if (browseState.step === 'subjects') {
+    const items = Object.values(tree).sort((a, b) => (a.label || '').localeCompare(b.label || ''));
+    body = `
+      <div class="cm-head"><h2>Choose a subject</h2><p>Browse by subject, then pick your qualification path and year level.</p></div>
+      <div class="browse-grid">
+        ${items.map(s => `
+          <button class="browse-tile" onclick="browseToSubject('${escapeHtml(s.subject)}')">
+            <div>
+              <div class="tile-icon">${escapeHtml(safeInitial(s.label))}</div>
+              <div class="tile-title">${escapeHtml(s.label)}</div>
+              <div class="tile-sub">${Object.keys(s.systems).length} qualification path${Object.keys(s.systems).length === 1 ? '' : 's'}</div>
+            </div>
+            <div class="tile-arrow">→</div>
+          </button>
+        `).join('')}
+      </div>`;
+  } else if (browseState.step === 'paths') {
+    const subj = tree[browseState.subject];
+    const items = Object.values(subj.systems).sort((a, b) => (a.label || '').localeCompare(b.label || ''));
+    body = `
+      <div class="cm-head"><h2>${escapeHtml(subj.label)} — choose a path</h2><p>Select your qualification. You can pick courses from different paths.</p></div>
+      <div class="browse-grid">
+        ${items.map(sys => `
+          <button class="browse-tile" onclick="browseToSystem('${escapeHtml(sys.system)}')">
+            <div>
+              <div class="tile-icon">${escapeHtml(pathIcon(sys.system))}</div>
+              <div class="tile-title">${escapeHtml(sys.label)}</div>
+              <div class="tile-sub">${Object.keys(sys.levels).length} level${Object.keys(sys.levels).length === 1 ? '' : 's'}</div>
+            </div>
+            <div class="tile-arrow">→</div>
+          </button>
+        `).join('')}
+      </div>`;
+  } else if (browseState.step === 'levels') {
+    const subj = tree[browseState.subject];
+    const sys = subj.systems[browseState.system];
+    const items = Object.values(sys.levels).sort((a, b) => levelSort(a.level) - levelSort(b.level));
+    body = `
+      <div class="cm-head"><h2>${escapeHtml(subj.label)} · ${escapeHtml(sys.label)}</h2><p>Pick the year or level you are studying.</p></div>
+      <div class="browse-grid">
+        ${items.map(lvl => `
+          <button class="browse-tile" onclick="browseToLevel('${escapeHtml(lvl.level)}')">
+            <div>
+              <div class="tile-icon">${escapeHtml(safeInitial(lvl.label))}</div>
+              <div class="tile-title">${escapeHtml(lvl.label)}</div>
+              <div class="tile-sub">${lvl.packs.length} course${lvl.packs.length === 1 ? '' : 's'}</div>
+            </div>
+            <div class="tile-arrow">→</div>
+          </button>
+        `).join('')}
+      </div>`;
+  } else if (browseState.step === 'courses') {
+    const subj = tree[browseState.subject];
+    const sys = subj.systems[browseState.system];
+    const lvl = sys.levels[browseState.level];
+    const cards = lvl.packs.sort((a, b) => (a.cluster_label || '').localeCompare(b.cluster_label || '')).map(c => {
       const isSelected = selected.has(c.pack_id);
       return `
         <div class="course-card ${isSelected ? 'selected' : ''}" data-pack="${escapeHtml(c.pack_id)}" onclick="toggleCourse('${escapeHtml(c.pack_id)}')">
@@ -1240,28 +1318,29 @@ function renderCourseManager({ backAction, saveLabel, onSave }) {
           <span class="course-path">${escapeHtml(c.system_label)} · ${escapeHtml(c.level || '')}</span>
         </div>`;
     }).join('');
-    return `
-      <div class="course-section">
-        <div class="course-section-title">${escapeHtml(group.label || _subjectLabel(group.subject))}</div>
-        <div class="course-grid">${cards}</div>
-      </div>`;
-  });
+    body = `
+      <div class="cm-head"><h2>${escapeHtml(subj.label)} · ${escapeHtml(sys.label)} · ${escapeHtml(lvl.label)}</h2><p>Select the courses you want to add to your profile.</p></div>
+      <div class="course-grid">${cards}</div>`;
+  }
+
+  const breadcrumbs = crumbs.length ? `
+    <div class="cm-breadcrumbs">
+      ${crumbs.map((c, i) => `
+        ${i > 0 ? '<span class="cm-crumb-sep">›</span>' : ''}
+        <button class="cm-crumb ${i === crumbs.length - 1 ? 'active' : ''}" onclick="browseBack('${escapeHtml(c.step)}')">${escapeHtml(c.label)}</button>
+      `).join('')}
+    </div>
+  ` : '';
+
   renderStudentShell(`
     <div class="course-manager">
       <div class="back-row"><button class="btn text small" onclick="${backAction}">← Back</button></div>
       <div class="cm-head">
         <h2>Choose your courses</h2>
-        <p>Pick any mix of subjects, curriculum paths, and year levels. You can change these at any time in Settings.</p>
+        <p>Pick any mix of subjects, qualifications, and year levels. You can change these at any time in Settings.</p>
       </div>
-      <div class="filter-group">
-        <div class="filter-label">Curriculum path</div>
-        <div class="filter-bar">${systemChips || '<span class="empty-filter">No paths available</span>'}</div>
-      </div>
-      <div class="filter-group">
-        <div class="filter-label">Subject</div>
-        <div class="filter-bar">${subjectChips || '<span class="empty-filter">No subjects available</span>'}</div>
-      </div>
-      ${sections.length ? sections.join('') : '<p class="empty-filter">Select a curriculum path and/or subject to see available courses.</p>'}
+      ${breadcrumbs}
+      ${body}
       <div class="cm-actions">
         <div class="count"><span id="selectedCount">${selected.size}</span> course${selected.size === 1 ? '' : 's'} selected</div>
         <div style="display:flex;gap:10px;">
@@ -1273,22 +1352,77 @@ function renderCourseManager({ backAction, saveLabel, onSave }) {
   `);
 }
 
+function pathIcon(system) {
+  const map = { ncea: 'N', cambridge: 'C', ib: 'IB', science: 'S', math: 'M', physics: 'P' };
+  return map[system] || safeInitial(system);
+}
+
+function levelLabel(level, system) {
+  const raw = String(level || '');
+  if (!raw || raw === 'All levels') return 'All levels';
+  const ncea = { l1: 'Level 1', l2: 'Level 2', l3: 'Level 3', l4: 'Level 4' };
+  if (ncea[raw]) return ncea[raw];
+  if (raw === 'igcse') return 'IGCSE';
+  if (raw === 'as') return 'AS Level';
+  if (raw === 'a_level') return 'A Level';
+  if (raw === 'myp') return 'MYP';
+  if (raw === 'sl') return 'SL';
+  if (raw === 'hl') return 'HL';
+  if (/^year_?\d+$/i.test(raw)) return raw.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  return raw.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function levelSort(level) {
+  const raw = String(level || '');
+  const order = ['year_9','year_10','myp','igcse','l1','as','a_level','sl','hl','l2','l3'];
+  const idx = order.indexOf(raw);
+  return idx === -1 ? 999 : idx;
+}
+
+function browseToSubject(subject) {
+  browseState = { step: 'paths', subject, system: null, level: null };
+  reRenderCourseManager();
+}
+
+function browseToSystem(system) {
+  browseState.system = system;
+  browseState.step = 'levels';
+  browseState.level = null;
+  reRenderCourseManager();
+}
+
+function browseToLevel(level) {
+  browseState.level = level;
+  browseState.step = 'courses';
+  reRenderCourseManager();
+}
+
+function browseBack(step) {
+  if (step === 'subjects') browseState = { step: 'subjects', subject: null, system: null, level: null };
+  else if (step === 'paths') browseState = { step: 'paths', subject: browseState.subject, system: null, level: null };
+  else if (step === 'levels') browseState = { step: 'levels', subject: browseState.subject, system: browseState.system, level: null };
+  reRenderCourseManager();
+}
+
+function reRenderCourseManager() {
+  const back = onboardingState.backToHome ? 'showStudentHome()' : 'showSettings()';
+  const save = onboardingState.backToHome ? 'saveOnboarding()' : 'saveSettingsCourses()';
+  const saveLabel = onboardingState.backToHome ? 'Save courses & start' : 'Save courses';
+  renderCourseManager({ backAction: back, saveLabel, onSave: save });
+}
+
 function toggleFilterSystem(system) {
   const set = new Set(onboardingState.visibleSystems || []);
   if (set.has(system)) set.delete(system); else set.add(system);
   onboardingState.visibleSystems = Array.from(set);
-  const back = onboardingState.backToHome ? 'showStudentHome()' : 'showSettings()';
-  const save = onboardingState.backToHome ? 'saveOnboarding()' : 'saveSettingsCourses()';
-  renderCourseManager({ backAction: back, saveLabel: onboardingState.backToHome ? 'Save courses & start' : 'Save courses', onSave: save });
+  reRenderCourseManager();
 }
 
 function toggleFilterSubject(subject) {
   const set = new Set(onboardingState.visibleSubjects || []);
   if (set.has(subject)) set.delete(subject); else set.add(subject);
   onboardingState.visibleSubjects = Array.from(set);
-  const back = onboardingState.backToHome ? 'showStudentHome()' : 'showSettings()';
-  const save = onboardingState.backToHome ? 'saveOnboarding()' : 'saveSettingsCourses()';
-  renderCourseManager({ backAction: back, saveLabel: onboardingState.backToHome ? 'Save courses & start' : 'Save courses', onSave: save });
+  reRenderCourseManager();
 }
 
 function toggleCourse(packId) {
