@@ -249,6 +249,46 @@ def test_diagnostic_flow_produces_gap_map(client: TestClient) -> None:
     assert any(c in result["untouched_concepts"] for c in fetch["concepts"])
 
 
+def test_diagnostic_assesses_every_concept_not_just_first_three(client: TestClient) -> None:
+    """Regression: submit_diagnostic used to slice pack.concepts[:3], silently
+    skipping any concept beyond the third. The real Waves pack has 5 concepts."""
+    _register_student(client)
+    fetch = client.get("/api/diagnostic/ncea_l1_physics_waves").json()
+    assert len(fetch["concepts"]) == 5
+
+    result = client.post("/api/diagnostic/ncea_l1_physics_waves", json={"answers": {}}).json()
+    assert set(result["concept_states"].keys()) == set(fetch["concepts"])
+    assert set(result["untouched_concepts"]) == set(fetch["concepts"])
+
+
+def test_diagnostic_rejects_placeholder_pack(client: TestClient) -> None:
+    _register_student(client)
+    resp = client.get("/api/diagnostic/cambridge_igcse_math_algebra")
+    assert resp.status_code == 400
+    resp = client.post("/api/diagnostic/cambridge_igcse_math_algebra", json={"answers": {}})
+    assert resp.status_code == 400
+
+
+def test_session_rejects_placeholder_pack(client: TestClient) -> None:
+    _register_student(client)
+    resp = client.post("/api/session", json={"pack_id": "cambridge_igcse_math_algebra"})
+    assert resp.status_code == 400
+    assert "isn't ready" in resp.json()["detail"]
+
+
+def test_placeholder_gate_does_not_block_authored_pack_with_placeholder_source_tag(
+    client: TestClient,
+) -> None:
+    """ib_myp_mathematics_linear has source: placeholder in its metadata but is
+    fully authored (real questions, sample answers, exemplars) -- the gate must
+    key off actual content, not that free-text field, or it wrongly blocks a
+    real pack."""
+    _register_student(client)
+    resp = client.post("/api/session", json={"pack_id": "ib_myp_mathematics_linear"})
+    assert resp.status_code == 200
+    assert resp.json()["pack_id"] == "ib_myp_mathematics_linear"
+
+
 def test_pack_concept_detail_returns_micro_lesson(client: TestClient) -> None:
     body = client.get("/api/pack/ncea_l1_physics_waves/concept/wave_speed").json()
     assert body["concept_id"] == "wave_speed"

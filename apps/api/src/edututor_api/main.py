@@ -678,6 +678,8 @@ async def start_session(
     pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    if _is_placeholder_pack(pack):
+        raise HTTPException(status_code=400, detail="This course isn't ready yet")
     concept = pack.criteria[0].concept
     session = Session(
         student_id=student_id,
@@ -755,8 +757,27 @@ async def concept_detail(pack_id: str, concept_id: str) -> dict[str, Any]:
 
 
 def _is_placeholder_pack(pack: CurriculumPack) -> bool:
-    """Skeleton packs are not ready for live student sessions."""
-    return pack.source.strip().lower() == "placeholder"
+    """Skeleton packs are not ready for live student sessions.
+
+    The ``source`` metadata field alone is not a reliable signal: values are
+    inconsistent across packs (a fully-authored pack can be tagged plain
+    "placeholder", while the one real-but-unverified pack is tagged
+    "PLACEHOLDER_pending_NZQA_verification"). Instead this checks whether the
+    pack's actual authored content -- phase sample answers and per-concept
+    micro-lesson text -- still contains an unwritten "TODO" marker.
+    """
+    texts: list[str] = []
+    for phase_q in (
+        pack.questions.anchor,
+        pack.questions.standard_practice,
+        pack.questions.transfer_challenge,
+    ):
+        if phase_q:
+            texts.extend(phase_q.sample_answers.values())
+    for content in pack.concepts_content.values():
+        texts.append(content.explanation)
+        texts.append(content.worked_example)
+    return any("TODO" in text for text in texts if text)
 
 
 # ---------------------------------------------------------------------------
@@ -906,6 +927,8 @@ async def get_diagnostic(
     pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    if _is_placeholder_pack(pack):
+        raise HTTPException(status_code=400, detail="This course isn't ready yet")
     concepts = pack.concepts
     questions = {}
     descriptions = {}
@@ -942,8 +965,10 @@ async def submit_diagnostic(
     pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    if _is_placeholder_pack(pack):
+        raise HTTPException(status_code=400, detail="This course isn't ready yet")
 
-    concepts = pack.concepts[:3]
+    concepts = pack.concepts
     session_id = uuid.uuid4().hex
     now = datetime.now(UTC)
     states: dict[str, str] = {}
@@ -985,6 +1010,8 @@ async def submit_diagnostic(
                 surface=Surface.QUIZ,
                 session_id=session_id,
                 timestamp=now,
+                provider_name=_provider_name,
+                model_name=_model_grade,
             )
         )
 
@@ -995,10 +1022,8 @@ async def submit_diagnostic(
         if mastery.display_state in (DisplayState.AT_RISK, DisplayState.UNTOUCHED):
             weak.append(concept_id)
 
-    # Any concepts not in the diagnostic are untouched.
-    untouched = [c for c in pack.concepts if c not in states]
-    for c in untouched:
-        states[c] = DisplayState.UNTOUCHED.value
+    # Concepts the diagnostic graded as Untouched (no answer, too short, or no question).
+    untouched = [c for c in pack.concepts if states.get(c) == DisplayState.UNTOUCHED.value]
 
     next_focus = weak[0] if weak else (untouched[0] if untouched else None)
 
