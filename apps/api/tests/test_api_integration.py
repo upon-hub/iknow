@@ -291,6 +291,46 @@ def test_chat_turn_requires_student_and_session(client: TestClient) -> None:
     assert body["concept_id"] == start["concept_id"]
 
 
+def test_chat_start_honours_selected_concept(client: TestClient) -> None:
+    _register_student(client)
+    start = client.post(
+        "/api/chat/start",
+        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "refraction"},
+    ).json()
+    assert start["concept_id"] == "refraction"
+
+
+def test_chat_start_falls_back_when_concept_invalid(client: TestClient) -> None:
+    _register_student(client)
+    start = client.post(
+        "/api/chat/start",
+        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "not_a_real_concept"},
+    ).json()
+    assert start["concept_id"] == "wave_speed"
+
+
+def test_chat_start_rejects_placeholder_pack(client: TestClient) -> None:
+    _register_student(client)
+    resp = client.post(
+        "/api/chat/start",
+        json={"pack_id": "cambridge_igcse_math_algebra"},
+    )
+    assert resp.status_code == 400
+    assert "isn't ready" in resp.json()["detail"]
+
+
+def test_chat_turn_ignores_invalid_concept_id(client: TestClient) -> None:
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": "ncea_l1_physics_waves"}).json()
+    sid = start["session_id"]
+    resp = client.post(
+        f"/api/chat/{sid}",
+        json={"message": "Explain this", "concept_id": "not_a_real_concept"},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["concept_id"] == start["concept_id"]
+
+
 def test_parent_linking_and_dashboard(client: TestClient) -> None:
     student = _register_student(client, email="student2@example.com")
     _ = _register_parent(client, email="parent2@example.com")

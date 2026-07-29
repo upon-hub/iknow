@@ -74,6 +74,8 @@ class Session:
     store: JsonlEventStore
     model_extract: str
     model_grade: str
+    provider_name: str = "unknown"
+    model_name: str = "unknown"
     surface: Surface = Surface.CHAT
     session_id: str = field(default_factory=lambda: uuid.uuid4().hex)
     phase: Phase = Phase.OPEN
@@ -113,6 +115,8 @@ class Session:
                 surface=self.surface,
                 session_id=self.session_id,
                 timestamp=datetime.now(UTC),
+                provider_name=self.provider_name,
+                model_name=self.model_name,
             )
         )
         return TurnResult(

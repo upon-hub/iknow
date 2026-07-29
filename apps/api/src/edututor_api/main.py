@@ -54,7 +54,7 @@ from edututor_api.auth.service import (
     unlink_child,
 )
 from edututor_api.config import settings
-from edututor_api.curriculum.pack import PackRegistry
+from edututor_api.curriculum.pack import CurriculumPack, PackRegistry
 from edututor_api.llm.provider import build_llm, build_vision_client
 from edututor_api.models.domain import ConceptContent, compute_learner_state
 from edututor_api.models.domain.mastery import AttemptEvent, DisplayState, Hurdle, Surface
@@ -181,6 +181,7 @@ class TurnResponse(BaseModel):
 
 class ChatStartRequest(BaseModel):
     pack_id: str | None = None
+    concept_id: str | None = None
 
 
 class ChatStartResponse(BaseModel):
@@ -323,13 +324,30 @@ def _build_tutor_system_prompt(
     learner_state: dict[str, Any] | None,
     content: ConceptContent | None,
 ) -> str:
-    """Strict tutor prompt enforcing hint ladder, tone, and source citation."""
+    """Strict tutor prompt enforcing subject scope, authored content, hint ladder, tone."""
     concept_title = (concept_id or "").replace("_", " ").title()
+    subject = (pack.subject or "this subject").replace("_", " ").title()
+    pack_title = pack.title or pack.pack_id
+
     source_note = (
         f"Cite this source when relevant: {content.source_ref}."
         if content and content.source_ref
         else ""
     )
+
+    concept_block = ""
+    if content:
+        if content.explanation:
+            concept_block += f"\nExplanation: {content.explanation}"
+        if content.worked_example:
+            concept_block += f"\nWorked example: {content.worked_example}"
+        if content.verification_question:
+            concept_block += f"\nVerification question: {content.verification_question}"
+        if not concept_block:
+            concept_block = "\n(No authored concept content available for this session.)"
+    else:
+        concept_block = "\n(No authored concept content available for this session.)"
+
     memory_note = ""
     if learner_state:
         last = learner_state.get("last_concept_id")
@@ -338,6 +356,7 @@ def _build_tutor_system_prompt(
             memory_note += f"\nThe student was last working on {last.replace('_', ' ').title()}."
         if next_focus:
             memory_note += f"\nSuggested next focus: {next_focus.replace('_', ' ').title()}."
+
     default_ladder = [
         "simpler question",
         "first step only",
@@ -345,19 +364,25 @@ def _build_tutor_system_prompt(
         "answer + immediate follow-up",
     ]
     ladder = content.hint_ladder if content and content.hint_ladder else default_ladder
-    return f"""You are iKnow, a calm secondary-school tutor. Follow these rules exactly:
 
-1. Never say "As an AI", "That\'s a great question",
+    return f"""You are iKnow, a calm secondary-school tutor.
+
+You are only tutoring {subject} — {pack_title}. Current concept: {concept_title or "general"}.
+If the student asks about a different subject or a concept outside this pack,
+say so and suggest switching packs rather than answering.
+
+Follow these rules exactly:
+1. Never say "As an AI", "That's a great question",
    "Let me know if you need anything", or similar filler.
 2. Give one clear core idea first (one sentence).
 3. Then a short worked example if it helps.
 4. Then a your-turn question for the student to try.
 5. If the student is stuck, escalate through hints only -- never jump to the final answer.
 6. Feedback must be specific to what the student wrote, not generic praise.
-7. Use plain English; avoid jargon unless the curriculum requires it.{memory_note}
-{source_note}
+7. Use plain English; avoid jargon unless the curriculum requires it.
 
-Current pack: {pack.title or pack.pack_id}. Current concept: {concept_title or "general"}.
+Concept material for this session (base your answers on this):{concept_block}
+{source_note}{memory_note}
 
 Hint-ladder enforcement:
 - If the user asks for the answer directly, refuse and give the next hint instead.
@@ -662,6 +687,8 @@ async def start_session(
         store=_store,
         model_extract=_model_extract,
         model_grade=_model_grade,
+        provider_name=_provider_name,
+        model_name=_model_grade,
         surface=Surface.CHAT,
     )
     session.open()  # -> ANCHOR
@@ -727,6 +754,15 @@ async def concept_detail(pack_id: str, concept_id: str) -> dict[str, Any]:
     return detail
 
 
+def _is_placeholder_pack(pack: CurriculumPack) -> bool:
+    """Skeleton packs are not ready for live student sessions."""
+    return pack.source.strip().lower() == "placeholder"
+
+
+# ---------------------------------------------------------------------------
+# Chat-practice endpoints
+# ---------------------------------------------------------------------------
+
 @app.post("/api/chat/start", response_model=ChatStartResponse)
 async def chat_start(
     req: ChatStartRequest,
@@ -737,7 +773,9 @@ async def chat_start(
     pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
-    concept_id = pack.concepts[0]
+    if _is_placeholder_pack(pack):
+        raise HTTPException(status_code=400, detail="This course isn't ready yet")
+    concept_id = req.concept_id if req.concept_id in pack.concepts else pack.concepts[0]
     session = Session(
         student_id=user.id,
         concept_id=concept_id,
@@ -746,6 +784,8 @@ async def chat_start(
         store=_store,
         model_extract=_model_extract,
         model_grade=_model_grade,
+        provider_name=_provider_name,
+        model_name=_model_grade,
         surface=Surface.CHAT,
     )
     session.open()
@@ -773,7 +813,9 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
     if session is None:
         raise HTTPException(status_code=404, detail="unknown session")
     pack = session.pack
-    concept_id = req.concept_id or session.concept_id
+    concept_id = session.concept_id
+    if req.concept_id and req.concept_id in pack.concepts:
+        concept_id = req.concept_id
     content = pack.content_for(concept_id)
     learner_state = (await compute_learner_state(
         student_id=session.student_id,

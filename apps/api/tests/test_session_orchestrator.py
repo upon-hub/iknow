@@ -62,6 +62,9 @@ def test_events_persisted_and_mastery_projects(tmp_path: Path) -> None:
         events = await s.store.read_all()
         assert len(events) == 3
         assert {e.hurdle for e in events} == {Hurdle.SOLVE, Hurdle.EXPLAIN, Hurdle.TRANSFER}
+        # Provider/model are recorded for future reliability comparison.
+        assert all(e.provider_name == "unknown" for e in events)
+        assert all(e.model_name == "unknown" for e in events)
 
         m = await s.mastery()
         assert m.attempts == 3

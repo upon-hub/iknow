@@ -86,6 +86,8 @@ async def run(*, demo: bool) -> None:
         store=store,
         model_extract=model_extract,
         model_grade=model_grade,
+        provider_name=provider if not demo else "stub",
+        model_name=model_grade,
         surface=Surface.CHAT,
     )
 

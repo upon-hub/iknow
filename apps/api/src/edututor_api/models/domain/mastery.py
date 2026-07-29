@@ -72,6 +72,8 @@ class AttemptEvent(BaseModel):
     surface: Surface = Surface.CHAT
     session_id: str
     timestamp: datetime
+    provider_name: str = "unknown"
+    model_name: str = "unknown"
 
 
 class DisplayState(StrEnum):
