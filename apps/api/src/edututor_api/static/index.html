@@ -719,7 +719,8 @@ function selectConcept(conceptId) {
 }
 
 function courseLabel(course) {
-  return [course.system_label, course.level ? `Level ${course.level}` : '', course.cluster_label].filter(Boolean).join(' · ');
+  const lvl = levelLabel(course.level, course.system);
+  return [course.system_label, lvl === 'All levels' ? '' : lvl, course.cluster_label].filter(Boolean).join(' · ');
 }
 
 function _subjectLabel(subject) {
