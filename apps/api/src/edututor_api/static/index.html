@@ -158,8 +158,10 @@
   .app-shell.sidebar-hidden .sidebar-footer .theme-toggle,
   .app-shell.sidebar-hidden .sidebar-footer .collapse-toggle { width:36px; height:36px; font-size:18px; padding:0; display:grid; place-items:center; }
 
-  .app-shell.no-progress { grid-template-columns: 270px minmax(0,1fr); height:100%; }
+  .app-shell.no-progress { grid-template-columns: 270px minmax(0,1fr); height:auto; min-height:100vh; overflow:visible; }
   .app-shell.no-progress.sidebar-hidden { grid-template-columns: 72px minmax(0,1fr); }
+  .app-shell.no-progress .main-pane { overflow-y:auto; min-height:0; }
+  .main-pane { min-width:0; display:flex; flex-direction:column; height:100%; overflow:hidden; }
   .sidebar {
     border-right:1px solid var(--line);
     background:var(--surface-soft);
@@ -396,7 +398,7 @@
   .setup-head { margin-bottom:24px; }
   .setup-head h2 { margin:0; font-size:28px; letter-spacing:-.035em; }
   .setup-head p { color:var(--muted); margin:8px 0 0; font-size:15px; }
-  .course-manager { max-width:960px; margin:0 auto; padding:34px 24px; overflow-y:auto; height:100%; }
+  .course-manager { max-width:960px; margin:0 auto; padding:34px 24px; }
   .cm-head { margin-bottom:20px; }
   .cm-head h2 { margin:0; font-size:26px; letter-spacing:-.035em; }
   .cm-head p { color:var(--muted); margin:8px 0 0; font-size:14px; }
@@ -471,7 +473,7 @@
   .pack-group { margin-bottom:18px; }
   .pack-group-title { font-size:12px; font-weight:750; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin:14px 0 8px; }
   .setup-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
-  .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; overflow-y:auto; height:100%; }
+  .settings-wrap { width:min(960px, 100%); margin:0 auto; padding:34px 24px; }
   .settings-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:18px; }
   .settings-group h3 { margin:0 0 16px; font-size:16px; }
   .settings-row { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
