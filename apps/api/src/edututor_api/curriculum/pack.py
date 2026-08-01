@@ -99,6 +99,7 @@ class CurriculumPack(BaseModel):
     description: str = ""
     source: str = ""
     last_updated: str = ""
+    status: str = "draft"  # 'draft' | 'ready'; controlled by Phase 2a QC gate
 
     def criteria_for(self, concept: str) -> list[RubricCriterion]:
         scoped = [c for c in self.criteria if c.concept == concept]
@@ -144,6 +145,9 @@ class CurriculumPack(BaseModel):
             detail["verification_question"] = content.verification_question
             detail["hint_ladder"] = content.hint_ladder
             detail["source_ref"] = content.source_ref
+            detail["standard_code"] = content.standard_code
+            detail["verified_by"] = content.verified_by
+            detail["verified_at"] = content.verified_at
         return detail
 
     def content_for(self, concept_id: str) -> ConceptContent | None:
@@ -202,7 +206,18 @@ def _load_questions(base: Path) -> tuple[PackQuestions, dict[str, ConceptContent
     )
     concepts_content: dict[str, ConceptContent] = {}
     for concept_id, fields in (raw.get("concepts") or {}).items():
-        concepts_content[concept_id] = ConceptContent(concept_id=concept_id, **fields)
+        concepts_content[concept_id] = ConceptContent(
+            concept_id=concept_id,
+            explanation=fields.get("explanation", ""),
+            worked_example=fields.get("worked_example", ""),
+            your_turn_question=fields.get("your_turn_question", ""),
+            verification_question=fields.get("verification_question", ""),
+            hint_ladder=fields.get("hint_ladder", []),
+            source_ref=fields.get("source_ref"),
+            standard_code=fields.get("standard_code"),
+            verified_by=fields.get("verified_by"),
+            verified_at=fields.get("verified_at"),
+        )
     return questions, concepts_content
 
 
@@ -253,6 +268,7 @@ def load_pack(pack_id: str, *, root: Path | None = None) -> CurriculumPack:
         description=str(meta.get("description", "")),
         source=str(meta.get("source", "")),
         last_updated=str(meta.get("last_updated", "")),
+        status=str(meta.get("status", "draft")),
     )
 
 

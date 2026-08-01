@@ -216,6 +216,115 @@ follows, with the minimum changes needed to make each phase actually runnable.
 **Stop condition:** `uv run pytest -q` passes; `/api/health` returns the subject
 tree; the student page renders without console errors.
 
+### Phase 2a — Content Authoring QA (run before any pack is marked "ready")
+
+This phase runs **before** Phase A2's diagnostic and gap-map logic is turned on
+for a pack. A pack that is code-complete or question-complete is still not ready
+until it passes this gate.
+
+#### Goal
+
+Every question, worked example, and concept explanation in a content pack must
+be traceable to an authoritative source and verified by a qualified human — not
+just AI-generated and shipped. This phase produces the actual `pack.yaml` /
+`questions.yaml` content, and defines the process that turns a "draft" pack
+into a "ready" pack.
+
+#### Source-of-truth requirements (per qualification)
+
+- **Cambridge (IGCSE/AS/A-Level)**: official syllabus PDF for the relevant
+  exam years (e.g. Cambridge IGCSE Physics 0625, 2023–2025 and 2026–2028
+  versions differ — use the correct one), plus past papers, examiner reports,
+  and specimen paper answers, all publicly available from Cambridge
+  International's site.
+- **NCEA**: the relevant Achievement Standard documentation and assessment
+  schedules from NZQA, plus exemplar/exam papers where available.
+- **IB (MYP/DP)**: the official subject guide for the relevant syllabus/
+  first-assessment year, plus specimen papers.
+- No content should be authored from memory or general AI knowledge alone — the
+  specific document version must be identified and named before writing begins.
+
+#### Content structure requirements
+
+Each pack's `questions.yaml` entries must include:
+
+```yaml
+- id: elec-q1
+  concept_id: current-and-charge        # maps to Phase 2's concepts table
+  standard_code: "0625-4.2"             # syllabus section/objective reference
+  source_ref: "Cambridge IGCSE Physics 0625, 2023-2025 syllabus, section 4.2"
+  question: "..."
+  worked_example: "..."
+  sample_answer: "..."
+  difficulty: anchor | practice | challenge
+  verified_by: null                     # filled in at sign-off, see below
+  verified_at: null
+```
+
+A pack cannot be marked `ready` while any entry has `source_ref: null` or
+`verified_by: null`.
+
+#### Tasks
+
+1. **Draft generation**: author (or AI-assist draft) each question/example
+   against the named source document, tagging `concept_id`, `standard_code`, and
+   `source_ref` at creation time — not retrofitted later.
+2. **Independent recomputation check (automated)**: for any question with a
+   numeric answer, write a small script that evaluates the stated formula with
+   the stated inputs and asserts it matches the stated answer/units. Run this
+   over every pack before human review — catches arithmetic/unit errors cheaply
+   and consistently.
+3. **Cross-check against past papers**: for each pack, sample at least 2–3 real
+   past-paper questions on the same topic and confirm the pack's difficulty
+   pitch, command words (e.g. "state," "explain," "calculate"), and expected
+   answer depth are consistent with the actual exam style for that
+   qualification/level.
+4. **Common-misconception pass**: where examiner reports are available, check
+   whether the pack's explanations address the specific misconceptions examiners
+   flag as common for that topic — this is what makes the tutoring genuinely
+   useful versus generically correct.
+5. **Subject-matter human sign-off**: a person who has taught or examined the
+   specific syllabus reviews every question in the pack, fills in `verified_by`
+   (their name/ID) and `verified_at`, and either approves or sends back with
+   specific correction notes.
+6. **Version control**: `pack.yaml`/`questions.yaml` live in source control; a
+   pack only moves from `draft` to `ready` via a reviewed pull request, never a
+   direct edit. Maintain a changelog per pack so any later-discovered error can
+   be traced to when it was introduced and by whom.
+7. **Re-verification trigger**: if the syllabus is updated for a new exam year
+   (e.g. Cambridge's 2026–2028 update), flag all packs referencing the old
+   syllabus version for re-review rather than assuming they still apply
+   unchanged.
+
+#### QC Gate — must all pass before a pack can be marked "ready" / before Phase A2's tracking logic is turned on for that pack
+
+- [ ] Every question/example in the pack has a non-null `source_ref` pointing to
+      a specific, correctly-versioned syllabus document, past paper, or
+      examiner report.
+- [ ] The automated recomputation check passes for 100% of numeric questions in
+      the pack — zero arithmetic/unit mismatches.
+- [ ] At least 2–3 questions per pack have been manually cross-checked against a
+      real past paper for difficulty/style consistency, with notes on what was
+      compared.
+- [ ] A qualified subject-matter reviewer (not the original author) has signed
+      off on every question in the pack, with `verified_by`/`verified_at`
+      populated for all entries.
+- [ ] The pack exists in version control with a merged, reviewed PR — no direct
+      unreviewed edits.
+- [ ] `concept_id` and `standard_code` values in the pack match real, existing
+      rows in the `concepts` table (no orphaned or placeholder concept
+      references).
+- [ ] A second person (not the reviewer or author) spot-checks 10% of the pack's
+      questions independently and confirms agreement with the sign-off — a
+      lightweight second-opinion check to catch reviewer error, not just author
+      error.
+
+**Only once all seven boxes are checked does a pack flip from `draft` to
+`ready`, and only then should Phase A2's tracking logic
+(`student_concept_status`) start operating against it.** A pack that is
+"code-complete" but hasn't passed this gate is not ready, regardless of how
+confident the draft looks.
+
 ### Phase A2 — Diagnostic + gap map
 
 1. Add `Surface.QUIZ` and a diagnostic attempt type (re-use `AttemptEvent` with

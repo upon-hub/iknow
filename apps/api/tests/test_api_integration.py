@@ -97,9 +97,12 @@ def test_parent_dashboard_page_renders_dashboard_shell(client: TestClient) -> No
     assert "Digest preview" in html
 
 
-def test_full_session_flow_and_grading_is_answer_responsive(client: TestClient) -> None:
+def test_full_session_flow_and_grading_is_answer_responsive(
+    client: TestClient, ready_pack_id: str
+) -> None:
     _register_student(client)
-    start = client.post("/api/session", json={}).json()
+    start = client.post("/api/session", json={"pack_id": ready_pack_id}).json()
+
     sid = start["session_id"]
     assert start["phase"] == "anchor"
 
@@ -126,11 +129,11 @@ def test_full_session_flow_and_grading_is_answer_responsive(client: TestClient) 
     assert final["mastery"]["parent"]["attempts"] == 3
 
 
-def test_parent_rollup_is_score_free(client: TestClient) -> None:
+def test_parent_rollup_is_score_free(client: TestClient, ready_pack_id: str) -> None:
     # Start a session as the student, then switch to the parent to view rollup.
     student = _register_student(client)
     student_id = student["id"]
-    start = client.post("/api/session", json={}).json()
+    start = client.post("/api/session", json={"pack_id": ready_pack_id}).json()
     sid = start["session_id"]
     client.post(f"/api/session/{sid}/turn", json={"answer": start["sample_answers"]["strong"]})
 
@@ -144,9 +147,12 @@ def test_parent_rollup_is_score_free(client: TestClient) -> None:
     assert "score" not in str(rollup)
 
 
-def test_turn_payload_keeps_raw_score_out_of_parent_view(client: TestClient) -> None:
+def test_turn_payload_keeps_raw_score_out_of_parent_view(
+    client: TestClient, ready_pack_id: str
+) -> None:
     _register_student(client)
-    start = client.post("/api/session", json={}).json()
+    start = client.post("/api/session", json={"pack_id": ready_pack_id}).json()
+
     sid = start["session_id"]
     turn = client.post(
         f"/api/session/{sid}/turn", json={"answer": start["sample_answers"]["strong"]}
@@ -189,7 +195,8 @@ def test_logout_clears_session(client: TestClient) -> None:
 def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
     body = client.get("/api/subjects").json()
     assert "subjects" in body
-    assert body["default_pack"] == "ncea_l1_physics_waves"
+    # default_pack should be a ready pack; with all packs draft the default is None.
+    assert body["default_pack"] is None
     subjects = {s["subject"] for s in body["subjects"]}
     assert "physics" in subjects
     assert "science" in subjects
@@ -216,19 +223,47 @@ def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
 def test_pack_concepts_endpoint_lists_concepts(client: TestClient) -> None:
     body = client.get("/api/packs/ncea_l1_physics_waves/concepts").json()
     assert body["pack_id"] == "ncea_l1_physics_waves"
-    concepts = [c["concept_id"] for c in body["concepts"]]
+    assert body["status"] == "draft"
+    assert "qc_gate_url" in body
+    concepts = {c["concept_id"]: c for c in body["concepts"]}
     assert "wave_speed" in concepts
     assert "refraction" in concepts
+    assert "reflection" in concepts
+    assert "diffraction" in concepts
+    assert "superposition" in concepts
+    # New Phase 2a fields are exposed even when null.
+    assert "standard_code" in concepts["wave_speed"]
+    assert "source_ref" in concepts["wave_speed"]
+    assert "verified_by" in concepts["wave_speed"]
 
 
-def test_diagnostic_endpoints_require_student(client: TestClient) -> None:
-    # Unauthenticated / parent must be rejected.
-    assert client.get("/api/diagnostic/ncea_l1_physics_waves").status_code == 401
+def test_diagnostic_endpoints_require_student(client: TestClient, ready_pack_id: str) -> None:
+    # Unauthenticated must be rejected.
+    assert client.get(f"/api/diagnostic/{ready_pack_id}").status_code == 401
+    # Parent role must be rejected.
     _register_parent(client)
-    assert client.get("/api/diagnostic/ncea_l1_physics_waves").status_code == 403
+    assert client.get(f"/api/diagnostic/{ready_pack_id}").status_code == 403
 
 
-def test_diagnostic_flow_produces_gap_map(client: TestClient) -> None:
+def test_diagnostic_flow_produces_gap_map(client: TestClient, ready_pack_id: str) -> None:
+    _register_student(client)
+    fetch = client.get(f"/api/diagnostic/{ready_pack_id}").json()
+    assert fetch["pack_id"] == ready_pack_id
+    assert "wave_speed" in fetch["questions"]
+
+    # Submit one strong and one weak answer, leave the rest blank.
+    answers = {
+        "wave_speed": "v = f λ = 2 × 3 = 6 m/s",
+    }
+    result = client.post(
+        f"/api/diagnostic/{ready_pack_id}", json={"answers": answers}
+    ).json()
+    assert result["pack_id"] == ready_pack_id
+    assert "concept_states" in result
+    assert "wave_speed" in result["concept_states"]
+    assert result["next_focus"] is not None
+    # Unanswered concepts stay untouched/weak.
+    assert any(c in result["untouched_concepts"] for c in fetch["concepts"])
     _register_student(client)
     fetch = client.get("/api/diagnostic/ncea_l1_physics_waves").json()
     assert fetch["pack_id"] == "ncea_l1_physics_waves"
@@ -249,7 +284,18 @@ def test_diagnostic_flow_produces_gap_map(client: TestClient) -> None:
     assert any(c in result["untouched_concepts"] for c in fetch["concepts"])
 
 
-def test_diagnostic_assesses_every_concept_not_just_first_three(client: TestClient) -> None:
+def test_diagnostic_assesses_every_concept_not_just_first_three(
+    client: TestClient, ready_pack_id: str
+) -> None:
+    """Regression: submit_diagnostic used to slice pack.concepts[:3], silently
+    skipping any concept beyond the third. The real Waves pack has 5 concepts."""
+    _register_student(client)
+    fetch = client.get(f"/api/diagnostic/{ready_pack_id}").json()
+    assert len(fetch["concepts"]) == 5
+
+    result = client.post(f"/api/diagnostic/{ready_pack_id}", json={"answers": {}}).json()
+    assert set(result["concept_states"].keys()) == set(fetch["concepts"])
+    assert set(result["untouched_concepts"]) == set(fetch["concepts"])
     """Regression: submit_diagnostic used to slice pack.concepts[:3], silently
     skipping any concept beyond the third. The real Waves pack has 5 concepts."""
     _register_student(client)
@@ -276,20 +322,28 @@ def test_session_rejects_placeholder_pack(client: TestClient) -> None:
     assert "isn't ready" in resp.json()["detail"]
 
 
-def test_placeholder_gate_does_not_block_authored_pack_with_placeholder_source_tag(
+def test_placeholder_gate_blocks_authored_pack_until_formal_ready_status(
     client: TestClient,
 ) -> None:
-    """ib_myp_mathematics_linear has source: placeholder in its metadata but is
-    fully authored (real questions, sample answers, exemplars) -- the gate must
-    key off actual content, not that free-text field, or it wrongly blocks a
-    real pack."""
+    """ib_myp_mathematics_linear is fully authored but still marked draft.
+
+    Under the Phase 2a gate the formal status field is what blocks student
+    sessions, not the old free-text source tag. A draft pack returns 400.
+    """
     _register_student(client)
     resp = client.post("/api/session", json={"pack_id": "ib_myp_mathematics_linear"})
-    assert resp.status_code == 200
-    assert resp.json()["pack_id"] == "ib_myp_mathematics_linear"
+    assert resp.status_code == 400
+    assert "isn't ready" in resp.json()["detail"]
 
 
-def test_pack_concept_detail_returns_micro_lesson(client: TestClient) -> None:
+def test_pack_concept_detail_returns_micro_lesson(client: TestClient, ready_pack_id: str) -> None:
+    body = client.get(f"/api/pack/{ready_pack_id}/concept/wave_speed").json()
+    assert body["concept_id"] == "wave_speed"
+    assert "explanation" in body
+    assert "worked_example" in body
+    assert "your_turn_question" in body
+    assert "hint_ladder" in body
+    assert body["source_ref"].startswith("NCEA")
     body = client.get("/api/pack/ncea_l1_physics_waves/concept/wave_speed").json()
     assert body["concept_id"] == "wave_speed"
     assert "explanation" in body
@@ -299,7 +353,15 @@ def test_pack_concept_detail_returns_micro_lesson(client: TestClient) -> None:
     assert body["source_ref"].startswith("NCEA")
 
 
-def test_chat_memory_returns_learner_state(client: TestClient) -> None:
+def test_chat_memory_returns_learner_state(client: TestClient, ready_pack_id: str) -> None:
+    _register_student(client)
+    mem = client.get(f"/api/chat/memory/{ready_pack_id}").json()
+    assert mem["pack_id"] == ready_pack_id
+    assert "concept_states" in mem
+    assert "weak_concepts" in mem
+    assert "untouched_concepts" in mem
+    assert "next_focus" in mem
+    assert "time_spent_minutes" in mem
     _register_student(client)
     mem = client.get("/api/chat/memory/ncea_l1_physics_waves").json()
     assert mem["pack_id"] == "ncea_l1_physics_waves"
@@ -310,7 +372,13 @@ def test_chat_memory_returns_learner_state(client: TestClient) -> None:
     assert "time_spent_minutes" in mem
 
 
-def test_chat_practice_returns_hint_ladder(client: TestClient) -> None:
+def test_chat_practice_returns_hint_ladder(client: TestClient, ready_pack_id: str) -> None:
+    _register_student(client)
+    body = client.get(f"/api/chat/practice/{ready_pack_id}/wave_speed").json()
+    assert body["found"] is True
+    assert body["concept_id"] == "wave_speed"
+    assert body["hint_ladder"]
+    assert "source_ref" in body
     _register_student(client)
     body = client.get("/api/chat/practice/ncea_l1_physics_waves/wave_speed").json()
     assert body["found"] is True
@@ -319,7 +387,16 @@ def test_chat_practice_returns_hint_ladder(client: TestClient) -> None:
     assert "source_ref" in body
 
 
-def test_chat_turn_requires_student_and_session(client: TestClient) -> None:
+def test_chat_turn_requires_student_and_session(client: TestClient, ready_pack_id: str) -> None:
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": ready_pack_id}).json()
+    sid = start["session_id"]
+    resp = client.post(f"/api/chat/{sid}", json={"message": "Explain this"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["role"] == "assistant"
+    assert body["content"]
+    assert body["concept_id"] == start["concept_id"]
     _register_student(client)
     start = client.post("/api/chat/start", json={"pack_id": "ncea_l1_physics_waves"}).json()
     sid = start["session_id"]
@@ -331,7 +408,13 @@ def test_chat_turn_requires_student_and_session(client: TestClient) -> None:
     assert body["concept_id"] == start["concept_id"]
 
 
-def test_chat_start_honours_selected_concept(client: TestClient) -> None:
+def test_chat_start_honours_selected_concept(client: TestClient, ready_pack_id: str) -> None:
+    _register_student(client)
+    start = client.post(
+        "/api/chat/start",
+        json={"pack_id": ready_pack_id, "concept_id": "refraction"},
+    ).json()
+    assert start["concept_id"] == "refraction"
     _register_student(client)
     start = client.post(
         "/api/chat/start",
@@ -340,7 +423,13 @@ def test_chat_start_honours_selected_concept(client: TestClient) -> None:
     assert start["concept_id"] == "refraction"
 
 
-def test_chat_start_falls_back_when_concept_invalid(client: TestClient) -> None:
+def test_chat_start_falls_back_when_concept_invalid(client: TestClient, ready_pack_id: str) -> None:
+    _register_student(client)
+    start = client.post(
+        "/api/chat/start",
+        json={"pack_id": ready_pack_id, "concept_id": "not_a_real_concept"},
+    ).json()
+    assert start["concept_id"] == "wave_speed"
     _register_student(client)
     start = client.post(
         "/api/chat/start",
@@ -359,7 +448,16 @@ def test_chat_start_rejects_placeholder_pack(client: TestClient) -> None:
     assert "isn't ready" in resp.json()["detail"]
 
 
-def test_chat_turn_ignores_invalid_concept_id(client: TestClient) -> None:
+def test_chat_turn_ignores_invalid_concept_id(client: TestClient, ready_pack_id: str) -> None:
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": ready_pack_id}).json()
+    sid = start["session_id"]
+    resp = client.post(
+        f"/api/chat/{sid}",
+        json={"message": "Explain this", "concept_id": "not_a_real_concept"},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["concept_id"] == start["concept_id"]
     _register_student(client)
     start = client.post("/api/chat/start", json={"pack_id": "ncea_l1_physics_waves"}).json()
     sid = start["session_id"]
@@ -377,16 +475,39 @@ def test_pack_ready_endpoint_rejects_placeholder_pack(client: TestClient) -> Non
     assert resp.status_code == 200
     body = resp.json()
     assert body["ready"] is False
-    assert "isn't ready" in body["reason"]
+    assert "content QA gate" in body["reason"]
 
 
-def test_pack_ready_endpoint_accepts_real_pack(client: TestClient) -> None:
+@pytest.fixture
+def ready_pack_id(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[str]:
+    """Return a pack id whose status is temporarily forced to ready for tests
+    that exercise live student endpoints. The fixture restores status afterwards.
+    """
+    import edututor_api.main as main
+    pack_id = "ncea_l1_physics_waves"
+    pack = main._registry.require(pack_id)
+    original_status = pack.status
+    pack.status = "ready"
+    try:
+        yield pack_id
+    finally:
+        pack.status = original_status
+
+
+def test_pack_ready_endpoint_flags_unverified_real_pack(client: TestClient) -> None:
+    """A real-but-unverified pack is now marked draft under the Phase 2a gate.
+
+    The old TODO-based check is superseded by the formal status field; students
+    should not be able to start a session against a draft pack.
+    """
     _register_student(client)
     resp = client.get("/api/packs/ncea_l1_physics_waves/ready")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["ready"] is True
-    assert body["reason"] is None
+    assert body["ready"] is False
+    assert "content QA gate" in body["reason"]
 
 
 def test_unknown_chat_session_returns_friendly_fallback_not_raw_error(client: TestClient) -> None:
@@ -399,20 +520,23 @@ def test_unknown_chat_session_returns_friendly_fallback_not_raw_error(client: Te
     assert "unknown session" not in body["content"]
 
 
-def test_chat_logs_llm_failure(client: TestClient, caplog: pytest.LogCaptureFixture) -> None:
+def test_chat_logs_llm_failure(
+    client: TestClient, ready_pack_id: str, caplog: pytest.LogCaptureFixture
+) -> None:
     import logging
     caplog.set_level(logging.ERROR, logger="iknow.api")
     _register_student(client)
-    start = client.post("/api/chat/start", json={"pack_id": "ncea_l1_physics_waves"}).json()
+    start = client.post("/api/chat/start", json={"pack_id": ready_pack_id}).json()
     sid = start["session_id"]
 
-    def boom(*args: Any, **kwargs: Any) -> str:
+    import edututor_api.main as main
+
+    async def boom(*args: Any, **kwargs: Any) -> str:
         raise RuntimeError("provider refused")
 
-    import edututor_api.main as main
     # Monkeypatch the provider-level client instance's bound complete method.
     # The fixture runs offline with a StubLLMClient; replace its complete method.
-    main._llm.complete = lambda **kwargs: boom()  # type: ignore[method-assign]
+    main._llm.complete = boom  # type: ignore[method-assign]
     resp = client.post(f"/api/chat/{sid}", json={"message": "Explain this"})
     assert resp.status_code == 200
     body = resp.json()

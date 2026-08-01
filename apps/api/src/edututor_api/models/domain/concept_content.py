@@ -24,3 +24,6 @@ class ConceptContent(BaseModel):
     verification_question: str = ""
     hint_ladder: list[str] = Field(default_factory=list)  # 4 rungs, escalating
     source_ref: str | None = None  # e.g. "Year 11 physics notes, section 4"
+    standard_code: str | None = None  # syllabus section/objective reference
+    verified_by: str | None = None  # human reviewer name/ID; null until signed off
+    verified_at: str | None = None  # ISO timestamp; null until signed off

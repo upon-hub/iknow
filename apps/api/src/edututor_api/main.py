@@ -71,6 +71,19 @@ from edututor_api.storage.event_store import JsonlEventStore
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
 
 
+def _default_ready_pack_id() -> str | None:
+    """Return the configured default pack only if it is marked ready."""
+    pack = _registry.get(DEFAULT_PACK_ID)
+    if pack is not None and pack.status == "ready":
+        return DEFAULT_PACK_ID
+    # Fall back to the first ready pack in the registry.
+    for pack_id in _registry.list_ids():
+        fallback = _registry.get(pack_id)
+        if fallback is not None and fallback.status == "ready":
+            return pack_id
+    return None
+
+
 def _subject_label(subject: str) -> str:
     labels = {"math": "Math", "physics": "Physics", "science": "Science"}
     return labels.get(subject, subject.replace("_", " ").title())
@@ -457,14 +470,14 @@ async def health() -> dict[str, Any]:
         "grading": f"live-{_provider_name}" if _is_live else "offline-heuristic",
         "vision": "live-azure-foundry" if _vision_client is not None else "not-configured",
         "packs_loaded": _registry.list_ids(),
-        "default_pack": DEFAULT_PACK_ID,
+        "default_pack": _default_ready_pack_id(),
     }
 
 
 @app.get("/api/packs")
 async def list_packs() -> dict[str, Any]:
     """Catalogue of all loaded curriculum packs."""
-    return {"packs": _registry.catalogue(), "default": DEFAULT_PACK_ID}
+    return {"packs": _registry.catalogue(), "default": _default_ready_pack_id()}
 
 
 @app.get("/api/subjects")
@@ -514,7 +527,7 @@ async def list_subjects() -> dict[str, Any]:
         }
         for subject, systems in sorted(by_subject.items())
     ]
-    return {"subjects": subjects, "default_pack": DEFAULT_PACK_ID}
+    return {"subjects": subjects, "default_pack": _default_ready_pack_id()}
 
 
 def _build_subject_tree(packs: list[Any]) -> list[dict[str, Any]]:
@@ -630,7 +643,7 @@ async def list_subjects_for_me(
     if user.role != "student":
         raise HTTPException(status_code=403, detail="students only")
     all_packs = list(_registry.all())
-    return {"subjects": _build_subject_tree(all_packs), "default_pack": DEFAULT_PACK_ID}
+    return {"subjects": _build_subject_tree(all_packs), "default_pack": _default_ready_pack_id()}
 
 
 @app.get("/api/packs/{pack_id}/ready")
@@ -646,7 +659,7 @@ async def pack_ready(pack_id: str) -> ReadyCheckResponse:
             status_code=404,
         )
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
-    if _is_placeholder_pack(pack):
+    if pack.status != "ready":
         _log_error(
             "content_gap",
             f"pack not ready for students: {pack_id}",
@@ -656,7 +669,7 @@ async def pack_ready(pack_id: str) -> ReadyCheckResponse:
         return ReadyCheckResponse(
             pack_id=pack_id,
             ready=False,
-            reason="This topic isn't ready yet — check back soon.",
+            reason="This topic hasn't passed the content QA gate yet — check back soon.",
         )
     return ReadyCheckResponse(pack_id=pack_id, ready=True, reason=None)
 
@@ -686,17 +699,18 @@ async def get_pack(pack_id: str) -> dict[str, Any]:
             for b in sorted(pack.band_definition.bands, key=lambda x: x.ordinal)
         ],
         "band_descriptors": pack.band_descriptors,
-        "criteria": [c.model_dump() for c in pack.criteria],
+        "num_criteria": len(pack.criteria),
         "num_exemplars": len(pack.exemplars),
         "num_gold_items": len(pack.gold_set),
         "source": pack.source,
         "last_updated": pack.last_updated,
+        "status": pack.status,
     }
 
 
 @app.get("/api/packs/{pack_id}/concepts")
 async def list_pack_concepts(pack_id: str) -> dict[str, Any]:
-    """Concept chooser for a pack: ids + descriptions."""
+    """Concept chooser for a pack: ids, descriptions, and Phase 2a QC metadata."""
     pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
@@ -705,8 +719,79 @@ async def list_pack_concepts(pack_id: str) -> dict[str, Any]:
     for c in pack.criteria:
         if c.concept and c.concept not in seen:
             seen.add(c.concept)
-            concepts.append({"concept_id": c.concept, "description": c.description or c.achieved})
-    return {"pack_id": pack.pack_id, "concepts": concepts}
+            detail = pack.concept_detail(c.concept) or {}
+            concepts.append(
+                {
+                    "concept_id": c.concept,
+                    "description": c.description or c.achieved,
+                    "standard_code": c.standard_code,
+                    "source_ref": c.source_ref,
+                    "verified_by": detail.get("verified_by"),
+                    "verified_at": detail.get("verified_at"),
+                }
+            )
+    return {
+        "pack_id": pack.pack_id,
+        "status": pack.status,
+        "concepts": concepts,
+        "qc_gate_url": f"/api/packs/{pack.pack_id}/qc",
+    }
+
+
+@app.get("/api/packs/{pack_id}/qc")
+async def pack_qc_status(pack_id: str) -> dict[str, Any]:
+    """Phase 2a content QA gate status for a pack."""
+    pack = _registry.get(pack_id)
+    if pack is None:
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+
+    checks: dict[str, Any] = {}
+    numeric_total = 0
+    numeric_verified = 0
+    missing_source = []
+    missing_verifier = []
+    orphaned_concepts = []
+
+    for c in pack.criteria:
+        if not c.source_ref:
+            missing_source.append(c.concept)
+        if not c.standard_code:
+            orphaned_concepts.append(c.concept)
+
+    for concept_id, content in pack.concepts_content.items():
+        if not content.source_ref:
+            missing_source.append(concept_id)
+        if not content.verified_by or not content.verified_at:
+            missing_verifier.append(concept_id)
+        # TODO: numeric recomputation check once answers carry evaluable formulas.
+        numeric_total += 1
+
+    checks["source_ref_complete"] = len(missing_source) == 0
+    checks["source_ref_missing_for"] = missing_source
+    checks["human_verification_complete"] = len(missing_verifier) == 0
+    checks["verification_missing_for"] = missing_verifier
+    checks["standard_codes_complete"] = len(orphaned_concepts) == 0
+    checks["standard_codes_missing_for"] = orphaned_concepts
+    checks["numeric_recomputation_passed"] = numeric_verified == numeric_total  # placeholder
+    checks["past_paper_cross_check_count"] = 0  # placeholder; set manually after review
+    checks["in_version_control"] = True  # packs live in source control by definition
+    checks["second_opinion_spot_check"] = False  # placeholder until reviewer #2 signs off
+
+    all_passed = (
+        checks["source_ref_complete"]
+        and checks["human_verification_complete"]
+        and checks["standard_codes_complete"]
+        and checks["numeric_recomputation_passed"]
+        and checks["past_paper_cross_check_count"] >= 2
+        and checks["second_opinion_spot_check"]
+    )
+
+    return {
+        "pack_id": pack.pack_id,
+        "status": pack.status,
+        "qc_gate_passed": all_passed and pack.status == "ready",
+        "checks": checks,
+    }
 
 
 @app.post("/api/vision")
@@ -755,7 +840,9 @@ async def start_session(
 ) -> StartResponse:
     # Authenticated student id replaces the old hardcoded "student_a".
     student_id = user.id if user.role == "student" else req.student_id
-    pack_id = req.pack_id or DEFAULT_PACK_ID
+    pack_id = req.pack_id or _default_ready_pack_id()
+    if pack_id is None:
+        raise HTTPException(status_code=400, detail="No course is ready yet")
     pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
@@ -838,15 +925,17 @@ async def concept_detail(pack_id: str, concept_id: str) -> dict[str, Any]:
 
 
 def _is_placeholder_pack(pack: CurriculumPack) -> bool:
-    """Skeleton packs are not ready for live student sessions.
+    """A pack is not ready for live student sessions unless it is explicitly
+    marked ``status: ready`` in its pack.yaml AND its authored content does not
+    contain unwritten "TODO" markers.
 
-    The ``source`` metadata field alone is not a reliable signal: values are
-    inconsistent across packs (a fully-authored pack can be tagged plain
-    "placeholder", while the one real-but-unverified pack is tagged
-    "PLACEHOLDER_pending_NZQA_verification"). Instead this checks whether the
-    pack's actual authored content -- phase sample answers and per-concept
-    micro-lesson text -- still contains an unwritten "TODO" marker.
+    The formal ``status`` field is the Phase 2a content QA gate: a pack stays
+    ``draft`` until source_ref, verified_by, and independent review are complete.
+    The TODO check remains a cheap content-completeness guard for engineering
+    workflows.
     """
+    if pack.status != "ready":
+        return True
     texts: list[str] = []
     for phase_q in (
         pack.questions.anchor,
@@ -871,7 +960,9 @@ async def chat_start(
     user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> ChatStartResponse:
     """Start a lightweight chat-practice session for one concept."""
-    pack_id = req.pack_id or DEFAULT_PACK_ID
+    pack_id = req.pack_id or _default_ready_pack_id()
+    if pack_id is None:
+        raise HTTPException(status_code=400, detail="No course is ready yet")
     pack = _registry.get(pack_id)
     if pack is None:
         _log_error(
@@ -1237,7 +1328,10 @@ async def parent_concepts(
     _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> dict[str, Any]:
     """Concept-level learner state for the parent dashboard."""
-    pack = _registry.get(DEFAULT_PACK_ID)
+    pack_id = _default_ready_pack_id()
+    if pack_id is None:
+        raise HTTPException(status_code=400, detail="No course is ready yet")
+    pack = _registry.get(pack_id)
     if pack is None:
         raise HTTPException(status_code=404, detail="default pack not loaded")
     assert pack is not None
@@ -1351,7 +1445,13 @@ async def parent_rollup(
 
     total_sessions = len({e.session_id for e in events})
     # Compute learner-state projection to enrich parent dashboard.
-    pack = _registry.get(DEFAULT_PACK_ID) or _registry.require(DEFAULT_PACK_ID)
+    default_pack_id = _default_ready_pack_id()
+    pack = _registry.get(default_pack_id) if default_pack_id else None
+    if pack is None:
+        # Fallback: use the first loaded pack so parent view still works in dev.
+        pack = next(iter(_registry.all()), None)
+        if pack is None:
+            raise HTTPException(status_code=404, detail="no packs loaded")
     learner_state = await compute_learner_state(
         student_id=student_id,
         pack=pack,
@@ -1375,8 +1475,9 @@ async def parent_weekly_rollup(
     """Phase-2 weekly rollup: multi-concept, clustered, with trajectory. The model is
     score-free by construction (see models/domain/rollup.py). Parents only."""
     events = await _store.read_all(student_id=student_id)
-    # Use the default pack's concept clusters for the rollup mapping.
-    default_pack = _registry.get(DEFAULT_PACK_ID)
+    # Use the default ready pack's concept clusters for the rollup mapping.
+    default_pack_id = _default_ready_pack_id()
+    default_pack = _registry.get(default_pack_id) if default_pack_id else None
     clusters = default_pack.concept_clusters() if default_pack else {}
     rollup = build_weekly_rollup(student_id, events, concept_clusters=clusters)
     return {"headline": rollup.headline(), **rollup.model_dump(mode="json")}
@@ -1389,7 +1490,8 @@ async def parent_digest_text(
 ) -> str:
     """Preview the Saturday digest (plain text) for this student. Parents only."""
     events = await _store.read_all(student_id=student_id)
-    default_pack = _registry.get(DEFAULT_PACK_ID)
+    default_pack_id = _default_ready_pack_id()
+    default_pack = _registry.get(default_pack_id) if default_pack_id else None
     clusters = default_pack.concept_clusters() if default_pack else {}
     rollup = build_weekly_rollup(student_id, events, concept_clusters=clusters)
     return render_text(rollup)

@@ -47,5 +47,14 @@ class Settings(BaseSettings):
     # Error alerting: optional free-tier hook. If set, structured errors are POSTed.
     slack_webhook_url: str | None = None
 
+    # Optional SMTP relay for the Saturday digest worker. When absent, the worker
+    # falls back to file-only delivery so tests and local development still work.
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_tls: bool = True
+    smtp_user: str | None = None
+    smtp_password: str | None = None
+    smtp_from: str | None = None
+
 
 settings = Settings()

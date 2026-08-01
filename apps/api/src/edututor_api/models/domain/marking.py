@@ -179,6 +179,10 @@ class RubricCriterion(BaseModel):
     achieved: str = Field(description="What an Achieved-level response shows for this criterion")
     merit: str = Field(description="What a Merit-level response shows")
     excellence: str = Field(description="What an Excellence-level response shows")
+    band_level: str | None = None  # e.g. 'A' | 'M' | 'E' for NCEA band gating
+    marks: int | None = None  # raw marks for mark-based schemes
+    standard_code: str | None = None  # syllabus section/objective reference
+    source_ref: str | None = None  # authoritative source document + version
 
 
 class CriterionEvidence(BaseModel):
