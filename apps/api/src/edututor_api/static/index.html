@@ -769,8 +769,11 @@ async function safeFetch(path, options = {}, { retryOnce = true, timeoutMs = 300
   const doFetch = async () => {
     const controller = new AbortController();
     const t = setTimeout(() => controller.abort(), timeoutMs);
+    const headers = options.body
+      ? { 'Content-Type': 'application/json', ...(options.headers || {}) }
+      : (options.headers || {});
     try {
-      const res = await fetch(path, { credentials: 'same-origin', signal: controller.signal, ...options });
+      const res = await fetch(path, { credentials: 'same-origin', signal: controller.signal, ...options, headers });
       const text = await res.text();
       let body = null;
       if (text) {
