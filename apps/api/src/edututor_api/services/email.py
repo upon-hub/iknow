@@ -12,11 +12,7 @@ import smtplib
 from email.message import EmailMessage
 
 from edututor_api.config import settings
-
-
-def smtp_configured() -> bool:
-    """True when the minimum SMTP settings are present to attempt delivery."""
-    return bool(settings.smtp_host and settings.smtp_from)
+from edututor_api.services.smtp_health import smtp_configured
 
 
 async def send_digest_email(

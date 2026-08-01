@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
@@ -66,6 +66,7 @@ from edututor_api.services.marking import mark_answer
 from edututor_api.services.mastery_engine import project_concept
 from edututor_api.services.rollup_engine import build_weekly_rollup
 from edututor_api.services.session_orchestrator import Phase, Session
+from edututor_api.services.smtp_health import check_smtp_reachable
 from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
@@ -465,13 +466,31 @@ async def parent_dashboard() -> str:
 
 @app.get("/api/health")
 async def health() -> dict[str, Any]:
+    smtp = check_smtp_reachable()
     return {
         "status": "ok",
         "grading": f"live-{_provider_name}" if _is_live else "offline-heuristic",
         "vision": "live-azure-foundry" if _vision_client is not None else "not-configured",
         "packs_loaded": _registry.list_ids(),
         "default_pack": _default_ready_pack_id(),
+        "smtp": smtp.as_dict(),
     }
+
+
+@app.get("/api/health/smtp")
+async def health_smtp() -> Response:
+    """Standalone SMTP probe; returns 503 when SMTP is not reachable so load balancers
+    can alert without treating it as a fatal app failure."""
+    smtp = check_smtp_reachable()
+    status_code = 200 if (smtp.configured and smtp.reachable) else 503
+    import json
+
+    body = json.dumps(smtp.as_dict())
+    return Response(
+        content=body,
+        status_code=status_code,
+        media_type="application/json",
+    )
 
 
 @app.get("/api/packs")
