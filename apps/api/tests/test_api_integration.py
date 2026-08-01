@@ -17,7 +17,10 @@ from fastapi.testclient import TestClient
 
 
 @pytest.fixture
-def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+def client(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> Iterator[TestClient]:
     # Point the store at a temp file and ensure no API key -> heuristic grading.
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("AZURE_FOUNDRY_API_KEY", raising=False)
@@ -285,7 +288,8 @@ def test_diagnostic_flow_produces_gap_map(client: TestClient, ready_pack_id: str
 
 
 def test_diagnostic_assesses_every_concept_not_just_first_three(
-    client: TestClient, ready_pack_id: str
+    client: TestClient,
+    ready_pack_id: str,
 ) -> None:
     """Regression: submit_diagnostic used to slice pack.concepts[:3], silently
     skipping any concept beyond the third. The real Waves pack has 5 concepts."""
@@ -480,7 +484,8 @@ def test_pack_ready_endpoint_rejects_placeholder_pack(client: TestClient) -> Non
 
 @pytest.fixture
 def ready_pack_id(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> Iterator[str]:
     """Return a pack id whose status is temporarily forced to ready for tests
     that exercise live student endpoints. The fixture restores status afterwards.
@@ -517,7 +522,9 @@ def test_unknown_chat_session_returns_friendly_fallback_not_raw_error(client: Te
 
 
 def test_chat_logs_llm_failure(
-    client: TestClient, ready_pack_id: str, caplog: pytest.LogCaptureFixture
+    client: TestClient,
+    ready_pack_id: str,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     import logging
     caplog.set_level(logging.ERROR, logger="iknow.api")

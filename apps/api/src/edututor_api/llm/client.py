@@ -261,13 +261,6 @@ class StubLLMClient:
         self._handlers = handlers
         self.calls: list[tuple[str, str, str]] = []  # (model, system, prompt)
 
-    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
-        self.calls.append((model, system, prompt))
-        handler = self._handlers.get(model) or self._handlers.get("*")
-        if handler is None:
-            raise KeyError(f"StubLLMClient has no handler for model {model!r}")
-        return handler(system, prompt)
-
     async def complete(self, *, system: str, prompt: str, model: str) -> str:
         result = await self.complete_json(system=system, prompt=prompt, model=model)
         for key in ("response", "answer", "content", "reply", "text"):
@@ -279,3 +272,10 @@ class StubLLMClient:
             if isinstance(value, str):
                 return value.strip()
         return "I'm not sure how to answer that. Try asking for a hint or a practice question."
+
+    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
+        self.calls.append((model, system, prompt))
+        handler = self._handlers.get(model) or self._handlers.get("*")
+        if handler is None:
+            raise KeyError(f"StubLLMClient has no handler for model {model!r}")
+        return handler(system, prompt)
