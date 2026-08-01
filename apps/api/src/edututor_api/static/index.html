@@ -350,6 +350,9 @@
   }
   .empty-state h2 { margin:0; font-size:38px; line-height:1.08; letter-spacing:-.045em; }
   .empty-state p { margin:14px auto 0; color:var(--muted); max-width:600px; font-size:16px; }
+  .not-ready-icon { font-size:56px; line-height:1; margin-bottom:10px; }
+  .empty-state .hint { font-size:15px; margin-top:18px; }
+  .not-ready-actions { margin-top:24px; }
   .quick-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:28px auto 0; max-width:680px; }
   .quick-card {
     border:1px solid var(--line); background:var(--surface); border-radius:18px; padding:16px;
@@ -2042,6 +2045,26 @@ function showSubjectHome(subjectKey) {
   `);
 }
 
+function _renderNotReady(packId, reason) {
+  _logClientError('content_gap', { pack_id: packId, reason });
+  renderStudentShell(`
+    <div class="empty-state">
+      <div class="not-ready-icon">🚧</div>
+      <h2>This topic isn't ready yet</h2>
+      <p>${escapeHtml(reason || "We're still building this topic. Check back soon.")}</p>
+      <p class="hint">
+        In the meantime, try a ready topic like
+        <button class="btn text" onclick="startChat('ncea_l1_physics_waves')">NCEA L1 Physics — Waves</button>
+        or
+        <button class="btn text" onclick="startChat('cambridge_igcse_physics_full')">Cambridge IGCSE Physics</button>.
+      </p>
+      <div class="not-ready-actions">
+        <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
+      </div>
+    </div>
+  `);
+}
+
 async function startChat(packId, focusConcept) {
   activeCourse = courses.find(c => c.pack_id === packId) || null;
   activeConcept = focusConcept || null;
@@ -2053,14 +2076,7 @@ async function startChat(packId, focusConcept) {
     // Course-readiness preflight: fail fast with a human reason before building a chat session.
     const ready = await safeFetch(`/api/packs/${packId}/ready`);
     if (!ready.ready) {
-      _logClientError('content_gap', { pack_id: packId, reason: ready.reason });
-      renderStudentShell(`
-        <div class="empty-state">
-          <h2>This topic isn't ready yet.</h2>
-          <p>${escapeHtml(ready.reason || "Check back soon.")}</p>
-          <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
-        </div>
-      `);
+      _renderNotReady(packId, ready.reason);
       return;
     }
     await loadPackMemory(packId);
@@ -2123,14 +2139,7 @@ async function startDiagnostic(packId) {
   try {
     const ready = await safeFetch(`/api/packs/${packId}/ready`);
     if (!ready.ready) {
-      _logClientError('content_gap', { pack_id: packId, reason: ready.reason, surface: 'diagnostic' });
-      renderStudentShell(`
-        <div class="empty-state">
-          <h2>This topic isn't ready yet.</h2>
-          <p>${escapeHtml(ready.reason || "Check back soon.")}</p>
-          <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
-        </div>
-      `);
+      _renderNotReady(packId, ready.reason);
       return;
     }
     if (!activeCourse) {
