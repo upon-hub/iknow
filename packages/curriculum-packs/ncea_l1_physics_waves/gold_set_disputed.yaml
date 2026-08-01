@@ -1,0 +1,21 @@
+# Disputed gold items for ncea_l1_physics_waves
+# These items are quarantined because the current rubric for their concept cannot
+# legitimately reach the stated expected band under the cumulative gating model.
+# Corrective action: either (a) find the official exemplar/mark schedule that
+# justifies the expected band and add the missing criterion, or (b) add a new
+# criterion with the required band_level to cover the evidence the item requires.
+# Do not lower expected_band to make the numbers look better.
+disputed_gold_set:
+- id: g05
+  concept: superposition
+  question: What happens when two crests meet, and what happens when a crest meets
+    a trough?
+  student_answer: Two crests add together by constructive interference; a crest and
+    a trough cancel partly or completely by destructive interference.
+  expected_band: A
+  rubric_issue: concept superposition only has a band_level=E criterion; expected
+    A is unreachable unless a lower criterion is authored
+  status: awaiting_exemplar_or_rubric_fix
+
+# NEXT STEP: locate the official NZQA AS90935/91026 exemplar PDF and add
+# the missing criterion with the exact band_level that justifies each expected band.

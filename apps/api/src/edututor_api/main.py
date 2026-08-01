@@ -29,11 +29,14 @@ Endpoints:
 from __future__ import annotations
 
 import base64
+import contextlib
+import logging
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import httpx
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, Field
@@ -124,6 +127,37 @@ DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "index.html"
 _PARENT_UI = Path(__file__).parent / "static" / "parent-dashboard.html"
 
+_logger = logging.getLogger("iknow.api")
+
+
+def _log_error(
+    error_type: str,
+    detail: str,
+    *,
+    pack_id: str | None = None,
+    concept_id: str | None = None,
+    student_id: str | None = None,
+    status_code: int | None = None,
+) -> None:
+    """Structured server-side error log. Goes to stderr and, if configured, Slack."""
+    payload = {
+        "error_type": error_type,
+        "detail": detail,
+        "pack_id": pack_id,
+        "concept_id": concept_id,
+        "student_id": student_id or "anonymous",
+        "status_code": status_code,
+        "timestamp": datetime.now(UTC).isoformat(),
+    }
+    _logger.error("iknow.error %s", payload)
+    if settings.slack_webhook_url:
+        with contextlib.suppress(Exception):
+            httpx.post(
+                settings.slack_webhook_url,
+                json={"text": f"iKnow error ({error_type}): {detail}"},
+                timeout=5.0,
+            )
+
 VISION_SYSTEM_PROMPT = (
     "You are iKnow, an education-focused vision evaluator. Analyze student work "
     "from images clearly and constructively. Identify visible reasoning, mistakes, "
@@ -207,6 +241,19 @@ class ChatMessageResponse(BaseModel):
     concept_id: str | None = None
     hint_index: int | None = None
     practice: dict[str, Any] | None = None
+    session_expired: bool = False
+
+
+class ReadyCheckResponse(BaseModel):
+    pack_id: str
+    ready: bool
+    reason: str | None = None
+
+
+class ErrorResponse(BaseModel):
+    detail: str
+    error_type: str | None = None
+    session_expired: bool = False
 
 
 class PracticeResponse(BaseModel):
@@ -586,11 +633,45 @@ async def list_subjects_for_me(
     return {"subjects": _build_subject_tree(all_packs), "default_pack": DEFAULT_PACK_ID}
 
 
+@app.get("/api/packs/{pack_id}/ready")
+async def pack_ready(pack_id: str) -> ReadyCheckResponse:
+    """Preflight course readiness: returns 200 with ready:false and a human reason
+    for skeleton/placeholder packs so the UI can decide before opening chat."""
+    pack = _registry.get(pack_id)
+    if pack is None:
+        _log_error(
+            "unknown_pack",
+            f"unknown pack: {pack_id}",
+            pack_id=pack_id,
+            status_code=404,
+        )
+        raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
+    if _is_placeholder_pack(pack):
+        _log_error(
+            "content_gap",
+            f"pack not ready for students: {pack_id}",
+            pack_id=pack_id,
+            status_code=200,
+        )
+        return ReadyCheckResponse(
+            pack_id=pack_id,
+            ready=False,
+            reason="This topic isn't ready yet — check back soon.",
+        )
+    return ReadyCheckResponse(pack_id=pack_id, ready=True, reason=None)
+
+
 @app.get("/api/packs/{pack_id}")
 async def get_pack(pack_id: str) -> dict[str, Any]:
     """Full detail for one pack."""
     pack = _registry.get(pack_id)
     if pack is None:
+        _log_error(
+            "unknown_pack",
+            f"unknown pack: {pack_id}",
+            pack_id=pack_id,
+            status_code=404,
+        )
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
     return {
         "pack_id": pack.pack_id,
@@ -793,8 +874,22 @@ async def chat_start(
     pack_id = req.pack_id or DEFAULT_PACK_ID
     pack = _registry.get(pack_id)
     if pack is None:
+        _log_error(
+            "unknown_pack",
+            f"unknown pack: {pack_id}",
+            pack_id=pack_id,
+            student_id=user.id,
+            status_code=404,
+        )
         raise HTTPException(status_code=404, detail=f"unknown pack: {pack_id}")
     if _is_placeholder_pack(pack):
+        _log_error(
+            "content_gap",
+            f"pack not ready for students: {pack_id}",
+            pack_id=pack_id,
+            student_id=user.id,
+            status_code=400,
+        )
         raise HTTPException(status_code=400, detail="This course isn't ready yet")
     concept_id = req.concept_id if req.concept_id in pack.concepts else pack.concepts[0]
     session = Session(
@@ -832,7 +927,19 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
     """Tutor chat turn with hint-ladder enforcement and optional practice push."""
     session = _sessions.get(session_id)
     if session is None:
-        raise HTTPException(status_code=404, detail="unknown session")
+        _log_error(
+            "unknown_session",
+            f"unknown session: {session_id}",
+            student_id=getattr(req, "student_id", None),
+            status_code=404,
+        )
+        return ChatMessageResponse(
+            role="assistant",
+            content="I'm having trouble reaching the tutor right now. Try sending that again.",
+            mode=req.mode,
+            concept_id=req.concept_id,
+            session_expired=True,
+        )
     pack = session.pack
     concept_id = session.concept_id
     if req.concept_id and req.concept_id in pack.concepts:
@@ -851,12 +958,20 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
         user_message = "Explain this concept from the beginning with a worked example."
     elif req.mode == "practice":
         user_message = "Give me a practice question to try on my own."
+    reply_text = "I'm having trouble thinking through that right now. Try rephrasing?"
     try:
         reply_text = await _llm.complete(
             system=system_prompt, prompt=user_message, model=_model_chat
         )
     except Exception as exc:
-        reply_text = f"I'm having trouble thinking through that right now. Try rephrasing? ({exc})"
+        _log_error(
+            "llm_error",
+            str(exc),
+            pack_id=pack.pack_id,
+            concept_id=concept_id,
+            student_id=session.student_id,
+            status_code=502,
+        )
     practice: dict[str, Any] | None = None
     hint_index: int | None = None
     wants_practice = req.mode == "practice" or ("practice" in req.message.lower())

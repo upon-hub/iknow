@@ -732,6 +732,9 @@
   .bubble th, .bubble td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; }
   .bubble th { background: var(--surface-soft); font-weight: 650; }
 
+  .fallback-bubble { display: flex; flex-direction: column; gap: 10px; }
+  .fallback-bubble p { margin: 0; color: var(--muted); }
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 </style>
 </head>
@@ -756,20 +759,63 @@ let browseState = { step: 'subjects', subject: null, system: null, level: null }
 
 const $ = (id) => document.getElementById(id);
 
+const FALLBACK_MESSAGE = "I'm having trouble reaching the tutor right now.";
+
+function isHtmlResponse(text) {
+  return typeof text === 'string' && text.trim().toLowerCase().startsWith('<!doctype');
+}
+
+async function safeFetch(path, options = {}, { retryOnce = true, timeoutMs = 30000 } = {}) {
+  const doFetch = async () => {
+    const controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(path, { credentials: 'same-origin', signal: controller.signal, ...options });
+      const text = await res.text();
+      let body = null;
+      if (text) {
+        try { body = JSON.parse(text); } catch { body = text; }
+      }
+      if (!res.ok) {
+        if (res.status === 401 && path !== '/auth/me') showAuth();
+        const isHtml = isHtmlResponse(body);
+        const detail = (body && (body.detail || body.message))
+          ? extractErrorMessage(body)
+          : (isHtml ? 'The tutor service returned an unexpected page.' : (res.statusText || `Request failed (HTTP ${res.status})`));
+        const err = new Error(detail);
+        err.status = res.status;
+        err.body = body;
+        err.isHtml = isHtml;
+        throw err;
+      }
+      // Defend against an HTML body on a 200 (e.g. proxy/cache misconfiguration).
+      if (isHtmlResponse(body)) {
+        const err = new Error('The tutor service returned an unexpected page.');
+        err.status = 200;
+        err.body = body;
+        err.isHtml = true;
+        throw err;
+      }
+      return body;
+    } finally {
+      clearTimeout(t);
+    }
+  };
+  try {
+    return await doFetch();
+  } catch (e) {
+    if (retryOnce && (e.status >= 502 && e.status <= 504 || e.name === 'AbortError' || e.isHtml)) {
+      await new Promise(r => setTimeout(r, 800));
+      return await doFetch();
+    }
+    throw e;
+  }
+}
+
+// Backwards-compatible alias: existing callers keep working, but new chat code
+// should prefer safeFetch so it can request retry-once behavior.
 async function api(path, options = {}) {
-  const headers = options.body ? { 'Content-Type': 'application/json', ...(options.headers || {}) } : (options.headers || {});
-  const res = await fetch(path, { credentials:'same-origin', ...options, headers });
-  const text = await res.text();
-  let body = null;
-  if (text) {
-    try { body = JSON.parse(text); } catch { body = text; }
-  }
-  if (!res.ok) {
-    if (res.status === 401 && path !== '/auth/me') showAuth();
-    const detail = extractErrorMessage(body) || res.statusText || `Request failed (HTTP ${res.status})`;
-    throw new Error(detail);
-  }
-  return body;
+  return safeFetch(path, options, { retryOnce: false, timeoutMs: 15000 });
 }
 
 function extractErrorMessage(body) {
@@ -785,6 +831,27 @@ function escapeHtml(value) {
   const d = document.createElement('div');
   d.textContent = String(value ?? '');
   return d.innerHTML;
+}
+
+function quoteJsString(value) {
+  return String(value ?? '').replace(/[\\'"\n\r\u0000-\u001f]/g, (c) => {
+    const escapes = { '\\': '\\\\', "'": "\\'", '"': '\\"', '\n': '\\n', '\r': '\\r', '\t': '\\t' };
+    return escapes[c] || `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`;
+  });
+}
+
+function makeRetryBubble(text) {
+  return {
+    role: 'assistant',
+    content: '',
+    fallbackHtml: `
+      <div class="fallback-bubble">
+        <p>${escapeHtml(FALLBACK_MESSAGE)}</p>
+        <button class="btn secondary small" onclick="retryLastChat('${escapeHtml(quoteJsString(text))}')">Retry</button>
+      </div>
+    `,
+    retryText: text,
+  };
 }
 
 
@@ -1115,9 +1182,8 @@ async function loadCatalogue() {
 function saveStudentState() {
   if (!currentUser || currentUser.role !== 'student') return;
   const payload = {
-    activeCourse,
+    activeCourse: activeCourse ? { pack_id: activeCourse.pack_id, subject: activeCourse.subject, cluster: activeCourse.cluster, level: activeCourse.level } : null,
     chatSessionId,
-    chatMessages,
     activeConcept,
     timestamp: Date.now(),
   };
@@ -1239,7 +1305,6 @@ async function bootAuthed() {
   if (saved && saved.activeCourse) {
     activeCourse = courses.find(c => c.pack_id === saved.activeCourse.pack_id) || saved.activeCourse;
     chatSessionId = saved.chatSessionId;
-    chatMessages = saved.chatMessages || [];
     activeConcept = saved.activeConcept || null;
     await loadPackMemory(activeCourse.pack_id);
     if (activeCourse && !activeCourse.concepts) {
@@ -1248,6 +1313,9 @@ async function bootAuthed() {
         activeCourse.concepts = packRes.concepts || [];
       } catch {}
     }
+    // Chat messages are server-truth in Phase 1; for Phase 0 we can only resume if the
+    // in-memory session still exists. Show the welcome and let the student continue.
+    chatMessages = [];
     renderChat();
     return;
   }
@@ -1979,6 +2047,19 @@ async function startChat(packId, focusConcept) {
   activePackMemory = null;
   renderStudentShell(`<div class="empty-state"><p>Opening tutor workspace…</p></div>`);
   try {
+    // Course-readiness preflight: fail fast with a human reason before building a chat session.
+    const ready = await safeFetch(`/api/packs/${packId}/ready`);
+    if (!ready.ready) {
+      _logClientError('content_gap', { pack_id: packId, reason: ready.reason });
+      renderStudentShell(`
+        <div class="empty-state">
+          <h2>This topic isn't ready yet.</h2>
+          <p>${escapeHtml(ready.reason || "Check back soon.")}</p>
+          <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
+        </div>
+      `);
+      return;
+    }
     await loadPackMemory(packId);
     if (!activeCourse) {
       const packRes = await api(`/api/packs/${packId}`);
@@ -2010,6 +2091,7 @@ async function startChat(packId, focusConcept) {
     saveStudentState();
     renderChat();
   } catch (e) {
+    _logClientError('chat_open_failed', { pack_id: packId, message: e.message });
     renderStudentShell(`
       <div class="empty-state">
         <h2>I could not open that tutor chat.</h2>
@@ -2017,6 +2099,14 @@ async function startChat(packId, focusConcept) {
         <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
       </div>
     `);
+  }
+}
+
+function _logClientError(errorType, details) {
+  // Lightweight client-side breadcrumb: post to a no-op endpoint or just console for now.
+  // Server-side truth is logged on the next API call; this makes the failure visible in dev tools.
+  if (typeof console !== 'undefined' && console.error) {
+    console.error('[iknow.client]', errorType, details);
   }
 }
 
@@ -2193,6 +2283,14 @@ function renderChat() {
 
 function renderMessage(message) {
   const who = message.role === 'user' ? 'You' : 'iK';
+  if (message.fallbackHtml) {
+    return `
+      <div class="msg assistant">
+        <div class="avatar">${who}</div>
+        <div class="bubble">${message.fallbackHtml}</div>
+      </div>
+    `;
+  }
   const raw = message.content || '';
   // For user messages, keep plain escaped text so pasted LaTeX stays literal.
   // For assistant, render Markdown + LaTeX.
@@ -2418,14 +2516,39 @@ async function sendChat() {
   chatMessages.push({ role:'user', content:text });
   chatMessages.push({ role:'assistant', content:'Thinking…' });
   renderChat();
+  const turnIndex = chatMessages.length - 1;
+  const doSend = async () => safeFetch(`/api/chat/${chatSessionId}`, {
+    method:'POST',
+    body:JSON.stringify({ message:text, concept_id: activeConcept })
+  });
   try {
-    const res = await api(`/api/chat/${chatSessionId}`, { method:'POST', body:JSON.stringify({ message:text }) });
-    chatMessages[chatMessages.length - 1] = { role:'assistant', content:res.content || 'I’m here — try asking that another way.' };
+    const res = await doSend();
+    chatMessages[turnIndex] = { role:'assistant', content:res.content || 'I’m here — try asking that another way.' };
   } catch (e) {
-    chatMessages[chatMessages.length - 1] = { role:'assistant', content:`I could not reach the tutor service: ${e.message}` };
+    if (e.body && e.body.session_expired) {
+      try {
+        const start = await safeFetch('/api/chat/start', {
+          method:'POST',
+          body:JSON.stringify({ pack_id: activeCourse.pack_id, concept_id: activeConcept })
+        });
+        chatSessionId = start.session_id;
+        const res = await doSend();
+        chatMessages[turnIndex] = { role:'assistant', content:res.content || 'I’m here — try asking that another way.' };
+      } catch (e2) {
+        chatMessages[turnIndex] = makeRetryBubble(text);
+      }
+    } else {
+      chatMessages[turnIndex] = makeRetryBubble(text);
+    }
   }
   saveStudentState();
   renderChat();
+}
+
+function retryLastChat(text) {
+  const input = $('chatInput');
+  if (input) { input.value = text; autoGrow(input); }
+  sendChat();
 }
 
 async function showParentHome() {

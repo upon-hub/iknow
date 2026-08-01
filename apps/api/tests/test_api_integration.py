@@ -371,6 +371,56 @@ def test_chat_turn_ignores_invalid_concept_id(client: TestClient) -> None:
     assert resp.json()["concept_id"] == start["concept_id"]
 
 
+def test_pack_ready_endpoint_rejects_placeholder_pack(client: TestClient) -> None:
+    _register_student(client)
+    resp = client.get("/api/packs/cambridge_igcse_math_algebra/ready")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["ready"] is False
+    assert "isn't ready" in body["reason"]
+
+
+def test_pack_ready_endpoint_accepts_real_pack(client: TestClient) -> None:
+    _register_student(client)
+    resp = client.get("/api/packs/ncea_l1_physics_waves/ready")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["ready"] is True
+    assert body["reason"] is None
+
+
+def test_unknown_chat_session_returns_friendly_fallback_not_raw_error(client: TestClient) -> None:
+    _register_student(client)
+    resp = client.post("/api/chat/no-such-session", json={"message": "hello"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["session_expired"] is True
+    assert "having trouble" in body["content"]
+    assert "unknown session" not in body["content"]
+
+
+def test_chat_logs_llm_failure(client: TestClient, caplog: pytest.LogCaptureFixture) -> None:
+    import logging
+    caplog.set_level(logging.ERROR, logger="iknow.api")
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": "ncea_l1_physics_waves"}).json()
+    sid = start["session_id"]
+
+    def boom(*args: Any, **kwargs: Any) -> str:
+        raise RuntimeError("provider refused")
+
+    import edututor_api.main as main
+    # Monkeypatch the provider-level client instance's bound complete method.
+    # The fixture runs offline with a StubLLMClient; replace its complete method.
+    main._llm.complete = lambda **kwargs: boom()  # type: ignore[method-assign]
+    resp = client.post(f"/api/chat/{sid}", json={"message": "Explain this"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert "having trouble" in body["content"]
+    assert "provider refused" not in body["content"]
+    assert any("iknow.error" in rec.message for rec in caplog.records)
+
+
 def test_parent_linking_and_dashboard(client: TestClient) -> None:
     student = _register_student(client, email="student2@example.com")
     _ = _register_parent(client, email="parent2@example.com")

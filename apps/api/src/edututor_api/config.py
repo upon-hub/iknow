@@ -44,5 +44,8 @@ class Settings(BaseSettings):
     session_secret: str = "dev-only-change-me-in-production"
     auth_db_path: str = "data/users.db"
 
+    # Error alerting: optional free-tier hook. If set, structured errors are POSTed.
+    slack_webhook_url: str | None = None
+
 
 settings = Settings()

@@ -1,0 +1,35 @@
+# Disputed gold items for ncea_l1_math_linear
+# These items are quarantined because the current rubric for their concept cannot
+# legitimately reach the stated expected band under the cumulative gating model.
+# Corrective action: either (a) find the official exemplar/mark schedule that
+# justifies the expected band and add the missing criterion, or (b) add a new
+# criterion with the required band_level to cover the evidence the item requires.
+# Do not lower expected_band to make the numbers look better.
+disputed_gold_set:
+- id: g02
+  concept: linear_equations
+  question: Solve 2(3x - 4) = 16.
+  student_answer: Divide by 2 to get 3x - 4 = 8, then x = 4.
+  expected_band: M
+  rubric_issue: concept linear_equations only reaches band A; expected M unreachable
+  status: awaiting_exemplar_or_rubric_fix
+- id: g03
+  concept: linear_equations
+  question: Solve 2(3x - 4) = 16 and explain the steps.
+  student_answer: First divide both sides by 2 to keep the equation balanced. That
+    gives 3x - 4 = 8. Then add 4 to both sides, so 3x = 12 and x = 4.
+  expected_band: E
+  rubric_issue: concept linear_equations only reaches band A; expected E unreachable
+  status: awaiting_exemplar_or_rubric_fix
+- id: g06
+  concept: graphing_linear_relationships
+  question: Compare the graphs of y = 2x + 1 and y = 2x + 5.
+  student_answer: They have the same gradient so the lines are parallel, but the second
+    one starts 4 higher.
+  expected_band: M
+  rubric_issue: concept graphing_linear_relationships only reaches band A; expected
+    M unreachable
+  status: awaiting_exemplar_or_rubric_fix
+
+# NEXT STEP: locate the official NZQA AS90935/91026 exemplar PDF and add
+# the missing criterion with the exact band_level that justifies each expected band.
