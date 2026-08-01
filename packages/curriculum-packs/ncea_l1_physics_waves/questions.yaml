@@ -38,7 +38,7 @@ concepts:
       Example: f = 5.0 Hz, λ = 3.0 m.
       v = fλ = 5.0 × 3.0 = 15 m/s.
       The unit m/s means the wave travels 15 metres every second.
-    your_turn_question: A wave has frequency 6.0 Hz and wavelength 4.0 m. Calculate its speed and explain what the unit means.
+    your_turn_question: A wave has frequency 6.0 Hz and wavelength 4.0 m. Calculate its speed (24 m/s) and explain what the unit means.
     verification_question: Does the answer v = 24 m/s have the correct unit for wave speed?
     hint_ladder:
       - "What formula links wave speed, frequency, and wavelength?"
