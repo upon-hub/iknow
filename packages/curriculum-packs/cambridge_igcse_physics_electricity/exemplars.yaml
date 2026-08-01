@@ -1,1 +1,13 @@
-exemplars: []
+exemplars:
+- id: ex_ohms_A
+  concept: electricity
+  band: A
+  question: Calculate the current through a 10 Ω resistor connected to a 5 V battery.
+  answer: Using Ohm's law, I = V / R = 5 V / 10 Ω = 0.5 A. The current is 0.5 amperes.
+- id: ex_parallel_C
+  concept: electricity
+  band: C
+  question: Two identical resistors are connected in parallel to a battery. How does
+    the total current compare with one resistor alone?
+  answer: The total current is larger because there are two paths. The effective resistance
+    is smaller than one resistor, so more current flows from the battery.

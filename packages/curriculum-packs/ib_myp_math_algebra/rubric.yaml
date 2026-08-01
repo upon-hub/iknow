@@ -1,13 +1,24 @@
 criteria:
 - id: algebra_conceptual_understanding
   concept: algebra
-  description: Demonstrate understanding of key algebra ideas.
-  achieved: States one relevant definition or fact.
-  merit: Explains how the key idea applies in a familiar context.
-  excellence: Synthesises multiple ideas to explain or predict in an unfamiliar context.
+  description: Demonstrate understanding of algebraic expressions, equations, and
+    patterns.
+  achieved: Recalls and applies a simple algebraic procedure such as collecting like
+    terms or solving a one-step equation.
+  merit: Explains the steps used to simplify an expression or solve an equation in
+    a familiar context.
+  excellence: Synthesises multiple algebraic ideas to generalise a pattern or explain
+    an unfamiliar result.
+  standard_code: MYP-A.1
+  source_ref: IB MYP Mathematics guide, Number and Algebra strand, pattern and generalisation
 - id: algebra_problem_solving
   concept: algebra
-  description: Apply algebra knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy.
-  merit: Selects and applies appropriate procedures correctly.
-  excellence: Chooses efficient strategies and justifies reasoning.
+  description: Apply algebra to solve problems and model situations.
+  achieved: Follows a given procedure to solve a simple linear equation or expand
+    a bracket.
+  merit: Selects and applies appropriate algebraic techniques correctly to solve multi-step
+    problems.
+  excellence: Chooses efficient strategies, justifies reasoning, and communicates
+    solutions clearly in unfamiliar contexts.
+  standard_code: MYP-A.2
+  source_ref: IB MYP Mathematics guide, Number and Algebra strand, equations and models

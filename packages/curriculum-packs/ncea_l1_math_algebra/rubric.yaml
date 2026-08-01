@@ -1,13 +1,24 @@
 criteria:
 - id: algebra_conceptual_understanding
   concept: algebra
-  description: Demonstrate understanding of key algebra ideas.
-  achieved: States one relevant definition or fact.
-  merit: Explains how the key idea applies in a familiar context.
-  excellence: Synthesises multiple ideas to explain or predict in an unfamiliar context.
+  description: Demonstrate understanding of algebraic expressions, equations, and
+    patterns.
+  achieved: Uses a correct algebraic procedure such as solving a linear equation or
+    simplifying a simple expression.
+  merit: Explains the reasoning behind each algebraic step in a familiar context.
+  excellence: Links multiple algebraic ideas and justifies conclusions in an unfamiliar
+    or extended context.
+  standard_code: '91027'
+  source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2),
+    2024 assessment schedule
 - id: algebra_problem_solving
   concept: algebra
-  description: Apply algebra knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy.
-  merit: Selects and applies appropriate procedures correctly.
-  excellence: Chooses efficient strategies and justifies reasoning.
+  description: Apply algebraic procedures to solve problems.
+  achieved: Selects and uses an appropriate procedure to solve a straightforward problem.
+  merit: Selects and carries out a logical sequence of algebraic steps to solve a
+    problem.
+  excellence: Uses a sustained chain of reasoning, including the formation of a model,
+    to solve a problem.
+  standard_code: '91027'
+  source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2),
+    2024 candidate evidence exemplars

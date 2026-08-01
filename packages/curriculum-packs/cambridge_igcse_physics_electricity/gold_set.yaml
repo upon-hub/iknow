@@ -1,1 +1,14 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: electricity
+  question: A 9 V battery is connected to a 3 Ω resistor. Find the current.
+  student_answer: I = V / R = 9 / 3 = 3 A.
+  expected_band: A
+  source: iKnow-generated
+- id: g02
+  concept: electricity
+  question: Explain why adding resistors in parallel decreases total resistance.
+  student_answer: Parallel branches give extra paths for current, so the total current
+    increases for the same voltage, which means the overall resistance must be lower.
+  expected_band: B
+  source: iKnow-generated

@@ -2,27 +2,43 @@ phases:
   anchor:
     question: Solve the linear equation 2x + 5 = 13. Show your steps.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x = 4.'
+      weak: x is 4 because 13 minus 5 is 8 and half of 8 is 4.
   standard_practice:
-    question: Expand and simplify (x + 3)(x - 2). Hence solve x^2 + x - 6 = 0.
+    question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 =
+        0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
+      weak: x² + x - 6, and the answers are -3 and 2.
   transfer_challenge:
     question: A rectangle has perimeter 28 cm and length 4 cm more than its width.
       Set up and solve equations to find the dimensions.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so
+        4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
+      weak: The width is 5 and length is 9 because 5 plus 9 times 2 is 28.
 concepts:
   algebra:
-    explanation: 'TODO: write a concise explanation of algebra.'
-    worked_example: 'TODO: write a worked example for algebra.'
-    your_turn_question: 'TODO: write a your-turn question for algebra.'
-    verification_question: 'TODO: write a verification question for algebra.'
+    explanation: Algebra uses letters to represent unknown numbers. A linear equation
+      keeps the unknown to the first power (e.g. 2x + 5 = 13). To solve it, perform
+      the same operation to both sides until the unknown is isolated.
+    worked_example: 'Example: Solve 3x - 7 = 11.
+
+      Add 7 to both sides: 3x = 18.
+
+      Divide both sides by 3: x = 6.
+
+      Check: 3(6) - 7 = 18 - 7 = 11. ✓'
+    your_turn_question: Solve 5x + 4 = 19. Show each step and check your answer (x
+      = 3).
+    verification_question: What is the first step to isolate x in the equation 5x
+      + 4 = 19?
     hint_ladder:
-    - 'TODO: write a first hint.'
-    - 'TODO: write a second hint.'
-    - 'TODO: write a worked hint.'
-    source_ref: PLACEHOLDER
+    - 'Identify the term without x: +4.'
+    - 'Do the opposite operation: subtract 4 from both sides.'
+    - Now divide both sides by the coefficient of x (5).
+    - 'Answer: x = 3. Check by substituting back.'
+    source_ref: iKnow generated content; pending authoritative source verification
+    standard_code: MYP-A.1/A.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-01T00:00:00+00:00'

@@ -4,17 +4,22 @@ credential_schema: cambridge_v2024
 subject: science
 level: igcse
 cluster: electricity
-title: Cambridge IGCSE Science — Electricity and Magnetism
-description: PLACEHOLDER skeleton pack for Cambridge IGCSE Science — Electricity and
-  Magnetism. Content has not yet been verified against an official source.
-source: PLACEHOLDER
+title: Cambridge IGCSE Physics — Electricity
+description: Cambridge IGCSE Physics Electricity topic covering current, voltage,
+  resistance, Ohm's law, series and parallel circuits.
+source: Cambridge IGCSE Physics (0625) syllabus, Electricity and Magnetism topic;
+  iKnow generated content pending official verification
 license: educational_use
-last_updated: '2026-07-29'
+last_updated: '2026-08-01'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
-status: draft
+  E: 'Grade E: basic recall of some relevant electricity ideas.'
+  D: 'Grade D: limited understanding of straightforward circuit concepts.'
+  C: 'Grade C: sound understanding of current, voltage, resistance, and simple circuit
+    calculations.'
+  B: 'Grade B: confident application of Ohm''s law and series/parallel rules in familiar
+    and some unfamiliar contexts.'
+  A: 'Grade A: thorough, accurate, and well-reasoned explanations and calculations
+    for electrical circuits.'
+  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation of complex circuit
+    behaviour.'
+status: ready

@@ -1,13 +1,23 @@
 criteria:
 - id: electricity_conceptual_understanding
   concept: electricity
-  description: Demonstrate understanding of key electricity ideas.
-  achieved: States one relevant definition or fact.
-  merit: Explains how the key idea applies in a familiar context.
-  excellence: Synthesises multiple ideas to explain or predict in an unfamiliar context.
+  description: Demonstrate understanding of current, voltage, resistance, and circuit
+    behaviour.
+  achieved: States the meanings of current, voltage, and resistance and recalls that
+    current is the same in series components.
+  merit: Explains how voltage is shared in series and current is shared in parallel
+    using the circuit rules.
+  excellence: Synthesises current, voltage, and resistance relationships to predict
+    and explain behaviour in unfamiliar circuits.
+  standard_code: 0625-4.1
+  source_ref: Cambridge IGCSE Physics (0625) syllabus, topic 4.1 Electrical quantities
 - id: electricity_problem_solving
   concept: electricity
-  description: Apply electricity knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy.
-  merit: Selects and applies appropriate procedures correctly.
-  excellence: Chooses efficient strategies and justifies reasoning.
+  description: Apply Ohm's law and circuit rules to solve problems.
+  achieved: Uses V = IR to find one unknown when the other two are given.
+  merit: Selects and applies series/parallel resistance rules and Ohm's law correctly
+    in multi-step calculations.
+  excellence: Chooses efficient strategies, justifies reasoning, and combines circuit
+    rules with power/energy ideas.
+  standard_code: 0625-4.2
+  source_ref: Cambridge IGCSE Physics (0625) syllabus, topic 4.2 Electric circuits

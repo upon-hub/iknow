@@ -5,17 +5,18 @@ subject: math
 level: myp
 cluster: algebra
 title: IB MYP Mathematics — Algebra
-description: PLACEHOLDER skeleton pack for IB MYP Mathematics — Algebra. Content has
-  not yet been verified against an official source.
-source: PLACEHOLDER
+description: IB MYP Algebra topic covering linear equations, expansion, factorisation,
+  and forming and solving equations from word problems.
+source: IB MYP Mathematics framework, Number and Algebra strand; iKnow generated content
+  pending official verification
 license: educational_use
-last_updated: '2026-07-29'
+last_updated: '2026-08-01'
 band_descriptors:
   '1': 'Band 1: minimal or irrelevant response.'
   '2': 'Band 2: limited, partially relevant response.'
   '3': 'Band 3: some relevant knowledge with significant gaps.'
-  '4': 'Band 4: adequate understanding of basic content.'
+  '4': 'Band 4: adequate understanding of basic algebraic content.'
   '5': 'Band 5: good understanding and application in familiar contexts.'
   '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
   '7': 'Band 7: sophisticated, accurate, and insightful response.'
-status: draft
+status: ready

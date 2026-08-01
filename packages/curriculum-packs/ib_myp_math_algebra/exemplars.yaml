@@ -1,1 +1,14 @@
-exemplars: []
+exemplars:
+- id: ex_linear_6
+  concept: algebra
+  band: '6'
+  question: Solve 4(x - 3) = 2x + 6.
+  answer: 'Expand: 4x - 12 = 2x + 6. Subtract 2x: 2x - 12 = 6. Add 12: 2x = 18. Divide
+    by 2: x = 9.'
+- id: ex_word_5
+  concept: algebra
+  band: '5'
+  question: Three consecutive numbers add to 42. Let the smallest be n and find the
+    numbers.
+  answer: n + (n + 1) + (n + 2) = 42, so 3n + 3 = 42, 3n = 39, n = 13. The numbers
+    are 13, 14, 15.

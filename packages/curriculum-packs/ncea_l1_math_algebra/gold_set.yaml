@@ -1,1 +1,13 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: algebra
+  question: Solve 5x - 7 = 18.
+  student_answer: 5x = 25, so x = 5.
+  expected_band: A
+  source: iKnow-generated
+- id: g02
+  concept: algebra
+  question: Expand and simplify (x + 2)(x - 5).
+  student_answer: x² - 5x + 2x - 10 = x² - 3x - 10.
+  expected_band: M
+  source: iKnow-generated

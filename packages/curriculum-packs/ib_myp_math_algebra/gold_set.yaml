@@ -1,1 +1,13 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: algebra
+  question: Solve 3x + 5 = 20.
+  student_answer: 3x = 15, so x = 5.
+  expected_band: '6'
+  source: iKnow-generated
+- id: g02
+  concept: algebra
+  question: Expand and simplify 2(x + 4) - 3x.
+  student_answer: 2x + 8 - 3x = -x + 8.
+  expected_band: '5'
+  source: iKnow-generated
