@@ -1,30 +1,41 @@
 # EduTutor AI — Build Progress
 
-**Updated:** 2026-05-30
-**Branch:** `claude/project-value-viability-UAqiP` ([PR #1](https://github.com/upon-hub/iknow/pull/1))
+**Updated:** 2026-08-01
+**Branch:** `main`
 **Operating principle:** `demo-sell-build` — no demo, no sale; no sale, no point building.
 
 ---
 
 ## TL;DR
 
-A **runnable MVP demo exists today** with **zero infrastructure** (no Docker /
-Postgres / Redis / NATS) and **no API key required**. One command brings up a
-two-panel web demo: a student runs a graded tutoring session; the parent dashboard
-lights up live with a **multi-concept weekly rollup** as concepts move
-Untouched → At Risk → Consolidating → Owned, plus a **Saturday digest** preview.
+The **Phase A frontend-backend contract is complete** and all three automated
+quality gates are green (`pytest`, `ruff`, `mypy`). The student surface is the
+canonical `static/index.html`, served at `/`. The API provides subjects,
+courses, concepts, chat tutoring, diagnostics, learner memory, and parent
+linking + dashboards.
+
+The remaining Phase-A work is **content authoring QA** (Phase 2a). A
+code-quality gate runner now exists at `apps/api/src/edututor_api/scripts/qc_gate.py`;
+it can be run with:
 
 ```bash
-# one command (no Docker): http://localhost:8000
-cd apps/api && uv sync --extra dev
-uv run uvicorn edututor_api.main:app --reload --port 8000
+cd apps/api && uv run python -m edututor_api.scripts.qc_gate
+```
 
-# or fully containerised, any host:
+It currently reports **0/88 curriculum packs passing** Phase 2a: 87 are still
+`draft`, and the single `ready` pack (`ncea_l1_physics_waves`) is blocked on
+manual reviewer sign-off (past-paper cross-check + second-opinion spot-check).
+
+```bash
+# local dev (no Docker)
+cd apps/api && uv run uvicorn edututor_api.main:app --reload --port 8000
+
+# or containerised
 docker compose up --build
 ```
 
-Quality bar: **tests pass, ruff clean, mypy strict clean** when run locally. GitHub Actions CI is intentionally disabled. **Deploy-ready** for local Ubuntu / VPS / Azure — see
-[`docs/08_DEPLOYMENT.md`](08_DEPLOYMENT.md). Verified live end-to-end.
+Quality bar: **tests pass, ruff clean, mypy clean** when run locally. GitHub
+Actions CI is intentionally disabled.
 
 ---
 
@@ -32,25 +43,43 @@ Quality bar: **tests pass, ruff clean, mypy strict clean** when run locally. Git
 
 | Roadmap area | Status | Where |
 |---|---|---|
-| **Strategy / value position** | ✅ Done | `docs/06_VALUE_VIABILITY_ASSESSMENT.md` (incl. Koji/Brilliant competitor read) |
-| **Marking pipeline** (existential risk first) | ✅ Mechanism done | `services/marking.py` — two-call extract→grade, exemplar-anchored |
-| **Marking reliability harness** | ✅ Done (awaiting real data) | `services/marking_eval.py` — QWK + strict trust gate (exact≥85% AND κ≥0.80) |
-| **Mastery engine** (3-hurdle, decay, Owned gate) | ✅ Done | `services/mastery_engine.py` — pure, deterministic, event-projected |
-| **Event store** | ✅ Done (zero-infra) | `storage/event_store.py` — append-only JSONL; async, asyncpg-swappable |
-| **Session orchestrator** (state machine) | ✅ Done | `services/session_orchestrator.py` — open→anchor→practice→transfer→close |
-| **Curriculum pack loader** | ✅ Done | `curriculum/pack.py` + `packages/curriculum-packs/ncea_l1_physics_waves/` |
-| **HTTP API + live UI** | ✅ Done | `main.py` + `static/index.html` — student + parent panels |
-| **Offline demo grader** | ✅ Done | `llm/heuristic.py` — answer-responsive, no key needed |
-| **Parent weekly rollup** (Phase 2) | ✅ Done | `services/rollup_engine.py` — multi-concept, clustered, trajectory, readiness %, intervention windows |
-| **Saturday digest** | ✅ Done | `services/digest.py` (text+HTML) + `workers/digest_cron.py` (cron) |
-| **Deploy packaging** | ✅ Done | `Dockerfile` + `docker-compose.yml` + `docs/08_DEPLOYMENT.md` (local/VPS/Azure) |
+| **Strategy / value position** | ✅ Done | `docs/06_VALUE_VIABILITY_ASSESSMENT.md` |
+| **Marking pipeline** | ✅ Done | `services/marking.py` — two-call extract→grade, exemplar-anchored |
+| **Marking reliability harness** | ✅ Done | `services/marking_eval.py` — QWK + strict trust gate |
+| **Mastery engine** | ✅ Done | `services/mastery_engine.py` — deterministic, event-projected |
+| **Event store** | ✅ Done | `storage/event_store.py` — append-only JSONL, async-swappable |
+| **Session orchestrator** | ✅ Done | `services/session_orchestrator.py` |
+| **Curriculum pack loader** | ✅ Done | `curriculum/pack.py` + 88 packs under `packages/curriculum-packs/` |
+| **HTTP API + live UI** | ✅ Done | `main.py` + `static/index.html` |
+| **Offline heuristic grader** | ✅ Done | `llm/heuristic.py` |
+| **Live LLM client** | ✅ Done | `llm/client.py` — OpenAI-compatible, Azure Foundry tested |
+| **Parent weekly rollup** | ✅ Done | `services/rollup_engine.py` |
+| **Saturday digest** | ✅ Done | `services/digest.py` + `workers/digest_cron.py` |
+| **Deploy packaging** | ✅ Done | `Dockerfile` + `docker-compose.yml` + `docs/08_DEPLOYMENT.md` |
+| **Phase A1 — canonical surface + subjects** | ✅ Done | `/api/subjects`, `/api/packs/{pack_id}/concepts`, `/api/packs/{pack_id}/ready` |
+| **Phase A2 — diagnostic + gap map** | ✅ Done | `GET/POST /api/diagnostic/{pack_id}` |
+| **Phase A3 — micro-lessons + hint ladder** | ✅ Done | `/api/chat/start`, `/api/chat/{session_id}`, `/api/chat/practice/{pack_id}/{concept_id}`, `/api/pack/{pack_id}/concept/{concept_id}` |
+| **Phase A4 — learner state + parent link** | ✅ Done | `/api/chat/memory/{pack_id}`, parent linking + rollup |
+| **Phase A5 — source anchoring (minimum)** | ✅ Done | `source_ref` in pack YAML, `/api/packs/{pack_id}/qc`, `scripts/qc_gate.py` |
+| **Phase 2a — content QA** | ⚠️ In progress | Gate runner implemented; content not yet signed off |
 
-### Invariants honoured from day one
+### Invariants honoured
 - Mastery **score never shown to students**; parent view is categorical only.
-- Mastery is a **projection recomputed on read**, never cached (no Redis needed to comply).
+- Mastery is a **projection recomputed on read**.
 - Events are **append-only**.
-- All LLM access behind `llm/client.py`; **no provider SDK in business logic**.
-- Pydantic v2 domain models; async throughout; ruff + mypy-strict enforced.
+- All LLM access behind `llm/client.py`.
+- Pydantic v2 domain models; async throughout; ruff + mypy enforced.
+
+---
+
+## Quality gates (current)
+
+| Gate | Command | Status |
+|---|---|---|
+| Tests | `uv run pytest -q` | ✅ 85 passed |
+| Linter | `uv run ruff check .` | ✅ clean |
+| Type checker | `uv run mypy .` | ✅ clean |
+| Content QC | `uv run python -m edututor_api.scripts.qc_gate` | ⚠️ 0/88 packs passed |
 
 ---
 
@@ -58,19 +87,17 @@ Quality bar: **tests pass, ruff clean, mypy strict clean** when run locally. Git
 
 | Gap | Why it matters | Next step |
 |---|---|---|
-| **Gold-set data is PLACEHOLDER** | Marking numbers validate the *mechanism only*, not real accuracy | Replace `rubric/exemplars/gold_set.yaml` with authoritative NZQA gradings, set `source: verified`, re-run `marking_eval`. **This is the real Phase-1 go/no-go gate.** |
-| Sessions are in-memory | Restart loses the session cursor (events persist fine) | Fine for demo; persist session state at Phase B |
-| Single concept cluster (Waves) | Demo scope; rollup already multi-concept within it | Add subjects/clusters per roadmap Phase 4 |
-| No auth, no Next.js frontend | Out of Phase-A scope | Embedded HTML is the Phase-A surface; Next.js when productising |
-| Digest email not actually sent | Renderer done (text+HTML); delivery is Phase B | Wire an SMTP/API sender; cron already generates the files |
-| Event store is JSONL file | Right for 2 students / zero-infra | Async interface = drop-in asyncpg swap at Phase B |
+| **87 packs still `draft`** | Only the physics-waves pack is marked ready | Populate `source_ref`, `standard_code`, `verified_by`, `verified_at`; set `status: ready` per pack after review. |
+| **Manual QC sign-off** | The gate requires human verification | Past-paper cross-check (≥2) and independent 10% spot-check for each promoted pack. |
+| **Sessions are in-memory** | Restart loses the session cursor (events persist) | Fine for Phase A; persist session state at Phase B. |
+| **Digest email not actually sent** | Renderer done; delivery is Phase B | Wire SMTP/API sender; cron already generates the files. |
+| **Event store is JSONL file** | Right for low volume / zero-infra | Async interface = drop-in asyncpg swap at Phase B. |
 
 ---
 
 ## Deploy
 
-One container, zero external infra. Full instructions (local Ubuntu / VPS / Azure,
-systemd, cron) in [`docs/08_DEPLOYMENT.md`](08_DEPLOYMENT.md).
+One container, zero external infra. Full instructions in [`docs/08_DEPLOYMENT.md`](08_DEPLOYMENT.md).
 
 ```bash
 docker compose up --build          # http://localhost:8000
@@ -78,32 +105,17 @@ docker compose up --build          # http://localhost:8000
 
 ---
 
-## Commit trail (this branch)
-
-1. `docs:` value & viability assessment (continue/drop decision support)
-2. `docs:` Koji (Brilliant) competitive reference point
-3. `feat:` marking reliability spike (infra-independent)
-4. `feat:` session loop + mastery engine (zero-infra, runnable)
-5. `feat:` runnable MVP demo — web UI + FastAPI (zero-infra, no key)
-6. `feat:` Phase 2 parent rollup + digest, CI, and deploy-ready packaging
-
----
-
 ## Recommended next move
 
-The code path is proven and deploy-ready; **data is now the gate**. Two tracks:
+1. **Quality gates:** keep the three automated gates green on every commit.
+2. **Content QA:** schedule an independent reviewer to sign off the first
+   production pack (`ncea_l1_physics_waves`) and then batch-promote the next
+   highest-priority packs. Use `uv run python -m edututor_api.scripts.qc_gate` to
+   track progress.
+3. **Deploy to the forecast-vm** when the first pack is signed off.
 
-1. **To sell:** deploy (`docker compose up`) and screen-record a strong session vs a
-   weak one — parent panel lighting up, weekly rollup filling, Saturday digest preview.
-   That recording IS the sales asset.
-2. **To validate (real go/no-go):** drop in authoritative NZQA Waves marking schedule +
-   ~30 verified gold answers, run `marking_eval`. PASS = green light; FAIL = the cheapest
-   kill-signal available.
-
-### What I need from you to go further (in priority order)
-1. **An `ANTHROPIC_API_KEY`** (or confirm the env var is set on your deploy host) — to
-   flip grading from offline heuristic to live Claude.
-2. **Authoritative NZQA Waves data** — the marking schedule + grade-band exemplars +
-   ~30 real graded answers. This is what turns the demo into a validated product.
-3. **Where you want it deployed** (local Ubuntu box / a VPS IP / Azure) — I'll tailor
-   the exact deploy steps and, if a VPS, the HTTPS reverse-proxy config.
+### What I need from you to go further
+1. **Authoritative source references and standard codes** for each curriculum pack.
+2. **A second reviewer** to perform the 10% spot-check / past-paper cross-check
+   for `ncea_l1_physics_waves`.
+3. **Go/no-go** on which packs to promote next.

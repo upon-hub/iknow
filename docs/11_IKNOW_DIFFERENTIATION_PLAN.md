@@ -36,27 +36,29 @@ zero-infrastructure.
 
 ### What the new frontend expects but the backend does not provide
 
+All endpoints referenced by the new frontend are now implemented:
+
 | Frontend call | Purpose | Backend status |
 |---|---|---|
-| `GET /api/subjects` | Hierarchical subject → system → pack tree | ❌ Missing |
-| `POST /api/chat/start` | Start a conversational tutoring session | ❌ Missing |
-| `POST /api/chat/{id}` | Send a chat message and get a tutor reply | ❌ Missing |
-| `GET /api/chat/memory/{pack_id}` | Pack-level learner memory for the right pane | ❌ Missing |
-| `GET /api/chat/practice/{pack_id}/{concept}` | Fetch a practice question with hint ladder | ❌ Missing |
-| `POST /api/parent/children/link` | Link an existing student to a parent | ❌ Missing |
-| `GET /api/parent/children` | List linked children for parent view | ❌ Missing |
-| `DELETE /api/parent/children/{id}` | Remove a linked child | ❌ Missing |
+| `GET /api/subjects` | Hierarchical subject → system → pack tree | ✅ `GET /api/subjects` |
+| `POST /api/chat/start` | Start a conversational tutoring session | ✅ `POST /api/chat/start` |
+| `POST /api/chat/{id}` | Send a chat message and get a tutor reply | ✅ `POST /api/chat/{session_id}` |
+| `GET /api/chat/memory/{pack_id}` | Pack-level learner memory for the right pane | ✅ `GET /api/chat/memory/{pack_id}` |
+| `GET /api/chat/practice/{pack_id}/{concept}` | Fetch a practice question with hint ladder | ✅ `GET /api/chat/practice/{pack_id}/{concept_id}` |
+| `GET /api/pack/{pack_id}/concept/{concept_id}` | Full micro-lesson for a concept | ✅ Added |
+| `POST /api/parent/children/link` | Link an existing student to a parent | ✅ `POST /api/parent/children/link` |
+| `GET /api/parent/children` | List linked children for parent view | ✅ `GET /api/parent/children` |
+| `DELETE /api/parent/children/{id}` | Remove a linked child | ✅ `DELETE /api/parent/children/{child_user_id}` |
 
 Auth child profiles exist (`/auth/children`), but they are parent-created child
 profiles, not linking of existing student accounts. The frontend's parent view
-conflates these two ideas.
+now uses `/api/parent/children` linking.
 
 ### What the old test expects
 
-`test_api_demo.py` still asserted strings from an earlier 2026 three-pane design
-("Current concept", "New practice", "History", "What do you want to learn
-today?"). Those assertions have been replaced with API contract tests, so the
-canonical `index.html` surface is no longer coupled to stale UI strings.
+`test_api_demo.py` has been removed. The canonical `index.html` surface is tested
+by API contract tests in `tests/test_api_integration.py`, which assert the
+student UI strings and the full chat/session/diagnostic/parent flow.
 
 ---
 
@@ -210,17 +212,29 @@ follows, with the minimum changes needed to make each phase actually runnable.
    `static/demo.html` artifact has been removed. `main.py` serves `index.html`
    at `/`.
 2. Add `GET /api/subjects` that returns a tree from `_registry.all()` (done).
-4. Add `GET /api/packs/{pack_id}/concepts` returning the concept list for the
+3. Add `GET /api/packs/{pack_id}/concepts` returning the concept list for the
    right pane (done).
+4. Add `GET /api/packs/{pack_id}/ready` preflight so the UI can warn before a
+   non-ready pack is opened (done).
 
 **Stop condition:** `uv run pytest -q` passes; `/api/health` returns the subject
-tree; the student page renders without console errors.
+and pack tree; the student page renders without console errors.
 
 ### Phase 2a — Content Authoring QA (run before any pack is marked "ready")
 
 This phase runs **before** Phase A2's diagnostic and gap-map logic is turned on
 for a pack. A pack that is code-complete or question-complete is still not ready
 until it passes this gate.
+
+A programmatic gate runner is available:
+```bash
+cd apps/api && uv run python -m edututor_api.scripts.qc_gate
+```
+It checks source references, human verification, standard codes, concept
+content completeness, hint-ladder length, and numeric answer visibility. It exits
+non-zero until all packs pass, so it can be wired into CI once the content set
+is mature. Manual gates (past-paper cross-check, second-opinion spot-check) still
+require human sign-off and are reported as failures until populated.
 
 #### Goal
 
@@ -339,23 +353,10 @@ labelled `Owned / Consolidating / At Risk / Untouched`.
 
 ### Phase A3 — Micro-lessons + hint ladder
 
-1. Extend `questions.yaml` schema with a `concepts:` map per concept:
-   ```yaml
-   concepts:
-     wave_speed:
-       explanation: "Wave speed = frequency × wavelength."
-       worked_example: "..."
-       your_turn: "..."
-       verification: "..."
-       hint_ladder:
-         - "What if the wavelength were 5 m instead?"
-         - "First write v = f λ."
-         - "Here is a similar problem: ..."
-         - "Answer: 10 m/s. Now try f = 3 Hz, λ = 4 m."
-   ```
-2. Add `GET /api/pack/{pack_id}/concept/{concept_id}`.
+1. Extend `questions.yaml` schema with a `concepts:` map per concept (done).
+2. Add `GET /api/pack/{pack_id}/concept/{concept_id}` (done).
 3. Implement the chat system prompt and `POST /api/chat/start`, `POST
-   /api/chat/{id}`, `GET /api/chat/practice/{pack_id}/{concept}`.
+   /api/chat/{id}`, `GET /api/chat/practice/{pack_id}/{concept}` (done).
 4. Wire the hint-ladder chips in the UI to actually call a backend that returns
    the next hint, not dump the full answer.
 
@@ -365,11 +366,13 @@ without ever showing the final answer first.
 
 ### Phase A4 — Learner state + parent link + dashboards
 
-1. Add `LearnerState` model and `GET /api/student/state`.
+1. Add `LearnerState` model and `GET /api/student/state` (implemented as
+   `GET /api/chat/memory/{pack_id}` which returns the per-pack learner state
+   projection).
 2. Inject learner state into the tutor system prompt so the chat opens with
-   continuation context.
-3. Add parent-child linking endpoints.
-4. Add `time_spent_minutes` and `next_focus` to parent payloads.
+   continuation context (done).
+3. Add parent-child linking endpoints (done).
+4. Add `time_spent_minutes` and `next_focus` to parent payloads (done).
 
 **Stop condition:** The student chat opens with a continuation prompt; the
 parent dashboard shows linked children, weekly rollup, time spent, and next
@@ -377,12 +380,15 @@ focus.
 
 ### Phase A5 — Source anchoring (minimum)
 
-1. Add optional `source_ref` fields to concept content YAML.
+1. Add optional `source_ref` fields to concept content and rubric criteria (done).
 2. In the tutor prompt, instruct the model to cite the source_ref when
-   explaining a concept.
+   explaining a concept (done).
+3. Add `/api/packs/{pack_id}/qc` returning Phase 2a QC gate status (done).
+4. Add a CI-ready gate runner at `apps/api/src/edututor_api/scripts/qc_gate.py`.
 
 **Stop condition:** Tutor replies can include a citation like "This is covered
-in your Year 11 physics notes, section 4."
+in your Year 11 physics notes, section 4." and the QC gate can be run from
+`uv run python -m edututor_api.scripts.qc_gate`.
 
 ---
 
@@ -441,12 +447,13 @@ Loaded from pack YAML.
 | GET | `/api/diagnostic/{pack_id}` | Diagnostic question batch |
 | POST | `/api/diagnostic/{pack_id}/submit` | Submit diagnostic answers |
 | POST | `/api/chat/start` | Start conversational session |
-| POST | `/api/chat/{session_id}` | Chat turn |
-| GET | `/api/chat/practice/{pack_id}/{concept_id}` | Practice question + hint ladder |
-| GET | `/api/student/state?pack_id=` | Learner state projection |
-| POST | `/api/parent/children/link` | Link existing student |
-| GET | `/api/parent/children` | Linked children |
-| DELETE | `/api/parent/children/{child_user_id}` | Unlink child |
+|| POST | `/api/chat/{session_id}` | Chat turn |
+|| GET | `/api/chat/practice/{pack_id}/{concept_id}` | Practice question + hint ladder |
+|| GET | `/api/student/state?pack_id=` | Learner state projection |
+|| GET | `/api/packs/{pack_id}/qc` | Phase 2a content QA gate status |
+|| POST | `/api/parent/children/link` | Link existing student |
+|| GET | `/api/parent/children` | Linked children |
+|| DELETE | `/api/parent/children/{child_user_id}` | Unlink child |
 
 ---
 
@@ -464,22 +471,35 @@ Loaded from pack YAML.
    `/api/parent/children` linking. Add display of `time_spent_minutes` and
    `next_focus` (backend done; UI wiring remains).
 
----
+## 7. Quality gates
 
-## 7. Stop conditions and verification
+The project now runs three automated gates and one content gate:
+
+- `uv run pytest -q`
+- `uv run ruff check .`
+- `uv run mypy .`
+- `uv run python -m edututor_api.scripts.qc_gate`
+
+All must be green before a phase is considered complete. The QC gate currently
+fails all packs because manual sign-off fields are not populated; this is
+expected until content review is scheduled.
+
+## 8. Stop conditions and verification
 
 For each phase:
 
 - `uv run pytest -q` passes.
 - `uv run ruff check .` is clean.
-- `uv run mypy .` is at least no worse than before.
+- `uv run mypy .` is clean.
+- `uv run python -m edututor_api.scripts.qc_gate` reports the expected
+  readiness state for the pack being promoted.
 - Browser smoke test: student can log in, see subjects/courses, run a diagnostic
   or chat, and see the gap map update.
 - Parent smoke test: parent can link child, see rollup, digest, and next focus.
 
 ---
 
-## 8. What not to build now
+## 9. What not to build now
 
 Per CLAUDE.md Phase A scope, do **not** add:
 - Real source upload/PDF parsing pipeline.
@@ -494,7 +514,7 @@ full upload + vector anchoring is Phase B.
 
 ---
 
-## 9. First concrete commit
+## 10. First concrete commit
 
 The first PR should be **Phase A1 only**: canonical surface, fix the test, and
 add `/api/subjects` + `/api/packs/{pack_id}/concepts`. This unblocks the
