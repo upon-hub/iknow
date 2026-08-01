@@ -1309,7 +1309,23 @@ async function bootAuthed() {
   }
   const saved = loadStudentState();
   if (saved && saved.activeCourse) {
-    activeCourse = courses.find(c => c.pack_id === saved.activeCourse.pack_id) || saved.activeCourse;
+    const packId = saved.activeCourse.pack_id;
+    // Do not resume into a placeholder/not-ready pack.
+    try {
+      const ready = await safeFetch(`/api/packs/${packId}/ready`);
+      if (!ready.ready) {
+        clearStudentState();
+        activeCourse = null;
+        chatSessionId = null;
+        activeConcept = null;
+        chatMessages = [];
+        _renderNotReady(packId, ready.reason);
+        return;
+      }
+    } catch (e) {
+      _logClientError('resume_ready_check_failed', { pack_id: packId, message: e.message });
+    }
+    activeCourse = courses.find(c => c.pack_id === packId) || saved.activeCourse;
     chatSessionId = saved.chatSessionId;
     activeConcept = saved.activeConcept || null;
     await loadPackMemory(activeCourse.pack_id);
