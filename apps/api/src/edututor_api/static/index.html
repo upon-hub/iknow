@@ -2118,6 +2118,18 @@ async function startDiagnostic(packId) {
   activePackMemory = null;
   renderStudentShell(`<div class="empty-state"><p>Loading quick check…</p></div>`);
   try {
+    const ready = await safeFetch(`/api/packs/${packId}/ready`);
+    if (!ready.ready) {
+      _logClientError('content_gap', { pack_id: packId, reason: ready.reason, surface: 'diagnostic' });
+      renderStudentShell(`
+        <div class="empty-state">
+          <h2>This topic isn't ready yet.</h2>
+          <p>${escapeHtml(ready.reason || "Check back soon.")}</p>
+          <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
+        </div>
+      `);
+      return;
+    }
     if (!activeCourse) {
       const packRes = await api(`/api/packs/${packId}`);
       activeCourse = {
@@ -2134,6 +2146,7 @@ async function startDiagnostic(packId) {
     const diag = await api(`/api/diagnostic/${packId}`);
     renderDiagnostic(diag);
   } catch (e) {
+    _logClientError('diagnostic_open_failed', { pack_id: packId, message: e.message });
     renderStudentShell(`
       <div class="empty-state">
         <h2>I could not load the quick check.</h2>
