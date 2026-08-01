@@ -4,9 +4,9 @@ credential_schema: ib_v2024
 subject: math
 level: myp
 cluster: algebra
-title: "IB MYP Mathematics \u2014 Algebra"
-description: "PLACEHOLDER skeleton pack for IB MYP Mathematics \u2014 Algebra. Content\
-  \ has not yet been verified against an official source."
+title: IB MYP Mathematics — Algebra
+description: PLACEHOLDER skeleton pack for IB MYP Mathematics — Algebra. Content has
+  not yet been verified against an official source.
 source: PLACEHOLDER
 license: educational_use
 last_updated: '2026-07-29'
@@ -18,3 +18,4 @@ band_descriptors:
   '5': 'Band 5: good understanding and application in familiar contexts.'
   '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
   '7': 'Band 7: sophisticated, accurate, and insightful response.'
+status: draft

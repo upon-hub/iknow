@@ -4,9 +4,9 @@ credential_schema: cambridge_v2024
 subject: math
 level: as
 cluster: calculus
-title: "Cambridge AS Mathematics \u2014 Calculus"
-description: "PLACEHOLDER skeleton pack for Cambridge AS Mathematics \u2014 Calculus.\
-  \ Content has not yet been verified against an official source."
+title: Cambridge AS Mathematics — Calculus
+description: PLACEHOLDER skeleton pack for Cambridge AS Mathematics — Calculus. Content
+  has not yet been verified against an official source.
 source: PLACEHOLDER
 license: educational_use
 last_updated: '2026-07-29'
@@ -17,3 +17,4 @@ band_descriptors:
   B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
   A: 'Grade A: thorough, accurate, and well-reasoned responses.'
   A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+status: draft

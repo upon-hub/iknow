@@ -1,10 +1,3 @@
-# Cambridge International AS & A Level Physics — Mechanics (9702/12-style)
-#
-# SOURCE STATUS: PLACEHOLDER. Band descriptors and criteria are a plausible
-# reconstruction for wiring/validating the marking MECHANISM against the Cambridge
-# A-Level grading scale (A*, A, B, C, D, E). Before any number from this pack is
-# trusted, replace content with authoritative Cambridge syllabus + examiner report
-# material, and set gold-set `source: verified`.
 pack_id: cambridge_a_level_physics_mechanics
 schema_version: 2
 credential_schema: cambridge_v2024
@@ -12,36 +5,28 @@ subject: physics
 level: a_level
 cluster: mechanics
 title: Cambridge A-Level Physics — Mechanics
-description: >-
-  Cambridge International AS & A Level Physics (9702) Mechanics: Newton's laws,
-  kinematics, momentum, work-energy, and projectiles. Graded on the A*-E scale.
+description: 'Cambridge International AS & A Level Physics (9702) Mechanics: Newton''s
+  laws, kinematics, momentum, work-energy, and projectiles. Graded on the A*-E scale.'
 source: PLACEHOLDER_pending_Cambridge_verification
 license: cambridge_educational_use
 last_updated: 2026-05-30
-
-# Holistic band descriptors for this topic (what each grade means overall).
 band_descriptors:
-  E: >-
-    Grade E: demonstrates limited understanding. Identifies some relevant quantities
+  E: 'Grade E: demonstrates limited understanding. Identifies some relevant quantities
     but makes significant errors in applying equations or reasoning. Partial recall
-    of Newton's laws or kinematic equations with inconsistent use.
-  D: >-
-    Grade D: demonstrates basic understanding. Applies a correct equation to a
-    straightforward situation (e.g. v = u + at) and states a relevant law, but
-    reasoning is incomplete or units/signs are sometimes mishandled.
-  C: >-
-    Grade C: demonstrates sound understanding. Solves multi-step kinematics or
-    dynamics problems correctly, distinguishes scalar and vector quantities, and
-    applies Newton's second law with correct free-body reasoning.
-  B: >-
-    Grade B: demonstrates thorough understanding. Links concepts (e.g. momentum
-    conservation to Newton's third law, work-energy theorem to kinematics) and
-    handles vectors, components, and sign conventions reliably.
-  A: >-
-    Grade A: demonstrates comprehensive understanding with clear, efficient
-    problem-solving. Justifies assumptions, checks limiting cases, and presents
-    coherent derivations. Minor slips only.
-  A*: >-
-    Grade A*: demonstrates mastery. Synthesises multiple mechanics concepts in
+    of Newton''s laws or kinematic equations with inconsistent use.'
+  D: 'Grade D: demonstrates basic understanding. Applies a correct equation to a straightforward
+    situation (e.g. v = u + at) and states a relevant law, but reasoning is incomplete
+    or units/signs are sometimes mishandled.'
+  C: 'Grade C: demonstrates sound understanding. Solves multi-step kinematics or dynamics
+    problems correctly, distinguishes scalar and vector quantities, and applies Newton''s
+    second law with correct free-body reasoning.'
+  B: 'Grade B: demonstrates thorough understanding. Links concepts (e.g. momentum
+    conservation to Newton''s third law, work-energy theorem to kinematics) and handles
+    vectors, components, and sign conventions reliably.'
+  A: 'Grade A: demonstrates comprehensive understanding with clear, efficient problem-solving.
+    Justifies assumptions, checks limiting cases, and presents coherent derivations.
+    Minor slips only.'
+  A*: 'Grade A*: demonstrates mastery. Synthesises multiple mechanics concepts in
     unfamiliar contexts, evaluates approximations, and produces rigorous, complete
-    solutions with correct significant figures, units, and physical interpretation.
+    solutions with correct significant figures, units, and physical interpretation.'
+status: draft

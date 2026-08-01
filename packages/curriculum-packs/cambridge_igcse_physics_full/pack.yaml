@@ -1,5 +1,3 @@
-# SOURCE STATUS: PLACEHOLDER — skeleton pack for curriculum gap analysis.
-# Verify against the official credential standard before trusting for live marking.
 pack_id: cambridge_igcse_physics_full
 schema_version: 2
 credential_schema: cambridge_v2024
@@ -7,46 +5,49 @@ subject: science
 level: igcse
 cluster: igcse_physics
 title: Cambridge IGCSE Science — Physics Strand
-description: >-
-  Complete IGCSE Physics coverage matching Khan Academy high-school physics breadth: motion, forces, energy, waves, light, electricity, and magnetism.
+description: 'Complete IGCSE Physics coverage matching Khan Academy high-school physics
+  breadth: motion, forces, energy, waves, light, electricity, and magnetism.'
 source: PLACEHOLDER_pending_source_verification
 license: educational_use
 last_updated: 2026-07-19
-
 band_descriptors:
-  N: "Not Achieved: does not meet the Achieved criteria. Significant errors or missing reasoning."
-  A: "Achieved: demonstrates understanding by correctly applying a concept in a straightforward context."
-  M: "Merit: demonstrates in-depth understanding by explaining and linking ideas in a multi-step context."
-  E: "Excellence: demonstrates comprehensive understanding by justifying, evaluating, or applying concepts in unfamiliar or integrated contexts."
-
+  N: 'Not Achieved: does not meet the Achieved criteria. Significant errors or missing
+    reasoning.'
+  A: 'Achieved: demonstrates understanding by correctly applying a concept in a straightforward
+    context.'
+  M: 'Merit: demonstrates in-depth understanding by explaining and linking ideas in
+    a multi-step context.'
+  E: 'Excellence: demonstrates comprehensive understanding by justifying, evaluating,
+    or applying concepts in unfamiliar or integrated contexts.'
 criteria:
-  - id: kinematics
-    concept: kinematics
-    description: Use speed, velocity, acceleration, and motion graphs.
-    achieved: Uses v=d/t or reads a distance-time graph.
-    merit: Calculates acceleration and interprets speed-time graphs.
-    excellence: Derives kinematic relationships and solves multi-stage problems.
-  - id: forces
-    concept: forces
-    description: Apply Newton’s laws and resolve forces.
-    achieved: States Newton’s laws or calculates F=ma.
-    merit: Resolves forces and explains resultant force.
-    excellence: Solves equilibrium and dynamics problems with vectors.
-  - id: energy
-    concept: energy
-    description: Use work, power, kinetic and potential energy.
-    achieved: Calculates one form of energy.
-    merit: Applies conservation of energy to simple systems.
-    excellence: Links work, energy, and power in multi-step contexts.
-  - id: waves
-    concept: waves
-    description: Describe wave properties, sound, and light behaviour.
-    achieved: Uses v=fλ or labels wave features.
-    merit: Explains reflection, refraction, and diffraction.
-    excellence: Links wave behaviour to frequency, wavelength, and medium changes.
-  - id: electricity
-    concept: electricity
-    description: Understand current, voltage, resistance, and simple circuits.
-    achieved: Uses V=IR in a simple circuit.
-    merit: Analyses series/parallel circuits and power.
-    excellence: Designs and justifies circuit solutions with energy reasoning.
+- id: kinematics
+  concept: kinematics
+  description: Use speed, velocity, acceleration, and motion graphs.
+  achieved: Uses v=d/t or reads a distance-time graph.
+  merit: Calculates acceleration and interprets speed-time graphs.
+  excellence: Derives kinematic relationships and solves multi-stage problems.
+- id: forces
+  concept: forces
+  description: Apply Newton’s laws and resolve forces.
+  achieved: States Newton’s laws or calculates F=ma.
+  merit: Resolves forces and explains resultant force.
+  excellence: Solves equilibrium and dynamics problems with vectors.
+- id: energy
+  concept: energy
+  description: Use work, power, kinetic and potential energy.
+  achieved: Calculates one form of energy.
+  merit: Applies conservation of energy to simple systems.
+  excellence: Links work, energy, and power in multi-step contexts.
+- id: waves
+  concept: waves
+  description: Describe wave properties, sound, and light behaviour.
+  achieved: Uses v=fλ or labels wave features.
+  merit: Explains reflection, refraction, and diffraction.
+  excellence: Links wave behaviour to frequency, wavelength, and medium changes.
+- id: electricity
+  concept: electricity
+  description: Understand current, voltage, resistance, and simple circuits.
+  achieved: Uses V=IR in a simple circuit.
+  merit: Analyses series/parallel circuits and power.
+  excellence: Designs and justifies circuit solutions with energy reasoning.
+status: draft
