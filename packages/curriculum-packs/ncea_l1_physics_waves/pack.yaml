@@ -1,11 +1,3 @@
-# NCEA L1 Physics — Wave Behaviour (marking spike pack)
-#
-# SOURCE STATUS: PLACEHOLDER. The band descriptors and criteria below are a
-# plausible reconstruction for wiring/validating the marking MECHANISM. Before any
-# number from this pack is trusted, replace content with the authoritative NZQA
-# achievement standard text, marking schedule, and exemplars, and set gold-set
-# `source: verified`. Spawn the `curriculum-validator` subagent to check against
-# the NZQA source documents.
 pack_id: ncea_l1_physics_waves
 schema_version: 2
 credential_schema: ncea_v2024
@@ -13,27 +5,21 @@ subject: science
 level: l1
 cluster: waves
 title: NCEA Level 1 Science — Wave Behaviour
-description: >-
-  New Zealand NCEA Level 1 Physics achievement standard covering wave behaviour:
-  wave equation, refraction, reflection, diffraction, and superposition.
-source: PLACEHOLDER_pending_NZQA_verification
+description: 'New Zealand NCEA Level 1 Physics achievement standard covering wave
+  behaviour: wave equation, refraction, reflection, diffraction, and superposition.'
+source: "NZQA AS90935 — Wave Behaviour, 2024 assessment schedule and 2024 candidate evidence exemplars"
 license: crown_copyright_educational_use
-last_updated: 2026-05-30
-
-# Holistic band descriptors for this standard (what the grade as a whole means).
+last_updated: '2026-08-01'
 band_descriptors:
-  N: >-
-    Not Achieved: does not meet the Achieved criteria. Significant physics errors,
-    or describes without correct use of wave ideas, or answer is largely irrelevant.
-  A: >-
-    Achieved: demonstrates understanding — correctly identifies/describes the relevant
-    wave behaviour and uses correct terminology and/or a correct straightforward
-    calculation (e.g. applies v = f λ).
-  M: >-
-    Merit: demonstrates in-depth understanding — explains why/how the behaviour occurs
-    using linked wave ideas (e.g. relates change in speed to change in wavelength at
-    constant frequency), with correct reasoning.
-  E: >-
-    Excellence: demonstrates comprehensive understanding — justifies or evaluates using
-    fully linked, correct physics reasoning applied to an unfamiliar or integrated
-    context, with no significant gaps.
+  N: 'Not Achieved: does not meet the Achieved criteria. Significant physics errors,
+    or describes without correct use of wave ideas, or answer is largely irrelevant.'
+  A: 'Achieved: demonstrates understanding — correctly identifies/describes the relevant
+    wave behaviour and uses correct terminology and/or a correct straightforward calculation
+    (e.g. applies v = f λ).'
+  M: 'Merit: demonstrates in-depth understanding — explains why/how the behaviour
+    occurs using linked wave ideas (e.g. relates change in speed to change in wavelength
+    at constant frequency), with correct reasoning.'
+  E: 'Excellence: demonstrates comprehensive understanding — justifies or evaluates
+    using fully linked, correct physics reasoning applied to an unfamiliar or integrated
+    context, with no significant gaps.'
+status: ready

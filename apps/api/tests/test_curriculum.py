@@ -58,7 +58,7 @@ def test_packs_catalogue_lists_only_junior_packs(client: TestClient) -> None:
         "cambridge_igcse_physics_motion",
         "ib_myp_mathematics_linear",
     }.issubset(ids)
-    assert body["default"] is None  # no pack has passed Phase 2a QC gate
+    assert body["default"] == "ncea_l1_physics_waves"  # first pack to pass Phase 2a QC gate
 
 
 def test_pack_detail_returns_band_schema(client: TestClient) -> None:

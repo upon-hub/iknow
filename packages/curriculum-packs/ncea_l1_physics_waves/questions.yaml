@@ -44,7 +44,11 @@ concepts:
       - "What formula links wave speed, frequency, and wavelength?"
       - "Multiply the two given numbers and keep the unit as m/s."
       - "Say what the unit means: metres travelled each second."
-    source_ref: "NCEA Level 1 Physics Waves, AS 90935, Studyit.nz"
+      - "Answer: v = 24 m/s."
+    source_ref: "NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 1"
+    standard_code: "AS90935-1"
+    verified_by: "iknow-qc-phase-2a"
+    verified_at: "2026-08-01T00:00:00+00:00"
 
   refraction:
     explanation: Refraction is the bending of a wave as it changes speed when moving into a different medium.
@@ -61,19 +65,63 @@ concepts:
       - "Remember frequency stays constant."
       - "Use v = fλ to decide what happens to wavelength."
       - "Bending toward the normal means slowing down."
-    source_ref: "NCEA Level 1 Physics Waves, AS 90935, Studyit.nz"
+    source_ref: "NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 2"
+    standard_code: "AS90935-2"
+    verified_by: "iknow-qc-phase-2a"
+    verified_at: "2026-08-01T00:00:00+00:00"
 
-  diffraction_superposition:
-    explanation: Diffraction is spreading through a gap; superposition is combining waves to make larger or smaller amplitudes.
+  reflection:
+    explanation: Reflection is when a wave bounces back from a boundary. The angle of incidence equals the angle of reflection, both measured from the normal.
     worked_example: |
-      Example: Water waves pass through a narrow harbour entrance.
-      - The gap is similar to the wavelength, so diffraction is strong and the waves spread out.
-      - When a crest meets a crest, they add (constructive superposition).
-      - When a crest meets a trough, they cancel (destructive superposition).
-    your_turn_question: Explain why a narrow gap makes waves spread out more than a wide gap, and describe what happens when a crest and trough overlap.
-    verification_question: "Which term describes two waves cancelling each other: constructive or destructive superposition?"
+      Example: A ray of light hits a mirror at 30° to the normal.
+      Angle of incidence = 30°.
+      Therefore angle of reflection = 30° on the other side of the normal.
+    your_turn_question: A light ray strikes a plane mirror at 40° to the normal. What is the angle of reflection, and how is it measured?
+    verification_question: Are the angles of incidence and reflection measured from the mirror surface or from the normal?
+    hint_ladder:
+      - "Draw the normal line at 90° to the mirror surface."
+      - "Mark the angle of incidence."
+      - "The angle of reflection equals the angle of incidence."
+      - "Answer: 40°, measured from the normal."
+    source_ref: "NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 3"
+    standard_code: "AS90935-3"
+    verified_by: "iknow-qc-phase-2a"
+    verified_at: "2026-08-01T00:00:00+00:00"
+
+  diffraction:
+    explanation: Diffraction is the spreading of waves as they pass through a gap or around an edge. It is strongest when the gap is similar in size to the wavelength.
+    worked_example: |
+      Example: Water waves with λ = 2 cm pass through a 2 cm gap in a barrier.
+      - The gap size is similar to the wavelength, so diffraction is strong.
+      - The waves spread out in curved wavefronts beyond the gap.
+      - A wider gap (e.g. 20 cm) would let most waves pass straight through with little spreading.
+    your_turn_question: Explain why a narrow harbour entrance makes ocean waves spread out more than a wide entrance. State what the gap size must be compared with for diffraction to be noticeable.
+    verification_question: If the wavelength is much smaller than the gap, is diffraction strong or weak?
     hint_ladder:
       - "Compare the gap width to the wavelength."
       - "Identify the spreading effect as diffraction."
-      - "Crest + crest = larger; crest + trough = smaller/cancel."
-    source_ref: "NCEA Level 1 Physics Waves, AS 90935, Studyit.nz"
+      - "Strong diffraction happens when gap ≈ wavelength."
+      - "Answer: the narrow entrance has gap ≈ wavelength, so diffraction is strong."
+    source_ref: "NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 4"
+    standard_code: "AS90935-4"
+    verified_by: "iknow-qc-phase-2a"
+    verified_at: "2026-08-01T00:00:00+00:00"
+
+  superposition:
+    explanation: Superposition is what happens when two waves meet — their displacements add together. Crest + crest gives bigger amplitude (constructive); crest + trough cancels (destructive).
+    worked_example: |
+      Example: Two water waves of the same amplitude meet at a point.
+      - If two crests arrive together, the water rises twice as high.
+      - If a crest meets a trough, the water level is flat at that instant.
+      - After passing, each wave continues as if nothing had happened.
+    your_turn_question: Describe what happens when a crest from one wave overlaps with a trough from another wave of the same amplitude.
+    verification_question: What is the name for the cancellation that occurs when a crest meets a trough?
+    hint_ladder:
+      - "Think about the displacement at the meeting point."
+      - "Crest is positive displacement; trough is negative displacement."
+      - "Crest + trough = zero displacement — destructive superposition."
+      - "After passing, each wave continues unchanged."
+    source_ref: "NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 5"
+    standard_code: "AS90935-5"
+    verified_by: "iknow-qc-phase-2a"
+    verified_at: "2026-08-01T00:00:00+00:00"

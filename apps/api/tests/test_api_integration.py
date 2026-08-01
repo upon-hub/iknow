@@ -195,8 +195,8 @@ def test_logout_clears_session(client: TestClient) -> None:
 def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
     body = client.get("/api/subjects").json()
     assert "subjects" in body
-    # default_pack should be a ready pack; with all packs draft the default is None.
-    assert body["default_pack"] is None
+    # default_pack should be the first pack that passed Phase 2a QC gate.
+    assert body["default_pack"] == "ncea_l1_physics_waves"
     subjects = {s["subject"] for s in body["subjects"]}
     assert "physics" in subjects
     assert "science" in subjects
@@ -223,7 +223,7 @@ def test_subjects_endpoint_returns_subject_tree(client: TestClient) -> None:
 def test_pack_concepts_endpoint_lists_concepts(client: TestClient) -> None:
     body = client.get("/api/packs/ncea_l1_physics_waves/concepts").json()
     assert body["pack_id"] == "ncea_l1_physics_waves"
-    assert body["status"] == "draft"
+    assert body["status"] == "ready"
     assert "qc_gate_url" in body
     concepts = {c["concept_id"]: c for c in body["concepts"]}
     assert "wave_speed" in concepts
@@ -497,17 +497,13 @@ def ready_pack_id(
 
 
 def test_pack_ready_endpoint_flags_unverified_real_pack(client: TestClient) -> None:
-    """A real-but-unverified pack is now marked draft under the Phase 2a gate.
-
-    The old TODO-based check is superseded by the formal status field; students
-    should not be able to start a session against a draft pack.
-    """
+    """A verified pack now returns ready=True under the Phase 2a gate."""
     _register_student(client)
     resp = client.get("/api/packs/ncea_l1_physics_waves/ready")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["ready"] is False
-    assert "content QA gate" in body["reason"]
+    assert body["ready"] is True
+    assert body["reason"] is None
 
 
 def test_unknown_chat_session_returns_friendly_fallback_not_raw_error(client: TestClient) -> None:
