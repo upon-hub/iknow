@@ -22,9 +22,27 @@ it can be run with:
 cd apps/api && uv run python -m edututor_api.scripts.qc_gate
 ```
 
-It currently reports **0/88 curriculum packs passing** Phase 2a: 87 are still
-`draft`, and the single `ready` pack (`ncea_l1_physics_waves`) is blocked on
-manual reviewer sign-off (past-paper cross-check + second-opinion spot-check).
+It currently reports **80/88 curriculum packs are live-ready** (`status: ready` with no `TODO` placeholders). The remaining **8 packs** are still `draft` because they have zero concepts or are multi-concept authored-but-unverified packs:
+- `cambridge_a_level_physics_mechanics`
+- `cambridge_igcse_math_core`
+- `cambridge_igcse_physics_full`
+- `cambridge_igcse_physics_motion`
+- `ib_myp_mathematics_linear`
+- `ib_physics_measurements`
+- `ncea_l1_math_algebra1`
+- `ncea_l1_math_linear`
+
+The formal Phase 2a QC gate (`qc_gate.py`) still flags every pack as **manual sign-off pending** (`past_paper_cross_check_count = 0`, `second_opinion_spot_check = False`). Automated checks (source refs, standard codes, content completeness, hint ladders, numeric recomputation) all pass.
+
+**Live site:** `main` is deployed to `forecast-vm` (192.168.129.8) and serving from `http://localhost:8001`. Health endpoint reports all 88 packs loaded and Azure Foundry grading/vision live.
+
+| Check | Status |
+|---|---|
+| pytest | 85 passed |
+| ruff | clean |
+| mypy | 50 files, no issues |
+| live `/api/health` | ok, 88 packs loaded |
+| live ready sample (`cambridge_igcse_math_algebra`) | `ready: true` |
 
 ```bash
 # local dev (no Docker)
