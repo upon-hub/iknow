@@ -1,1 +1,15 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: statistics
+  question: Calculate the mean of 5, 6, 8, 9, 12.
+  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
+  expected_band: M
+  source: iKnow-generated
+- id: g02
+  concept: statistics
+  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
+    one red and one blue marble in two draws without replacement.
+  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
+    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
+  expected_band: M
+  source: iKnow-generated

@@ -1,1 +1,17 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: electricity
+  question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
+    resistance.
+  student_answer: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is
+    3 ohms.
+  expected_band: '6'
+  source: iKnow-generated
+- id: g02
+  concept: electricity
+  question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
+    the current in the circuit.
+  student_answer: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R
+    = 12 V / 8 Ω = 1.5 A.
+  expected_band: '6'
+  source: iKnow-generated

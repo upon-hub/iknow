@@ -1,1 +1,13 @@
-exemplars: []
+exemplars:
+- id: ex_electricity_high
+  concept: electricity
+  band: '7'
+  question: Calculate the effective resistance of two 6 Ω resistors in parallel and
+    the current drawn from a 12 V battery.
+  answer: 1/R_total = 1/6 + 1/6 = 2/6 = 1/3, so R_total = 3 Ω. Current I = V / R =
+    12 / 3 = 4 A.
+- id: ex_electricity_mid
+  concept: electricity
+  band: '4'
+  question: State the rule for the current in a series circuit.
+  answer: The current is the same at all points in a series circuit.

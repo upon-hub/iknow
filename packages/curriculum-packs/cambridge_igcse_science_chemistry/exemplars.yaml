@@ -1,1 +1,16 @@
-exemplars: []
+exemplars:
+- id: ex_chemistry_high
+  concept: chemistry
+  band: A*
+  question: Compare ionic and covalent bonding, giving an example of each and explaining
+    how the bonding affects melting point.
+  answer: Ionic bonding involves transfer of electrons and strong electrostatic attraction
+    between ions (e.g. NaCl), giving high melting points. Covalent bonding involves
+    sharing electrons (e.g. H₂O), forming molecules with weaker intermolecular forces
+    and usually lower melting points than giant ionic structures.
+- id: ex_chemistry_mid
+  concept: chemistry
+  band: B
+  question: Name the particles found in the nucleus of an atom.
+  answer: Protons and neutrons are found in the nucleus. Electrons orbit outside the
+    nucleus.

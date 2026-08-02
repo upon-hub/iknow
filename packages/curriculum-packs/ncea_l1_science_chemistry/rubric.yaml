@@ -1,13 +1,19 @@
 criteria:
 - id: chemistry_conceptual_understanding
   concept: chemistry
-  description: Demonstrate understanding of key chemistry ideas.
-  achieved: States one relevant definition or fact.
-  merit: Explains how the key idea applies in a familiar context.
-  excellence: Synthesises multiple ideas to explain or predict in an unfamiliar context.
+  description: Demonstrate understanding of chemistry ideas.
+  achieved: Recalls and states one relevant definition, fact, or basic procedure.
+  merit: Explains how the key idea applies in a familiar context with linked reasoning.
+  excellence: Synthesises multiple chemistry ideas to explain or predict in an unfamiliar
+    or extended context.
+  standard_code: '90932'
+  source_ref: NZQA AS90932 — Chemistry; iKnow generated content pending official verification
 - id: chemistry_problem_solving
   concept: chemistry
   description: Apply chemistry knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy.
-  merit: Selects and applies appropriate procedures correctly.
-  excellence: Chooses efficient strategies and justifies reasoning.
+  achieved: Follows a given procedure with some accuracy in a straightforward problem.
+  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
+  excellence: Chooses efficient strategies, justifies reasoning, and communicates
+    solutions clearly in unfamiliar contexts.
+  standard_code: '90932'
+  source_ref: NZQA AS90932 — Chemistry; iKnow generated content pending official verification

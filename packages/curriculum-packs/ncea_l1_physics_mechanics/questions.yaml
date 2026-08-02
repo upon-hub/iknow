@@ -1,29 +1,46 @@
 phases:
   anchor:
-    question: A car accelerates from rest to 10 m/s in 5 s. Calculate its acceleration.
+    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
+      the acceleration.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
+      weak: Acceleration is 2 because 10 divided by 5 is 2.
   standard_practice:
-    question: A 2 kg mass is acted on by a net force of 8 N. Calculate its acceleration
-      using Newton's second law.
+    question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the
+        force.
+      weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
   transfer_challenge:
-    question: A ball is thrown vertically upward at 15 m/s. Use energy or kinematics
-      to find the maximum height reached.
+    question: Explain why a passenger in a braking car feels pushed forward, using
+      Newton's laws.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: The car brakes and slows down, but the passenger tends to keep moving
+        forward at constant velocity because of inertia (Newton's first law). The
+        seatbelt exerts a backward force to accelerate the passenger with the car.
+      weak: The passenger keeps moving forward because of momentum.
 concepts:
   mechanics:
-    explanation: 'TODO: write a concise explanation of mechanics.'
-    worked_example: 'TODO: write a worked example for mechanics.'
-    your_turn_question: 'TODO: write a your-turn question for mechanics.'
-    verification_question: 'TODO: write a verification question for mechanics.'
+    explanation: 'Mechanics describes motion and forces. Key quantities are distance,
+      displacement, speed, velocity, and acceleration. Newton''s laws link forces
+      to motion: a net force causes acceleration in the direction of that force.'
+    worked_example: 'A car accelerates from rest at 2 m/s² for 5 s. Find its final
+      speed.
+
+      Using v = u + at with u = 0, a = 2, t = 5:
+
+      v = 0 + 2 × 5 = 10 m/s.'
+    your_turn_question: A cyclist starts from rest and accelerates at 1.5 m/s² for
+      6 s. Calculate the final speed.
+    verification_question: What does Newton's first law tell us about the motion of
+      an object with no net force?
     hint_ladder:
-    - 'TODO: write a first hint.'
-    - 'TODO: write a second hint.'
-    - 'TODO: write a worked hint.'
-    source_ref: PLACEHOLDER
+    - 'Write the equation linking initial velocity, acceleration, and time: v = u
+      + at.'
+    - Identify u = 0 m/s (starts from rest), a = 1.5 m/s², t = 6 s.
+    - 'Substitute: v = 0 + 1.5 × 6.'
+    - 'Answer: v = 9 m/s.'
+    source_ref: iKnow generated content; pending authoritative source verification
+    standard_code: '90940'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-02T09:06:00.979844+00:00'

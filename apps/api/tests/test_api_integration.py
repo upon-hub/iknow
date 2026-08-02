@@ -313,15 +313,15 @@ def test_diagnostic_assesses_every_concept_not_just_first_three(
 
 def test_diagnostic_rejects_placeholder_pack(client: TestClient) -> None:
     _register_student(client)
-    resp = client.get("/api/diagnostic/cambridge_igcse_math_algebra")
+    resp = client.get("/api/diagnostic/ib_myp_mathematics_linear")
     assert resp.status_code == 400
-    resp = client.post("/api/diagnostic/cambridge_igcse_math_algebra", json={"answers": {}})
+    resp = client.post("/api/diagnostic/ib_myp_mathematics_linear", json={"answers": {}})
     assert resp.status_code == 400
 
 
 def test_session_rejects_placeholder_pack(client: TestClient) -> None:
     _register_student(client)
-    resp = client.post("/api/session", json={"pack_id": "cambridge_igcse_math_algebra"})
+    resp = client.post("/api/session", json={"pack_id": "ib_myp_mathematics_linear"})
     assert resp.status_code == 400
     assert "isn't ready" in resp.json()["detail"]
 
@@ -446,7 +446,7 @@ def test_chat_start_rejects_placeholder_pack(client: TestClient) -> None:
     _register_student(client)
     resp = client.post(
         "/api/chat/start",
-        json={"pack_id": "cambridge_igcse_math_algebra"},
+        json={"pack_id": "ib_myp_mathematics_linear"},
     )
     assert resp.status_code == 400
     assert "isn't ready" in resp.json()["detail"]
@@ -475,7 +475,7 @@ def test_chat_turn_ignores_invalid_concept_id(client: TestClient, ready_pack_id:
 
 def test_pack_ready_endpoint_rejects_placeholder_pack(client: TestClient) -> None:
     _register_student(client)
-    resp = client.get("/api/packs/cambridge_igcse_math_algebra/ready")
+    resp = client.get("/api/packs/ib_myp_mathematics_linear/ready")
     assert resp.status_code == 200
     body = resp.json()
     assert body["ready"] is False

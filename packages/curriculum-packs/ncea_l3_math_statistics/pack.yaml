@@ -5,14 +5,15 @@ subject: math
 level: l3
 cluster: statistics
 title: NCEA Level 3 Mathematics — Statistics
-description: PLACEHOLDER skeleton pack for NCEA Level 3 Mathematics — Statistics.
-  Content has not yet been verified against an official source.
-source: PLACEHOLDER
+description: NCEA Level 3 Mathematics Statistics topic covering data collection, representation,
+  measures of centre and spread, probability, and interpretation.
+source: NZQA AS91580 — Statistics; iKnow generated content pending official verification
 license: educational_use
-last_updated: '2026-07-29'
+last_updated: '2026-08-01'
 band_descriptors:
   N: 'Not Achieved: insufficient evidence of understanding.'
   A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
   M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis.'
-status: draft
+  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
+    reasoning.'
+status: ready

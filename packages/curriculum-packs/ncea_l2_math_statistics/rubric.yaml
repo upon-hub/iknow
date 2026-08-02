@@ -1,13 +1,21 @@
 criteria:
 - id: statistics_conceptual_understanding
   concept: statistics
-  description: Demonstrate understanding of key statistics ideas.
-  achieved: States one relevant definition or fact.
-  merit: Explains how the key idea applies in a familiar context.
-  excellence: Synthesises multiple ideas to explain or predict in an unfamiliar context.
+  description: Demonstrate understanding of statistics ideas.
+  achieved: Recalls and states one relevant definition, fact, or basic procedure.
+  merit: Explains how the key idea applies in a familiar context with linked reasoning.
+  excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
+    or extended context.
+  standard_code: '91260'
+  source_ref: NZQA AS91260 — Statistics; iKnow generated content pending official
+    verification
 - id: statistics_problem_solving
   concept: statistics
   description: Apply statistics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy.
-  merit: Selects and applies appropriate procedures correctly.
-  excellence: Chooses efficient strategies and justifies reasoning.
+  achieved: Follows a given procedure with some accuracy in a straightforward problem.
+  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
+  excellence: Chooses efficient strategies, justifies reasoning, and communicates
+    solutions clearly in unfamiliar contexts.
+  standard_code: '91260'
+  source_ref: NZQA AS91260 — Statistics; iKnow generated content pending official
+    verification

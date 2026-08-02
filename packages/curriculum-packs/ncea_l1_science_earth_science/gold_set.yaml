@@ -1,1 +1,17 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: earth_science
+  question: Name the three main types of rock and briefly describe how one type can
+    become another.
+  student_answer: Igneous, sedimentary, and metamorphic. For example, sedimentary
+    rock can be buried and subjected to heat and pressure to become metamorphic rock.
+  expected_band: M
+  source: iKnow-generated
+- id: g02
+  concept: earth_science
+  question: Describe how a convergent plate boundary can create mountains or volcanoes.
+  student_answer: At a convergent boundary two plates move towards each other. If
+    both are continental, crust is pushed upwards to form mountains. If one plate
+    is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
+  expected_band: M
+  source: iKnow-generated

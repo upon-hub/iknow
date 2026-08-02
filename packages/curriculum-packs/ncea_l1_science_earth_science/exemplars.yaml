@@ -1,1 +1,17 @@
-exemplars: []
+exemplars:
+- id: ex_earth_science_high
+  concept: earth_science
+  band: E
+  question: Discuss how human activity and natural processes both contribute to changes
+    in atmospheric carbon dioxide levels.
+  answer: Natural processes such as respiration, decomposition, and volcanic activity
+    release CO₂, while photosynthesis removes it. Human activities, especially burning
+    fossil fuels and deforestation, have increased CO₂ levels rapidly since the industrial
+    revolution, enhancing the greenhouse effect.
+- id: ex_earth_science_mid
+  concept: earth_science
+  band: M
+  question: What is the greenhouse effect?
+  answer: Greenhouse gases in the atmosphere trap heat radiated from Earth's surface,
+    warming the planet. Without it Earth would be much colder, but increasing these
+    gases can cause extra warming.

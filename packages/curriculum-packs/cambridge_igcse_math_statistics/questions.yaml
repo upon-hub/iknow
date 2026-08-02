@@ -1,29 +1,43 @@
 phases:
   anchor:
-    question: 'Calculate the mean of the data set: 4, 7, 8, 9, 12.'
+    question: Calculate the mean of 5, 6, 8, 9, 12.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
+      weak: Mean is 8 because 40 divided by 5 is 8.
   standard_practice:
-    question: A bag contains 3 red and 5 blue marbles. One marble is drawn at random.
-      Find the probability of drawing red.
+    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
+      one red and one blue marble in two draws without replacement.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) =
+        (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
+      weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
   transfer_challenge:
-    question: A survey of 50 students finds a mean study time of 6.2 hours with standard
-      deviation 1.5. Interpret the spread of the data.
+    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might
+      not be the best measure of their typical performance.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the
+        mean down; the median (72) may better represent typical performance because
+        it is not affected by the outlier.
+      weak: The mean is 69.8 which is lower than most marks.
 concepts:
   statistics:
-    explanation: 'TODO: write a concise explanation of statistics.'
-    worked_example: 'TODO: write a worked example for statistics.'
-    your_turn_question: 'TODO: write a your-turn question for statistics.'
-    verification_question: 'TODO: write a verification question for statistics.'
+    explanation: Statistics collects, organises, analyses, and interprets data. Key
+      ideas include measures of centre (mean, median, mode), spread (range, standard
+      deviation), and probability as a measure of likelihood.
+    worked_example: 'Find the mean of 4, 7, 8, 9, 12.
+
+      Sum = 4 + 7 + 8 + 9 + 12 = 40.
+
+      There are 5 values, so mean = 40 / 5 = 8.'
+    your_turn_question: 'Find the mean and range of these test scores: 12, 15, 9,
+      18, 11.'
+    verification_question: How is the mean different from the median of a data set?
     hint_ladder:
-    - 'TODO: write a first hint.'
-    - 'TODO: write a second hint.'
-    - 'TODO: write a worked hint.'
-    source_ref: PLACEHOLDER
+    - Add all the scores to find the total.
+    - Count how many scores there are.
+    - Mean = total ÷ number of scores.
+    - Range = largest score - smallest score.
+    source_ref: iKnow generated content; pending authoritative source verification
+    standard_code: 0580-4.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-02T09:06:00.979844+00:00'

@@ -1,1 +1,15 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: algebra
+  question: Solve 2x + 5 = 13. Show your steps.
+  student_answer: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x =
+    4.'
+  expected_band: '6'
+  source: iKnow-generated
+- id: g02
+  concept: algebra
+  question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
+  student_answer: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x -
+    6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
+  expected_band: '6'
+  source: iKnow-generated

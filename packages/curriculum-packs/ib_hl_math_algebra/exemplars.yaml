@@ -1,1 +1,13 @@
-exemplars: []
+exemplars:
+- id: ex_algebra_high
+  concept: algebra
+  band: '7'
+  question: Solve 3(x - 2) = 2x + 5 and explain each step.
+  answer: 'Expand: 3x - 6 = 2x + 5. Subtract 2x: x - 6 = 5. Add 6: x = 11. Check:
+    3(11 - 2) = 27 and 2(11) + 5 = 27, so the solution is correct.'
+- id: ex_algebra_mid
+  concept: algebra
+  band: '4'
+  question: Factorise x² + 5x + 6.
+  answer: 'Find two numbers that multiply to 6 and add to 5: 2 and 3. Therefore x²
+    + 5x + 6 = (x + 2)(x + 3).'

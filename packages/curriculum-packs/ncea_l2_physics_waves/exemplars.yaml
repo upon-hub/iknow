@@ -1,1 +1,15 @@
-exemplars: []
+exemplars:
+- id: ex_waves_high
+  concept: waves
+  band: E
+  question: A wave travels from air into glass. Its speed drops from 3.0 × 10⁸ m/s
+    to 2.0 × 10⁸ m/s. If its frequency is 6.0 × 10¹⁴ Hz, find its wavelength in glass.
+  answer: Frequency is constant, so λ_glass = v_glass / f = (2.0 × 10⁸) / (6.0 × 10¹⁴)
+    = 3.3 × 10⁻⁷ m (about 333 nm).
+- id: ex_waves_mid
+  concept: waves
+  band: M
+  question: Describe what happens when two crests of the same wave meet at the same
+    point.
+  answer: They undergo constructive interference, producing a larger crest because
+    the displacements add together.

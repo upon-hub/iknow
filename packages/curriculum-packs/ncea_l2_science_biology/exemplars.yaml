@@ -1,1 +1,16 @@
-exemplars: []
+exemplars:
+- id: ex_biology_high
+  concept: biology
+  band: E
+  question: Explain the importance of surface area to volume ratio for single-celled
+    organisms.
+  answer: A high surface area to volume ratio allows efficient exchange of substances
+    with the environment. As a cell grows, its volume increases faster than its surface
+    area, limiting diffusion; this is why large organisms need specialised exchange
+    surfaces.
+- id: ex_biology_mid
+  concept: biology
+  band: M
+  question: State the function of mitochondria in a cell.
+  answer: Mitochondria carry out aerobic respiration, releasing energy from glucose
+    for the cell's activities.

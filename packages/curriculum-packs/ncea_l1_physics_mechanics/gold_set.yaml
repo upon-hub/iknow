@@ -1,1 +1,15 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: mechanics
+  question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
+    the acceleration.
+  student_answer: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
+  expected_band: M
+  source: iKnow-generated
+- id: g02
+  concept: mechanics
+  question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
+  student_answer: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction
+    of the force.
+  expected_band: M
+  source: iKnow-generated

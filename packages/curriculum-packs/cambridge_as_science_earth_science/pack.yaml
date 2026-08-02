@@ -5,11 +5,12 @@ subject: science
 level: as
 cluster: earth_science
 title: Cambridge AS Science — Earth Science
-description: PLACEHOLDER skeleton pack for Cambridge AS Science — Earth Science. Content
-  has not yet been verified against an official source.
-source: PLACEHOLDER
+description: Cambridge AS Science Earth Science topic covering Earth systems, rocks
+  and minerals, plate tectonics, atmosphere, oceans, and natural hazards.
+source: Cambridge AS Science; syllabus section 9693-1.1; iKnow generated content pending
+  official verification
 license: educational_use
-last_updated: '2026-07-29'
+last_updated: '2026-08-01'
 band_descriptors:
   E: 'Grade E: basic recall of some relevant ideas.'
   D: 'Grade D: limited understanding of straightforward concepts.'
@@ -17,4 +18,4 @@ band_descriptors:
   B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
   A: 'Grade A: thorough, accurate, and well-reasoned responses.'
   A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
-status: draft
+status: ready

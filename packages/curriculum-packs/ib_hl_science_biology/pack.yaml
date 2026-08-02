@@ -5,11 +5,12 @@ subject: science
 level: hl
 cluster: biology
 title: IB HL Science — Biology
-description: PLACEHOLDER skeleton pack for IB HL Science — Biology. Content has not
-  yet been verified against an official source.
-source: PLACEHOLDER
+description: IB HL Science Biology topic covering cell structure and function, characteristics
+  of living things, genetics, ecology, and biological processes.
+source: IB HL Science guide; framework reference IB-HL-B.1; iKnow generated content
+  pending official verification
 license: educational_use
-last_updated: '2026-07-29'
+last_updated: '2026-08-01'
 band_descriptors:
   '1': 'Band 1: minimal or irrelevant response.'
   '2': 'Band 2: limited, partially relevant response.'
@@ -18,4 +19,4 @@ band_descriptors:
   '5': 'Band 5: good understanding and application in familiar contexts.'
   '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
   '7': 'Band 7: sophisticated, accurate, and insightful response.'
-status: draft
+status: ready

@@ -1,28 +1,44 @@
 phases:
   anchor:
-    question: Name the organelle in plant cells where photosynthesis occurs.
+    question: List three characteristics shared by all living organisms.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete
+        waste, move, and obtain nutrition. Any three of these are correct.
+      weak: They are alive because they breathe and eat.
   standard_practice:
-    question: Describe the process of photosynthesis, including the reactants and
-      products.
+    question: Describe the role of the cell membrane and the nucleus in an animal
+      cell.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: The cell membrane controls what enters and leaves the cell. The nucleus
+        contains genetic material and controls the cell's activities.
+      weak: The nucleus is the brain and the membrane is the skin of the cell.
   transfer_challenge:
-    question: Explain how the structure of a leaf is adapted for efficient photosynthesis.
+    question: A plant cell and an animal cell both contain mitochondria and a nucleus.
+      Explain why a plant cell can make its own food but an animal cell cannot.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Plant cells contain chloroplasts with chlorophyll, which trap light
+        energy for photosynthesis. Animal cells lack chloroplasts, so they cannot
+        photosynthesise and must obtain food from other organisms.
+      weak: Plants have chloroplasts and animals don't.
 concepts:
   biology:
-    explanation: 'TODO: write a concise explanation of biology.'
-    worked_example: 'TODO: write a worked example for biology.'
-    your_turn_question: 'TODO: write a your-turn question for biology.'
-    verification_question: 'TODO: write a verification question for biology.'
+    explanation: Biology is the study of living things. All living organisms are made
+      of cells, carry out life processes such as respiration and nutrition, respond
+      to their environment, grow, reproduce, and maintain homeostasis.
+    worked_example: 'Name the seven life processes shared by living organisms.
+
+      Movement, respiration, sensitivity, growth, reproduction, excretion, nutrition
+      (MRS GREN).'
+    your_turn_question: Explain why a virus is often considered non-living outside
+      a host cell, using two characteristics of life.
+    verification_question: What is the smallest unit of life in most organisms?
     hint_ladder:
-    - 'TODO: write a first hint.'
-    - 'TODO: write a second hint.'
-    - 'TODO: write a worked hint.'
-    source_ref: PLACEHOLDER
+    - 'List the characteristics of living things: movement, respiration, sensitivity,
+      growth, reproduction, excretion, nutrition.'
+    - A virus has genetic material but no cellular machinery.
+    - Outside a host it cannot reproduce or respire independently.
+    - Therefore it is not considered fully alive on its own.
+    source_ref: iKnow generated content; pending authoritative source verification
+    standard_code: 9700-1.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-02T09:06:00.979844+00:00'

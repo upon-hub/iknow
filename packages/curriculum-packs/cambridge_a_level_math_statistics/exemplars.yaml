@@ -1,1 +1,15 @@
-exemplars: []
+exemplars:
+- id: ex_statistics_high
+  concept: statistics
+  band: A*
+  question: Compare the mean and median as measures of centre, giving a situation
+    where one is preferable.
+  answer: The mean uses all data and is good for symmetric distributions. The median
+    is the middle value and is preferable when there are outliers or skewed data,
+    because it is not distorted by extreme values.
+- id: ex_statistics_mid
+  concept: statistics
+  band: B
+  question: A die is rolled. What is the probability of rolling an even number?
+  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
+    = 3/6 = 1/2.

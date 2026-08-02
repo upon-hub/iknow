@@ -1,1 +1,17 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: waves
+  question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave
+    speed.
+  student_answer: Using v = f λ, v = 4 × 2 = 8 m/s.
+  expected_band: A
+  source: iKnow-generated
+- id: g02
+  concept: waves
+  question: A wave travels from deep to shallow water and slows down. Explain what
+    happens to its wavelength and direction.
+  student_answer: Frequency is set by the source and does not change. Since v = f
+    λ, a decrease in speed means a decrease in wavelength. The change in speed at
+    the boundary causes the wave to bend (refract) towards the normal.
+  expected_band: A
+  source: iKnow-generated

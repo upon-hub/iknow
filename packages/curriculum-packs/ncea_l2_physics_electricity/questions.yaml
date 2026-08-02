@@ -3,28 +3,44 @@ phases:
     question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
       resistance.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is 3 ohms.
+      weak: It is 3 because you divide 6 by 2.
   standard_practice:
-    question: "Two 4 \u03A9 resistors are connected in series to a 12 V battery. Calculate\
-      \ the current in the circuit."
+    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
+      the current in the circuit.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12
+        V / 8 Ω = 1.5 A.
+      weak: Add the resistances to get 8, then the current is 12 divided by 8 which
+        is 1.5.
   transfer_challenge:
     question: Explain why the total resistance of resistors in parallel is less than
       the smallest individual resistance.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: In parallel, each resistor provides a separate current path, so the
+        total current from the battery is greater than the current through any single
+        resistor. Since R = V / I and the voltage is the same across each branch,
+        a larger total current means a smaller effective total resistance.
+      weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: 'TODO: write a concise explanation of electricity.'
-    worked_example: 'TODO: write a worked example for electricity.'
-    your_turn_question: 'TODO: write a your-turn question for electricity.'
-    verification_question: 'TODO: write a verification question for electricity.'
+    explanation: 'Electric current is the flow of charge around a circuit. Voltage
+      (potential difference) is the push that drives the current. Resistance opposes
+      the flow. Ohm''s law links them: V = I × R.'
+    worked_example: 'A 12 V battery is connected to a 6 Ω resistor.
+
+      Using Ohm''s law: I = V / R = 12 / 6 = 2 A.
+
+      The current in the resistor is 2 amperes.'
+    your_turn_question: A torch bulb has 3 V across it and a current of 0.2 A. Calculate
+      its resistance and state the unit.
+    verification_question: What does the unit ohm (Ω) measure in an electric circuit?
     hint_ladder:
-    - 'TODO: write a first hint.'
-    - 'TODO: write a second hint.'
-    - 'TODO: write a worked hint.'
-    source_ref: PLACEHOLDER
+    - 'Write Ohm''s law: V = I R.'
+    - 'Rearrange to make resistance the subject: R = V / I.'
+    - Substitute V = 3 V and I = 0.2 A.
+    - 'Answer: R = 15 Ω. The ohm measures how much the component resists current flow.'
+    source_ref: iKnow generated content; pending authoritative source verification
+    standard_code: '91173'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-02T09:06:00.979844+00:00'

@@ -1,13 +1,21 @@
 criteria:
 - id: mechanics_conceptual_understanding
   concept: mechanics
-  description: Demonstrate understanding of key mechanics ideas.
-  achieved: States one relevant definition or fact.
-  merit: Explains how the key idea applies in a familiar context.
-  excellence: Synthesises multiple ideas to explain or predict in an unfamiliar context.
+  description: Demonstrate understanding of mechanics ideas.
+  achieved: Recalls and states one relevant definition, fact, or basic procedure.
+  merit: Explains how the key idea applies in a familiar context with linked reasoning.
+  excellence: Synthesises multiple mechanics ideas to explain or predict in an unfamiliar
+    or extended context.
+  standard_code: IB-SL-2.1
+  source_ref: IB SL Physics guide; framework reference IB-SL-2.1; iKnow generated
+    content pending official verification
 - id: mechanics_problem_solving
   concept: mechanics
   description: Apply mechanics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy.
-  merit: Selects and applies appropriate procedures correctly.
-  excellence: Chooses efficient strategies and justifies reasoning.
+  achieved: Follows a given procedure with some accuracy in a straightforward problem.
+  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
+  excellence: Chooses efficient strategies, justifies reasoning, and communicates
+    solutions clearly in unfamiliar contexts.
+  standard_code: IB-SL-2.1
+  source_ref: IB SL Physics guide; framework reference IB-SL-2.1; iKnow generated
+    content pending official verification

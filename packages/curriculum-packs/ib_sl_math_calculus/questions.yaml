@@ -1,29 +1,42 @@
 phases:
   anchor:
-    question: Find the derivative of f(x) = x^2 with respect to x.
+    question: Find the derivative of f(x) = 2x².
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Using the power rule, f'(x) = 2·2x¹ = 4x.
+      weak: The derivative is 4x because you bring the power down.
   standard_practice:
-    question: A particle moves with displacement s(t) = 3t^2 - 4t + 1. Find its velocity
-      when t = 2.
+    question: Find the gradient of the curve y = x² + 3x at x = 2.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
+      weak: Gradient is 7 because 4 plus 3 is 7.
   transfer_challenge:
-    question: Find and classify the stationary points of f(x) = x^3 - 6x^2 + 9x +
-      2.
+    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball
+      reaches its maximum height and explain why it is a maximum.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so
+        5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative,
+        confirming a maximum.
+      weak: t = 2.5 seconds because that is when it stops going up.
 concepts:
   calculus:
-    explanation: 'TODO: write a concise explanation of calculus.'
-    worked_example: 'TODO: write a worked example for calculus.'
-    your_turn_question: 'TODO: write a your-turn question for calculus.'
-    verification_question: 'TODO: write a verification question for calculus.'
+    explanation: Calculus studies rates of change and accumulation. Differentiation
+      finds the gradient of a curve at any point. For a power term xⁿ, the derivative
+      is n xⁿ⁻¹. Integration reverses differentiation and finds areas under curves.
+    worked_example: 'Differentiate f(x) = 3x² + 4x.
+
+      Using the power rule on each term:
+
+      f''(x) = 2·3x¹ + 1·4 = 6x + 4.
+
+      So the gradient at any point x is 6x + 4.'
+    your_turn_question: Differentiate f(x) = x³ + 5x with respect to x.
+    verification_question: What is the derivative of x⁴ using the power rule?
     hint_ladder:
-    - 'TODO: write a first hint.'
-    - 'TODO: write a second hint.'
-    - 'TODO: write a worked hint.'
-    source_ref: PLACEHOLDER
+    - 'Identify each term: x³ and 5x.'
+    - For xⁿ the derivative is n xⁿ⁻¹, so x³ becomes 3x².
+    - The derivative of 5x is 5.
+    - 'Combine: f''(x) = 3x² + 5.'
+    source_ref: iKnow generated content; pending authoritative source verification
+    standard_code: IB-SL-C.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-02T09:06:00.979844+00:00'

@@ -1,1 +1,15 @@
-exemplars: []
+exemplars:
+- id: ex_mechanics_high
+  concept: mechanics
+  band: '7'
+  question: A ball is thrown vertically upward at 12 m/s. Calculate the maximum height
+    reached (take g = 10 m/s²) and explain the energy change.
+  answer: 'At max height final velocity is 0. Using v² = u² + 2as with v = 0, u =
+    12, a = -10: 0 = 144 - 20s, so s = 7.2 m. Kinetic energy decreases and gravitational
+    potential energy increases; total mechanical energy is conserved if air resistance
+    is ignored.'
+- id: ex_mechanics_mid
+  concept: mechanics
+  band: '4'
+  question: A bicycle travels 100 m at a steady speed of 5 m/s. How long does it take?
+  answer: time = distance / speed = 100 / 5 = 20 s.

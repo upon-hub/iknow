@@ -1,1 +1,15 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: biology
+  question: List three characteristics shared by all living organisms.
+  student_answer: Living organisms can respire, grow, reproduce, respond to stimuli,
+    excrete waste, move, and obtain nutrition. Any three of these are correct.
+  expected_band: M
+  source: iKnow-generated
+- id: g02
+  concept: biology
+  question: Describe the role of the cell membrane and the nucleus in an animal cell.
+  student_answer: The cell membrane controls what enters and leaves the cell. The
+    nucleus contains genetic material and controls the cell's activities.
+  expected_band: M
+  source: iKnow-generated

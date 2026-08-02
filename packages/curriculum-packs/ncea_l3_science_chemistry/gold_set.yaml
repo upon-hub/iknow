@@ -1,1 +1,17 @@
-gold_set: []
+gold_set:
+- id: g01
+  concept: chemistry
+  question: State the number of protons, neutrons, and electrons in an atom of carbon-14
+    (atomic number 6).
+  student_answer: Protons = 6 (same as atomic number), electrons = 6 (neutral atom),
+    neutrons = 14 - 6 = 8.
+  expected_band: M
+  source: iKnow-generated
+- id: g02
+  concept: chemistry
+  question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ +
+    H₂O.'
+  student_answer: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each
+    side.
+  expected_band: M
+  source: iKnow-generated

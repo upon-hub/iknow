@@ -1,28 +1,44 @@
 phases:
   anchor:
-    question: 'Balance the equation: CH4 + O2 -> CO2 + H2O.'
+    question: State the number of protons, neutrons, and electrons in an atom of carbon-14
+      (atomic number 6).
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons
+        = 14 - 6 = 8.
+      weak: Carbon has 6 protons and 6 electrons.
   standard_practice:
-    question: Calculate the molar mass of NaCl given Na = 23.0 and Cl = 35.5.
+    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂
+      + H₂O.'
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
+      weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
   transfer_challenge:
-    question: A student reacts magnesium with hydrochloric acid. Explain how they
-      could maximise the rate of reaction.
+    question: A student says all atoms of an element have the same mass. Explain why
+      this is not always true.
     sample_answers:
-      strong: 'TODO: author a strong sample answer.'
-      weak: 'TODO: author a weak sample answer.'
+      strong: Atoms of the same element have the same number of protons, but they
+        can have different numbers of neutrons. These are isotopes, so they have different
+        masses but the same chemical properties.
+      weak: Isotopes have different numbers of neutrons.
 concepts:
   chemistry:
-    explanation: 'TODO: write a concise explanation of chemistry.'
-    worked_example: 'TODO: write a worked example for chemistry.'
-    your_turn_question: 'TODO: write a your-turn question for chemistry.'
-    verification_question: 'TODO: write a verification question for chemistry.'
+    explanation: Chemistry studies matter, its composition, structure, properties,
+      and changes. Atoms are the smallest particles of an element. The periodic table
+      organises elements by atomic number and properties; atoms combine through chemical
+      bonding to form compounds.
+    worked_example: 'Sodium (Na, group 1) reacts with chlorine (Cl, group 17) to form
+      sodium chloride (NaCl).
+
+      Sodium loses one electron to become Na⁺; chlorine gains that electron to become
+      Cl⁻. The oppositely charged ions attract, forming an ionic bond.'
+    your_turn_question: Explain why magnesium oxide has a high melting point.
+    verification_question: What is the difference between an atom and an ion?
     hint_ladder:
-    - 'TODO: write a first hint.'
-    - 'TODO: write a second hint.'
-    - 'TODO: write a worked hint.'
-    source_ref: PLACEHOLDER
+    - Identify the bonding in magnesium oxide as ionic.
+    - Ionic compounds contain positive Mg²⁺ ions and negative O²⁻ ions.
+    - Strong electrostatic attraction holds the ions in a giant lattice.
+    - A high melting point is needed to overcome these strong forces.
+    source_ref: iKnow generated content; pending authoritative source verification
+    standard_code: IB-HL-C.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-02T09:06:00.979844+00:00'

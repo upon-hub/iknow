@@ -1,1 +1,13 @@
-exemplars: []
+exemplars:
+- id: ex_calculus_high
+  concept: calculus
+  band: A*
+  question: Find and classify the stationary points of y = x³ - 3x².
+  answer: dy/dx = 3x² - 6x = 3x(x - 2). Stationary points at x = 0 and x = 2. d²y/dx²
+    = 6x - 6. At x = 0, second derivative is -6 (maximum). At x = 2, second derivative
+    is +6 (minimum).
+- id: ex_calculus_mid
+  concept: calculus
+  band: B
+  question: Integrate 4x dx.
+  answer: ∫4x dx = 2x² + C, where C is the constant of integration.
