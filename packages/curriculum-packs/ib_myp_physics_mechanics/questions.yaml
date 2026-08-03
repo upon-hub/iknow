@@ -1,51 +1,50 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-      the acceleration.
+    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
     sample_answers:
       strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
       weak: Acceleration is 2 because 10 divided by 5 is 2.
   standard_practice:
     question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the
-        force.
+      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
       weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using
-      Newton's laws.
+    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving
-        forward at constant velocity because of inertia (Newton's first law). The
-        seatbelt exerts a backward force to accelerate the passenger with the car.
+      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
       weak: The passenger keeps moving forward because of momentum.
 concepts:
   mechanics:
-    explanation: |-
-      Mechanics describes how objects move and respond to forces. Distance and speed are scalars; displacement, velocity, and acceleration are vectors with direction. A net force causes acceleration in the direction of that force (F = ma). Forces can be drawn on a free-body diagram to keep track of directions and sizes.
+    explanation: 'Mechanics describes how objects move and respond to forces. Distance and speed are scalars; displacement, velocity, and acceleration are vectors with direction. A net force causes acceleration in the direction of that force (F = ma). Forces can be drawn on a free-body diagram to keep track of directions and sizes.
+
 
       Force diagram:
+
       ```iknow-diagram
+
       kind: fbd
+
       objects: box
+
       forces: push 8N right, weight down, normal up
-      ```
-    worked_example: |-
-      A 2 kg box is pushed by a net force of 8 N. Find its acceleration.
+
+      ```'
+    worked_example: 'A 2 kg box is pushed by a net force of 8 N. Find its acceleration.
+
       Step 1: Draw a free-body diagram showing the 8 N push and weight/normal forces.
+
       Step 2: Use F = ma.
-      Step 3: a = F/m = 8/2 = 4 m/s² in the direction of the push.
-    your_turn_question: A 5 kg trolley is pulled by a net force of 15 N. Calculate
-      its acceleration and state the direction.
-    verification_question: On a free-body diagram, what does the length of an arrow
-      represent?
+
+      Step 3: a = F/m = 8/2 = 4 m/s² in the direction of the push.'
+    your_turn_question: A 5 kg trolley is pulled by a net force of 15 N. Calculate its acceleration and state the direction.
+    verification_question: On a free-body diagram, what does the length of an arrow represent?
     hint_ladder:
     - Draw a dot for the trolley and arrows for all forces.
     - Identify the net force causing acceleration.
     - 'Use Newton’s second law: a = F_net / m.'
     - a = 15 N / 5 kg = 3 m/s² in the direction of the pull.
-    source_ref: IB MYP Physics guide; framework reference MYP-C.1; iKnow generated
-      content pending official verification
+    source_ref: IB MYP Physics guide; framework reference MYP-C.1; iKnow generated content pending official verification
     standard_code: MYP-C.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

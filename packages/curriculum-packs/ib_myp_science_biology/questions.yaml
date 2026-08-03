@@ -2,48 +2,36 @@ phases:
   anchor:
     question: List three characteristics shared by all living organisms.
     sample_answers:
-      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete
-        waste, move, and obtain nutrition. Any three of these are correct.
+      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete waste, move, and obtain nutrition. Any three of these are correct.
       weak: They are alive because they breathe and eat.
   standard_practice:
-    question: Describe the role of the cell membrane and the nucleus in an animal
-      cell.
+    question: Describe the role of the cell membrane and the nucleus in an animal cell.
     sample_answers:
-      strong: The cell membrane controls what enters and leaves the cell. The nucleus
-        contains genetic material and controls the cell's activities.
+      strong: The cell membrane controls what enters and leaves the cell. The nucleus contains genetic material and controls the cell's activities.
       weak: The nucleus is the brain and the membrane is the skin of the cell.
   transfer_challenge:
-    question: A plant cell and an animal cell both contain mitochondria and a nucleus.
-      Explain why a plant cell can make its own food but an animal cell cannot.
+    question: A plant cell and an animal cell both contain mitochondria and a nucleus. Explain why a plant cell can make its own food but an animal cell cannot.
     sample_answers:
-      strong: Plant cells contain chloroplasts with chlorophyll, which trap light
-        energy for photosynthesis. Animal cells lack chloroplasts, so they cannot
-        photosynthesise and must obtain food from other organisms.
+      strong: Plant cells contain chloroplasts with chlorophyll, which trap light energy for photosynthesis. Animal cells lack chloroplasts, so they cannot photosynthesise and must obtain food from other organisms.
       weak: Plants have chloroplasts and animals don't.
 concepts:
   biology:
-    explanation: Biology is the study of living things. All organisms are made of
-      cells, carry out life processes, respond to their environment, grow, reproduce,
-      and maintain a stable internal environment. The cell is the basic unit of life,
-      with structures such as the nucleus, cytoplasm, cell membrane, and mitochondria
-      performing specialised roles.
-    worked_example: |-
-      Describe the roles of three cell structures.
+    explanation: Biology is the study of living things. All organisms are made of cells, carry out life processes, respond to their environment, grow, reproduce, and maintain a stable internal environment. The cell is the basic unit of life, with structures such as the nucleus, cytoplasm, cell membrane, and mitochondria performing specialised roles.
+    worked_example: 'Describe the roles of three cell structures.
+
       Step 1: Cell membrane — controls what enters and leaves the cell.
+
       Step 2: Nucleus — contains genetic instructions and controls cell activities.
-      Step 3: Mitochondria — release energy from respiration for the cell’s use.
-    your_turn_question: Name two structures found in plant cells but not in animal
-      cells and explain their functions.
-    verification_question: What is the smallest unit that can carry out all life processes
-      in most organisms?
+
+      Step 3: Mitochondria — release energy from respiration for the cell’s use.'
+    your_turn_question: Name two structures found in plant cells but not in animal cells and explain their functions.
+    verification_question: What is the smallest unit that can carry out all life processes in most organisms?
     hint_ladder:
-    - 'Recall MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction,
-      Excretion, Nutrition.'
+    - 'Recall MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.'
     - Plant cells have a cell wall for support and chloroplasts for photosynthesis.
     - Chloroplasts contain chlorophyll to trap light energy.
     - Animal cells lack these structures.
-    source_ref: IB MYP Science guide; framework reference MYP-C.4; iKnow generated
-      content pending official verification
+    source_ref: IB MYP Science guide; framework reference MYP-C.4; iKnow generated content pending official verification
     standard_code: MYP-C.4
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

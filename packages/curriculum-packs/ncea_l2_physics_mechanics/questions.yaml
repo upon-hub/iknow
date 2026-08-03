@@ -1,51 +1,50 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-      the acceleration.
+    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
     sample_answers:
       strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
       weak: Acceleration is 2 because 10 divided by 5 is 2.
   standard_practice:
     question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the
-        force.
+      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
       weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using
-      Newton's laws.
+    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving
-        forward at constant velocity because of inertia (Newton's first law). The
-        seatbelt exerts a backward force to accelerate the passenger with the car.
+      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
       weak: The passenger keeps moving forward because of momentum.
 concepts:
   mechanics:
-    explanation: |-
-      Mechanics links kinematics and dynamics through Newton’s laws and energy. SUVAT equations describe uniformly accelerated motion; work done, kinetic energy, and potential energy explain changes without tracking every force. Momentum is conserved in collisions when no external force acts, which lets us predict final velocities from initial ones.
+    explanation: 'Mechanics links kinematics and dynamics through Newton’s laws and energy. SUVAT equations describe uniformly accelerated motion; work done, kinetic energy, and potential energy explain changes without tracking every force. Momentum is conserved in collisions when no external force acts, which lets us predict final velocities from initial ones.
+
 
       Force diagram:
+
       ```iknow-diagram
+
       kind: fbd
+
       objects: box
+
       forces: push 8N right, weight down, normal up
-      ```
-    worked_example: |-
-      A 0.50 kg ball is thrown upwards at 8 m/s. Find the maximum height reached (g = 10 m/s²).
+
+      ```'
+    worked_example: 'A 0.50 kg ball is thrown upwards at 8 m/s. Find the maximum height reached (g = 10 m/s²).
+
       Step 1: At maximum height, final velocity v = 0.
+
       Step 2: Use v² = u² + 2as with a = −g = −10 m/s².
-      Step 3: 0 = 8² + 2(−10)s → 0 = 64 − 20s → s = 3.2 m.
-    your_turn_question: A car of mass 800 kg accelerates from rest to 20 m/s. Calculate
-      the gain in kinetic energy.
-    verification_question: In the absence of external forces, what quantity is always
-      conserved in a collision?
+
+      Step 3: 0 = 8² + 2(−10)s → 0 = 64 − 20s → s = 3.2 m.'
+    your_turn_question: A car of mass 800 kg accelerates from rest to 20 m/s. Calculate the gain in kinetic energy.
+    verification_question: In the absence of external forces, what quantity is always conserved in a collision?
     hint_ladder:
     - Kinetic energy is ½mv².
     - Initial KE = 0 because the car starts from rest.
     - Final KE = ½ × 800 × 20².
     - ΔKE = 160 000 J = 160 kJ.
-    source_ref: NZQA AS91171 — Mechanics; iKnow generated content pending official
-      verification
+    source_ref: NZQA AS91171 — Mechanics; iKnow generated content pending official verification
     standard_code: '91171'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

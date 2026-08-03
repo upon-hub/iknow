@@ -1,51 +1,50 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-      the acceleration.
+    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
     sample_answers:
       strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
       weak: Acceleration is 2 because 10 divided by 5 is 2.
   standard_practice:
     question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the
-        force.
+      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
       weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using
-      Newton's laws.
+    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving
-        forward at constant velocity because of inertia (Newton's first law). The
-        seatbelt exerts a backward force to accelerate the passenger with the car.
+      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
       weak: The passenger keeps moving forward because of momentum.
 concepts:
   mechanics:
-    explanation: |-
-      Advanced mechanics combines vectors, calculus, and energy methods to analyse complex motion. Projectile motion separates into independent horizontal and vertical components; circular motion requires a centripetal force directed toward the centre. Equilibrium, moments, and torque extend static analysis to rigid bodies, and energy methods often provide the most elegant path to a solution.
+    explanation: 'Advanced mechanics combines vectors, calculus, and energy methods to analyse complex motion. Projectile motion separates into independent horizontal and vertical components; circular motion requires a centripetal force directed toward the centre. Equilibrium, moments, and torque extend static analysis to rigid bodies, and energy methods often provide the most elegant path to a solution.
+
 
       Force diagram:
+
       ```iknow-diagram
+
       kind: fbd
+
       objects: box
+
       forces: push 8N right, weight down, normal up
-      ```
-    worked_example: |-
-      A projectile is launched at 25 m/s, 30° above horizontal. Find the initial horizontal and vertical components.
+
+      ```'
+    worked_example: 'A projectile is launched at 25 m/s, 30° above horizontal. Find the initial horizontal and vertical components.
+
       Step 1: Horizontal component: v_x = v cos θ = 25 cos 30° ≈ 21.7 m/s.
+
       Step 2: Vertical component: v_y = v sin θ = 25 sin 30° = 12.5 m/s.
-      Step 3: These components stay separate: horizontal velocity is constant (ignoring air resistance), vertical velocity changes due to gravity.
-    your_turn_question: A ball is thrown at 20 m/s at 40° to the horizontal. Find
-      its initial horizontal and vertical velocity components.
-    verification_question: Why is the horizontal component of projectile velocity
-      approximately constant?
+
+      Step 3: These components stay separate: horizontal velocity is constant (ignoring air resistance), vertical velocity changes due to gravity.'
+    your_turn_question: A ball is thrown at 20 m/s at 40° to the horizontal. Find its initial horizontal and vertical velocity components.
+    verification_question: Why is the horizontal component of projectile velocity approximately constant?
     hint_ladder:
     - Resolve the launch velocity into perpendicular components using trigonometry.
     - 'Horizontal: v_x = v cos θ.'
     - 'Vertical: v_y = v sin θ.'
     - v_x ≈ 15.3 m/s, v_y ≈ 12.9 m/s.
-    source_ref: IB HL Physics guide; framework reference IB-HL-2.1; iKnow generated
-      content pending official verification
+    source_ref: IB HL Physics guide; framework reference IB-HL-2.1; iKnow generated content pending official verification
     standard_code: IB-HL-2.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

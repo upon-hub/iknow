@@ -10,40 +10,41 @@ phases:
       strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
       weak: Gradient is 7 because 4 plus 3 is 7.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball
-      reaches its maximum height and explain why it is a maximum.
+    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so
-        5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative,
-        confirming a maximum.
+      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
       weak: t = 2.5 seconds because that is when it stops going up.
 concepts:
   calculus:
-    explanation: |-
-      Calculus is the mathematics of change. Differentiation tells us the gradient, or steepness, of a curve at any point. For a power term xⁿ, the derivative is n·xⁿ⁻¹. Integration goes the other way: it builds the original function back from its gradient, and can find areas under curves.
+    explanation: 'Calculus is the mathematics of change. Differentiation tells us the gradient, or steepness, of a curve at any point. For a power term xⁿ, the derivative is n·xⁿ⁻¹. Integration goes the other way: it builds the original function back from its gradient, and can find areas under curves.
+
 
       Sketch the curve and mark the gradient at a point:
+
       ```iknow-chart
+
       kind: line
+
       x: 0 1 2 3
+
       y: 0 1 4 9
-      ```
-    worked_example: |-
-      Differentiate f(x) = 4x³.
+
+      ```'
+    worked_example: 'Differentiate f(x) = 4x³.
+
       Step 1: Identify n = 3 and coefficient 4.
+
       Step 2: Apply the power rule: f′(x) = 3·4·x³⁻¹ = 12x².
-      Step 3: Interpret: when x = 2, the gradient is 12·2² = 48.
+
+      Step 3: Interpret: when x = 2, the gradient is 12·2² = 48.'
     your_turn_question: Find the derivative of f(x) = 5x² and evaluate it at x = 3.
-    verification_question: What does the derivative f′(x) represent on the graph of
-      y = f(x)?
+    verification_question: What does the derivative f′(x) represent on the graph of y = f(x)?
     hint_ladder:
-    - Sketch y = 5x²; the gradient is positive and increases as x moves away from
-      0.
+    - Sketch y = 5x²; the gradient is positive and increases as x moves away from 0.
     - 'Use the power rule: bring the exponent down and reduce it by 1.'
     - f′(x) = 10x.
     - At x = 3 the gradient is 30.
-    source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-7.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-7.1; iKnow generated content pending official verification
     standard_code: 0580-7.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

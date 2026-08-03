@@ -1,54 +1,50 @@
 phases:
   anchor:
-    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
-      resistance.
+    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its resistance.
     sample_answers:
       strong: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is 3 ohms.
       weak: It is 3 because you divide 6 by 2.
   standard_practice:
-    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
-      the current in the circuit.
+    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit.
     sample_answers:
-      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12
-        V / 8 Ω = 1.5 A.
-      weak: Add the resistances to get 8, then the current is 12 divided by 8 which
-        is 1.5.
+      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12 V / 8 Ω = 1.5 A.
+      weak: Add the resistances to get 8, then the current is 12 divided by 8 which is 1.5.
   transfer_challenge:
-    question: Explain why the total resistance of resistors in parallel is less than
-      the smallest individual resistance.
+    question: Explain why the total resistance of resistors in parallel is less than the smallest individual resistance.
     sample_answers:
-      strong: In parallel, each resistor provides a separate current path, so the
-        total current from the battery is greater than the current through any single
-        resistor. Since R = V / I and the voltage is the same across each branch,
-        a larger total current means a smaller effective total resistance.
+      strong: In parallel, each resistor provides a separate current path, so the total current from the battery is greater than the current through any single resistor. Since R = V / I and the voltage is the same across each branch, a larger total current means a smaller effective total resistance.
       weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: |-
-      Electric circuits obey conservation of charge and energy. Series resistances add directly; parallel resistances combine reciprocally. Power in a circuit is P = IV = I²R = V²/R, depending on which quantities you know. Kirchhoff’s laws formalise the conservation ideas: the sum of currents at a junction is zero, and the sum of voltage changes around a loop is zero.
+    explanation: 'Electric circuits obey conservation of charge and energy. Series resistances add directly; parallel resistances combine reciprocally. Power in a circuit is P = IV = I²R = V²/R, depending on which quantities you know. Kirchhoff’s laws formalise the conservation ideas: the sum of currents at a junction is zero, and the sum of voltage changes around a loop is zero.
+
 
       Reference circuit diagram:
+
       ```iknow-diagram
+
       kind: circuit
+
       nodes: battery 12V, resistor R
+
       edges: battery → resistor
-      ```
-    worked_example: |-
-      Two resistors, 6 Ω and 12 Ω, are connected in parallel across a 12 V battery. Find the total current drawn.
+
+      ```'
+    worked_example: 'Two resistors, 6 Ω and 12 Ω, are connected in parallel across a 12 V battery. Find the total current drawn.
+
       Step 1: 1/R_total = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4, so R_total = 4 Ω.
+
       Step 2: I_total = V/R_total = 12/4 = 3 A.
-      Step 3: Check: branch currents are 12/6 = 2 A and 12/12 = 1 A, which add to 3 A. ✓
-    your_turn_question: A 24 V battery is connected to two 8 Ω resistors in series.
-      Calculate the current and the power dissipated.
-    verification_question: In a parallel circuit, is the total resistance larger or
-      smaller than the smallest branch resistance?
+
+      Step 3: Check: branch currents are 12/6 = 2 A and 12/12 = 1 A, which add to 3 A. ✓'
+    your_turn_question: A 24 V battery is connected to two 8 Ω resistors in series. Calculate the current and the power dissipated.
+    verification_question: In a parallel circuit, is the total resistance larger or smaller than the smallest branch resistance?
     hint_ladder:
     - 'For series resistors, add the resistances: R_total = R1 + R2.'
     - Use Ohm’s law to find the current through the series combination.
     - Calculate power using P = IV or P = I²R.
     - R_total = 16 Ω, I = 1.5 A, P = 36 W.
-    source_ref: IB SL Physics guide; framework reference IB-SL-5.1; iKnow generated
-      content pending official verification
+    source_ref: IB SL Physics guide; framework reference IB-SL-5.1; iKnow generated content pending official verification
     standard_code: IB-SL-5.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

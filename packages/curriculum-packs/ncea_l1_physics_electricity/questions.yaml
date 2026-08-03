@@ -1,55 +1,52 @@
 phases:
   anchor:
-    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
-      resistance.
+    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its resistance.
     sample_answers:
       strong: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is 3 ohms.
       weak: It is 3 because you divide 6 by 2.
   standard_practice:
-    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
-      the current in the circuit.
+    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit.
     sample_answers:
-      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12
-        V / 8 Ω = 1.5 A.
-      weak: Add the resistances to get 8, then the current is 12 divided by 8 which
-        is 1.5.
+      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12 V / 8 Ω = 1.5 A.
+      weak: Add the resistances to get 8, then the current is 12 divided by 8 which is 1.5.
   transfer_challenge:
-    question: Explain why the total resistance of resistors in parallel is less than
-      the smallest individual resistance.
+    question: Explain why the total resistance of resistors in parallel is less than the smallest individual resistance.
     sample_answers:
-      strong: In parallel, each resistor provides a separate current path, so the
-        total current from the battery is greater than the current through any single
-        resistor. Since R = V / I and the voltage is the same across each branch,
-        a larger total current means a smaller effective total resistance.
+      strong: In parallel, each resistor provides a separate current path, so the total current from the battery is greater than the current through any single resistor. Since R = V / I and the voltage is the same across each branch, a larger total current means a smaller effective total resistance.
       weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: |-
-      Electricity in circuits is described by voltage, current, and resistance. Voltage is the push that drives charge around the circuit; current is the rate of flow of charge; resistance opposes that flow. Ohm’s law links them: V = IR. In a series circuit the current is the same everywhere; in a parallel circuit the voltage across each branch is the same.
+    explanation: 'Electricity in circuits is described by voltage, current, and resistance. Voltage is the push that drives charge around the circuit; current is the rate of flow of charge; resistance opposes that flow. Ohm’s law links them: V = IR. In a series circuit the current is the same everywhere; in a parallel circuit the voltage across each branch is the same.
+
 
       Reference circuit diagram:
+
       ```iknow-diagram
+
       kind: circuit
+
       nodes: battery 12V, resistor R
+
       edges: battery → resistor
-      ```
-    worked_example: |-
-      A 12 V battery is connected to a 4 Ω resistor. Find the current.
+
+      ```'
+    worked_example: 'A 12 V battery is connected to a 4 Ω resistor. Find the current.
+
       Step 1: Write Ohm’s law: V = IR.
+
       Step 2: Rearrange: I = V/R.
+
       Step 3: Substitute: I = 12/4 = 3 A.
-      Step 4: The current is 3 coulombs per second through the resistor.
-    your_turn_question: A 9 V battery drives a current of 0.5 A through a resistor.
-      Calculate the resistance.
-    verification_question: In Ohm’s law V = IR, which quantity represents the “push”
-      on the charges?
+
+      Step 4: The current is 3 coulombs per second through the resistor.'
+    your_turn_question: A 9 V battery drives a current of 0.5 A through a resistor. Calculate the resistance.
+    verification_question: In Ohm’s law V = IR, which quantity represents the “push” on the charges?
     hint_ladder:
     - Draw a simple circuit with a battery and one resistor.
     - 'Write Ohm’s law: V = IR.'
     - Rearrange to R = V/I.
     - 'Substitute V = 9 V and I = 0.5 A: R = 18 Ω.'
-    source_ref: NZQA AS90939 — Electricity and Magnetism; iKnow generated content
-      pending official verification
+    source_ref: NZQA AS90939 — Electricity and Magnetism; iKnow generated content pending official verification
     standard_code: '90939'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

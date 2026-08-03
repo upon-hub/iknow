@@ -7,43 +7,46 @@ phases:
   standard_practice:
     question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
     sample_answers:
-      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 =
-        0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
+      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
       weak: It expands to x² + x - 6 and the answers are -3 and 2.
   transfer_challenge:
-    question: A rectangle has perimeter 28 cm and length 4 cm more than its width.
-      Set up and solve equations to find the dimensions.
+    question: A rectangle has perimeter 28 cm and length 4 cm more than its width. Set up and solve equations to find the dimensions.
     sample_answers:
-      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so
-        4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
+      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so 4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
       weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
 concepts:
   algebra:
-    explanation: |-
-      Algebra generalises arithmetic by letting symbols represent variables and constants. Solving linear equations means reversing the operations that built the expression, keeping the equation balanced at every step. Brackets, fractions, and variables on both sides are handled by expanding, simplifying, and collecting like terms before isolating the unknown.
+    explanation: 'Algebra generalises arithmetic by letting symbols represent variables and constants. Solving linear equations means reversing the operations that built the expression, keeping the equation balanced at every step. Brackets, fractions, and variables on both sides are handled by expanding, simplifying, and collecting like terms before isolating the unknown.
+
 
       On a number-line, isolate the variable by reversing each operation in turn:
+
       ```iknow-chart
+
       kind: number-line
+
       range: -5 10
+
       mark: 4 label x
-      ```
-    worked_example: |-
-      Solve (2x + 3)/4 = 5.
+
+      ```'
+    worked_example: 'Solve (2x + 3)/4 = 5.
+
       Step 1: Multiply both sides by 4: 2x + 3 = 20.
+
       Step 2: Subtract 3 from both sides: 2x = 17.
+
       Step 3: Divide by 2: x = 8.5.
-      Step 4: Check: (2·8.5 + 3)/4 = (17 + 3)/4 = 20/4 = 5. ✓
+
+      Step 4: Check: (2·8.5 + 3)/4 = (17 + 3)/4 = 20/4 = 5. ✓'
     your_turn_question: Solve (3x − 5)/2 = 7. Show your steps and check.
-    verification_question: What is the first operation you undo when solving (3x −
-      5)/2 = 7?
+    verification_question: What is the first operation you undo when solving (3x − 5)/2 = 7?
     hint_ladder:
     - 'Identify the outermost operation on the left side: division by 2.'
     - Multiply both sides by 2 to remove the fraction.
     - Undo the subtraction, then undo the multiplication to isolate x.
     - 'Answer: x = 19/3 ≈ 6.33. Substitute back to verify.'
-    source_ref: Cambridge AS Mathematics; syllabus section 9709-1.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge AS Mathematics; syllabus section 9709-1.1; iKnow generated content pending official verification
     standard_code: 9709-1.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

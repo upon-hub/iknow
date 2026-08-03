@@ -7,36 +7,40 @@ phases:
   standard_practice:
     question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
     sample_answers:
-      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 =
-        0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
+      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
       weak: It expands to x² + x - 6 and the answers are -3 and 2.
   transfer_challenge:
-    question: A rectangle has perimeter 28 cm and length 4 cm more than its width.
-      Set up and solve equations to find the dimensions.
+    question: A rectangle has perimeter 28 cm and length 4 cm more than its width. Set up and solve equations to find the dimensions.
     sample_answers:
-      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so
-        4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
+      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so 4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
       weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
 concepts:
   algebra:
-    explanation: |-
-      Algebra provides the language for modelling relationships. At advanced levels you manipulate polynomials, rational expressions, and equations with parameters, using exact form and rigorous justification. The key discipline is to identify the structure of the equation, choose an efficient transformation, and verify that solutions lie in the permitted domain.
+    explanation: 'Algebra provides the language for modelling relationships. At advanced levels you manipulate polynomials, rational expressions, and equations with parameters, using exact form and rigorous justification. The key discipline is to identify the structure of the equation, choose an efficient transformation, and verify that solutions lie in the permitted domain.
 
-      On a number-line, isolate the variable by reversing each operation in turn:
+
+      Number-line sketch:
+
       ```iknow-chart
+
       kind: number-line
-      range: -5 10
-      mark: 4 label x
-      ```
-    worked_example: |-
-      Solve x² − 5x + 6 = 0 exactly and interpret the roots.
+
+      range: -5 5
+
+      mark: 2 label root
+
+      ```'
+    worked_example: 'Solve x² − 5x + 6 = 0 exactly and interpret the roots.
+
       Step 1: Factorise: (x − 2)(x − 3) = 0.
+
       Step 2: Apply the null factor law: x − 2 = 0 or x − 3 = 0.
+
       Step 3: x = 2 or x = 3.
-      Step 4: Check both: 2² − 5(2) + 6 = 0 and 3² − 5(3) + 6 = 0. ✓
+
+      Step 4: Check both: 2² − 5(2) + 6 = 0 and 3² − 5(3) + 6 = 0. ✓'
     your_turn_question: Solve x² + 7x + 10 = 0 by factorising, then verify each root.
-    verification_question: Which algebraic property lets us conclude that if a product
-      equals zero, one factor must be zero?
+    verification_question: Which algebraic property lets us conclude that if a product equals zero, one factor must be zero?
     hint_ladder:
     - Look for two numbers that multiply to 10 and add to 7.
     - Rewrite the quadratic as a product of two binomials.

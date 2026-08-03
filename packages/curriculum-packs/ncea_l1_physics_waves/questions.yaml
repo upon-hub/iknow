@@ -1,174 +1,182 @@
 phases:
   anchor:
-    question: A harbour swell has frequency 4.0 Hz and wavelength 2.5 m. Calculate
-      the wave speed, then state what the unit tells you about the answer.
+    question: A harbour swell has frequency 4.0 Hz and wavelength 2.5 m. Calculate the wave speed, then state what the unit tells you about the answer.
     sample_answers:
-      strong: v = fλ = 4.0 × 2.5 = 10 m/s. The unit m/s means the wave travels 10
-        metres each second.
+      strong: v = fλ = 4.0 × 2.5 = 10 m/s. The unit m/s means the wave travels 10 metres each second.
       weak: It is 10 because 4 times 2.5 equals 10.
   standard_practice:
-    question: A water wave moves from deep water into a shallow sandbank. Explain
-      what happens to speed, wavelength, and direction, and why the wave bends at
-      the boundary.
+    question: A water wave moves from deep water into a shallow sandbank. Explain what happens to speed, wavelength, and direction, and why the wave bends at the boundary.
     sample_answers:
-      strong: The wave slows down in the shallow water, the frequency stays the same,
-        and the wavelength gets shorter. Because one side of the wave slows first,
-        the wavefront turns toward the normal, which is refraction.
+      strong: The wave slows down in the shallow water, the frequency stays the same, and the wavelength gets shorter. Because one side of the wave slows first, the wavefront turns toward the normal, which is refraction.
       weak: It bends because the water is different and the wave gets slower.
   transfer_challenge:
-    question: A narrow harbour entrance lets ocean waves through during a storm. Explain
-      why the waves spread out more at a narrow gap than at a wide gap, and describe
-      what happens when a crest and a trough overlap just after the entrance.
+    question: A narrow harbour entrance lets ocean waves through during a storm. Explain why the waves spread out more at a narrow gap than at a wide gap, and describe what happens when a crest and a trough overlap just after the entrance.
     sample_answers:
-      strong: Diffraction is greatest when the gap is similar to the wavelength, so
-        a narrow entrance makes the waves spread out more. If a crest meets a trough,
-        they cancel partially or completely by destructive superposition; if two crests
-        overlap, they add by constructive superposition.
+      strong: Diffraction is greatest when the gap is similar to the wavelength, so a narrow entrance makes the waves spread out more. If a crest meets a trough, they cancel partially or completely by destructive superposition; if two crests overlap, they add by constructive superposition.
       weak: The waves spread out more in the narrow gap and they can cancel each other.
 concepts:
   wave_speed:
-    explanation: |-
-      Wave speed is the distance a wave front travels each second. For any wave, speed equals frequency multiplied by wavelength (v = fλ). The unit metres per second (m/s) tells you how many metres one complete wave pattern advances in one second.
+    explanation: 'Wave speed is the distance a wave front travels each second. For any wave, speed equals frequency multiplied by wavelength (v = fλ). The unit metres per second (m/s) tells you how many metres one complete wave pattern advances in one second.
+
 
       Visualise with a wave diagram:
+
       ```iknow-diagram
+
       kind: wave
+
       labels: crest, trough, wavelength λ
-      ```
-    worked_example: |-
-      A harbour swell has frequency 4.0 Hz and wavelength 2.5 m. Find the wave speed.
+
+      ```'
+    worked_example: 'A harbour swell has frequency 4.0 Hz and wavelength 2.5 m. Find the wave speed.
+
       Step 1: Write v = fλ.
+
       Step 2: Substitute: v = 4.0 × 2.5 = 10.
+
       Step 3: State the unit: 10 m/s.
-      Step 4: Interpret: the wave advances 10 metres every second.
-    your_turn_question: A wave has frequency 6.0 Hz and wavelength 4.0 m. Calculate
-      its speed and explain what the unit means.
-    verification_question: Does the answer v = 24 m/s have the correct unit for wave
-      speed?
+
+      Step 4: Interpret: the wave advances 10 metres every second.'
+    your_turn_question: A wave has frequency 6.0 Hz and wavelength 4.0 m. Calculate its speed and explain what the unit means.
+    verification_question: Does the answer v = 24 m/s have the correct unit for wave speed?
     hint_ladder:
     - What formula links wave speed, frequency, and wavelength?
     - Multiply the two given numbers and keep the unit as m/s.
     - 'Say what the unit means: metres travelled each second.'
     - 'Answer: v = 24 m/s.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment
-      schedule, section 1
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 1
     standard_code: AS90935-1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   refraction:
-    explanation: |-
-      Refraction is the bending of a wave when it moves from one medium into another and changes speed. Because frequency is fixed by the source, a change in speed produces a change in wavelength. If the wave slows down, it bends toward the normal; if it speeds up, it bends away.
+    explanation: 'Refraction is the bending of a wave when it moves from one medium into another and changes speed. Because frequency is fixed by the source, a change in speed produces a change in wavelength. If the wave slows down, it bends toward the normal; if it speeds up, it bends away.
+
 
       Visualise with a wave diagram:
+
       ```iknow-diagram
+
       kind: wave
+
       labels: crest, trough, wavelength λ
-      ```
-    worked_example: |-
-      A water wave moves from deep water into a shallow sandbank. Explain what happens to speed, wavelength, and direction.
+
+      ```'
+    worked_example: 'A water wave moves from deep water into a shallow sandbank. Explain what happens to speed, wavelength, and direction.
+
       Step 1: The wave slows down in shallow water.
+
       Step 2: Frequency stays the same, so wavelength becomes shorter (v = fλ).
+
       Step 3: One side of the wavefront slows first, turning the wave toward the normal.
-      Step 4: This bending is refraction.
-    your_turn_question: A light ray travels from air into glass. Explain why it bends
-      toward the normal and what happens to its speed and wavelength.
-    verification_question: If a wave speeds up entering a new medium, does it bend
-      toward or away from the normal?
+
+      Step 4: This bending is refraction.'
+    your_turn_question: A light ray travels from air into glass. Explain why it bends toward the normal and what happens to its speed and wavelength.
+    verification_question: If a wave speeds up entering a new medium, does it bend toward or away from the normal?
     hint_ladder:
     - 'Start with: does the wave speed up or slow down?'
     - Remember frequency stays constant.
     - Use v = fλ to decide what happens to wavelength.
     - Bending toward the normal means slowing down.
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment
-      schedule, section 2
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 2
     standard_code: AS90935-2
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   reflection:
-    explanation: |-
-      Reflection is the bouncing back of a wave when it hits a boundary that it cannot pass through. The angle of incidence equals the angle of reflection, with both angles measured from the normal (the line at 90° to the surface). A ray diagram makes this rule clear.
+    explanation: 'Reflection is the bouncing back of a wave when it hits a boundary that it cannot pass through. The angle of incidence equals the angle of reflection, with both angles measured from the normal (the line at 90° to the surface). A ray diagram makes this rule clear.
+
 
       Ray diagram:
+
       ```iknow-diagram
+
       kind: ray
+
       labels: incident ray, reflected ray, normal, angle i, angle r
-      ```
-    worked_example: |-
-      A ray of light hits a mirror at 30° to the normal. Find the angle of reflection.
+
+      ```'
+    worked_example: 'A ray of light hits a mirror at 30° to the normal. Find the angle of reflection.
+
       Step 1: Angle of incidence i = 30°.
+
       Step 2: Law of reflection: angle of reflection r = angle of incidence i.
+
       Step 3: Therefore r = 30° on the opposite side of the normal.
-      Step 4: Draw the reflected ray at 30° to the normal.
-    your_turn_question: A light ray strikes a plane mirror at 40° to the normal. What
-      is the angle of reflection, and how is it measured?
-    verification_question: Are the angles of incidence and reflection measured from
-      the mirror surface or from the normal?
+
+      Step 4: Draw the reflected ray at 30° to the normal.'
+    your_turn_question: A light ray strikes a plane mirror at 40° to the normal. What is the angle of reflection, and how is it measured?
+    verification_question: Are the angles of incidence and reflection measured from the mirror surface or from the normal?
     hint_ladder:
     - Draw the normal line at 90° to the mirror surface.
     - Mark the angle of incidence.
     - The angle of reflection equals the angle of incidence.
     - 'Answer: 40°, measured from the normal.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment
-      schedule, section 3
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 3
     standard_code: AS90935-3
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   diffraction:
-    explanation: |-
-      Diffraction is the spreading of waves as they pass through a gap or around an edge. It is strongest when the gap width is about the same size as the wavelength. A wide gap lets most of the wave travel straight through; a narrow gap of similar size to λ makes the wavefronts curve and spread out.
+    explanation: 'Diffraction is the spreading of waves as they pass through a gap or around an edge. It is strongest when the gap width is about the same size as the wavelength. A wide gap lets most of the wave travel straight through; a narrow gap of similar size to λ makes the wavefronts curve and spread out.
+
 
       Visualise with a diffraction diagram:
+
       ```iknow-diagram
+
       kind: wave
+
       labels: barrier with narrow gap, curved wavefronts beyond
-      ```
-    worked_example: |-
-      Water waves of wavelength 2 cm pass through a 2 cm gap. Describe what happens.
+
+      ```'
+    worked_example: 'Water waves of wavelength 2 cm pass through a 2 cm gap. Describe what happens.
+
       Step 1: The gap size (2 cm) is about equal to the wavelength, so diffraction is strong.
+
       Step 2: Beyond the gap the wavefronts spread out into curved arcs.
+
       Step 3: A wider 20 cm gap would let straight wavefronts through with little spreading.
-      Step 4: Strong diffraction needs gap ≈ λ.
-    your_turn_question: Explain why a narrow harbour entrance makes ocean waves spread
-      out more than a wide entrance. State what the gap size must be compared with
-      for diffraction to be noticeable.
-    verification_question: If the wavelength is much smaller than the gap, is diffraction
-      strong or weak?
+
+      Step 4: Strong diffraction needs gap ≈ λ.'
+    your_turn_question: Explain why a narrow harbour entrance makes ocean waves spread out more than a wide entrance. State what the gap size must be compared with for diffraction to be noticeable.
+    verification_question: If the wavelength is much smaller than the gap, is diffraction strong or weak?
     hint_ladder:
     - Compare the gap width to the wavelength.
     - Identify the spreading effect as diffraction.
     - Strong diffraction happens when gap ≈ wavelength.
     - 'Answer: the narrow entrance has gap ≈ wavelength, so diffraction is strong.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment
-      schedule, section 4
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 4
     standard_code: AS90935-4
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   superposition:
-    explanation: |-
-      Superposition occurs when two or more waves meet at the same point in space: their displacements add algebraically. Crest meeting crest gives a larger crest (constructive); crest meeting trough cancels the displacement (destructive). After passing through each other, the waves continue unchanged.
+    explanation: 'Superposition occurs when two or more waves meet at the same point in space: their displacements add algebraically. Crest meeting crest gives a larger crest (constructive); crest meeting trough cancels the displacement (destructive). After passing through each other, the waves continue unchanged.
+
 
       Visualise with a superposition diagram:
+
       ```iknow-diagram
+
       kind: wave
+
       labels: pulse A, pulse B, meeting point, combined pulse
-      ```
-    worked_example: |-
-      Two water waves of equal amplitude meet at a point. Describe the superposition.
+
+      ```'
+    worked_example: 'Two water waves of equal amplitude meet at a point. Describe the superposition.
+
       Step 1: If two crests arrive together, the water rises to twice the individual amplitude.
+
       Step 2: If a crest meets a trough, the displacement is zero at that instant.
+
       Step 3: These are called constructive and destructive superposition.
-      Step 4: After meeting, each wave continues as if nothing happened.
-    your_turn_question: Describe what happens when a crest from one wave overlaps
-      with a trough from another wave of the same amplitude.
-    verification_question: What is the name for the cancellation that occurs when
-      a crest meets a trough?
+
+      Step 4: After meeting, each wave continues as if nothing happened.'
+    your_turn_question: Describe what happens when a crest from one wave overlaps with a trough from another wave of the same amplitude.
+    verification_question: What is the name for the cancellation that occurs when a crest meets a trough?
     hint_ladder:
     - Think about the displacement at the meeting point.
     - Crest is positive displacement; trough is negative displacement.
     - Crest + trough = zero displacement — destructive superposition.
     - After passing, each wave continues unchanged.
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment
-      schedule, section 5
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 5
     standard_code: AS90935-5
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'

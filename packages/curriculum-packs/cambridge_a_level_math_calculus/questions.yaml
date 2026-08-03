@@ -10,39 +10,41 @@ phases:
       strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
       weak: Gradient is 7 because 4 plus 3 is 7.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball
-      reaches its maximum height and explain why it is a maximum.
+    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so
-        5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative,
-        confirming a maximum.
+      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
       weak: t = 2.5 seconds because that is when it stops going up.
 concepts:
   calculus:
-    explanation: |-
-      Advanced calculus extends differentiation and integration to composite, product, quotient, and parametric functions, and applies them to optimisation, related rates, and volumes of revolution. A rigorous solution states assumptions, uses the correct technique for the structure of the function, and interprets results in context.
+    explanation: 'Advanced calculus extends differentiation and integration to composite, product, quotient, and parametric functions, and applies them to optimisation, related rates, and volumes of revolution. A rigorous solution states assumptions, uses the correct technique for the structure of the function, and interprets results in context.
+
 
       Sketch the curve and mark the gradient at a point:
+
       ```iknow-chart
+
       kind: line
+
       x: 0 1 2 3
+
       y: 0 1 4 9
-      ```
-    worked_example: |-
-      Differentiate y = (3x² + 1)⁴ using the chain rule.
+
+      ```'
+    worked_example: 'Differentiate y = (3x² + 1)⁴ using the chain rule.
+
       Step 1: Let u = 3x² + 1, so y = u⁴.
+
       Step 2: du/dx = 6x and dy/du = 4u³.
-      Step 3: dy/dx = dy/du · du/dx = 4u³ · 6x = 24x(3x² + 1)³.
+
+      Step 3: dy/dx = dy/du · du/dx = 4u³ · 6x = 24x(3x² + 1)³.'
     your_turn_question: Use the chain rule to differentiate y = (2x + 5)³.
-    verification_question: When using the chain rule, what two derivatives do you
-      multiply together?
+    verification_question: When using the chain rule, what two derivatives do you multiply together?
     hint_ladder:
     - Identify the inner function u = 2x + 5 and the outer function y = u³.
     - Differentiate the outer function with respect to u.
     - Differentiate the inner function with respect to x.
     - 'Multiply the results: dy/dx = 3u² · 2 = 6(2x + 5)².'
-    source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A8.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A8.1; iKnow generated content pending official verification
     standard_code: 9709-A8.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:04:33.171947+00:00'

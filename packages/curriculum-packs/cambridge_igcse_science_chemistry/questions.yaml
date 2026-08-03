@@ -1,48 +1,39 @@
 phases:
   anchor:
-    question: State the number of protons, neutrons, and electrons in an atom of carbon-14
-      (atomic number 6).
+    question: State the number of protons, neutrons, and electrons in an atom of carbon-14 (atomic number 6).
     sample_answers:
-      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons
-        = 14 - 6 = 8.
+      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons = 14 - 6 = 8.
       weak: Carbon has 6 protons and 6 electrons.
   standard_practice:
-    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂
-      + H₂O.'
+    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ + H₂O.'
     sample_answers:
       strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
       weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
   transfer_challenge:
-    question: A student says all atoms of an element have the same mass. Explain why
-      this is not always true.
+    question: A student says all atoms of an element have the same mass. Explain why this is not always true.
     sample_answers:
-      strong: Atoms of the same element have the same number of protons, but they
-        can have different numbers of neutrons. These are isotopes, so they have different
-        masses but the same chemical properties.
+      strong: Atoms of the same element have the same number of protons, but they can have different numbers of neutrons. These are isotopes, so they have different masses but the same chemical properties.
       weak: Isotopes have different numbers of neutrons.
 concepts:
   chemistry:
-    explanation: Chemistry studies matter, its composition, and the changes it undergoes.
-      Atoms are made of protons, neutrons, and electrons; elements contain only one
-      type of atom, while compounds contain atoms of different elements chemically
-      bonded. Chemical equations must be balanced to show atoms are conserved in a
-      reaction.
-    worked_example: |-
-      Balance the equation H₂ + O₂ → H₂O.
+    explanation: Chemistry studies matter, its composition, and the changes it undergoes. Atoms are made of protons, neutrons, and electrons; elements contain only one type of atom, while compounds contain atoms of different elements chemically bonded. Chemical equations must be balanced to show atoms are conserved in a reaction.
+    worked_example: 'Balance the equation H₂ + O₂ → H₂O.
+
       Step 1: Count atoms on each side: left has 2 H and 2 O; right has 2 H and 1 O.
+
       Step 2: Place a 2 in front of H₂O: H₂ + O₂ → 2H₂O.
+
       Step 3: Now right has 4 H, so place 2 in front of H₂: 2H₂ + O₂ → 2H₂O.
-      Step 4: Check: 4 H and 2 O on each side. ✓
+
+      Step 4: Check: 4 H and 2 O on each side. ✓'
     your_turn_question: Balance the equation Mg + O₂ → MgO.
-    verification_question: In a balanced chemical equation, what is conserved on both
-      sides?
+    verification_question: In a balanced chemical equation, what is conserved on both sides?
     hint_ladder:
     - Count atoms of each element on both sides.
     - Add coefficients to balance the oxygen first.
     - Then adjust magnesium to match.
     - 'Answer: 2Mg + O₂ → 2MgO.'
-    source_ref: Cambridge IGCSE Science; syllabus section 0620-1.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge IGCSE Science; syllabus section 0620-1.1; iKnow generated content pending official verification
     standard_code: 0620-1.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

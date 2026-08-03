@@ -1,53 +1,48 @@
 phases:
   anchor:
-    question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave
-      speed.
+    question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave speed.
     sample_answers:
       strong: Using v = f λ, v = 4 × 2 = 8 m/s.
       weak: Speed is 8 because 4 times 2 is 8.
   standard_practice:
-    question: A wave travels from deep to shallow water and slows down. Explain what
-      happens to its wavelength and direction.
+    question: A wave travels from deep to shallow water and slows down. Explain what happens to its wavelength and direction.
     sample_answers:
-      strong: Frequency is set by the source and does not change. Since v = f λ, a
-        decrease in speed means a decrease in wavelength. The change in speed at the
-        boundary causes the wave to bend (refract) towards the normal.
+      strong: Frequency is set by the source and does not change. Since v = f λ, a decrease in speed means a decrease in wavelength. The change in speed at the boundary causes the wave to bend (refract) towards the normal.
       weak: The wavelength gets shorter and the wave bends.
   transfer_challenge:
-    question: Explain why waves spread out more when passing through a narrow gap
-      than through a wide gap.
+    question: Explain why waves spread out more when passing through a narrow gap than through a wide gap.
     sample_answers:
-      strong: Diffraction is greatest when the gap width is similar to the wavelength.
-        A narrow gap is comparable to the wavelength, so significant spreading occurs.
-        A wide gap is much larger than the wavelength, so the wave passes through
-        with little spreading.
+      strong: Diffraction is greatest when the gap width is similar to the wavelength. A narrow gap is comparable to the wavelength, so significant spreading occurs. A wide gap is much larger than the wavelength, so the wave passes through with little spreading.
       weak: Waves spread out more through a small gap.
 concepts:
   waves:
-    explanation: |-
-      A wave transfers energy without transferring matter. The wave speed v, frequency f, and wavelength λ are linked by v = fλ. Reflection bounces waves off a boundary; refraction bends them when they change speed; diffraction spreads them through gaps; superposition makes waves add where they meet.
+    explanation: 'A wave transfers energy without transferring matter. The wave speed v, frequency f, and wavelength λ are linked by v = fλ. Reflection bounces waves off a boundary; refraction bends them when they change speed; diffraction spreads them through gaps; superposition makes waves add where they meet.
+
 
       Visualise with a wave diagram:
+
       ```iknow-diagram
+
       kind: wave
+
       labels: crest, trough, wavelength λ
-      ```
-    worked_example: |-
-      A sound wave has frequency 200 Hz and wavelength 1.7 m. Find its speed.
+
+      ```'
+    worked_example: 'A sound wave has frequency 200 Hz and wavelength 1.7 m. Find its speed.
+
       Step 1: Use v = fλ.
+
       Step 2: v = 200 × 1.7 = 340 m/s.
-      Step 3: This is close to the speed of sound in air, so the answer is reasonable.
-    your_turn_question: A water wave has frequency 3 Hz and wavelength 2 m. Calculate
-      its speed and state the unit.
-    verification_question: If frequency doubles while wavelength stays the same, what
-      happens to wave speed?
+
+      Step 3: This is close to the speed of sound in air, so the answer is reasonable.'
+    your_turn_question: A water wave has frequency 3 Hz and wavelength 2 m. Calculate its speed and state the unit.
+    verification_question: If frequency doubles while wavelength stays the same, what happens to wave speed?
     hint_ladder:
     - 'Write the wave equation: v = fλ.'
     - Substitute f = 3 Hz and λ = 2 m.
     - Calculate v = 6 m/s.
     - The unit m/s means the wave front travels 6 metres each second.
-    source_ref: Cambridge IGCSE Physics; syllabus section 0625-3.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge IGCSE Physics; syllabus section 0625-3.1; iKnow generated content pending official verification
     standard_code: 0625-3.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

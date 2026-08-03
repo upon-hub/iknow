@@ -1,48 +1,39 @@
 phases:
   anchor:
-    question: Name the three main types of rock and briefly describe how one type
-      can become another.
+    question: Name the three main types of rock and briefly describe how one type can become another.
     sample_answers:
-      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock
-        can be buried and subjected to heat and pressure to become metamorphic rock.
+      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock can be buried and subjected to heat and pressure to become metamorphic rock.
       weak: 'There are three types: igneous, sedimentary, metamorphic.'
   standard_practice:
     question: Describe how a convergent plate boundary can create mountains or volcanoes.
     sample_answers:
-      strong: At a convergent boundary two plates move towards each other. If both
-        are continental, crust is pushed upwards to form mountains. If one plate is
-        oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
+      strong: At a convergent boundary two plates move towards each other. If both are continental, crust is pushed upwards to form mountains. If one plate is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
       weak: Plates crash together and make mountains or volcanoes.
   transfer_challenge:
     question: Explain why earthquakes are common along the Pacific Ring of Fire.
     sample_answers:
-      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and
-        interact. Subduction, collision, and transform boundaries release stored energy
-        as earthquakes, and subduction also produces magma that forms volcanoes.
+      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and interact. Subduction, collision, and transform boundaries release stored energy as earthquakes, and subduction also produces magma that forms volcanoes.
       weak: There are lots of plate boundaries there.
 concepts:
   earth_science:
-    explanation: Earth systems interact over timescales from seconds to millions of
-      years. The atmosphere is layered by temperature and composition; weather and
-      climate arise from energy transfer by radiation, conduction, and convection.
-      Ocean currents and wind patterns redistribute heat globally, while the greenhouse
-      effect keeps Earth warm enough for life.
-    worked_example: |-
-      Explain why coastal areas often have milder climates than inland places at the same latitude.
+    explanation: Earth systems interact over timescales from seconds to millions of years. The atmosphere is layered by temperature and composition; weather and climate arise from energy transfer by radiation, conduction, and convection. Ocean currents and wind patterns redistribute heat globally, while the greenhouse effect keeps Earth warm enough for life.
+    worked_example: 'Explain why coastal areas often have milder climates than inland places at the same latitude.
+
       Step 1: Water has a high specific heat capacity, so it warms and cools slowly.
+
       Step 2: Sea breezes bring cooler air inland during the day.
+
       Step 3: At night, sea releases stored heat, warming coastal air.
-      Step 4: Inland surfaces heat and cool quickly, giving larger day-night temperature ranges.
-    your_turn_question: Why does increasing carbon dioxide in the atmosphere tend
-      to raise global average temperature?
+
+      Step 4: Inland surfaces heat and cool quickly, giving larger day-night temperature ranges.'
+    your_turn_question: Why does increasing carbon dioxide in the atmosphere tend to raise global average temperature?
     verification_question: Which property of water makes oceans slow to warm and cool?
     hint_ladder:
     - CO₂ is a greenhouse gas that absorbs outgoing infrared radiation.
     - More CO₂ means more heat is trapped in the lower atmosphere.
     - This shifts the energy balance toward warming.
     - Water’s high specific heat capacity moderates coastal temperatures.
-    source_ref: IB SL Science guide; framework reference IB-SL-E.1; iKnow generated
-      content pending official verification
+    source_ref: IB SL Science guide; framework reference IB-SL-E.1; iKnow generated content pending official verification
     standard_code: IB-SL-E.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

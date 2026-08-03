@@ -2,47 +2,36 @@ phases:
   anchor:
     question: List three characteristics shared by all living organisms.
     sample_answers:
-      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete
-        waste, move, and obtain nutrition. Any three of these are correct.
+      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete waste, move, and obtain nutrition. Any three of these are correct.
       weak: They are alive because they breathe and eat.
   standard_practice:
-    question: Describe the role of the cell membrane and the nucleus in an animal
-      cell.
+    question: Describe the role of the cell membrane and the nucleus in an animal cell.
     sample_answers:
-      strong: The cell membrane controls what enters and leaves the cell. The nucleus
-        contains genetic material and controls the cell's activities.
+      strong: The cell membrane controls what enters and leaves the cell. The nucleus contains genetic material and controls the cell's activities.
       weak: The nucleus is the brain and the membrane is the skin of the cell.
   transfer_challenge:
-    question: A plant cell and an animal cell both contain mitochondria and a nucleus.
-      Explain why a plant cell can make its own food but an animal cell cannot.
+    question: A plant cell and an animal cell both contain mitochondria and a nucleus. Explain why a plant cell can make its own food but an animal cell cannot.
     sample_answers:
-      strong: Plant cells contain chloroplasts with chlorophyll, which trap light
-        energy for photosynthesis. Animal cells lack chloroplasts, so they cannot
-        photosynthesise and must obtain food from other organisms.
+      strong: Plant cells contain chloroplasts with chlorophyll, which trap light energy for photosynthesis. Animal cells lack chloroplasts, so they cannot photosynthesise and must obtain food from other organisms.
       weak: Plants have chloroplasts and animals don't.
 concepts:
   biology:
-    explanation: Advanced biology integrates molecular biology, genetics, ecology,
-      and evolution. DNA replication, transcription, and translation follow precise
-      base-pairing rules; mutations and natural selection drive evolution. Ecosystems
-      are modelled through energy flow, nutrient cycles, and population dynamics,
-      and conclusions are supported by quantitative evidence and uncertainty analysis.
-    worked_example: |-
-      A DNA strand reads 3′-TAC GGC AAT-5′. Write the mRNA codons produced during transcription.
+    explanation: Advanced biology integrates molecular biology, genetics, ecology, and evolution. DNA replication, transcription, and translation follow precise base-pairing rules; mutations and natural selection drive evolution. Ecosystems are modelled through energy flow, nutrient cycles, and population dynamics, and conclusions are supported by quantitative evidence and uncertainty analysis.
+    worked_example: 'A DNA strand reads 3′-TAC GGC AAT-5′. Write the mRNA codons produced during transcription.
+
       Step 1: mRNA is built 5′→3′ using the DNA template, pairing A→U, T→A, C→G, G→C.
+
       Step 2: Complementary mRNA: 5′-AUG CCG UUA-3′.
-      Step 3: These codons will be read by ribosomes during translation to assemble amino acids.
-    your_turn_question: If a DNA template strand is 3′-ATG CCG TTA-5′, what is the
-      corresponding mRNA sequence?
-    verification_question: In transcription, which nitrogenous base in RNA pairs with
-      adenine in DNA?
+
+      Step 3: These codons will be read by ribosomes during translation to assemble amino acids.'
+    your_turn_question: If a DNA template strand is 3′-ATG CCG TTA-5′, what is the corresponding mRNA sequence?
+    verification_question: In transcription, which nitrogenous base in RNA pairs with adenine in DNA?
     hint_ladder:
     - 'Identify the template strand direction: mRNA is complementary and antiparallel.'
     - 'Replace each DNA base with its RNA partner: A→U, T→A, C→G, G→C.'
     - Write the mRNA 5′ to 3′.
     - 'Answer: 5′-UAC GGC AAU-3′.'
-    source_ref: Cambridge A-Level Science; syllabus section 9700-A1.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge A-Level Science; syllabus section 9700-A1.1; iKnow generated content pending official verification
     standard_code: 9700-A1.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:04:33.171947+00:00'

@@ -5,35 +5,36 @@ phases:
       strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
       weak: Mean is 8 because 40 divided by 5 is 8.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-      one red and one blue marble in two draws without replacement.
+    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) =
-        (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
+      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
       weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might
-      not be the best measure of their typical performance.
+    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the
-        mean down; the median (72) may better represent typical performance because
-        it is not affected by the outlier.
+      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
       weak: The mean is 69.8 which is lower than most marks.
 concepts:
   statistics:
-    explanation: |-
-      Statistics is the study of data: how to collect it, display it, summarise it, and interpret it fairly. Key summaries are the mean, median, and mode for centre, and the range for spread. Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain).
+    explanation: 'Statistics is the study of data: how to collect it, display it, summarise it, and interpret it fairly. Key summaries are the mean, median, and mode for centre, and the range for spread. Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain).
+
 
       Summarise data in a table:
+
       ```iknow-table
+
       | Value | 5 | 8 | 9 | 12 | 16 |
+
       |-------|---|---|---|---|---|
-      ```
-    worked_example: |-
-      Find the mean and range of 5, 8, 9, 12, 16.
+
+      ```'
+    worked_example: 'Find the mean and range of 5, 8, 9, 12, 16.
+
       Step 1: Sum = 5 + 8 + 9 + 12 + 16 = 50.
+
       Step 2: Mean = 50 ÷ 5 = 10.
-      Step 3: Range = largest − smallest = 16 − 5 = 11.
+
+      Step 3: Range = largest − smallest = 16 − 5 = 11.'
     your_turn_question: Calculate the mean and range of 7, 11, 13, 18, 21.
     verification_question: Does the mean always have to be one of the data values?
     hint_ladder:
@@ -41,8 +42,7 @@ concepts:
     - Divide the total by the number of values to get the mean.
     - Subtract the smallest value from the largest to get the range.
     - Mean = 14; range = 14.
-    source_ref: IB MYP Mathematics guide; framework reference MYP-A.3; iKnow generated
-      content pending official verification
+    source_ref: IB MYP Mathematics guide; framework reference MYP-A.3; iKnow generated content pending official verification
     standard_code: MYP-A.3
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

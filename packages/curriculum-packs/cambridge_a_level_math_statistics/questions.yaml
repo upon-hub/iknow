@@ -5,47 +5,44 @@ phases:
       strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
       weak: Mean is 8 because 40 divided by 5 is 8.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-      one red and one blue marble in two draws without replacement.
+    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) =
-        (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
+      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
       weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might
-      not be the best measure of their typical performance.
+    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the
-        mean down; the median (72) may better represent typical performance because
-        it is not affected by the outlier.
+      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
       weak: The mean is 69.8 which is lower than most marks.
 concepts:
   statistics:
-    explanation: |-
-      Advanced statistics formalises inference: using sample statistics to estimate population parameters and quantifying uncertainty. Conditional probability, distributions, hypothesis testing, and correlation all rely on clear assumptions and careful interpretation. A good answer states the model, shows the calculation, and explains what the result means in context.
+    explanation: 'Advanced statistics formalises inference: using sample statistics to estimate population parameters and quantifying uncertainty. Conditional probability, distributions, hypothesis testing, and correlation all rely on clear assumptions and careful interpretation. A good answer states the model, shows the calculation, and explains what the result means in context.
+
 
       Summarise data in a table:
+
       ```iknow-table
+
       | Value | 5 | 8 | 9 | 12 | 16 |
+
       |-------|---|---|---|---|---|
-      ```
-    worked_example: |-
-      A bag contains 4 red and 6 blue marbles. Two marbles are drawn without replacement. Find P(both red).
+
+      ```'
+    worked_example: 'A bag contains 4 red and 6 blue marbles. Two marbles are drawn without replacement. Find P(both red).
+
       Step 1: P(first red) = 4/10.
+
       Step 2: After removing one red, P(second red) = 3/9.
-      Step 3: P(both red) = (4/10)·(3/9) = 12/90 = 2/15 ≈ 0.133.
-    your_turn_question: Three cards are drawn without replacement from a standard
-      52-card deck. Find the probability that the first two are hearts and the third
-      is not a heart.
-    verification_question: Why does the denominator decrease after each draw without
-      replacement?
+
+      Step 3: P(both red) = (4/10)·(3/9) = 12/90 = 2/15 ≈ 0.133.'
+    your_turn_question: Three cards are drawn without replacement from a standard 52-card deck. Find the probability that the first two are hearts and the third is not a heart.
+    verification_question: Why does the denominator decrease after each draw without replacement?
     hint_ladder:
     - For the first heart, 13 of 52 cards are hearts.
     - After one heart is removed, 12 of 51 cards are hearts.
     - After two hearts are removed, 39 of 50 cards are not hearts.
     - Multiply the three probabilities and simplify.
-    source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A5.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A5.1; iKnow generated content pending official verification
     standard_code: 9709-A5.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:04:33.171947+00:00'

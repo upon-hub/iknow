@@ -1,55 +1,50 @@
 phases:
   anchor:
-    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
-      resistance.
+    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its resistance.
     sample_answers:
       strong: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is 3 ohms.
       weak: It is 3 because you divide 6 by 2.
   standard_practice:
-    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
-      the current in the circuit.
+    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit.
     sample_answers:
-      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12
-        V / 8 Ω = 1.5 A.
-      weak: Add the resistances to get 8, then the current is 12 divided by 8 which
-        is 1.5.
+      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12 V / 8 Ω = 1.5 A.
+      weak: Add the resistances to get 8, then the current is 12 divided by 8 which is 1.5.
   transfer_challenge:
-    question: Explain why the total resistance of resistors in parallel is less than
-      the smallest individual resistance.
+    question: Explain why the total resistance of resistors in parallel is less than the smallest individual resistance.
     sample_answers:
-      strong: In parallel, each resistor provides a separate current path, so the
-        total current from the battery is greater than the current through any single
-        resistor. Since R = V / I and the voltage is the same across each branch,
-        a larger total current means a smaller effective total resistance.
+      strong: In parallel, each resistor provides a separate current path, so the total current from the battery is greater than the current through any single resistor. Since R = V / I and the voltage is the same across each branch, a larger total current means a smaller effective total resistance.
       weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: |-
-      Advanced electricity links fields, potentials, and circuit behaviour. EMF is the total energy supplied per coulomb by a source; terminal p.d. is the energy delivered to the external circuit. Internal resistance reduces the terminal p.d. under load. Capacitors store energy in electric fields, and RC circuits show exponential charging and discharging governed by the time constant τ = RC.
+    explanation: 'Advanced electricity links fields, potentials, and circuit behaviour. EMF is the total energy supplied per coulomb by a source; terminal p.d. is the energy delivered to the external circuit. Internal resistance reduces the terminal p.d. under load. Capacitors store energy in electric fields, and RC circuits show exponential charging and discharging governed by the time constant τ = RC.
 
-      Reference circuit diagram:
+
+      Circuit diagram:
+
       ```iknow-diagram
+
       kind: circuit
-      nodes: battery 12V, resistor R
-      edges: battery → resistor
-      ```
-    worked_example: |-
-      A cell of EMF 12 V and internal resistance 1 Ω is connected to a 5 Ω load. Find the terminal p.d.
+
+      components: cell, resistor, capacitor
+
+      ```'
+    worked_example: 'A cell of EMF 12 V and internal resistance 1 Ω is connected to a 5 Ω load. Find the terminal p.d.
+
       Step 1: Total resistance = 1 + 5 = 6 Ω.
+
       Step 2: Current I = E/R_total = 12/6 = 2 A.
+
       Step 3: Lost volts = Ir = 2·1 = 2 V.
-      Step 4: Terminal p.d. = E − Ir = 12 − 2 = 10 V.
-    your_turn_question: A battery of EMF 9 V and internal resistance 0.5 Ω is connected
-      to a 4 Ω resistor. Find the terminal p.d. and the power delivered to the load.
-    verification_question: What causes the difference between EMF and terminal p.d.
-      when current flows?
+
+      Step 4: Terminal p.d. = E − Ir = 12 − 2 = 10 V.'
+    your_turn_question: A battery of EMF 9 V and internal resistance 0.5 Ω is connected to a 4 Ω resistor. Find the terminal p.d. and the power delivered to the load.
+    verification_question: What causes the difference between EMF and terminal p.d. when current flows?
     hint_ladder:
     - Add internal and load resistances to get the total resistance.
     - Find the circuit current using I = EMF/R_total.
     - Calculate the voltage drop across the internal resistance.
     - Subtract that drop from the EMF to obtain the terminal p.d.
-    source_ref: IB HL Physics guide; framework reference IB-HL-5.1; iKnow generated
-      content pending official verification
+    source_ref: IB HL Physics guide; framework reference IB-HL-5.1; iKnow generated content pending official verification
     standard_code: IB-HL-5.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

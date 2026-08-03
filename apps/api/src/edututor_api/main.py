@@ -763,6 +763,7 @@ async def get_pack(pack_id: str) -> dict[str, Any]:
         "source": pack.source,
         "last_updated": pack.last_updated,
         "status": pack.status,
+        "concepts": pack.concepts,
     }
 
 

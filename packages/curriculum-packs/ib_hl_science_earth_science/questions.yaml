@@ -1,48 +1,39 @@
 phases:
   anchor:
-    question: Name the three main types of rock and briefly describe how one type
-      can become another.
+    question: Name the three main types of rock and briefly describe how one type can become another.
     sample_answers:
-      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock
-        can be buried and subjected to heat and pressure to become metamorphic rock.
+      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock can be buried and subjected to heat and pressure to become metamorphic rock.
       weak: 'There are three types: igneous, sedimentary, metamorphic.'
   standard_practice:
     question: Describe how a convergent plate boundary can create mountains or volcanoes.
     sample_answers:
-      strong: At a convergent boundary two plates move towards each other. If both
-        are continental, crust is pushed upwards to form mountains. If one plate is
-        oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
+      strong: At a convergent boundary two plates move towards each other. If both are continental, crust is pushed upwards to form mountains. If one plate is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
       weak: Plates crash together and make mountains or volcanoes.
   transfer_challenge:
     question: Explain why earthquakes are common along the Pacific Ring of Fire.
     sample_answers:
-      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and
-        interact. Subduction, collision, and transform boundaries release stored energy
-        as earthquakes, and subduction also produces magma that forms volcanoes.
+      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and interact. Subduction, collision, and transform boundaries release stored energy as earthquakes, and subduction also produces magma that forms volcanoes.
       weak: There are lots of plate boundaries there.
 concepts:
   earth_science:
-    explanation: Advanced Earth science integrates geology, oceanography, meteorology,
-      and astronomy. Plate boundaries are classified by relative motion, and their
-      geology, seismicity, and volcanism reflect mantle processes. Climate models
-      combine radiative forcing, feedbacks, and ocean-atmosphere coupling, and geological
-      evidence records past changes in Earth’s systems.
-    worked_example: |-
-      Describe the evidence for continental drift and how it supports plate tectonics.
+    explanation: Advanced Earth science integrates geology, oceanography, meteorology, and astronomy. Plate boundaries are classified by relative motion, and their geology, seismicity, and volcanism reflect mantle processes. Climate models combine radiative forcing, feedbacks, and ocean-atmosphere coupling, and geological evidence records past changes in Earth’s systems.
+    worked_example: 'Describe the evidence for continental drift and how it supports plate tectonics.
+
       Step 1: Matching coastlines and fossils on opposite sides of oceans suggest continents were once joined.
+
       Step 2: Similar rock sequences and mountain belts line up when continents are reconstructed.
+
       Step 3: Palaeomagnetic data show apparent polar wander and sea-floor spreading.
-      Step 4: These lines of evidence are explained by rigid plates moving on a convecting mantle.
-    your_turn_question: Explain how sea-floor spreading provides evidence for plate
-      tectonics and why the ocean floor is youngest near mid-ocean ridges.
+
+      Step 4: These lines of evidence are explained by rigid plates moving on a convecting mantle.'
+    your_turn_question: Explain how sea-floor spreading provides evidence for plate tectonics and why the ocean floor is youngest near mid-ocean ridges.
     verification_question: What process in the mantle is thought to drive plate motion?
     hint_ladder:
     - New crust forms at mid-ocean ridges where magma rises and solidifies.
     - Magnetic minerals record the Earth’s field direction at the time of cooling.
     - Striped magnetic patterns symmetric about the ridge show spreading.
     - Mantle convection provides the driving force for plate movement.
-    source_ref: IB HL Science guide; framework reference IB-HL-E.1; iKnow generated
-      content pending official verification
+    source_ref: IB HL Science guide; framework reference IB-HL-E.1; iKnow generated content pending official verification
     standard_code: IB-HL-E.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

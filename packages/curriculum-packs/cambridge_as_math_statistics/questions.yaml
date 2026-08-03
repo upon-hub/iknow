@@ -5,46 +5,46 @@ phases:
       strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
       weak: Mean is 8 because 40 divided by 5 is 8.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-      one red and one blue marble in two draws without replacement.
+    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) =
-        (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
+      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
       weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might
-      not be the best measure of their typical performance.
+    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the
-        mean down; the median (72) may better represent typical performance because
-        it is not affected by the outlier.
+      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
       weak: The mean is 69.8 which is lower than most marks.
 concepts:
   statistics:
-    explanation: |-
-      Statistical reasoning moves beyond single numbers to distributions and associations. Measures of spread such as interquartile range and standard deviation describe variability, while probability models help us predict and compare outcomes. Always report statistics with the correct units and in the context of the question.
+    explanation: 'Statistical reasoning moves beyond single numbers to distributions and associations. Measures of spread such as interquartile range and standard deviation describe variability, while probability models help us predict and compare outcomes. Always report statistics with the correct units and in the context of the question.
+
 
       Summarise data in a table:
+
       ```iknow-table
+
       | Value | 5 | 8 | 9 | 12 | 16 |
+
       |-------|---|---|---|---|---|
-      ```
-    worked_example: |-
-      Find the median and interquartile range of 4, 7, 8, 10, 12, 15, 18.
+
+      ```'
+    worked_example: 'Find the median and interquartile range of 4, 7, 8, 10, 12, 15, 18.
+
       Step 1: There are 7 ordered values. Median = 4th value = 10.
+
       Step 2: Lower half = 4, 7, 8 → Q1 = 7.
+
       Step 3: Upper half = 12, 15, 18 → Q3 = 15.
-      Step 4: IQR = Q3 − Q1 = 15 − 7 = 8.
-    your_turn_question: Find the median and interquartile range of 2, 5, 6, 9, 11,
-      14, 17, 20.
+
+      Step 4: IQR = Q3 − Q1 = 15 − 7 = 8.'
+    your_turn_question: Find the median and interquartile range of 2, 5, 6, 9, 11, 14, 17, 20.
     verification_question: For an even number of values, how is the median calculated?
     hint_ladder:
     - Order the data and locate the median position.
     - Find the median of the lower half to get Q1.
     - Find the median of the upper half to get Q3.
     - IQR = Q3 − Q1; median here is 10, IQR = 11 − 5.5 = 5.5.
-    source_ref: Cambridge AS Mathematics; syllabus section 9709-5.1; iKnow generated
-      content pending official verification
+    source_ref: Cambridge AS Mathematics; syllabus section 9709-5.1; iKnow generated content pending official verification
     standard_code: 9709-5.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

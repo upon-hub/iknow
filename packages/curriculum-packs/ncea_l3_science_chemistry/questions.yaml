@@ -1,48 +1,37 @@
 phases:
   anchor:
-    question: State the number of protons, neutrons, and electrons in an atom of carbon-14
-      (atomic number 6).
+    question: State the number of protons, neutrons, and electrons in an atom of carbon-14 (atomic number 6).
     sample_answers:
-      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons
-        = 14 - 6 = 8.
+      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons = 14 - 6 = 8.
       weak: Carbon has 6 protons and 6 electrons.
   standard_practice:
-    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂
-      + H₂O.'
+    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ + H₂O.'
     sample_answers:
       strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
       weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
   transfer_challenge:
-    question: A student says all atoms of an element have the same mass. Explain why
-      this is not always true.
+    question: A student says all atoms of an element have the same mass. Explain why this is not always true.
     sample_answers:
-      strong: Atoms of the same element have the same number of protons, but they
-        can have different numbers of neutrons. These are isotopes, so they have different
-        masses but the same chemical properties.
+      strong: Atoms of the same element have the same number of protons, but they can have different numbers of neutrons. These are isotopes, so they have different masses but the same chemical properties.
       weak: Isotopes have different numbers of neutrons.
 concepts:
   chemistry:
-    explanation: Advanced chemistry uses equilibria, thermodynamics, electrochemistry,
-      and reaction kinetics to explain and predict chemical behaviour. Le Chatelier’s
-      principle predicts how systems at equilibrium respond to changes in concentration,
-      pressure, or temperature. Rate laws and rate-determining steps connect mechanism
-      to observed kinetics.
-    worked_example: |-
-      For the equilibrium N₂O₄(g) ⇌ 2NO₂(g), predict the colour change when the pressure is increased.
+    explanation: Advanced chemistry uses equilibria, thermodynamics, electrochemistry, and reaction kinetics to explain and predict chemical behaviour. Le Chatelier’s principle predicts how systems at equilibrium respond to changes in concentration, pressure, or temperature. Rate laws and rate-determining steps connect mechanism to observed kinetics.
+    worked_example: 'For the equilibrium N₂O₄(g) ⇌ 2NO₂(g), predict the colour change when the pressure is increased.
+
       Step 1: Increased pressure favours the side with fewer gas molecules.
+
       Step 2: Left side has 1 mole of gas; right side has 2.
-      Step 3: Equilibrium shifts left, so more colourless N₂O₄ forms and the brown NO₂ colour fades.
-    your_turn_question: For H₂(g) + I₂(g) ⇌ 2HI(g), explain what happens to the equilibrium
-      position when the temperature is increased, given the forward reaction is exothermic.
-    verification_question: According to Le Chatelier’s principle, how does a system
-      at equilibrium respond to an increase in temperature?
+
+      Step 3: Equilibrium shifts left, so more colourless N₂O₄ forms and the brown NO₂ colour fades.'
+    your_turn_question: For H₂(g) + I₂(g) ⇌ 2HI(g), explain what happens to the equilibrium position when the temperature is increased, given the forward reaction is exothermic.
+    verification_question: According to Le Chatelier’s principle, how does a system at equilibrium respond to an increase in temperature?
     hint_ladder:
     - Identify whether the forward reaction is exothermic or endothermic.
     - Increasing temperature adds heat, so equilibrium shifts to absorb it.
     - For an exothermic forward reaction, the reverse (endothermic) reaction is favoured.
     - Therefore the equilibrium shifts left, decreasing the amount of HI.
-    source_ref: NZQA AS91390 — Chemistry; iKnow generated content pending official
-      verification
+    source_ref: NZQA AS91390 — Chemistry; iKnow generated content pending official verification
     standard_code: '91390'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'
