@@ -22,23 +22,26 @@ phases:
       weak: Plants have chloroplasts and animals don't.
 concepts:
   biology:
-    explanation: Biology is the study of living things. All living organisms are made
-      of cells, carry out life processes such as respiration and nutrition, respond
-      to their environment, grow, reproduce, and maintain homeostasis.
-    worked_example: 'Name the seven life processes shared by living organisms.
-
-      Movement, respiration, sensitivity, growth, reproduction, excretion, nutrition
-      (MRS GREN).'
-    your_turn_question: Explain why a virus is often considered non-living outside
-      a host cell, using two characteristics of life.
-    verification_question: What is the smallest unit of life in most organisms?
+    explanation: Biology at this level connects structures with functions across cells,
+      tissues, organs, and systems. Enzymes are proteins that speed up specific reactions
+      by lowering activation energy; they have an active site shaped for their substrate.
+      Photosynthesis converts light energy into chemical energy, while respiration
+      releases stored energy in cells.
+    worked_example: |-
+      Explain why enzymes are described as specific.
+      Step 1: Enzymes have a unique active site shaped for one substrate or a small group of similar substrates.
+      Step 2: Only the correct substrate fits and forms an enzyme-substrate complex.
+      Step 3: This is often modelled as a lock-and-key fit; a changed shape or temperature can denature the enzyme.
+    your_turn_question: Describe how temperature affects enzyme activity and explain
+      what happens at very high temperatures.
+    verification_question: What part of an enzyme binds to the substrate?
     hint_ladder:
-    - 'List the characteristics of living things: movement, respiration, sensitivity,
-      growth, reproduction, excretion, nutrition.'
-    - A virus has genetic material but no cellular machinery.
-    - Outside a host it cannot reproduce or respire independently.
-    - Therefore it is not considered fully alive on its own.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Enzymes are proteins with a specific 3D shape.
+    - The active site is the region where the substrate fits.
+    - Higher temperature increases collisions up to an optimum.
+    - Above the optimum, bonds break and the enzyme denatures, so activity falls.
+    source_ref: IB SL Science guide; framework reference IB-SL-B.1; iKnow generated
+      content pending official verification
     standard_code: IB-SL-B.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

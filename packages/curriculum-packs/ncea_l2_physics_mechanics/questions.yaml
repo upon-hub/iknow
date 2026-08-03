@@ -21,26 +21,31 @@ phases:
       weak: The passenger keeps moving forward because of momentum.
 concepts:
   mechanics:
-    explanation: 'Mechanics describes motion and forces. Key quantities are distance,
-      displacement, speed, velocity, and acceleration. Newton''s laws link forces
-      to motion: a net force causes acceleration in the direction of that force.'
-    worked_example: 'A car accelerates from rest at 2 m/s² for 5 s. Find its final
-      speed.
+    explanation: |-
+      Mechanics links kinematics and dynamics through Newton’s laws and energy. SUVAT equations describe uniformly accelerated motion; work done, kinetic energy, and potential energy explain changes without tracking every force. Momentum is conserved in collisions when no external force acts, which lets us predict final velocities from initial ones.
 
-      Using v = u + at with u = 0, a = 2, t = 5:
-
-      v = 0 + 2 × 5 = 10 m/s.'
-    your_turn_question: A cyclist starts from rest and accelerates at 1.5 m/s² for
-      6 s. Calculate the final speed.
-    verification_question: What does Newton's first law tell us about the motion of
-      an object with no net force?
+      Force diagram:
+      ```iknow-diagram
+      kind: fbd
+      objects: box
+      forces: push 8N right, weight down, normal up
+      ```
+    worked_example: |-
+      A 0.50 kg ball is thrown upwards at 8 m/s. Find the maximum height reached (g = 10 m/s²).
+      Step 1: At maximum height, final velocity v = 0.
+      Step 2: Use v² = u² + 2as with a = −g = −10 m/s².
+      Step 3: 0 = 8² + 2(−10)s → 0 = 64 − 20s → s = 3.2 m.
+    your_turn_question: A car of mass 800 kg accelerates from rest to 20 m/s. Calculate
+      the gain in kinetic energy.
+    verification_question: In the absence of external forces, what quantity is always
+      conserved in a collision?
     hint_ladder:
-    - 'Write the equation linking initial velocity, acceleration, and time: v = u
-      + at.'
-    - Identify u = 0 m/s (starts from rest), a = 1.5 m/s², t = 6 s.
-    - 'Substitute: v = 0 + 1.5 × 6.'
-    - 'Answer: v = 9 m/s.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Kinetic energy is ½mv².
+    - Initial KE = 0 because the car starts from rest.
+    - Final KE = ½ × 800 × 20².
+    - ΔKE = 160 000 J = 160 kJ.
+    source_ref: NZQA AS91171 — Mechanics; iKnow generated content pending official
+      verification
     standard_code: '91171'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

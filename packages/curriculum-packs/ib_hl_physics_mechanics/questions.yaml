@@ -21,26 +21,31 @@ phases:
       weak: The passenger keeps moving forward because of momentum.
 concepts:
   mechanics:
-    explanation: 'Mechanics describes motion and forces. Key quantities are distance,
-      displacement, speed, velocity, and acceleration. Newton''s laws link forces
-      to motion: a net force causes acceleration in the direction of that force.'
-    worked_example: 'A car accelerates from rest at 2 m/s² for 5 s. Find its final
-      speed.
+    explanation: |-
+      Advanced mechanics combines vectors, calculus, and energy methods to analyse complex motion. Projectile motion separates into independent horizontal and vertical components; circular motion requires a centripetal force directed toward the centre. Equilibrium, moments, and torque extend static analysis to rigid bodies, and energy methods often provide the most elegant path to a solution.
 
-      Using v = u + at with u = 0, a = 2, t = 5:
-
-      v = 0 + 2 × 5 = 10 m/s.'
-    your_turn_question: A cyclist starts from rest and accelerates at 1.5 m/s² for
-      6 s. Calculate the final speed.
-    verification_question: What does Newton's first law tell us about the motion of
-      an object with no net force?
+      Force diagram:
+      ```iknow-diagram
+      kind: fbd
+      objects: box
+      forces: push 8N right, weight down, normal up
+      ```
+    worked_example: |-
+      A projectile is launched at 25 m/s, 30° above horizontal. Find the initial horizontal and vertical components.
+      Step 1: Horizontal component: v_x = v cos θ = 25 cos 30° ≈ 21.7 m/s.
+      Step 2: Vertical component: v_y = v sin θ = 25 sin 30° = 12.5 m/s.
+      Step 3: These components stay separate: horizontal velocity is constant (ignoring air resistance), vertical velocity changes due to gravity.
+    your_turn_question: A ball is thrown at 20 m/s at 40° to the horizontal. Find
+      its initial horizontal and vertical velocity components.
+    verification_question: Why is the horizontal component of projectile velocity
+      approximately constant?
     hint_ladder:
-    - 'Write the equation linking initial velocity, acceleration, and time: v = u
-      + at.'
-    - Identify u = 0 m/s (starts from rest), a = 1.5 m/s², t = 6 s.
-    - 'Substitute: v = 0 + 1.5 × 6.'
-    - 'Answer: v = 9 m/s.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Resolve the launch velocity into perpendicular components using trigonometry.
+    - 'Horizontal: v_x = v cos θ.'
+    - 'Vertical: v_y = v sin θ.'
+    - v_x ≈ 15.3 m/s, v_y ≈ 12.9 m/s.
+    source_ref: IB HL Physics guide; framework reference IB-HL-2.1; iKnow generated
+      content pending official verification
     standard_code: IB-HL-2.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

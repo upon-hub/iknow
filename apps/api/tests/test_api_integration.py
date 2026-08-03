@@ -576,3 +576,47 @@ def test_parent_linking_and_dashboard(client: TestClient) -> None:
     assert unlink["status"] == "unlinked"
     children = client.get("/api/parent/children").json()["children"]
     assert not any(c["id"] == link["id"] for c in children)
+
+
+def test_tutor_system_prompt_contains_dsl_and_guardrails(
+    client: TestClient,
+    ready_pack_id: str,
+) -> None:
+    """The chat tutor prompt must instruct the model to use the iKnow rich-content
+    DSL, stay within pack content, cite source_ref, and provide interactive scaffolding."""
+    import edututor_api.main as main
+
+    _register_student(client)
+    pack = main._registry.require(ready_pack_id)
+    content = pack.content_for(pack.concepts[0])
+    prompt = main._build_tutor_system_prompt(
+        pack,
+        pack.concepts[0],
+        None,
+        content,
+    )
+    lower = prompt.lower()
+    # Rich-content DSL instructions
+    assert "```iknow-chart" in prompt
+    assert "```iknow-diagram" in prompt
+    assert "```iknow-table" in prompt
+    assert "```iknow-pie" in prompt
+    assert "never use raw html/svg" in lower
+    # Diagram kind names must match the renderer aliases
+    assert "kind=freebody" in lower or "kind=fbd" in lower or "kind=forces" in lower
+    assert "kind=slope" in lower or "kind=incline" in lower or "kind=plane" in lower
+    assert "kind=projectile" in lower or "kind=rocket" in lower
+    assert "kind=meeting" in lower or "kind=separating" in lower
+    assert "kind=axes" in lower or "kind=graph" in lower
+    # Scope + source + guardrails
+    assert "stay within the authored concept" in lower
+    assert "do not invent curriculum facts" in lower
+    assert "source_ref" in lower
+    # Interactive scaffolding
+    assert "interactive scaffolding" in lower
+    assert "ask the student to point/label parts" in lower
+    assert "identify a force vector" in lower
+    assert "fill a table" in lower
+    # Anti-filler + hint-ladder
+    assert "never say \"as an ai\"" in lower
+    assert "hint-ladder enforcement" in lower

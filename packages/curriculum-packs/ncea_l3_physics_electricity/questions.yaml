@@ -24,23 +24,32 @@ phases:
       weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: 'Electric current is the flow of charge around a circuit. Voltage
-      (potential difference) is the push that drives the current. Resistance opposes
-      the flow. Ohm''s law links them: V = I × R.'
-    worked_example: 'A 12 V battery is connected to a 6 Ω resistor.
+    explanation: |-
+      Advanced electricity links fields, potentials, and circuit behaviour. EMF is the total energy supplied per coulomb by a source; terminal p.d. is the energy delivered to the external circuit. Internal resistance reduces the terminal p.d. under load. Capacitors store energy in electric fields, and RC circuits show exponential charging and discharging governed by the time constant τ = RC.
 
-      Using Ohm''s law: I = V / R = 12 / 6 = 2 A.
-
-      The current in the resistor is 2 amperes.'
-    your_turn_question: A torch bulb has 3 V across it and a current of 0.2 A. Calculate
-      its resistance and state the unit.
-    verification_question: What does the unit ohm (Ω) measure in an electric circuit?
+      Reference circuit diagram:
+      ```iknow-diagram
+      kind: circuit
+      nodes: battery 12V, resistor R
+      edges: battery → resistor
+      ```
+    worked_example: |-
+      A cell of EMF 12 V and internal resistance 1 Ω is connected to a 5 Ω load. Find the terminal p.d.
+      Step 1: Total resistance = 1 + 5 = 6 Ω.
+      Step 2: Current I = E/R_total = 12/6 = 2 A.
+      Step 3: Lost volts = Ir = 2·1 = 2 V.
+      Step 4: Terminal p.d. = E − Ir = 12 − 2 = 10 V.
+    your_turn_question: A battery of EMF 9 V and internal resistance 0.5 Ω is connected
+      to a 4 Ω resistor. Find the terminal p.d. and the power delivered to the load.
+    verification_question: What causes the difference between EMF and terminal p.d.
+      when current flows?
     hint_ladder:
-    - 'Write Ohm''s law: V = I R.'
-    - 'Rearrange to make resistance the subject: R = V / I.'
-    - Substitute V = 3 V and I = 0.2 A.
-    - 'Answer: R = 15 Ω. The ohm measures how much the component resists current flow.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Add internal and load resistances to get the total resistance.
+    - Find the circuit current using I = EMF/R_total.
+    - Calculate the voltage drop across the internal resistance.
+    - Subtract that drop from the EMF to obtain the terminal p.d.
+    source_ref: NZQA AS91526 — Electricity and Magnetism; iKnow generated content
+      pending official verification
     standard_code: '91526'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

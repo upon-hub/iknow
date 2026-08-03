@@ -19,26 +19,31 @@ phases:
       weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
 concepts:
   algebra:
-    explanation: Algebra uses letters (variables) to stand for unknown numbers. To
-      solve a linear equation, do the same operation to both sides until the variable
-      is isolated. Always check your answer by substituting it back.
-    worked_example: 'Example: Solve 4x + 3 = 19.
+    explanation: |-
+      Algebra lets us use letters to stand for unknown numbers so we can describe patterns and solve problems. A linear equation has the unknown to the first power, such as 2x + 5 = 13. The golden rule is to do the same operation to both sides until the unknown is isolated, then substitute your answer back to check it.
 
-      Subtract 3 from both sides: 4x = 16.
-
-      Divide both sides by 4: x = 4.
-
-      Check: 4(4) + 3 = 16 + 3 = 19. ✓'
-    your_turn_question: Solve 7x - 8 = 13. Show your steps and check your answer (x
-      = 3).
-    verification_question: What is the correct order of operations to isolate x in
-      7x - 8 = 13?
+      On a number-line, isolate the variable by reversing each operation in turn:
+      ```iknow-chart
+      kind: number-line
+      range: -5 10
+      mark: 4 label x
+      ```
+    worked_example: |-
+      Solve 3x + 4 = 16 and check the answer.
+      Step 1: Subtract 4 from both sides: 3x = 12.
+      Step 2: Divide both sides by 3: x = 4.
+      Step 3: Check: 3(4) + 4 = 12 + 4 = 16. ✓
+    your_turn_question: Solve 5x − 7 = 18. Show each step and check your answer.
+    verification_question: After isolating x in 5x − 7 = 18, what value should you
+      get when you substitute it back?
     hint_ladder:
-    - First undo the subtraction by adding 8 to both sides.
-    - 'Simplify: 7x = 21.'
-    - Now divide both sides by 7.
-    - 'Answer: x = 3. Substitute back to check.'
-    source_ref: iKnow generated content; pending authoritative source verification
-    standard_code: AS91027
+    - 'Picture a number-line: start at 5x, move 7 left to reach 18. Reverse the move
+      first.'
+    - Add 7 to both sides to undo the subtraction.
+    - Divide both sides by 5 to undo the multiplication.
+    - 'Answer: x = 5. Check: 5(5) − 7 = 25 − 7 = 18. ✓'
+    source_ref: NCEA Level 1 Mathematics and Statistics achievement standards; iKnow
+      generated content pending official verification
+    standard_code: '91027'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'

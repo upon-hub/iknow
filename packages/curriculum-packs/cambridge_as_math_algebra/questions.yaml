@@ -19,26 +19,31 @@ phases:
       weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
 concepts:
   algebra:
-    explanation: Algebra uses letters to represent unknown numbers. A linear equation
-      keeps the unknown to the first power (for example, 2x + 5 = 13). To solve it,
-      perform the same operation to both sides until the unknown is isolated. Always
-      check your answer by substituting it back.
-    worked_example: 'Solve 4x + 3 = 19.
+    explanation: |-
+      Algebra generalises arithmetic by letting symbols represent variables and constants. Solving linear equations means reversing the operations that built the expression, keeping the equation balanced at every step. Brackets, fractions, and variables on both sides are handled by expanding, simplifying, and collecting like terms before isolating the unknown.
 
-      Subtract 3 from both sides: 4x = 16.
-
-      Divide both sides by 4: x = 4.
-
-      Check: 4(4) + 3 = 16 + 3 = 19. ✓'
-    your_turn_question: Solve 7x - 8 = 13. Show your steps and check your answer.
-    verification_question: What is the correct first step to isolate x in 7x - 8 =
-      13?
+      On a number-line, isolate the variable by reversing each operation in turn:
+      ```iknow-chart
+      kind: number-line
+      range: -5 10
+      mark: 4 label x
+      ```
+    worked_example: |-
+      Solve (2x + 3)/4 = 5.
+      Step 1: Multiply both sides by 4: 2x + 3 = 20.
+      Step 2: Subtract 3 from both sides: 2x = 17.
+      Step 3: Divide by 2: x = 8.5.
+      Step 4: Check: (2·8.5 + 3)/4 = (17 + 3)/4 = 20/4 = 5. ✓
+    your_turn_question: Solve (3x − 5)/2 = 7. Show your steps and check.
+    verification_question: What is the first operation you undo when solving (3x −
+      5)/2 = 7?
     hint_ladder:
-    - 'Write the equation: 7x - 8 = 13.'
-    - 'Undo the subtraction by adding 8 to both sides: 7x = 21.'
-    - 'Divide both sides by the coefficient 7: x = 3.'
-    - 'Check by substituting: 7(3) - 8 = 21 - 8 = 13. ✓'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - 'Identify the outermost operation on the left side: division by 2.'
+    - Multiply both sides by 2 to remove the fraction.
+    - Undo the subtraction, then undo the multiplication to isolate x.
+    - 'Answer: x = 19/3 ≈ 6.33. Substitute back to verify.'
+    source_ref: Cambridge AS Mathematics; syllabus section 9709-1.1; iKnow generated
+      content pending official verification
     standard_code: 9709-1.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

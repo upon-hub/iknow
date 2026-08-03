@@ -24,23 +24,32 @@ phases:
       weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: 'Electric current is the flow of charge around a circuit. Voltage
-      (potential difference) is the push that drives the current. Resistance opposes
-      the flow. Ohm''s law links them: V = I × R.'
-    worked_example: 'Example: A 12 V battery is connected to a 6 Ω resistor.
+    explanation: |-
+      Electricity in circuits is described by voltage, current, and resistance. Voltage is the push that drives charge around the circuit; current is the rate of flow of charge; resistance opposes that flow. Ohm’s law links them: V = IR. In a series circuit the current is the same everywhere; in a parallel circuit the voltage across each branch is the same.
 
-      Using Ohm''s law: I = V / R = 12 V / 6 Ω = 2 A.
-
-      The current in the resistor is 2 amperes.'
-    your_turn_question: A torch bulb has 3 V across it and a current of 0.2 A. Calculate
-      its resistance (15 Ω) and state the unit.
-    verification_question: What does the unit ohm (Ω) measure in an electric circuit?
+      Reference circuit diagram:
+      ```iknow-diagram
+      kind: circuit
+      nodes: battery 12V, resistor R
+      edges: battery → resistor
+      ```
+    worked_example: |-
+      A 12 V battery is connected to a 4 Ω resistor. Find the current.
+      Step 1: Write Ohm’s law: V = IR.
+      Step 2: Rearrange: I = V/R.
+      Step 3: Substitute: I = 12/4 = 3 A.
+      Step 4: The current is 3 coulombs per second through the resistor.
+    your_turn_question: A 9 V battery drives a current of 0.5 A through a resistor.
+      Calculate the resistance.
+    verification_question: In Ohm’s law V = IR, which quantity represents the “push”
+      on the charges?
     hint_ladder:
-    - 'Write down the Ohm''s law equation: V = I R.'
-    - 'Rearrange to make resistance the subject: R = V / I.'
-    - Substitute V = 3 V and I = 0.2 A.
-    - 'Answer: R = 15 Ω. The ohm measures how much the component resists current flow.'
-    source_ref: iKnow generated content; pending authoritative source verification
-    standard_code: 0625-4.1/4.2
+    - Draw a simple circuit with a battery and one resistor.
+    - 'Write Ohm’s law: V = IR.'
+    - Rearrange to R = V/I.
+    - 'Substitute V = 9 V and I = 0.5 A: R = 18 Ω.'
+    source_ref: Cambridge IGCSE Physics (0625) syllabus, Electricity and Magnetism
+      topic; iKnow generated content pending official verification
+    standard_code: 0625-4.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'

@@ -1,0 +1,82 @@
+.iknow-viz {
+  margin: 0.7em 0;
+  font-family: inherit;
+}
+.iknow-viz svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.iknow-viz table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 13px;
+}
+.iknow-viz th,
+.iknow-viz td {
+  border: 1px solid var(--line-strong, #d3d1c8);
+  padding: 6px 8px;
+  text-align: left;
+}
+.iknow-viz th {
+  background: var(--accent-dim, rgba(15, 118, 110, 0.08));
+  color: var(--ink, #1b1c1e);
+  font-weight: 650;
+}
+.iknow-viz tr:nth-child(even) {
+  background: var(--surface-soft, #f4f3ef);
+}
+.iknow-viz-caption {
+  font-size: 12px;
+  color: var(--muted, #5f6369);
+  margin-top: 6px;
+}
+.iknow-axis path,
+.iknow-axis line,
+.iknow-grid line,
+.iknow-grid path {
+  stroke: var(--line-strong, #d3d1c8);
+}
+.iknow-axis text,
+.iknow-grid text {
+  fill: var(--muted, #5f6369);
+  font-size: 11px;
+}
+.iknow-bar {
+  fill: var(--accent, #0f766e);
+}
+.iknow-bar-label {
+  fill: var(--ink, #1b1c1e);
+  font-size: 12px;
+}
+.iknow-pie-slice {
+  stroke: var(--surface, #ffffff);
+  stroke-width: 2px;
+}
+.iknow-pie-label {
+  fill: var(--ink, #1b1c1e);
+  font-size: 12px;
+  font-weight: 600;
+}
+.iknow-force {
+  stroke-linecap: round;
+}
+.iknow-vector {
+  fill: none;
+  stroke-width: 3;
+}
+.iknow-vector-label {
+  font-size: 12px;
+  font-weight: 650;
+}
+.iknow-object {
+  fill: var(--surface-soft, #f4f3ef);
+  stroke: var(--ink, #1b1c1e);
+  stroke-width: 2;
+}
+.iknow-slope-plane {
+  fill: none;
+  stroke: var(--line-strong, #d3d1c8);
+  stroke-width: 3;
+}

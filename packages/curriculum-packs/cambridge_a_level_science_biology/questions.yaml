@@ -22,23 +22,27 @@ phases:
       weak: Plants have chloroplasts and animals don't.
 concepts:
   biology:
-    explanation: Biology is the study of living things. All living organisms are made
-      of cells, carry out life processes such as respiration and nutrition, respond
-      to their environment, grow, reproduce, and maintain homeostasis.
-    worked_example: 'Name the seven life processes shared by living organisms.
-
-      Movement, respiration, sensitivity, growth, reproduction, excretion, nutrition
-      (MRS GREN).'
-    your_turn_question: Explain why a virus is often considered non-living outside
-      a host cell, using two characteristics of life.
-    verification_question: What is the smallest unit of life in most organisms?
+    explanation: Advanced biology integrates molecular biology, genetics, ecology,
+      and evolution. DNA replication, transcription, and translation follow precise
+      base-pairing rules; mutations and natural selection drive evolution. Ecosystems
+      are modelled through energy flow, nutrient cycles, and population dynamics,
+      and conclusions are supported by quantitative evidence and uncertainty analysis.
+    worked_example: |-
+      A DNA strand reads 3′-TAC GGC AAT-5′. Write the mRNA codons produced during transcription.
+      Step 1: mRNA is built 5′→3′ using the DNA template, pairing A→U, T→A, C→G, G→C.
+      Step 2: Complementary mRNA: 5′-AUG CCG UUA-3′.
+      Step 3: These codons will be read by ribosomes during translation to assemble amino acids.
+    your_turn_question: If a DNA template strand is 3′-ATG CCG TTA-5′, what is the
+      corresponding mRNA sequence?
+    verification_question: In transcription, which nitrogenous base in RNA pairs with
+      adenine in DNA?
     hint_ladder:
-    - 'List the characteristics of living things: movement, respiration, sensitivity,
-      growth, reproduction, excretion, nutrition.'
-    - A virus has genetic material but no cellular machinery.
-    - Outside a host it cannot reproduce or respire independently.
-    - Therefore it is not considered fully alive on its own.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - 'Identify the template strand direction: mRNA is complementary and antiparallel.'
+    - 'Replace each DNA base with its RNA partner: A→U, T→A, C→G, G→C.'
+    - Write the mRNA 5′ to 3′.
+    - 'Answer: 5′-UAC GGC AAU-3′.'
+    source_ref: Cambridge A-Level Science; syllabus section 9700-A1.1; iKnow generated
+      content pending official verification
     standard_code: 9700-A1.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:04:33.171947+00:00'

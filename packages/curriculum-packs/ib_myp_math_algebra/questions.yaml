@@ -19,26 +19,31 @@ phases:
       weak: The width is 5 and length is 9 because 5 plus 9 times 2 is 28.
 concepts:
   algebra:
-    explanation: Algebra uses letters to represent unknown numbers. A linear equation
-      keeps the unknown to the first power (e.g. 2x + 5 = 13). To solve it, perform
-      the same operation to both sides until the unknown is isolated.
-    worked_example: 'Example: Solve 3x - 7 = 11.
+    explanation: |-
+      Algebra lets us use letters to stand for unknown numbers so we can describe patterns and solve problems. A linear equation has the unknown to the first power, such as 2x + 5 = 13. The golden rule is to do the same operation to both sides until the unknown is isolated, then substitute your answer back to check it.
 
-      Add 7 to both sides: 3x = 18.
-
-      Divide both sides by 3: x = 6.
-
-      Check: 3(6) - 7 = 18 - 7 = 11. ✓'
-    your_turn_question: Solve 5x + 4 = 19. Show each step and check your answer (x
-      = 3).
-    verification_question: What is the first step to isolate x in the equation 5x
-      + 4 = 19?
+      On a number-line, isolate the variable by reversing each operation in turn:
+      ```iknow-chart
+      kind: number-line
+      range: -5 10
+      mark: 4 label x
+      ```
+    worked_example: |-
+      Solve 3x + 4 = 16 and check the answer.
+      Step 1: Subtract 4 from both sides: 3x = 12.
+      Step 2: Divide both sides by 3: x = 4.
+      Step 3: Check: 3(4) + 4 = 12 + 4 = 16. ✓
+    your_turn_question: Solve 5x − 7 = 18. Show each step and check your answer.
+    verification_question: After isolating x in 5x − 7 = 18, what value should you
+      get when you substitute it back?
     hint_ladder:
-    - 'Identify the term without x: +4.'
-    - 'Do the opposite operation: subtract 4 from both sides.'
-    - Now divide both sides by the coefficient of x (5).
-    - 'Answer: x = 3. Check by substituting back.'
-    source_ref: iKnow generated content; pending authoritative source verification
-    standard_code: MYP-A.1/A.2
+    - 'Picture a number-line: start at 5x, move 7 left to reach 18. Reverse the move
+      first.'
+    - Add 7 to both sides to undo the subtraction.
+    - Divide both sides by 5 to undo the multiplication.
+    - 'Answer: x = 5. Check: 5(5) − 7 = 25 − 7 = 18. ✓'
+    source_ref: IB MYP Mathematics framework, Number and Algebra strand; iKnow generated
+      content pending official verification
+    standard_code: MYP-A.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'

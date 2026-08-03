@@ -21,23 +21,28 @@ phases:
       weak: The mean is 69.8 which is lower than most marks.
 concepts:
   statistics:
-    explanation: Statistics collects, organises, analyses, and interprets data. Key
-      ideas include measures of centre (mean, median, mode), spread (range, standard
-      deviation), and probability as a measure of likelihood.
-    worked_example: 'Find the mean of 4, 7, 8, 9, 12.
+    explanation: |-
+      Statistics is the study of data: how to collect it, display it, summarise it, and interpret it fairly. Key summaries are the mean, median, and mode for centre, and the range for spread. Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain).
 
-      Sum = 4 + 7 + 8 + 9 + 12 = 40.
-
-      There are 5 values, so mean = 40 / 5 = 8.'
-    your_turn_question: 'Find the mean and range of these test scores: 12, 15, 9,
-      18, 11.'
-    verification_question: How is the mean different from the median of a data set?
+      Summarise data in a table:
+      ```iknow-table
+      | Value | 5 | 8 | 9 | 12 | 16 |
+      |-------|---|---|---|---|---|
+      ```
+    worked_example: |-
+      Find the mean and range of 5, 8, 9, 12, 16.
+      Step 1: Sum = 5 + 8 + 9 + 12 + 16 = 50.
+      Step 2: Mean = 50 ÷ 5 = 10.
+      Step 3: Range = largest − smallest = 16 − 5 = 11.
+    your_turn_question: Calculate the mean and range of 7, 11, 13, 18, 21.
+    verification_question: Does the mean always have to be one of the data values?
     hint_ladder:
-    - Add all the scores to find the total.
-    - Count how many scores there are.
-    - Mean = total ÷ number of scores.
-    - Range = largest score - smallest score.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Add all values to find the total.
+    - Divide the total by the number of values to get the mean.
+    - Subtract the smallest value from the largest to get the range.
+    - Mean = 14; range = 14.
+    source_ref: NZQA AS91026 — Statistics; iKnow generated content pending official
+      verification
     standard_code: '91026'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

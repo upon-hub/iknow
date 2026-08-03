@@ -24,24 +24,30 @@ phases:
       weak: Waves spread out more through a small gap.
 concepts:
   waves:
-    explanation: 'A wave transfers energy without transferring matter. The wave equation
-      relates speed (v), frequency (f), and wavelength (λ): v = f λ. Reflection, refraction,
-      diffraction, and superposition describe how waves interact with boundaries and
-      each other.'
-    worked_example: 'A water wave has frequency 2 Hz and wavelength 3 m. Find its
-      speed.
+    explanation: |-
+      Advanced wave physics combines oscillations, boundary conditions, and wave equations. Standing waves arise from two identical waves travelling in opposite directions; nodes are points of zero amplitude, antinodes are maxima. Diffraction and interference patterns depend on wavelength, slit separation, and distance, and are described quantitatively by path difference and phase.
 
-      Using v = f λ: v = 2 × 3 = 6 m/s.'
-    your_turn_question: A sound wave has frequency 500 Hz and speed 340 m/s. Calculate
-      its wavelength.
-    verification_question: What stays constant when a wave crosses a boundary into
-      a different medium?
+      Visualise with a wave diagram:
+      ```iknow-diagram
+      kind: wave
+      labels: crest, trough, wavelength λ
+      ```
+    worked_example: |-
+      Two coherent sources 0.40 m apart produce waves of wavelength 0.20 m. Find the angle of the first maximum.
+      Step 1: For the first maximum, path difference = λ.
+      Step 2: Use d sin θ = mλ with m = 1.
+      Step 3: sin θ = λ/d = 0.20/0.40 = 0.50.
+      Step 4: θ = 30°.
+    your_turn_question: A double-slit experiment uses slits 0.30 mm apart and light
+      of wavelength 600 nm. Find the angle of the first-order bright fringe.
+    verification_question: For a double-slit maximum, what is the path difference
+      in wavelengths?
     hint_ladder:
-    - Write the wave equation v = f λ.
-    - 'Rearrange to make wavelength the subject: λ = v / f.'
-    - Substitute v = 340 m/s and f = 500 Hz.
-    - 'Answer: λ = 340 / 500 = 0.68 m.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - 'State the condition for a bright fringe: path difference = mλ.'
+    - Use d sin θ = mλ with m = 1.
+    - 'Convert units consistently: d = 0.30 mm = 3.0×10⁻⁴ m, λ = 6.0×10⁻⁷ m.'
+    - θ = sin⁻¹(λ/d) ≈ 0.20°.
+    source_ref: NZQA AS91521 — Waves; iKnow generated content pending official verification
     standard_code: '91521'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

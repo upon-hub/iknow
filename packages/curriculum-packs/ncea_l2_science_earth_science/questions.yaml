@@ -22,21 +22,27 @@ phases:
       weak: There are lots of plate boundaries there.
 concepts:
   earth_science:
-    explanation: Earth science studies the planet's structure, processes, and history.
-      Key areas include rocks and minerals, plate tectonics, the atmosphere, oceans,
-      natural hazards, and the evidence used to understand Earth's past and future.
-    worked_example: The rock cycle describes how igneous, sedimentary, and metamorphic
-      rocks change from one type to another through processes such as weathering,
-      erosion, deposition, compaction, cementation, heat, and pressure.
-    your_turn_question: Explain why fossil fuels are considered non-renewable energy
-      sources.
-    verification_question: What is the main force that drives plate tectonics?
+    explanation: Earth systems interact over timescales from seconds to millions of
+      years. The atmosphere is layered by temperature and composition; weather and
+      climate arise from energy transfer by radiation, conduction, and convection.
+      Ocean currents and wind patterns redistribute heat globally, while the greenhouse
+      effect keeps Earth warm enough for life.
+    worked_example: |-
+      Explain why coastal areas often have milder climates than inland places at the same latitude.
+      Step 1: Water has a high specific heat capacity, so it warms and cools slowly.
+      Step 2: Sea breezes bring cooler air inland during the day.
+      Step 3: At night, sea releases stored heat, warming coastal air.
+      Step 4: Inland surfaces heat and cool quickly, giving larger day-night temperature ranges.
+    your_turn_question: Why does increasing carbon dioxide in the atmosphere tend
+      to raise global average temperature?
+    verification_question: Which property of water makes oceans slow to warm and cool?
     hint_ladder:
-    - Fossil fuels (coal, oil, natural gas) formed from ancient organic material.
-    - Their formation requires millions of years of heat and pressure.
-    - Humans extract and burn them at a much faster rate.
-    - Therefore they cannot be replenished on human timescales and are non-renewable.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - CO₂ is a greenhouse gas that absorbs outgoing infrared radiation.
+    - More CO₂ means more heat is trapped in the lower atmosphere.
+    - This shifts the energy balance toward warming.
+    - Water’s high specific heat capacity moderates coastal temperatures.
+    source_ref: NZQA AS91191 — Earth Science; iKnow generated content pending official
+      verification
     standard_code: '91191'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

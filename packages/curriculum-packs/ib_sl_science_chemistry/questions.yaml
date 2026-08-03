@@ -22,23 +22,27 @@ phases:
       weak: Isotopes have different numbers of neutrons.
 concepts:
   chemistry:
-    explanation: Chemistry studies matter, its composition, structure, properties,
-      and changes. Atoms are the smallest particles of an element. The periodic table
-      organises elements by atomic number and properties; atoms combine through chemical
-      bonding to form compounds.
-    worked_example: 'Sodium (Na, group 1) reacts with chlorine (Cl, group 17) to form
-      sodium chloride (NaCl).
-
-      Sodium loses one electron to become Na⁺; chlorine gains that electron to become
-      Cl⁻. The oppositely charged ions attract, forming an ionic bond.'
-    your_turn_question: Explain why magnesium oxide has a high melting point.
-    verification_question: What is the difference between an atom and an ion?
+    explanation: Chemical understanding links structure, bonding, and properties.
+      Ionic compounds form giant lattices with high melting points; covalent substances
+      may be small molecules or giant structures like diamond. Moles link the macroscopic
+      mass to the number of particles, and balanced equations give mole ratios for
+      stoichiometric calculations.
+    worked_example: |-
+      How many moles are in 11 g of carbon dioxide (CO₂)? (M_r = 44 g/mol)
+      Step 1: Molar mass of CO₂ = 12 + 2×16 = 44 g/mol.
+      Step 2: moles = mass ÷ molar mass = 11 ÷ 44 = 0.25 mol.
+      Step 3: This is the amount of CO₂ molecules; it contains 0.25 × 6.02×10²³ molecules.
+    your_turn_question: 'Calculate the mass of 0.50 mol of calcium carbonate, CaCO₃.
+      (A_r: Ca=40, C=12, O=16)'
+    verification_question: What is the relationship between moles, mass, and molar
+      mass?
     hint_ladder:
-    - Identify the bonding in magnesium oxide as ionic.
-    - Ionic compounds contain positive Mg²⁺ ions and negative O²⁻ ions.
-    - Strong electrostatic attraction holds the ions in a giant lattice.
-    - A high melting point is needed to overcome these strong forces.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - 'Find the molar mass by adding atomic masses: 40 + 12 + 3×16 = 100 g/mol.'
+    - Use moles = mass / molar mass, rearranged to mass = moles × molar mass.
+    - 'Substitute: mass = 0.50 × 100.'
+    - 'Answer: 50 g.'
+    source_ref: IB SL Science guide; framework reference IB-SL-C.1; iKnow generated
+      content pending official verification
     standard_code: IB-SL-C.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

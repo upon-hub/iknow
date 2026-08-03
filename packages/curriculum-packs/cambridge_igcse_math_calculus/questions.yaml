@@ -19,24 +19,31 @@ phases:
       weak: t = 2.5 seconds because that is when it stops going up.
 concepts:
   calculus:
-    explanation: Calculus studies rates of change and accumulation. Differentiation
-      finds the gradient of a curve at any point. For a power term xⁿ, the derivative
-      is n xⁿ⁻¹. Integration reverses differentiation and finds areas under curves.
-    worked_example: 'Differentiate f(x) = 3x² + 4x.
+    explanation: |-
+      Calculus is the mathematics of change. Differentiation tells us the gradient, or steepness, of a curve at any point. For a power term xⁿ, the derivative is n·xⁿ⁻¹. Integration goes the other way: it builds the original function back from its gradient, and can find areas under curves.
 
-      Using the power rule on each term:
-
-      f''(x) = 2·3x¹ + 1·4 = 6x + 4.
-
-      So the gradient at any point x is 6x + 4.'
-    your_turn_question: Differentiate f(x) = x³ + 5x with respect to x.
-    verification_question: What is the derivative of x⁴ using the power rule?
+      Sketch the curve and mark the gradient at a point:
+      ```iknow-chart
+      kind: line
+      x: 0 1 2 3
+      y: 0 1 4 9
+      ```
+    worked_example: |-
+      Differentiate f(x) = 4x³.
+      Step 1: Identify n = 3 and coefficient 4.
+      Step 2: Apply the power rule: f′(x) = 3·4·x³⁻¹ = 12x².
+      Step 3: Interpret: when x = 2, the gradient is 12·2² = 48.
+    your_turn_question: Find the derivative of f(x) = 5x² and evaluate it at x = 3.
+    verification_question: What does the derivative f′(x) represent on the graph of
+      y = f(x)?
     hint_ladder:
-    - 'Identify each term: x³ and 5x.'
-    - For xⁿ the derivative is n xⁿ⁻¹, so x³ becomes 3x².
-    - The derivative of 5x is 5.
-    - 'Combine: f''(x) = 3x² + 5.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Sketch y = 5x²; the gradient is positive and increases as x moves away from
+      0.
+    - 'Use the power rule: bring the exponent down and reduce it by 1.'
+    - f′(x) = 10x.
+    - At x = 3 the gradient is 30.
+    source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-7.1; iKnow generated
+      content pending official verification
     standard_code: 0580-7.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

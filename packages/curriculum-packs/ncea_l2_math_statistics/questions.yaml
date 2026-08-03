@@ -21,23 +21,30 @@ phases:
       weak: The mean is 69.8 which is lower than most marks.
 concepts:
   statistics:
-    explanation: Statistics collects, organises, analyses, and interprets data. Key
-      ideas include measures of centre (mean, median, mode), spread (range, standard
-      deviation), and probability as a measure of likelihood.
-    worked_example: 'Find the mean of 4, 7, 8, 9, 12.
+    explanation: |-
+      Statistical reasoning moves beyond single numbers to distributions and associations. Measures of spread such as interquartile range and standard deviation describe variability, while probability models help us predict and compare outcomes. Always report statistics with the correct units and in the context of the question.
 
-      Sum = 4 + 7 + 8 + 9 + 12 = 40.
-
-      There are 5 values, so mean = 40 / 5 = 8.'
-    your_turn_question: 'Find the mean and range of these test scores: 12, 15, 9,
-      18, 11.'
-    verification_question: How is the mean different from the median of a data set?
+      Summarise data in a table:
+      ```iknow-table
+      | Value | 5 | 8 | 9 | 12 | 16 |
+      |-------|---|---|---|---|---|
+      ```
+    worked_example: |-
+      Find the median and interquartile range of 4, 7, 8, 10, 12, 15, 18.
+      Step 1: There are 7 ordered values. Median = 4th value = 10.
+      Step 2: Lower half = 4, 7, 8 → Q1 = 7.
+      Step 3: Upper half = 12, 15, 18 → Q3 = 15.
+      Step 4: IQR = Q3 − Q1 = 15 − 7 = 8.
+    your_turn_question: Find the median and interquartile range of 2, 5, 6, 9, 11,
+      14, 17, 20.
+    verification_question: For an even number of values, how is the median calculated?
     hint_ladder:
-    - Add all the scores to find the total.
-    - Count how many scores there are.
-    - Mean = total ÷ number of scores.
-    - Range = largest score - smallest score.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Order the data and locate the median position.
+    - Find the median of the lower half to get Q1.
+    - Find the median of the upper half to get Q3.
+    - IQR = Q3 − Q1; median here is 10, IQR = 11 − 5.5 = 5.5.
+    source_ref: NZQA AS91260 — Statistics; iKnow generated content pending official
+      verification
     standard_code: '91260'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

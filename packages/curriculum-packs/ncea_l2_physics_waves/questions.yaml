@@ -24,24 +24,29 @@ phases:
       weak: Waves spread out more through a small gap.
 concepts:
   waves:
-    explanation: 'A wave transfers energy without transferring matter. The wave equation
-      relates speed (v), frequency (f), and wavelength (λ): v = f λ. Reflection, refraction,
-      diffraction, and superposition describe how waves interact with boundaries and
-      each other.'
-    worked_example: 'A water wave has frequency 2 Hz and wavelength 3 m. Find its
-      speed.
+    explanation: |-
+      Wave behaviour follows conservation of energy and boundary conditions. At a fixed end, reflection inverts the pulse; at a free end, it does not. Refraction changes wavelength because speed changes while frequency is determined by the source. Two-source interference produces patterns of constructive and destructive superposition depending on path difference.
 
-      Using v = f λ: v = 2 × 3 = 6 m/s.'
-    your_turn_question: A sound wave has frequency 500 Hz and speed 340 m/s. Calculate
-      its wavelength.
-    verification_question: What stays constant when a wave crosses a boundary into
-      a different medium?
+      Visualise with a wave diagram:
+      ```iknow-diagram
+      kind: wave
+      labels: crest, trough, wavelength λ
+      ```
+    worked_example: |-
+      Light of wavelength 600 nm in air enters glass of refractive index 1.5. Find the wavelength in glass.
+      Step 1: Frequency is unchanged, so v_glass / v_air = λ_glass / λ_air = 1/n.
+      Step 2: λ_glass = λ_air / n = 600 nm / 1.5 = 400 nm.
+      Step 3: The speed in glass is also reduced by the same factor.
+    your_turn_question: A water wave of wavelength 4 cm moves from deep water into
+      shallow water where its speed halves. Find the new wavelength.
+    verification_question: When a wave slows down entering a new medium, does its
+      wavelength increase or decrease?
     hint_ladder:
-    - Write the wave equation v = f λ.
-    - 'Rearrange to make wavelength the subject: λ = v / f.'
-    - Substitute v = 340 m/s and f = 500 Hz.
-    - 'Answer: λ = 340 / 500 = 0.68 m.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - 'Identify what stays constant: frequency is set by the source.'
+    - Use v = fλ; if v halves and f is constant, λ must also halve.
+    - New wavelength = 4 cm / 2 = 2 cm.
+    - Sketch wavefronts closer together in the slower medium.
+    source_ref: NZQA AS91168 — Waves; iKnow generated content pending official verification
     standard_code: '91168'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

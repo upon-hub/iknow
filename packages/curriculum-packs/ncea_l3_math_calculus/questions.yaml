@@ -19,24 +19,30 @@ phases:
       weak: t = 2.5 seconds because that is when it stops going up.
 concepts:
   calculus:
-    explanation: Calculus studies rates of change and accumulation. Differentiation
-      finds the gradient of a curve at any point. For a power term xⁿ, the derivative
-      is n xⁿ⁻¹. Integration reverses differentiation and finds areas under curves.
-    worked_example: 'Differentiate f(x) = 3x² + 4x.
+    explanation: |-
+      Advanced calculus extends differentiation and integration to composite, product, quotient, and parametric functions, and applies them to optimisation, related rates, and volumes of revolution. A rigorous solution states assumptions, uses the correct technique for the structure of the function, and interprets results in context.
 
-      Using the power rule on each term:
-
-      f''(x) = 2·3x¹ + 1·4 = 6x + 4.
-
-      So the gradient at any point x is 6x + 4.'
-    your_turn_question: Differentiate f(x) = x³ + 5x with respect to x.
-    verification_question: What is the derivative of x⁴ using the power rule?
+      Sketch the curve and mark the gradient at a point:
+      ```iknow-chart
+      kind: line
+      x: 0 1 2 3
+      y: 0 1 4 9
+      ```
+    worked_example: |-
+      Differentiate y = (3x² + 1)⁴ using the chain rule.
+      Step 1: Let u = 3x² + 1, so y = u⁴.
+      Step 2: du/dx = 6x and dy/du = 4u³.
+      Step 3: dy/dx = dy/du · du/dx = 4u³ · 6x = 24x(3x² + 1)³.
+    your_turn_question: Use the chain rule to differentiate y = (2x + 5)³.
+    verification_question: When using the chain rule, what two derivatives do you
+      multiply together?
     hint_ladder:
-    - 'Identify each term: x³ and 5x.'
-    - For xⁿ the derivative is n xⁿ⁻¹, so x³ becomes 3x².
-    - The derivative of 5x is 5.
-    - 'Combine: f''(x) = 3x² + 5.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Identify the inner function u = 2x + 5 and the outer function y = u³.
+    - Differentiate the outer function with respect to u.
+    - Differentiate the inner function with respect to x.
+    - 'Multiply the results: dy/dx = 3u² · 2 = 6(2x + 5)².'
+    source_ref: NZQA AS91578 — Calculus; iKnow generated content pending official
+      verification
     standard_code: '91578'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

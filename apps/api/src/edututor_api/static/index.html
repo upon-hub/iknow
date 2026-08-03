@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>iKnow — AI tutor</title>
+<link rel="stylesheet" href="/static/rich-content.css" />
 <style>
   :root {
     color-scheme: light;
@@ -737,6 +738,15 @@
 
   .fallback-bubble { display: flex; flex-direction: column; gap: 10px; }
   .fallback-bubble p { margin: 0; color: var(--muted); }
+
+  /* iKnow inline SVG diagrams / charts / tables (rendered by rich-content.js) */
+  .iknow-viz { margin: .7em 0; }
+  .iknow-viz svg { display: block; max-width: 100%; height: auto; }
+  .iknow-viz table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; }
+  .iknow-viz th, .iknow-viz td { border: 1px solid var(--line-strong); padding: 6px 8px; text-align: left; }
+  .iknow-viz th { background: var(--accent-dim); color: var(--ink); font-weight: 650; }
+  .iknow-viz tr:nth-child(even) { background: var(--surface-soft); }
+  .iknow-viz-caption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 </style>
@@ -2362,6 +2372,10 @@ function formatTutorReply(raw) {
     });
   // Run Markdown on the text-only body.
   let html = window.marked.parse(md, { breaks: true, gfm: true });
+  // Render iKnow rich content blocks: tables, charts, pies, diagrams.
+  if (window.iKnowRichContent && window.iKnowRichContent.processRichContent) {
+    html = window.iKnowRichContent.processRichContent(html);
+  }
   // Restore and render math using KaTeX directly.
   html = html.replace(/\x00I(\d+)\x00/g, (_, i) => renderKaTeX(inlineMath[+i], false));
   html = html.replace(/\x00D(\d+)\x00/g, (_, i) => renderKaTeX(displayMath[+i], true));
@@ -2721,5 +2735,6 @@ function toggleTheme() {
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="/static/rich-content.js"></script>
 
 </body>

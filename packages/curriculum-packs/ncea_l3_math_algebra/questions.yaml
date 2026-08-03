@@ -19,26 +19,30 @@ phases:
       weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
 concepts:
   algebra:
-    explanation: Algebra uses letters to represent unknown numbers. A linear equation
-      keeps the unknown to the first power (for example, 2x + 5 = 13). To solve it,
-      perform the same operation to both sides until the unknown is isolated. Always
-      check your answer by substituting it back.
-    worked_example: 'Solve 4x + 3 = 19.
+    explanation: |-
+      Algebra provides the language for modelling relationships. At advanced levels you manipulate polynomials, rational expressions, and equations with parameters, using exact form and rigorous justification. The key discipline is to identify the structure of the equation, choose an efficient transformation, and verify that solutions lie in the permitted domain.
 
-      Subtract 3 from both sides: 4x = 16.
-
-      Divide both sides by 4: x = 4.
-
-      Check: 4(4) + 3 = 16 + 3 = 19. ✓'
-    your_turn_question: Solve 7x - 8 = 13. Show your steps and check your answer.
-    verification_question: What is the correct first step to isolate x in 7x - 8 =
-      13?
+      On a number-line, isolate the variable by reversing each operation in turn:
+      ```iknow-chart
+      kind: number-line
+      range: -5 10
+      mark: 4 label x
+      ```
+    worked_example: |-
+      Solve x² − 5x + 6 = 0 exactly and interpret the roots.
+      Step 1: Factorise: (x − 2)(x − 3) = 0.
+      Step 2: Apply the null factor law: x − 2 = 0 or x − 3 = 0.
+      Step 3: x = 2 or x = 3.
+      Step 4: Check both: 2² − 5(2) + 6 = 0 and 3² − 5(3) + 6 = 0. ✓
+    your_turn_question: Solve x² + 7x + 10 = 0 by factorising, then verify each root.
+    verification_question: Which algebraic property lets us conclude that if a product
+      equals zero, one factor must be zero?
     hint_ladder:
-    - 'Write the equation: 7x - 8 = 13.'
-    - 'Undo the subtraction by adding 8 to both sides: 7x = 21.'
-    - 'Divide both sides by the coefficient 7: x = 3.'
-    - 'Check by substituting: 7(3) - 8 = 21 - 8 = 13. ✓'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Look for two numbers that multiply to 10 and add to 7.
+    - Rewrite the quadratic as a product of two binomials.
+    - Set each factor equal to zero and solve.
+    - Substitute each root back into the original equation to verify.
+    source_ref: NZQA AS91577 — Algebra; iKnow generated content pending official verification
     standard_code: '91577'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

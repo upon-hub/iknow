@@ -21,23 +21,31 @@ phases:
       weak: The mean is 69.8 which is lower than most marks.
 concepts:
   statistics:
-    explanation: Statistics collects, organises, analyses, and interprets data. Key
-      ideas include measures of centre (mean, median, mode), spread (range, standard
-      deviation), and probability as a measure of likelihood.
-    worked_example: 'Find the mean of 4, 7, 8, 9, 12.
+    explanation: |-
+      Advanced statistics formalises inference: using sample statistics to estimate population parameters and quantifying uncertainty. Conditional probability, distributions, hypothesis testing, and correlation all rely on clear assumptions and careful interpretation. A good answer states the model, shows the calculation, and explains what the result means in context.
 
-      Sum = 4 + 7 + 8 + 9 + 12 = 40.
-
-      There are 5 values, so mean = 40 / 5 = 8.'
-    your_turn_question: 'Find the mean and range of these test scores: 12, 15, 9,
-      18, 11.'
-    verification_question: How is the mean different from the median of a data set?
+      Summarise data in a table:
+      ```iknow-table
+      | Value | 5 | 8 | 9 | 12 | 16 |
+      |-------|---|---|---|---|---|
+      ```
+    worked_example: |-
+      A bag contains 4 red and 6 blue marbles. Two marbles are drawn without replacement. Find P(both red).
+      Step 1: P(first red) = 4/10.
+      Step 2: After removing one red, P(second red) = 3/9.
+      Step 3: P(both red) = (4/10)·(3/9) = 12/90 = 2/15 ≈ 0.133.
+    your_turn_question: Three cards are drawn without replacement from a standard
+      52-card deck. Find the probability that the first two are hearts and the third
+      is not a heart.
+    verification_question: Why does the denominator decrease after each draw without
+      replacement?
     hint_ladder:
-    - Add all the scores to find the total.
-    - Count how many scores there are.
-    - Mean = total ÷ number of scores.
-    - Range = largest score - smallest score.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - For the first heart, 13 of 52 cards are hearts.
+    - After one heart is removed, 12 of 51 cards are hearts.
+    - After two hearts are removed, 39 of 50 cards are not hearts.
+    - Multiply the three probabilities and simplify.
+    source_ref: IB HL Mathematics guide; framework reference IB-HL-S.1; iKnow generated
+      content pending official verification
     standard_code: IB-HL-S.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

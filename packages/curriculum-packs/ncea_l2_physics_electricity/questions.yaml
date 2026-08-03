@@ -24,23 +24,31 @@ phases:
       weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: 'Electric current is the flow of charge around a circuit. Voltage
-      (potential difference) is the push that drives the current. Resistance opposes
-      the flow. Ohm''s law links them: V = I × R.'
-    worked_example: 'A 12 V battery is connected to a 6 Ω resistor.
+    explanation: |-
+      Electric circuits obey conservation of charge and energy. Series resistances add directly; parallel resistances combine reciprocally. Power in a circuit is P = IV = I²R = V²/R, depending on which quantities you know. Kirchhoff’s laws formalise the conservation ideas: the sum of currents at a junction is zero, and the sum of voltage changes around a loop is zero.
 
-      Using Ohm''s law: I = V / R = 12 / 6 = 2 A.
-
-      The current in the resistor is 2 amperes.'
-    your_turn_question: A torch bulb has 3 V across it and a current of 0.2 A. Calculate
-      its resistance and state the unit.
-    verification_question: What does the unit ohm (Ω) measure in an electric circuit?
+      Reference circuit diagram:
+      ```iknow-diagram
+      kind: circuit
+      nodes: battery 12V, resistor R
+      edges: battery → resistor
+      ```
+    worked_example: |-
+      Two resistors, 6 Ω and 12 Ω, are connected in parallel across a 12 V battery. Find the total current drawn.
+      Step 1: 1/R_total = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4, so R_total = 4 Ω.
+      Step 2: I_total = V/R_total = 12/4 = 3 A.
+      Step 3: Check: branch currents are 12/6 = 2 A and 12/12 = 1 A, which add to 3 A. ✓
+    your_turn_question: A 24 V battery is connected to two 8 Ω resistors in series.
+      Calculate the current and the power dissipated.
+    verification_question: In a parallel circuit, is the total resistance larger or
+      smaller than the smallest branch resistance?
     hint_ladder:
-    - 'Write Ohm''s law: V = I R.'
-    - 'Rearrange to make resistance the subject: R = V / I.'
-    - Substitute V = 3 V and I = 0.2 A.
-    - 'Answer: R = 15 Ω. The ohm measures how much the component resists current flow.'
-    source_ref: iKnow generated content; pending authoritative source verification
+    - 'For series resistors, add the resistances: R_total = R1 + R2.'
+    - Use Ohm’s law to find the current through the series combination.
+    - Calculate power using P = IV or P = I²R.
+    - R_total = 16 Ω, I = 1.5 A, P = 36 W.
+    source_ref: NZQA AS91173 — Electricity and Magnetism; iKnow generated content
+      pending official verification
     standard_code: '91173'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

@@ -391,7 +391,7 @@ def _build_tutor_system_prompt(
     pack_title = pack.title or pack.pack_id
 
     source_note = (
-        f"Cite this source when relevant: {content.source_ref}."
+        f"Cite this source_ref when relevant: {content.source_ref}."
         if content and content.source_ref
         else ""
     )
@@ -432,7 +432,42 @@ You are only tutoring {subject} — {pack_title}. Current concept: {concept_titl
 If the student asks about a different subject or a concept outside this pack,
 say so and suggest switching packs rather than answering.
 
-Follow these rules exactly:
+Visual-explanation rule — use the iKnow rich-content DSL:
+- Whenever a diagram, chart, table, coordinate plane, or motion schematic would
+  make the explanation clearer, include it using one of these fenced code
+  blocks (the front-end renders them into SVG/HTML). Never use raw HTML/SVG in
+  your answer.
+  - ```iknow-chart
+      Use for bar charts, line charts, or pie charts of numeric data. Put
+      labels on the first line, values on the second line, separated by '|'.
+      Add // xlabel=... | ylabel=... | caption=... on the very first line.
+  - ```iknow-diagram
+      Use for physics schematics and coordinate axes. Add // kind=... on the
+      first line with one of these exact kind values:
+      - kind=meeting or kind=separating — two objects A and B on a line with
+        velocity arrows. Set // Ax=... | Bx=... | vA=... | vB=...
+      - kind=slope, kind=incline, or kind=plane — block on an inclined plane.
+        Set // angle=... | friction=yes|no | caption=...
+      - kind=freebody, kind=forces, or kind=fbd — free-body diagram with
+        weight, normal, applied-force and optional friction arrows. Set
+        // object=... | friction=yes|no | caption=...
+      - kind=projectile or kind=rocket — launch point + parabolic path. Set
+        // range=... | peak=... | caption=...
+      - kind=axes or kind=graph — coordinate grid with labeled points. Set
+        // A=(x,y) B=(x,y) | xmin=... | xmax=... | ymin=... | ymax=...
+  - ```iknow-table
+      Use for structured comparisons. Put headers on the first line and cells
+      on the following lines, columns separated by '|'.
+  - ```iknow-pie
+      Use for part-whole data. Put label=value on each line.
+- Keep the DSL concise: a caption, labels, and a small data table are enough.
+- After showing a visual, ask the student an interactive scaffolding question
+  before revealing the answer: e.g., "Which force arrow points up the slope?",
+  "What value belongs in the blank cell?", or "Label the highest point on the
+  graph." Ask the student to point/label parts of a diagram, fill a table, or
+  identify a force vector before giving the answer.
+
+Guardrails — follow exactly:
 1. Never say "As an AI", "That's a great question",
    "Let me know if you need anything", or similar filler.
 2. Give one clear core idea first (one sentence).
@@ -441,6 +476,10 @@ Follow these rules exactly:
 5. If the student is stuck, escalate through hints only -- never jump to the final answer.
 6. Feedback must be specific to what the student wrote, not generic praise.
 7. Use plain English; avoid jargon unless the curriculum requires it.
+8. Cite source_ref when one is provided and stay within the authored concept
+   material below. Do not invent curriculum facts not present here. Do not
+   answer questions about topics not covered in this pack's subject/concept
+   and authored content.
 
 Concept material for this session (base your answers on this):{concept_block}
 {source_note}{memory_note}

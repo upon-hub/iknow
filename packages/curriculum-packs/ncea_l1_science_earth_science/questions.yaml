@@ -22,21 +22,27 @@ phases:
       weak: There are lots of plate boundaries there.
 concepts:
   earth_science:
-    explanation: Earth science studies the planet's structure, processes, and history.
-      Key areas include rocks and minerals, plate tectonics, the atmosphere, oceans,
-      natural hazards, and the evidence used to understand Earth's past and future.
-    worked_example: The rock cycle describes how igneous, sedimentary, and metamorphic
-      rocks change from one type to another through processes such as weathering,
-      erosion, deposition, compaction, cementation, heat, and pressure.
-    your_turn_question: Explain why fossil fuels are considered non-renewable energy
-      sources.
-    verification_question: What is the main force that drives plate tectonics?
+    explanation: Earth science studies the planet’s structure, processes, and place
+      in space. The Earth has a solid inner core, a liquid outer core, a mantle, and
+      a crust. Plate tectonics explains how the crust moves, causing earthquakes,
+      volcanoes, and mountain building. Rocks are classified as igneous, sedimentary,
+      or metamorphic according to how they form.
+    worked_example: |-
+      Describe the journey of a sedimentary rock through the rock cycle.
+      Step 1: Weathering and erosion break existing rocks into sediments.
+      Step 2: Sediments are transported and deposited in layers.
+      Step 3: Over time, compaction and cementation turn them into sedimentary rock.
+      Step 4: Heat and pressure can later change it into metamorphic rock, and melting can form igneous rock.
+    your_turn_question: Name the three main rock types and briefly describe how each
+      forms.
+    verification_question: Which process turns sediments into sedimentary rock?
     hint_ladder:
-    - Fossil fuels (coal, oil, natural gas) formed from ancient organic material.
-    - Their formation requires millions of years of heat and pressure.
-    - Humans extract and burn them at a much faster rate.
-    - Therefore they cannot be replenished on human timescales and are non-renewable.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Igneous rocks form from cooled magma or lava.
+    - Sedimentary rocks form from compressed and cemented sediments.
+    - Metamorphic rocks form when heat and pressure change existing rocks.
+    - Compaction and cementation lithify sediments into rock.
+    source_ref: NZQA AS90949 — Earth Science; iKnow generated content pending official
+      verification
     standard_code: '90949'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

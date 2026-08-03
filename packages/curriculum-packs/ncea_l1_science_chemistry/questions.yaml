@@ -22,23 +22,27 @@ phases:
       weak: Isotopes have different numbers of neutrons.
 concepts:
   chemistry:
-    explanation: Chemistry studies matter, its composition, structure, properties,
-      and changes. Atoms are the smallest particles of an element. The periodic table
-      organises elements by atomic number and properties; atoms combine through chemical
-      bonding to form compounds.
-    worked_example: 'Sodium (Na, group 1) reacts with chlorine (Cl, group 17) to form
-      sodium chloride (NaCl).
-
-      Sodium loses one electron to become Na⁺; chlorine gains that electron to become
-      Cl⁻. The oppositely charged ions attract, forming an ionic bond.'
-    your_turn_question: Explain why magnesium oxide has a high melting point.
-    verification_question: What is the difference between an atom and an ion?
+    explanation: Chemistry studies matter, its composition, and the changes it undergoes.
+      Atoms are made of protons, neutrons, and electrons; elements contain only one
+      type of atom, while compounds contain atoms of different elements chemically
+      bonded. Chemical equations must be balanced to show atoms are conserved in a
+      reaction.
+    worked_example: |-
+      Balance the equation H₂ + O₂ → H₂O.
+      Step 1: Count atoms on each side: left has 2 H and 2 O; right has 2 H and 1 O.
+      Step 2: Place a 2 in front of H₂O: H₂ + O₂ → 2H₂O.
+      Step 3: Now right has 4 H, so place 2 in front of H₂: 2H₂ + O₂ → 2H₂O.
+      Step 4: Check: 4 H and 2 O on each side. ✓
+    your_turn_question: Balance the equation Mg + O₂ → MgO.
+    verification_question: In a balanced chemical equation, what is conserved on both
+      sides?
     hint_ladder:
-    - Identify the bonding in magnesium oxide as ionic.
-    - Ionic compounds contain positive Mg²⁺ ions and negative O²⁻ ions.
-    - Strong electrostatic attraction holds the ions in a giant lattice.
-    - A high melting point is needed to overcome these strong forces.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - Count atoms of each element on both sides.
+    - Add coefficients to balance the oxygen first.
+    - Then adjust magnesium to match.
+    - 'Answer: 2Mg + O₂ → 2MgO.'
+    source_ref: NZQA AS90932 — Chemistry; iKnow generated content pending official
+      verification
     standard_code: '90932'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

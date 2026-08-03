@@ -22,21 +22,27 @@ phases:
       weak: There are lots of plate boundaries there.
 concepts:
   earth_science:
-    explanation: Earth science studies the planet's structure, processes, and history.
-      Key areas include rocks and minerals, plate tectonics, the atmosphere, oceans,
-      natural hazards, and the evidence used to understand Earth's past and future.
-    worked_example: The rock cycle describes how igneous, sedimentary, and metamorphic
-      rocks change from one type to another through processes such as weathering,
-      erosion, deposition, compaction, cementation, heat, and pressure.
-    your_turn_question: Explain why fossil fuels are considered non-renewable energy
-      sources.
-    verification_question: What is the main force that drives plate tectonics?
+    explanation: Advanced Earth science integrates geology, oceanography, meteorology,
+      and astronomy. Plate boundaries are classified by relative motion, and their
+      geology, seismicity, and volcanism reflect mantle processes. Climate models
+      combine radiative forcing, feedbacks, and ocean-atmosphere coupling, and geological
+      evidence records past changes in Earth’s systems.
+    worked_example: |-
+      Describe the evidence for continental drift and how it supports plate tectonics.
+      Step 1: Matching coastlines and fossils on opposite sides of oceans suggest continents were once joined.
+      Step 2: Similar rock sequences and mountain belts line up when continents are reconstructed.
+      Step 3: Palaeomagnetic data show apparent polar wander and sea-floor spreading.
+      Step 4: These lines of evidence are explained by rigid plates moving on a convecting mantle.
+    your_turn_question: Explain how sea-floor spreading provides evidence for plate
+      tectonics and why the ocean floor is youngest near mid-ocean ridges.
+    verification_question: What process in the mantle is thought to drive plate motion?
     hint_ladder:
-    - Fossil fuels (coal, oil, natural gas) formed from ancient organic material.
-    - Their formation requires millions of years of heat and pressure.
-    - Humans extract and burn them at a much faster rate.
-    - Therefore they cannot be replenished on human timescales and are non-renewable.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - New crust forms at mid-ocean ridges where magma rises and solidifies.
+    - Magnetic minerals record the Earth’s field direction at the time of cooling.
+    - Striped magnetic patterns symmetric about the ridge show spreading.
+    - Mantle convection provides the driving force for plate movement.
+    source_ref: Cambridge A-Level Science; syllabus section 9693-A1.1; iKnow generated
+      content pending official verification
     standard_code: 9693-A1.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:04:33.171947+00:00'

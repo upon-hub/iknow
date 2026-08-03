@@ -22,23 +22,28 @@ phases:
       weak: Plants have chloroplasts and animals don't.
 concepts:
   biology:
-    explanation: Biology is the study of living things. All living organisms are made
-      of cells, carry out life processes such as respiration and nutrition, respond
-      to their environment, grow, reproduce, and maintain homeostasis.
-    worked_example: 'Name the seven life processes shared by living organisms.
-
-      Movement, respiration, sensitivity, growth, reproduction, excretion, nutrition
-      (MRS GREN).'
-    your_turn_question: Explain why a virus is often considered non-living outside
-      a host cell, using two characteristics of life.
-    verification_question: What is the smallest unit of life in most organisms?
+    explanation: Biology is the study of living things. All organisms are made of
+      cells, carry out life processes, respond to their environment, grow, reproduce,
+      and maintain a stable internal environment. The cell is the basic unit of life,
+      with structures such as the nucleus, cytoplasm, cell membrane, and mitochondria
+      performing specialised roles.
+    worked_example: |-
+      Describe the roles of three cell structures.
+      Step 1: Cell membrane — controls what enters and leaves the cell.
+      Step 2: Nucleus — contains genetic instructions and controls cell activities.
+      Step 3: Mitochondria — release energy from respiration for the cell’s use.
+    your_turn_question: Name two structures found in plant cells but not in animal
+      cells and explain their functions.
+    verification_question: What is the smallest unit that can carry out all life processes
+      in most organisms?
     hint_ladder:
-    - 'List the characteristics of living things: movement, respiration, sensitivity,
-      growth, reproduction, excretion, nutrition.'
-    - A virus has genetic material but no cellular machinery.
-    - Outside a host it cannot reproduce or respire independently.
-    - Therefore it is not considered fully alive on its own.
-    source_ref: iKnow generated content; pending authoritative source verification
+    - 'Recall MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction,
+      Excretion, Nutrition.'
+    - Plant cells have a cell wall for support and chloroplasts for photosynthesis.
+    - Chloroplasts contain chlorophyll to trap light energy.
+    - Animal cells lack these structures.
+    source_ref: Cambridge IGCSE Science; syllabus section 0610-1.1; iKnow generated
+      content pending official verification
     standard_code: 0610-1.1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'
