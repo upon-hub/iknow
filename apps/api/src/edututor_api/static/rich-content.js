@@ -124,6 +124,40 @@
     return wrapViz(svg, meta.caption);
   }
 
+  function renderNumberLine(body, meta) {
+    const W = 420, H = 120, pad = 40;
+    let min = parseFloat(meta.min) || -10;
+    let max = parseFloat(meta.max) || 10;
+    if (min >= max) { min = -10; max = 10; }
+    const points = [];
+    const re = /([-+]?\d+(?:\.\d+)?)\s*:\s*([^\n]+)/g;
+    let m;
+    while ((m = re.exec(body)) !== null) {
+      points.push({ x: parseFloat(m[1]), label: m[2].trim() });
+    }
+    const scale = (W - 2 * pad) / (max - min);
+    const mapX = (v) => pad + (v - min) * scale;
+    const y = H / 2;
+    let svg = svgOpen(W, H);
+    svg += `<line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" class="iknow-axis" />`;
+    const step = Math.max(1, Math.round((max - min) / 10));
+    for (let v = Math.ceil(min); v <= Math.floor(max); v += step) {
+      const x = mapX(v);
+      svg += `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" class="iknow-axis" />`;
+      svg += `<text x="${x}" y="${y + 22}" text-anchor="middle" class="iknow-bar-label">${v}</text>`;
+    }
+    points.forEach((p) => {
+      const x = mapX(p.x);
+      svg += `<circle cx="${x}" cy="${y}" r="6" class="iknow-object" fill="var(--accent, #0f766e)" />`;
+      svg += `<text x="${x}" y="${y - 12}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(p.label)}</text>`;
+    });
+    if (meta.caption) {
+      svg += `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(meta.caption)}</text>`;
+    }
+    svg += '</svg>';
+    return wrapViz(svg, '');
+  }
+
   function renderAxes(body, meta) {
     const W = 360, H = 260, pad = 30;
     const pairs = [];
@@ -272,6 +306,7 @@
     if (kind === 'freebody' || kind === 'forces' || kind === 'fbd') return renderFreeBody(body, meta);
     if (kind === 'projectile' || kind === 'rocket') return renderProjectile(body, meta);
     if (kind === 'axes' || kind === 'graph') return renderAxes(body, meta);
+    if (kind === 'numberline') return renderNumberLine(body, meta);
     return renderAxes(body, meta);
   }
 
