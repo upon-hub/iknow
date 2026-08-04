@@ -79,6 +79,7 @@ class Session:
     surface: Surface = Surface.CHAT
     session_id: str = field(default_factory=lambda: uuid.uuid4().hex)
     phase: Phase = Phase.OPEN
+    question_shown_at: datetime | None = field(default=None, repr=False)
 
     def _advance(self) -> Phase:
         idx = _PHASE_ORDER.index(self.phase)
@@ -105,6 +106,11 @@ class Session:
             schema_name=self.pack.credential_schema,
         )
 
+        now = datetime.now(UTC)
+        time_spent_seconds: int | None = None
+        if self.question_shown_at is not None:
+            time_spent_seconds = max(0, int((now - self.question_shown_at).total_seconds()))
+
         await self.store.append(
             AttemptEvent(
                 student_id=self.student_id,
@@ -114,11 +120,13 @@ class Session:
                 schema_name=self.pack.credential_schema,
                 surface=self.surface,
                 session_id=self.session_id,
-                timestamp=datetime.now(UTC),
+                timestamp=now,
                 provider_name=self.provider_name,
                 model_name=self.model_name,
+                time_spent_seconds=time_spent_seconds,
             )
         )
+        self.question_shown_at = now
         return TurnResult(
             phase=current,
             band=result.band,
@@ -129,6 +137,7 @@ class Session:
 
     def open(self) -> Phase:
         self.phase = Phase.ANCHOR
+        self.question_shown_at = datetime.now(UTC)
         return self.phase
 
     def close(self) -> Phase:

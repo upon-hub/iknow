@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 
 from edututor_api.auth.dependency import SESSION_COOKIE, current_parent, current_user
 from edututor_api.auth.models import (
+    BecomeParentResponse,
     ChangePasswordBody,
     ChildProfileCreate,
     ChildProfileResponse,
@@ -24,6 +25,7 @@ from edututor_api.auth.service import (
     authenticate_user,
     change_password,
     confirm_password_reset,
+    convert_to_parent,
     create_child_profile,
     create_session_token,
     get_profiles_bundle,
@@ -31,6 +33,7 @@ from edututor_api.auth.service import (
     list_child_profiles_for_user,
     register_user,
     request_password_reset,
+    unlink_child,
     update_child_profile,
     update_student_profile,
 )
@@ -165,3 +168,37 @@ async def list_children(
     user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> list[ChildProfileResponse]:
     return await list_child_profiles_for_user(user)
+
+
+@router.delete("/children/{child_id}")
+async def delete_child(
+    child_id: str,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> dict[str, str]:
+    try:
+        await unlink_child(parent, child_id)
+    except LookupError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    return {"status": "ok"}
+
+
+@router.post("/become-parent", response_model=BecomeParentResponse)
+async def become_parent(
+    response: Response,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> BecomeParentResponse:
+    """Convert the current student account into a parent account.
+
+    After conversion the user can manage child profiles but can no longer start
+    tutor sessions as a student. A fresh session cookie with the new role is issued.
+    """
+    try:
+        updated = await convert_to_parent(user)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    token = create_session_token(updated)
+    _set_session_cookie(response, token)
+    return BecomeParentResponse(
+        user=updated,
+        message="Account converted to parent. Sign in again if anything looks stale.",
+    )

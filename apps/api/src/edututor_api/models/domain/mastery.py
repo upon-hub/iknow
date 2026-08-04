@@ -74,6 +74,10 @@ class AttemptEvent(BaseModel):
     timestamp: datetime
     provider_name: str = "unknown"
     model_name: str = "unknown"
+    # Time spent on this specific attempt, in seconds, measured from the moment the
+    # question was presented until the answer was submitted. Optional for events
+    # created by older code or bulk imports.
+    time_spent_seconds: int | None = None
 
 
 class DisplayState(StrEnum):

@@ -56,11 +56,12 @@ from edututor_api.auth.service import (
     link_child_by_email,
     list_linked_children_for_parent,
     unlink_child,
+    update_child_courses,
 )
 from edututor_api.config import settings
 from edututor_api.curriculum.pack import CurriculumPack, PackRegistry
 from edututor_api.llm.provider import build_llm, build_vision_client
-from edututor_api.models.domain import ConceptContent, compute_learner_state
+from edututor_api.models.domain import ConceptContent, GradeBand, compute_learner_state
 from edututor_api.models.domain.mastery import AttemptEvent, DisplayState, Hurdle, Surface
 from edututor_api.services.digest import render_html, render_text
 from edututor_api.services.marking import mark_answer
@@ -71,6 +72,18 @@ from edututor_api.services.smtp_health import check_smtp_reachable
 from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
+
+
+async def _assert_parent_of(parent: UserResponse, student_id: str) -> None:
+    """Raise 404 unless the parent has a child profile linked to this student."""
+    from edututor_api.auth.service import get_user_by_id
+
+    user = await get_user_by_id(student_id)
+    if user is None or user.role != "student":
+        raise HTTPException(status_code=404, detail="student not found")
+    linked = await list_linked_children_for_parent(parent)
+    if not any(child.linked_user_id == student_id for child in linked):
+        raise HTTPException(status_code=403, detail="not linked to this student")
 
 
 def _default_ready_pack_id() -> str | None:
@@ -336,6 +349,27 @@ class ChildrenResponse(BaseModel):
 
 class LinkChildRequest(BaseModel):
     student_email: str
+
+
+class UpdateChildCoursesRequest(BaseModel):
+    selected_pack_ids: list[str]
+
+
+class SessionAttempt(BaseModel):
+    concept_id: str
+    hurdle: str
+    display_state: str
+    time_spent_seconds: int | None
+    timestamp: str
+    band: str | None = None
+
+
+class SessionReport(BaseModel):
+    session_id: str
+    started_at: str
+    ended_at: str | None = None
+    total_time_seconds: int
+    attempts: list[SessionAttempt]
 
 
 def _mastery_payload(student_id: str, concept_id: str, events: list[Any]) -> dict[str, Any]:
@@ -1409,6 +1443,7 @@ async def parent_concepts(
     _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> dict[str, Any]:
     """Concept-level learner state for the parent dashboard."""
+    await _assert_parent_of(_parent, student_id)
     pack_id = _default_ready_pack_id()
     if pack_id is None:
         raise HTTPException(status_code=400, detail="No course is ready yet")
@@ -1435,8 +1470,77 @@ async def link_child(
             "linked_user_id": result.linked_user_id,
             "linked_email": result.email,
         }
-    except ValueError as exc:
+    except (LookupError, ValueError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/api/parent/{student_id}/courses")
+async def update_parent_child_courses(
+    student_id: str,
+    req: UpdateChildCoursesRequest,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> dict[str, Any]:
+    """Parent updates the courses (packs) attached to a linked child."""
+    try:
+        await update_child_courses(
+            parent, student_id, list(req.selected_pack_ids)
+        )
+    except (LookupError, ValueError, PermissionError) as exc:
+        status_code = 403 if isinstance(exc, PermissionError) else 404
+        raise HTTPException(status_code=status_code, detail=str(exc)) from exc
+    # Return the refreshed course list.
+    return await parent_courses(student_id, parent)
+
+
+@app.get("/api/parent/{student_id}/report")
+async def parent_session_report(
+    student_id: str,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> list[SessionReport]:
+    """Per-session score and timing report for a linked child.
+
+    Parent-safe: categorical state and time spent only, no raw question text or
+    student answers. Use this to see how long each question took and the outcome.
+    """
+    from edututor_api.auth.service import get_user_by_id
+
+    user = await get_user_by_id(student_id)
+    if user is None or user.role != "student":
+        raise HTTPException(status_code=404, detail="student not found")
+    await _assert_parent_of(parent, student_id)
+
+    events = await _store.read_all(student_id=student_id)
+    by_session: dict[str, list[AttemptEvent]] = {}
+    for ev in events:
+        by_session.setdefault(ev.session_id, []).append(ev)
+
+    reports: list[SessionReport] = []
+    for session_id, evs in sorted(by_session.items(), key=lambda kv: kv[1][0].timestamp):
+        evs = sorted(evs, key=lambda e: e.timestamp)
+        started_at = evs[0].timestamp
+        ended_at = evs[-1].timestamp
+        total_time_seconds = max(0, int((ended_at - started_at).total_seconds()))
+        attempts = [
+            SessionAttempt(
+                concept_id=ev.concept_id,
+                hurdle=ev.hurdle.value,
+                display_state=project_concept(ev.concept_id, events).display_state.value,
+                time_spent_seconds=ev.time_spent_seconds,
+                timestamp=ev.timestamp.isoformat(),
+                band=(GradeBand(ev.band).code if 0 <= ev.band <= 3 else None),
+            )
+            for ev in evs
+        ]
+        reports.append(
+            SessionReport(
+                session_id=session_id,
+                started_at=started_at.isoformat(),
+                ended_at=ended_at.isoformat(),
+                total_time_seconds=total_time_seconds,
+                attempts=attempts,
+            )
+        )
+    return reports
 
 
 @app.get("/api/parent/children")
@@ -1458,14 +1562,17 @@ async def list_linked_children(
     return ChildrenResponse(children=children)
 
 
-@app.delete("/api/parent/children/{child_user_id}")
+@app.delete("/api/parent/children/{child_id}")
 async def delete_linked_child(
-    child_user_id: str,
+    child_id: str,
     parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> dict[str, Any]:
-    """Unlink a child from the authenticated parent."""
-    await unlink_child(parent, child_user_id)
-    return {"status": "unlinked", "linked": False, "linked_user_id": child_user_id}
+    """Unlink a child profile from the authenticated parent."""
+    try:
+        await unlink_child(parent, child_id)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"status": "unlinked", "linked": False, "child_id": child_id}
 
 
 @app.get("/api/parent/{student_id}/courses")
@@ -1480,6 +1587,7 @@ async def parent_courses(
     user = await get_user_by_id(student_id)
     if user is None or user.role != "student":
         raise HTTPException(status_code=404, detail="student not found")
+    await _assert_parent_of(_parent, student_id)
     profile = await get_student_profile(user)
     selected_pack_ids = profile.get("selected_pack_ids", [])
     course_rows = []
@@ -1507,6 +1615,7 @@ async def parent_rollup(
     """Parent dashboard data — categorical states only, no raw scores, no per-turn
     detail (CLAUDE.md invariants). Only parents can reach this route.
     """
+    await _assert_parent_of(_parent, student_id)
     events = await _store.read_all(student_id=student_id)
     concepts = sorted({e.concept_id for e in events})
 
@@ -1555,6 +1664,7 @@ async def parent_weekly_rollup(
 ) -> dict[str, Any]:
     """Phase-2 weekly rollup: multi-concept, clustered, with trajectory. The model is
     score-free by construction (see models/domain/rollup.py). Parents only."""
+    await _assert_parent_of(_parent, student_id)
     events = await _store.read_all(student_id=student_id)
     # Use the default ready pack's concept clusters for the rollup mapping.
     default_pack_id = _default_ready_pack_id()
@@ -1570,6 +1680,7 @@ async def parent_digest_text(
     _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> str:
     """Preview the Saturday digest (plain text) for this student. Parents only."""
+    await _assert_parent_of(_parent, student_id)
     events = await _store.read_all(student_id=student_id)
     default_pack_id = _default_ready_pack_id()
     default_pack = _registry.get(default_pack_id) if default_pack_id else None
@@ -1584,6 +1695,7 @@ async def parent_digest_html(
     _parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> str:
     """Preview the Saturday digest (HTML email body) for this student. Parents only."""
+    await _assert_parent_of(_parent, student_id)
     events = await _store.read_all(student_id=student_id)
     default_pack = _registry.get(DEFAULT_PACK_ID)
     clusters = default_pack.concept_clusters() if default_pack else {}

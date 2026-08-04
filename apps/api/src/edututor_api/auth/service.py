@@ -719,6 +719,68 @@ async def change_password(user: UserResponse, body: ChangePasswordBody) -> Passw
     )
 
 
+async def convert_to_parent(user: UserResponse) -> UserResponse:
+    """Promote a student account to a parent account.
+
+    The student's chosen courses and name remain in the DB so they are still
+    visible if the account is ever switched back (not supported yet). Any child
+    profiles linked to this user remain unchanged.
+    """
+
+    if user.role != Role.STUDENT:
+        raise ValueError("only student accounts can be converted to parent accounts")
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        await db.execute(
+            "UPDATE users SET role = ? WHERE id = ?",
+            (Role.PARENT.value, user.id),
+        )
+        await db.commit()
+    return user.model_copy(update={"role": Role.PARENT})
+
+
+async def update_child_courses(
+    parent: UserResponse,
+    student_id: str,
+    selected_pack_ids: list[str],
+) -> dict[str, Any]:
+    """Update the courses attached to a linked child account.
+
+    Infers subjects from the selected packs. The parent must own the child
+    profile and the child must be linked to a real student account.
+    """
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    student = await get_user_by_id(student_id)
+    if student is None or student.role != Role.STUDENT:
+        raise LookupError("student not found")
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            "SELECT * FROM child_profiles WHERE parent_id = ? AND linked_user_id = ?",
+            (parent.id, student_id),
+        )
+        row = await cur.fetchone()
+    if row is None:
+        raise LookupError("child profile not found")
+
+    # De-duplicate and cap length to match the student profile validator.
+    selected_pack_ids = list(dict.fromkeys(selected_pack_ids))[:20]
+    selected_subjects: list[str] = []
+    # We do not have the pack registry here; the auth layer stays curriculum-agnostic.
+    # Callers with registry access can patch subjects separately; the UI will infer
+    # subjects from the pack ids via the catalogue.
+    return await update_student_profile(
+        student,
+        StudentProfileSetup(
+            selected_subjects=selected_subjects,
+            selected_pack_ids=selected_pack_ids,
+        ),
+    )
+
+
 async def link_child_by_email(parent: UserResponse, student_email: str) -> ChildProfileResponse:
     """Create or update a child profile linking an existing student account."""
 

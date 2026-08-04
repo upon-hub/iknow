@@ -140,8 +140,11 @@ def test_parent_rollup_is_score_free(client: TestClient, ready_pack_id: str) -> 
     sid = start["session_id"]
     client.post(f"/api/session/{sid}/turn", json={"answer": start["sample_answers"]["strong"]})
 
-    # Switch to the parent account to view the student's rollup.
+    # Switch to the parent account and link the student before viewing the rollup.
     _register_parent(client)
+    client.post(
+        "/api/parent/children/link", json={"student_email": "student@example.com"}
+    ).raise_for_status()
     rollup = client.get(f"/api/parent/{student_id}").json()
     assert rollup["student_id"] == student_id
     assert rollup["total_sessions"] == 1
@@ -620,3 +623,83 @@ def test_tutor_system_prompt_contains_dsl_and_guardrails(
     # Anti-filler + hint-ladder
     assert "never say \"as an ai\"" in lower
     assert "hint-ladder enforcement" in lower
+
+
+def test_parent_cannot_access_unlinked_student(client: TestClient) -> None:
+    student = _register_student(client, email="unlinked-student@example.com")
+    _register_parent(client, email="unlinked-parent@example.com")
+    resp = client.get(f"/api/parent/{student['id']}")
+    assert resp.status_code == 403
+
+
+def test_student_can_become_parent_and_keep_profile(client: TestClient) -> None:
+    student = _register_student(client, email="student-become-parent@example.com")
+    original_id = student["id"]
+    res = client.post("/auth/become-parent").json()
+    assert res["user"]["id"] == original_id
+    assert res["user"]["role"] == "parent"
+
+    # A converted parent has no child profiles yet but can access parent-only routes.
+    me = client.get("/auth/me").json()
+    assert me["role"] == "parent"
+
+
+def test_parent_can_manage_child_courses(client: TestClient, ready_pack_id: str) -> None:
+    student = _register_student(client, email="student-courses@example.com")
+    _register_parent(client, email="parent-courses@example.com")
+    link = client.post(
+        "/api/parent/children/link", json={"student_email": "student-courses@example.com"}
+    ).json()
+    assert link["linked_user_id"] == student["id"]
+
+    # Initially the child has no selected courses.
+    courses = client.get(f"/api/parent/{student['id']}/courses").json()["courses"]
+    assert courses == []
+
+    # Add a course.
+    resp = client.post(
+        f"/api/parent/{student['id']}/courses",
+        json={"selected_pack_ids": [ready_pack_id]},
+    )
+    assert resp.status_code == 200
+    courses = client.get(f"/api/parent/{student['id']}/courses").json()["courses"]
+    assert any(c["pack_id"] == ready_pack_id for c in courses)
+
+    # Remove the course.
+    resp = client.post(
+        f"/api/parent/{student['id']}/courses",
+        json={"selected_pack_ids": []},
+    )
+    assert resp.status_code == 200
+    courses = client.get(f"/api/parent/{student['id']}/courses").json()["courses"]
+    assert courses == []
+
+
+def test_parent_report_is_parent_safe_and_includes_time(
+    client: TestClient, ready_pack_id: str
+) -> None:
+    student = _register_student(client, email="student-report@example.com")
+    start = client.post("/api/session", json={"pack_id": ready_pack_id}).json()
+    sid = start["session_id"]
+    client.post(f"/api/session/{sid}/turn", json={"answer": start["sample_answers"]["strong"]})
+
+    _register_parent(client, email="parent-report@example.com")
+    client.post(
+        "/api/parent/children/link", json={"student_email": "student-report@example.com"}
+    ).raise_for_status()
+
+    report = client.get(f"/api/parent/{student['id']}/report").json()
+    assert len(report) == 1
+    session = report[0]
+    assert "started_at" in session
+    assert "total_time_seconds" in session
+    assert "attempts" in session
+    for attempt in session["attempts"]:
+        assert "concept_id" in attempt
+        assert "band" in attempt
+        assert "display_state" in attempt
+        assert "hurdle" in attempt
+        assert "time_spent_seconds" in attempt
+        # Parent-safe invariants: no raw answer or question text.
+        assert "answer" not in attempt
+        assert "question" not in attempt

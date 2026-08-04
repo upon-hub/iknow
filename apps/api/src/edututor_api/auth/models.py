@@ -174,6 +174,13 @@ class ChangePasswordBody(BaseModel):
     new_password: str = Field(min_length=8, max_length=128)
 
 
+class BecomeParentResponse(BaseModel):
+    """Result of converting the current student account into a parent account."""
+
+    user: UserResponse
+    message: str
+
+
 class ProfilesResponse(BaseModel):
     """Current user profile plus any parent-owned child profiles."""
 
