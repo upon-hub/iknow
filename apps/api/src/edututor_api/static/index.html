@@ -2040,25 +2040,42 @@ async function saveProfile() {
 }
 
 function showSubjectHome(subjectKey) {
-  const subject = subjects.find(s => s.subject === subjectKey);
-  if (!subject) return showStudentHome();
-  const systems = subject.systems || [];
+  if (!catalogue.length) {
+    loadCatalogue().then(() => showSubjectHome(subjectKey));
+    return;
+  }
+  const subjectLabel = _subjectLabel(subjectKey);
+  const systemsMap = {};
+  for (const pack of catalogue) {
+    if (pack.subject !== subjectKey) continue;
+    const sysKey = pack.system;
+    const sysLabel = pack.system_label || _subjectLabel(sysKey);
+    systemsMap[sysKey] = systemsMap[sysKey] || { system: sysKey, label: sysLabel, topics: {} };
+    const topicKey = pack.cluster;
+    const topicLabel = pack.cluster_label || normaliseCluster(topicKey);
+    systemsMap[sysKey].topics[topicKey] = systemsMap[sysKey].topics[topicKey] || { topic: topicKey, label: topicLabel, packs: [] };
+    systemsMap[sysKey].topics[topicKey].packs.push(pack);
+  }
+  const systems = Object.values(systemsMap).map(sys => ({
+    ...sys,
+    topics: Object.values(sys.topics)
+  }));
   renderStudentShell(`
     <div class="empty-state">
       <div class="back-row">
         <button class="btn text small" onclick="showStudentHome()">← All subjects</button>
       </div>
-      <h2>${escapeHtml(subject.label || _subjectLabel(subject.subject))}</h2>
+      <h2>${escapeHtml(subjectLabel)}</h2>
       <p>Choose your qualification path and topic.</p>
       <div class="system-list">
         ${systems.map(system => `
           <div class="system-block">
-            <div class="system-title">${escapeHtml(system.label || _subjectLabel(system.system))}</div>
+            <div class="system-title">${escapeHtml(system.label)}</div>
             <div class="quick-grid">
               ${(system.topics || []).map(topic => `
                 ${(topic.packs || []).map(pack => `
                   <button class="quick-card" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">
-                    <strong>${escapeHtml(topic.label || normaliseCluster(topic.topic))}</strong>
+                    <strong>${escapeHtml(topic.label)}</strong>
                     <span>${escapeHtml(pack.level ? (pack.level + '') : '')}</span>
                   </button>
                 `).join('')}
