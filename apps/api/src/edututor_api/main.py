@@ -39,6 +39,7 @@ from typing import Any
 import httpx
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
@@ -195,6 +196,9 @@ _sessions: dict[str, Session] = {}
 init_auth(db_path=settings.auth_db_path, secret=settings.session_secret)
 
 app.include_router(auth_router)
+
+_STATIC_DIR = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
 
 
 class StartRequest(BaseModel):
