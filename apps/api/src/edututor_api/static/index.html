@@ -159,11 +159,13 @@
   .app-shell.sidebar-hidden .sidebar-footer .theme-toggle,
   .app-shell.sidebar-hidden .sidebar-footer .collapse-toggle { width:36px; height:36px; font-size:18px; padding:0; display:grid; place-items:center; }
 
+  .app-shell { display:grid; grid-template-columns: 270px minmax(0,1fr) 260px; height:100vh; max-height:100vh; overflow:hidden; transition:grid-template-columns .22s ease; }
+  .app-shell.sidebar-hidden { grid-template-columns: 72px minmax(0,1fr) 260px; }
   .app-shell.no-progress { grid-template-columns: 270px minmax(0,1fr); }
   .app-shell.no-progress.sidebar-hidden { grid-template-columns: 72px minmax(0,1fr); }
   .app-shell.no-progress .main-pane { overflow-y:auto; }
-  .main-pane { min-width:0; display:flex; flex-direction:column; height:100%; overflow:hidden; }
-
+  .main-pane { min-width:0; display:flex; flex-direction:column; height:100%; overflow-y:auto; }
+  .progress-pane { background:var(--surface); border-left:1px solid var(--line); padding:20px; overflow-y:auto; height:100%; }
   /* Mobile-only layout chrome (hidden on desktop) */
   .mobile-header {
     display:none;
@@ -1619,6 +1621,17 @@ function pathIcon(system) {
   return map[system] || safeInitial(system);
 }
 
+function _systemLabel(system) {
+  const raw = String(system || '').trim().toLowerCase();
+  const base = raw.split('_v')[0];
+  const labels = {
+    ncea: 'NCEA',
+    cambridge: 'Cambridge',
+    ib: 'IB',
+  };
+  return labels[base] || base.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
 function levelLabel(level, system) {
   const raw = String(level || '').toLowerCase().trim();
   if (!raw || raw === 'all levels') return 'All levels';
@@ -2055,7 +2068,7 @@ function showSubjectHome(subjectKey) {
   for (const pack of catalogue) {
     if (pack.subject !== subjectKey) continue;
     const sysKey = pack.system;
-    const sysLabel = pack.system_label || _subjectLabel(sysKey);
+    const sysLabel = pack.system_label || _systemLabel(pack.credential_schema || sysKey);
     systemsMap[sysKey] = systemsMap[sysKey] || { system: sysKey, label: sysLabel, topics: {} };
     const topicKey = pack.cluster;
     const topicLabel = pack.cluster_label || normaliseCluster(topicKey);
@@ -2082,7 +2095,7 @@ function showSubjectHome(subjectKey) {
                 ${(topic.packs || []).map(pack => `
                   <button class="quick-card" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">
                     <strong>${escapeHtml(topic.label)}</strong>
-                    <span>${escapeHtml(pack.level ? (pack.level + '') : '')}</span>
+                    <span>${escapeHtml(levelLabel(pack.level, pack.credential_schema))}</span>
                   </button>
                 `).join('')}
               `).join('')}
@@ -2128,7 +2141,6 @@ async function startChat(packId, focusConcept) {
       _renderNotReady(packId, ready.reason);
       return;
     }
-    await loadPackMemory(packId);
     if (!activeCourse) {
       const packRes = await api(`/api/packs/${packId}`);
       activeCourse = {
@@ -2139,17 +2151,18 @@ async function startChat(packId, focusConcept) {
         cluster_label: normaliseCluster(packRes.cluster),
         system_label: packRes.system_label || '',
         level: packRes.level,
-        concepts: packRes.criteria ? packRes.criteria.map(c => c.concept).filter(Boolean).filter((v,i,a) => a.indexOf(v) === i) : (packRes.concepts || []),
       };
     }
-    if (!activeCourse.concepts) {
-      try {
-        const packRes = await api(`/api/packs/${packId}`);
-        const seen = new Set();
-        const concepts = (packRes.criteria || []).map(c => c.concept).filter(Boolean).filter(c => { if (seen.has(c)) return false; seen.add(c); return true; });
-        activeCourse = { ...activeCourse, concepts };
-      } catch {}
-    }
+    // Always refresh concepts from the server so the right-hand pane is populated.
+    try {
+      const packRes = await api(`/api/packs/${packId}`);
+      activeCourse = {
+        ...activeCourse,
+        concepts: packRes.concepts || [],
+        system_label: activeCourse.system_label || _systemLabel(packRes.credential_schema) || '',
+      };
+    } catch {}
+    await loadPackMemory(packId);
     const res = await api('/api/chat/start', { method:'POST', body:JSON.stringify({ pack_id: packId, concept_id: focusConcept || undefined }) });
     chatSessionId = res.session_id;
     const welcome = focusConcept
@@ -2201,9 +2214,17 @@ async function startDiagnostic(packId) {
         cluster_label: normaliseCluster(packRes.cluster),
         system_label: packRes.system_label || '',
         level: packRes.level,
-        concepts: packRes.criteria ? packRes.criteria.map(c => c.concept).filter(Boolean).filter((v,i,a) => a.indexOf(v) === i) : (packRes.concepts || []),
       };
     }
+    // Always refresh concepts from the server so the right-hand pane is populated.
+    try {
+      const packRes = await api(`/api/packs/${packId}`);
+      activeCourse = {
+        ...activeCourse,
+        concepts: packRes.concepts || [],
+        system_label: activeCourse.system_label || _systemLabel(packRes.credential_schema) || '',
+      };
+    } catch {}
     const diag = await api(`/api/diagnostic/${packId}`);
     renderDiagnostic(diag);
   } catch (e) {

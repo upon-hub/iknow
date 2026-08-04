@@ -86,14 +86,24 @@ def _default_ready_pack_id() -> str | None:
     return None
 
 
-def _subject_label(subject: str) -> str:
-    labels = {"math": "Math", "physics": "Physics", "science": "Science"}
-    return labels.get(subject, subject.replace("_", " ").title())
-
-
 def _system_label(system: str) -> str:
+    """Human-readable qualification system name; strip internal version suffixes."""
+    # Drop version-year suffixes such as _v2024, _v2028 before mapping.
+    base = system.split("_v")[0] if "_v" in system else system
     labels = {"ncea": "NCEA", "cambridge": "Cambridge", "ib": "IB"}
-    return labels.get(system, system.replace("_", " ").title())
+    return labels.get(base, base.replace("_", " ").title())
+
+
+def _subject_label(subject: str) -> str:
+    labels = {
+        "math": "Mathematics",
+        "physics": "Physics",
+        "science": "Science",
+        "chemistry": "Chemistry",
+        "biology": "Biology",
+        "english": "English",
+    }
+    return labels.get(subject, subject.replace("_", " ").title())
 
 
 # Curriculum path taxonomy: each schema maps to its broad senior path.
