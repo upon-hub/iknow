@@ -14,8 +14,9 @@
 
   function parseMeta(line) {
     const meta = {};
-    if (!line || !line.trim().startsWith('//')) return meta;
-    const body = line.replace(/^\/{2}/, '').trim();
+    if (!line) return meta;
+    const body = line.trim().replace(/^\/{2}/, '').trim();
+    if (!body) return meta;
     body.split(/\s*\|\s*/).forEach((part) => {
       const eq = part.indexOf('=');
       if (eq > 0) {
@@ -277,8 +278,10 @@
   function parseBlock(block, language) {
     const lines = block.split('\n');
     const first = lines[0].trim();
-    const meta = first.startsWith('//') ? parseMeta(first) : {};
-    const body = first.startsWith('//') ? lines.slice(1).join('\n') : block;
+    const hasKeyValues = first.includes('=');
+    const isCommentMeta = first.startsWith('//');
+    const meta = hasKeyValues || isCommentMeta ? parseMeta(first) : {};
+    const body = (hasKeyValues || isCommentMeta) ? lines.slice(1).join('\n') : block;
     switch (language) {
       case 'iknow-table':
         return renderTable(body, meta);
