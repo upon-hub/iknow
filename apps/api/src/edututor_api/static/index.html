@@ -1313,10 +1313,6 @@ async function bootAuthed() {
   if (currentUser.role === 'parent') { showParentHome(); return; }
   await loadCatalogue();
   await loadSubjects();
-  if (!subjects.length) {
-    showOnboarding();
-    return;
-  }
   const saved = loadStudentState();
   if (saved && saved.activeCourse) {
     const packId = saved.activeCourse.pack_id;
@@ -1462,17 +1458,27 @@ function renderStudentShell(content, opts = {}) {
 }
 
 function showStudentHome() {
+  if (!catalogue.length) {
+    loadCatalogue().then(() => showStudentHome());
+    return;
+  }
+  const tree = {};
+  for (const c of catalogue) {
+    tree[c.subject] = tree[c.subject] || { subject: c.subject, label: c.subject_label, count: 0 };
+    tree[c.subject].count += 1;
+  }
+  const allSubjects = Object.values(tree).sort((a, b) => (a.label || '').localeCompare(b.label || ''));
   renderStudentShell(`
     <div class="empty-state">
       <h2>What do you want to understand today?</h2>
       <p>Pick a subject and course. You can mix NCEA, Cambridge, and IB, and different year levels, all on one profile.</p>
       <div class="quick-grid">
-        ${subjects.map(subject => {
+        ${allSubjects.map(subject => {
           const subjectLabel = subject.label || _subjectLabel(subject.subject);
           return `
           <button class="quick-card" onclick="showSubjectHome('${escapeHtml(subject.subject)}')">
             <strong>${escapeHtml(subjectLabel)}</strong>
-            <span>${(subject.systems || []).reduce((n, s) => n + (s.topics || []).reduce((m, t) => m + (t.packs || []).length, 0), 0)} courses</span>
+            <span>${subject.count} course${subject.count === 1 ? '' : 's'}</span>
           </button>
         `;}).join('')}
       </div>
