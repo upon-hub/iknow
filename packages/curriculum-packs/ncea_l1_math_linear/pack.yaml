@@ -1,34 +1,36 @@
 pack_id: ncea_l1_math_linear
-title: NCEA L1 Mathematics — Linear Relationships
-description: Real-world linear equations, gradients, intercepts, and graph interpretation.
-source: Educational reconstruction pack
-last_updated: 2026-07-16
+title: NCEA L1 Mathematics — Linear Equations & Relationships
+description: >-
+  Multi-step linear equations, contextual word problems, and the connection between
+  algebraic solutions and graphical meaning. Pitched at the upper end of NCEA Level 1.
+source: Educational reconstruction aligned to NZQA AS91026 and Year 11 teaching materials
+last_updated: 2026-08-06
 subject: math
 cluster: linear_relationships
 level: l1
 credential_schema: ncea_v2024
 band_descriptors:
-  N: Not Achieved
-  A: Achieved
-  M: Merit
-  E: Excellence
+  N: Not Achieved — unable to set up or solve a linear equation correctly.
+  A: Achieved — solves a straightforward linear equation using inverse operations.
+  M: Merit — solves equations with brackets, fractions, or variables on both sides and explains steps.
+  E: Excellence — solves a contextual problem by forming and justifying a linear model, including reasonableness checks.
 criteria:
 - id: solve_linear_equation
   concept: linear_equations
-  description: Solve a straightforward linear equation and show the rearrangement.
-  achieved: Uses correct inverse operations and gives the correct value for the variable.
-  merit: Solves the equation correctly and explains the rearrangement step.
-  excellence: Solves the equation and justifies why the method works in context.
+  description: Solve multi-step linear equations using inverse operations.
+  achieved: Solves a two-step equation such as 3x + 5 = 20 correctly.
+  merit: Solves equations involving brackets, fractions, or variables on both sides and explains the rearrangement.
+  excellence: Solves complex linear equations, justifies why each step preserves equality, and checks the answer in context.
+- id: form_equation_from_context
+  concept: linear_modelling
+  description: Form a linear equation from a word problem or practical rule.
+  achieved: Identifies the starting value and rate of change in a real rule.
+  merit: Writes a correct equation for a rule or word problem and solves it.
+  excellence: Forms, solves, and interprets the equation in the original context, including units and reasonableness.
 - id: interpret_gradient
   concept: gradient_and_rate
-  description: Interpret gradient as rate of change from a line or table.
-  achieved: Identifies the gradient or a simple rate of change correctly.
-  merit: Explains what the gradient means in words using the context.
-  excellence: Links gradient, intercept, and context to justify the model behaviour.
-- id: connect_graph_and_equation
-  concept: graphing_linear_relationships
-  description: Connect an equation with a graph and read intercepts or points.
-  achieved: Reads one correct point or intercept from a graph.
-  merit: Explains how the graph matches the equation or table.
-  excellence: Uses multiple representations to justify the relationship and predictions.
-status: draft
+  description: Interpret gradient and intercept of a linear relationship.
+  achieved: Identifies the gradient or y-intercept from an equation, table, or graph.
+  merit: Explains what the gradient and intercept mean in the context of the problem.
+  excellence: Links the algebraic form, graph, and context to make predictions and compare models.
+status: ready

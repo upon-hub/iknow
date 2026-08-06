@@ -1,23 +1,25 @@
-# Marking-schedule criteria for the NCEA L1 Mathematics linear relationships pack.
-# SOURCE STATUS: PLACEHOLDER — verify against the official NZQA standard before trusting.
+# Marking-schedule criteria for NCEA L1 Linear Equations & Relationships.
+# SOURCE STATUS: Reconstruction from NZQA AS91026 (Patterns and Relationships in Measurement) and
+# common Year 11 teaching sequences. Verify against the current NZQA assessment schedule
+# before high-stakes use.
 criteria:
   - id: solve_linear_equation
     concept: linear_equations
-    description: Solve a straightforward linear equation and show the rearrangement.
-    achieved: Uses correct inverse operations and gives the correct value for the variable.
-    merit: Solves the equation correctly and explains the rearrangement step.
-    excellence: Solves the equation and justifies why the method works in context.
+    description: Solve multi-step linear equations using inverse operations.
+    achieved: Solves a two-step equation such as 3x + 5 = 20 correctly.
+    merit: Solves equations involving brackets, fractions, or variables on both sides and explains the rearrangement.
+    excellence: Solves complex linear equations, justifies why each step preserves equality, and checks the answer in context.
+
+  - id: form_equation_from_context
+    concept: linear_modelling
+    description: Form a linear equation from a word problem or practical rule.
+    achieved: Identifies the starting value and rate of change in a real rule.
+    merit: Writes a correct equation for a rule or word problem and solves it.
+    excellence: Forms, solves, and interprets the equation in the original context, including units and reasonableness.
 
   - id: interpret_gradient
     concept: gradient_and_rate
-    description: Interpret gradient as rate of change from a line or table.
-    achieved: Identifies the gradient or a simple rate of change correctly.
-    merit: Explains what the gradient means in words using the context.
-    excellence: Links gradient, intercept, and context to justify the model behaviour.
-
-  - id: connect_graph_and_equation
-    concept: graphing_linear_relationships
-    description: Connect an equation with a graph and read intercepts or points.
-    achieved: Reads one correct point or intercept from a graph.
-    merit: Explains how the graph matches the equation or table.
-    excellence: Uses multiple representations to justify the relationship and predictions.
+    description: Interpret gradient and intercept of a linear relationship.
+    achieved: Identifies the gradient or y-intercept from an equation, table, or graph.
+    merit: Explains what the gradient and intercept mean in the context of the problem.
+    excellence: Links the algebraic form, graph, and context to make predictions and compare models.

@@ -1,30 +1,116 @@
-# Phase questions + sample answers for the NCEA L1 Mathematics Linear Relationships pack.
+# Phase questions + structured micro-lesson content for NCEA L1 Linear Equations & Relationships.
 phases:
   anchor:
     question: >-
-      A gym charges a $5 joining fee plus $3 per visit. Write an equation for the total
-      cost C after v visits, then solve it when the bill is $20.
+      Solve 4(x - 3) = 2x + 10. Show every step and check your answer.
     sample_answers:
       strong: >-
-        C = 3v + 5. If C = 20, then 3v + 5 = 20, so 3v = 15 and v = 5 visits.
-      weak: "It is 5 visits because 20 minus 5 is 15 and 15 divided by 3 is 5."
+        Expand the bracket: 4x - 12 = 2x + 10. Subtract 2x from both sides: 2x - 12 = 10.
+        Add 12 to both sides: 2x = 22. Divide by 2: x = 11. Check: LHS = 4(11 - 3) = 32;
+        RHS = 2(11) + 10 = 32. It balances, so x = 11 is correct.
+      weak: "x = 11."
   standard_practice:
     question: >-
-      A line on a graph has gradient 2 and y-intercept 3. Explain what each value means
-      in a real situation and describe how the graph would change if the gradient increased.
+      A plumber charges a $60 call-out fee plus $45 per hour.
+      (a) Write an equation for the total cost C dollars for h hours.
+      (b) A job costs $255. How long did it take?
+      (c) Explain what the gradient means in this situation.
     sample_answers:
       strong: >-
-        The gradient 2 means the value increases by 2 for every 1 step in x. The y-intercept
-        3 means the line starts at 3 when x = 0. If the gradient increased, the line would
-        rise more steeply and the rate of change would be larger.
-      weak: "The gradient is the slope and the intercept is where it crosses the axis."
+        (a) C = 45h + 60. (b) 45h + 60 = 255, so 45h = 195 and h = 195/45 = 4.33 hours,
+        or 4 hours 20 minutes. (c) The gradient 45 is the rate of change: each extra hour
+        adds $45 to the bill.
+      weak: "C = 45h + 60, h = 4.33, gradient is 45."
   transfer_challenge:
     question: >-
-      A taxi costs $4 to start plus $2 per kilometre, while a ride-share costs $8 to start
-      plus $1.50 per kilometre. Write both rules, then explain when each plan is cheaper.
+      Two phone plans are compared. Plan A costs $25 per month plus $0.15 per minute.
+      Plan B costs $40 per month plus $0.10 per minute. After how many minutes does Plan B
+      become cheaper? Justify your answer and explain which plan is better for a user who
+      expects to call about 90 minutes each month.
     sample_answers:
       strong: >-
-        Taxi: C = 2k + 4. Ride-share: C = 1.5k + 8. For short trips the taxi is cheaper
-        because it has the lower start fee. Solve 2k + 4 = 1.5k + 8 to get k = 8 km, so
-        after 8 km the ride-share becomes cheaper because its gradient is smaller.
-      weak: "The taxi is cheaper at first and the ride-share wins later, around 8 km."
+        Plan A: C = 0.15m + 25. Plan B: C = 0.10m + 40. Solve 0.15m + 25 = 0.10m + 40 to
+        get 0.05m = 15, so m = 300 minutes. Plan B is cheaper only after 300 minutes. At
+        90 minutes Plan A costs 0.15(90) + 25 = $38.50, while Plan B costs 0.10(90) + 40 =
+        $49.00, so Plan A is the better choice for this user.
+      weak: "Plan B is cheaper after 300 minutes. Plan A is better for 90 minutes."
+
+concepts:
+  linear_equations:
+    standard_code: "AS91026-4"
+    source_ref: "NZQA AS91026 Patterns and Relationships in Measurement, 2023 assessment schedule"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A linear equation has the variable in a single power and no products of variables.
+      The goal is to isolate the variable by undoing operations in reverse order: first
+      undo addition/subtraction, then multiplication/division, then brackets.
+    worked_example: >-
+      Solve (3x)/4 - 2 = 7.
+
+      Step 1: Add 2 to both sides: (3x)/4 = 9.
+      Step 2: Multiply both sides by 4: 3x = 36.
+      Step 3: Divide both sides by 3: x = 12.
+      Step 4: Check by substituting back: (3·12)/4 - 2 = 9 - 2 = 7. ✓
+    your_turn_question: >-
+      Solve (2x)/3 + 5 = 13. Show every step and check your answer.
+    verification_question: >-
+      What do you get if you substitute x = 12 into (2x)/3 + 5? Why does that check your answer?
+    hint_ladder:
+      - "Undo the +5 first. What equation do you get after subtracting 5 from both sides?"
+      - "The left side is (2x)/3. How do you clear the denominator 3?"
+      - "Now you have 2x = 24. What is the last inverse operation?"
+      - "Substitute your answer back into the original equation to verify both sides match."
+
+  linear_modelling:
+    standard_code: "AS91026-5"
+    source_ref: "NZQA AS91026 Patterns and Relationships in Measurement, 2023 assessment schedule"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Many real rules have a fixed starting amount and a constant rate of change. We write
+      this as y = mx + c (or y = a + bx), where m is the rate per unit and c is the starting
+      value.
+    worked_example: >-
+      A car rental costs $80 to start plus $0.25 per kilometre. Find the cost for 250 km.
+
+      Equation: C = 0.25k + 80.
+      Substitute k = 250: C = 0.25(250) + 80 = 62.50 + 80 = $142.50.
+      Interpretation: the $80 is the fixed cost even if you drive 0 km; the $62.50 is the
+      variable part from driving 250 km at $0.25 each.
+    your_turn_question: >-
+      A gym charges a $50 joining fee and $12 per visit. Write an equation for the total cost
+      C after v visits, then find the cost of 15 visits.
+    verification_question: >-
+      If the total cost was $146, how many visits occurred? Show the equation you solved.
+    hint_ladder:
+      - "What is the fixed amount that is paid even if you visit 0 times?"
+      - "What is the rate per visit? Write C = rate × visits + fixed amount."
+      - "Replace the number of visits with 15 and calculate carefully."
+      - "For the reverse problem, set C = 146 and undo the operations to isolate v."
+
+  gradient_and_rate:
+    standard_code: "AS91026-6"
+    source_ref: "NZQA AS91026 Patterns and Relationships in Measurement, 2023 assessment schedule"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      In a linear rule, the gradient (slope) tells you how much the output changes for a
+      one-unit increase in the input. The y-intercept tells you the starting value when the
+      input is zero.
+    worked_example: >-
+      A straight line has equation y = 2x + 5. What do the 2 and the 5 mean?
+
+      The gradient 2 means: for every 1 unit you move to the right, the line rises 2 units.
+      The y-intercept 5 means: when x = 0, y = 5, so the line crosses the y-axis at (0, 5).
+      Prediction: when x = 4, y = 2(4) + 5 = 13.
+    your_turn_question: >-
+      A tree grows by 25 cm each month and is already 80 cm tall. Write its height h after
+      m months, then predict the height after 6 months.
+    verification_question: >-
+      How many months until the tree reaches 2 metres? Show the equation and the answer.
+    hint_ladder:
+      - "Identify the rate of change and the starting height."
+      - "Write h = rate × months + starting height."
+      - "Replace m with 6 and calculate the height."
+      - "For 2 metres (200 cm), set h = 200 and solve for m."

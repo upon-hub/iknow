@@ -326,6 +326,28 @@
   .principle { display:flex; gap:10px; align-items:flex-start; color:var(--ink); font-size:14px; }
   .tick { width:22px; height:22px; flex:0 0 auto; border-radius:50%; background:var(--accent-dim); color:var(--accent); display:grid; place-items:center; font-weight:800; }
   .auth-form { padding:34px; }
+
+  .role-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .role-card {
+    border:1px solid var(--line); border-radius:14px; padding:16px; cursor:pointer;
+    background:var(--surface); transition:border-color .12s ease, background .12s ease, transform .08s ease;
+    text-align:center;
+  }
+  .role-card:hover { border-color:var(--line-strong); background:var(--surface-soft); transform:translateY(-1px); }
+  .role-card.selected { border-color:var(--accent); background:var(--accent-light); }
+  .role-icon { font-size:28px; line-height:1; margin-bottom:8px; }
+  .role-title { font-weight:720; font-size:14px; margin-bottom:2px; }
+  .role-sub { font-size:12px; color:var(--muted); }
+  .password-field { position:relative; display:flex; align-items:center; }
+  .password-field input { padding-right:58px; }
+  .toggle-password {
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    border:0; background:transparent; color:var(--muted); font-size:12px; font-weight:650; cursor:pointer;
+    padding:4px 8px; border-radius:6px;
+  }
+  .toggle-password:hover { color:var(--ink); background:var(--surface-soft); }
+  .form-actions { display:flex; gap:10px; margin-top:8px; }
+  .form-actions .btn { flex:1; }
   .tabs { display:flex; background:var(--surface-soft); border-radius:14px; padding:4px; margin-bottom:18px; }
   .tab { flex:1; border:0; background:transparent; border-radius:11px; padding:9px; color:var(--muted); font-weight:680; cursor:pointer; transition: background .12s ease, color .12s ease, box-shadow .12s ease; }
   .tab.active { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
@@ -976,74 +998,176 @@ function showAuth(mode = authMode) {
   authMode = mode;
   currentUser = null;
   const isLogin = authMode === 'login';
+  const isRegister = authMode === 'register';
+  const initialRole = window.__authRole || 'student';
   $('app').innerHTML = `
     <section class="auth-shell">
       <div class="auth-card">
-        <div class="auth-hero">
+        <div class="auth-hero" id="authHero">
           <div class="eyebrow">A calm AI tutor for real curriculum work</div>
           <h1>Ask, practise, and understand — without a dashboard in the way.</h1>
           <p>Students get one clear chat-style workspace. Parents get a simple progress summary only after linking a child account.</p>
           <div class="principles">
-            <div class="principle"><span class="tick">✓</span><span>Choose the subject first; the topic comes from the curriculum pack you select.</span></div>
-            <div class="principle"><span class="tick">✓</span><span>No leaderboard, no raw marks, no unexplained metric cards.</span></div>
-            <div class="principle"><span class="tick">✓</span><span>Works in practice mode when model keys are unavailable, instead of breaking the lesson.</span></div>
+            <div class="principle"><span class="tick">✓</span><span>Real NCEA, Cambridge, and IB content — not generic exercises.</span></div>
+            <div class="principle"><span class="tick">✓</span><span>No raw marks, no leaderboards; just clear next steps.</span></div>
+            <div class="principle"><span class="tick">✓</span><span>Keeps working even when AI keys are unavailable.</span></div>
           </div>
         </div>
-        <div class="auth-form">
-          <div class="tabs">
-            <button class="tab ${isLogin ? 'active' : ''}" onclick="showAuth('login')">Sign in</button>
-            <button class="tab ${!isLogin ? 'active' : ''}" onclick="showAuth('register')">Create account</button>
-          </div>
-          <div id="authError" class="error"></div>
-          <div class="field ${isLogin ? 'hidden' : ''}">
-            <label>Name</label>
-            <input id="authName" autocomplete="name" placeholder="Your name" />
-          </div>
-          <div class="field">
-            <label>Email</label>
-            <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" />
-          </div>
-          <div class="field">
-            <label>Password</label>
-            <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" onkeydown="if(event.key==='Enter') handleAuthSubmit()" />
-          </div>
-          <div class="field ${isLogin ? 'hidden' : ''}">
-            <label>Account type</label>
-            <select id="authRole" onchange="onAuthRoleChange()">
-              <option value="student">Student — learn with the tutor</option>
-              <option value="parent">Parent — see linked-child summaries</option>
-            </select>
-          </div>
-          <div id="studentProfileFields" class="${isLogin ? 'hidden' : ''}">
-            <div class="field">
-              <label>Curriculum path</label>
-              <select id="authCurriculum">
-                <option value="ncea">NCEA</option>
-                <option value="cambridge">Cambridge</option>
-                <option value="ib">IB</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Year level</label>
-              <select id="authYearLevel">
-                <option value="year_9">Year 9</option>
-                <option value="year_10">Year 10</option>
-                <option value="year_11">Year 11</option>
-                <option value="year_12">Year 12</option>
-                <option value="year_13">Year 13</option>
-              </select>
-              <div class="hint" id="yearHint">NCEA starts at Year 11. Cambridge IGCSE fits Years 10–11.</div>
-            </div>
-          </div>
-          <button class="btn accent" style="width:100%" onclick="handleAuthSubmit()">${isLogin ? 'Sign in' : 'Create account'}</button>
-          <button class="btn text" style="width:100%;margin-top:8px" onclick="showAuth('${isLogin ? 'register' : 'login'}')">
-            ${isLogin ? 'New here? Create an account' : 'Already have an account? Sign in'}
-          </button>
+        <div class="auth-form" id="authFormPanel">
+          ${isRegister ? registerStepHtml() : loginFormHtml()}
         </div>
       </div>
     </section>
   `;
 }
+
+function registerStepHtml() {
+  const step = window.__registerStep || 1;
+  const role = window.__authRole || 'student';
+  if (step === 1) {
+    return `
+      <div class="tabs">
+        <button class="tab" onclick="showAuth('login')">Sign in</button>
+        <button class="tab active" onclick="showAuth('register')">Create account</button>
+      </div>
+      <div id="authError" class="error"></div>
+      <h3 style="margin:0 0 18px;font-size:22px;">Create your account</h3>
+      <div class="field">
+        <label>Name</label>
+        <input id="authName" autocomplete="name" placeholder="Your name" />
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>I am a</label>
+        <div class="role-cards">
+          <button type="button" class="role-card ${role === 'student' ? 'selected' : ''}" id="roleStudent" onclick="setRegisterRole('student')">
+            <div class="role-icon">🎓</div>
+            <div class="role-title">Student</div>
+            <div class="role-sub">Learn with the AI tutor</div>
+          </button>
+          <button type="button" class="role-card ${role === 'parent' ? 'selected' : ''}" id="roleParent" onclick="setRegisterRole('parent')">
+            <div class="role-icon">👨‍👩‍👧</div>
+            <div class="role-title">Parent</div>
+            <div class="role-sub">See my child’s progress</div>
+          </button>
+        </div>
+      </div>
+      <button class="btn accent" style="width:100%;margin-top:8px" onclick="advanceRegisterStep()">Continue</button>
+      <button class="btn text" style="width:100%;margin-top:8px" onclick="showAuth('login')">Already have an account? Sign in</button>
+    `;
+  }
+  return `
+    <div class="tabs">
+      <button class="tab" onclick="showAuth('login')">Sign in</button>
+      <button class="tab active" onclick="showAuth('register')">Create account</button>
+    </div>
+    <div id="authError" class="error"></div>
+    <h3 style="margin:0 0 18px;font-size:22px;">Set your password</h3>
+    <div class="field">
+      <label>Password</label>
+      <div class="password-field">
+        <input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+        <button type="button" class="toggle-password" onclick="togglePassword('authPassword', this)">Show</button>
+      </div>
+      <div class="hint" id="passwordHint">Use 8+ characters with a mix of letters and numbers.</div>
+    </div>
+    <div class="field">
+      <label>Confirm password</label>
+      <div class="password-field">
+        <input id="authPasswordConfirm" type="password" autocomplete="new-password" placeholder="Re-type your password" oninput="checkPasswordsMatch()" />
+        <button type="button" class="toggle-password" onclick="togglePassword('authPasswordConfirm', this)">Show</button>
+      </div>
+      <div id="passwordMatchHint" class="hint"></div>
+    </div>
+    <div id="studentProfileFields" class="${role === 'student' ? '' : 'hidden'}">
+      <div class="field">
+        <label>Curriculum path</label>
+        <select id="authCurriculum">
+          <option value="ncea">NCEA</option>
+          <option value="cambridge">Cambridge</option>
+          <option value="ib">IB</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Year level</label>
+        <select id="authYearLevel">
+          <option value="year_9">Year 9</option>
+          <option value="year_10">Year 10</option>
+          <option value="year_11">Year 11</option>
+          <option value="year_12">Year 12</option>
+          <option value="year_13">Year 13</option>
+        </select>
+        <div class="hint" id="yearHint">NCEA starts at Year 11. Cambridge IGCSE fits Years 10–11.</div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn text" onclick="window.__registerStep=1;showAuth('register')">Back</button>
+      <button class="btn accent" onclick="handleAuthSubmit()">Create account</button>
+    </div>
+  `;
+}
+
+function loginFormHtml() {
+  return `
+    <div class="tabs">
+      <button class="tab active" onclick="showAuth('login')">Sign in</button>
+      <button class="tab" onclick="showAuth('register')">Create account</button>
+    </div>
+    <div id="authError" class="error"></div>
+    <div class="field">
+      <label>Email</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter') handleAuthSubmit()" />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <div class="password-field">
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password" onkeydown="if(event.key==='Enter') handleAuthSubmit()" />
+        <button type="button" class="toggle-password" onclick="togglePassword('authPassword', this)">Show</button>
+      </div>
+    </div>
+    <button class="btn accent" style="width:100%;margin-top:8px" onclick="handleAuthSubmit()">Sign in</button>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="btn text" onclick="showAuth('register')">New here? Create an account</button>
+    </div>
+  `;
+}
+
+function setRegisterRole(role) {
+  window.__authRole = role;
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById(role === 'student' ? 'roleStudent' : 'roleParent').classList.add('selected');
+}
+
+function advanceRegisterStep() {
+  const name = document.getElementById('authName').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const err = document.getElementById('authError');
+  err.textContent = '';
+  if (!name || !email) { err.textContent = 'Enter your name and email to continue.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email address.'; return; }
+  window.__registerStep = 2;
+  showAuth('register');
+}
+
+function togglePassword(inputId, btn) {
+  const input = document.getElementById(inputId);
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Hide' : 'Show';
+}
+
+function checkPasswordsMatch() {
+  const pw = document.getElementById('authPassword').value;
+  const confirm = document.getElementById('authPasswordConfirm').value;
+  const hint = document.getElementById('passwordMatchHint');
+  if (!confirm) { hint.textContent = ''; return; }
+  if (pw !== confirm) { hint.textContent = 'Passwords do not match.'; hint.style.color = 'var(--danger)'; }
+  else { hint.textContent = 'Passwords match.'; hint.style.color = 'var(--accent)'; }
+}
+
 
 async function handleAuthSubmit() {
   const email = $('authEmail').value.trim();
@@ -1053,8 +1177,11 @@ async function handleAuthSubmit() {
   try {
     if (authMode === 'register') {
       const name = $('authName').value.trim();
-      const role = $('authRole').value;
-      if (!name || !email || password.length < 8) throw new Error('Enter a name, valid email, and password of at least 8 characters.');
+      const role = window.__authRole || 'student';
+      const confirm = $('authPasswordConfirm').value;
+      if (!name || !email) throw new Error('Enter your name and a valid email.');
+      if (password.length < 8) throw new Error('Password must be at least 8 characters.');
+      if (password !== confirm) throw new Error('Passwords do not match.');
       const payload = { name, email, password, role };
       if (role === 'student') {
         payload.curriculum = $('authCurriculum').value;
@@ -1065,17 +1192,12 @@ async function handleAuthSubmit() {
       if (!email || !password) throw new Error('Enter your email and password.');
       await api('/auth/login', { method:'POST', body:JSON.stringify({ email, password }) });
     }
+    window.__registerStep = 1;
+    window.__authRole = 'student';
     await bootAuthed();
   } catch (e) {
     err.textContent = e.message;
   }
-}
-
-function onAuthRoleChange() {
-  const role = $('authRole').value;
-  const block = $('studentProfileFields');
-  if (!block) return;
-  block.classList.toggle('hidden', role !== 'student');
 }
 
 async function doLogout() {

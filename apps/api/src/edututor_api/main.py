@@ -480,6 +480,12 @@ You are only tutoring {subject} — {pack_title}. Current concept: {concept_titl
 If the student asks about a different subject or a concept outside this pack,
 say so and suggest switching packs rather than answering.
 
+Math-formatting rule — ALWAYS use valid LaTeX inside \( ... \) for inline math and
+\\[ ... \\] for display math. For fractions, use \\frac{{numerator}}{{denominator}}.
+NEVER write plain-text fractions like "12/23" or "x = 2312"; always render them as
+\\(\frac{{12}}{{23}}\\). For equations that are central to the explanation, use
+\\[ ... \\] on their own line.
+
 Visual-explanation rule — use the iKnow rich-content DSL:
 - Whenever a diagram, chart, table, coordinate plane, or motion schematic would
   make the explanation clearer, include it using one of these fenced code

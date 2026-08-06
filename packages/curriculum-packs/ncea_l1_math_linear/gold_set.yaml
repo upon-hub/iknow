@@ -1,5 +1,5 @@
 # Gold set — human-graded answers used to measure marking reliability.
-# SOURCE STATUS: PLACEHOLDER. Replace with real student answers + official grading.
+# SOURCE STATUS: PLACEHOLDER. Replace with real student answers and official NZQA bands.
 gold_set:
   - id: g01
     concept: linear_equations
@@ -10,37 +10,60 @@ gold_set:
 
   - id: g02
     concept: linear_equations
-    question: Solve 2(3x - 4) = 16.
-    student_answer: Divide by 2 to get 3x - 4 = 8, then x = 4.
+    question: Solve 4(x - 3) = 2x + 10.
+    student_answer: 4x - 12 = 2x + 10; 2x = 22; x = 11.
     expected_band: M
     source: placeholder
 
   - id: g03
     concept: linear_equations
-    question: Solve 2(3x - 4) = 16 and explain the steps.
+    question: Solve (3x)/4 - 2 = 7 and explain the steps.
     student_answer: >-
-      First divide both sides by 2 to keep the equation balanced. That gives 3x - 4 = 8.
-      Then add 4 to both sides, so 3x = 12 and x = 4.
+      Add 2 to both sides: (3x)/4 = 9. Multiply by 4: 3x = 36. Divide by 3: x = 12. Each step
+      keeps both sides equal.
     expected_band: E
     source: placeholder
 
   - id: g04
-    concept: gradient_and_rate
-    question: A line has gradient 5. What does this mean?
-    student_answer: The output changes by 5 for every 1 increase in x.
+    concept: linear_modelling
+    question: A plumber charges $60 call-out plus $45 per hour. Write the cost equation.
+    student_answer: C = 45h + 60
     expected_band: A
     source: placeholder
 
   - id: g05
-    concept: graphing_linear_relationships
-    question: What is the y-intercept of y = 4x - 1?
-    student_answer: "-1"
-    expected_band: A
+    concept: linear_modelling
+    question: A plumber bill is $255. How long did the job take?
+    student_answer: 45h + 60 = 255; 45h = 195; h = 4.33 hours.
+    expected_band: M
     source: placeholder
 
   - id: g06
-    concept: graphing_linear_relationships
-    question: Compare the graphs of y = 2x + 1 and y = 2x + 5.
-    student_answer: They have the same gradient so the lines are parallel, but the second one starts 4 higher.
+    concept: linear_modelling
+    question: Compare phone plans A and B for 90 minutes of calls.
+    student_answer: >-
+      Plan A: C = 0.15m + 25. Plan B: C = 0.10m + 40. Break-even at 300 minutes. At 90 minutes
+      Plan A costs $38.50 and Plan B costs $49.00, so Plan A is cheaper.
+    expected_band: E
+    source: placeholder
+
+  - id: g07
+    concept: gradient_and_rate
+    question: A line has gradient 5. What does this mean?
+    student_answer: For every 1 increase in x, y increases by 5.
+    expected_band: A
+    source: placeholder
+
+  - id: g08
+    concept: gradient_and_rate
+    question: A tree grows by 25 cm each month and is 80 cm tall. Write and explain the rule.
+    student_answer: h = 25m + 80. 25 is the monthly growth and 80 is the starting height.
     expected_band: M
+    source: placeholder
+
+  - id: g09
+    concept: gradient_and_rate
+    question: Compare y = 2x + 1 and y = 2x + 5.
+    student_answer: Same gradient so parallel; second line is 4 units higher.
+    expected_band: E
     source: placeholder

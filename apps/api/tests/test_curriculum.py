@@ -154,8 +154,8 @@ def test_session_with_math_pack(client: TestClient) -> None:
         ).json()
         assert start["pack_id"] == "ncea_l1_math_linear"
         assert start["credential_schema"] == "ncea_v2024"
-        assert "gym charges" in start["question"].lower()
-        assert "$5 joining fee" in start["question"]
+        assert "solve 4(x - 3)" in start["question"].lower()
+        assert "check your answer" in start["question"].lower()
 
         turn = client.post(
             f"/api/session/{start['session_id']}/turn",
