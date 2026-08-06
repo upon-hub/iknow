@@ -772,8 +772,15 @@
   .iknow-viz tr:nth-child(even) { background: var(--surface-soft); }
   .iknow-viz-caption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  /* Math rendering fallbacks */
+  .math-fallback {
+    font-family: "KaTeX_Math", "Times New Roman", serif;
+    color: var(--ink);
+  }
+  .katex-display { margin: .6em 0 !important; }
+  .katex { font-size: 1.06em; }
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 </head>
 <body>
 <main id="app"><div class="empty-state"><p>Loading…</p></div></main>
@@ -2524,15 +2531,40 @@ function renderMessage(message) {
 
 function formatTutorReply(raw) {
   if (!window.marked) return escapeHtml(raw).replace(/\n/g, '<br>');
+
+  // Pre-normalise common pseudo-fractions and plain-text division that the LLM
+  // sometimes emits even when instructed to use LaTeX. Only affect raw text
+  // outside code blocks; leave explicit \( ... \) blocks alone.
+  const codeBlocks = [];
+  const placeholders = [];
+  let safe = String(raw)
+    .replace(/(<pre><code[\s\S]*?<\/code><\/pre>)/g, (m) => {
+      codeBlocks.push(m);
+      return '\x00C' + (codeBlocks.length - 1) + '\x00';
+    })
+    .replace(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
+      placeholders.push(m);
+      return '\x00L' + (placeholders.length - 1) + '\x00';
+    });
+
+  // Fix "x = 2312" where numerator/denominator were concatenated with no
+  // fraction bar. We look for patterns like x=12/23, x = 12/23, or a value
+  // immediately followed by slash+digits, and wrap as \frac.
+  safe = safe
+    .replace(/(\bx\s*=\s*)(\d{1,6})\/(\d{1,6})/g, '$1\\\\(\\frac{$2}{$3}\\)')
+    .replace(/(\d{1,6})\/(\d{1,6})(?![\d/])/g, '\\\\(\\frac{$1}{$2}\\)')
+    .replace(/\x00C(\d+)\x00/g, (_, i) => codeBlocks[+i])
+    .replace(/\x00L(\d+)\x00/g, (_, i) => placeholders[+i]);
+
   // Protect LaTeX math blocks from Markdown parser by replacing them with placeholders.
   const inlineMath = [];
   const displayMath = [];
-  let md = raw
-    .replace(/\\\((.*?)\\\)/g, (m, tex) => {
+  let md = safe
+    .replace(/\\\(([\s\S]*?)\\\)/g, (m, tex) => {
       inlineMath.push(tex);
       return '\x00I' + (inlineMath.length - 1) + '\x00';
     })
-    .replace(/\\\[(.*?)\\\]/gs, (m, tex) => {
+    .replace(/\\\[([\s\S]*?)\\\]/g, (m, tex) => {
       displayMath.push(tex);
       return '\x00D' + (displayMath.length - 1) + '\x00';
     });

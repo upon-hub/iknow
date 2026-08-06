@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rich content smoke test</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="./rich-content.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.6; padding: 2rem; }
+  .iknow-viz { margin: .7em 0; }
+  .iknow-viz svg { display: block; max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<h1>iKnow rich content + math rendering smoke test</h1>
+<div id="out"></div>
+
+<script>
+function renderKaTeX(tex, display) {
+  if (!window.katex) {
+    return '<span class="math-fallback">' + tex + '</span>';
+  }
+  try {
+    return window.katex.renderToString(tex, {
+      displayMode: display,
+      throwOnError: false,
+      strict: false,
+      output: 'html',
+    });
+  } catch (e) {
+    return '<span class="math-fallback">' + tex + '</span>';
+  }
+}
+
+function formatTutorReply(raw) {
+  if (!window.marked) return raw.replace(/\n/g, '<br>');
+
+  const codeBlocks = [];
+  const placeholders = [];
+  let safe = String(raw)
+    .replace(/(<pre><code[\s\S]*?<\/code><\/pre>)/g, (m) => {
+      codeBlocks.push(m);
+      return '\x00C' + (codeBlocks.length - 1) + '\x00';
+    })
+    .replace(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
+      placeholders.push(m);
+      return '\x00L' + (placeholders.length - 1) + '\x00';
+    });
+
+  safe = safe
+    .replace(/(\bx\s*=\s*)(\d{1,6})\/(\d{1,6})/g, '$1\\\\(\\frac{$2}{$3}\\)')
+    .replace(/(\d{1,6})\/(\d{1,6})(?![\d/])/g, '\\\\(\\frac{$1}{$2}\\)')
+    .replace(/\x00C(\d+)\x00/g, (_, i) => codeBlocks[+i])
+    .replace(/\x00L(\d+)\x00/g, (_, i) => placeholders[+i]);
+
+  const inlineMath = [];
+  const displayMath = [];
+  let md = safe
+    .replace(/\\\(([\s\S]*?)\\\)/g, (m, tex) => {
+      inlineMath.push(tex);
+      return '\x00I' + (inlineMath.length - 1) + '\x00';
+    })
+    .replace(/\\\[([\s\S]*?)\\\]/g, (m, tex) => {
+      displayMath.push(tex);
+      return '\x00D' + (displayMath.length - 1) + '\x00';
+    });
+
+  let html = window.marked.parse(md, { breaks: true, gfm: true });
+  if (window.iKnowRichContent && window.iKnowRichContent.processRichContent) {
+    html = window.iKnowRichContent.processRichContent(html);
+  }
+  html = html.replace(/\x00I(\d+)\x00/g, (_, i) => renderKaTeX(inlineMath[+i], false));
+  html = html.replace(/\x00D(\d+)\x00/g, (_, i) => renderKaTeX(displayMath[+i], true));
+  return html;
+}
+
+const samples = [
+  `Core idea: To solve a linear equation like 23x=12, you isolate x by undoing the multiplication by 23 (divide both sides by 23).
+
+Starting: 23x=12
+
+Divide both sides by 23: x=12/23
+
+So your answer x=12/23 is correct.`,
+  `Use the number line below to see the solution.
+
+\`\`\`iknow-diagram
+// kind=numberline | min=-1 | max=1 | caption=Solution of 23x = 12
+0.5217 : x
+\`\`\``,
+  `Check the equation again with proper LaTeX: \\(x = \\frac{12}{23}\\).`
+];
+
+function run() {
+  const out = document.getElementById('out');
+  out.innerHTML = samples.map((s) => `<div style="margin-bottom:2rem; border:1px solid #ccc; padding:1rem;">${formatTutorReply(s)}</div>`).join('');
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    // Give KaTeX a moment to load.
+    setTimeout(run, 100);
+  });
+} else {
+  setTimeout(run, 100);
+}
+</script>
+</body>
+</html>

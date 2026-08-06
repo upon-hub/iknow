@@ -125,7 +125,7 @@
   }
 
   function renderNumberLine(body, meta) {
-    const W = 420, H = 120, pad = 40;
+    const W = 420, H = 130, pad = 40;
     let min = parseFloat(meta.min) || -10;
     let max = parseFloat(meta.max) || 10;
     if (min >= max) { min = -10; max = 10; }
@@ -140,11 +140,14 @@
     const y = H / 2;
     let svg = svgOpen(W, H);
     svg += `<line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" class="iknow-axis" />`;
-    const step = Math.max(1, Math.round((max - min) / 10));
-    for (let v = Math.ceil(min); v <= Math.floor(max); v += step) {
+    const rawStep = (max - min) / 10;
+    const step = rawStep < 1 ? Math.max(0.1, Math.round(rawStep * 10) / 10) : Math.max(1, Math.round(rawStep));
+    const start = Math.ceil(min / step) * step;
+    for (let v = start; v <= max + 1e-9; v += step) {
       const x = mapX(v);
       svg += `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" class="iknow-axis" />`;
-      svg += `<text x="${x}" y="${y + 22}" text-anchor="middle" class="iknow-bar-label">${v}</text>`;
+      const label = Number.isInteger(v) ? String(v) : v.toFixed(1);
+      svg += `<text x="${x}" y="${y + 22}" text-anchor="middle" class="iknow-bar-label">${label}</text>`;
     }
     points.forEach((p) => {
       const x = mapX(p.x);
@@ -152,7 +155,7 @@
       svg += `<text x="${x}" y="${y - 12}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(p.label)}</text>`;
     });
     if (meta.caption) {
-      svg += `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(meta.caption)}</text>`;
+      svg += `<text x="${W / 2}" y="${H - 8}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(meta.caption)}</text>`;
     }
     svg += '</svg>';
     return wrapViz(svg, '');
