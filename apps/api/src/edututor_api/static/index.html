@@ -1101,9 +1101,9 @@ function registerStepHtml() {
       <div class="field">
         <label>Year level</label>
         <select id="authYearLevel">
+          <option value="year_11" selected>Year 11</option>
           <option value="year_9">Year 9</option>
           <option value="year_10">Year 10</option>
-          <option value="year_11">Year 11</option>
           <option value="year_12">Year 12</option>
           <option value="year_13">Year 13</option>
         </select>
@@ -1156,6 +1156,7 @@ function advanceRegisterStep() {
   if (!name || !email) { err.textContent = 'Enter your name and email to continue.'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email address.'; return; }
   window.__registerStep = 2;
+  window.__registerData = { name, email };
   showAuth('register');
 }
 
@@ -1177,19 +1178,20 @@ function checkPasswordsMatch() {
 
 
 async function handleAuthSubmit() {
-  const email = $('authEmail').value.trim();
+  const email = ($('authEmail') && $('authEmail').value.trim()) || '';
   const password = $('authPassword').value;
   const err = $('authError');
   err.textContent = '';
   try {
     if (authMode === 'register') {
-      const name = $('authName').value.trim();
       const role = window.__authRole || 'student';
+      const regName = (window.__registerData && window.__registerData.name) || ($('authName') && $('authName').value.trim()) || '';
+      const regEmail = (window.__registerData && window.__registerData.email) || ($('authEmail') && $('authEmail').value.trim()) || '';
       const confirm = $('authPasswordConfirm').value;
-      if (!name || !email) throw new Error('Enter your name and a valid email.');
+      if (!regName || !regEmail) throw new Error('Enter your name and a valid email.');
       if (password.length < 8) throw new Error('Password must be at least 8 characters.');
       if (password !== confirm) throw new Error('Passwords do not match.');
-      const payload = { name, email, password, role };
+      const payload = { name: regName, email: regEmail, password, role };
       if (role === 'student') {
         payload.curriculum = $('authCurriculum').value;
         payload.year_level = $('authYearLevel').value;
