@@ -361,7 +361,8 @@
   .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
   .field input::placeholder, .field textarea::placeholder { color:var(--muted); opacity:.7; }
   .field select { appearance:none; background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%236b6f76' d='M6 8L1 3h10z'/%3e%3c/svg%3e"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
-  .error { min-height:20px; color:var(--danger); font-size:13px; margin:6px 0 10px; }
+  .error { min-height:20px; color:var(--danger); font-size:13px; margin:6px 0 10px; background:var(--surface-soft); padding:8px 10px; border-radius:10px; border-left:3px solid var(--danger); }
+  .auth-form .btn:disabled { opacity:.65; cursor:not-allowed; }
   .hint { font-size:12px; color:var(--muted); margin-top:4px; }
 
 
@@ -795,6 +796,7 @@ let activeCourse = null;
 let chatSessionId = null;
 let chatMessages = [];
 let authMode = 'login';
+let authSubmitting = false;
 let activePackMemory = null;
 let activeConcept = null;
 let activePracticeQuestion = null;
@@ -1004,6 +1006,15 @@ async function checkAuth() {
 function showAuth(mode = authMode) {
   authMode = mode;
   currentUser = null;
+  // Reset ephemeral registration state when switching tabs, so a fresh
+  // registration always starts at step 1 and stale step-2 globals never
+  // produce a silent "button does nothing" experience.
+  if (mode === 'register' && !window.__registerAdvancing) {
+    window.__registerStep = 1;
+    window.__registerData = null;
+    window.__authRole = window.__authRole || 'student';
+  }
+  window.__registerAdvancing = false;
   const isLogin = authMode === 'login';
   const isRegister = authMode === 'register';
   const initialRole = window.__authRole || 'student';
@@ -1041,11 +1052,11 @@ function registerStepHtml() {
       <h3 style="margin:0 0 18px;font-size:22px;">Create your account</h3>
       <div class="field">
         <label>Name</label>
-        <input id="authName" autocomplete="name" placeholder="Your name" />
+        <input id="authName" autocomplete="name" placeholder="Your name" onkeydown="if(event.key==='Enter') advanceRegisterStep()" />
       </div>
       <div class="field">
         <label>Email</label>
-        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter') advanceRegisterStep()" />
       </div>
       <div class="field">
         <label>I am a</label>
@@ -1074,20 +1085,20 @@ function registerStepHtml() {
     <div id="authError" class="error"></div>
     <h3 style="margin:0 0 18px;font-size:22px;">Set your password</h3>
     <div class="field">
-      <label>Password</label>
-      <div class="password-field">
-        <input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
-        <button type="button" class="toggle-password" onclick="togglePassword('authPassword', this)">Show</button>
-      </div>
-      <div class="hint" id="passwordHint">Use 8+ characters with a mix of letters and numbers.</div>
+    <label>Password</label>
+    <div class="password-field">
+      <input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" onkeydown="if(event.key==='Enter') handleAuthSubmit()" />
+      <button type="button" class="toggle-password" onclick="togglePassword('authPassword', this)">Show</button>
+    </div>
+    <div class="hint" id="passwordHint">Use 8+ characters with a mix of letters and numbers.</div>
     </div>
     <div class="field">
-      <label>Confirm password</label>
-      <div class="password-field">
-        <input id="authPasswordConfirm" type="password" autocomplete="new-password" placeholder="Re-type your password" oninput="checkPasswordsMatch()" />
-        <button type="button" class="toggle-password" onclick="togglePassword('authPasswordConfirm', this)">Show</button>
-      </div>
-      <div id="passwordMatchHint" class="hint"></div>
+    <label>Confirm password</label>
+    <div class="password-field">
+      <input id="authPasswordConfirm" type="password" autocomplete="new-password" placeholder="Re-type your password" oninput="checkPasswordsMatch()" onkeydown="if(event.key==='Enter') handleAuthSubmit()" />
+      <button type="button" class="toggle-password" onclick="togglePassword('authPasswordConfirm', this)">Show</button>
+    </div>
+    <div id="passwordMatchHint" class="hint"></div>
     </div>
     <div id="studentProfileFields" class="${role === 'student' ? '' : 'hidden'}">
       <div class="field">
@@ -1112,7 +1123,7 @@ function registerStepHtml() {
     </div>
     <div class="form-actions">
       <button class="btn text" onclick="window.__registerStep=1;showAuth('register')">Back</button>
-      <button class="btn accent" onclick="handleAuthSubmit()">Create account</button>
+      <button class="btn accent" id="authSubmitBtn" onclick="handleAuthSubmit()">Create account</button>
     </div>
   `;
 }
@@ -1135,7 +1146,7 @@ function loginFormHtml() {
         <button type="button" class="toggle-password" onclick="togglePassword('authPassword', this)">Show</button>
       </div>
     </div>
-    <button class="btn accent" style="width:100%;margin-top:8px" onclick="handleAuthSubmit()">Sign in</button>
+    <button class="btn accent" id="authSubmitBtn" style="width:100%;margin-top:8px" onclick="handleAuthSubmit()">Sign in</button>
     <div style="text-align:center;margin-top:12px;">
       <button class="btn text" onclick="showAuth('register')">New here? Create an account</button>
     </div>
@@ -1155,8 +1166,10 @@ function advanceRegisterStep() {
   err.textContent = '';
   if (!name || !email) { err.textContent = 'Enter your name and email to continue.'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email address.'; return; }
+  window.__registerAdvancing = true;
   window.__registerStep = 2;
   window.__registerData = { name, email };
+  window.__authRole = window.__authRole || 'student';
   showAuth('register');
 }
 
@@ -1178,19 +1191,26 @@ function checkPasswordsMatch() {
 
 
 async function handleAuthSubmit() {
-  const email = ($('authEmail') && $('authEmail').value.trim()) || '';
-  const password = $('authPassword').value;
+  if (authSubmitting) return;
+  const isRegister = authMode === 'register';
+  // Login always reads the visible fields. Register reads the persisted step-1 data,
+  // and validates the step-2 password fields exist.
   const err = $('authError');
   err.textContent = '';
+  const password = $('authPassword') ? $('authPassword').value : '';
+  const submitBtn = $('authSubmitBtn');
   try {
-    if (authMode === 'register') {
-      const role = window.__authRole || 'student';
-      const regName = (window.__registerData && window.__registerData.name) || ($('authName') && $('authName').value.trim()) || '';
-      const regEmail = (window.__registerData && window.__registerData.email) || ($('authEmail') && $('authEmail').value.trim()) || '';
-      const confirm = $('authPasswordConfirm').value;
-      if (!regName || !regEmail) throw new Error('Enter your name and a valid email.');
+    authSubmitting = true;
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = isRegister ? 'Creating account…' : 'Signing in…'; }
+    if (isRegister) {
+      const regData = window.__registerData || {};
+      const regName = String(regData.name || '').trim();
+      const regEmail = String(regData.email || '').trim();
+      const confirm = $('authPasswordConfirm') ? $('authPasswordConfirm').value : '';
+      if (!regName || !regEmail) throw new Error('Start the registration from step 1 and enter your name and email.');
       if (password.length < 8) throw new Error('Password must be at least 8 characters.');
       if (password !== confirm) throw new Error('Passwords do not match.');
+      const role = window.__authRole || 'student';
       const payload = { name: regName, email: regEmail, password, role };
       if (role === 'student') {
         payload.curriculum = $('authCurriculum').value;
@@ -1198,25 +1218,34 @@ async function handleAuthSubmit() {
       }
       await api('/auth/register', { method:'POST', body:JSON.stringify(payload) });
     } else {
+      const email = ($('authEmail') && $('authEmail').value.trim()) || '';
       if (!email || !password) throw new Error('Enter your email and password.');
       await api('/auth/login', { method:'POST', body:JSON.stringify({ email, password }) });
     }
     window.__registerStep = 1;
+    window.__registerData = null;
     window.__authRole = 'student';
     await bootAuthed();
   } catch (e) {
-    err.textContent = e.message;
+    err.textContent = e.message || 'Something went wrong. Please try again.';
+  } finally {
+    authSubmitting = false;
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = isRegister ? 'Create account' : 'Sign in'; }
   }
 }
 
-async function doLogout() {
-  await fetch('/auth/logout', { method:'POST', credentials:'same-origin' });
+function doLogout() {
+  fetch('/auth/logout', { method:'POST', credentials:'same-origin' }).catch(() => {});
   currentUser = null;
   activeCourse = null;
   chatSessionId = null;
   chatMessages = [];
   activeConcept = null;
   clearStudentState();
+  window.__registerStep = 1;
+  window.__registerData = null;
+  window.__authRole = 'student';
+  authMode = 'login';
   // Reset theme to system preference on logout
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const theme = prefersDark ? 'dark' : 'light';
