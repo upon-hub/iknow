@@ -653,12 +653,6 @@
   .practice-q { font-size:13px; color:var(--muted); flex:1; min-width:180px; }
 
   @media (max-width: 860px) {
-    .auth-shell { padding:16px; }
-    .auth-form { padding:22px; }
-    .auth-hero { padding:26px; }
-    .auth-hero h1 { font-size:30px; }
-    .auth-card { border-radius:22px; }
-
     /* App becomes a fixed mobile viewport */
     .app-shell { grid-template-columns:1fr; grid-template-rows:1fr; height:100vh; max-height:100vh; overflow:hidden; }
     .app-shell.sidebar-hidden { grid-template-columns:1fr; }
@@ -719,15 +713,38 @@
     .parent-wrap { padding:20px 16px; }
   }
 
+  @media (max-width: 760px) {
+    .auth-shell { display:block; padding:0; min-height:100vh; background:var(--surface); }
+    .auth-card { width:100%; max-width:none; border:0; border-radius:0; box-shadow:none; grid-template-columns:1fr; min-height:100vh; }
+    .auth-hero { padding:28px 22px 22px; border-right:0; border-bottom:1px solid var(--line); }
+    .auth-hero h1 { font-size:28px; max-width:none; }
+    .auth-hero p { font-size:15px; max-width:none; }
+    .principles { margin-top:20px; }
+    .principle { font-size:13px; }
+    .auth-form { padding:22px 20px 40px; }
+    .tabs { margin-bottom:16px; }
+    .tab { padding:11px; }
+    .field input, .field select, .field textarea { padding:13px 14px; border-radius:14px; font-size:16px; }
+    .field select { background-position:right 14px center; }
+    .btn { padding:13px 16px; border-radius:13px; }
+    .role-cards { grid-template-columns:1fr; }
+    .role-card { padding:14px; }
+    .form-actions { flex-direction:column; gap:10px; }
+    .form-actions .btn { width:100%; }
+  }
+
   @media (max-width: 480px) {
-    .auth-shell { padding:12px; }
-    .auth-form { padding:18px; }
+    .auth-shell { display:block; padding:0; min-height:100vh; background:var(--surface); }
+    .auth-card { border:0; border-radius:0; grid-template-columns:1fr; min-height:100vh; }
+    .auth-hero { padding:24px 18px 18px; border-right:0; }
+    .auth-hero h1 { font-size:26px; }
+    .auth-form { padding:18px 16px 36px; }
+    .field input, .field select, .field textarea { font-size:16px; }
     .messages { padding:12px; }
     .composer-wrap { padding:10px; }
     .chat-head { padding:10px 12px; }
     .course-card { padding:14px 14px 14px 38px; }
     .cm-group-head { padding:12px; }
-    .cm-group-title { font-size:15px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
