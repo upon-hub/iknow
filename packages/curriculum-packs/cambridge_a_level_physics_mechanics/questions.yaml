@@ -31,3 +31,111 @@ phases:
         Newton's third law: the force the moving cart exerts on the stationary one
         equals the force the stationary one exerts back, for the same contact time.
       weak: "They move together at 4 m/s because the big cart pushes the small one."
+
+concepts:
+  newtons_laws:
+    standard_code: "9702-4.1"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 4.1 Dynamics — Newton's laws of motion; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Newton's second law states that the net (resultant) force on an object equals its
+      mass times its acceleration, F = ma, with the acceleration always in the same
+      direction as the net force. When several forces act, resolve each into components
+      along a chosen axis, sum them to find the resultant, then apply F = ma along that axis.
+    worked_example: >-
+      A 5 kg block on a smooth horizontal surface has two horizontal forces acting on it:
+      20 N to the right and 8 N to the left.
+
+      Step 1: net force = 20 - 8 = 12 N to the right.
+      Step 2: a = F_net / m = 12 / 5 = 2.4 m/s², directed to the right.
+    your_turn_question: >-
+      A 10 kg crate has a 45 N force pulling it forward and a 15 N friction force
+      opposing motion. Find its acceleration.
+    verification_question: >-
+      How would the acceleration change if the friction force increased to 30 N, and why?
+    hint_ladder:
+      - "What is the net (resultant) force once you combine the forward force and friction?"
+      - "Which direction does the net force act in, so which direction will the acceleration be?"
+      - "How do you use F = ma to turn the net force into an acceleration?"
+      - "What happens to a if F_net gets smaller but mass stays the same?"
+  kinematics:
+    standard_code: "9702-3"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 3 Kinematics; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      The suvat equations connect displacement (s), initial velocity (u), final velocity
+      (v), acceleration (a), and time (t) for motion with constant acceleration. Identify
+      the three known quantities, choose the suvat equation containing those three plus
+      the unknown, then substitute and solve.
+    worked_example: >-
+      A ball is thrown with initial velocity 12 m/s and decelerates at 2 m/s². Find how
+      far it travels before its velocity drops to 4 m/s.
+
+      Step 1: known values are u=12, v=4, a=-2; find s. Use v² = u² + 2as.
+      Step 2: 4² = 12² + 2(-2)s → 16 = 144 - 4s → 4s = 128 → s = 32 m.
+    your_turn_question: >-
+      A car decelerates from 20 m/s to 8 m/s at 3 m/s². Find the distance travelled
+      during this deceleration.
+    verification_question: >-
+      Which suvat equation did you choose, and how do you know it's the right one for
+      the quantities you were given?
+    hint_ladder:
+      - "List the values you know (u, v, a) and what you need to find (s)."
+      - "Which suvat equation contains only u, v, a, s with no t?"
+      - "Substitute the known values carefully, watching the sign of acceleration."
+      - "Does your distance answer make sense given the car is slowing down?"
+  momentum:
+    standard_code: "9702-4.2"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 4.2 Dynamics — momentum and its conservation; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Total momentum (p = mv) is conserved in a collision or explosion, provided no
+      external force acts. Take a consistent direction as positive, add up momentum
+      before and after, and set them equal to solve for an unknown mass or velocity.
+    worked_example: >-
+      A 2 kg trolley moving at 6 m/s collides with a stationary 4 kg trolley and they
+      move off together. Find their common velocity.
+
+      Step 1: momentum before = 2(6) + 4(0) = 12 kg·m/s.
+      Step 2: combined mass = 6 kg, so v = 12 / 6 = 2 m/s.
+    your_turn_question: >-
+      A 3 kg ball moving at 5 m/s hits a stationary 2 kg ball; after the collision the
+      3 kg ball moves at 1 m/s in the same direction. Find the velocity of the 2 kg ball.
+    verification_question: >-
+      How does Newton's third law explain why the total momentum of the two-object
+      system stays the same during the collision?
+    hint_ladder:
+      - "What is the total momentum of the system before the collision?"
+      - "Total momentum after must equal total momentum before — write that as an equation."
+      - "Substitute the known masses and velocities, leaving the unknown velocity as a variable."
+      - "Solve for the unknown, and check the direction (sign) makes physical sense."
+  work_energy:
+    standard_code: "9702-6"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 6 Work, energy and power; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      The work-energy theorem says the work done by the net force on an object equals
+      its change in kinetic energy. Combined with conservation of energy, a loss in
+      gravitational potential energy (mgh) converts into a gain in kinetic energy
+      (½mv²) when friction and other resistive forces are negligible.
+    worked_example: >-
+      A 2 kg ball is dropped from rest and falls 5 m. Find its speed just before hitting
+      the ground (ignore air resistance, g = 9.81 m/s²).
+
+      Step 1: loss in PE = mgh = 2 × 9.81 × 5 = 98.1 J.
+      Step 2: this equals gain in KE: ½mv² = 98.1 → v² = 98.1 → v ≈ 9.9 m/s.
+    your_turn_question: >-
+      A 1.5 kg ball is dropped from rest and falls 3 m. Find its speed just before
+      landing, ignoring air resistance.
+    verification_question: >-
+      If the ball had also experienced a constant friction force during the fall, would
+      its final speed be higher or lower than your answer, and why?
+    hint_ladder:
+      - "What is the loss in gravitational potential energy as the ball falls?"
+      - "What does energy conservation say that loss in PE becomes, if there's no friction?"
+      - "How do you rearrange ½mv² = (loss in PE) to find v?"
+      - "Would friction add or remove energy from the system, and how would that change the final speed?"

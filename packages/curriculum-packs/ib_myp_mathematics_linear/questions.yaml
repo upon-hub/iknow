@@ -25,3 +25,80 @@ transfer_challenge:
       expressions equal: 18 + 0.6n = 10 + 1.2n. Then 8 = 0.6n, so n = 13.33... GB.
       After that point Plan A becomes cheaper because its rate per GB is lower.
     weak: "One plan is cheaper at first and they match somewhere around 13 GB."
+
+concepts:
+  equations:
+    standard_code: "IB-MYP-A.1"
+    source_ref: "IB MYP Mathematics guide; framework reference IB-MYP-A.1 (Criterion A: Knowing and understanding); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A linear equation in one variable has the unknown appearing only to the first power,
+      with no products of variables. Solve it by undoing the operations that were applied
+      to the variable, working in reverse order, and keeping both sides balanced by doing
+      the same thing to each side every time.
+    worked_example: >-
+      Solve 5x - 8 = 2x + 13.
+
+      Step 1: Subtract 2x from both sides: 3x - 8 = 13.
+      Step 2: Add 8 to both sides: 3x = 21.
+      Step 3: Divide both sides by 3: x = 7.
+      Step 4: Check: 5(7) - 8 = 27 and 2(7) + 13 = 27, so both sides balance and x = 7 is correct.
+    your_turn_question: >-
+      Solve 6x - 4 = 3x + 11. Show every step and check your answer.
+    verification_question: >-
+      If you substitute your value of x back into both sides of 6x - 4 = 3x + 11, what
+      should happen, and why does that confirm the solution is correct?
+    hint_ladder:
+      - "Start by collecting the x terms on one side. What happens if you subtract 3x from both sides?"
+      - "Now isolate the constant. What do you do to both sides to move the -4 across?"
+      - "What's left once you divide both sides by the coefficient of x?"
+      - "Check your answer by substituting it back into the original equation — do both sides match?"
+  graphs:
+    standard_code: "IB-MYP-C.1"
+    source_ref: "IB MYP Mathematics guide; framework reference IB-MYP-C.1 (Criterion C: Communicating); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A straight-line graph is described by its gradient (rate of change) and y-intercept
+      (starting value). The gradient is the change in y divided by the change in x between
+      any two points on the line; the y-intercept is the value of y when x = 0.
+    worked_example: >-
+      A line passes through (1, 5) and (4, 17). Find the gradient and the equation of the line.
+
+      Step 1: gradient m = (17 - 5) / (4 - 1) = 12/3 = 4.
+      Step 2: Use the point (1, 5): y - 5 = 4(x - 1), so y = 4x + 1.
+      Step 3: Check with the second point: y = 4(4) + 1 = 17, which matches.
+    your_turn_question: >-
+      A line passes through (2, 7) and (5, 19). Find the gradient and the equation of the line.
+    verification_question: >-
+      Once you have your equation, how could you check it against the second coordinate
+      pair given?
+    hint_ladder:
+      - "To find the gradient, what do you divide the change in y by?"
+      - "Once you know the gradient, how do you use one point to find the y-intercept?"
+      - "How do you write the full equation in the form y = mx + c?"
+      - "How would you check your equation against the other given point?"
+  proportionality:
+    standard_code: "IB-MYP-D.1"
+    source_ref: "IB MYP Mathematics guide; framework reference IB-MYP-D.1 (Criterion D: Applying mathematics in real-life contexts); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Two quantities are in direct proportion when their ratio stays constant — as one
+      increases, the other increases by the same scale factor. Solve proportion problems
+      by finding the unit rate (the value for one unit) and scaling it to the amount needed.
+    worked_example: >-
+      If 5 notebooks cost $15, how much do 8 notebooks cost?
+
+      Step 1: unit rate = 15 / 5 = $3 per notebook.
+      Step 2: 8 notebooks = 8 x 3 = $24.
+    your_turn_question: >-
+      If 6 tickets cost $54, how much would 10 tickets cost?
+    verification_question: >-
+      How could you check your answer by working backwards from the total cost of 10
+      tickets to the price of one ticket?
+    hint_ladder:
+      - "What is the cost of one ticket, based on the information given?"
+      - "Once you know the cost of one ticket, how do you scale it up to 10 tickets?"
+      - "Does your answer make sense compared to the cost of 6 tickets — should it be bigger or smaller?"

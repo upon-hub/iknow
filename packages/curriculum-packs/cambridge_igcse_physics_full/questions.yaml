@@ -1,18 +1,147 @@
-# PLACEHOLDER - replace with verified phase questions before trusting.
-questions:
-  phases:
-    anchor:
-      question: What would you like to work on?
-      sample_answers:
-        strong: A clear response.
-        weak: A partial response.
-    standard_practice:
-      question: Try a similar problem and show your working.
-      sample_answers:
-        strong: Correct working.
-        weak: Some working.
-    transfer_challenge:
-      question: Apply this idea to a new context.
-      sample_answers:
-        strong: Correct transfer.
-        weak: Partial transfer.
+# SOURCE STATUS: iKnow generated content pending official verification against the
+# Cambridge IGCSE Physics (0625) syllabus and past papers.
+phases:
+  anchor:
+    question: >-
+      A cyclist travels 300 m in 25 s. Calculate the average speed, and state the unit.
+    sample_answers:
+      strong: "average speed = distance / time = 300 / 25 = 12 m/s."
+      weak: "12."
+  standard_practice:
+    question: >-
+      A 6 N force acts on a 3 kg trolley on a frictionless surface. (a) Find the
+      acceleration. (b) Explain what would happen to the acceleration if the force
+      were doubled.
+    sample_answers:
+      strong: >-
+        (a) a = F/m = 6/3 = 2 m/s². (b) If force doubled to 12 N, a = 12/3 = 4 m/s²,
+        so acceleration would double, since a is directly proportional to F for
+        constant mass.
+      weak: "a = 2 m/s². If you double the force it goes up too."
+  transfer_challenge:
+    question: >-
+      A wave travels along a rope with frequency 4 Hz and wavelength 0.5 m. Calculate
+      its speed, then explain how the wavelength would change if the frequency
+      doubled but the wave speed (set by the rope) stayed the same.
+    sample_answers:
+      strong: >-
+        v = fλ = 4 x 0.5 = 2 m/s. If frequency doubles but wave speed stays the same
+        (because it depends on the medium, not frequency), wavelength must halve to
+        0.25 m, since v = fλ is fixed.
+      weak: "v = 2 m/s. If frequency doubles the speed probably doubles too."
+
+concepts:
+  kinematics:
+    standard_code: "0625-1.2"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.2 Motion; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Speed is the distance travelled per unit time. On a distance-time graph, the
+      gradient gives speed; a steeper line means faster motion, and a flat line means
+      the object is stationary.
+    worked_example: >-
+      A runner covers 400 m in 50 s. Find the average speed.
+
+      Step: speed = distance / time = 400 / 50 = 8 m/s.
+    your_turn_question: >-
+      A cyclist covers 900 m in 60 s. Find the average speed.
+    verification_question: >-
+      How would you find the average speed from a distance-time graph rather than
+      from numbers in a table?
+    hint_ladder:
+      - "What formula connects distance, time, and speed?"
+      - "Which values from the question do you substitute into that formula?"
+      - "What unit should your answer have?"
+  forces:
+    standard_code: "0625-1.5"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.5 Forces; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Newton's second law, F = ma, relates the resultant (net) force on an object to
+      its mass and acceleration. If several forces act, first find the resultant by
+      combining them (accounting for direction), then apply F = ma.
+    worked_example: >-
+      A 4 kg object has a 20 N force pushing it forward and an 8 N friction force
+      opposing it. Find the acceleration.
+
+      Step 1: resultant force = 20 - 8 = 12 N.
+      Step 2: a = F / m = 12 / 4 = 3 m/s².
+    your_turn_question: >-
+      A 5 kg object has a 30 N forward force and a 10 N friction force. Find its
+      acceleration.
+    verification_question: >-
+      What would happen to the acceleration if the friction force increased until it
+      equalled the forward force?
+    hint_ladder:
+      - "What is the resultant force once you combine the forward force and friction?"
+      - "How do you use F = ma to find acceleration from the resultant force and mass?"
+      - "If the forces became balanced (resultant = 0), what would the acceleration be?"
+  energy:
+    standard_code: "0625-1.7"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.7 Energy, work and power; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Work done equals force times distance moved in the direction of the force
+      (W = Fs). Energy conservation means total energy stays constant if no energy is
+      lost to heat, sound, or other forms.
+    worked_example: >-
+      A 10 N force pushes a box 4 m across a floor. Find the work done.
+
+      Step: W = Fs = 10 x 4 = 40 J.
+    your_turn_question: >-
+      A 15 N force pushes a crate 6 m. Find the work done.
+    verification_question: >-
+      If the same force acted but the crate only moved 3 m before stopping, how would
+      the work done change?
+    hint_ladder:
+      - "What formula connects work, force, and distance?"
+      - "Which values do you substitute in?"
+      - "What unit is work measured in?"
+  waves:
+    standard_code: "0625-3.1"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 3.1 General wave properties; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Wave speed, frequency, and wavelength are connected by v = fλ, where f is the
+      number of waves passing a point per second and λ is the distance between
+      successive wave peaks (or any two corresponding points).
+    worked_example: >-
+      A wave has frequency 5 Hz and wavelength 2 m. Find its speed.
+
+      Step: v = fλ = 5 x 2 = 10 m/s.
+    your_turn_question: >-
+      A wave has frequency 8 Hz and wavelength 1.5 m. Find its speed.
+    verification_question: >-
+      If the wave speed stays fixed (set by the medium) but frequency increases, what
+      must happen to the wavelength, and why?
+    hint_ladder:
+      - "What formula connects wave speed, frequency, and wavelength?"
+      - "Which two values are given, and which are you solving for?"
+      - "If v = fλ is fixed and f goes up, does λ have to go up or down?"
+  electricity:
+    standard_code: "0625-4.1"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 4.1 Electrical quantities; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Ohm's law, V = IR, connects voltage, current, and resistance in a circuit.
+      Voltage is the energy given to each unit of charge, current is the rate of flow
+      of charge, and resistance opposes the flow of current.
+    worked_example: >-
+      A resistor has a current of 2 A flowing through it when 12 V is applied. Find
+      its resistance.
+
+      Step: R = V / I = 12 / 2 = 6 Ω.
+    your_turn_question: >-
+      A resistor has a current of 3 A when 15 V is applied. Find its resistance.
+    verification_question: >-
+      If the voltage were doubled but resistance stayed the same, what would happen
+      to the current, and why?
+    hint_ladder:
+      - "What formula connects voltage, current, and resistance?"
+      - "Which values are given, and which are you solving for?"
+      - "If V doubles and R stays the same, what happens to I = V/R?"

@@ -7,6 +7,8 @@ criteria:
     achieved: States F = ma and substitutes values for a single force along one axis.
     merit: Resolves forces into components and applies F_net = ma to find acceleration.
     excellence: Solves a multi-body or inclined-plane problem, justifying force resolution and sign conventions.
+    standard_code: "9702-4.1"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 4.1 Dynamics — Newton's laws of motion; iKnow generated content pending official verification"
 
   - id: kinematics_equations
     concept: kinematics
@@ -14,6 +16,8 @@ criteria:
     achieved: Selects and substitutes into one suvat equation correctly.
     merit: Chooses the appropriate suvat equation for a two-step problem and solves for the unknown.
     excellence: Applies suvat in a projectile or multi-stage problem with correct vector treatment.
+    standard_code: "9702-3"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 3 Kinematics; iKnow generated content pending official verification"
 
   - id: momentum_conservation
     concept: momentum
@@ -21,6 +25,8 @@ criteria:
     achieved: States that total momentum is conserved and substitutes into p = mv.
     merit: Solves a one-dimensional collision for an unknown velocity, accounting for direction.
     excellence: Analyses a two-object interaction (collision or explosion) with correct sign handling and relates to Newton's third law.
+    standard_code: "9702-4.2"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 4.2 Dynamics — momentum and its conservation; iKnow generated content pending official verification"
 
   - id: work_energy
     concept: work_energy
@@ -28,3 +34,5 @@ criteria:
     achieved: Calculates work done (W = Fs) or kinetic energy (KE = ½mv²) for a straightforward case.
     merit: Equates loss of gravitational PE to gain in KE for a body descending, solving for speed.
     excellence: Applies energy conservation including work done against friction, with correct energy accounting and interpretation.
+    standard_code: "9702-6"
+    source_ref: "Cambridge A-Level Physics (9702) syllabus, topic 6 Work, energy and power; iKnow generated content pending official verification"

@@ -6,27 +6,37 @@ criteria:
   achieved: Uses v=d/t or reads a distance-time graph.
   merit: Calculates acceleration and interprets speed-time graphs.
   excellence: Derives kinematic relationships and solves multi-stage problems.
+  standard_code: "0625-1.2"
+  source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.2 Motion; iKnow generated content pending official verification"
 - id: forces
   concept: forces
   description: "Apply Newton\u2019s laws and resolve forces."
   achieved: "States Newton\u2019s laws or calculates F=ma."
   merit: Resolves forces and explains resultant force.
   excellence: Solves equilibrium and dynamics problems with vectors.
+  standard_code: "0625-1.5"
+  source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.5 Forces; iKnow generated content pending official verification"
 - id: energy
   concept: energy
   description: Use work, power, kinetic and potential energy.
   achieved: Calculates one form of energy.
   merit: Applies conservation of energy to simple systems.
   excellence: Links work, energy, and power in multi-step contexts.
+  standard_code: "0625-1.7"
+  source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.7 Energy, work and power; iKnow generated content pending official verification"
 - id: waves
   concept: waves
   description: Describe wave properties, sound, and light behaviour.
   achieved: "Uses v=f\u03BB or labels wave features."
   merit: Explains reflection, refraction, and diffraction.
   excellence: Links wave behaviour to frequency, wavelength, and medium changes.
+  standard_code: "0625-3.1"
+  source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 3.1 General wave properties; iKnow generated content pending official verification"
 - id: electricity
   concept: electricity
   description: Understand current, voltage, resistance, and simple circuits.
   achieved: Uses V=IR in a simple circuit.
   merit: Analyses series/parallel circuits and power.
   excellence: Designs and justifies circuit solutions with energy reasoning.
+  standard_code: "0625-4.1"
+  source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 4.1 Electrical quantities; iKnow generated content pending official verification"

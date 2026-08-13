@@ -23,3 +23,83 @@ phases:
         √(81 + 16) = √97 ≈ 9.85 N. Direction: arctan(4/9) = 24° north of west
         (second quadrant, since x is negative and y is positive).
       weak: "The forces add to 3 + 4 + 12 = 19 N."
+
+concepts:
+  units:
+    standard_code: "IB-SL-1.1"
+    source_ref: "IB SL Physics guide; framework reference IB-SL-1.1 (Topic 1.1 Measurements in physics); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      SI base units (metre, kilogram, second, ampere, kelvin, mole, candela) combine
+      to form derived units for other quantities. Checking that both sides of an
+      equation have the same combination of base units (dimensional homogeneity) is a
+      quick way to check whether a formula could be correct.
+    worked_example: >-
+      Show that the newton (unit of force) is equivalent to kg·m·s⁻².
+
+      Step 1: F = ma, so units of F = units of m x units of a.
+      Step 2: units of m = kg; units of a = m·s⁻².
+      Step 3: combined: kg x m·s⁻² = kg·m·s⁻².
+    your_turn_question: >-
+      Show that the joule (unit of energy) is equivalent to kg·m²·s⁻², starting from
+      E = ½mv².
+    verification_question: >-
+      Why is checking units a useful way to catch a mistake in a physics formula, even
+      without checking the numbers?
+    hint_ladder:
+      - "Start from a formula that defines the quantity — what is the formula for kinetic energy?"
+      - "What are the base SI units of mass and velocity?"
+      - "How do you combine those units algebraically to get the derived unit?"
+  uncertainty:
+    standard_code: "IB-SL-1.2"
+    source_ref: "IB SL Physics guide; framework reference IB-SL-1.2 (Topic 1.2 Uncertainties and errors); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      The absolute uncertainty of a repeated measurement is often taken as half the
+      range of the readings. When combining uncertainties: add absolute uncertainties
+      for addition/subtraction, and add fractional (or percentage) uncertainties for
+      multiplication/division.
+    worked_example: >-
+      A length is 4.0 cm ± 0.1 cm and a time is 2.0 s ± 0.2 s. Speed = length/time.
+      Find the speed and its percentage uncertainty.
+
+      Step 1: v = 4.0 / 2.0 = 2.0 cm/s.
+      Step 2: fractional uncertainties: 0.1/4.0 = 2.5%, 0.2/2.0 = 10%.
+      Step 3: for division, add the percentages: 2.5% + 10% = 12.5%.
+    your_turn_question: >-
+      A length is 6.0 cm ± 0.2 cm and a time is 3.0 s ± 0.3 s. Find the speed and its
+      percentage uncertainty.
+    verification_question: >-
+      Why do you add percentage uncertainties (rather than subtracting them) when
+      dividing two measured quantities?
+    hint_ladder:
+      - "First find the fractional (or percentage) uncertainty of each measurement separately."
+      - "For a division calculation, how do you combine the two percentage uncertainties?"
+      - "How do you convert a percentage uncertainty back into an absolute uncertainty on the final answer?"
+  vectors:
+    standard_code: "IB-SL-1.3"
+    source_ref: "IB SL Physics guide; framework reference IB-SL-1.3 (Topic 1.3 Vectors and scalars); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A vector can be resolved into perpendicular components using trigonometry: the
+      component along a reference direction is (magnitude x cos θ), and the component
+      perpendicular to it is (magnitude x sin θ), where θ is measured from the
+      reference direction.
+    worked_example: >-
+      A force of 10 N acts at 30° above the horizontal. Find its horizontal and
+      vertical components.
+
+      Step 1: horizontal = 10 cos30° = 10 x 0.866 = 8.66 N.
+      Step 2: vertical = 10 sin30° = 10 x 0.5 = 5 N.
+    your_turn_question: >-
+      A force of 20 N acts at 40° above the horizontal. Find its horizontal and
+      vertical components.
+    verification_question: >-
+      How could you check your two components are correct using Pythagoras' theorem?
+    hint_ladder:
+      - "Which trig ratio gives the component along the direction the angle is measured from (cos or sin)?"
+      - "Which trig ratio gives the perpendicular component?"
+      - "How would you use Pythagoras to combine two components back into a single resultant magnitude, as a check?"

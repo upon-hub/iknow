@@ -5,15 +5,21 @@ criteria:
     achieved: Correctly identifies the quantities and performs a straightforward speed calculation.
     merit: Uses the formula correctly with units and a clear working step.
     excellence: Explains the calculation cleanly, with units, rearrangement, and interpretation.
+    standard_code: "0625-1.2"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.2 Motion; iKnow generated content pending official verification"
   - id: force_balance
     concept: forces
     description: Relate force, mass, and acceleration in Newtonian motion.
     achieved: States that a bigger force gives a bigger acceleration or uses F = ma in a simple case.
     merit: Applies F = ma correctly in a one-step scenario.
     excellence: Connects resultant force, mass, and acceleration in a clear explanation.
+    standard_code: "0625-1.5"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.5 Forces; iKnow generated content pending official verification"
   - id: graph_interpretation
     concept: graphs
     description: Read a speed-time graph and interpret slope or area.
     achieved: Reads a basic feature of the graph correctly.
     merit: Interprets gradient or area with some working.
     excellence: Interprets the graph fully and explains the physics meaning.
+    standard_code: "0625-1.2"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.2 Motion — speed-time graphs; iKnow generated content pending official verification"

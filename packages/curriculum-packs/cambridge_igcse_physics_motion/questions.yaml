@@ -29,3 +29,72 @@ transfer_challenge:
       The distance is the area under the graph, so I would split it into shapes and add
       them together.
     weak: "The steep bits mean acceleration and the flat bit means it keeps going."
+
+concepts:
+  motion:
+    standard_code: "0625-1.2"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.2 Motion; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Speed is distance travelled divided by time taken: v = d/t. Rearranging gives
+      d = vt or t = d/v depending on which quantity is unknown.
+    worked_example: >-
+      A car travels at a constant 15 m/s for 20 s. Find the distance travelled.
+
+      Step: d = vt = 15 x 20 = 300 m.
+    your_turn_question: >-
+      A car travels at a constant 12 m/s for 15 s. Find the distance travelled.
+    verification_question: >-
+      How would you rearrange v = d/t if you were given distance and time but needed
+      to find speed instead?
+    hint_ladder:
+      - "Which version of the speed formula do you need — solving for distance, time, or speed?"
+      - "Which values from the question do you substitute in?"
+      - "What unit should the answer have?"
+  forces:
+    standard_code: "0625-1.5"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.5 Forces; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A resultant force causes an object to accelerate according to F = ma. A bigger
+      resultant force (with the same mass) produces a bigger acceleration; a bigger
+      mass (with the same force) produces a smaller acceleration.
+    worked_example: >-
+      A resultant force of 18 N acts on a 6 kg object. Find its acceleration.
+
+      Step: a = F / m = 18 / 6 = 3 m/s².
+    your_turn_question: >-
+      A resultant force of 24 N acts on an 8 kg object. Find its acceleration.
+    verification_question: >-
+      If the mass were halved but the force stayed the same, what would happen to the
+      acceleration?
+    hint_ladder:
+      - "What formula connects force, mass, and acceleration?"
+      - "Which values are given, and which are you solving for?"
+      - "If mass halves and force stays fixed, does acceleration go up or down?"
+  graphs:
+    standard_code: "0625-1.2"
+    source_ref: "Cambridge IGCSE Physics (0625) syllabus, topic 1.2 Motion — speed-time graphs; iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      On a speed-time graph, the gradient gives acceleration (change in speed over
+      change in time), and the area under the graph gives the distance travelled.
+    worked_example: >-
+      A speed-time graph shows speed rising evenly from 0 to 12 m/s over 6 s. Find the
+      acceleration and the distance travelled in that time.
+
+      Step 1: acceleration = gradient = (12 - 0) / 6 = 2 m/s².
+      Step 2: distance = area under graph = ½ x 6 x 12 = 36 m.
+    your_turn_question: >-
+      A speed-time graph shows speed rising evenly from 0 to 20 m/s over 5 s. Find the
+      acceleration and the distance travelled.
+    verification_question: >-
+      Why does the area under a speed-time graph give distance rather than some other
+      quantity?
+    hint_ladder:
+      - "What does the gradient of a speed-time graph represent?"
+      - "What does the area under a speed-time graph represent?"
+      - "For a triangular region, what formula gives the area?"

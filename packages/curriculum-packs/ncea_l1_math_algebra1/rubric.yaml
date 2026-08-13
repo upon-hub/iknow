@@ -6,18 +6,24 @@ criteria:
   achieved: Solves a one-step linear equation correctly.
   merit: Solves multi-step linear equations and links to graph features.
   excellence: Justifies the solution method and interprets the equation in context.
+  standard_code: "91027"
+  source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
 - id: quadratics
   concept: quadratic_equations
   description: Factor and solve quadratic equations.
   achieved: Factors a simple quadratic or uses the quadratic formula.
   merit: Solves quadratics by multiple methods and selects the efficient one.
   excellence: Links quadratics to graphs and real contexts, justifies method choice.
+  standard_code: "91027"
+  source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
 - id: exponents_radicals
   concept: exponents_and_radicals
   description: Apply exponent and radical rules.
   achieved: Applies one exponent law correctly.
   merit: Combines exponent laws and simplifies radicals.
   excellence: Explains why the laws hold and generalises to algebraic contexts.
+  standard_code: "91027"
+  source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
 - id: systems
   concept: systems_of_equations
   description: Solve 2x2 linear systems.
@@ -25,9 +31,13 @@ criteria:
   merit: Chooses the efficient method and checks the solution.
   excellence: Interprets the system in context and explains what no/infinitely many
     solutions means.
+  standard_code: "91027"
+  source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
 - id: functions
   concept: functions
   description: Understand function notation, domain, range, and basic graphs.
   achieved: Evaluates a function for a given input.
   merit: Identifies domain/range and interprets function notation.
   excellence: Relates functions to their graphs and transformations.
+  standard_code: "91027"
+  source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"

@@ -1,17 +1,149 @@
-# SOURCE STATUS: PLACEHOLDER — replace with verified phase questions before trusting.
+# SOURCE STATUS: iKnow generated content pending official verification against the
+# NZQA AS91027 assessment schedule and past papers.
 phases:
   anchor:
-    question: What would you like to work on?
+    question: >-
+      Solve the equation 2x² - 8 = 10, giving both solutions.
     sample_answers:
-      strong: A clear response.
-      weak: A partial response.
+      strong: "2x² = 18, so x² = 9, so x = 3 or x = -3."
+      weak: "x = 3."
   standard_practice:
-    question: Try a similar problem and show your working.
+    question: >-
+      Solve the simultaneous equations: y = 2x + 1 and y = -x + 7. Find x and y, then
+      check your answer in both equations.
     sample_answers:
-      strong: Correct working.
-      weak: Some working.
+      strong: >-
+        Set equal: 2x + 1 = -x + 7 → 3x = 6 → x = 2. Then y = 2(2) + 1 = 5.
+        Check in the second equation: y = -2 + 7 = 5. Both agree, so x = 2, y = 5.
+      weak: "x = 2, y = 5."
   transfer_challenge:
-    question: Apply this idea to a new context.
+    question: >-
+      A ball's height in metres is given by h = -5t² + 20t, where t is time in
+      seconds. (a) Find the height at t = 2 s. (b) Explain what type of function this
+      is and what its graph looks like. (c) Use this to explain when the ball returns
+      to the ground.
     sample_answers:
-      strong: Correct transfer.
-      weak: Partial transfer.
+      strong: >-
+        (a) h = -5(4) + 40 = -20 + 40 = 20 m. (b) It's a quadratic function, so its
+        graph is a parabola opening downward (negative coefficient on t²). (c) The
+        ball returns to the ground when h = 0: -5t² + 20t = 0 → -5t(t - 4) = 0, so
+        t = 0 or t = 4, meaning it lands at t = 4 s.
+      weak: "At t=2, h=20. It's a curve. It lands at t=4."
+
+concepts:
+  linear_equations:
+    standard_code: "91027"
+    source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A linear equation has the variable to the first power only. Solve by using
+      inverse operations on both sides to isolate the variable, working in the
+      reverse order of how the expression was built.
+    worked_example: >-
+      Solve 3(x + 2) = 21.
+
+      Step 1: expand: 3x + 6 = 21.
+      Step 2: subtract 6 from both sides: 3x = 15.
+      Step 3: divide both sides by 3: x = 5.
+    your_turn_question: >-
+      Solve 4(x - 1) = 24.
+    verification_question: >-
+      How would you check x = 5 is correct by substituting back into 3(x + 2) = 21?
+    hint_ladder:
+      - "Expand the bracket first — what do you get?"
+      - "What do you do to both sides to isolate the x term?"
+      - "What final operation gets x on its own?"
+  quadratic_equations:
+    standard_code: "91027"
+    source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A quadratic equation has the form ax² + bx + c = 0. It can often be solved by
+      factoring into two brackets whose product is zero, or by using the quadratic
+      formula x = (-b ± √(b² - 4ac)) / 2a when factoring isn't straightforward.
+    worked_example: >-
+      Solve x² - 5x + 6 = 0 by factoring.
+
+      Step 1: find two numbers that multiply to 6 and add to -5: -2 and -3.
+      Step 2: factor: (x - 2)(x - 3) = 0.
+      Step 3: so x = 2 or x = 3.
+    your_turn_question: >-
+      Solve x² - 7x + 12 = 0 by factoring.
+    verification_question: >-
+      How would you check that x = 3 and x = 4 are both correct solutions by
+      substituting back into the original equation?
+    hint_ladder:
+      - "What two numbers multiply to give the constant term and add to give the middle coefficient?"
+      - "How do you write the equation as two brackets multiplied together?"
+      - "If two things multiply to give zero, what must be true about at least one of them?"
+  exponents_and_radicals:
+    standard_code: "91027"
+    source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Exponent rules let you simplify powers: multiplying same-base powers adds
+      exponents (aᵐ x aⁿ = aᵐ⁺ⁿ), dividing subtracts exponents, and a negative
+      exponent means a reciprocal. A radical (square root) undoes squaring.
+    worked_example: >-
+      Simplify (x³ x x⁵) / x².
+
+      Step 1: combine the numerator: x³ x x⁵ = x⁸.
+      Step 2: divide: x⁸ / x² = x⁶.
+    your_turn_question: >-
+      Simplify (x⁴ x x⁶) / x³.
+    verification_question: >-
+      How could you check your simplified answer by substituting a small number for
+      x, like x = 2, into both the original and simplified expressions?
+    hint_ladder:
+      - "When multiplying powers with the same base, what do you do to the exponents?"
+      - "When dividing powers with the same base, what do you do to the exponents?"
+      - "What single exponent do you end up with?"
+  systems_of_equations:
+    standard_code: "91027"
+    source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      A system of two linear equations can be solved by substitution (solve one
+      equation for a variable and substitute into the other) or elimination (add or
+      subtract the equations to remove one variable). The solution is the point where
+      both equations are true at once.
+    worked_example: >-
+      Solve: 2x + y = 11 and x - y = 1.
+
+      Step 1: from the second equation, x = y + 1.
+      Step 2: substitute into the first: 2(y + 1) + y = 11 → 3y = 9 → y = 3.
+      Step 3: x = 3 + 1 = 4.
+    your_turn_question: >-
+      Solve: 3x + y = 14 and x - y = 2.
+    verification_question: >-
+      How would you check your solution (x, y) satisfies both original equations?
+    hint_ladder:
+      - "Can you rearrange one equation to make x or y the subject easily?"
+      - "Once you substitute that into the other equation, what single-variable equation do you get?"
+      - "After finding one variable, how do you find the other?"
+  functions:
+    standard_code: "91027"
+    source_ref: "NZQA AS91027 — Apply algebraic procedures in solving problems (1.2); iKnow generated content pending official verification"
+    verified_by: null
+    verified_at: null
+    explanation: >-
+      Function notation f(x) means "the output of function f when the input is x."
+      To evaluate f(x) for a specific value, substitute that value in place of x
+      everywhere it appears.
+    worked_example: >-
+      If f(x) = 2x² - 3, find f(4).
+
+      Step: f(4) = 2(4)² - 3 = 2(16) - 3 = 32 - 3 = 29.
+    your_turn_question: >-
+      If f(x) = 3x² - 5, find f(3).
+    verification_question: >-
+      How would f(x) change if the -3 at the end were changed to +3 — what would
+      happen to the graph?
+    hint_ladder:
+      - "Wherever you see x in the function, what do you replace it with?"
+      - "What order of operations do you follow (powers before subtraction)?"
+      - "What is the final value once you've calculated it fully?"
