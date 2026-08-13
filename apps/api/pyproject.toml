@@ -14,6 +14,10 @@ dependencies = [
     "python-multipart>=0.0.20",
     "passlib[argon2]>=1.7",
     "python-jose[cryptography]>=3.3",
+    # Direct dependency: security/crypto.py uses Fernet + PBKDF2 to encrypt the
+    # secrets held at rest. It arrives transitively through python-jose too, but
+    # relying on that would make the encryption break on an unrelated bump.
+    "cryptography>=42.0",
     "aiosqlite>=0.20",
     "email-validator>=2.0",
     "httpx>=0.27",

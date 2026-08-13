@@ -44,6 +44,23 @@ class Settings(BaseSettings):
     session_secret: str = "dev-only-change-me-in-production"
     auth_db_path: str = "data/users.db"
 
+    # Administration & security.
+    # Key for secrets held at rest (SMTP password, TOTP seeds). Falls back to
+    # session_secret when unset, so a zero-config deployment still encrypts;
+    # set it explicitly to rotate the session secret without losing them.
+    secret_encryption_key: str | None = None
+    # Second factor on the admin console. Only turn this off for a local
+    # console — the production startup guard refuses a deployment without it.
+    admin_require_mfa: bool = True
+    # Echo password-reset tokens in the API response. Development only: it lets
+    # anyone who knows an address take the account over. Refused in production.
+    expose_reset_token: bool = False
+    # Email of the account promoted to admin at startup, if it exists. Intended
+    # for first-run bootstrap; prefer `python -m edututor_api.scripts.create_admin`.
+    admin_bootstrap_email: str | None = None
+    # Cap on uploaded images, so an unbounded body cannot exhaust memory.
+    max_upload_bytes: int = 8 * 1024 * 1024
+
     # Error alerting: optional free-tier hook. If set, structured errors are POSTed.
     slack_webhook_url: str | None = None
 
@@ -58,3 +75,54 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+# Values that must never survive into a production deployment. The check runs at
+# startup (see main.py) rather than on import, so tooling and tests that only
+# import the module are unaffected.
+_INSECURE_SESSION_SECRETS = frozenset(
+    {"dev-only-change-me-in-production", "dev-only-secret-change-me", "test-secret", ""}
+)
+
+
+class InsecureConfigurationError(RuntimeError):
+    """Raised when a production deployment is missing a required secret."""
+
+
+def production_config_errors(cfg: Settings | None = None) -> list[str]:
+    """Configuration problems that make a production deployment unsafe.
+
+    Returned rather than raised so the caller decides between refusing to boot
+    (production) and logging a warning (everything else).
+    """
+
+    config = cfg if cfg is not None else settings
+    if config.environment.strip().lower() != "production":
+        return []
+
+    problems: list[str] = []
+    if config.session_secret.strip() in _INSECURE_SESSION_SECRETS:
+        problems.append(
+            "SESSION_SECRET is still the built-in default — every session cookie "
+            "is forgeable. Set it to a long random value."
+        )
+    if config.expose_reset_token:
+        problems.append(
+            "EXPOSE_RESET_TOKEN is on, which returns password-reset tokens to any "
+            "caller. Turn it off outside development."
+        )
+    if not config.admin_require_mfa:
+        problems.append(
+            "ADMIN_REQUIRE_MFA is off, leaving the admin console on a password alone."
+        )
+    return problems
+
+
+def assert_production_config(cfg: Settings | None = None) -> None:
+    """Refuse to start a production deployment with an unsafe configuration."""
+
+    problems = production_config_errors(cfg)
+    if problems:
+        raise InsecureConfigurationError(
+            "refusing to start in production:\n  - " + "\n  - ".join(problems)
+        )

@@ -16,10 +16,24 @@ from pydantic import BaseModel, EmailStr, Field
 
 
 class Role(StrEnum):
-    """User roles. `parent` can view student rollups; `student` does sessions."""
+    """User roles. `parent` can view student rollups; `student` does sessions;
+    `admin` reaches the administration surface and never appears in a session.
+
+    Admin is never self-assignable: public registration rejects it, and the role
+    is only granted by another admin or the bootstrap CLI.
+    """
 
     PARENT = "parent"
     STUDENT = "student"
+    ADMIN = "admin"
+
+
+class AccountStatus(StrEnum):
+    """Lifecycle of a user account, controlled from the admin surface."""
+
+    ACTIVE = "active"
+    SUSPENDED = "suspended"
+    DEACTIVATED = "deactivated"
 
 
 class Curriculum(StrEnum):
@@ -81,6 +95,20 @@ class UserResponse(BaseModel):
     curriculum: str | None = None
     year_level: str | None = None
     created_at: datetime
+    status: AccountStatus = AccountStatus.ACTIVE
+    mfa_enabled: bool = False
+
+
+class LoginResponse(BaseModel):
+    """POST /auth/login result.
+
+    When the account has MFA enrolled, ``user`` is withheld and ``mfa_required``
+    is set: the caller holds a short-lived challenge cookie and must complete
+    ``/auth/mfa/verify`` before any session exists.
+    """
+
+    mfa_required: bool = False
+    user: UserResponse | None = None
 
 
 class StudentProfileSetup(BaseModel):
@@ -160,11 +188,18 @@ class PasswordResetConfirm(BaseModel):
 
 
 class PasswordResetResponse(BaseModel):
-    """Response for password-reset request/confirm flows."""
+    """Response for password-reset request/confirm flows.
+
+    ``reset_token`` is populated only when ``expose_reset_token`` is enabled (a
+    development convenience the production startup guard refuses). ``delivered``
+    reports whether the email actually went out, without revealing whether the
+    address belongs to an account.
+    """
 
     status: str
     message: str
     reset_token: str | None = None
+    delivered: bool = False
 
 
 class ChangePasswordBody(BaseModel):
@@ -186,6 +221,48 @@ class ProfilesResponse(BaseModel):
 
     user: UserResponse
     children: list[ChildProfileResponse] = Field(default_factory=list)
+
+
+class MfaEnrolStartResponse(BaseModel):
+    """Secret + provisioning URI, shown once while enrolling an authenticator."""
+
+    secret: str
+    provisioning_uri: str
+    already_enrolled: bool = False
+
+
+class MfaEnrolConfirm(BaseModel):
+    """Prove the authenticator works before MFA is switched on."""
+
+    code: str = Field(min_length=6, max_length=8)
+
+
+class MfaEnrolConfirmResponse(BaseModel):
+    """Recovery codes are returned exactly once, at confirmation."""
+
+    enabled: bool
+    recovery_codes: list[str] = Field(default_factory=list)
+
+
+class MfaVerifyBody(BaseModel):
+    """Complete a login challenge with a TOTP code or a recovery code."""
+
+    code: str = Field(min_length=6, max_length=16)
+
+
+class MfaStatusResponse(BaseModel):
+    """Whether the current user has MFA active, and how many codes remain."""
+
+    enabled: bool
+    confirmed_at: datetime | None = None
+    recovery_codes_remaining: int = 0
+    required_for_role: bool = False
+
+
+class MfaDisableBody(BaseModel):
+    """Turning MFA off re-checks the password — a stolen session cannot do it."""
+
+    password: str = Field(min_length=1)
 
 
 def new_user_id() -> str:

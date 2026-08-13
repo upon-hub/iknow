@@ -1207,6 +1207,25 @@ function checkPasswordsMatch() {
 }
 
 
+// Second login step for MFA-enrolled accounts. The challenge cookie lasts five
+// minutes, so the prompt loop is bounded rather than open-ended.
+async function completeMfaChallenge() {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const code = window.prompt(
+      attempt === 0
+        ? 'Enter the 6-digit code from your authenticator app (or a recovery code).'
+        : 'That code was not accepted. Try again.'
+    );
+    if (!code) throw new Error('Sign-in cancelled.');
+    try {
+      await api('/auth/mfa/verify', { method:'POST', body:JSON.stringify({ code: code.trim() }) });
+      return;
+    } catch (e) {
+      if (attempt === 2) throw e;
+    }
+  }
+}
+
 async function handleAuthSubmit() {
   if (authSubmitting) return;
   const isRegister = authMode === 'register';
@@ -1237,7 +1256,12 @@ async function handleAuthSubmit() {
     } else {
       const email = ($('authEmail') && $('authEmail').value.trim()) || '';
       if (!email || !password) throw new Error('Enter your email and password.');
-      await api('/auth/login', { method:'POST', body:JSON.stringify({ email, password }) });
+      const result = await api('/auth/login', { method:'POST', body:JSON.stringify({ email, password }) });
+      // Accounts with a second factor get no session from the password step —
+      // the server issued a short-lived challenge cookie instead.
+      if (result && result.mfa_required) {
+        await completeMfaChallenge();
+      }
     }
     window.__registerStep = 1;
     window.__registerData = null;

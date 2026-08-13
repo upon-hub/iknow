@@ -19,6 +19,7 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 from edututor_api.auth.models import (
+    AccountStatus,
     ChangePasswordBody,
     ChildProfileCreate,
     ChildProfileResponse,
@@ -35,6 +36,7 @@ from edututor_api.auth.models import (
     new_user_id,
     utcnow,
 )
+from edututor_api.storage import user_db
 
 # ---- config -----------------------------------------------------------------
 
@@ -42,6 +44,11 @@ _DEFAULT_SECRET = "dev-only-secret-change-me"
 JWT_ALG = "HS256"
 SESSION_TTL = timedelta(days=7)
 RESET_TTL = timedelta(hours=24)
+MFA_CHALLENGE_TTL = timedelta(minutes=5)
+
+# Token scopes. A challenge token must never be usable as a session cookie.
+SCOPE_SESSION = "session"
+SCOPE_MFA_CHALLENGE = "mfa_challenge"
 
 _pwd = CryptContext(schemes=["argon2"], deprecated="auto")
 
@@ -63,6 +70,9 @@ def init_auth(*, db_path: Path | str | None = None, secret: str | None = None) -
     if secret is not None:
         _secret = secret
     _initialised = False  # force re-init on next DB touch
+    # The administration tables live in the same file; keep the two in step so a
+    # single init_auth call (as the tests make) configures both.
+    user_db.configure(_db_path)
 
 
 async def _ensure_schema() -> None:
@@ -82,7 +92,7 @@ async def _ensure_schema() -> None:
                     id            TEXT PRIMARY KEY,
                     email         TEXT UNIQUE NOT NULL,
                     password_hash TEXT NOT NULL,
-                    role          TEXT NOT NULL CHECK (role IN ('parent','student')),
+                    role          TEXT NOT NULL CHECK (role IN ('parent','student','admin')),
                     name          TEXT NOT NULL,
                     curriculum    TEXT NOT NULL DEFAULT 'ncea',
                     year_level    TEXT NOT NULL DEFAULT 'year_11',
@@ -171,6 +181,10 @@ async def _ensure_schema() -> None:
                         pass
                     else:
                         raise
+            # Admin-era columns (status/lifecycle) and the widened role CHECK.
+            # Applied here rather than in user_db so every auth read can rely on
+            # the columns existing, whichever module touches the DB first.
+            await user_db.migrate_users_table(db)
             await db.commit()
         _initialised = True
 
@@ -201,8 +215,12 @@ def _child_row_to_response(row: aiosqlite.Row) -> ChildProfileResponse:
 
 # ---- token (JWT) helpers ----------------------------------------------------
 
-def create_session_token(user: UserResponse) -> str:
-    """Sign a JWT carrying the user id + role. Expires in SESSION_TTL."""
+def create_session_token(user: UserResponse, *, mfa_verified: bool = False) -> str:
+    """Sign a JWT carrying the user id + role. Expires in SESSION_TTL.
+
+    ``mfa`` records whether this session was established behind a second factor.
+    The admin guard requires it; ordinary routes ignore it.
+    """
 
     now = datetime.now(UTC)
     payload: dict[str, Any] = {
@@ -212,20 +230,45 @@ def create_session_token(user: UserResponse) -> str:
         "name": user.name,
         "curriculum": user.curriculum,
         "year_level": user.year_level,
+        "scope": SCOPE_SESSION,
+        "mfa": bool(mfa_verified),
         "iat": int(now.timestamp()),
         "exp": int((now + SESSION_TTL).timestamp()),
     }
     return str(jwt.encode(payload, _secret, algorithm=JWT_ALG))
 
 
-def verify_session_token(token: str) -> dict[str, Any] | None:
-    """Return the decoded claims if the token is valid, else None."""
+def create_mfa_challenge_token(user: UserResponse) -> str:
+    """Short-lived token proving only that the password step succeeded.
+
+    It carries a distinct scope, so it cannot be presented as a session cookie:
+    ``verify_session_token`` rejects a scope mismatch.
+    """
+
+    now = datetime.now(UTC)
+    payload: dict[str, Any] = {
+        "sub": user.id,
+        "scope": SCOPE_MFA_CHALLENGE,
+        "iat": int(now.timestamp()),
+        "exp": int((now + MFA_CHALLENGE_TTL).timestamp()),
+    }
+    return str(jwt.encode(payload, _secret, algorithm=JWT_ALG))
+
+
+def verify_session_token(token: str, *, scope: str = SCOPE_SESSION) -> dict[str, Any] | None:
+    """Return the decoded claims if the token is valid for ``scope``, else None.
+
+    Tokens minted before scopes existed carry no ``scope`` claim and are treated
+    as sessions, so a deploy does not sign everyone out.
+    """
 
     try:
         claims: dict[str, Any] = jwt.decode(token, _secret, algorithms=[JWT_ALG])
-        return claims
     except JWTError:
         return None
+    if str(claims.get("scope", SCOPE_SESSION)) != scope:
+        return None
+    return claims
 
 
 # ---- CRUD -------------------------------------------------------------------
@@ -234,6 +277,10 @@ async def register_user(data: UserCreate) -> UserResponse:
     """Create a new user. Raises ValueError on duplicate email or mismatched path/year."""
 
     await _ensure_schema()
+    if data.role == Role.ADMIN:
+        # Defence in depth: the route rejects this too. Admin is only granted by
+        # an existing admin or the bootstrap CLI, never by self-registration.
+        raise ValueError("admin accounts cannot be self-registered")
     if data.role == Role.STUDENT:
         cur = data.curriculum.value if data.curriculum else None
         yr = data.year_level.value if data.year_level else None
@@ -284,6 +331,16 @@ async def register_user(data: UserCreate) -> UserResponse:
     return user
 
 
+def _row_get(row: aiosqlite.Row, key: str, default: Any = None) -> Any:
+    """Read a column that may be absent on a database migrated mid-flight."""
+
+    try:
+        value = row[key]
+    except (IndexError, KeyError):
+        return default
+    return default if value is None else value
+
+
 async def _row_to_user_response(row: aiosqlite.Row) -> UserResponse:
     return UserResponse(
         id=row["id"],
@@ -293,11 +350,27 @@ async def _row_to_user_response(row: aiosqlite.Row) -> UserResponse:
         curriculum=row["curriculum"],
         year_level=row["year_level"],
         created_at=datetime.fromisoformat(row["created_at"]),
+        status=AccountStatus(_row_get(row, "status", "active") or "active"),
+        mfa_enabled=bool(_row_get(row, "mfa_enabled", 0)),
     )
 
 
+class AccountDisabledError(RuntimeError):
+    """Credentials were right but the account is suspended or deactivated."""
+
+    def __init__(self, status: AccountStatus, reason: str = "") -> None:
+        super().__init__(f"account is {status.value}")
+        self.status = status
+        self.reason = reason
+
+
 async def authenticate_user(email: str, password: str) -> UserResponse | None:
-    """Verify credentials; return the user on success, None on failure."""
+    """Verify credentials; return the user on success, None on failure.
+
+    Raises :class:`AccountDisabledError` when the password is correct but an
+    admin has suspended or deactivated the account, so the caller can say why
+    rather than showing a misleading "wrong password".
+    """
 
     await _ensure_schema()
     async with aiosqlite.connect(_db_path) as db:
@@ -314,7 +387,23 @@ async def authenticate_user(email: str, password: str) -> UserResponse | None:
     if not _verify_password(password, row["password_hash"]):
         return None
 
-    return await _row_to_user_response(row)
+    user = await _row_to_user_response(row)
+    if user.status != AccountStatus.ACTIVE:
+        raise AccountDisabledError(user.status, str(_row_get(row, "suspended_reason", "") or ""))
+
+    await record_login(user.id)
+    return user
+
+
+async def record_login(user_id: str) -> None:
+    """Stamp the last successful sign-in (admin surface reports on it)."""
+
+    async with aiosqlite.connect(_db_path) as db:
+        await db.execute(
+            "UPDATE users SET last_login_at = ? WHERE id = ?",
+            (utcnow().isoformat(), user_id),
+        )
+        await db.commit()
 
 
 async def get_user_by_id(user_id: str) -> UserResponse | None:
@@ -607,20 +696,31 @@ async def get_profiles_bundle(user: UserResponse) -> ProfilesResponse:
     return ProfilesResponse(user=user, children=await list_child_profiles_for_user(user))
 
 
-async def request_password_reset(email: str) -> PasswordResetResponse:
-    """Create a one-time password reset token.
+_GENERIC_RESET_MESSAGE = (
+    "If an account exists for that address, a reset link has been sent to it."
+)
 
-    In production this would be emailed, but the API returns the token too so the
-    demo UI and tests can exercise the full flow without mail infrastructure.
+
+async def request_password_reset(email: str) -> PasswordResetResponse:
+    """Create a one-time password reset token and email it to the account owner.
+
+    The token is *never* returned to the caller in a deployed environment —
+    doing so would let anyone who knows an address take the account over. It is
+    echoed back only when ``expose_reset_token`` is explicitly enabled, which the
+    startup guard forbids in production, so the offline demo and the tests can
+    still drive the whole flow without mail infrastructure.
+
+    The response is identical whether or not the address exists, so the endpoint
+    cannot be used to enumerate accounts.
     """
+
+    from edututor_api.config import settings
 
     await _ensure_schema()
     user = await get_user_by_email(email)
     if user is None:
         return PasswordResetResponse(
-            status="ok",
-            message="If the account exists, a reset token has been created.",
-            reset_token=None,
+            status="ok", message=_GENERIC_RESET_MESSAGE, reset_token=None
         )
 
     token_id = new_reset_token_id()
@@ -638,11 +738,53 @@ async def request_password_reset(email: str) -> PasswordResetResponse:
             (token_id, user.id, _hash_password(secret), now.isoformat(), expires.isoformat()),
         )
         await db.commit()
+
+    delivered = await _deliver_reset_token(user, token)
     return PasswordResetResponse(
         status="ok",
-        message="Reset token generated. Use it to confirm the password change.",
-        reset_token=token,
+        message=_GENERIC_RESET_MESSAGE,
+        reset_token=token if settings.expose_reset_token else None,
+        delivered=delivered,
     )
+
+
+async def _deliver_reset_token(user: UserResponse, token: str) -> bool:
+    """Email the reset token. Returns False (without raising) when mail is not
+    configured or the relay refuses — the caller must not leak either fact."""
+
+    import logging
+
+    from edututor_api.services.email import send_transactional_email
+    from edututor_api.services.smtp_health import smtp_configured
+
+    if not smtp_configured():
+        return False
+    try:
+        await send_transactional_email(
+            to_addr=str(user.email),
+            subject="Reset your iKnow password",
+            text_body=(
+                f"Hi {user.name},\n\n"
+                "Use this one-time code to set a new iKnow password. "
+                "It expires in 24 hours and can only be used once.\n\n"
+                f"    {token}\n\n"
+                "If you did not ask for this, you can ignore this email — "
+                "your password has not changed.\n"
+            ),
+            html_body=(
+                f"<p>Hi {user.name},</p>"
+                "<p>Use this one-time code to set a new iKnow password. "
+                "It expires in 24 hours and can only be used once.</p>"
+                f"<p style='font-family:monospace;font-size:16px'><b>{token}</b></p>"
+                "<p>If you did not ask for this, you can ignore this email — "
+                "your password has not changed.</p>"
+            ),
+        )
+        return True
+    except Exception as exc:  # noqa: BLE001 — delivery must never break the flow
+        # Log the failure without the address or the token.
+        logging.getLogger("iknow.auth").warning("password reset delivery failed: %s", exc)
+        return False
 
 
 
@@ -683,9 +825,15 @@ async def confirm_password_reset(token: str, new_password: str) -> PasswordReset
             "UPDATE users SET password_hash = ? WHERE id = ?",
             (_hash_password(new_password), row["user_id"]),
         )
+        # Burn every outstanding token for this user, not just the one redeemed,
+        # so a second link mailed earlier cannot be replayed afterwards.
         await db.execute(
-            "UPDATE password_reset_tokens SET consumed_at = ? WHERE id = ?",
-            (now.isoformat(), token_id),
+            """
+            UPDATE password_reset_tokens
+               SET consumed_at = ?
+             WHERE user_id = ? AND consumed_at IS NULL
+            """,
+            (now.isoformat(), row["user_id"]),
         )
         await db.commit()
     return PasswordResetResponse(

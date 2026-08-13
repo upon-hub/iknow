@@ -28,10 +28,12 @@ Endpoints:
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import contextlib
 import logging
 import uuid
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -42,6 +44,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from edututor_api.admin.routes import router as admin_router
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
 from edututor_api.auth.dependency import current_parent, current_user
 from edututor_api.auth.models import (
@@ -58,8 +61,9 @@ from edututor_api.auth.service import (
     unlink_child,
     update_child_courses,
 )
-from edututor_api.config import settings
+from edututor_api.config import assert_production_config, production_config_errors, settings
 from edututor_api.curriculum.pack import CurriculumPack, PackRegistry
+from edututor_api.llm.metering import MeteredLLMClient, usage_context
 from edututor_api.llm.provider import build_llm, build_vision_client
 from edututor_api.models.domain import ConceptContent, GradeBand, compute_learner_state
 from edututor_api.models.domain.mastery import AttemptEvent, DisplayState, Hurdle, Surface
@@ -189,12 +193,33 @@ def _log_error(
     }
     _logger.error("iknow.error %s", payload)
     if settings.slack_webhook_url:
+        _dispatch_slack_alert(f"iKnow error ({error_type}): {detail}")
+
+
+# Fire-and-forget alert tasks, held so the event loop does not collect them mid-flight.
+_alert_tasks: set[asyncio.Task[None]] = set()
+
+
+def _dispatch_slack_alert(text: str) -> None:
+    """Post an alert without blocking the request.
+
+    The previous implementation called the synchronous ``httpx.post`` from inside
+    async handlers, stalling the whole event loop for up to five seconds every
+    time an error fired — exactly when the server is least able to afford it.
+    """
+
+    async def _send() -> None:
         with contextlib.suppress(Exception):
-            httpx.post(
-                settings.slack_webhook_url,
-                json={"text": f"iKnow error ({error_type}): {detail}"},
-                timeout=5.0,
-            )
+            async with httpx.AsyncClient(timeout=5.0) as client:
+                await client.post(settings.slack_webhook_url or "", json={"text": text})
+
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return  # no loop (CLI or worker context) — the stderr log above suffices
+    task = loop.create_task(_send())
+    _alert_tasks.add(task)
+    task.add_done_callback(_alert_tasks.discard)
 
 VISION_SYSTEM_PROMPT = (
     "You are iKnow, an education-focused vision evaluator. Analyze student work "
@@ -206,10 +231,44 @@ VISION_DEFAULT_PROMPT = (
     "identify any mistakes or misconceptions, and suggest next learning steps."
 )
 
-app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0")
+@contextlib.asynccontextmanager
+async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Validate the deployment, then seed the tables the console reads.
+
+    A production deployment with a default session secret is refused outright —
+    every cookie would be forgeable, and that is not something to warn about and
+    carry on from.
+    """
+
+    from edututor_api.admin import routes as admin_routes
+    from edututor_api.scripts.create_admin import bootstrap_from_settings
+    from edututor_api.services.runtime_config import seed_default_model_profiles
+    from edututor_api.services.subscriptions import seed_default_plans
+
+    assert_production_config()
+    # Outside production the same checks are advisory, so a developer sees what
+    # would block a real deployment before they attempt one.
+    hypothetical = settings.model_copy(update={"environment": "production"})
+    for problem in production_config_errors(hypothetical):
+        _logger.warning("configuration would be rejected in production: %s", problem)
+
+    admin_routes.grading_mode_label = (
+        f"live-{_provider_name}" if _is_live else "offline-heuristic"
+    )
+    await seed_default_plans()
+    await seed_default_model_profiles()
+    await bootstrap_from_settings()
+    yield
+
+
+app = FastAPI(title="iKnow — AI Edu Tutor (Phase A)", version="0.1.0", lifespan=_lifespan)
 
 # Process-wide singletons. Single-household scale (CLAUDE.md Phase A).
-_llm, _model_chat, _model_extract, _model_grade, _is_live, _provider_name = build_llm()
+_raw_llm, _model_chat, _model_extract, _model_grade, _is_live, _provider_name = build_llm()
+# Every provider call goes through the meter, so the admin console can report
+# spend per user and per model. The wrapper implements the same protocol, so no
+# business logic changes.
+_llm = MeteredLLMClient(_raw_llm, provider_name=_provider_name)
 _vision_client = build_vision_client()
 _registry = PackRegistry()  # loads every pack under packages/curriculum-packs/
 _store = JsonlEventStore(DATA_DIR / "events.jsonl")
@@ -219,9 +278,23 @@ _sessions: dict[str, Session] = {}
 init_auth(db_path=settings.auth_db_path, secret=settings.session_secret)
 
 app.include_router(auth_router)
+app.include_router(admin_router)
 
 _STATIC_DIR = Path(__file__).parent / "static"
+_ADMIN_UI = _STATIC_DIR / "admin.html"
 app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
+
+
+async def _assert_session_owner(session: Session, user: UserResponse) -> None:
+    """Only the student who started a session may drive it.
+
+    Session ids are unguessable, but that is secrecy, not authorisation — and the
+    id travels in URLs, logs and proxy access records. An explicit owner check is
+    what actually keeps one student out of another's tutoring session.
+    """
+
+    if session.student_id != user.id:
+        raise HTTPException(status_code=404, detail="unknown session")
 
 
 class StartRequest(BaseModel):
@@ -565,9 +638,20 @@ async def parent_dashboard() -> str:
     return _PARENT_UI.read_text(encoding="utf-8")
 
 
+@app.get("/admin", response_class=HTMLResponse)
+async def admin_console() -> str:
+    """Serve the admin console shell. Every API call it makes is separately
+    authorised, so the page itself carries no privileged data."""
+    if not _ADMIN_UI.exists():
+        raise HTTPException(status_code=404, detail="admin console not available")
+    return _ADMIN_UI.read_text(encoding="utf-8")
+
+
 @app.get("/api/health")
 async def health() -> dict[str, Any]:
-    smtp = check_smtp_reachable()
+    # The probe opens a TCP socket; keep that off the event loop so a slow or
+    # blackholed relay cannot stall every other request behind it.
+    smtp = await asyncio.to_thread(check_smtp_reachable)
     return {
         "status": "ok",
         "grading": f"live-{_provider_name}" if _is_live else "offline-heuristic",
@@ -582,7 +666,7 @@ async def health() -> dict[str, Any]:
 async def health_smtp() -> Response:
     """Standalone SMTP probe; returns 503 when SMTP is not reachable so load balancers
     can alert without treating it as a fatal app failure."""
-    smtp = check_smtp_reachable()
+    smtp = await asyncio.to_thread(check_smtp_reachable)
     status_code = 200 if (smtp.configured and smtp.reachable) else 503
     import json
 
@@ -919,8 +1003,13 @@ async def pack_qc_status(pack_id: str) -> dict[str, Any]:
 async def analyze_vision(
     image: UploadFile = File(...),  # noqa: B008
     prompt: str | None = Form(default=None),
+    user: UserResponse = Depends(current_user),  # noqa: B008
 ) -> dict[str, str]:
-    """Analyze an uploaded image with Azure Foundry GPT-5 Nano vision."""
+    """Analyze an uploaded image with Azure Foundry GPT-5 Nano vision.
+
+    Authenticated: this route spends provider tokens at the 5x vision multiplier,
+    so it must be attributable to an account and countable against a quota.
+    """
     if _vision_client is None:
         raise HTTPException(status_code=503, detail="Azure Foundry vision is not configured")
 
@@ -937,12 +1026,18 @@ async def analyze_vision(
 
     if not image_bytes:
         raise HTTPException(status_code=400, detail="uploaded image is empty")
+    if len(image_bytes) > settings.max_upload_bytes:
+        # Bound the body before it is base64-expanded and held in memory.
+        raise HTTPException(
+            status_code=413,
+            detail=f"image exceeds the {settings.max_upload_bytes // (1024 * 1024)} MB limit",
+        )
 
     text_prompt = prompt.strip() if prompt and prompt.strip() else VISION_DEFAULT_PROMPT
     image_base64 = base64.b64encode(image_bytes).decode("ascii")
 
     try:
-        analysis = await _vision_client.complete_vision(
+        analysis, usage = await _vision_client.complete_vision_with_usage(
             system=VISION_SYSTEM_PROMPT,
             prompt=text_prompt,
             image_base64=image_base64,
@@ -951,6 +1046,18 @@ async def analyze_vision(
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"vision analysis failed: {exc}") from exc
 
+    from edututor_api.services.token_usage import record_usage
+
+    await record_usage(
+        user_id=user.id,
+        provider="azure-foundry",
+        model=settings.azure_foundry_vision_model,
+        input_tokens=usage.input_tokens,
+        output_tokens=usage.output_tokens,
+        surface="vision",
+        operation="vision",
+        estimated=usage.estimated,
+    )
     return {"analysis": analysis, "model": settings.azure_foundry_vision_model}
 
 
@@ -996,10 +1103,15 @@ async def start_session(
 
 
 @app.post("/api/session/{session_id}/turn", response_model=TurnResponse)
-async def submit_turn(session_id: str, req: TurnRequest) -> TurnResponse:
+async def submit_turn(
+    session_id: str,
+    req: TurnRequest,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> TurnResponse:
     session = _sessions.get(session_id)
     if session is None:
         raise HTTPException(status_code=404, detail="unknown session")
+    await _assert_session_owner(session, user)
     pack = session.pack
     # Build the phase->question map from the pack (with legacy fallback).
     phases_in_play = {
@@ -1011,7 +1123,10 @@ async def submit_turn(session_id: str, req: TurnRequest) -> TurnResponse:
         raise HTTPException(status_code=409, detail="session already complete")
 
     question = phases_in_play[session.phase]
-    turn = await session.submit(question, req.answer)
+    with usage_context(
+        user_id=user.id, surface="text", operation="grade", pack_id=pack.pack_id
+    ):
+        turn = await session.submit(question, req.answer)
 
     done = turn.next_phase not in phases_in_play
     if done:
@@ -1135,14 +1250,28 @@ async def chat_start(
 
 
 @app.post("/api/chat/{session_id}")
-async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResponse:
+async def chat_turn(
+    session_id: str,
+    req: ChatMessageRequest,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> ChatMessageResponse:
     """Tutor chat turn with hint-ladder enforcement and optional practice push."""
     session = _sessions.get(session_id)
+    # A session belonging to someone else is reported exactly like a missing one,
+    # so the endpoint cannot be used to probe for live session ids.
+    if session is not None and session.student_id != user.id:
+        _log_error(
+            "session_owner_mismatch",
+            "session does not belong to the caller",
+            student_id=user.id,
+            status_code=404,
+        )
+        session = None
     if session is None:
         _log_error(
             "unknown_session",
             f"unknown session: {session_id}",
-            student_id=getattr(req, "student_id", None),
+            student_id=user.id,
             status_code=404,
         )
         return ChatMessageResponse(
@@ -1172,9 +1301,15 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
         user_message = "Give me a practice question to try on my own."
     reply_text = "I'm having trouble thinking through that right now. Try rephrasing?"
     try:
-        reply_text = await _llm.complete(
-            system=system_prompt, prompt=user_message, model=_model_chat
-        )
+        with usage_context(
+            user_id=session.student_id,
+            surface="text",
+            operation="chat",
+            pack_id=pack.pack_id,
+        ):
+            reply_text = await _llm.complete(
+                system=system_prompt, prompt=user_message, model=_model_chat
+            )
     except Exception as exc:
         _log_error(
             "llm_error",
@@ -1314,18 +1449,21 @@ async def submit_diagnostic(
             weak.append(concept_id)
             continue
 
-        result = await mark_answer(
-            question=question,
-            student_answer=answer,
-            criteria=pack.criteria_for(concept_id),
-            band_descriptors=pack.band_descriptors,
-            exemplars=pack.exemplars_for(concept_id),
-            llm=_llm,
-            model_extract=_model_extract,
-            model_grade=_model_grade,
-            band_def=pack.band_definition,
-            schema_name=pack.credential_schema,
-        )
+        with usage_context(
+            user_id=user.id, surface="text", operation="diagnostic", pack_id=pack_id
+        ):
+            result = await mark_answer(
+                question=question,
+                student_answer=answer,
+                criteria=pack.criteria_for(concept_id),
+                band_descriptors=pack.band_descriptors,
+                exemplars=pack.exemplars_for(concept_id),
+                llm=_llm,
+                model_extract=_model_extract,
+                model_grade=_model_grade,
+                band_def=pack.band_definition,
+                schema_name=pack.credential_schema,
+            )
 
         await _store.append(
             AttemptEvent(

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>iKnow — Admin console</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #16181d; --muted: #626a78;
+    --line: #e2e5ea; --accent: #2f5bd7; --accent-soft: #eaf0ff;
+    --ok: #1c7a4a; --warn: #a4680c; --bad: #b3261e; --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a; --panel: #1c1f25; --ink: #eef0f4; --muted: #98a1b0;
+      --line: #2b303a; --accent: #7ea0ff; --accent-soft: #232a3d;
+      --ok: #58c78d; --warn: #e0a94a; --bad: #f08d84;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: -0.2px; }
+  header .spacer { flex: 1; }
+  .who { color: var(--muted); font-size: 13px; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; padding: 10px 20px 0; }
+  nav button {
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    padding: 7px 13px; border-radius: var(--radius); cursor: pointer; font-size: 14px;
+  }
+  nav button:hover { color: var(--ink); }
+  nav button.active { background: var(--accent-soft); color: var(--accent); border-color: var(--line); font-weight: 600; }
+  main { padding: 16px 20px 60px; max-width: 1240px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 15px; }
+  .card p.hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 15px; }
+  .stat b { display: block; font-size: 23px; letter-spacing: -0.5px; }
+  .stat span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+  tbody tr:hover { background: var(--accent-soft); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); }
+  .pill.ok { color: var(--ok); border-color: currentColor; }
+  .pill.warn { color: var(--warn); border-color: currentColor; }
+  .pill.bad { color: var(--bad); border-color: currentColor; }
+  button.act, .btn {
+    background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+    padding: 7px 13px; cursor: pointer; font-size: 13px;
+  }
+  button.act.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  button.act.danger { background: var(--bad); }
+  button.act:disabled { opacity: 0.5; cursor: not-allowed; }
+  input, select, textarea {
+    background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px; width: 100%;
+  }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field { margin-bottom: 10px; }
+  .row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin-bottom: 12px; }
+  .toolbar .field { margin: 0; min-width: 150px; }
+  dialog {
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+    color: var(--ink); max-width: 560px; width: 92vw; padding: 18px;
+  }
+  dialog::backdrop { background: rgba(0,0,0,0.45); }
+  .msg { padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; display: none; }
+  .msg.show { display: block; }
+  .msg.err { background: rgba(179,38,30,0.12); color: var(--bad); }
+  .msg.good { background: rgba(28,122,74,0.12); color: var(--ok); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; min-width: 90px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); }
+  .muted { color: var(--muted); }
+  .gate { max-width: 460px; margin: 60px auto; }
+  .stack { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>iKnow — Admin console</h1>
+  <span id="gradingBadge" class="pill"></span>
+  <span class="spacer"></span>
+  <span class="who" id="whoami"></span>
+  <button class="act ghost" onclick="location.href='/'">Back to app</button>
+</header>
+
+<nav id="nav" hidden>
+  <button data-tab="overview" class="active">Overview</button>
+  <button data-tab="users">Users</button>
+  <button data-tab="plans">Plans</button>
+  <button data-tab="models">Models</button>
+  <button data-tab="usage">AI usage</button>
+  <button data-tab="smtp">Email</button>
+  <button data-tab="audit">Audit</button>
+</nav>
+
+<main id="main">
+  <div class="card gate" id="gate">
+    <h2>Checking your access…</h2>
+    <p class="hint" id="gateText">One moment.</p>
+    <div id="gateActions"></div>
+  </div>
+</main>
+
+<dialog id="modal">
+  <h2 id="modalTitle" style="margin-top:0;font-size:16px"></h2>
+  <div id="modalBody"></div>
+  <div class="stack" style="margin-top:14px;justify-content:flex-end">
+    <button class="act ghost" onclick="document.getElementById('modal').close()">Close</button>
+    <button class="act" id="modalConfirm"></button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+
+// --- helpers ---------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props);
+  for (const kid of kids.flat()) {
+    if (kid == null) continue;
+    node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return node;
+};
+
+// Everything user-controlled is inserted as a text node, never as markup, so a
+// name or an audit detail cannot become script in the console.
+const text = (value) => document.createTextNode(value == null ? '' : String(value));
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  });
+  let body = null;
+  try { body = await res.json(); } catch { /* empty body is fine */ }
+  if (!res.ok) {
+    const detail = body && body.detail ? body.detail : `Request failed (${res.status})`;
+    const err = new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+function flash(message, kind = 'good') {
+  const bar = $('flash');
+  if (!bar) return;
+  bar.textContent = message;
+  bar.className = `msg show ${kind === 'err' ? 'err' : 'good'}`;
+  if (kind !== 'err') setTimeout(() => { bar.className = 'msg'; }, 4000);
+}
+
+const fmtInt = (n) => Number(n || 0).toLocaleString();
+const fmtMoney = (n) => `$${Number(n || 0).toFixed(4)}`;
+const fmtDate = (s) => (s ? new Date(s).toLocaleString() : '—');
+
+function statusPill(value) {
+  const kind = value === 'active' ? 'ok' : value === 'suspended' ? 'bad' : 'warn';
+  return el('span', { className: `pill ${kind}` }, value || 'unknown');
+}
+
+function table(headers, rows) {
+  const thead = el('thead', {}, el('tr', {}, headers.map((h) => el('th', {}, h))));
+  const tbody = el('tbody', {}, rows.length
+    ? rows
+    : el('tr', {}, el('td', { colSpan: headers.length, className: 'muted' }, 'Nothing yet.')));
+  return el('div', { className: 'table-wrap' }, el('table', {}, thead, tbody));
+}
+
+function field(label, control) {
+  return el('div', { className: 'field' }, el('label', {}, label), control);
+}
+
+function input(id, opts = {}) {
+  return el('input', { id, ...opts });
+}
+
+function select(id, options, value) {
+  const node = el('select', { id }, options.map(([v, label]) =>
+    el('option', { value: v, selected: v === value }, label)));
+  return node;
+}
+
+// --- shell -----------------------------------------------------------------
+let ME = null;
+
+async function boot() {
+  try {
+    ME = await api('/auth/me');
+  } catch {
+    return gate('Sign in required', 'Sign in with an administrator account first.', [
+      el('button', { className: 'act', onclick: () => location.href = '/' }, 'Go to sign-in'),
+    ]);
+  }
+  $('whoami').textContent = `${ME.name} · ${ME.role}`;
+  if (ME.role !== 'admin') {
+    return gate('Not an administrator',
+      'This console is limited to administrator accounts.', []);
+  }
+  try {
+    await api('/admin/api/overview');
+  } catch (e) {
+    if (e.status === 403 && /multi-factor/i.test(e.message)) return mfaGate();
+    if (e.status === 403 && /predates/i.test(e.message)) {
+      return gate('Sign in again',
+        'This session was created before your second factor. Sign out and back in.', [
+          el('button', { className: 'act', onclick: signOut }, 'Sign out'),
+        ]);
+    }
+    return gate('Access problem', e.message, []);
+  }
+  startConsole();
+}
+
+function gate(title, body, actions) {
+  $('gate').replaceChildren(
+    el('h2', {}, title),
+    el('p', { className: 'hint' }, body),
+    el('div', { className: 'stack' }, actions),
+  );
+}
+
+async function signOut() {
+  await fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' });
+  location.href = '/';
+}
+
+// --- MFA enrolment gate ----------------------------------------------------
+async function mfaGate() {
+  gate('Enrol multi-factor authentication',
+    'The console requires a second factor. Add iKnow to an authenticator app, then confirm a code.',
+    [el('button', { className: 'act', onclick: beginEnrolment }, 'Start enrolment')]);
+}
+
+async function beginEnrolment() {
+  let start;
+  try {
+    start = await api('/auth/mfa/enrol', { method: 'POST' });
+  } catch (e) { return gate('Enrolment failed', e.message, []); }
+
+  const code = input('mfaCode', { placeholder: '123456', inputMode: 'numeric', autocomplete: 'one-time-code' });
+  const confirm = el('button', { className: 'act' }, 'Confirm and enable');
+  const error = el('div', { className: 'msg' });
+
+  confirm.onclick = async () => {
+    confirm.disabled = true;
+    try {
+      const res = await api('/auth/mfa/enrol/confirm', {
+        method: 'POST',
+        body: JSON.stringify({ code: code.value.trim() }),
+      });
+      showRecoveryCodes(res.recovery_codes);
+    } catch (e) {
+      error.textContent = e.message;
+      error.className = 'msg show err';
+      confirm.disabled = false;
+    }
+  };
+
+  $('gate').replaceChildren(
+    el('h2', {}, 'Enrol multi-factor authentication'),
+    el('p', { className: 'hint' },
+      'Scan or paste this secret into your authenticator app, then enter the six-digit code it shows.'),
+    error,
+    field('Secret key', el('div', { className: 'mono', style: 'word-break:break-all;padding:8px;border:1px solid var(--line);border-radius:8px' }, start.secret)),
+    field('Setup URI', el('div', { className: 'mono muted', style: 'word-break:break-all;font-size:11px' }, start.provisioning_uri)),
+    field('Code from your app', code),
+    el('div', { className: 'stack' }, confirm),
+  );
+}
+
+function showRecoveryCodes(codes) {
+  $('gate').replaceChildren(
+    el('h2', {}, 'Save your recovery codes'),
+    el('p', { className: 'hint' },
+      'Each code works once, if you lose your authenticator. This is the only time they are shown.'),
+    el('div', { className: 'mono', style: 'padding:12px;border:1px solid var(--line);border-radius:8px;line-height:2' },
+      (codes || []).map((c) => el('div', {}, c))),
+    el('div', { className: 'stack', style: 'margin-top:12px' },
+      el('button', { className: 'act', onclick: () => { $('gate').remove(); startConsole(); } },
+        'I have saved them — open the console')),
+  );
+}
+
+// --- tabs ------------------------------------------------------------------
+const TABS = {};
+let currentTab = 'overview';
+
+function startConsole() {
+  $('nav').hidden = false;
+  for (const button of $('nav').querySelectorAll('button')) {
+    button.onclick = () => selectTab(button.dataset.tab);
+  }
+  selectTab('overview');
+}
+
+async function selectTab(name) {
+  currentTab = name;
+  for (const button of $('nav').querySelectorAll('button')) {
+    button.classList.toggle('active', button.dataset.tab === name);
+  }
+  $('main').replaceChildren(
+    el('div', { id: 'flash', className: 'msg' }),
+    el('div', { id: 'tabBody' }, el('p', { className: 'muted' }, 'Loading…')),
+  );
+  try {
+    await TABS[name]();
+  } catch (e) {
+    $('tabBody').replaceChildren(el('div', { className: 'card' },
+      el('h2', {}, 'Could not load'), el('p', { className: 'hint' }, e.message)));
+  }
+}
+
+const refresh = () => selectTab(currentTab);
+
+// --- overview --------------------------------------------------------------
+TABS.overview = async () => {
+  const o = await api('/admin/api/overview');
+  $('gradingBadge').textContent = o.grading_mode;
+  $('gradingBadge').className = `pill ${o.grading_mode.startsWith('live') ? 'ok' : 'warn'}`;
+
+  const stat = (label, value) => el('div', { className: 'stat' },
+    el('b', {}, value), el('span', {}, label));
+
+  $('tabBody').replaceChildren(
+    el('div', { className: 'grid' },
+      stat('Users', fmtInt(o.users_total)),
+      stat('Students', fmtInt(o.students)),
+      stat('Parents', fmtInt(o.parents)),
+      stat('Admins', fmtInt(o.admins)),
+      stat('Suspended', fmtInt(o.suspended)),
+      stat('MFA enrolled', fmtInt(o.mfa_enrolled)),
+      stat('Active subscriptions', fmtInt(o.active_subscriptions)),
+      stat('Tokens · 30d', fmtInt(o.tokens_last_30d)),
+      stat('Est. cost · 30d', fmtMoney(o.cost_last_30d_usd)),
+    ),
+    el('div', { className: 'card' },
+      el('h2', {}, 'Service status'),
+      el('p', { className: 'hint' }, 'Live checks against the running configuration.'),
+      table(['Component', 'State'], [
+        el('tr', {}, el('td', {}, 'Grading'), el('td', {},
+          el('span', { className: `pill ${o.grading_mode.startsWith('live') ? 'ok' : 'warn'}` }, o.grading_mode))),
+        el('tr', {}, el('td', {}, 'SMTP configured'), el('td', {},
+          el('span', { className: `pill ${o.smtp_configured ? 'ok' : 'warn'}` }, o.smtp_configured ? 'yes' : 'no'))),
+        el('tr', {}, el('td', {}, 'SMTP reachable'), el('td', {},
+          el('span', { className: `pill ${o.smtp_reachable ? 'ok' : 'warn'}` }, o.smtp_reachable ? 'yes' : 'no'))),
+        el('tr', {}, el('td', {}, 'Plans defined'), el('td', {}, fmtInt(o.plans))),
+        el('tr', {}, el('td', {}, 'Model profiles'), el('td', {}, fmtInt(o.model_profiles))),
+      ]),
+    ),
+  );
+};
+
+// --- users -----------------------------------------------------------------
+TABS.users = async () => {
+  const roleFilter = select('fRole', [['', 'All roles'], ['student', 'Students'], ['parent', 'Parents'], ['admin', 'Admins']]);
+  const statusFilter = select('fStatus', [['', 'All statuses'], ['active', 'Active'], ['suspended', 'Suspended'], ['deactivated', 'Deactivated']]);
+  const search = input('fSearch', { placeholder: 'Search name or email' });
+  const body = el('div', {});
+
+  const load = async () => {
+    const params = new URLSearchParams();
+    if (roleFilter.value) params.set('role', roleFilter.value);
+    if (statusFilter.value) params.set('account_status', statusFilter.value);
+    if (search.value.trim()) params.set('q', search.value.trim());
+    const users = await api(`/admin/api/users?${params}`);
+    body.replaceChildren(table(
+      ['Email', 'Name', 'Role', 'Status', 'MFA', 'Plan', 'Tokens 30d', 'Last login', ''],
+      users.map((u) => el('tr', {},
+        el('td', { className: 'mono' }, u.email_masked),
+        el('td', {}, u.name_masked),
+        el('td', {}, u.role),
+        el('td', {}, statusPill(u.status)),
+        el('td', {}, el('span', { className: `pill ${u.mfa_enabled ? 'ok' : ''}` }, u.mfa_enabled ? 'on' : 'off')),
+        el('td', {}, u.plan_name || '—'),
+        el('td', {}, fmtInt(u.tokens_last_30d)),
+        el('td', { className: 'muted' }, fmtDate(u.last_login_at)),
+        el('td', {}, el('button', { className: 'act ghost', onclick: () => openUser(u.id) }, 'Manage')),
+      )),
+    ));
+  };
+
+  roleFilter.onchange = load;
+  statusFilter.onchange = load;
+  search.oninput = () => { clearTimeout(search._t); search._t = setTimeout(load, 250); };
+
+  $('tabBody').replaceChildren(
+    el('div', { className: 'card' },
+      el('h2', {}, 'Users'),
+      el('p', { className: 'hint' },
+        'Contact details are masked. Use “Manage” → “Reveal contact” when you genuinely need the address — that reveal is audited.'),
+      el('div', { className: 'toolbar' },
+        field('Role', roleFilter), field('Status', statusFilter), field('Search', search),
+        el('button', { className: 'act', onclick: openCreateUser }, 'New user')),
+      body),
+  );
+  await load();
+};
+
+function openCreateUser() {
+  const email = input('nEmail', { type: 'email', placeholder: 'name@example.com' });
+  const name = input('nName', { placeholder: 'Full name' });
+  const role = select('nRole', [['student', 'Student'], ['parent', 'Parent'], ['admin', 'Admin']]);
+  const invite = el('input', { id: 'nInvite', type: 'checkbox', checked: true, style: 'width:auto' });
+
+  modal('Create user', el('div', {},
+    field('Email', email), field('Name', name), field('Role', role),
+    el('label', { style: 'display:flex;gap:8px;align-items:center;margin-top:8px' },
+      invite, text('Email them a temporary password (needs SMTP)')),
+  ), 'Create', async () => {
+    const res = await api('/admin/api/users', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: email.value.trim(), name: name.value.trim(),
+        role: role.value, send_invite: invite.checked,
+      }),
+    });
+    if (res.generated_password) {
+      alert(`Account created.\n\nTemporary password (shown once):\n${res.generated_password}`);
+    }
+    flash(res.invite_sent ? 'User created and invited by email.' : 'User created.');
+    await refresh();
+  });
+}
+
+async function openUser(userId) {
+  const u = await api(`/admin/api/users/${userId}`);
+  const plans = await api('/admin/api/plans');
+  const models = await api('/admin/api/models');
+
+  const role = select('uRole', [['student', 'Student'], ['parent', 'Parent'], ['admin', 'Admin']], u.role);
+  const status = select('uStatus', [['active', 'Active'], ['suspended', 'Suspended'], ['deactivated', 'Deactivated']], u.status);
+  const reason = input('uReason', { value: u.suspended_reason || '', placeholder: 'Reason (shown to no one but admins)' });
+  const planSel = select('uPlan', [['', '— no change —'], ...plans.map((p) => [p.id, `${p.name} · ${p.monthly_token_allowance ? fmtInt(p.monthly_token_allowance) + ' tokens' : 'unmetered'}`])]);
+  const modelSel = select('uModel', [['', '— inherit —'], ...models.map((m) => [m.id, `${m.name} (${m.provider})`])]);
+
+  const quota = u.quota || {};
+  const usedPct = quota.allowance ? Math.min(100, (quota.used / quota.allowance) * 100) : 0;
+
+  const actions = el('div', { className: 'stack', style: 'margin-top:6px' },
+    el('button', { className: 'act ghost', onclick: () => revealContact(userId) }, 'Reveal contact'),
+    el('button', { className: 'act ghost', onclick: () => sendReset(userId) }, 'Email password reset'),
+    el('button', { className: 'act ghost', onclick: () => resetMfa(userId) }, 'Reset MFA'),
+    el('button', { className: 'act danger', onclick: () => deleteUser(userId) }, 'Delete user'),
+  );
+
+  modal(`Manage ${u.email_masked}`, el('div', {},
+    el('div', { className: 'row' }, field('Role', role), field('Status', status)),
+    field('Suspension reason', reason),
+    el('div', { className: 'row' }, field('Subscription plan', planSel), field('Model profile override', modelSel)),
+    el('p', { className: 'hint', style: 'margin:12px 0 4px' },
+      `Tokens (30d): ${fmtInt(u.tokens_last_30d)} · MFA ${u.mfa_enabled ? 'on' : 'off'} · ${u.recovery_codes_remaining} recovery codes left`),
+    quota.allowance
+      ? el('div', {}, el('div', { className: 'bar' }, el('i', { style: `width:${usedPct}%` })),
+          el('p', { className: 'hint' }, `${fmtInt(quota.used)} of ${fmtInt(quota.allowance)} tokens this period`))
+      : el('p', { className: 'hint' }, quota.plan_name ? 'Unmetered plan.' : 'No subscription assigned.'),
+    el('p', { className: 'hint' },
+      `Effective model: ${u.effective_model_profile ? u.effective_model_profile.name : 'environment default'}`),
+    actions,
+  ), 'Save changes', async () => {
+    await api(`/admin/api/users/${userId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role: role.value, status: status.value, suspended_reason: reason.value }),
+    });
+    if (planSel.value) {
+      await api(`/admin/api/users/${userId}/subscription`, {
+        method: 'PUT',
+        body: JSON.stringify({ plan_id: planSel.value, status: 'active' }),
+      });
+    }
+    await api('/admin/api/models/assignments', {
+      method: 'PUT',
+      body: JSON.stringify({ scope: 'user', scope_id: userId, profile_id: modelSel.value || null }),
+    });
+    flash('User updated.');
+    await refresh();
+  });
+}
+
+async function revealContact(userId) {
+  const why = prompt('Why do you need this address? (recorded in the audit log)');
+  if (!why) return;
+  try {
+    const res = await api(`/admin/api/users/${userId}/reveal`, {
+      method: 'POST', body: JSON.stringify({ reason: why }),
+    });
+    alert(`${res.name}\n${res.email}\n\nThis reveal has been logged.`);
+  } catch (e) { flash(e.message, 'err'); }
+}
+
+async function sendReset(userId) {
+  try {
+    const res = await api(`/admin/api/users/${userId}/password`, {
+      method: 'POST', body: JSON.stringify({ send_reset_email: true }),
+    });
+    flash(res.delivered ? 'Reset email sent.' : 'Reset created, but email could not be delivered — check Email settings.',
+      res.delivered ? 'good' : 'err');
+  } catch (e) { flash(e.message, 'err'); }
+}
+
+async function resetMfa(userId) {
+  if (!confirm('Clear this user\'s second factor? They will need to enrol again.')) return;
+  try {
+    await api(`/admin/api/users/${userId}/mfa`, { method: 'DELETE' });
+    flash('MFA cleared.');
+    $('modal').close();
+    await refresh();
+  } catch (e) { flash(e.message, 'err'); }
+}
+
+async function deleteUser(userId) {
+  if (!confirm('Permanently delete this user and their personal records? Token spend is kept but de-identified.')) return;
+  try {
+    await api(`/admin/api/users/${userId}`, { method: 'DELETE' });
+    $('modal').close();
+    flash('User deleted.');
+    await refresh();
+  } catch (e) { flash(e.message, 'err'); }
+}
+
+// --- plans -----------------------------------------------------------------
+TABS.plans = async () => {
+  const plans = await api('/admin/api/plans');
+  const models = await api('/admin/api/models');
+
+  $('tabBody').replaceChildren(
+    el('div', { className: 'card' },
+      el('h2', {}, 'Subscription plans'),
+      el('p', { className: 'hint' },
+        'A plan sets the monthly token allowance, how many children it covers, and which model profile its subscribers use. An allowance of 0 means unmetered.'),
+      el('div', { className: 'toolbar' },
+        el('button', { className: 'act', onclick: () => editPlan(null, models) }, 'New plan')),
+      table(['Name', 'Price', 'Period', 'Allowance', 'Children', 'Model', 'Active', ''],
+        plans.map((p) => el('tr', {},
+          el('td', {}, p.name, p.is_default ? el('span', { className: 'pill ok', style: 'margin-left:6px' }, 'default') : null),
+          el('td', {}, `${(p.price_cents / 100).toFixed(2)} ${p.currency}`),
+          el('td', {}, p.billing_period),
+          el('td', {}, p.monthly_token_allowance ? fmtInt(p.monthly_token_allowance) : 'unmetered'),
+          el('td', {}, String(p.max_children)),
+          el('td', { className: 'muted' }, (models.find((m) => m.id === p.model_profile_id) || {}).name || '—'),
+          el('td', {}, el('span', { className: `pill ${p.is_active ? 'ok' : 'warn'}` }, p.is_active ? 'yes' : 'no')),
+          el('td', {}, el('div', { className: 'stack' },
+            el('button', { className: 'act ghost', onclick: () => editPlan(p, models) }, 'Edit'),
+            el('button', { className: 'act danger', onclick: () => removePlan(p.id) }, 'Delete'))),
+        ))),
+    ),
+  );
+};
+
+function editPlan(plan, models) {
+  const p = plan || {};
+  const name = input('pName', { value: p.name || '' });
+  const desc = input('pDesc', { value: p.description || '' });
+  const price = input('pPrice', { type: 'number', min: '0', value: String(p.price_cents ?? 0) });
+  const currency = input('pCur', { value: p.currency || 'NZD', maxLength: 3 });
+  const period = select('pPeriod', [['monthly', 'Monthly'], ['annual', 'Annual'], ['none', 'No billing']], p.billing_period || 'monthly');
+  const allowance = input('pAllow', { type: 'number', min: '0', value: String(p.monthly_token_allowance ?? 0) });
+  const children = input('pKids', { type: 'number', min: '0', value: String(p.max_children ?? 1) });
+  const model = select('pModel', [['', '— none —'], ...models.map((m) => [m.id, m.name])], p.model_profile_id || '');
+  const features = input('pFeat', { value: (p.features || []).join(', '), placeholder: 'Comma separated' });
+  const active = el('input', { id: 'pActive', type: 'checkbox', checked: p.is_active !== false, style: 'width:auto' });
+  const isDefault = el('input', { id: 'pDefault', type: 'checkbox', checked: !!p.is_default, style: 'width:auto' });
+
+  modal(plan ? `Edit ${p.name}` : 'New plan', el('div', {},
+    field('Name', name), field('Description', desc),
+    el('div', { className: 'row' }, field('Price (cents)', price), field('Currency', currency), field('Billing period', period)),
+    el('div', { className: 'row' }, field('Monthly token allowance (0 = unmetered)', allowance), field('Max children', children)),
+    field('Model profile', model), field('Features', features),
+    el('label', { style: 'display:flex;gap:8px;align-items:center' }, active, text('Active')),
+    el('label', { style: 'display:flex;gap:8px;align-items:center' }, isDefault, text('Default plan for new accounts')),
+  ), plan ? 'Save' : 'Create', async () => {
+    const payload = {
+      name: name.value.trim(), description: desc.value.trim(),
+      price_cents: Number(price.value || 0), currency: currency.value.trim().toUpperCase() || 'NZD',
+      billing_period: period.value, monthly_token_allowance: Number(allowance.value || 0),
+      max_children: Number(children.value || 1), model_profile_id: model.value || null,
+      features: features.value.split(',').map((f) => f.trim()).filter(Boolean),
+      is_active: active.checked, is_default: isDefault.checked,
+    };
+    await api(plan ? `/admin/api/plans/${p.id}` : '/admin/api/plans', {
+      method: plan ? 'PUT' : 'POST', body: JSON.stringify(payload),
+    });
+    flash('Plan saved.');
+    await refresh();
+  });
+}
+
+async function removePlan(planId) {
+  if (!confirm('Delete this plan?')) return;
+  try {
+    await api(`/admin/api/plans/${planId}`, { method: 'DELETE' });
+    flash('Plan deleted.');
+    await refresh();
+  } catch (e) { flash(e.message, 'err'); }
+}
+
+// --- models ----------------------------------------------------------------
+TABS.models = async () => {
+  const models = await api('/admin/api/models');
+  const assignments = (await api('/admin/api/models/assignments')).assignments || [];
+  const globalAssignment = assignments.find((a) => a.scope === 'global');
+  const globalSel = select('gModel', [['', '— use the default profile —'], ...models.map((m) => [m.id, m.name])],
+    globalAssignment ? globalAssignment.profile_id : '');
+
+  globalSel.onchange = async () => {
+    try {
+      await api('/admin/api/models/assignments', {
+        method: 'PUT',
+        body: JSON.stringify({ scope: 'global', scope_id: 'global', profile_id: globalSel.value || null }),
+      });
+      flash('Global model updated.');
+    } catch (e) { flash(e.message, 'err'); }
+  };
+
+  $('tabBody').replaceChildren(
+    el('div', { className: 'card' },
+      el('h2', {}, 'Model routing'),
+      el('p', { className: 'hint' },
+        'A profile bundles the chat, rubric-extract and grade models with decoding settings and prices. The narrowest binding wins: per-user, then the plan, then this global default.'),
+      field('Global default profile', globalSel)),
+    el('div', { className: 'card' },
+      el('h2', {}, 'Model profiles'),
+      el('p', { className: 'hint' }, 'Prices are per million tokens and drive the cost figures in AI usage.'),
+      el('div', { className: 'toolbar' },
+        el('button', { className: 'act', onclick: () => editModel(null) }, 'New profile')),
+      table(['Name', 'Provider', 'Chat', 'Extract', 'Grade', 'Temp', 'Max tokens', 'In $/Mtok', 'Out $/Mtok', 'Active', ''],
+        models.map((m) => el('tr', {},
+          el('td', {}, m.name, m.is_default ? el('span', { className: 'pill ok', style: 'margin-left:6px' }, 'default') : null),
+          el('td', {}, m.provider),
+          el('td', { className: 'mono' }, m.model_chat),
+          el('td', { className: 'mono' }, m.model_extract),
+          el('td', { className: 'mono' }, m.model_grade),
+          el('td', {}, String(m.temperature)),
+          el('td', {}, fmtInt(m.max_tokens)),
+          el('td', {}, String(m.input_cost_per_mtok)),
+          el('td', {}, String(m.output_cost_per_mtok)),
+          el('td', {}, el('span', { className: `pill ${m.is_active ? 'ok' : 'warn'}` }, m.is_active ? 'yes' : 'no')),
+          el('td', {}, el('div', { className: 'stack' },
+            el('button', { className: 'act ghost', onclick: () => editModel(m) }, 'Edit'),
+            el('button', { className: 'act danger', onclick: () => removeModel(m.id) }, 'Delete'))),
+        ))),
+    ),
+  );
+};
+
+function editModel(profile) {
+  const m = profile || {};
+  const name = input('mName', { value: m.name || '' });
+  const desc = input('mDesc', { value: m.description || '' });
+  const provider = select('mProv', [['anthropic', 'Anthropic'], ['openai', 'OpenAI'], ['azure', 'Azure Foundry'], ['offline', 'Offline heuristic']], m.provider || 'anthropic');
+  const chat = input('mChat', { value: m.model_chat || 'claude-haiku-4-5-20251001' });
+  const extract = input('mExtract', { value: m.model_extract || 'claude-haiku-4-5-20251001' });
+  const grade = input('mGrade', { value: m.model_grade || 'claude-sonnet-4-6' });
+  const temp = input('mTemp', { type: 'number', step: '0.1', min: '0', max: '2', value: String(m.temperature ?? 0) });
+  const maxTok = input('mMax', { type: 'number', min: '64', max: '32000', value: String(m.max_tokens ?? 1024) });
+  const inCost = input('mIn', { type: 'number', step: '0.01', min: '0', value: String(m.input_cost_per_mtok ?? 0) });
+  const outCost = input('mOut', { type: 'number', step: '0.01', min: '0', value: String(m.output_cost_per_mtok ?? 0) });
+  const active = el('input', { id: 'mActive', type: 'checkbox', checked: m.is_active !== false, style: 'width:auto' });
+  const isDefault = el('input', { id: 'mDefault', type: 'checkbox', checked: !!m.is_default, style: 'width:auto' });
+
+  modal(profile ? `Edit ${m.name}` : 'New model profile', el('div', {},
+    field('Name', name), field('Description', desc), field('Provider', provider),
+    el('div', { className: 'row' }, field('Chat model', chat), field('Extract model', extract), field('Grade model', grade)),
+    el('div', { className: 'row' }, field('Temperature', temp), field('Max tokens', maxTok)),
+    el('div', { className: 'row' }, field('Input $ / Mtok', inCost), field('Output $ / Mtok', outCost)),
+    el('label', { style: 'display:flex;gap:8px;align-items:center' }, active, text('Active')),
+    el('label', { style: 'display:flex;gap:8px;align-items:center' }, isDefault, text('Default profile')),
+  ), profile ? 'Save' : 'Create', async () => {
+    const payload = {
+      name: name.value.trim(), description: desc.value.trim(), provider: provider.value,
+      model_chat: chat.value.trim(), model_extract: extract.value.trim(), model_grade: grade.value.trim(),
+      temperature: Number(temp.value || 0), max_tokens: Number(maxTok.value || 1024),
+      input_cost_per_mtok: Number(inCost.value || 0), output_cost_per_mtok: Number(outCost.value || 0),
+      is_active: active.checked, is_default: isDefault.checked,
+    };
+    await api(profile ? `/admin/api/models/${m.id}` : '/admin/api/models', {
+      method: profile ? 'PUT' : 'POST', body: JSON.stringify(payload),
+    });
+    flash('Model profile saved.');
+    await refresh();
+  });
+}
+
+async function removeModel(profileId) {
+  if (!confirm('Delete this model profile? Anything bound to it falls back to the default.')) return;
+  try {
+    await api(`/admin/api/models/${profileId}`, { method: 'DELETE' });
+    flash('Model profile deleted.');
+    await refresh();
+  } catch (e) { flash(e.message, 'err'); }
+}
+
+// --- usage -----------------------------------------------------------------
+TABS.usage = async () => {
+  const days = select('uDays', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['365', 'Last year']], '30');
+  const body = el('div', {});
+
+  const load = async () => {
+    const r = await api(`/admin/api/usage?days=${days.value}`);
+    const totals = r.overall;
+    const stat = (label, value) => el('div', { className: 'stat' }, el('b', {}, value), el('span', {}, label));
+    const totalsTable = (rows) => table(['', 'Calls', 'Input', 'Output', 'Total', 'Credits', 'Est. cost', 'Estimated calls'],
+      rows.map((t) => el('tr', {},
+        el('td', {}, t.label || t.key),
+        el('td', {}, fmtInt(t.calls)),
+        el('td', {}, fmtInt(t.input_tokens)),
+        el('td', {}, fmtInt(t.output_tokens)),
+        el('td', {}, fmtInt(t.total_tokens)),
+        el('td', {}, fmtInt(Math.round(t.credits))),
+        el('td', {}, fmtMoney(t.cost_usd)),
+        el('td', { className: 'muted' }, fmtInt(t.estimated_calls)),
+      )));
+
+    body.replaceChildren(
+      el('div', { className: 'grid' },
+        stat('Calls', fmtInt(totals.calls)),
+        stat('Total tokens', fmtInt(totals.total_tokens)),
+        stat('Credits', fmtInt(Math.round(totals.credits))),
+        stat('Estimated cost', fmtMoney(totals.cost_usd)),
+      ),
+      el('div', { className: 'card' }, el('h2', {}, 'By user'),
+        el('p', { className: 'hint' }, 'Addresses stay masked in spend reports.'),
+        totalsTable(r.by_user)),
+      el('div', { className: 'card' }, el('h2', {}, 'By model'), totalsTable(r.by_model)),
+      el('div', { className: 'card' }, el('h2', {}, 'By surface'),
+        el('p', { className: 'hint' }, 'Credits apply the modality multipliers: text 1x, vision 5x, voice 10x, essay 15x.'),
+        totalsTable(r.by_surface)),
+      el('div', { className: 'card' }, el('h2', {}, 'By day'), totalsTable(r.by_day)),
+    );
+  };
+
+  days.onchange = load;
+  $('tabBody').replaceChildren(
+    el('div', { className: 'card' },
+      el('h2', {}, 'AI token usage'),
+      el('p', { className: 'hint' },
+        '“Estimated calls” counts calls where the provider reported no token count and the figure was inferred — treat those as indicative only.'),
+      el('div', { className: 'toolbar' }, field('Window', days))),
+    body,
+  );
+  await load();
+};
+
+// --- SMTP ------------------------------------------------------------------
+TABS.smtp = async () => {
+  const s = await api('/admin/api/smtp');
+  const host = input('sHost', { value: s.host || '' });
+  const port = input('sPort', { type: 'number', value: String(s.port || 587) });
+  const tls = el('input', { id: 'sTls', type: 'checkbox', checked: !!s.tls, style: 'width:auto' });
+  const user = input('sUser', { value: s.user || '' });
+  const pass = input('sPass', { type: 'password', placeholder: s.password_set ? '•••••••• (unchanged)' : 'Not set', autocomplete: 'new-password' });
+  const from = input('sFrom', { value: s.from_address || '' });
+  const testTo = input('sTest', { type: 'email', placeholder: 'you@example.com' });
+
+  const save = async () => {
+    const payload = {
+      host: host.value.trim(), port: Number(port.value || 587), tls: tls.checked,
+      user: user.value.trim(), from_address: from.value.trim(),
+    };
+    // Only send the password when the admin actually typed one, so saving the
+    // form does not wipe a stored credential.
+    if (pass.value) payload.password = pass.value;
+    try {
+      await api('/admin/api/smtp', { method: 'PUT', body: JSON.stringify(payload) });
+      flash('SMTP settings saved.');
+      await refresh();
+    } catch (e) { flash(e.message, 'err'); }
+  };
+
+  const sendTest = async () => {
+    if (!testTo.value.trim()) return flash('Enter an address to send the test to.', 'err');
+    try {
+      const res = await api('/admin/api/smtp/test', {
+        method: 'POST', body: JSON.stringify({ to_address: testTo.value.trim() }),
+      });
+      flash(res.sent ? 'Test message sent.' : `Send failed: ${res.error}`, res.sent ? 'good' : 'err');
+    } catch (e) { flash(e.message, 'err'); }
+  };
+
+  $('tabBody').replaceChildren(
+    el('div', { className: 'card' },
+      el('h2', {}, 'Email relay'),
+      el('p', { className: 'hint' },
+        `Password resets, account invites and the Saturday digest all send through this relay. Settings saved here override the environment. Currently reading from: ${s.source}.`),
+      el('div', { className: 'stack', style: 'margin-bottom:12px' },
+        el('span', { className: `pill ${s.configured ? 'ok' : 'warn'}` }, s.configured ? 'configured' : 'not configured'),
+        el('span', { className: `pill ${s.reachable ? 'ok' : 'warn'}` }, s.reachable ? 'reachable' : 'unreachable'),
+        s.error ? el('span', { className: 'muted' }, s.error) : null),
+      el('div', { className: 'row' }, field('Host', host), field('Port', port)),
+      el('label', { style: 'display:flex;gap:8px;align-items:center;margin-bottom:10px' }, tls, text('Use STARTTLS')),
+      el('div', { className: 'row' }, field('Username', user), field('Password', pass)),
+      field('From address', from),
+      el('div', { className: 'stack' }, el('button', { className: 'act', onclick: save }, 'Save settings'))),
+    el('div', { className: 'card' },
+      el('h2', {}, 'Send a test message'),
+      el('p', { className: 'hint' }, 'Proves the relay end to end before a digest depends on it.'),
+      field('Send to', testTo),
+      el('button', { className: 'act ghost', onclick: sendTest }, 'Send test')),
+  );
+};
+
+// --- audit -----------------------------------------------------------------
+TABS.audit = async () => {
+  const entries = await api('/admin/api/audit?limit=200');
+  $('tabBody').replaceChildren(
+    el('div', { className: 'card' },
+      el('h2', {}, 'Audit log'),
+      el('p', { className: 'hint' },
+        'Append-only record of every administrative change and every PII reveal. Identifiers are masked and secrets are never stored.'),
+      table(['When', 'Actor', 'Action', 'Target', 'Detail', 'OK'],
+        entries.map((e) => el('tr', {},
+          el('td', { className: 'muted' }, fmtDate(e.occurred_at)),
+          el('td', { className: 'mono' }, e.actor_label),
+          el('td', {}, e.action),
+          el('td', { className: 'mono' }, e.target_label || e.target_id || '—'),
+          el('td', { className: 'muted mono', style: 'max-width:340px;white-space:normal' },
+            JSON.stringify(e.detail || {})),
+          el('td', {}, el('span', { className: `pill ${e.success ? 'ok' : 'bad'}` }, e.success ? 'yes' : 'no')),
+        ))),
+    ),
+  );
+};
+
+// --- modal -----------------------------------------------------------------
+function modal(title, bodyNode, confirmLabel, onConfirm) {
+  $('modalTitle').textContent = title;
+  $('modalBody').replaceChildren(bodyNode);
+  const confirm = $('modalConfirm');
+  confirm.textContent = confirmLabel;
+  confirm.disabled = false;
+  confirm.onclick = async () => {
+    confirm.disabled = true;
+    try {
+      await onConfirm();
+      $('modal').close();
+    } catch (e) {
+      alert(e.message);
+      confirm.disabled = false;
+    }
+  };
+  $('modal').showModal();
+}
+
+boot();
+</script>
+</body>
+</html>

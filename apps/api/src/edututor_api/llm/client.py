@@ -18,10 +18,49 @@ import asyncio
 import json
 import re
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any, Protocol, runtime_checkable
 
 _JSON_FENCE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
 _FIRST_OBJECT = re.compile(r"\{.*\}", re.DOTALL)
+
+
+@dataclass(frozen=True)
+class TokenUsage:
+    """Tokens consumed by one call.
+
+    ``estimated`` is True when the provider reported nothing and the count came
+    from a character heuristic — reports surface that rather than presenting a
+    guess as a measurement.
+    """
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+    estimated: bool = False
+
+    @property
+    def total(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+
+def _usage_from_anthropic(resp: Any) -> TokenUsage:
+    usage = getattr(resp, "usage", None)
+    if usage is None:
+        return TokenUsage(estimated=True)
+    return TokenUsage(
+        input_tokens=int(getattr(usage, "input_tokens", 0) or 0),
+        output_tokens=int(getattr(usage, "output_tokens", 0) or 0),
+    )
+
+
+def _usage_from_openai(resp: Any) -> TokenUsage:
+    usage = getattr(resp, "usage", None)
+    if usage is None:
+        return TokenUsage(estimated=True)
+    return TokenUsage(
+        input_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
+        output_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
+    )
 
 
 def parse_json_object(text: str) -> dict[str, Any]:
@@ -62,6 +101,23 @@ class LLMClient(Protocol):
     ) -> dict[str, Any]: ...
 
 
+@runtime_checkable
+class SupportsUsage(Protocol):
+    """Optional extension: a client that can report what a call actually cost.
+
+    Kept separate from ``LLMClient`` so business logic keeps depending on the
+    two-method surface; only the metering wrapper looks for this.
+    """
+
+    async def complete_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[str, TokenUsage]: ...
+
+    async def complete_json_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[dict[str, Any], TokenUsage]: ...
+
+
 class AnthropicClient:
     """Real Anthropic client. SDK imported lazily so the stub path needs no install."""
 
@@ -72,17 +128,7 @@ class AnthropicClient:
         self._temperature = temperature
         self._max_tokens = max_tokens
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
-        resp = await self._client.messages.create(
-            model=model,
-            max_tokens=self._max_tokens,
-            temperature=self._temperature,
-            system=system,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        return "".join(block.text for block in resp.content if block.type == "text")
-
-    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
+    async def _create(self, system: str, prompt: str, model: str) -> tuple[str, TokenUsage]:
         resp = await self._client.messages.create(
             model=model,
             max_tokens=self._max_tokens,
@@ -91,7 +137,26 @@ class AnthropicClient:
             messages=[{"role": "user", "content": prompt}],
         )
         text = "".join(block.text for block in resp.content if block.type == "text")
+        return text, _usage_from_anthropic(resp)
+
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        text, _ = await self._create(system, prompt, model)
+        return text
+
+    async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
+        text, _ = await self._create(system, prompt, model)
         return parse_json_object(text)
+
+    async def complete_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[str, TokenUsage]:
+        return await self._create(system, prompt, model)
+
+    async def complete_json_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[dict[str, Any], TokenUsage]:
+        text, usage = await self._create(system, prompt, model)
+        return parse_json_object(text), usage
 
 
 class OpenAIClient:
@@ -109,7 +174,7 @@ class OpenAIClient:
         self._temperature = temperature
         self._max_tokens = max_tokens
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+    async def _create(self, system: str, prompt: str, model: str) -> tuple[str, TokenUsage]:
         resp = await self._client.chat.completions.create(
             model=model,
             max_tokens=self._max_tokens,
@@ -119,20 +184,26 @@ class OpenAIClient:
                 {"role": "user", "content": prompt},
             ],
         )
-        return resp.choices[0].message.content or ""
+        return resp.choices[0].message.content or "", _usage_from_openai(resp)
+
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        text, _ = await self._create(system, prompt, model)
+        return text
 
     async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
-        resp = await self._client.chat.completions.create(
-            model=model,
-            max_tokens=self._max_tokens,
-            temperature=self._temperature,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": prompt},
-            ],
-        )
-        text = resp.choices[0].message.content or ""
+        text, _ = await self._create(system, prompt, model)
         return parse_json_object(text)
+
+    async def complete_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[str, TokenUsage]:
+        return await self._create(system, prompt, model)
+
+    async def complete_json_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[dict[str, Any], TokenUsage]:
+        text, usage = await self._create(system, prompt, model)
+        return parse_json_object(text), usage
 
 
 class AzureChatClient:
@@ -162,7 +233,7 @@ class AzureChatClient:
         self._temperature = temperature
         self._max_tokens = max_tokens
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+    async def _create(self, system: str, prompt: str, model: str) -> tuple[str, TokenUsage]:
         def _call() -> Any:
             return self._client.chat.completions.create(
                 model=model,
@@ -175,23 +246,26 @@ class AzureChatClient:
             )
 
         resp = await asyncio.to_thread(_call)
-        return resp.choices[0].message.content or ""
+        return resp.choices[0].message.content or "", _usage_from_openai(resp)
+
+    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+        text, _ = await self._create(system, prompt, model)
+        return text
 
     async def complete_json(self, *, system: str, prompt: str, model: str) -> dict[str, Any]:
-        def _call() -> Any:
-            return self._client.chat.completions.create(
-                model=model,
-                max_completion_tokens=self._max_tokens,
-                temperature=self._temperature,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": prompt},
-                ],
-            )
-
-        resp = await asyncio.to_thread(_call)
-        text = resp.choices[0].message.content or ""
+        text, _ = await self._create(system, prompt, model)
         return parse_json_object(text)
+
+    async def complete_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[str, TokenUsage]:
+        return await self._create(system, prompt, model)
+
+    async def complete_json_with_usage(
+        self, *, system: str, prompt: str, model: str
+    ) -> tuple[dict[str, Any], TokenUsage]:
+        text, usage = await self._create(system, prompt, model)
+        return parse_json_object(text), usage
 
 
 class AzureVisionClient:
@@ -219,9 +293,11 @@ class AzureVisionClient:
         self._deployment_name = deployment_name
         self._max_tokens = max_tokens
 
-    async def complete_vision(
+    async def complete_vision_with_usage(
         self, *, system: str, prompt: str, image_base64: str, model: str
-    ) -> str:
+    ) -> tuple[str, TokenUsage]:
+        """Vision call that also reports what it cost, for the usage ledger."""
+
         selected_model = model or self._deployment_name
 
         def _call() -> Any:
@@ -246,7 +322,15 @@ class AzureVisionClient:
             )
 
         resp = await asyncio.to_thread(_call)
-        return resp.choices[0].message.content or ""
+        return resp.choices[0].message.content or "", _usage_from_openai(resp)
+
+    async def complete_vision(
+        self, *, system: str, prompt: str, image_base64: str, model: str
+    ) -> str:
+        text, _ = await self.complete_vision_with_usage(
+            system=system, prompt=prompt, image_base64=image_base64, model=model
+        )
+        return text
 
 
 class StubLLMClient:
