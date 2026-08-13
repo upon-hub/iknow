@@ -409,11 +409,13 @@
   .composer-hint { margin-top:8px; font-size:12px; color:var(--muted); }
   .composer-actions { display:flex; align-items:flex-end; gap:8px; }
   .attach-btn {
-    width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--muted);
-    display:grid; place-items:center; font-size:22px; line-height:1; flex:0 0 auto; padding:0 0 2px;
+    width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--muted);
+    display:grid; place-items:center; font-size:24px; line-height:1; flex:0 0 auto; padding:0 0 2px;
+    cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
   }
   .attach-btn:hover { border-color:var(--line-strong); color:var(--ink); }
-  .attach-btn input { display:none; }
+  .attach-btn:active { transform:scale(.96); }
+  #imageInput { display:none; }
   .attach-hint { font-size:12px; color:var(--muted); padding:4px 0 0 4px; }
   .back-row { margin-bottom:16px; }
   .system-list { display:grid; gap:24px; margin-top:22px; }
@@ -2532,9 +2534,8 @@ function renderChat() {
           <button class="chip" id="followUpChip" onclick="showFollowUp()" style="display:none">Try another</button>
         </div>
         <div class="composer" onpaste="handleComposerPaste(event)">
-          <button class="attach-btn" aria-label="Upload or paste image" title="Upload or paste a homework image" onclick="openImagePicker()">+
-            <input id="imageInput" type="file" accept="image/*" onchange="handleImageSelect(this)" />
-          </button>
+          <input id="imageInput" type="file" accept="image/*" onchange="handleImageSelect(this)" />
+          <button class="attach-btn" aria-label="Upload or take a photo" title="Upload or take a photo" onclick="openImagePicker(event)">+</button>
           <textarea id="chatInput" placeholder="Message iKnow or paste a screenshot…" oninput="autoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
           <button class="btn accent" id="sendBtn" onclick="sendChat()">Send</button>
         </div>
@@ -2754,13 +2755,16 @@ function scrollMessages() {
   if (el) el.scrollTop = el.scrollHeight;
 }
 
-function openImagePicker() {
+function openImagePicker(evt) {
   const input = $('imageInput');
   if (input) {
     input.click();
-    // prevent the parent button click from doing anything else
-    event && event.preventDefault && event.preventDefault();
   }
+  if (evt) {
+    evt.preventDefault();
+    evt.stopPropagation();
+  }
+  return false;
 }
 
 function buildVisionPrompt() {
