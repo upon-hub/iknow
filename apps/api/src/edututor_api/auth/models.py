@@ -44,12 +44,16 @@ def _valid_year_for_curriculum(curriculum: str, year_level: str) -> bool:
     """Enforce curriculum-specific start years.
 
     Kept for legacy registration defaults; mixed-path profiles are now allowed.
+
+    NCEA has no content before Year 11. Cambridge starts at IGCSE (Year 10).
+    IB spans the Middle Years Programme (Year 9-10) through to SL/HL
+    (Year 11-13), so it is valid for every secondary year level.
     """
 
     if curriculum == "ncea":
         return year_level in {"year_11", "year_12", "year_13"}
-    if curriculum == "ib":
-        return year_level in {"year_12", "year_13"}
+    if curriculum == "cambridge":
+        return year_level in {"year_10", "year_11", "year_12", "year_13"}
     return True
 
 

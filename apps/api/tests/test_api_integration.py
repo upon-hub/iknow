@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from fastapi.testclient import TestClient
@@ -413,6 +413,44 @@ def test_chat_turn_requires_student_and_session(client: TestClient, ready_pack_i
     assert body["role"] == "assistant"
     assert body["content"]
     assert body["concept_id"] == start["concept_id"]
+
+
+def test_chat_turn_fast_paths_trivial_arithmetic(client: TestClient, ready_pack_id: str) -> None:
+    """A bare sum like "1+1" is answered instantly without going through the LLM."""
+    import edututor_api.main as main
+
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": ready_pack_id}).json()
+    sid = start["session_id"]
+    llm = cast(Any, main._llm)  # test-only stub/heuristic client exposes .calls
+
+    calls_before = len(llm.calls)
+    resp = client.post(f"/api/chat/{sid}", json={"message": "1+1"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["content"].startswith("2.")
+    assert len(llm.calls) == calls_before  # no LLM round trip
+
+    resp = client.post(f"/api/chat/{sid}", json={"message": "what is 12 * 4?"})
+    assert resp.json()["content"].startswith("48.")
+    assert len(llm.calls) == calls_before
+
+
+def test_chat_turn_does_not_fast_path_real_questions(
+    client: TestClient, ready_pack_id: str
+) -> None:
+    """Anything beyond a bare sum still goes through the normal tutor pipeline."""
+    import edututor_api.main as main
+
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": ready_pack_id}).json()
+    sid = start["session_id"]
+    llm = cast(Any, main._llm)
+
+    calls_before = len(llm.calls)
+    resp = client.post(f"/api/chat/{sid}", json={"message": "Can you explain wave speed?"})
+    assert resp.status_code == 200
+    assert len(llm.calls) == calls_before + 1
 
 
 def test_chat_start_honours_selected_concept(client: TestClient, ready_pack_id: str) -> None:

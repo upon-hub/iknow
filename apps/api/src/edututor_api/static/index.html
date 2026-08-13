@@ -362,12 +362,12 @@
   .field input::placeholder, .field textarea::placeholder { color:var(--muted); opacity:.7; }
   .field select { appearance:none; background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%236b6f76' d='M6 8L1 3h10z'/%3e%3c/svg%3e"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
   .error { min-height:20px; color:var(--danger); font-size:13px; margin:6px 0 10px; background:var(--surface-soft); padding:8px 10px; border-radius:10px; border-left:3px solid var(--danger); }
+  .error:empty { display:none; }
   .auth-form .btn:disabled { opacity:.65; cursor:not-allowed; }
   .hint { font-size:12px; color:var(--muted); margin-top:4px; }
 
 
 
-  .main-pane { min-width:0; display:flex; flex-direction:column; height:100%; overflow:hidden; }
   .empty-state {
     margin:auto;
     width:min(780px, 100%);
@@ -1058,6 +1058,40 @@ function showAuth(mode = authMode) {
   `;
 }
 
+function curriculumOptionsForYear(year) {
+  // Kept in sync with the backend's _valid_year_for_curriculum (auth/models.py):
+  // NCEA has no content before Year 11; Cambridge starts at IGCSE (Year 10);
+  // IB spans MYP (Year 9-10) through SL/HL (Year 11-13).
+  if (year === 'year_9') {
+    return {
+      options: [{ value: 'ib', label: 'IB (MYP)' }],
+      hint: 'Year 9 fits the IB Middle Years Programme. NCEA starts at Year 11 and Cambridge IGCSE starts at Year 10.',
+    };
+  }
+  if (year === 'year_10') {
+    return {
+      options: [{ value: 'ib', label: 'IB (MYP)' }, { value: 'cambridge', label: 'Cambridge (IGCSE)' }],
+      hint: 'Cambridge IGCSE and IB MYP fit Year 10. NCEA starts at Year 11.',
+    };
+  }
+  return {
+    options: [{ value: 'ncea', label: 'NCEA' }, { value: 'cambridge', label: 'Cambridge' }, { value: 'ib', label: 'IB' }],
+    hint: 'NCEA starts at Year 11. Cambridge IGCSE fits Years 10–11.',
+  };
+}
+
+function syncCurriculumOptions() {
+  const yearSel = $('authYearLevel');
+  const curSel = $('authCurriculum');
+  const hintEl = $('yearHint');
+  if (!yearSel || !curSel) return;
+  const { options, hint } = curriculumOptionsForYear(yearSel.value);
+  const prevValue = curSel.value;
+  curSel.innerHTML = options.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+  curSel.value = options.some(o => o.value === prevValue) ? prevValue : options[0].value;
+  if (hintEl) hintEl.textContent = hint;
+}
+
 function registerStepHtml() {
   const step = window.__registerStep || 1;
   const role = window.__authRole || 'student';
@@ -1121,23 +1155,21 @@ function registerStepHtml() {
     </div>
     <div id="studentProfileFields" class="${role === 'student' ? '' : 'hidden'}">
       <div class="field">
-        <label>Curriculum path</label>
-        <select id="authCurriculum">
-          <option value="ncea">NCEA</option>
-          <option value="cambridge">Cambridge</option>
-          <option value="ib">IB</option>
-        </select>
-      </div>
-      <div class="field">
         <label>Year level</label>
-        <select id="authYearLevel">
-          <option value="year_11" selected>Year 11</option>
+        <select id="authYearLevel" onchange="syncCurriculumOptions()">
           <option value="year_9">Year 9</option>
           <option value="year_10">Year 10</option>
+          <option value="year_11" selected>Year 11</option>
           <option value="year_12">Year 12</option>
           <option value="year_13">Year 13</option>
         </select>
-        <div class="hint" id="yearHint">NCEA starts at Year 11. Cambridge IGCSE fits Years 10–11.</div>
+      </div>
+      <div class="field">
+        <label>Curriculum path</label>
+        <select id="authCurriculum">
+          ${curriculumOptionsForYear('year_11').options.map(o => `<option value="${o.value}">${o.label}</option>`).join('')}
+        </select>
+        <div class="hint" id="yearHint">${curriculumOptionsForYear('year_11').hint}</div>
       </div>
     </div>
     <div class="form-actions">
@@ -2032,23 +2064,23 @@ async function showSettings() {
         <input type="email" id="profileEmail" value="${escapeHtml(currentUser.email || '')}" readonly />
       </div>
       <div class="settings-row">
-        <label>Default curriculum</label>
-        <select id="profileCurriculum" disabled>
-          <option value="" ${!profile.curriculum ? 'selected' : ''}>Not set</option>
-          <option value="ncea" ${profile.curriculum === 'ncea' ? 'selected' : ''}>NCEA</option>
-          <option value="cambridge" ${profile.curriculum === 'cambridge' ? 'selected' : ''}>Cambridge</option>
-          <option value="ib" ${profile.curriculum === 'ib' ? 'selected' : ''}>IB</option>
-        </select>
-      </div>
-      <div class="settings-row">
         <label>Default year level</label>
-        <select id="profileYearLevel" disabled>
+        <select id="profileYearLevel" disabled onchange="syncProfileCurriculumOptions()">
           <option value="" ${!profile.year_level ? 'selected' : ''}>Not set</option>
           <option value="year_9" ${profile.year_level === 'year_9' ? 'selected' : ''}>Year 9</option>
           <option value="year_10" ${profile.year_level === 'year_10' ? 'selected' : ''}>Year 10</option>
           <option value="year_11" ${profile.year_level === 'year_11' ? 'selected' : ''}>Year 11</option>
           <option value="year_12" ${profile.year_level === 'year_12' ? 'selected' : ''}>Year 12</option>
           <option value="year_13" ${profile.year_level === 'year_13' ? 'selected' : ''}>Year 13</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label>Default curriculum</label>
+        <select id="profileCurriculum" disabled>
+          <option value="" ${!profile.curriculum ? 'selected' : ''}>Not set</option>
+          <option value="ncea" ${profile.curriculum === 'ncea' ? 'selected' : ''}>NCEA</option>
+          <option value="cambridge" ${profile.curriculum === 'cambridge' ? 'selected' : ''}>Cambridge</option>
+          <option value="ib" ${profile.curriculum === 'ib' ? 'selected' : ''}>IB</option>
         </select>
       </div>
       <div class="settings-foot" id="profileActions" style="display:none">
@@ -2188,6 +2220,19 @@ async function changePassword() {
   } catch (e) {
     status.textContent = e.message;
   }
+}
+
+function syncProfileCurriculumOptions() {
+  const yearSel = $('profileYearLevel');
+  const curSel = $('profileCurriculum');
+  if (!yearSel || !curSel) return;
+  const year = yearSel.value;
+  const prevValue = curSel.value;
+  const notSet = `<option value="">Not set</option>`;
+  const options = year ? curriculumOptionsForYear(year).options
+    : [{ value: 'ncea', label: 'NCEA' }, { value: 'cambridge', label: 'Cambridge' }, { value: 'ib', label: 'IB' }];
+  curSel.innerHTML = notSet + options.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+  curSel.value = Array.from(curSel.options).some(o => o.value === prevValue) ? prevValue : '';
 }
 
 function toggleProfileEdit(editing) {

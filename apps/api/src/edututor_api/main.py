@@ -31,6 +31,7 @@ from __future__ import annotations
 import base64
 import contextlib
 import logging
+import re
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -425,6 +426,45 @@ def _concept_clusters_for_rollups() -> dict[str, str]:
     for pack in _registry.all():
         clusters.update(pack.concept_clusters())
     return clusters
+
+
+_SIMPLE_ARITHMETIC_RE = re.compile(
+    r"^(?:what'?s|what is|calculate|solve|compute)?\s*"
+    r"(-?\d+(?:\.\d+)?)\s*([+\-*/x×])\s*(-?\d+(?:\.\d+)?)\s*=?\s*\??$",
+    re.IGNORECASE,
+)
+
+
+def _trivial_arithmetic_reply(message: str) -> str | None:
+    """Answer a bare single-operation sum (e.g. "1+1", "what's 12*4?") instantly.
+
+    These aren't tutoring questions — routing them through the full LLM call
+    (large system prompt, hint-ladder enforcement, ~1s+ round trip) makes the
+    tutor feel slow for something a calculator answers instantly, and the
+    model has no reason to refuse or hint at a bare sum. Anything more than
+    one operation, or with any other words, falls through to the tutor.
+    """
+    text = message.strip()
+    if not text or len(text) > 40:
+        return None
+    match = _SIMPLE_ARITHMETIC_RE.match(text)
+    if not match:
+        return None
+    left, op, right = match.groups()
+    a, b = float(left), float(right)
+    op = "*" if op in ("x", "×") else op
+    if op == "+":
+        result = a + b
+    elif op == "-":
+        result = a - b
+    elif op == "*":
+        result = a * b
+    else:
+        if b == 0:
+            return None
+        result = a / b
+    result_str = str(int(result)) if result == int(result) else str(round(result, 6))
+    return f"{result_str}. That's outside today's topic — want to get back to it?"
 
 
 def _build_tutor_system_prompt(
@@ -1156,6 +1196,15 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
     concept_id = session.concept_id
     if req.concept_id and req.concept_id in pack.concepts:
         concept_id = req.concept_id
+    if req.mode == "chat":
+        fast_reply = _trivial_arithmetic_reply(req.message)
+        if fast_reply is not None:
+            return ChatMessageResponse(
+                role="assistant",
+                content=fast_reply,
+                mode=req.mode,
+                concept_id=concept_id,
+            )
     content = pack.content_for(concept_id)
     learner_state = (await compute_learner_state(
         student_id=session.student_id,
