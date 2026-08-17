@@ -63,6 +63,7 @@ from edututor_api.curriculum.pack import CurriculumPack, PackRegistry
 from edututor_api.llm.provider import build_llm, build_vision_client
 from edututor_api.models.domain import ConceptContent, GradeBand, compute_learner_state
 from edututor_api.models.domain.mastery import AttemptEvent, DisplayState, Hurdle, Surface
+from edututor_api.services.chat_router import classify_intent, rule_fallback
 from edututor_api.services.digest import render_html, render_text
 from edututor_api.services.marking import mark_answer
 from edututor_api.services.mastery_engine import project_concept
@@ -1170,6 +1171,19 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
         user_message = "Explain this concept from the beginning with a worked example."
     elif req.mode == "practice":
         user_message = "Give me a practice question to try on my own."
+    # Lightweight deterministic intent routing — skip the LLM entirely for pure
+    # greetings (saves tokens) and use a rule fallback when the LLM errors.
+    intent = classify_intent(req.message)
+    concept_title = concept_id.replace("_", " ").title()
+    if req.mode == "chat" and intent == "greeting":
+        return ChatMessageResponse(
+            role="assistant",
+            content=rule_fallback(intent, concept_title),
+            mode=req.mode,
+            concept_id=concept_id,
+            hint_index=None,
+            practice=None,
+        )
     reply_text = "I'm having trouble thinking through that right now. Try rephrasing?"
     try:
         reply_text = await _llm.complete(
@@ -1184,6 +1198,7 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
             student_id=session.student_id,
             status_code=502,
         )
+        reply_text = rule_fallback(intent, concept_title)
     practice: dict[str, Any] | None = None
     hint_index: int | None = None
     wants_practice = req.mode == "practice" or ("practice" in req.message.lower())

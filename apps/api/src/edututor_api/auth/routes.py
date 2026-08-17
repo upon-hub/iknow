@@ -21,6 +21,7 @@ from edututor_api.auth.models import (
     UserLogin,
     UserResponse,
 )
+from edututor_api.auth.rate_limit import rate_limit
 from edututor_api.auth.service import (
     authenticate_user,
     change_password,
@@ -61,7 +62,12 @@ def _clear_session_cookie(response: Response) -> None:
     response.delete_cookie(SESSION_COOKIE, path="/")
 
 
-@router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/register",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit(10, 600))],  # noqa: B008
+)
 async def register(body: UserCreate, response: Response) -> UserResponse:
     try:
         user = await register_user(body)
@@ -75,7 +81,11 @@ async def register(body: UserCreate, response: Response) -> UserResponse:
     return user
 
 
-@router.post("/login", response_model=UserResponse)
+@router.post(
+    "/login",
+    response_model=UserResponse,
+    dependencies=[Depends(rate_limit(10, 300))],  # noqa: B008
+)
 async def login(body: UserLogin, response: Response) -> UserResponse:
     user = await authenticate_user(body.email, body.password)
     if user is None:
@@ -122,12 +132,20 @@ async def edit_student_profile(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
 
-@router.post("/password-reset/request", response_model=PasswordResetResponse)
+@router.post(
+    "/password-reset/request",
+    response_model=PasswordResetResponse,
+    dependencies=[Depends(rate_limit(5, 900))],  # noqa: B008
+)
 async def password_reset_request(body: PasswordResetRequest) -> PasswordResetResponse:
     return await request_password_reset(body.email)
 
 
-@router.post("/password-reset/confirm", response_model=PasswordResetResponse)
+@router.post(
+    "/password-reset/confirm",
+    response_model=PasswordResetResponse,
+    dependencies=[Depends(rate_limit(10, 600))],  # noqa: B008
+)
 async def password_reset_confirm(body: PasswordResetConfirm) -> PasswordResetResponse:
     try:
         return await confirm_password_reset(body.token, body.new_password)

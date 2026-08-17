@@ -546,8 +546,11 @@ def test_chat_logs_llm_failure(
     resp = client.post(f"/api/chat/{sid}", json={"message": "Explain this"})
     assert resp.status_code == 200
     body = resp.json()
-    assert "having trouble" in body["content"]
+    # On LLM failure the endpoint returns a deterministic rule-based fallback
+    # (not the raw provider error), and the failure is still logged.
+    assert body["content"].strip()
     assert "provider refused" not in body["content"]
+    assert "Wave Speed" in body["content"]  # fallback names the active concept
     assert any("iknow.error" in rec.message for rec in caplog.records)
 
 
