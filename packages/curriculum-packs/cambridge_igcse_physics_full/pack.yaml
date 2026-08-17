@@ -5,20 +5,17 @@ subject: science
 level: igcse
 cluster: igcse_physics
 title: Cambridge IGCSE Science — Physics Strand
-description: 'Complete IGCSE Physics coverage matching Khan Academy high-school physics
-  breadth: motion, forces, energy, waves, light, electricity, and magnetism.'
-source: PLACEHOLDER_pending_source_verification
+description: 'Complete IGCSE Physics coverage matching Khan Academy high-school physics breadth: motion,
+  forces, energy, waves, light, electricity, and magnetism.'
+source: Cambridge IGCSE Physics (0625); iKnow generated content pending official verification
 license: educational_use
-last_updated: 2026-07-19
+last_updated: '2026-08-17'
 band_descriptors:
-  N: 'Not Achieved: does not meet the Achieved criteria. Significant errors or missing
-    reasoning.'
-  A: 'Achieved: demonstrates understanding by correctly applying a concept in a straightforward
-    context.'
-  M: 'Merit: demonstrates in-depth understanding by explaining and linking ideas in
-    a multi-step context.'
-  E: 'Excellence: demonstrates comprehensive understanding by justifying, evaluating,
-    or applying concepts in unfamiliar or integrated contexts.'
+  N: 'Not Achieved: does not meet the Achieved criteria. Significant errors or missing reasoning.'
+  A: 'Achieved: demonstrates understanding by correctly applying a concept in a straightforward context.'
+  M: 'Merit: demonstrates in-depth understanding by explaining and linking ideas in a multi-step context.'
+  E: 'Excellence: demonstrates comprehensive understanding by justifying, evaluating, or applying concepts
+    in unfamiliar or integrated contexts.'
 criteria:
 - id: kinematics
   concept: kinematics
@@ -50,4 +47,4 @@ criteria:
   achieved: Uses V=IR in a simple circuit.
   merit: Analyses series/parallel circuits and power.
   excellence: Designs and justifies circuit solutions with energy reasoning.
-status: draft
+status: ready

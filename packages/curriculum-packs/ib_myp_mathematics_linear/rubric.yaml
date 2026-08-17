@@ -1,19 +1,28 @@
 criteria:
-  - id: line_eq
-    concept: equations
-    description: Solve and interpret a linear equation in one variable.
-    achieved: Sets up the equation and gets the correct value for the unknown.
-    merit: Shows the steps clearly and checks the answer in context.
-    excellence: Explains the reasoning and connects the algebra to the situation.
-  - id: graph_reading
-    concept: graphs
-    description: Read coordinates, gradient, and intercept from a graph.
-    achieved: Reads a point or simple feature correctly.
-    merit: Uses the graph to compare change or identify the gradient.
-    excellence: Interprets the graph fluently and links slope to rate of change.
-  - id: proportion_reasoning
-    concept: proportionality
-    description: Use ratio or proportion to scale quantities.
-    achieved: Uses a simple scale factor or ratio.
-    merit: Applies proportional reasoning in a straightforward problem.
-    excellence: Justifies the method and keeps units or context consistent.
+- id: line_eq
+  concept: equations
+  description: Solve and interpret a linear equation in one variable.
+  achieved: Sets up the equation and gets the correct value for the unknown.
+  merit: Shows the steps clearly and checks the answer in context.
+  excellence: Explains the reasoning and connects the algebra to the situation.
+  standard_code: MYP-A.1
+  source_ref: IB MYP Mathematics guide, framework reference MYP-A (Algebra); iKnow generated content pending
+    official verification
+- id: graph_reading
+  concept: graphs
+  description: Read coordinates, gradient, and intercept from a graph.
+  achieved: Reads a point or simple feature correctly.
+  merit: Uses the graph to compare change or identify the gradient.
+  excellence: Interprets the graph fluently and links slope to rate of change.
+  standard_code: MYP-A.2
+  source_ref: IB MYP Mathematics guide, framework reference MYP-A (Linear relationships); iKnow generated
+    content pending official verification
+- id: proportion_reasoning
+  concept: proportionality
+  description: Use ratio or proportion to scale quantities.
+  achieved: Uses a simple scale factor or ratio.
+  merit: Applies proportional reasoning in a straightforward problem.
+  excellence: Justifies the method and keeps units or context consistent.
+  standard_code: MYP-A.3
+  source_ref: IB MYP Mathematics guide, framework reference MYP-A (Proportional reasoning); iKnow generated
+    content pending official verification

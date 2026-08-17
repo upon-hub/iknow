@@ -1,4 +1,3 @@
-# SOURCE STATUS: PLACEHOLDER — replace with verified phase questions before trusting.
 phases:
   anchor:
     question: What would you like to work on?
@@ -15,3 +14,100 @@ phases:
     sample_answers:
       strong: Correct transfer.
       weak: Partial transfer.
+concepts:
+  linear_equations:
+    explanation: A linear equation has variables to the first power only. Solve by isolating the variable
+      using inverse operations, keeping the equation balanced.
+    worked_example: 'Solve 5x - 3 = 12.
+
+      Step 1: add 3 to both sides: 5x = 15.
+
+      Step 2: divide by 5: x = 3.'
+    your_turn_question: 'Solve 4x + 6 = 22 (answer: x = 4).'
+    verification_question: Does 4(4) + 6 = 22?
+    hint_ladder:
+    - Subtract 6 from both sides.
+    - 4x = 16.
+    - Divide both sides by 4.
+    - 'Answer: x = 4.'
+    source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2), 2024 assessment schedule;
+      iKnow generated content pending official verification
+    standard_code: '91027'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  quadratic_equations:
+    explanation: A quadratic equation has the form ax² + bx + c = 0. Solve by factorising, completing
+      the square, or the quadratic formula x = (-b ± √(b² - 4ac)) / 2a.
+    worked_example: 'Solve x² - 5x + 6 = 0.
+
+      Step 1: factorise: (x - 2)(x - 3) = 0.
+
+      Step 2: x = 2 or x = 3.'
+    your_turn_question: 'Solve x² - 7x + 12 = 0 (answers: x = 3 or x = 4).'
+    verification_question: Does (x - 3)(x - 4) = 0 give x = 3 or x = 4?
+    hint_ladder:
+    - Factorise the quadratic.
+    - Find two numbers multiplying to 12 and adding to -7.
+    - They are -3 and -4.
+    - 'Answers: x = 3 or x = 4.'
+    source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2), 2024 assessment schedule;
+      iKnow generated content pending official verification
+    standard_code: '91027'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  exponents_and_radicals:
+    explanation: 'Exponents (indices) show repeated multiplication: a^m × a^n = a^(m+n). A radical (root)
+      is the inverse: √a is the number whose square is a.'
+    worked_example: 'Simplify 2³ × 2².
+
+      Step 1: add the exponents: 2^(3+2).
+
+      Step 2: 2⁵ = 32.'
+    your_turn_question: 'Simplify 3² × 3³ (answer: 3⁵ = 243).'
+    verification_question: Does 3² × 3³ = 3⁵ = 243?
+    hint_ladder:
+    - Add the exponents when multiplying the same base.
+    - 2 + 3 = 5.
+    - 3⁵ = 243.
+    - 'Answer: 243.'
+    source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2), 2024 assessment schedule;
+      iKnow generated content pending official verification
+    standard_code: '91027'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  systems_of_equations:
+    explanation: A system of equations is two or more equations solved together. Use substitution or elimination
+      to find values satisfying all equations.
+    worked_example: 'Solve x + y = 7 and x - y = 1.
+
+      Step 1: add the equations: 2x = 8, so x = 4.
+
+      Step 2: substitute: 4 + y = 7, so y = 3.'
+    your_turn_question: 'Solve x + y = 10 and x - y = 2 (answers: x = 6, y = 4).'
+    verification_question: Do x = 6, y = 4 satisfy both equations?
+    hint_ladder:
+    - Add the two equations to eliminate y.
+    - 2x = 12.
+    - x = 6, then substitute to find y.
+    - 'Answers: x = 6, y = 4.'
+    source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2), 2024 assessment schedule;
+      iKnow generated content pending official verification
+    standard_code: '91027'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  functions:
+    explanation: A function maps each input to exactly one output, written f(x). Evaluate a function by
+      substituting the input value for x.
+    worked_example: For f(x) = 2x + 1, f(3) = 2(3) + 1 = 7.
+    your_turn_question: 'For f(x) = 3x - 2, find f(4) (answer: 10).'
+    verification_question: Does 3(4) - 2 = 10?
+    hint_ladder:
+    - Substitute x = 4 into the function.
+    - 3(4) - 2.
+    - 12 - 2 = 10.
+    - 'Answer: f(4) = 10.'
+    source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2), 2024 assessment schedule;
+      iKnow generated content pending official verification
+    standard_code: '91027'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'

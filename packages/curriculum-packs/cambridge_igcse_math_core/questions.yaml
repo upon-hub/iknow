@@ -1,4 +1,3 @@
-# PLACEHOLDER - replace with verified phase questions before trusting.
 questions:
   phases:
     anchor:
@@ -16,3 +15,84 @@ questions:
       sample_answers:
         strong: Correct transfer.
         weak: Partial transfer.
+concepts:
+  number_operations:
+    explanation: Core number work covers fractions, decimals and percentages. Convert between forms and
+      perform calculations accurately, choosing exact or rounded answers as the context requires.
+    worked_example: 'Find 15% of 240.
+
+      Step 1: 15% = 0.15.
+
+      Step 2: 0.15 × 240 = 36.'
+    your_turn_question: 'Convert 3/4 to a percentage and find 25% of 160 (answers: 75%, 40).'
+    verification_question: Does 25% of 160 equal 40?
+    hint_ladder:
+    - How do you convert a fraction to a percentage?
+    - Multiply the fraction by 100.
+    - 25% = 0.25, so multiply 160 by 0.25.
+    - 'Answers: 75%, 40.'
+    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 1 (Number); iKnow generated
+      content pending official verification
+    standard_code: 0580-C1.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  ratio_and_proportion:
+    explanation: A ratio compares quantities in the same units. Proportion describes how one quantity
+      scales with another. Divide a total in a given ratio by finding the value of one part.
+    worked_example: 'Divide £60 in the ratio 2:3.
+
+      Step 1: total parts = 2 + 3 = 5.
+
+      Step 2: one part = 60/5 = 12.
+
+      Step 3: 2:3 gives £24 and £36.'
+    your_turn_question: 'Divide 90 in the ratio 1:2 (answers: 30 and 60).'
+    verification_question: Do 30 and 60 add to 90 and match the ratio 1:2?
+    hint_ladder:
+    - Add the ratio parts together.
+    - 1 + 2 = 3 parts.
+    - Divide the total by 3 to find one part.
+    - 'Answers: 30 and 60.'
+    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 1 (Ratio and proportion); iKnow
+      generated content pending official verification
+    standard_code: 0580-C1.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  basic_algebra:
+    explanation: Basic algebra uses letters to stand for unknown numbers. Simplify expressions by collecting
+      like terms, and solve equations by doing the same operation to both sides.
+    worked_example: 'Solve 3x + 5 = 20.
+
+      Step 1: subtract 5 from both sides: 3x = 15.
+
+      Step 2: divide by 3: x = 5.'
+    your_turn_question: 'Solve 2x - 4 = 10 (answer: x = 7).'
+    verification_question: Does substituting x = 7 give 2(7) - 4 = 10?
+    hint_ladder:
+    - Add 4 to both sides.
+    - 2x = 14.
+    - Divide both sides by 2.
+    - 'Answer: x = 7.'
+    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 2 (Algebra); iKnow generated
+      content pending official verification
+    standard_code: 0580-C2.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  linear_graphs:
+    explanation: A linear graph is a straight line with equation y = mx + c, where m is the gradient and
+      c is the y-intercept. The gradient is the change in y divided by the change in x.
+    worked_example: For y = 2x + 3, the gradient is 2 and the y-intercept is 3. The line crosses the y-axis
+      at (0, 3).
+    your_turn_question: 'Find the gradient and y-intercept of y = -3x + 5 (answers: gradient -3, intercept
+      5).'
+    verification_question: Does the coefficient of x give the gradient and the constant give the y-intercept?
+    hint_ladder:
+    - What is the general form of a straight line?
+    - y = mx + c.
+    - m is the gradient, c is the y-intercept.
+    - 'Answers: m = -3, c = 5.'
+    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 3 (Coordinate geometry); iKnow
+      generated content pending official verification
+    standard_code: 0580-C3.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'

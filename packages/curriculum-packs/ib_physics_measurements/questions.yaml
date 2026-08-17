@@ -1,25 +1,81 @@
 phases:
   anchor:
-    question: "State the SI base units for force and explain why the newton is a derived unit."
+    question: State the SI base units for force and explain why the newton is a derived unit.
     sample_answers:
-      strong: "Force is in newtons (N). N = kg·m·s⁻², derived from the base units kilogram, metre, and second."
-      weak: "Force is just measured in newtons."
+      strong: Force is in newtons (N). N = kg·m·s⁻², derived from the base units kilogram, metre, and
+        second.
+      weak: Force is just measured in newtons.
   standard_practice:
-    question: >-
-      A length is measured as 4.0 cm ± 0.1 cm and a time as 2.0 s ± 0.2 s.
-      Speed = distance/time. Find the speed and its percentage uncertainty.
+    question: A length is measured as 4.0 cm ± 0.1 cm and a time as 2.0 s ± 0.2 s. Speed = distance/time.
+      Find the speed and its percentage uncertainty.
     sample_answers:
-      strong: >-
-        v = 4.0/2.0 = 2.0 cm/s. Fractional uncertainties: 0.1/4.0 = 0.025 and
-        0.2/2.0 = 0.10. For division, add: 0.125 = 12.5%. v = 2.0 ± 0.3 cm/s.
-      weak: "Speed is 2 cm/s. The uncertainty is small."
+      strong: 'v = 4.0/2.0 = 2.0 cm/s. Fractional uncertainties: 0.1/4.0 = 0.025 and 0.2/2.0 = 0.10. For
+        division, add: 0.125 = 12.5%. v = 2.0 ± 0.3 cm/s.'
+      weak: Speed is 2 cm/s. The uncertainty is small.
   transfer_challenge:
-    question: >-
-      Three forces act on a point: 3 N east, 4 N north, and 12 N west. Find the
-      resultant magnitude and direction, explaining your component arithmetic.
+    question: 'Three forces act on a point: 3 N east, 4 N north, and 12 N west. Find the resultant magnitude
+      and direction, explaining your component arithmetic.'
     sample_answers:
-      strong: >-
-        Take east as +x, north as +y. Fx = 3 - 12 = -9 N, Fy = 4 N. Magnitude =
-        √(81 + 16) = √97 ≈ 9.85 N. Direction: arctan(4/9) = 24° north of west
-        (second quadrant, since x is negative and y is positive).
-      weak: "The forces add to 3 + 4 + 12 = 19 N."
+      strong: 'Take east as +x, north as +y. Fx = 3 - 12 = -9 N, Fy = 4 N. Magnitude = √(81 + 16) = √97
+        ≈ 9.85 N. Direction: arctan(4/9) = 24° north of west (second quadrant, since x is negative and
+        y is positive).'
+      weak: The forces add to 3 + 4 + 12 = 19 N.
+concepts:
+  units:
+    explanation: SI units are the standard units of measurement. The base units include metre (m), kilogram
+      (kg), second (s), ampere (A), kelvin (K), mole (mol) and candela (cd). Derived units combine these.
+    worked_example: Speed is distance ÷ time, so its unit is m/s (metres per second), a derived unit.
+    your_turn_question: 'What is the SI unit of force? (answer: newton, N, equal to kg·m/s²).'
+    verification_question: Is the newton a derived unit equal to kg·m/s²?
+    hint_ladder:
+    - Force = mass × acceleration.
+    - Mass is kg, acceleration is m/s².
+    - Multiply the units together.
+    - 'Answer: N = kg·m/s².'
+    source_ref: IB Diploma Physics (SL), Topic 1.1 (Measurements in physics); iKnow generated content
+      pending official verification
+    standard_code: IB-SL-1.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  uncertainty:
+    explanation: Every measurement has uncertainty. Absolute uncertainty is the range of possible error
+      in a single measurement; percentage uncertainty is the absolute uncertainty divided by the value,
+      × 100%.
+    worked_example: 'A length is measured as 20.0 ± 0.5 cm.
+
+      Step 1: percentage uncertainty = (absolute/value) × 100%.
+
+      Step 2: (0.5/20.0) × 100% = 2.5%.'
+    your_turn_question: 'A value is 50 ± 2. Find the percentage uncertainty (answer: 4%).'
+    verification_question: Does (2/50) × 100% = 4%?
+    hint_ladder:
+    - Percentage uncertainty = (absolute/value) × 100%.
+    - Divide 2 by 50.
+    - Multiply by 100.
+    - 'Answer: 4%.'
+    source_ref: IB Diploma Physics (SL), Topic 1.2 (Uncertainties and errors); iKnow generated content
+      pending official verification
+    standard_code: IB-SL-1.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  vectors:
+    explanation: A vector has both magnitude and direction (e.g. velocity, force); a scalar has magnitude
+      only (e.g. speed, mass). Vectors add by resolving into components or using the parallelogram rule.
+    worked_example: 'A force of 10 N acts at 30° to the horizontal.
+
+      Step 1: horizontal component = 10 cos30° = 8.66 N.
+
+      Step 2: vertical component = 10 sin30° = 5 N.'
+    your_turn_question: 'Resolve a 20 N force at 60° to the horizontal into components (answers: 10 N
+      horizontal, 17.3 N vertical).'
+    verification_question: Does 20 cos60° = 10 N and 20 sin60° = 17.3 N?
+    hint_ladder:
+    - Horizontal component = F cosθ.
+    - Vertical component = F sinθ.
+    - Use θ = 60°.
+    - 'Answers: 10 N and 17.3 N.'
+    source_ref: IB Diploma Physics (SL), Topic 1.3 (Vectors and scalars); iKnow generated content pending
+      official verification
+    standard_code: IB-SL-1.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'

@@ -5,30 +5,27 @@ subject: physics
 level: sl
 cluster: measurements
 title: IB Physics — Measurements and Uncertainties
-description: 'IB Diploma Physics (Standard Level) Topic 1: measurement in physics,
-  SI units, uncertainty and error, vectors and scalars. Graded on the IB 1-7 scale.'
-source: PLACEHOLDER_pending_IBO_verification
+description: 'IB Diploma Physics (Standard Level) Topic 1: measurement in physics, SI units, uncertainty
+  and error, vectors and scalars. Graded on the IB 1-7 scale.'
+source: IB Diploma Physics (SL) Topic 1; iKnow generated content pending official verification
 license: ibo_educational_use
-last_updated: 2026-05-30
+last_updated: '2026-08-17'
 band_descriptors:
-  '1': 'Grade 1: demonstrates minimal understanding. Cannot identify SI units or distinguish
-    scalar from vector quantities. Responses are largely irrelevant.'
-  '2': 'Grade 2: demonstrates limited understanding. Identifies some quantities but
-    makes significant errors in units or uncertainty. Rarely uses correct terminology.'
-  '3': 'Grade 3: demonstrates adequate understanding. States SI base units for common
-    quantities and calculates absolute uncertainty for a single measurement, but struggles
-    with fractional/percentage uncertainty or vector addition.'
-  '4': 'Grade 4: demonstrates good understanding. Combines uncertainties correctly
-    for addition/subtraction (absolute) and multiplication/division (fractional),
-    and resolves vectors into components in two dimensions.'
-  '5': 'Grade 5: demonstrates thorough understanding. Propagates uncertainty through
-    multi-step calculations, uses significant figures consistently, and applies vector
-    resolution to non-trivial geometry.'
-  '6': 'Grade 6: demonstrates excellent understanding. Justifies choice of uncertainty
-    combination rules, evaluates precision vs accuracy, and handles vector problems
-    with clear reasoning and correct interpretation of results.'
-  '7': 'Grade 7: demonstrates mastery. Synthesises measurement and uncertainty concepts
-    in unfamiliar contexts, critiques experimental design for sources of uncertainty,
-    and produces rigorous, complete solutions with correct significant figures, units,
-    and physical interpretation throughout.'
-status: draft
+  '1': 'Grade 1: demonstrates minimal understanding. Cannot identify SI units or distinguish scalar from
+    vector quantities. Responses are largely irrelevant.'
+  '2': 'Grade 2: demonstrates limited understanding. Identifies some quantities but makes significant
+    errors in units or uncertainty. Rarely uses correct terminology.'
+  '3': 'Grade 3: demonstrates adequate understanding. States SI base units for common quantities and calculates
+    absolute uncertainty for a single measurement, but struggles with fractional/percentage uncertainty
+    or vector addition.'
+  '4': 'Grade 4: demonstrates good understanding. Combines uncertainties correctly for addition/subtraction
+    (absolute) and multiplication/division (fractional), and resolves vectors into components in two dimensions.'
+  '5': 'Grade 5: demonstrates thorough understanding. Propagates uncertainty through multi-step calculations,
+    uses significant figures consistently, and applies vector resolution to non-trivial geometry.'
+  '6': 'Grade 6: demonstrates excellent understanding. Justifies choice of uncertainty combination rules,
+    evaluates precision vs accuracy, and handles vector problems with clear reasoning and correct interpretation
+    of results.'
+  '7': 'Grade 7: demonstrates mastery. Synthesises measurement and uncertainty concepts in unfamiliar
+    contexts, critiques experimental design for sources of uncertainty, and produces rigorous, complete
+    solutions with correct significant figures, units, and physical interpretation throughout.'
+status: ready

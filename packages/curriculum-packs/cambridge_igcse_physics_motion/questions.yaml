@@ -1,31 +1,85 @@
 anchor:
-  question: >-
-    A train travels 180 km in 3 hours. Calculate the average speed, then explain what
-    the answer means for the journey.
+  question: A train travels 180 km in 3 hours. Calculate the average speed, then explain what the answer
+    means for the journey.
   sample_answers:
-    strong: >-
-      average speed = distance / time = 180 / 3 = 60 km/h. It means the train covers
-      60 kilometres each hour on average over the whole trip.
-    weak: "It is 60 because 180 divided by 3 is 60."
+    strong: average speed = distance / time = 180 / 3 = 60 km/h. It means the train covers 60 kilometres
+      each hour on average over the whole trip.
+    weak: It is 60 because 180 divided by 3 is 60.
 standard_practice:
-  question: >-
-    A 4 kg trolley has a resultant force of 14 N acting on it. Explain how to find the
-    acceleration, and describe what would happen if the mass doubled while the force stayed the same.
+  question: A 4 kg trolley has a resultant force of 14 N acting on it. Explain how to find the acceleration,
+    and describe what would happen if the mass doubled while the force stayed the same.
   sample_answers:
-    strong: >-
-      Use F = ma, so a = F / m = 14 / 4 = 3.5 m/s². If the mass doubled and the force
-      stayed the same, the acceleration would halve because acceleration is inversely
-      proportional to mass for a fixed force.
-    weak: "You divide force by mass, and bigger mass means smaller acceleration."
+    strong: Use F = ma, so a = F / m = 14 / 4 = 3.5 m/s². If the mass doubled and the force stayed the
+      same, the acceleration would halve because acceleration is inversely proportional to mass for a
+      fixed force.
+    weak: You divide force by mass, and bigger mass means smaller acceleration.
 transfer_challenge:
-  question: >-
-    A speed-time graph rises evenly from 0 m/s to 20 m/s in 8 s, stays flat for 6 s,
-    then drops back to 0 m/s in 4 s. Explain the meaning of the gradients and flat
-    section, and describe how you would find the distance travelled from the graph.
+  question: A speed-time graph rises evenly from 0 m/s to 20 m/s in 8 s, stays flat for 6 s, then drops
+    back to 0 m/s in 4 s. Explain the meaning of the gradients and flat section, and describe how you
+    would find the distance travelled from the graph.
   sample_answers:
-    strong: >-
-      The gradient gives acceleration, so the rising section shows positive acceleration
-      and the falling section shows deceleration. The flat section means constant speed.
-      The distance is the area under the graph, so I would split it into shapes and add
-      them together.
-    weak: "The steep bits mean acceleration and the flat bit means it keeps going."
+    strong: The gradient gives acceleration, so the rising section shows positive acceleration and the
+      falling section shows deceleration. The flat section means constant speed. The distance is the area
+      under the graph, so I would split it into shapes and add them together.
+    weak: The steep bits mean acceleration and the flat bit means it keeps going.
+concepts:
+  motion:
+    explanation: Motion is described by speed, velocity and acceleration. Average speed is total distance
+      ÷ total time. Acceleration is the rate of change of velocity.
+    worked_example: 'A car travels 90 m in 10 s.
+
+      Step 1: average speed = total distance ÷ total time.
+
+      Step 2: v = 90/10 = 9 m/s.'
+    your_turn_question: 'A cyclist travels 150 m in 30 s. Find the average speed (answer: 5 m/s).'
+    verification_question: Does v = d/t give 5 m/s?
+    hint_ladder:
+    - What is average speed?
+    - Total distance ÷ total time.
+    - Divide 150 by 30.
+    - 'Answer: 5 m/s.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion); iKnow generated content
+      pending official verification
+    standard_code: 0625-1.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  forces:
+    explanation: Forces change motion. Newton's second law F = ma relates net force to mass and acceleration.
+      A larger force gives a larger acceleration for the same mass.
+    worked_example: 'A 2 kg object accelerates at 3 m/s².
+
+      Step 1: F = ma.
+
+      Step 2: F = 2 × 3 = 6 N.'
+    your_turn_question: 'A 4 kg object accelerates at 2 m/s². Find the force (answer: 8 N).'
+    verification_question: Does F = ma give 8 N?
+    hint_ladder:
+    - What is Newton's second law?
+    - F = ma.
+    - Multiply 4 by 2.
+    - 'Answer: 8 N.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.2 (Forces); iKnow generated content
+      pending official verification
+    standard_code: 0625-1.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  graphs:
+    explanation: Motion graphs show how distance or speed changes with time. On a distance-time graph,
+      the gradient is speed. On a speed-time graph, the gradient is acceleration and the area is distance.
+    worked_example: 'A distance-time graph rises 40 m over 8 s.
+
+      Step 1: speed = gradient.
+
+      Step 2: speed = 40/8 = 5 m/s.'
+    your_turn_question: 'A distance-time graph rises 60 m over 12 s. Find the speed (answer: 5 m/s).'
+    verification_question: Does gradient = rise/run give 5 m/s?
+    hint_ladder:
+    - What does the gradient of a distance-time graph give?
+    - Speed.
+    - Divide the rise by the run.
+    - 'Answer: 5 m/s.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion graphs); iKnow generated
+      content pending official verification
+    standard_code: 0625-1.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'

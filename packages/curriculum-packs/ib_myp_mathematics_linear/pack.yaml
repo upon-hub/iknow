@@ -4,10 +4,9 @@ cluster: linear_relationships
 subject: math
 level: myp
 title: IB MYP Mathematics — Linear Relationships
-description: Junior-level IB mathematics for equations, graph reading, and proportional
-  reasoning.
-source: placeholder
-last_updated: 2026-07-16
+description: Junior-level IB mathematics for equations, graph reading, and proportional reasoning.
+source: IB MYP Mathematics guide; iKnow generated content pending official verification
+last_updated: '2026-08-17'
 band_descriptors:
   1: Band 1 - Emerging with support.
   2: Band 2 - Basic recall and partial steps.
@@ -16,4 +15,4 @@ band_descriptors:
   5: Band 5 - Strong application with explanation.
   6: Band 6 - Consistent accuracy across contexts.
   7: Band 7 - Confident, precise, and flexible reasoning.
-status: draft
+status: ready

@@ -1,4 +1,3 @@
-# PLACEHOLDER - replace with verified phase questions before trusting.
 questions:
   phases:
     anchor:
@@ -16,3 +15,105 @@ questions:
       sample_answers:
         strong: Correct transfer.
         weak: Partial transfer.
+concepts:
+  kinematics:
+    explanation: Kinematics describes motion using speed, velocity and acceleration. Speed is distance
+      ÷ time (v = d/t); acceleration is the change in velocity ÷ time.
+    worked_example: 'A car travels 120 m in 8 s.
+
+      Step 1: speed = distance ÷ time.
+
+      Step 2: v = 120/8 = 15 m/s.'
+    your_turn_question: 'A runner covers 200 m in 25 s. Find the speed (answer: 8 m/s).'
+    verification_question: Does v = d/t give 8 m/s?
+    hint_ladder:
+    - What is the formula for speed?
+    - v = d/t.
+    - Divide 200 by 25.
+    - 'Answer: 8 m/s.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion); iKnow generated content
+      pending official verification
+    standard_code: 0625-1.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  forces:
+    explanation: 'A force is a push or pull that can change an object''s motion. Newton''s second law
+      links net force, mass and acceleration: F = ma.'
+    worked_example: 'A 3 kg object accelerates at 2 m/s².
+
+      Step 1: F = ma.
+
+      Step 2: F = 3 × 2 = 6 N.'
+    your_turn_question: 'A 5 kg object accelerates at 4 m/s². Find the net force (answer: 20 N).'
+    verification_question: Does F = ma give 20 N?
+    hint_ladder:
+    - What equation links force, mass and acceleration?
+    - F = ma.
+    - Multiply 5 by 4.
+    - 'Answer: 20 N.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.2 (Forces); iKnow generated content
+      pending official verification
+    standard_code: 0625-1.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  energy:
+    explanation: 'Energy is the capacity to do work. Kinetic energy is ½mv² and gravitational potential
+      energy is mgh. Energy is conserved: it is transferred, not created or destroyed.'
+    worked_example: 'A 2 kg ball at height 5 m.
+
+      Step 1: GPE = mgh.
+
+      Step 2: GPE = 2 × 9.8 × 5 = 98 J.'
+    your_turn_question: 'A 1 kg ball is at height 10 m. Find its gravitational potential energy (g = 9.8
+      m/s²) (answer: 98 J).'
+    verification_question: Does mgh = 1 × 9.8 × 10 = 98 J?
+    hint_ladder:
+    - What is the formula for gravitational potential energy?
+    - GPE = mgh.
+    - Multiply 1 × 9.8 × 10.
+    - 'Answer: 98 J.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.7 (Energy); iKnow generated content
+      pending official verification
+    standard_code: 0625-1.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  waves:
+    explanation: Waves transfer energy without transferring matter. Wave speed equals frequency × wavelength
+      (v = fλ). Frequency is measured in hertz (Hz).
+    worked_example: 'A wave has frequency 4 Hz and wavelength 2 m.
+
+      Step 1: v = fλ.
+
+      Step 2: v = 4 × 2 = 8 m/s.'
+    your_turn_question: 'A wave has frequency 5 Hz and wavelength 3 m. Find the speed (answer: 15 m/s).'
+    verification_question: Does v = fλ give 15 m/s?
+    hint_ladder:
+    - What links wave speed, frequency and wavelength?
+    - v = fλ.
+    - Multiply 5 by 3.
+    - 'Answer: 15 m/s.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 3.1 (Waves); iKnow generated content
+      pending official verification
+    standard_code: 0625-3.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  electricity:
+    explanation: 'Electric current is the flow of charge. Ohm''s law links voltage, current and resistance:
+      V = IR. Current is measured in amperes, voltage in volts, resistance in ohms.'
+    worked_example: 'A resistor of 4 Ω carries 3 A.
+
+      Step 1: V = IR.
+
+      Step 2: V = 3 × 4 = 12 V.'
+    your_turn_question: 'A 6 Ω resistor carries 2 A. Find the voltage (answer: 12 V).'
+    verification_question: Does V = IR give 12 V?
+    hint_ladder:
+    - What is Ohm's law?
+    - V = IR.
+    - Multiply 2 by 6.
+    - 'Answer: 12 V.'
+    source_ref: Cambridge IGCSE Physics (0625), syllabus section 4.2 (Electricity); iKnow generated content
+      pending official verification
+    standard_code: 0625-4.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'

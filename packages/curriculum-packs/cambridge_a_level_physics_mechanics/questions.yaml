@@ -1,33 +1,116 @@
-# Phase questions + sample answers for the Cambridge A-Level Mechanics pack.
 phases:
   anchor:
-    question: "A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Calculate its acceleration and the distance travelled."
+    question: A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Calculate its acceleration and
+      the distance travelled.
     sample_answers:
-      strong: >-
-        a = (v - u)/t = (25 - 5)/4.0 = 5.0 m/s². Distance: s = ut + ½at² =
-        5(4) + ½(5)(16) = 20 + 40 = 60 m.
-      weak: "The car goes faster so the acceleration is about 5."
+      strong: 'a = (v - u)/t = (25 - 5)/4.0 = 5.0 m/s². Distance: s = ut + ½at² = 5(4) + ½(5)(16) = 20
+        + 40 = 60 m.'
+      weak: The car goes faster so the acceleration is about 5.
   standard_practice:
-    question: >-
-      A 2 kg block rests on a frictionless 30° incline. Explain how you would find
-      its acceleration down the slope and state the result (g = 9.81 m/s²).
+    question: A 2 kg block rests on a frictionless 30° incline. Explain how you would find its acceleration
+      down the slope and state the result (g = 9.81 m/s²).
     sample_answers:
-      strong: >-
-        Resolve weight into components: the component along the slope is mg sinθ.
-        By Newton's second law along the slope, a = g sinθ = 9.81 × sin30° =
-        9.81 × 0.5 = 4.91 m/s². The perpendicular component mg cosθ is balanced
-        by the normal reaction so does not affect motion along the slope.
-      weak: "It slides down because of gravity, so a = g = 9.81 m/s²."
+      strong: 'Resolve weight into components: the component along the slope is mg sinθ. By Newton''s
+        second law along the slope, a = g sinθ = 9.81 × sin30° = 9.81 × 0.5 = 4.91 m/s². The perpendicular
+        component mg cosθ is balanced by the normal reaction so does not affect motion along the slope.'
+      weak: It slides down because of gravity, so a = g = 9.81 m/s².
   transfer_challenge:
-    question: >-
-      A 3 kg cart moving at 4 m/s collides with a stationary 1 kg cart; they stick
-      together. Use conservation of momentum to find the final velocity, and
-      explain how this relates to Newton's third law.
+    question: A 3 kg cart moving at 4 m/s collides with a stationary 1 kg cart; they stick together. Use
+      conservation of momentum to find the final velocity, and explain how this relates to Newton's third
+      law.
     sample_answers:
-      strong: >-
-        Momentum before = 3×4 + 1×0 = 12 kg·m/s. After, combined mass is 4 kg, so
-        v = 12/4 = 3 m/s. The 1 kg cart gained 3 kg·m/s of momentum; the 3 kg cart
-        lost 3 kg·m/s (from 12 to 9). The impulses are equal and opposite, which is
-        Newton's third law: the force the moving cart exerts on the stationary one
-        equals the force the stationary one exerts back, for the same contact time.
-      weak: "They move together at 4 m/s because the big cart pushes the small one."
+      strong: 'Momentum before = 3×4 + 1×0 = 12 kg·m/s. After, combined mass is 4 kg, so v = 12/4 = 3
+        m/s. The 1 kg cart gained 3 kg·m/s of momentum; the 3 kg cart lost 3 kg·m/s (from 12 to 9). The
+        impulses are equal and opposite, which is Newton''s third law: the force the moving cart exerts
+        on the stationary one equals the force the stationary one exerts back, for the same contact time.'
+      weak: They move together at 4 m/s because the big cart pushes the small one.
+concepts:
+  newtons_laws:
+    explanation: Newton's second law states that the net force on an object equals its mass times its
+      acceleration (F = ma). When forces act at angles, resolve them into components along a chosen axis
+      and sum the components to find the net force.
+    worked_example: 'A 2 kg block is pulled by a 10 N horizontal force on a frictionless surface. Find
+      its acceleration.
+
+      Step 1: net force F = 10 N.
+
+      Step 2: a = F/m = 10/2 = 5.0 m/s².
+
+      Step 3: state the direction — in the direction of the applied force.'
+    your_turn_question: 'A 5 kg block experiences a net force of 20 N. Calculate its acceleration (answer:
+      4.0 m/s²).'
+    verification_question: Does a = F/m give the correct units of m/s² when F is in newtons and m in kilograms?
+    hint_ladder:
+    - What equation links force, mass and acceleration?
+    - F = ma, so a = F/m.
+    - Divide the force by the mass and keep units N/kg = m/s².
+    - 'Answer: a = 4.0 m/s².'
+    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 3 (Dynamics); iKnow
+      generated content pending official verification
+    standard_code: 9702-A3.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  kinematics:
+    explanation: 'Kinematics describes motion using displacement, velocity, acceleration and time. The
+      SUVAT equations link these quantities for constant acceleration: v = u + at and s = ut + ½at².'
+    worked_example: 'A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Find its acceleration
+      and the distance travelled.
+
+      Step 1: a = (v - u)/t = (25 - 5)/4.0 = 5.0 m/s².
+
+      Step 2: s = ut + ½at² = 5(4) + ½(5)(16) = 20 + 40 = 60 m.'
+    your_turn_question: 'A cyclist accelerates from rest at 2.0 m/s² for 5.0 s. Find the final velocity
+      and the distance travelled (answers: 10 m/s, 25 m).'
+    verification_question: 'Check: does v = u + at give 10 m/s when u = 0, a = 2.0, t = 5.0?'
+    hint_ladder:
+    - Which SUVAT equation links u, a, t and v?
+    - v = u + at.
+    - For distance use s = ut + ½at².
+    - 'Answers: v = 10 m/s, s = 25 m.'
+    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 2 (Kinematics);
+      iKnow generated content pending official verification
+    standard_code: 9702-A2.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  momentum:
+    explanation: 'Momentum is mass × velocity (p = mv). In a closed system with no external forces, total
+      momentum is conserved: momentum before a collision equals momentum after.'
+    worked_example: 'A 3 kg cart moving at 4 m/s collides with a stationary 1 kg cart; they stick together.
+
+      Step 1: momentum before = 3×4 + 1×0 = 12 kg·m/s.
+
+      Step 2: combined mass = 4 kg, so v = 12/4 = 3 m/s.'
+    your_turn_question: 'A 2 kg ball moving at 6 m/s collides with a stationary 4 kg ball and they stick
+      together. Find the final velocity (answer: 2 m/s).'
+    verification_question: Does total momentum before (12 kg·m/s) equal total momentum after the collision?
+    hint_ladder:
+    - What quantity is conserved in a collision?
+    - Momentum before = m1v1 + m2v2.
+    - Divide the total momentum by the combined mass.
+    - 'Answer: v = 2 m/s.'
+    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 3 (Dynamics — momentum);
+      iKnow generated content pending official verification
+    standard_code: 9702-A3.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  work_energy:
+    explanation: Work is force × distance moved in the direction of the force (W = Fd). The work-energy
+      theorem states that the net work done on an object equals its change in kinetic energy (KE = ½mv²).
+    worked_example: 'A 10 N force pushes a block 3 m.
+
+      Step 1: work = 10 × 3 = 30 J.
+
+      Step 2: if the block started from rest, its final KE is 30 J, so ½mv² = 30 J.'
+    your_turn_question: 'A 4 kg object gains 32 J of kinetic energy from rest. Find its speed (answer:
+      4 m/s).'
+    verification_question: Does ½mv² = 32 J give v = 4 m/s when m = 4 kg?
+    hint_ladder:
+    - What is the formula for kinetic energy?
+    - KE = ½mv².
+    - Set ½(4)v² = 32 and solve for v.
+    - 'Answer: v = 4 m/s.'
+    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 5 (Work, energy
+      and power); iKnow generated content pending official verification
+    standard_code: 9702-A5.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'

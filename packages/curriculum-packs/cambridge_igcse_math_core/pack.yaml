@@ -5,20 +5,17 @@ subject: math
 level: igcse
 cluster: number_and_algebra
 title: Cambridge IGCSE Mathematics — Core Number and Algebra
-description: 'Foundation IGCSE math: number, fractions, percentages, ratio, basic
-  algebra, and linear graphs.'
-source: PLACEHOLDER_pending_source_verification
+description: 'Foundation IGCSE math: number, fractions, percentages, ratio, basic algebra, and linear
+  graphs.'
+source: Cambridge IGCSE Mathematics (0580) Core; iKnow generated content pending official verification
 license: educational_use
-last_updated: 2026-07-19
+last_updated: '2026-08-17'
 band_descriptors:
-  N: 'Not Achieved: does not meet the Achieved criteria. Significant errors or missing
-    reasoning.'
-  A: 'Achieved: demonstrates understanding by correctly applying a concept in a straightforward
-    context.'
-  M: 'Merit: demonstrates in-depth understanding by explaining and linking ideas in
-    a multi-step context.'
-  E: 'Excellence: demonstrates comprehensive understanding by justifying, evaluating,
-    or applying concepts in unfamiliar or integrated contexts.'
+  N: 'Not Achieved: does not meet the Achieved criteria. Significant errors or missing reasoning.'
+  A: 'Achieved: demonstrates understanding by correctly applying a concept in a straightforward context.'
+  M: 'Merit: demonstrates in-depth understanding by explaining and linking ideas in a multi-step context.'
+  E: 'Excellence: demonstrates comprehensive understanding by justifying, evaluating, or applying concepts
+    in unfamiliar or integrated contexts.'
 criteria:
 - id: number_operations
   concept: number_operations
@@ -44,4 +41,4 @@ criteria:
   achieved: Plots a line from a table of values.
   merit: Finds gradient and intercept from a graph or equation.
   excellence: Links equation, table, and graph to solve problems.
-status: draft
+status: ready

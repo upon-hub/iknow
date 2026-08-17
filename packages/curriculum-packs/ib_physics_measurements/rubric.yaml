@@ -1,28 +1,40 @@
 criteria:
-  - id: si_units
-    concept: units
-    description: Identify and use SI base and derived units for physical quantities.
-    achieved: States the correct SI unit for a common quantity (e.g. force in newtons).
-    merit: "Distinguishes base from derived units and converts between equivalent unit forms (e.g. N = kg·m·s⁻²)."
-    excellence: Verifies dimensional homogeneity of an equation by checking units on both sides.
-
-  - id: uncertainty_calc
-    concept: uncertainty
-    description: Calculate and combine absolute, fractional, and percentage uncertainties.
-    achieved: States the absolute uncertainty of a repeated measurement as half the range.
-    merit: "Combines uncertainties correctly — absolute for addition/subtraction, fractional for multiplication/division."
-    excellence: Propagates uncertainty through a multi-step calculation and expresses the result with appropriate significant figures.
-
-  - id: precision_accuracy
-    concept: uncertainty
-    description: Distinguish precision and accuracy and relate them to systematic and random errors.
-    achieved: States that precision relates to spread and accuracy to closeness to the true value.
-    merit: Identifies whether a described error is systematic or random and links it to precision or accuracy.
-    excellence: Evaluates an experimental method for sources of systematic and random error and suggests improvements.
-
-  - id: vector_resolution
-    concept: vectors
-    description: Resolve vectors into perpendicular components and add vectors in two dimensions.
-    achieved: Resolves a single vector into horizontal and vertical components using trigonometry.
-    merit: Adds two non-parallel vectors by resolving into components and recombining to find the resultant.
-    excellence: Solves a multi-vector equilibrium or relative-velocity problem with correct component arithmetic and interpretation.
+- id: si_units
+  concept: units
+  description: Identify and use SI base and derived units for physical quantities.
+  achieved: States the correct SI unit for a common quantity (e.g. force in newtons).
+  merit: Distinguishes base from derived units and converts between equivalent unit forms (e.g. N = kg·m·s⁻²).
+  excellence: Verifies dimensional homogeneity of an equation by checking units on both sides.
+  standard_code: IB-SL-1.1
+  source_ref: IB Diploma Physics (SL), Topic 1.1 (Measurements in physics); iKnow generated content pending
+    official verification
+- id: uncertainty_calc
+  concept: uncertainty
+  description: Calculate and combine absolute, fractional, and percentage uncertainties.
+  achieved: States the absolute uncertainty of a repeated measurement as half the range.
+  merit: Combines uncertainties correctly — absolute for addition/subtraction, fractional for multiplication/division.
+  excellence: Propagates uncertainty through a multi-step calculation and expresses the result with appropriate
+    significant figures.
+  standard_code: IB-SL-1.2
+  source_ref: IB Diploma Physics (SL), Topic 1.2 (Uncertainties and errors); iKnow generated content pending
+    official verification
+- id: precision_accuracy
+  concept: uncertainty
+  description: Distinguish precision and accuracy and relate them to systematic and random errors.
+  achieved: States that precision relates to spread and accuracy to closeness to the true value.
+  merit: Identifies whether a described error is systematic or random and links it to precision or accuracy.
+  excellence: Evaluates an experimental method for sources of systematic and random error and suggests
+    improvements.
+  standard_code: IB-SL-1.2
+  source_ref: IB Diploma Physics (SL), Topic 1.2 (Uncertainties and errors); iKnow generated content pending
+    official verification
+- id: vector_resolution
+  concept: vectors
+  description: Resolve vectors into perpendicular components and add vectors in two dimensions.
+  achieved: Resolves a single vector into horizontal and vertical components using trigonometry.
+  merit: Adds two non-parallel vectors by resolving into components and recombining to find the resultant.
+  excellence: Solves a multi-vector equilibrium or relative-velocity problem with correct component arithmetic
+    and interpretation.
+  standard_code: IB-SL-1.3
+  source_ref: IB Diploma Physics (SL), Topic 1.3 (Vectors and scalars); iKnow generated content pending
+    official verification

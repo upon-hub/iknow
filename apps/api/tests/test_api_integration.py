@@ -314,31 +314,32 @@ def test_diagnostic_assesses_every_concept_not_just_first_three(
     assert set(result["untouched_concepts"]) == set(fetch["concepts"])
 
 
-def test_diagnostic_rejects_placeholder_pack(client: TestClient) -> None:
+def test_diagnostic_rejects_placeholder_pack(client: TestClient, draft_pack_id: str) -> None:
     _register_student(client)
-    resp = client.get("/api/diagnostic/ib_myp_mathematics_linear")
+    resp = client.get(f"/api/diagnostic/{draft_pack_id}")
     assert resp.status_code == 400
-    resp = client.post("/api/diagnostic/ib_myp_mathematics_linear", json={"answers": {}})
+    resp = client.post(f"/api/diagnostic/{draft_pack_id}", json={"answers": {}})
     assert resp.status_code == 400
 
 
-def test_session_rejects_placeholder_pack(client: TestClient) -> None:
+def test_session_rejects_placeholder_pack(client: TestClient, draft_pack_id: str) -> None:
     _register_student(client)
-    resp = client.post("/api/session", json={"pack_id": "ib_myp_mathematics_linear"})
+    resp = client.post("/api/session", json={"pack_id": draft_pack_id})
     assert resp.status_code == 400
     assert "isn't ready" in resp.json()["detail"]
 
 
 def test_placeholder_gate_blocks_authored_pack_until_formal_ready_status(
     client: TestClient,
+    draft_pack_id: str,
 ) -> None:
-    """ib_myp_mathematics_linear is fully authored but still marked draft.
+    """A fully authored pack still marked draft is blocked from student sessions.
 
     Under the Phase 2a gate the formal status field is what blocks student
     sessions, not the old free-text source tag. A draft pack returns 400.
     """
     _register_student(client)
-    resp = client.post("/api/session", json={"pack_id": "ib_myp_mathematics_linear"})
+    resp = client.post("/api/session", json={"pack_id": draft_pack_id})
     assert resp.status_code == 400
     assert "isn't ready" in resp.json()["detail"]
 
@@ -445,11 +446,11 @@ def test_chat_start_falls_back_when_concept_invalid(client: TestClient, ready_pa
     assert start["concept_id"] == "wave_speed"
 
 
-def test_chat_start_rejects_placeholder_pack(client: TestClient) -> None:
+def test_chat_start_rejects_placeholder_pack(client: TestClient, draft_pack_id: str) -> None:
     _register_student(client)
     resp = client.post(
         "/api/chat/start",
-        json={"pack_id": "ib_myp_mathematics_linear"},
+        json={"pack_id": draft_pack_id},
     )
     assert resp.status_code == 400
     assert "isn't ready" in resp.json()["detail"]
@@ -476,9 +477,11 @@ def test_chat_turn_ignores_invalid_concept_id(client: TestClient, ready_pack_id:
     assert resp.json()["concept_id"] == start["concept_id"]
 
 
-def test_pack_ready_endpoint_rejects_placeholder_pack(client: TestClient) -> None:
+def test_pack_ready_endpoint_rejects_placeholder_pack(
+    client: TestClient, draft_pack_id: str
+) -> None:
     _register_student(client)
-    resp = client.get("/api/packs/ib_myp_mathematics_linear/ready")
+    resp = client.get(f"/api/packs/{draft_pack_id}/ready")
     assert resp.status_code == 200
     body = resp.json()
     assert body["ready"] is False
@@ -498,6 +501,27 @@ def ready_pack_id(
     pack = main._registry.require(pack_id)
     original_status = pack.status
     pack.status = "ready"
+    try:
+        yield pack_id
+    finally:
+        pack.status = original_status
+
+
+@pytest.fixture
+def draft_pack_id(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> Iterator[str]:
+    """Return a pack id whose status is temporarily forced to draft for tests
+    that exercise the placeholder/not-ready gate. The fixture restores status
+    afterwards. Uses ib_myp_mathematics_linear, which is live-ready in the
+    authored content set, so the gate is exercised purely via the status field.
+    """
+    import edututor_api.main as main
+    pack_id = "ib_myp_mathematics_linear"
+    pack = main._registry.require(pack_id)
+    original_status = pack.status
+    pack.status = "draft"
     try:
         yield pack_id
     finally:

@@ -1,27 +1,74 @@
 anchor:
-  question: >-
-    Solve 4x + 7 = 31, then check the answer by substituting it back into the equation.
+  question: Solve 4x + 7 = 31, then check the answer by substituting it back into the equation.
   sample_answers:
-    strong: >-
-      4x = 24 so x = 6. Check: 4(6) + 7 = 24 + 7 = 31, so the solution is correct.
-    weak: "x = 6 because 31 minus 7 is 24 and 24 divided by 4 is 6."
+    strong: '4x = 24 so x = 6. Check: 4(6) + 7 = 24 + 7 = 31, so the solution is correct.'
+    weak: x = 6 because 31 minus 7 is 24 and 24 divided by 4 is 6.
 standard_practice:
-  question: >-
-    A taxi fare is modelled by C = 2.50t + 4, where t is the number of kilometres.
-    Explain the gradient and intercept, then calculate the cost for 8 km.
+  question: A taxi fare is modelled by C = 2.50t + 4, where t is the number of kilometres. Explain the
+    gradient and intercept, then calculate the cost for 8 km.
   sample_answers:
-    strong: >-
-      The gradient 2.50 means the cost increases by $2.50 per kilometre. The intercept 4
-      means there is a fixed start fee of $4. For 8 km, C = 2.50(8) + 4 = 24.
-    weak: "It starts at 4 and goes up by 2.5 each kilometre, so 8 km costs 24."
+    strong: The gradient 2.50 means the cost increases by $2.50 per kilometre. The intercept 4 means there
+      is a fixed start fee of $4. For 8 km, C = 2.50(8) + 4 = 24.
+    weak: It starts at 4 and goes up by 2.5 each kilometre, so 8 km costs 24.
 transfer_challenge:
-  question: >-
-    Two internet plans are given by A = 18 + 0.6n and B = 10 + 1.2n, where n is the
-    number of gigabytes used. Explain which plan is cheaper for light users and find
-    the point where the plans cost the same.
+  question: Two internet plans are given by A = 18 + 0.6n and B = 10 + 1.2n, where n is the number of
+    gigabytes used. Explain which plan is cheaper for light users and find the point where the plans cost
+    the same.
   sample_answers:
-    strong: >-
-      Plan B is cheaper for light use because it has the lower fixed fee. Set the
-      expressions equal: 18 + 0.6n = 10 + 1.2n. Then 8 = 0.6n, so n = 13.33... GB.
-      After that point Plan A becomes cheaper because its rate per GB is lower.
-    weak: "One plan is cheaper at first and they match somewhere around 13 GB."
+    strong: 'Plan B is cheaper for light use because it has the lower fixed fee. Set the expressions equal:
+      18 + 0.6n = 10 + 1.2n. Then 8 = 0.6n, so n = 13.33... GB. After that point Plan A becomes cheaper
+      because its rate per GB is lower.'
+    weak: One plan is cheaper at first and they match somewhere around 13 GB.
+concepts:
+  equations:
+    explanation: An equation states that two expressions are equal. Solve it by performing the same operation
+      on both sides to isolate the unknown.
+    worked_example: 'Solve 4x - 7 = 13.
+
+      Step 1: add 7 to both sides: 4x = 20.
+
+      Step 2: divide by 4: x = 5.'
+    your_turn_question: 'Solve 3x + 2 = 17 (answer: x = 5).'
+    verification_question: Does 3(5) + 2 = 17?
+    hint_ladder:
+    - Subtract 2 from both sides.
+    - 3x = 15.
+    - Divide both sides by 3.
+    - 'Answer: x = 5.'
+    source_ref: IB MYP Mathematics guide, framework reference MYP-A (Algebra); iKnow generated content
+      pending official verification
+    standard_code: MYP-A.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  graphs:
+    explanation: A graph shows the relationship between two variables. For a straight line y = mx + c,
+      m is the gradient (steepness) and c is the y-intercept (where it crosses the y-axis).
+    worked_example: For y = 3x - 2, the gradient is 3 and the y-intercept is -2.
+    your_turn_question: 'Find the gradient and y-intercept of y = 4x + 1 (answers: 4 and 1).'
+    verification_question: Does the coefficient of x give the gradient?
+    hint_ladder:
+    - What is the form of a straight line?
+    - y = mx + c.
+    - Identify m and c.
+    - 'Answers: m = 4, c = 1.'
+    source_ref: IB MYP Mathematics guide, framework reference MYP-A (Linear relationships); iKnow generated
+      content pending official verification
+    standard_code: MYP-A.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
+  proportionality:
+    explanation: Two quantities are directly proportional if one is a constant multiple of the other (y
+      = kx). Their graph is a straight line through the origin, and doubling one doubles the other.
+    worked_example: If y is proportional to x and y = 12 when x = 3, then k = 12/3 = 4, so y = 4x.
+    your_turn_question: 'If y is proportional to x and y = 20 when x = 5, find y when x = 8 (answer: 32).'
+    verification_question: Does y = 4x give 32 when x = 8?
+    hint_ladder:
+    - Find the constant k = y/x.
+    - k = 20/5 = 4.
+    - Use y = 4x with x = 8.
+    - 'Answer: y = 32.'
+    source_ref: IB MYP Mathematics guide, framework reference MYP-A (Proportional reasoning); iKnow generated
+      content pending official verification
+    standard_code: MYP-A.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-08-17T00:00:00+00:00'
