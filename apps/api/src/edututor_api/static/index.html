@@ -340,24 +340,8 @@
     background-size:100% 6px; background-position:0 100%; background-repeat:no-repeat;
     padding-bottom:2px;
   }
-  .feature-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:30px; }
-  .feature-card {
-    border:1px solid var(--line); background:var(--surface); border-radius:16px; padding:16px;
-    display:flex; flex-direction:column; gap:8px; min-height:108px;
-  }
-  .feature-card .fc-icon { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:17px; background:var(--accent-light); color:var(--accent); }
-  .feature-card strong { font-size:14px; font-weight:720; }
-  .feature-card span { font-size:13px; color:var(--muted); line-height:1.5; }
-
-  .how-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; }
-  .how-step { display:flex; flex-direction:column; gap:6px; padding:16px 16px 16px 16px; border:1px solid var(--line); border-radius:16px; background:var(--surface-soft); }
-  .how-num { width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font-weight:800; font-size:13px; margin-bottom:4px; }
-  .how-step strong { font-size:14.5px; font-weight:720; }
-  .how-step span { font-size:13px; color:var(--muted); line-height:1.5; }
 
   .landing-footer { margin-top:18px; text-align:center; color:var(--muted); font-size:12px; }
-  .landing-footer .lf-pills { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:10px; }
-  .landing-footer .lf-pill { border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:12px; color:var(--muted); background:var(--surface); }
 
   /* Scroll-reveal: elements with [data-reveal] start hidden and fade up when observed */
   [data-reveal] { opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease; }
@@ -401,6 +385,7 @@
   .field input::placeholder, .field textarea::placeholder { color:var(--muted); opacity:.7; }
   .field select { appearance:none; background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%236b6f76' d='M6 8L1 3h10z'/%3e%3c/svg%3e"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
   .error { min-height:20px; color:var(--danger); font-size:13px; margin:6px 0 10px; background:var(--surface-soft); padding:8px 10px; border-radius:10px; border-left:3px solid var(--danger); }
+  .error:empty { display:none; }
   .auth-form .btn:disabled { opacity:.65; cursor:not-allowed; }
   .hint { font-size:12px; color:var(--muted); margin-top:4px; }
 
@@ -762,9 +747,6 @@
     .auth-hero p { font-size:15px; max-width:none; }
     .principles { margin-top:20px; }
     .principle { font-size:13px; }
-    .feature-grid { grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; }
-    .feature-card { padding:14px; min-height:96px; }
-    .how-strip { grid-template-columns:1fr; gap:12px; margin-top:18px; }
     .auth-form { padding:22px 20px 40px; }
     .tabs { margin-bottom:16px; }
     .tab { padding:11px; }
@@ -782,7 +764,6 @@
     .auth-card { border:0; border-radius:0; grid-template-columns:1fr; min-height:100vh; }
     .auth-hero { padding:24px 18px 18px; border-right:0; }
     .auth-hero h1 { font-size:26px; }
-    .feature-grid { grid-template-columns:1fr; }
     .auth-form { padding:18px 16px 36px; }
     .field input, .field select, .field textarea { font-size:16px; }
     .messages { padding:12px; }
@@ -1114,58 +1095,12 @@ function showAuth(mode = authMode) {
               <div class="principle"><span class="tick">✓</span><span>No raw marks, no leaderboards; just clear next steps.</span></div>
               <div class="principle"><span class="tick">✓</span><span>Keeps working even when AI keys are unavailable.</span></div>
             </div>
-            <div class="feature-grid" data-reveal>
-              <div class="feature-card">
-                <div class="fc-icon">📚</div>
-                <strong>Real curriculum content</strong>
-                <span>NCEA, Cambridge &amp; IB — not generic exercises.</span>
-              </div>
-              <div class="feature-card">
-                <div class="fc-icon">🛡️</div>
-                <strong>No leaderboards</strong>
-                <span>Calm progress, never raw marks or ranking.</span>
-              </div>
-              <div class="feature-card">
-                <div class="fc-icon">👨‍👩‍👧</div>
-                <strong>Parent-safe progress</strong>
-                <span>Linked parents see a simple summary only.</span>
-              </div>
-              <div class="feature-card">
-                <div class="fc-icon">📴</div>
-                <strong>Works offline-tolerant</strong>
-                <span>Keeps tutoring even when AI keys are unavailable.</span>
-              </div>
-            </div>
-            <div class="how-strip" data-reveal>
-              <div class="how-step">
-                <div class="how-num">1</div>
-                <strong>Diagnostic chat</strong>
-                <span>The tutor listens, asks, and finds where the student actually is.</span>
-              </div>
-              <div class="how-step">
-                <div class="how-num">2</div>
-                <strong>Personalised path</strong>
-                <span>Next steps adapt to the student's own pace and curriculum.</span>
-              </div>
-              <div class="how-step">
-                <div class="how-num">3</div>
-                <strong>Parent visibility</strong>
-                <span>Linked parents get a simple summary — no marks, no pressure.</span>
-              </div>
-            </div>
           </div>
           <div class="auth-form" id="authFormPanel">
             ${isRegister ? registerStepHtml() : loginFormHtml()}
           </div>
         </div>
         <div class="landing-footer" data-reveal>
-          <div class="lf-pills">
-            <span class="lf-pill">NCEA</span>
-            <span class="lf-pill">Cambridge</span>
-            <span class="lf-pill">IB</span>
-            <span class="lf-pill">No leaderboards</span>
-            <span class="lf-pill">Parent-safe</span>
-          </div>
           <div>Built for calm, curriculum-aligned learning.</div>
         </div>
       </div>
@@ -1783,7 +1718,7 @@ function showStudentHome() {
         <button class="btn secondary" onclick="showOnboarding()">⚙️ Choose my courses</button>
       </div>
     </div>
-  `);
+  `, { noProgress: true });
 }
 
 function showOnboarding() {
@@ -2399,7 +2334,7 @@ function showSubjectHome(subjectKey) {
         `).join('')}
       </div>
     </div>
-  `);
+  `, { noProgress: true });
 }
 
 function _renderNotReady(packId, reason) {
