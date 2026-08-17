@@ -337,6 +337,7 @@ class PackRegistry:
                     "num_exemplars": len(pack.exemplars),
                     "num_gold_items": len(pack.gold_set),
                     "source": pack.source,
+                    "status": pack.status,
                     "last_updated": pack.last_updated,
                 }
             )

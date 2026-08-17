@@ -201,6 +201,24 @@ def test_default_pack_still_works(client: TestClient, ready_pack_id: str) -> Non
     assert turn["band"] in {"A", "M", "E"}
 
 
+def test_all_packs_are_live_ready(client: TestClient) -> None:
+    """Regression: no pack may silently drift back to draft/placeholder.
+
+    The live site blocks any pack where ``_is_placeholder_pack`` is True
+    (status != "ready" or TODO markers in authored content). This test fails the
+    suite the moment a pack regresses, instead of letting it surface as a
+    "This topic isn't ready yet" message on the live site.
+    """
+    import edututor_api.main as main
+
+    not_ready = [
+        pack_id
+        for pack_id in main._registry.list_ids()
+        if main._is_placeholder_pack(main._registry.require(pack_id))
+    ]
+    assert not_ready == [], f"packs not live-ready: {not_ready}"
+
+
 def test_no_ready_pack_returns_helpful_error(client: TestClient) -> None:
     """Regression: _default_ready_pack_id must not AttributeError on None pack.status.
 
