@@ -38,7 +38,7 @@ from typing import Any
 
 import httpx
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -1135,8 +1135,10 @@ async def chat_start(
     )
 
 
-@app.post("/api/chat/{session_id}")
-async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResponse:
+@app.post("/api/chat/{session_id}", response_model=None)
+async def chat_turn(
+    session_id: str, req: ChatMessageRequest
+) -> ChatMessageResponse | JSONResponse:
     """Tutor chat turn with hint-ladder enforcement and optional practice push."""
     session = _sessions.get(session_id)
     if session is None:
@@ -1146,12 +1148,17 @@ async def chat_turn(session_id: str, req: ChatMessageRequest) -> ChatMessageResp
             student_id=getattr(req, "student_id", None),
             status_code=404,
         )
-        return ChatMessageResponse(
-            role="assistant",
-            content="I'm having trouble reaching the tutor right now. Try sending that again.",
-            mode=req.mode,
-            concept_id=req.concept_id,
-            session_expired=True,
+        # Non-2xx so the frontend's session_expired recovery actually triggers
+        # (a 200 body was previously silently swallowed as a normal reply).
+        return JSONResponse(
+            status_code=404,
+            content=ChatMessageResponse(
+                role="assistant",
+                content="I'm having trouble reaching the tutor right now. Try sending that again.",
+                mode=req.mode,
+                concept_id=req.concept_id,
+                session_expired=True,
+            ).model_dump(),
         )
     pack = session.pack
     concept_id = session.concept_id

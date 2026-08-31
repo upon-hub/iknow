@@ -174,6 +174,24 @@ class ChangePasswordBody(BaseModel):
     new_password: str = Field(min_length=8, max_length=128)
 
 
+class ActiveCourseUpdate(BaseModel):
+    """Body for recording which course/concept the student currently has open.
+
+    Persisted server-side (not localStorage) so the same account resumes into
+    the same course regardless of which browser or device it signs in from.
+    """
+
+    pack_id: str | None = Field(default=None, max_length=200)
+    concept_id: str | None = Field(default=None, max_length=200)
+
+
+class ActiveCourseResponse(BaseModel):
+    """The student's currently-open course/concept, if any."""
+
+    pack_id: str | None = None
+    concept_id: str | None = None
+
+
 class BecomeParentResponse(BaseModel):
     """Result of converting the current student account into a parent account."""
 

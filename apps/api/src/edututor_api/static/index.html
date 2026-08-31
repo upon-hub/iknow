@@ -997,7 +997,7 @@ function conceptListHtml(concepts, memory) {
 
 function selectConcept(conceptId) {
   activeConcept = conceptId;
-  saveStudentState();
+  persistActiveCourse();
   renderChat();
   const input = $('chatInput');
   if (input) {
@@ -1309,13 +1309,18 @@ async function handleAuthSubmit() {
 }
 
 function doLogout() {
+  fetch('/auth/active-course', {
+    method: 'PUT',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pack_id: null, concept_id: null }),
+  }).catch(() => {});
   fetch('/auth/logout', { method:'POST', credentials:'same-origin' }).catch(() => {});
   currentUser = null;
   activeCourse = null;
   chatSessionId = null;
   chatMessages = [];
   activeConcept = null;
-  clearStudentState();
   window.__registerStep = 1;
   window.__registerData = null;
   window.__authRole = 'student';
@@ -1431,29 +1436,27 @@ async function loadCatalogue() {
   }
 }
 
-function saveStudentState() {
+// Which course/concept the student has open is persisted server-side (keyed to
+// the account), not in localStorage, so signing in from any browser or device
+// resumes into the same place. Fire-and-forget: this is a resume hint, not the
+// source of truth for progress (that's the event store).
+function persistActiveCourse() {
   if (!currentUser || currentUser.role !== 'student') return;
-  const payload = {
-    activeCourse: activeCourse ? { pack_id: activeCourse.pack_id, subject: activeCourse.subject, cluster: activeCourse.cluster, level: activeCourse.level } : null,
-    chatSessionId,
-    activeConcept,
-    timestamp: Date.now(),
-  };
-  localStorage.setItem('iknow-student-state', JSON.stringify(payload));
+  api('/auth/active-course', {
+    method: 'PUT',
+    body: JSON.stringify({
+      pack_id: activeCourse ? activeCourse.pack_id : null,
+      concept_id: activeConcept,
+    }),
+  }).catch(() => {});
 }
 
-function loadStudentState() {
+async function loadActiveCourse() {
   try {
-    const raw = localStorage.getItem('iknow-student-state');
-    if (!raw) return null;
-    const state = JSON.parse(raw);
-    if (!state.activeCourse || !state.chatSessionId) return null;
-    return state;
+    const state = await api('/auth/active-course');
+    if (!state || !state.pack_id) return null;
+    return { pack_id: state.pack_id, concept_id: state.concept_id || null };
   } catch { return null; }
-}
-
-function clearStudentState() {
-  localStorage.removeItem('iknow-student-state');
 }
 
 function toggleSidebar() {
@@ -1540,7 +1543,6 @@ function toggleSidebarSubject(subject) {
   const el = $(`sidebar-subject-${subject}`);
   if (!el) return;
   el.style.display = el.style.display === 'none' ? 'block' : 'none';
-  saveStudentState();
 }
 
 async function bootAuthed() {
@@ -1549,38 +1551,27 @@ async function bootAuthed() {
   if (currentUser.role === 'parent') { showParentHome(); return; }
   await loadCatalogue();
   await loadSubjects();
-  const saved = loadStudentState();
-  if (saved && saved.activeCourse) {
-    const packId = saved.activeCourse.pack_id;
+  const saved = await loadActiveCourse();
+  if (saved && saved.pack_id) {
+    const packId = saved.pack_id;
     // Do not resume into a placeholder/not-ready pack.
     try {
       const ready = await safeFetch(`/api/packs/${packId}/ready`);
       if (!ready.ready) {
-        clearStudentState();
         activeCourse = null;
         chatSessionId = null;
         activeConcept = null;
         chatMessages = [];
+        persistActiveCourse();
         _renderNotReady(packId, ready.reason);
         return;
       }
     } catch (e) {
       _logClientError('resume_ready_check_failed', { pack_id: packId, message: e.message });
     }
-    activeCourse = courses.find(c => c.pack_id === packId) || saved.activeCourse;
-    chatSessionId = saved.chatSessionId;
-    activeConcept = saved.activeConcept || null;
-    await loadPackMemory(activeCourse.pack_id);
-    if (activeCourse && !activeCourse.concepts) {
-      try {
-        const packRes = await api(`/api/packs/${activeCourse.pack_id}`);
-        activeCourse.concepts = packRes.concepts || [];
-      } catch {}
-    }
-    // Chat messages are server-truth in Phase 1; for Phase 0 we can only resume if the
-    // in-memory session still exists. Show the welcome and let the student continue.
-    chatMessages = [];
-    renderChat();
+    // Always mint a fresh session_id on resume: the server's in-memory session
+    // table does not survive process restarts, so an old id is never assumed valid.
+    await startChat(packId, saved.concept_id || undefined, { resuming: true });
     return;
   }
   showStudentHome();
@@ -2361,7 +2352,7 @@ function _renderNotReady(packId, reason) {
   `);
 }
 
-async function startChat(packId, focusConcept) {
+async function startChat(packId, focusConcept, { resuming } = {}) {
   activeCourse = courses.find(c => c.pack_id === packId) || null;
   activeConcept = focusConcept || null;
   chatSessionId = null;
@@ -2399,11 +2390,11 @@ async function startChat(packId, focusConcept) {
     await loadPackMemory(packId);
     const res = await api('/api/chat/start', { method:'POST', body:JSON.stringify({ pack_id: packId, concept_id: focusConcept || undefined }) });
     chatSessionId = res.session_id;
-    const welcome = focusConcept
+    const welcome = (focusConcept && !resuming)
       ? `Let\'s focus on ${conceptTitle(focusConcept)}. I\'ve already mapped this as a gap — we\'ll build from there.`
       : (res.welcome || 'I\'m ready. What would you like to work on?');
     chatMessages = [{ role:'assistant', content: welcome }];
-    saveStudentState();
+    persistActiveCourse();
     renderChat();
   } catch (e) {
     _logClientError('chat_open_failed', { pack_id: packId, message: e.message });
@@ -2901,7 +2892,6 @@ async function sendChat() {
       chatMessages[turnIndex] = makeRetryBubble(text);
     }
   }
-  saveStudentState();
   renderChat();
 }
 

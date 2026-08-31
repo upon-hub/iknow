@@ -539,13 +539,54 @@ def test_pack_ready_endpoint_flags_unverified_real_pack(client: TestClient) -> N
 
 
 def test_unknown_chat_session_returns_friendly_fallback_not_raw_error(client: TestClient) -> None:
+    """A non-2xx status is required so the frontend's session_expired recovery
+    (auto re-opening a fresh session) actually triggers instead of being treated
+    as a normal 200 reply."""
     _register_student(client)
     resp = client.post("/api/chat/no-such-session", json={"message": "hello"})
-    assert resp.status_code == 200
+    assert resp.status_code == 404
     body = resp.json()
     assert body["session_expired"] is True
     assert "having trouble" in body["content"]
     assert "unknown session" not in body["content"]
+
+
+def test_active_course_persists_server_side_across_new_clients(
+    client: TestClient, tmp_path: Path
+) -> None:
+    """The active course/concept must be readable from a brand-new client bound
+    to the same account (simulating a second browser/device), not just the
+    client that set it — this is what makes cross-device resume work."""
+    import edututor_api.main as main
+
+    _register_student(client)
+    assert client.get("/auth/active-course").json() == {"pack_id": None, "concept_id": None}
+
+    put = client.put(
+        "/auth/active-course",
+        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "wave_speed"},
+    )
+    assert put.status_code == 200
+    assert put.json() == {"pack_id": "ncea_l1_physics_waves", "concept_id": "wave_speed"}
+
+    session_cookie = client.cookies.get("iknow_session")
+    assert session_cookie
+
+    # A second client with the same session cookie stands in for a different
+    # browser/device signed into the same account.
+    with TestClient(main.app) as other_client:
+        other_client.cookies.set("iknow_session", session_cookie)
+        resp = other_client.get("/auth/active-course")
+        assert resp.status_code == 200
+        assert resp.json() == {"pack_id": "ncea_l1_physics_waves", "concept_id": "wave_speed"}
+
+
+def test_active_course_clears(client: TestClient) -> None:
+    _register_student(client)
+    client.put("/auth/active-course", json={"pack_id": "ncea_l1_physics_waves", "concept_id": None})
+    cleared = client.put("/auth/active-course", json={"pack_id": None, "concept_id": None})
+    assert cleared.json() == {"pack_id": None, "concept_id": None}
+    assert client.get("/auth/active-course").json() == {"pack_id": None, "concept_id": None}
 
 
 def test_chat_logs_llm_failure(

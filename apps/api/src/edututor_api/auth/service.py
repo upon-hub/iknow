@@ -160,6 +160,8 @@ async def _ensure_schema() -> None:
             for column, sql_type, default in (
                 ("curriculum", "TEXT", "'ncea'"),
                 ("year_level", "TEXT", "'year_11'"),
+                ("active_pack_id", "TEXT", "''"),
+                ("active_concept_id", "TEXT", "''"),
             ):
                 try:
                     await db.execute(
@@ -437,6 +439,44 @@ async def update_student_profile(
         "selected_subjects": selected_subjects,
         "selected_pack_ids": selected_packs,
     }
+
+
+async def get_active_course(user: UserResponse) -> dict[str, str | None]:
+    """Return the pack/concept the student currently has open, if any.
+
+    Server-persisted (not localStorage) so any browser/device the account signs
+    into resumes into the same course.
+    """
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            "SELECT active_pack_id, active_concept_id FROM users WHERE id = ?",
+            (user.id,),
+        )
+        row = await cur.fetchone()
+    if row is None:
+        return {"pack_id": None, "concept_id": None}
+    return {
+        "pack_id": row["active_pack_id"] or None,
+        "concept_id": row["active_concept_id"] or None,
+    }
+
+
+async def set_active_course(
+    user: UserResponse, pack_id: str | None, concept_id: str | None
+) -> dict[str, str | None]:
+    """Record (or clear, when both are None) the student's currently-open course."""
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        await db.execute(
+            "UPDATE users SET active_pack_id = ?, active_concept_id = ? WHERE id = ?",
+            (pack_id or "", concept_id or "", user.id),
+        )
+        await db.commit()
+    return {"pack_id": pack_id, "concept_id": concept_id}
 
 
 async def create_child_profile(
