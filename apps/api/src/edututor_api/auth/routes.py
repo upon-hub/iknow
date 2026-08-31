@@ -6,6 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 
 from edututor_api.auth.dependency import SESSION_COOKIE, current_parent, current_user
 from edututor_api.auth.models import (
+    ActiveCourseResponse,
+    ActiveCourseUpdate,
     BecomeParentResponse,
     ChangePasswordBody,
     ChildProfileCreate,
@@ -29,11 +31,13 @@ from edututor_api.auth.service import (
     convert_to_parent,
     create_child_profile,
     create_session_token,
+    get_active_course,
     get_profiles_bundle,
     get_student_profile,
     list_child_profiles_for_user,
     register_user,
     request_password_reset,
+    set_active_course,
     unlink_child,
     update_child_profile,
     update_student_profile,
@@ -162,6 +166,23 @@ async def edit_password(
         return await change_password(user, body)
     except (LookupError, ValueError) as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+
+@router.get("/active-course", response_model=ActiveCourseResponse)
+async def read_active_course(
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> ActiveCourseResponse:
+    return ActiveCourseResponse(**await get_active_course(user))
+
+
+@router.put("/active-course", response_model=ActiveCourseResponse)
+async def write_active_course(
+    body: ActiveCourseUpdate,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> ActiveCourseResponse:
+    return ActiveCourseResponse(
+        **await set_active_course(user, body.pack_id, body.concept_id)
+    )
 
 
 @router.post("/children", response_model=ChildProfileResponse, status_code=status.HTTP_201_CREATED)
