@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>iKnow — AI tutor</title>
 <link rel="stylesheet" href="/static/rich-content.css" />
 <style>
@@ -681,21 +681,35 @@
   .practice-q { font-size:13px; color:var(--muted); flex:1; min-width:180px; }
 
   @media (max-width: 860px) {
-    /* App becomes a fixed mobile viewport */
-    .app-shell { grid-template-columns:1fr; grid-template-rows:1fr; height:100vh; max-height:100vh; overflow:hidden; }
+    /* App becomes a fixed mobile viewport.
+       100dvh tracks the browser chrome (address bar / toolbar) that iOS and
+       Android hide and show as you scroll; 100vh alone is the *largest*
+       possible viewport, so it left the app shell taller than what was
+       actually visible and cut off content at the bottom. Keep the vh
+       declaration first as a fallback for browsers without dvh support. */
+    .app-shell { grid-template-columns:1fr; grid-template-rows:1fr; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; overflow:hidden; }
     .app-shell.sidebar-hidden { grid-template-columns:1fr; }
     .app-shell.no-progress { grid-template-columns:1fr; }
-    .app-shell .main-pane { height:calc(100vh - 56px); margin-top:56px; overflow-y:auto; padding:0; }
+    .app-shell .main-pane { height:calc(100vh - 56px); height:calc(100dvh - 56px); margin-top:56px; overflow-y:auto; padding:0; }
 
-    .mobile-header { display:flex; }
+    .mobile-header { display:flex; height:calc(56px + env(safe-area-inset-top)); padding-top:env(safe-area-inset-top); }
+
     .mobile-header .key-btn.has-progress { display:flex; }
 
-    /* Sidebar as slide-in drawer */
+    /* Sidebar as slide-in drawer.
+       Height must be explicit here: the desktop rule above sets
+       `.sidebar { height:100% }`, and on a fixed-position element that
+       resolves against the viewport, not against `top`/`bottom` — so
+       without this override the drawer ran 56px taller than the space
+       between the header and the screen edge, pushing the sidebar footer
+       (profile, theme toggle, sign out) below the fold and out of reach. */
     .sidebar {
-      position:fixed; top:56px; left:0; bottom:0; width:260px;
+      position:fixed; top:calc(56px + env(safe-area-inset-top)); left:0; bottom:0; width:260px;
+      height:auto;
       transform:translateX(-100%);
       transition:transform .22s ease;
       z-index:90; border-right:1px solid var(--line); border-bottom:0; max-height:none;
+      padding-bottom:env(safe-area-inset-bottom);
     }
     .app-shell.mobile-sidebar-open .sidebar { transform:translateX(0); }
     .sidebar-close { display:grid; }
@@ -705,7 +719,15 @@
 
     /* Main full-width content */
     .messages { padding:14px; }
-    .composer-wrap { padding:12px; }
+    .composer-wrap { padding:12px; padding-bottom:max(12px, env(safe-area-inset-bottom)); }
+    /* iOS Safari auto-zooms the page on focus for any text input with a
+       computed font-size under 16px. The composer, diagnostic answers, and
+       settings/link fields all inherited the 14.5px body font, so opening
+       the chat box — the primary interaction — zoomed the whole layout in. */
+    .composer textarea,
+    .diagnostic-answer,
+    .settings-row input, .settings-row select,
+    .link-row input { font-size:16px; }
     .quick-grid { grid-template-columns:1fr; }
     .course-grid { grid-template-columns:1fr; }
     .browse-grid { grid-template-columns:1fr; }
@@ -725,11 +747,12 @@
     /* Progress as bottom sheet */
     .progress-pane {
       display:block !important;
-      position:fixed; left:0; right:0; bottom:0; height:62vh;
+      position:fixed; left:0; right:0; bottom:0; height:62vh; height:62dvh;
       transform:translateY(100%);
       transition:transform .22s ease;
       z-index:90; border-left:0; border-top:1px solid var(--line);
       border-radius:20px 20px 0 0; padding:16px 18px 28px;
+      padding-bottom:max(28px, env(safe-area-inset-bottom));
       box-shadow:0 -8px 30px rgba(0,0,0,.12);
     }
     .app-shell.mobile-progress-open .progress-pane { transform:translateY(0); }
