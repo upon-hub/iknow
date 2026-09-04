@@ -302,6 +302,254 @@
     return s;
   }
 
+  function mathEval(expr, x) {
+    // Safe recursive-descent evaluator (no eval). Supports + - * / ^ ( ),
+    // variable x, constants pi/e, and functions sin cos tan sqrt abs exp ln log.
+    let pos = 0;
+    const s = String(expr).replace(/\s+/g, '');
+    function peek() { return s[pos]; }
+    function parseExpr() {
+      let v = parseTerm();
+      while (peek() === '+' || peek() === '-') {
+        const op = s[pos++];
+        const r = parseTerm();
+        v = op === '+' ? v + r : v - r;
+      }
+      return v;
+    }
+    function parseTerm() {
+      let v = parseFactor();
+      while (peek() === '*' || peek() === '/') {
+        const op = s[pos++];
+        const r = parseFactor();
+        v = op === '*' ? v * r : v / r;
+      }
+      return v;
+    }
+    function parseFactor() {
+      let v = parseUnary();
+      while (peek() === '^') { s[pos++]; v = Math.pow(v, parseUnary()); }
+      return v;
+    }
+    function parseUnary() {
+      if (peek() === '-') { s[pos++]; return -parseUnary(); }
+      if (peek() === '+') { s[pos++]; return parseUnary(); }
+      return parsePrimary();
+    }
+    function parsePrimary() {
+      if (peek() === '(') {
+        s[pos++];
+        const v = parseExpr();
+        if (peek() === ')') s[pos++];
+        return v;
+      }
+      if (/[0-9.]/.test(peek() || '')) {
+        let num = '';
+        while (/[0-9.]/.test(peek() || '')) num += s[pos++];
+        return parseFloat(num);
+      }
+      let name = '';
+      while (/[a-zA-Z]/.test(peek() || '')) name += s[pos++];
+      if (name === 'x') return x;
+      if (name === 'pi') return Math.PI;
+      if (name === 'e') return Math.E;
+      if (peek() === '(') {
+        s[pos++];
+        const arg = parseExpr();
+        if (peek() === ')') s[pos++];
+        switch (name) {
+          case 'sin': return Math.sin(arg);
+          case 'cos': return Math.cos(arg);
+          case 'tan': return Math.tan(arg);
+          case 'sqrt': return Math.sqrt(arg);
+          case 'abs': return Math.abs(arg);
+          case 'exp': return Math.exp(arg);
+          case 'ln': case 'log': return Math.log(arg);
+          default: return NaN;
+        }
+      }
+      return NaN;
+    }
+    return parseExpr();
+  }
+
+  function wire(x1, y1, x2, y2) {
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="iknow-wire" />`;
+  }
+
+  function batterySymbol(x, y, vertical) {
+    if (vertical) {
+      return `<line x1="${x - 10}" y1="${y - 8}" x2="${x + 10}" y2="${y - 8}" class="iknow-wire" stroke-width="3" />` +
+        `<line x1="${x - 6}" y1="${y + 8}" x2="${x + 6}" y2="${y + 8}" class="iknow-wire" stroke-width="1.5" />`;
+    }
+    return `<line x1="${x - 8}" y1="${y - 10}" x2="${x - 8}" y2="${y + 10}" class="iknow-wire" stroke-width="3" />` +
+      `<line x1="${x + 8}" y1="${y - 6}" x2="${x + 8}" y2="${y + 6}" class="iknow-wire" stroke-width="1.5" />`;
+  }
+
+  function componentSymbol(kind, x, y) {
+    const k = (kind || '').toLowerCase();
+    if (k === 'resistor' || k === 'r') {
+      const w = 30, h = 12, segs = 6;
+      let d = `M ${x - w / 2} ${y}`;
+      for (let i = 1; i <= segs; i++) {
+        const px = x - w / 2 + (w / segs) * i;
+        const py = y + (i % 2 === 0 ? -h : h);
+        d += ` L ${px} ${py}`;
+      }
+      return `<path d="${d}" class="iknow-wire" fill="none" />`;
+    }
+    if (k === 'lamp' || k === 'bulb' || k === 'light') {
+      return `<circle cx="${x}" cy="${y}" r="10" class="iknow-object" fill="none" />` +
+        `<line x1="${x - 7}" y1="${y - 7}" x2="${x + 7}" y2="${y + 7}" class="iknow-wire" />` +
+        `<line x1="${x - 7}" y1="${y + 7}" x2="${x + 7}" y2="${y - 7}" class="iknow-wire" />`;
+    }
+    if (k === 'switch' || k === 'open') {
+      return `<line x1="${x - 10}" y1="${y}" x2="${x - 2}" y2="${y}" class="iknow-wire" />` +
+        `<line x1="${x + 2}" y1="${y}" x2="${x + 10}" y2="${y}" class="iknow-wire" />` +
+        `<line x1="${x + 2}" y1="${y}" x2="${x + 2}" y2="${y - 12}" class="iknow-wire" />`;
+    }
+    if (k === 'ammeter' || k === 'a') {
+      return `<circle cx="${x}" cy="${y}" r="10" class="iknow-object" fill="none" />` +
+        `<text x="${x}" y="${y + 4}" text-anchor="middle" class="iknow-bar-label">A</text>`;
+    }
+    if (k === 'voltmeter' || k === 'v') {
+      return `<circle cx="${x}" cy="${y}" r="10" class="iknow-object" fill="none" />` +
+        `<text x="${x}" y="${y + 4}" text-anchor="middle" class="iknow-bar-label">V</text>`;
+    }
+    return componentSymbol('resistor', x, y);
+  }
+
+  function renderCircuit(body, meta) {
+    const W = 420, H = 200;
+    const leftX = 60, rightX = 360, topY = 60, bottomY = 160;
+    const lines = body.split('\n').map((l) => l.trim()).filter((l) => l);
+    const mode = lines[0] && lines[0].toLowerCase() === 'parallel' ? 'parallel' : 'series';
+    const comps = lines.filter((l) => l.toLowerCase() !== 'series' && l.toLowerCase() !== 'parallel');
+    let svg = svgOpen(W, H);
+    svg += batterySymbol(leftX, (topY + bottomY) / 2, true);
+    if (mode === 'series') {
+      const n = comps.length;
+      const step = (rightX - leftX) / (n + 1);
+      comps.forEach((c, i) => svg += componentSymbol(c, leftX + step * (i + 1), topY));
+      svg += wire(leftX, topY, rightX, topY);
+      svg += wire(rightX, topY, rightX, bottomY);
+      svg += wire(rightX, bottomY, leftX, bottomY);
+      svg += wire(leftX, bottomY, leftX, topY);
+    } else {
+      const midX = (leftX + rightX) / 2;
+      comps.forEach((c, i) => svg += componentSymbol(c, midX, i % 2 === 0 ? topY : bottomY));
+      svg += wire(leftX, topY, rightX, topY);
+      svg += wire(leftX, bottomY, rightX, bottomY);
+      svg += wire(rightX, topY, rightX, bottomY);
+      svg += wire(leftX, topY, leftX, bottomY);
+    }
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || 'Circuit diagram');
+  }
+
+  function renderFunction(body, meta) {
+    const expr = (body.split('\n').map((l) => l.trim()).filter((l) => l)[0] || '')
+      .replace(/^f\(x\)\s*=\s*/, '').replace(/^y\s*=\s*/, '');
+    if (!expr) return '';
+    const xmin = parseFloat(meta.xmin) || -10;
+    const xmax = parseFloat(meta.xmax) || 10;
+    const ymin = parseFloat(meta.ymin) || -10;
+    const ymax = parseFloat(meta.ymax) || 10;
+    if (xmin >= xmax || ymin >= ymax) return '';
+    const W = 420, H = 280, pad = 40;
+    const sx = (W - 2 * pad) / (xmax - xmin);
+    const sy = (H - 2 * pad) / (ymax - ymin);
+    const mapX = (x) => pad + (x - xmin) * sx;
+    const mapY = (y) => H - pad - (y - ymin) * sy;
+    let svg = svgOpen(W, H);
+    svg += `<line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" class="iknow-axis" />`;
+    svg += `<line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H - pad}" class="iknow-axis" />`;
+    if (xmin <= 0 && xmax >= 0) svg += `<line x1="${mapX(0)}" y1="${pad}" x2="${mapX(0)}" y2="${H - pad}" class="iknow-grid" stroke-dasharray="3,3" />`;
+    if (ymin <= 0 && ymax >= 0) svg += `<line x1="${pad}" y1="${mapY(0)}" x2="${W - pad}" y2="${mapY(0)}" class="iknow-grid" stroke-dasharray="3,3" />`;
+    const N = 200;
+    let d = '';
+    let started = false;
+    for (let i = 0; i <= N; i++) {
+      const x = xmin + (xmax - xmin) * i / N;
+      const y = mathEval(expr, x);
+      if (Number.isFinite(y) && y >= ymin - 1 && y <= ymax + 1) {
+        const px = mapX(x), py = mapY(y);
+        if (!started) { d = `M ${px} ${py}`; started = true; }
+        else d += ` L ${px} ${py}`;
+      } else {
+        started = false;
+      }
+    }
+    if (d) svg += `<path d="${d}" fill="none" stroke="var(--accent, #0f766e)" stroke-width="2.5" />`;
+    svg += `<text x="${W - pad}" y="${H - pad + 18}" text-anchor="end" class="iknow-bar-label">${htmlEscape(meta.xlabel || 'x')}</text>`;
+    svg += `<text x="${pad}" y="${pad - 8}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(meta.ylabel || 'y')}</text>`;
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || `y = ${expr}`);
+  }
+
+  function render3D(body, meta) {
+    const W = 360, H = 300;
+    const ox = 180, oy = 200, len = 120;
+    const xEnd = [ox + len, oy + len * 0.3];
+    const yEnd = [ox, oy - len];
+    const zEnd = [ox - len * 0.7, oy + len * 0.3];
+    let svg = svgOpen(W, H);
+    svg += `<line x1="${ox}" y1="${oy}" x2="${xEnd[0]}" y2="${xEnd[1]}" class="iknow-axis" />`;
+    svg += `<line x1="${ox}" y1="${oy}" x2="${yEnd[0]}" y2="${yEnd[1]}" class="iknow-axis" />`;
+    svg += `<line x1="${ox}" y1="${oy}" x2="${zEnd[0]}" y2="${zEnd[1]}" class="iknow-axis" />`;
+    svg += `<text x="${xEnd[0] + 6}" y="${xEnd[1] + 4}" class="iknow-bar-label">x</text>`;
+    svg += `<text x="${yEnd[0] + 6}" y="${yEnd[1] - 4}" class="iknow-bar-label">y</text>`;
+    svg += `<text x="${zEnd[0] - 6}" y="${zEnd[1] + 4}" class="iknow-bar-label">z</text>`;
+    const shape = (meta.shape || '').toLowerCase();
+    if (shape === 'cube' || shape === 'box') {
+      const s = 60, dx = s * 0.5, dy = -s * 0.5;
+      svg += `<rect x="${ox}" y="${oy - s}" width="${s}" height="${s}" class="iknow-object" fill="none" />`;
+      svg += `<rect x="${ox + dx}" y="${oy - s + dy}" width="${s}" height="${s}" class="iknow-object" fill="none" />`;
+      svg += wire(ox, oy - s, ox + dx, oy - s + dy);
+      svg += wire(ox + s, oy - s, ox + s + dx, oy - s + dy);
+      svg += wire(ox, oy, ox + dx, oy + dy);
+      svg += wire(ox + s, oy, ox + s + dx, oy + dy);
+    } else if (shape === 'sphere') {
+      svg += `<circle cx="${ox}" cy="${oy - 40}" r="40" class="iknow-object" fill="none" />`;
+      svg += `<ellipse cx="${ox}" cy="${oy - 40}" rx="40" ry="14" class="iknow-object" fill="none" />`;
+    } else if (shape === 'cylinder') {
+      svg += `<ellipse cx="${ox}" cy="${oy - 80}" rx="30" ry="10" class="iknow-object" fill="none" />`;
+      svg += wire(ox - 30, oy - 80, ox - 30, oy);
+      svg += wire(ox + 30, oy - 80, ox + 30, oy);
+      svg += `<ellipse cx="${ox}" cy="${oy}" rx="30" ry="10" class="iknow-object" fill="none" />`;
+    }
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || '3D coordinate system');
+  }
+
+  function renderGeometry(body, meta) {
+    const shape = (meta.shape || meta.kind || '').toLowerCase();
+    const W = 360, H = 260;
+    let svg = svgOpen(W, H);
+    if (shape === 'triangle' || shape === 'righttriangle') {
+      const ax = 60, ay = 200, bx = 60, by = 60, cx = 260, cy = 200;
+      svg += `<polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" class="iknow-object" fill="none" />`;
+      svg += `<polyline points="${ax + 16},${ay} ${ax + 16},${ay - 16} ${ax},${ay - 16}" class="iknow-wire" fill="none" />`;
+      svg += `<text x="${ax - 8}" y="${ay + 16}" class="iknow-bar-label">A</text>`;
+      svg += `<text x="${bx - 8}" y="${by - 8}" class="iknow-bar-label">B</text>`;
+      svg += `<text x="${cx + 8}" y="${cy + 16}" class="iknow-bar-label">C</text>`;
+    } else if (shape === 'circle') {
+      const cx = 180, cy = 130, r = 90;
+      svg += `<circle cx="${cx}" cy="${cy}" r="${r}" class="iknow-object" fill="none" />`;
+      svg += wire(cx, cy, cx + r, cy);
+      svg += `<text x="${cx + r / 2}" y="${cy - 6}" class="iknow-bar-label">r</text>`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="3" class="iknow-object" />`;
+    } else if (shape === 'angle') {
+      const cx = 80, cy = 200;
+      svg += wire(cx, cy, cx + 200, cy);
+      svg += wire(cx, cy, cx + 120, cy - 140);
+      svg += `<path d="M ${cx + 40} ${cy} A 40 40 0 0 0 ${cx + 40 * Math.cos(-Math.PI / 3)} ${cy + 40 * Math.sin(-Math.PI / 3)}" class="iknow-wire" fill="none" />`;
+      svg += `<text x="${cx + 30}" y="${cy - 20}" class="iknow-bar-label">θ</text>`;
+    }
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || 'Geometry diagram');
+  }
+
   function renderDiagram(body, meta) {
     const kind = (meta.kind || '').toLowerCase();
     if (kind === 'meeting' || kind === 'separating') return renderMeeting(body, meta);
@@ -310,6 +558,10 @@
     if (kind === 'projectile' || kind === 'rocket') return renderProjectile(body, meta);
     if (kind === 'axes' || kind === 'graph') return renderAxes(body, meta);
     if (kind === 'numberline') return renderNumberLine(body, meta);
+    if (kind === 'circuit') return renderCircuit(body, meta);
+    if (kind === 'function' || kind === 'curve') return renderFunction(body, meta);
+    if (kind === '3d' || kind === 'three' || kind === 'axes3d') return render3D(body, meta);
+    if (kind === 'geometry' || kind === 'triangle' || kind === 'circle' || kind === 'angle') return renderGeometry(body, meta);
     return renderAxes(body, meta);
   }
 

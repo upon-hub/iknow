@@ -80,3 +80,8 @@
   stroke: var(--line-strong, #d3d1c8);
   stroke-width: 3;
 }
+.iknow-wire {
+  stroke: var(--ink, #1b1c1e);
+  stroke-width: 2;
+  fill: none;
+}

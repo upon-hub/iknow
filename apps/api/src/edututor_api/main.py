@@ -513,6 +513,16 @@ Visual-explanation rule — use the iKnow rich-content DSL:
       - kind=numberline — horizontal number line for showing a solution to an
         equation. Set // min=... | max=... | caption=..., then put solution
         points like `5 : x` or `-3 : zero` on following lines.
+      - kind=circuit — electrical circuit schematic. First body line is
+        `series` or `parallel`; each following line names one component
+        (resistor, lamp, switch, ammeter, voltmeter). Set // caption=...
+      - kind=function or kind=curve — plot of a function. First body line is
+        the expression, e.g. `f(x)=x^2 - 4` or `y=sin(x)`. Set
+        // xmin=... | xmax=... | ymin=... | ymax=... | caption=...
+      - kind=3d or kind=axes3d — 3D coordinate axes with an optional shape.
+        Set // shape=cube|sphere|cylinder | caption=...
+      - kind=geometry — geometry figure. Set // shape=triangle|circle|angle
+        (or kind=triangle / kind=circle / kind=angle) | caption=...
   - ```iknow-table
       Use for structured comparisons. Put headers on the first line and cells
       on the following lines, columns separated by '|'.
