@@ -1032,6 +1032,20 @@ function _subjectLabel(subject) {
   return labels[subject] || subject.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
+function _subjectIcon(subject) {
+  const icons = { math: '🔢', physics: '⚡', chemistry: '🧪', biology: '🧬', english: '📚', science: '🔬' };
+  return icons[subject] || '📘';
+}
+
+function _clusterIcon(cluster) {
+  const icons = {
+    algebra: '➗', calculus: '📈', statistics: '📊', linear_relationships: '📉', number_and_algebra: '🔢', algebra_1: '➗',
+    mechanics: '🎢', electricity: '💡', waves: '🌊', motion: '🏃', measurements: '📏', igcse_physics: '⚛️',
+    chemistry: '🧪', biology: '🧬', earth_science: '🌍',
+  };
+  return icons[cluster] || '📘';
+}
+
 function normaliseCluster(cluster) {
   return String(cluster || '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
@@ -1351,11 +1365,6 @@ function doLogout() {
   showAuth('login');
 }
 
-function _subjectLabel(subject) {
-  const labels = { math: 'Mathematics', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', english: 'English', science: 'Science' };
-  return labels[subject] || subject.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}
-
 function safeInitial(value) {
   const s = String(value || '').trim();
   return s ? s.charAt(0).toUpperCase() : '?';
@@ -1604,14 +1613,14 @@ function renderSidebar(activeCourseForHighlight) {
     const subjectLabel = subject.label || _subjectLabel(subject.subject);
     return `
     <div class="subject-head" data-initial="${escapeHtml(safeInitial(subjectLabel))}" style="margin-top:10px; cursor:pointer" onclick="toggleSidebarSubject('${escapeHtml(subject.subject)}')">
-      <div class="subject-initial">${escapeHtml(safeInitial(subjectLabel))}</div>
+      <div class="subject-initial">${_subjectIcon(subject.subject)}</div>
       <div class="side-title">${escapeHtml(subjectLabel)}</div>
       <div class="subject-code">${escapeHtml(shortCode(subject.subject))}</div>
     </div>
     <div class="subject-courses" id="sidebar-subject-${escapeHtml(subject.subject)}" style="display:${active && active.subject === subject.subject ? 'block' : 'none'}">
       ${subjectCourses.map(course => `
         <button class="course-btn ${active && active.pack_id === course.pack_id ? 'active' : ''}" onclick="startChat('${escapeHtml(course.pack_id)}')">
-          <span class="course-name">${escapeHtml(course.cluster_label)}</span>
+          <span class="course-name">${_clusterIcon(course.cluster)} ${escapeHtml(course.cluster_label)}</span>
           <span class="course-initial">${escapeHtml(safeInitial(course.cluster_label))}</span>
           <span class="course-code">${escapeHtml(shortCode(course.cluster))}</span>
           <span class="course-meta">${escapeHtml(courseLabel(course))}</span>
@@ -1720,7 +1729,7 @@ function showStudentHome() {
           const subjectLabel = subject.label || _subjectLabel(subject.subject);
           return `
           <button class="quick-card" onclick="showSubjectHome('${escapeHtml(subject.subject)}')">
-            <strong>${escapeHtml(subjectLabel)}</strong>
+            <strong>${_subjectIcon(subject.subject)} ${escapeHtml(subjectLabel)}</strong>
             <span>${subject.count} course${subject.count === 1 ? '' : 's'}</span>
           </button>
         `;}).join('')}
@@ -2335,7 +2344,7 @@ function showSubjectHome(subjectKey) {
               ${(system.topics || []).map(topic => `
                 ${(topic.packs || []).map(pack => `
                   <button class="quick-card" onclick="startDiagnostic('${escapeHtml(pack.pack_id)}')">
-                    <strong>${escapeHtml(topic.label)}</strong>
+                    <strong>${_clusterIcon(topic.topic)} ${escapeHtml(topic.label)}</strong>
                     <span>${escapeHtml(levelLabel(pack.level, pack.credential_schema))}</span>
                   </button>
                 `).join('')}

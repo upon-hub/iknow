@@ -550,6 +550,112 @@
     return wrapViz(svg, meta.caption || 'Geometry diagram');
   }
 
+  function renderAtom(body, meta) {
+    const W = 320, H = 320, cx = 160, cy = 160;
+    const shells = parseInt(meta.shells) || 2;
+    const electrons = parseInt(meta.electrons) || 8;
+    const element = meta.element || '';
+    let svg = svgOpen(W, H);
+    svg += `<circle cx="${cx}" cy="${cy}" r="18" class="iknow-object" fill="var(--accent-light)" />`;
+    svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(element)}</text>`;
+    const shellRadii = [];
+    for (let i = 1; i <= shells; i++) {
+      const r = 40 + i * 40;
+      shellRadii.push(r);
+      svg += `<circle cx="${cx}" cy="${cy}" r="${r}" class="iknow-wire" fill="none" />`;
+    }
+    let placed = 0;
+    for (let i = 0; i < shells && placed < electrons; i++) {
+      const capacity = 2 * (i + 1) * (i + 1);
+      const count = Math.min(capacity, electrons - placed);
+      const r = shellRadii[i];
+      for (let j = 0; j < count; j++) {
+        const ang = (j / count) * Math.PI * 2 - Math.PI / 2;
+        svg += `<circle cx="${cx + r * Math.cos(ang)}" cy="${cy + r * Math.sin(ang)}" r="5" class="iknow-object" fill="var(--accent, #0f766e)" />`;
+      }
+      placed += count;
+    }
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || (element ? `${element} atom` : 'Atom structure'));
+  }
+
+  function renderMolecule(body, meta) {
+    const lines = body.split('\n').map((l) => l.trim()).filter((l) => l);
+    const center = (meta.center || lines[0] || 'C').trim();
+    const bonded = (meta.atoms ? meta.atoms.split(',') : lines.slice(1)).map((s) => s.trim()).filter(Boolean);
+    const W = 320, H = 260, cx = 160, cy = 130, R = 80;
+    let svg = svgOpen(W, H);
+    const n = bonded.length || 1;
+    bonded.forEach((el, i) => {
+      const ang = (i / n) * Math.PI * 2 - Math.PI / 2;
+      const ax = cx + R * Math.cos(ang);
+      const ay = cy + R * Math.sin(ang);
+      svg += `<line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" class="iknow-wire" />`;
+      svg += `<circle cx="${ax}" cy="${ay}" r="16" class="iknow-object" fill="var(--accent-light)" />`;
+      svg += `<text x="${ax}" y="${ay + 5}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(el)}</text>`;
+    });
+    svg += `<circle cx="${cx}" cy="${cy}" r="20" class="iknow-object" fill="var(--accent, #0f766e)" />`;
+    svg += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" class="iknow-bar-label" fill="white">${htmlEscape(center)}</text>`;
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || 'Molecule');
+  }
+
+  function renderCell(body, meta) {
+    const type = (meta.type || 'animal').toLowerCase();
+    const W = 320, H = 300;
+    let svg = svgOpen(W, H);
+    if (type === 'plant') {
+      svg += `<rect x="40" y="20" width="240" height="260" rx="18" class="iknow-wire" fill="none" />`;
+    }
+    svg += `<ellipse cx="160" cy="150" rx="120" ry="130" class="iknow-object" fill="none" />`;
+    svg += `<circle cx="160" cy="150" r="34" class="iknow-object" fill="var(--accent-light)" />`;
+    svg += `<text x="160" y="155" text-anchor="middle" class="iknow-bar-label">Nucleus</text>`;
+    svg += `<ellipse cx="95" cy="90" rx="22" ry="12" class="iknow-object" fill="none" />`;
+    svg += `<text x="95" y="94" text-anchor="middle" class="iknow-bar-label" font-size="9">Mito</text>`;
+    if (type === 'plant') {
+      svg += `<rect x="210" y="80" width="26" height="40" rx="4" class="iknow-object" fill="none" />`;
+      svg += `<text x="223" y="105" text-anchor="middle" class="iknow-bar-label" font-size="9">Chloro</text>`;
+    }
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || (type === 'plant' ? 'Plant cell' : 'Animal cell'));
+  }
+
+  function renderLayers(body, meta) {
+    const W = 320, H = 320, cx = 160, cy = 160;
+    const layers = [
+      { r: 130, label: 'Crust', color: '#d97706' },
+      { r: 100, label: 'Mantle', color: '#dc2626' },
+      { r: 70, label: 'Outer core', color: '#f59e0b' },
+      { r: 40, label: 'Inner core', color: '#fbbf24' },
+    ];
+    let svg = svgOpen(W, H);
+    layers.forEach((l) => {
+      svg += `<circle cx="${cx}" cy="${cy}" r="${l.r}" fill="${l.color}" opacity="0.25" />`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="${l.r}" class="iknow-wire" fill="none" />`;
+      svg += `<text x="${cx}" y="${cy - l.r + 14}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(l.label)}</text>`;
+    });
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || 'Earth layers');
+  }
+
+  function renderCycle(body, meta) {
+    const stages = body.split('\n').map((l) => l.trim()).filter((l) => l);
+    const W = 340, H = 300, cx = 170, cy = 150, R = 100;
+    let svg = svgOpen(W, H);
+    const n = stages.length || 4;
+    stages.forEach((s, i) => {
+      const ang = (i / n) * Math.PI * 2 - Math.PI / 2;
+      const x = cx + R * Math.cos(ang);
+      const y = cy + R * Math.sin(ang);
+      svg += `<circle cx="${x}" cy="${y}" r="26" class="iknow-object" fill="var(--accent-light)" />`;
+      svg += `<text x="${x}" y="${y + 4}" text-anchor="middle" class="iknow-bar-label">${htmlEscape(s)}</text>`;
+      const midAng = ang + (Math.PI * 2 / n) / 2;
+      svg += `<text x="${cx + R * Math.cos(midAng)}" y="${cy + R * Math.sin(midAng)}" text-anchor="middle" class="iknow-bar-label" font-size="14">→</text>`;
+    });
+    svg += '</svg>';
+    return wrapViz(svg, meta.caption || 'Cycle');
+  }
+
   function renderDiagram(body, meta) {
     const kind = (meta.kind || '').toLowerCase();
     if (kind === 'meeting' || kind === 'separating') return renderMeeting(body, meta);
@@ -562,6 +668,11 @@
     if (kind === 'function' || kind === 'curve') return renderFunction(body, meta);
     if (kind === '3d' || kind === 'three' || kind === 'axes3d') return render3D(body, meta);
     if (kind === 'geometry' || kind === 'triangle' || kind === 'circle' || kind === 'angle') return renderGeometry(body, meta);
+    if (kind === 'atom' || kind === 'atomic') return renderAtom(body, meta);
+    if (kind === 'molecule' || kind === 'bonding') return renderMolecule(body, meta);
+    if (kind === 'cell') return renderCell(body, meta);
+    if (kind === 'layers' || kind === 'earth') return renderLayers(body, meta);
+    if (kind === 'cycle') return renderCycle(body, meta);
     return renderAxes(body, meta);
   }
 
