@@ -270,6 +270,47 @@ class AdminUpdateRoleResponse(BaseModel):
     role: Role | None = None
 
 
+class LinkRequestResponse(BaseModel):
+    """A pending parent->student link request awaiting the student's consent."""
+
+    id: str
+    parent_id: str
+    parent_name: str
+    parent_email: EmailStr
+    student_id: str
+    status: str  # pending | approved | rejected
+    created_at: datetime
+
+
+class RequestChildLinkBody(BaseModel):
+    """Parent asks to link a student account (requires the student's approval)."""
+
+    student_email: EmailStr
+
+
+class RespondLinkRequestBody(BaseModel):
+    """Student approves or rejects a pending link request."""
+
+    request_id: str = Field(min_length=1, max_length=64)
+    approve: bool
+
+
+class CreateChildAccountBody(BaseModel):
+    """Parent creates a brand-new student account for their child."""
+
+    name: str = Field(min_length=1, max_length=120)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+
+
+class CreateChildAccountResponse(BaseModel):
+    """Result of a parent creating a child account (auto-linked)."""
+
+    child: ChildProfileResponse
+    student: UserResponse
+    message: str
+
+
 def new_user_id() -> str:
     """Generate a stable, unique user id."""
     return f"user_{uuid4().hex[:16]}"

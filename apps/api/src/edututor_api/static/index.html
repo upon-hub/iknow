@@ -461,6 +461,36 @@
   .summary-lines { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:7px; color:#3f444b; }
   .summary-lines li { display:flex; gap:8px; align-items:flex-start; }
   .summary-dot { width:7px; height:7px; border-radius:99px; background:var(--accent); margin-top:8px; flex:0 0 auto; }
+  .parent-topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+  .parent-topbar .who { display:flex; align-items:center; gap:10px; }
+  .parent-topbar .who .avatar { width:38px; height:38px; border-radius:99px; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:800; }
+  .parent-topbar .who .who-name { font-weight:800; }
+  .parent-topbar .who .who-role { color:var(--muted); font-size:12px; }
+  .parent-section { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:16px; }
+  .parent-section h3 { margin:0 0 4px; font-size:18px; }
+  .parent-section .sub { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .parent-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field { display:grid; gap:6px; margin-bottom:12px; }
+  .field label { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .field input { border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--bg); color:var(--ink); outline:none; }
+  .field input:focus { border-color:var(--accent); }
+  .parent-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+  .report-block { margin-top:14px; border-top:1px solid var(--line); padding-top:12px; }
+  .report-session { border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:10px; }
+  .report-session .rs-head { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  .report-session .rs-time { color:var(--muted); font-size:12px; }
+  .report-attempt { display:flex; gap:8px; align-items:center; padding:5px 0; font-size:13px; border-top:1px dashed var(--line); }
+  .report-attempt:first-of-type { border-top:0; }
+  .state-pill { font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px; }
+  .state-Owned, .state-Mastered { background:#e3f4ec; color:#1c6b4a; }
+  .state-Growing { background:#fdf1d7; color:#9a6b1c; }
+  .state-Started { background:#e3ecfb; color:#2a55a8; }
+  .state-Untouched { background:#efeae3; color:#7a6f63; }
+  .pending-note { background:var(--accent-soft, #fcf2e6); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--muted); margin-top:10px; }
+  .parent-wrap .msg { display:block; font-size:13px; font-weight:700; min-height:20px; }
+  .parent-wrap .msg.error { color:var(--danger); }
+  .parent-wrap .msg.ok { color:var(--accent); }
+  @media (max-width: 720px) { .parent-grid { grid-template-columns:1fr; } }
 
   
   .progress-head { margin-bottom:16px; }
@@ -1614,6 +1644,7 @@ async function bootAuthed() {
   if (currentUser.role === 'parent') { showParentHome(); return; }
   await loadCatalogue();
   await loadSubjects();
+  await checkPendingLinkRequests();
   const saved = await loadActiveCourse();
   if (saved && saved.pack_id) {
     const packId = saved.pack_id;
@@ -2972,19 +3003,87 @@ function retryLastChat(text) {
   sendChat();
 }
 
+async function checkPendingLinkRequests() {
+  try {
+    const requests = await api('/auth/link-requests');
+    if (!requests.length) return;
+    const items = requests.map(r => `
+      <div class="child-card" style="margin-bottom:10px;">
+        <div class="child-name">${escapeHtml(r.parent_name)} (${escapeHtml(r.parent_email)})</div>
+        <div class="child-email">wants to link to your account as a parent.</div>
+        <div class="parent-actions" style="margin-top:10px;">
+          <button class="btn accent small" onclick="respondLinkRequest('${escapeHtml(r.id)}', true)">Approve</button>
+          <button class="btn secondary small" onclick="respondLinkRequest('${escapeHtml(r.id)}', false)">Reject</button>
+        </div>
+      </div>
+    `).join('');
+    $('app').insertAdjacentHTML('afterbegin', `
+      <div class="parent-wrap" id="linkRequestBanner" style="margin-bottom:0;">
+        <section class="parent-section" style="margin-top:0;">
+          <h3>Parent link request</h3>
+          <p class="sub">A parent has asked to link to your account. Approve to let them see your progress.</p>
+          ${items}
+        </section>
+      </div>
+    `);
+  } catch (e) {
+    // Non-student accounts or no requests — ignore silently.
+  }
+}
+
+async function respondLinkRequest(requestId, approve) {
+  try {
+    await api('/auth/link-requests/respond', { method:'POST', body:JSON.stringify({ request_id: requestId, approve }) });
+    const banner = $('linkRequestBanner');
+    if (banner) banner.remove();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
 async function showParentHome() {
   $('app').innerHTML = `
     <div class="parent-wrap">
+      <div class="parent-topbar">
+        <div class="who">
+          <div class="avatar">${escapeHtml((currentUser.name || 'P').slice(0,1).toUpperCase())}</div>
+          <div>
+            <div class="who-name">${escapeHtml(currentUser.name || '')}</div>
+            <div class="who-role">${escapeHtml(currentUser.email || '')} · parent</div>
+          </div>
+        </div>
+        <div class="parent-actions">
+          <button class="btn secondary small" onclick="showParentSettings()">Account settings</button>
+          <button class="btn ghost-danger small" onclick="doLogout()">Sign out</button>
+        </div>
+      </div>
+
       <section class="parent-hero">
         <div class="eyebrow">Parent view</div>
         <h2>Link a child account to see progress in plain English.</h2>
         <p>No raw scores, no rankings, and no student answer transcripts. You see only enough to support the next conversation at home.</p>
         <div class="link-row">
           <input id="childEmail" type="email" placeholder="student@example.com" onkeydown="if(event.key==='Enter') linkChild()" />
-          <button class="btn accent" onclick="linkChild()">Link child</button>
+          <button class="btn accent" onclick="linkChild()">Request link</button>
         </div>
         <div id="parentError" class="error"></div>
+        <div class="pending-note">Linking an existing student account now requires the student's approval. They'll see your request the next time they sign in.</div>
       </section>
+
+      <section class="parent-section">
+        <h3>Create a child account</h3>
+        <p class="sub">No account yet? Create one for your child here — it's linked to you automatically.</p>
+        <div class="parent-grid">
+          <div class="field"><label>Child name</label><input id="newChildName" type="text" placeholder="e.g. Alex" /></div>
+          <div class="field"><label>Child email</label><input id="newChildEmail" type="email" placeholder="child@example.com" /></div>
+          <div class="field"><label>Password</label><input id="newChildPassword" type="password" placeholder="At least 8 characters" /></div>
+        </div>
+        <div class="parent-actions">
+          <button class="btn accent" onclick="createChildAccount()">Create child account</button>
+        </div>
+        <div id="createChildMsg" class="msg" style="margin-top:10px;"></div>
+      </section>
+
       <div id="children" class="child-list"><div class="child-card">Loading linked children…</div></div>
     </div>
   `;
@@ -2997,7 +3096,7 @@ async function refreshChildren() {
     const res = await api('/api/parent/children');
     const children = res.children || [];
     if (!children.length) {
-      holder.innerHTML = `<div class="child-card"><div class="child-name">No linked child yet</div><div class="child-email">Create or sign in to the student's account first, then link their email here.</div></div>`;
+      holder.innerHTML = `<div class="child-card"><div class="child-name">No linked child yet</div><div class="child-email">Create a child account above, or request to link an existing student account.</div></div>`;
       return;
     }
     const cards = [];
@@ -3019,13 +3118,16 @@ async function refreshChildren() {
       cards.push(`
         <article class="child-card">
           <div class="child-top">
-            <div class="avatar">S</div>
+            <div class="avatar">${escapeHtml((child.name || 'S').slice(0,1).toUpperCase())}</div>
             <div style="flex:1">
               <div class="child-name">${escapeHtml(child.name)}</div>
               <div class="child-email">${escapeHtml(child.email)}</div>
               ${courseTags.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${courseTags.map(t => `<span class="chip">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
             </div>
-            <button class="btn secondary small" onclick="unlinkChild('${escapeHtml(child.id)}')">Remove</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn secondary small" onclick="showChildReport('${escapeHtml(child.id)}','${escapeHtml(child.name)}')">Report</button>
+              <button class="btn secondary small" onclick="unlinkChild('${escapeHtml(child.id)}')">Remove</button>
+            </div>
           </div>
           <ul class="summary-lines">
             ${lines.map(line => `<li><span class="summary-dot"></span><span>${escapeHtml(line)}</span></li>`).join('')}
@@ -3046,17 +3148,134 @@ async function linkChild() {
   const email = input.value.trim();
   if (!email) { err.textContent = 'Enter the student account email.'; return; }
   try {
-    await api('/api/parent/children/link', { method:'POST', body:JSON.stringify({ student_email:email }) });
+    const res = await api('/api/parent/children/link', { method:'POST', body:JSON.stringify({ student_email:email }) });
     input.value = '';
-    await refreshChildren();
+    err.textContent = res.message || 'Link request sent.';
+    err.className = 'msg ok';
   } catch (e) {
     err.textContent = e.message;
+    err.className = 'error';
+  }
+}
+
+async function createChildAccount() {
+  const name = $('newChildName').value.trim();
+  const email = $('newChildEmail').value.trim();
+  const password = $('newChildPassword').value;
+  const msg = $('createChildMsg');
+  msg.className = 'msg error';
+  if (!name) { msg.textContent = 'Enter the child name.'; return; }
+  if (!email) { msg.textContent = 'Enter the child email.'; return; }
+  if (password.length < 8) { msg.textContent = 'Password must be at least 8 characters.'; return; }
+  try {
+    await api('/auth/children/create-account', { method:'POST', body:JSON.stringify({ name, email, password }) });
+    $('newChildName').value = '';
+    $('newChildEmail').value = '';
+    $('newChildPassword').value = '';
+    msg.textContent = 'Child account created and linked.';
+    msg.className = 'msg ok';
+    await refreshChildren();
+  } catch (e) {
+    msg.textContent = e.message;
+  }
+}
+
+async function showChildReport(childId, childName) {
+  const holder = $('children');
+  try {
+    const reports = await api(`/api/parent/${childId}/report`);
+    if (!reports.length) {
+      holder.insertAdjacentHTML('afterbegin', `<div class="child-card"><div class="child-name">${escapeHtml(childName)} — no sessions yet</div><div class="child-email">Once they complete a tutor session, outcomes appear here.</div></div>`);
+      return;
+    }
+    const blocks = reports.map(r => {
+      const attempts = (r.attempts || []).map(a => {
+        const state = a.display_state || 'Untouched';
+        return `<div class="report-attempt"><span class="state-pill state-${escapeHtml(state)}">${escapeHtml(state)}</span><span style="flex:1">${escapeHtml((a.concept_id || '').replace(/_/g,' '))}</span><span class="rs-time">${a.time_spent_seconds != null ? a.time_spent_seconds + 's' : ''}</span></div>`;
+      }).join('');
+      const mins = Math.round((r.total_time_seconds || 0) / 60);
+      return `<div class="report-session"><div class="rs-head"><span>${escapeHtml(childName)}</span><span class="rs-time">${mins} min · ${new Date(r.started_at).toLocaleDateString()}</span></div>${attempts || '<div class="muted">No attempts recorded.</div>'}</div>`;
+    }).join('');
+    holder.insertAdjacentHTML('afterbegin', `<div class="child-card"><div class="child-name">${escapeHtml(childName)} — study report</div><div class="report-block">${blocks}</div><div class="parent-actions" style="margin-top:10px;"><button class="btn secondary small" onclick="refreshChildren()">Close report</button></div></div>`);
+  } catch (e) {
+    holder.insertAdjacentHTML('afterbegin', `<div class="child-card">Could not load report: ${escapeHtml(e.message)}</div>`);
   }
 }
 
 async function unlinkChild(childId) {
   await api(`/api/parent/children/${childId}`, { method:'DELETE' });
   await refreshChildren();
+}
+
+async function showParentSettings() {
+  $('app').innerHTML = `
+    <div class="parent-wrap">
+      <div class="parent-topbar">
+        <div class="who">
+          <div class="avatar">${escapeHtml((currentUser.name || 'P').slice(0,1).toUpperCase())}</div>
+          <div>
+            <div class="who-name">Account settings</div>
+            <div class="who-role">${escapeHtml(currentUser.email || '')}</div>
+          </div>
+        </div>
+        <button class="btn secondary small" onclick="showParentHome()">← Back</button>
+      </div>
+
+      <section class="parent-section">
+        <h3>Profile</h3>
+        <p class="sub">Update your display name.</p>
+        <div class="field"><label>Name</label><input id="parentName" type="text" value="${escapeHtml(currentUser.name || '')}" /></div>
+        <div class="parent-actions"><button class="btn accent" onclick="saveParentName()">Save name</button></div>
+        <div id="parentNameMsg" class="msg" style="margin-top:10px;"></div>
+      </section>
+
+      <section class="parent-section">
+        <h3>Change password</h3>
+        <p class="sub">Update the password you use to sign in.</p>
+        <div class="field"><label>Current password</label><input id="parentCurrentPassword" type="password" placeholder="••••••••" /></div>
+        <div class="field"><label>New password</label><input id="parentNewPassword" type="password" placeholder="At least 8 characters" /></div>
+        <div class="field"><label>Confirm new password</label><input id="parentConfirmPassword" type="password" placeholder="Re-type new password" /></div>
+        <div class="parent-actions"><button class="btn accent" onclick="changeParentPassword()">Update password</button></div>
+        <div id="parentPasswordMsg" class="msg" style="margin-top:10px;"></div>
+      </section>
+    </div>
+  `;
+}
+
+async function saveParentName() {
+  const name = $('parentName').value.trim();
+  const msg = $('parentNameMsg');
+  msg.className = 'msg error';
+  if (!name) { msg.textContent = 'Name is required.'; return; }
+  try {
+    await api('/auth/profile', { method:'PATCH', body:JSON.stringify({ name, selected_subjects: [], selected_pack_ids: [] }) });
+    currentUser = await api('/auth/me');
+    msg.textContent = 'Name updated.';
+    msg.className = 'msg ok';
+  } catch (e) {
+    msg.textContent = e.message;
+  }
+}
+
+async function changeParentPassword() {
+  const current = $('parentCurrentPassword').value;
+  const newPass = $('parentNewPassword').value;
+  const confirm = $('parentConfirmPassword').value;
+  const msg = $('parentPasswordMsg');
+  msg.className = 'msg error';
+  if (!current) { msg.textContent = 'Enter your current password.'; return; }
+  if (newPass.length < 8) { msg.textContent = 'New password must be at least 8 characters.'; return; }
+  if (newPass !== confirm) { msg.textContent = 'New passwords do not match.'; return; }
+  try {
+    await api('/auth/change-password', { method:'POST', body:JSON.stringify({ current_password: current, new_password: newPass }) });
+    $('parentCurrentPassword').value = '';
+    $('parentNewPassword').value = '';
+    $('parentConfirmPassword').value = '';
+    msg.textContent = 'Password updated.';
+    msg.className = 'msg ok';
+  } catch (e) {
+    msg.textContent = e.message;
+  }
 }
 
 function applyTheme() {

@@ -13,6 +13,7 @@ import secrets
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import aiosqlite
 from jose import JWTError, jwt
@@ -23,6 +24,8 @@ from edututor_api.auth.models import (
     ChildProfileCreate,
     ChildProfileResponse,
     ChildProfileUpdate,
+    CreateChildAccountBody,
+    LinkRequestResponse,
     PasswordResetResponse,
     ProfilesResponse,
     Role,
@@ -159,6 +162,24 @@ async def _ensure_schema() -> None:
                     FOREIGN KEY(user_id) REFERENCES users(id)
                 )
                 """
+            )
+            await db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS link_requests (
+                    id           TEXT PRIMARY KEY,
+                    parent_id    TEXT NOT NULL,
+                    student_id   TEXT NOT NULL,
+                    status       TEXT NOT NULL DEFAULT 'pending'
+                                 CHECK (status IN ('pending','approved','rejected')),
+                    created_at   TEXT NOT NULL,
+                    responded_at TEXT,
+                    FOREIGN KEY(parent_id)  REFERENCES users(id),
+                    FOREIGN KEY(student_id) REFERENCES users(id)
+                )
+                """
+            )
+            await db.execute(
+                "CREATE INDEX IF NOT EXISTS idx_link_requests_student ON link_requests(student_id)"
             )
             await db.execute(
                 "CREATE INDEX IF NOT EXISTS idx_reset_user ON password_reset_tokens(user_id)"
@@ -1008,6 +1029,8 @@ async def admin_delete_user(user_id: str) -> str | None:
             ("child_profiles", "parent_id"),
             ("child_profiles", "linked_user_id"),
             ("password_reset_tokens", "user_id"),
+            ("link_requests", "parent_id"),
+            ("link_requests", "student_id"),
             ("user_packs", "user_id"),
             ("user_subjects", "user_id"),
         ):
@@ -1033,3 +1056,194 @@ async def admin_update_role(user_id: str, role: Role) -> tuple[str, Role] | None
         )
         await db.commit()
         return str(row["email"]), role
+
+
+# ---- parent <-> student link consent ---------------------------------------
+
+
+def _link_request_row_to_response(row: aiosqlite.Row) -> LinkRequestResponse:
+    return LinkRequestResponse(
+        id=row["id"],
+        parent_id=row["parent_id"],
+        parent_name=row["parent_name"],
+        parent_email=row["parent_email"],
+        student_id=row["student_id"],
+        status=row["status"],
+        created_at=datetime.fromisoformat(row["created_at"]),
+    )
+
+
+async def request_child_link(parent: UserResponse, student_email: str) -> LinkRequestResponse:
+    """Create a pending link request that the student must approve.
+
+    The parent is NOT linked until the student consents. If a pending request
+    already exists for this parent+student, it is returned as-is (idempotent).
+    """
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    student = await get_user_by_email(student_email)
+    if student is None:
+        raise LookupError("no student account with that email")
+    if student.role != Role.STUDENT:
+        raise LookupError("that email belongs to a parent account, not a student")
+
+    now = utcnow()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        # Idempotent: return an existing pending request for this pair.
+        cur = await db.execute(
+            """
+            SELECT lr.*, p.name AS parent_name, p.email AS parent_email
+              FROM link_requests lr
+              JOIN users p ON p.id = lr.parent_id
+             WHERE lr.parent_id = ? AND lr.student_id = ? AND lr.status = 'pending'
+            """,
+            (parent.id, student.id),
+        )
+        row = await cur.fetchone()
+        if row is not None:
+            return _link_request_row_to_response(row)
+
+        request_id = f"lr_{uuid4().hex[:16]}"
+        await db.execute(
+            """
+            INSERT INTO link_requests (id, parent_id, student_id, status, created_at)
+            VALUES (?, ?, ?, 'pending', ?)
+            """,
+            (request_id, parent.id, student.id, now.isoformat()),
+        )
+        await db.commit()
+        cur = await db.execute(
+            """
+            SELECT lr.*, p.name AS parent_name, p.email AS parent_email
+              FROM link_requests lr
+              JOIN users p ON p.id = lr.parent_id
+             WHERE lr.id = ?
+            """,
+            (request_id,),
+        )
+        row = await cur.fetchone()
+    if row is None:
+        raise RuntimeError("failed to create link request")
+    return _link_request_row_to_response(row)
+
+
+async def list_pending_link_requests(student: UserResponse) -> list[LinkRequestResponse]:
+    """Return pending link requests addressed to this student."""
+
+    if student.role != Role.STUDENT:
+        raise PermissionError("students only")
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            """
+            SELECT lr.*, p.name AS parent_name, p.email AS parent_email
+              FROM link_requests lr
+              JOIN users p ON p.id = lr.parent_id
+             WHERE lr.student_id = ? AND lr.status = 'pending'
+             ORDER BY lr.created_at DESC
+            """,
+            (student.id,),
+        )
+        rows = await cur.fetchall()
+    return [_link_request_row_to_response(row) for row in rows]
+
+
+async def respond_to_link_request(
+    student: UserResponse, request_id: str, approve: bool
+) -> LinkRequestResponse:
+    """Approve or reject a pending link request addressed to this student.
+
+    On approval, a linked child profile is created (or returned if it already
+    exists) so the parent immediately sees the child in their dashboard.
+    """
+
+    if student.role != Role.STUDENT:
+        raise PermissionError("students only")
+    await _ensure_schema()
+    now = utcnow()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            """
+            SELECT lr.*, p.name AS parent_name, p.email AS parent_email
+              FROM link_requests lr
+              JOIN users p ON p.id = lr.parent_id
+             WHERE lr.id = ? AND lr.student_id = ? AND lr.status = 'pending'
+            """,
+            (request_id, student.id),
+        )
+        row = await cur.fetchone()
+        if row is None:
+            raise LookupError("link request not found")
+        new_status = "approved" if approve else "rejected"
+        await db.execute(
+            "UPDATE link_requests SET status = ?, responded_at = ? WHERE id = ?",
+            (new_status, now.isoformat(), request_id),
+        )
+        if approve:
+            # Create the linked child profile if it does not already exist.
+            cur = await db.execute(
+                "SELECT * FROM child_profiles WHERE parent_id = ? AND linked_user_id = ?",
+                (row["parent_id"], student.id),
+            )
+            existing = await cur.fetchone()
+            if existing is None:
+                child_id = new_child_id()
+                await db.execute(
+                    """
+                    INSERT INTO child_profiles (
+                        id, parent_id, name, email, curriculum, level,
+                        subject_focus, notes, linked_user_id, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, '', '', '', '', ?, ?, ?)
+                    """,
+                    (
+                        child_id,
+                        row["parent_id"],
+                        student.name,
+                        student.email,
+                        student.id,
+                        now.isoformat(),
+                        now.isoformat(),
+                    ),
+                )
+        await db.commit()
+        cur = await db.execute(
+            """
+            SELECT lr.*, p.name AS parent_name, p.email AS parent_email
+              FROM link_requests lr
+              JOIN users p ON p.id = lr.parent_id
+             WHERE lr.id = ?
+            """,
+            (request_id,),
+        )
+        row = await cur.fetchone()
+    if row is None:
+        raise RuntimeError("failed to update link request")
+    return _link_request_row_to_response(row)
+
+
+async def create_child_account(
+    parent: UserResponse, data: CreateChildAccountBody
+) -> tuple[ChildProfileResponse, UserResponse]:
+    """Create a brand-new student account for a child and auto-link it to the parent.
+
+    Returns (child_profile, student_user). Raises ValueError on duplicate email.
+    """
+
+    if parent.role != Role.PARENT:
+        raise PermissionError("parents only")
+    await _ensure_schema()
+    student = await register_user(
+        UserCreate(
+            email=data.email,
+            password=data.password,
+            name=data.name,
+            role=Role.STUDENT,
+        )
+    )
+    child = await link_child_by_email(parent, data.email)
+    return child, student

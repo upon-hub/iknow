@@ -13,10 +13,15 @@ from edututor_api.auth.models import (
     ChildProfileCreate,
     ChildProfileResponse,
     ChildProfileUpdate,
+    CreateChildAccountBody,
+    CreateChildAccountResponse,
+    LinkRequestResponse,
     PasswordResetConfirm,
     PasswordResetRequest,
     PasswordResetResponse,
     ProfilesResponse,
+    RequestChildLinkBody,
+    RespondLinkRequestBody,
     StudentProfileResponse,
     StudentProfileSetup,
     UserCreate,
@@ -29,14 +34,18 @@ from edututor_api.auth.service import (
     change_password,
     confirm_password_reset,
     convert_to_parent,
+    create_child_account,
     create_child_profile,
     create_session_token,
     get_active_course,
     get_profiles_bundle,
     get_student_profile,
     list_child_profiles_for_user,
+    list_pending_link_requests,
     register_user,
+    request_child_link,
     request_password_reset,
+    respond_to_link_request,
     set_active_course,
     unlink_child,
     update_child_profile,
@@ -240,4 +249,62 @@ async def become_parent(
     return BecomeParentResponse(
         user=updated,
         message="Account converted to parent. Sign in again if anything looks stale.",
+    )
+
+
+@router.post("/children/link-request", response_model=LinkRequestResponse)
+async def request_link(
+    body: RequestChildLinkBody,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> LinkRequestResponse:
+    """Parent requests to link a student account; the student must approve."""
+    try:
+        return await request_child_link(parent, body.student_email.strip().lower())
+    except (LookupError, ValueError) as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+@router.get("/link-requests", response_model=list[LinkRequestResponse])
+async def list_link_requests(
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> list[LinkRequestResponse]:
+    """Pending link requests addressed to the current student."""
+    try:
+        return await list_pending_link_requests(user)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+
+
+@router.post("/link-requests/respond", response_model=LinkRequestResponse)
+async def respond_link(
+    body: RespondLinkRequestBody,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> LinkRequestResponse:
+    """Student approves or rejects a pending link request."""
+    try:
+        return await respond_to_link_request(user, body.request_id, body.approve)
+    except (LookupError, ValueError) as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+
+
+@router.post(
+    "/children/create-account",
+    response_model=CreateChildAccountResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_child_account_route(
+    body: CreateChildAccountBody,
+    parent: UserResponse = Depends(current_parent),  # noqa: B008
+) -> CreateChildAccountResponse:
+    """Parent creates a brand-new student account for a child (auto-linked)."""
+    try:
+        child, student = await create_child_account(parent, body)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    return CreateChildAccountResponse(
+        child=child,
+        student=student,
+        message="Child account created and linked.",
     )

@@ -73,6 +73,34 @@ def _login(client: TestClient, email: str) -> dict[str, Any]:
     return body
 
 
+def _link_child_with_consent(
+    client: TestClient, student_email: str, parent_email: str
+) -> dict[str, Any]:
+    """Full consent flow: parent requests, student approves, parent re-links.
+
+    Returns the approved link-request body. Leaves the client logged in as the
+    parent (the last login in the sequence).
+    """
+    # Parent requests the link.
+    req: dict[str, Any] = client.post(
+        "/api/parent/children/link", json={"student_email": student_email}
+    ).json()
+    assert req["pending"] is True
+    request_id = req["request_id"]
+
+    # Student approves.
+    _login(client, student_email)
+    approved: dict[str, Any] = client.post(
+        "/auth/link-requests/respond",
+        json={"request_id": request_id, "approve": True},
+    ).json()
+    assert approved["status"] == "approved"
+
+    # Back to the parent.
+    _login(client, parent_email)
+    return approved
+
+
 def test_health_reports_offline_grading(client: TestClient) -> None:
     body = client.get("/api/health").json()
     assert body["status"] == "ok"
@@ -142,9 +170,7 @@ def test_parent_rollup_is_score_free(client: TestClient, ready_pack_id: str) -> 
 
     # Switch to the parent account and link the student before viewing the rollup.
     _register_parent(client)
-    client.post(
-        "/api/parent/children/link", json={"student_email": "student@example.com"}
-    ).raise_for_status()
+    _link_child_with_consent(client, "student@example.com", "parent@example.com")
     rollup = client.get(f"/api/parent/{student_id}").json()
     assert rollup["student_id"] == student_id
     assert rollup["total_sessions"] == 1
@@ -702,16 +728,15 @@ def test_parent_linking_and_dashboard(client: TestClient) -> None:
     student = _register_student(client, email="student2@example.com")
     _ = _register_parent(client, email="parent2@example.com")
 
-    # Link child by email.
-    link = client.post(
-        "/api/parent/children/link", json={"student_email": "student2@example.com"}
-    ).json()
-    assert link["linked_user_id"] == student["id"]
-    assert link["email"] == "student2@example.com"
+    # Link child by email (with student consent).
+    approved = _link_child_with_consent(
+        client, "student2@example.com", "parent2@example.com"
+    )
+    assert approved["student_id"] == student["id"]
 
     # List children.
     children = client.get("/api/parent/children").json()["children"]
-    assert any(c["id"] == link["id"] for c in children)
+    assert any(c["linked_user_id"] == student["id"] for c in children)
 
     # Parent rollup includes time spent and next focus.
     rollup = client.get(f"/api/parent/{student['id']}").json()
@@ -720,12 +745,13 @@ def test_parent_linking_and_dashboard(client: TestClient) -> None:
     assert "next_focus" in rollup
 
     # Unlink child.
+    child = next(c for c in children if c["linked_user_id"] == student["id"])
     unlink = client.delete(
-        f"/api/parent/children/{link['id']}"
+        f"/api/parent/children/{child['id']}"
     ).json()
     assert unlink["status"] == "unlinked"
     children = client.get("/api/parent/children").json()["children"]
-    assert not any(c["id"] == link["id"] for c in children)
+    assert not any(c["linked_user_id"] == student["id"] for c in children)
 
 
 def test_tutor_system_prompt_contains_dsl_and_guardrails(
@@ -794,10 +820,9 @@ def test_student_can_become_parent_and_keep_profile(client: TestClient) -> None:
 def test_parent_can_manage_child_courses(client: TestClient, ready_pack_id: str) -> None:
     student = _register_student(client, email="student-courses@example.com")
     _register_parent(client, email="parent-courses@example.com")
-    link = client.post(
-        "/api/parent/children/link", json={"student_email": "student-courses@example.com"}
-    ).json()
-    assert link["linked_user_id"] == student["id"]
+    _link_child_with_consent(
+        client, "student-courses@example.com", "parent-courses@example.com"
+    )
 
     # Initially the child has no selected courses.
     courses = client.get(f"/api/parent/{student['id']}/courses").json()["courses"]
@@ -831,9 +856,9 @@ def test_parent_report_is_parent_safe_and_includes_time(
     client.post(f"/api/session/{sid}/turn", json={"answer": start["sample_answers"]["strong"]})
 
     _register_parent(client, email="parent-report@example.com")
-    client.post(
-        "/api/parent/children/link", json={"student_email": "student-report@example.com"}
-    ).raise_for_status()
+    _link_child_with_consent(
+        client, "student-report@example.com", "parent-report@example.com"
+    )
 
     report = client.get(f"/api/parent/{student['id']}/report").json()
     assert len(report) == 1

@@ -54,7 +54,6 @@ from edututor_api.auth.models import (
 from edututor_api.auth.routes import router as auth_router
 from edututor_api.auth.service import (
     init_auth,
-    link_child_by_email,
     list_linked_children_for_parent,
     unlink_child,
     update_child_courses,
@@ -1625,15 +1624,20 @@ async def link_child(
     req: LinkChildRequest,
     parent: UserResponse = Depends(current_parent),  # noqa: B008
 ) -> dict[str, Any]:
-    """Parent links their account to a child by the child\'s email."""
+    """Parent requests to link a child by email; the child must approve first."""
+    from edututor_api.auth.service import request_child_link
+
     try:
-        result = await link_child_by_email(parent, req.student_email.strip().lower())
+        result = await request_child_link(parent, req.student_email.strip().lower())
         return {
-            "linked": True,
-            "id": result.id,
-            "email": result.email,
-            "linked_user_id": result.linked_user_id,
-            "linked_email": result.email,
+            "linked": False,
+            "pending": True,
+            "request_id": result.id,
+            "student_id": result.student_id,
+            "message": (
+                "Link request sent. The student must approve it before you can "
+                "see their progress."
+            ),
         }
     except (LookupError, ValueError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
