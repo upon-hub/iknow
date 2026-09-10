@@ -1246,7 +1246,7 @@ async def chat_start(
         credential_schema=pack.credential_schema,
         question=question,
         sample_answers=_samples_for_phase(pack, session.phase),
-        welcome=f"Let\\'s work on {concept_id.replace('_', ' ').title()}.",
+        welcome=f"Let\'s work on {concept_id.replace('_', ' ').title()}.",
         concepts=concepts,
         concept_index=concept_index,
     )
