@@ -1183,6 +1183,7 @@ function showAuth(mode = authMode) {
   window.__registerAdvancing = false;
   const isLogin = authMode === 'login';
   const isRegister = authMode === 'register';
+  const isForgot = authMode === 'forgot';
   const initialRole = window.__authRole || 'student';
   $('app').innerHTML = `
     <section class="auth-shell">
@@ -1199,7 +1200,7 @@ function showAuth(mode = authMode) {
             </div>
           </div>
           <div class="auth-form" id="authFormPanel">
-            ${isRegister ? registerStepHtml() : loginFormHtml()}
+            ${isForgot ? forgotFormHtml() : (isRegister ? registerStepHtml() : loginFormHtml())}
           </div>
         </div>
         <div class="landing-footer" data-reveal>
@@ -1322,6 +1323,9 @@ function loginFormHtml() {
     <div style="text-align:center;margin-top:12px;">
       <button class="btn text" onclick="showAuth('register')">New here? Create an account</button>
     </div>
+    <div style="text-align:center;margin-top:4px;">
+      <button class="btn text" onclick="showAuth('forgot')">Forgot your password?</button>
+    </div>
   `;
 }
 
@@ -1329,6 +1333,149 @@ function setRegisterRole(role) {
   window.__authRole = role;
   document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
   document.getElementById(role === 'student' ? 'roleStudent' : 'roleParent').classList.add('selected');
+}
+
+function forgotFormHtml() {
+  return `
+    <div class="tabs">
+      <button class="tab" onclick="showAuth('login')">Sign in</button>
+      <button class="tab" onclick="showAuth('register')">Create account</button>
+    </div>
+    <div id="authError" class="error"></div>
+    <h3 style="margin:0 0 18px;font-size:22px;">Reset your password</h3>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:13px;">Enter your account email and we'll send you a reset link.</p>
+    <div class="field">
+      <label>Email</label>
+      <input id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter') requestPasswordReset()" />
+    </div>
+    <button class="btn accent" id="forgotSubmitBtn" style="width:100%;margin-top:8px" onclick="requestPasswordReset()">Send reset link</button>
+    <div id="forgotMsg" class="hint" style="margin-top:12px;"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="btn text" onclick="showAuth('login')">Back to sign in</button>
+    </div>
+  `;
+}
+
+function forgotConfirmHtml() {
+  return `
+    <div class="tabs">
+      <button class="tab" onclick="showAuth('login')">Sign in</button>
+      <button class="tab" onclick="showAuth('register')">Create account</button>
+    </div>
+    <div id="authError" class="error"></div>
+    <h3 style="margin:0 0 18px;font-size:22px;">Choose a new password</h3>
+    <div class="field">
+      <label>Reset token</label>
+      <input id="forgotToken" type="text" autocomplete="off" placeholder="Paste the token from your email" />
+    </div>
+    <div class="field">
+      <label>New password</label>
+      <div class="password-field">
+        <input id="forgotPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" oninput="checkForgotPasswordsMatch()" />
+        <button type="button" class="toggle-password" onclick="togglePassword('forgotPassword', this)">Show</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Confirm new password</label>
+      <div class="password-field">
+        <input id="forgotPasswordConfirm" type="password" autocomplete="new-password" placeholder="Re-type your password" oninput="checkForgotPasswordsMatch()" />
+        <button type="button" class="toggle-password" onclick="togglePassword('forgotPasswordConfirm', this)">Show</button>
+      </div>
+      <div id="forgotPasswordMatchHint" class="hint"></div>
+    </div>
+    <button class="btn accent" id="forgotSubmitBtn" style="width:100%;margin-top:8px" onclick="confirmPasswordReset()">Reset password</button>
+    <div id="forgotMsg" class="hint" style="margin-top:12px;"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="btn text" onclick="showAuth('login')">Back to sign in</button>
+    </div>
+  `;
+}
+
+function checkForgotPasswordsMatch() {
+  const pw = $('forgotPassword').value;
+  const confirm = $('forgotPasswordConfirm').value;
+  const hint = $('forgotPasswordMatchHint');
+  if (!confirm) { hint.textContent = ''; return; }
+  if (pw !== confirm) { hint.textContent = 'Passwords do not match.'; hint.style.color = 'var(--danger)'; }
+  else { hint.textContent = 'Passwords match.'; hint.style.color = 'var(--accent)'; }
+}
+
+async function requestPasswordReset() {
+  const email = $('forgotEmail').value.trim();
+  const err = $('authError');
+  const msg = $('forgotMsg');
+  const btn = $('forgotSubmitBtn');
+  err.textContent = '';
+  msg.textContent = '';
+  if (!email) { err.textContent = 'Enter your email address.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email address.'; return; }
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const res = await api('/auth/password-reset/request', { method:'POST', body:JSON.stringify({ email }) });
+    // If SMTP is not configured, the backend returns the token directly so the
+    // flow can still be completed. Surface it and move to the confirm step.
+    if (res.reset_token) {
+      window.__forgotToken = res.reset_token;
+      showForgotConfirm(res.reset_token);
+    } else {
+      msg.textContent = res.message || 'If the account exists, a reset link has been sent.';
+      msg.style.color = 'var(--accent)';
+    }
+  } catch (e) {
+    err.textContent = e.message || 'Something went wrong. Please try again.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Send reset link';
+  }
+}
+
+function showForgotConfirm(token) {
+  authMode = 'forgot-confirm';
+  $('app').innerHTML = `
+    <section class="auth-shell">
+      <div class="landing-shell">
+        <div class="auth-card">
+          <div class="auth-hero" id="authHero">
+            <div class="eyebrow">A calm AI tutor for real curriculum work</div>
+            <h1>Ask, practise, and <span class="accent-underline">understand</span> — without a dashboard in the way.</h1>
+            <p>Students get one clear chat-style workspace built on real NCEA, Cambridge, and IB content. Parents get a simple, safe progress summary only after linking a child account.</p>
+          </div>
+          <div class="auth-form" id="authFormPanel">
+            ${forgotConfirmHtml()}
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+  if (token) { $('forgotToken').value = token; }
+}
+
+async function confirmPasswordReset() {
+  const token = $('forgotToken').value.trim();
+  const password = $('forgotPassword').value;
+  const confirm = $('forgotPasswordConfirm').value;
+  const err = $('authError');
+  const msg = $('forgotMsg');
+  const btn = $('forgotSubmitBtn');
+  err.textContent = '';
+  msg.textContent = '';
+  if (!token) { err.textContent = 'Enter the reset token from your email.'; return; }
+  if (password.length < 8) { err.textContent = 'Password must be at least 8 characters.'; return; }
+  if (password !== confirm) { err.textContent = 'Passwords do not match.'; return; }
+  btn.disabled = true; btn.textContent = 'Resetting…';
+  try {
+    const res = await api('/auth/password-reset/confirm', { method:'POST', body:JSON.stringify({ token, new_password: password }) });
+    if (res.status === 'ok') {
+      msg.textContent = 'Password updated. You can now sign in.';
+      msg.style.color = 'var(--accent)';
+      setTimeout(() => showAuth('login'), 1500);
+    } else {
+      err.textContent = res.message || 'Reset failed.';
+    }
+  } catch (e) {
+    err.textContent = e.message || 'Something went wrong. Please try again.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Reset password';
+  }
 }
 
 function advanceRegisterStep() {
@@ -3076,7 +3223,21 @@ async function showParentHome() {
         <div class="parent-grid">
           <div class="field"><label>Child name</label><input id="newChildName" type="text" placeholder="e.g. Alex" /></div>
           <div class="field"><label>Child email</label><input id="newChildEmail" type="email" placeholder="child@example.com" /></div>
-          <div class="field"><label>Password</label><input id="newChildPassword" type="password" placeholder="At least 8 characters" /></div>
+          <div class="field">
+            <label>Password</label>
+            <div class="password-field">
+              <input id="newChildPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" oninput="checkChildPasswordsMatch()" />
+              <button type="button" class="toggle-password" onclick="togglePassword('newChildPassword', this)">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Confirm password</label>
+            <div class="password-field">
+              <input id="newChildPasswordConfirm" type="password" autocomplete="new-password" placeholder="Re-type the password" oninput="checkChildPasswordsMatch()" />
+              <button type="button" class="toggle-password" onclick="togglePassword('newChildPasswordConfirm', this)">Show</button>
+            </div>
+            <div id="childPasswordMatchHint" class="hint"></div>
+          </div>
         </div>
         <div class="parent-actions">
           <button class="btn accent" onclick="createChildAccount()">Create child account</button>
@@ -3158,20 +3319,33 @@ async function linkChild() {
   }
 }
 
+function checkChildPasswordsMatch() {
+  const pw = $('newChildPassword').value;
+  const confirm = $('newChildPasswordConfirm').value;
+  const hint = $('childPasswordMatchHint');
+  if (!confirm) { hint.textContent = ''; return; }
+  if (pw !== confirm) { hint.textContent = 'Passwords do not match.'; hint.style.color = 'var(--danger)'; }
+  else { hint.textContent = 'Passwords match.'; hint.style.color = 'var(--accent)'; }
+}
+
 async function createChildAccount() {
   const name = $('newChildName').value.trim();
   const email = $('newChildEmail').value.trim();
   const password = $('newChildPassword').value;
+  const confirm = $('newChildPasswordConfirm').value;
   const msg = $('createChildMsg');
   msg.className = 'msg error';
   if (!name) { msg.textContent = 'Enter the child name.'; return; }
   if (!email) { msg.textContent = 'Enter the child email.'; return; }
   if (password.length < 8) { msg.textContent = 'Password must be at least 8 characters.'; return; }
+  if (password !== confirm) { msg.textContent = 'Passwords do not match.'; return; }
   try {
     await api('/auth/children/create-account', { method:'POST', body:JSON.stringify({ name, email, password }) });
     $('newChildName').value = '';
     $('newChildEmail').value = '';
     $('newChildPassword').value = '';
+    $('newChildPasswordConfirm').value = '';
+    $('childPasswordMatchHint').textContent = '';
     msg.textContent = 'Child account created and linked.';
     msg.className = 'msg ok';
     await refreshChildren();
