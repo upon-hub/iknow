@@ -8,8 +8,8 @@ criteria:
   merit: Explains the reasoning behind each algebraic step in a familiar context.
   excellence: Links multiple algebraic ideas and justifies conclusions in an unfamiliar
     or extended context.
-  standard_code: '91027'
-  source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2),
+  standard_code: '91947'
+  source_ref: NZQA AS91947 — Apply algebraic procedures in solving problems (1.2),
     2024 assessment schedule
 - id: algebra_problem_solving
   concept: algebra
@@ -19,6 +19,6 @@ criteria:
     problem.
   excellence: Uses a sustained chain of reasoning, including the formation of a model,
     to solve a problem.
-  standard_code: '91027'
-  source_ref: NZQA AS91027 — Apply algebraic procedures in solving problems (1.2),
+  standard_code: '91947'
+  source_ref: NZQA AS91947 — Apply algebraic procedures in solving problems (1.2),
     2024 candidate evidence exemplars

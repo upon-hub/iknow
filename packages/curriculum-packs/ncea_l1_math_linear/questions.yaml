@@ -37,8 +37,8 @@ phases:
 
 concepts:
   linear_equations:
-    standard_code: "AS91026-4"
-    source_ref: "NZQA AS91026 Patterns and Relationships in Measurement, 2023 assessment schedule"
+    standard_code: "AS91946-4"
+    source_ref: "NZQA AS91946 Patterns and Relationships in Measurement, 2023 assessment schedule"
     verified_by: null
     verified_at: null
     explanation: >-
@@ -63,8 +63,8 @@ concepts:
       - "Substitute your answer back into the original equation to verify both sides match."
 
   linear_modelling:
-    standard_code: "AS91026-5"
-    source_ref: "NZQA AS91026 Patterns and Relationships in Measurement, 2023 assessment schedule"
+    standard_code: "AS91946-5"
+    source_ref: "NZQA AS91946 Patterns and Relationships in Measurement, 2023 assessment schedule"
     verified_by: null
     verified_at: null
     explanation: >-
@@ -90,8 +90,8 @@ concepts:
       - "For the reverse problem, set C = 146 and undo the operations to isolate v."
 
   gradient_and_rate:
-    standard_code: "AS91026-6"
-    source_ref: "NZQA AS91026 Patterns and Relationships in Measurement, 2023 assessment schedule"
+    standard_code: "AS91946-6"
+    source_ref: "NZQA AS91946 Patterns and Relationships in Measurement, 2023 assessment schedule"
     verified_by: null
     verified_at: null
     explanation: >-

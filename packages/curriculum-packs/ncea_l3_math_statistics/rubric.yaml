@@ -6,8 +6,8 @@ criteria:
   merit: Explains how the key idea applies in a familiar context with linked reasoning.
   excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
     or extended context.
-  standard_code: '91580'
-  source_ref: NZQA AS91580 — Statistics; iKnow generated content pending official
+  standard_code: '91582'
+  source_ref: NZQA AS91582 — Statistics; iKnow generated content pending official
     verification
 - id: statistics_problem_solving
   concept: statistics
@@ -16,6 +16,6 @@ criteria:
   merit: Selects and applies appropriate procedures correctly in a multi-step problem.
   excellence: Chooses efficient strategies, justifies reasoning, and communicates
     solutions clearly in unfamiliar contexts.
-  standard_code: '91580'
-  source_ref: NZQA AS91580 — Statistics; iKnow generated content pending official
+  standard_code: '91582'
+  source_ref: NZQA AS91582 — Statistics; iKnow generated content pending official
     verification
