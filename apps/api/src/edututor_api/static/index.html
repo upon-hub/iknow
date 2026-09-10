@@ -486,6 +486,22 @@
   [data-theme="dark"] .state-risk { background:#3d1515; color:#ff9a9a; }
   [data-theme="dark"] .state-untouched { background:#2a2a2e; color:#a0a0a0; }
 
+  /* Guided-but-free lesson path */
+  .concept-path-header { font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.04em; }
+  .concept-path { display:grid; gap:6px; }
+  .concept-path-item { display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:1px solid var(--line); border-radius:12px; padding:8px 11px; background:var(--surface); cursor:pointer; transition: border-color .12s ease, background .12s ease; }
+  .concept-path-item:hover { border-color:var(--accent); background:var(--surface-soft); }
+  .concept-path-num { flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:var(--surface-soft); color:var(--muted); font-size:12px; font-weight:700; display:grid; place-items:center; }
+  .concept-path-body { flex:1 1 auto; min-width:0; }
+  .concept-path-title { font-size:13px; font-weight:600; line-height:1.3; }
+  .concept-path-hint { font-size:11px; color:var(--muted); margin-top:1px; }
+  .concept-path-state { flex:0 0 auto; font-size:11px; padding:3px 8px; border-radius:999px; font-weight:600; }
+  .concept-path-item.current { border-color:var(--accent); background:var(--accent-light); }
+  .concept-path-item.current .concept-path-num { background:var(--accent); color:var(--accent-ink); }
+  .concept-path-item.current .concept-path-hint { color:var(--accent); font-weight:700; }
+  .concept-path-item.next { border-style:dashed; border-color:var(--line-strong); }
+  .concept-path-item.next .concept-path-hint { color:var(--accent); font-weight:600; }
+
   /* Profile chooser + settings */
   .setup-wrap { max-width:720px; margin:0 auto; padding:34px 24px; }
   .setup-head { margin-bottom:24px; }
@@ -1002,13 +1018,35 @@ async function loadPackMemory(packId) {
 function conceptListHtml(concepts, memory) {
   if (!concepts || !concepts.length) return '<div class="concept-list">No concept breakdown for this pack.</div>';
   const states = (memory && memory.concept_states) || {};
-  return `<div class="concept-list">${concepts.map(c => {
-    const state = states[c] && states[c].display_state || 'Untouched';
-    return `<button class="concept-pill ${stateClass(state)} ${activeConcept === c ? 'active' : ''}" onclick="selectConcept('${c}')">
-      <span class="concept-name">${conceptTitle(c)}</span>
-      <span class="concept-state">${stateLabel(state)}</span>
+  const currentIndex = activeConcept ? concepts.indexOf(activeConcept) : -1;
+  const nextIndex = (currentIndex >= 0 && currentIndex < concepts.length - 1) ? currentIndex + 1 : -1;
+
+  const header = activeConcept
+    ? `Lesson ${currentIndex + 1} of ${concepts.length}`
+    : `Lesson 1 of ${concepts.length} — pick any to start`;
+
+  const items = concepts.map((c, i) => {
+    const state = (states[c] && states[c].display_state) || 'Untouched';
+    const isCurrent = i === currentIndex;
+    const isNext = i === nextIndex;
+    let classes = 'concept-path-item';
+    if (isCurrent) classes += ' current';
+    if (isNext) classes += ' next';
+    let hint = '';
+    if (isCurrent) hint = 'You are here';
+    else if (isNext) hint = 'Next up';
+    else hint = stateLabel(state);
+    return `<button class="${classes}" onclick="selectConcept('${c}')">
+      <span class="concept-path-num">${i + 1}</span>
+      <span class="concept-path-body">
+        <span class="concept-path-title">${conceptTitle(c)}</span>
+        ${hint ? `<span class="concept-path-hint">${escapeHtml(hint)}</span>` : ''}
+      </span>
+      <span class="concept-path-state ${stateClass(state)}">${stateLabel(state)}</span>
     </button>`;
-  }).join('')}</div>`;
+  }).join('');
+
+  return `<div class="concept-path-header">${escapeHtml(header)}</div><div class="concept-path">${items}</div>`;
 }
 
 function selectConcept(conceptId) {
@@ -1644,7 +1682,7 @@ function renderStudentShell(content, opts = {}) {
         <div class="progress-meta">${escapeHtml(activeCourse.system_label || activeCourse.subject_label)}</div>
       </div>
       <div class="progress-section">
-        <div class="progress-label">Concepts</div>
+        <div class="progress-label">Your lesson path</div>
         ${conceptListHtml(activeCourse.concepts || [], activePackMemory)}
       </div>
     </aside>
@@ -2415,9 +2453,16 @@ async function startChat(packId, focusConcept, { resuming } = {}) {
     await loadPackMemory(packId);
     const res = await api('/api/chat/start', { method:'POST', body:JSON.stringify({ pack_id: packId, concept_id: focusConcept || undefined }) });
     chatSessionId = res.session_id;
-    const welcome = (focusConcept && !resuming)
-      ? `Let\'s focus on ${conceptTitle(focusConcept)}. I\'ve already mapped this as a gap — we\'ll build from there.`
-      : (res.welcome || 'I\'m ready. What would you like to work on?');
+    let welcome;
+    if (resuming && focusConcept) {
+      welcome = `Welcome back. You were working on ${conceptTitle(focusConcept)}. Ready to pick up where you left off?`;
+    } else if (resuming) {
+      welcome = res.welcome || `Welcome back. Ready to continue where you left off?`;
+    } else if (focusConcept) {
+      welcome = `Let\'s focus on ${conceptTitle(focusConcept)}. I\'ve already mapped this as a gap — we\'ll build from there.`;
+    } else {
+      welcome = res.welcome || 'I\'m ready. What would you like to work on?';
+    }
     chatMessages = [{ role:'assistant', content: welcome }];
     persistActiveCourse();
     renderChat();
@@ -2870,6 +2915,17 @@ function handleComposerPaste(event) {
   if (file) handleHomeworkImage(file);
 }
 
+function _syncConceptFromResponse(res) {
+  // (B) Advancement sync: if the backend moved the concept cursor, update
+  // activeConcept so the lesson-path highlight advances.  Called after the
+  // assistant message is already stored in chatMessages, so a subsequent
+  // renderChat() will not lose it.
+  if (res && res.concept_id && res.concept_id !== activeConcept) {
+    activeConcept = res.concept_id;
+    persistActiveCourse();
+  }
+}
+
 async function sendChat() {
   const input = $('chatInput');
   if (!input || !chatSessionId) return;
@@ -2888,6 +2944,7 @@ async function sendChat() {
   try {
     const res = await doSend();
     chatMessages[turnIndex] = { role:'assistant', content:res.content || 'I’m here — try asking that another way.' };
+    _syncConceptFromResponse(res);
   } catch (e) {
     if (e.body && e.body.session_expired) {
       try {
@@ -2898,6 +2955,7 @@ async function sendChat() {
         chatSessionId = start.session_id;
         const res = await doSend();
         chatMessages[turnIndex] = { role:'assistant', content:res.content || 'I’m here — try asking that another way.' };
+        _syncConceptFromResponse(res);
       } catch (e2) {
         chatMessages[turnIndex] = makeRetryBubble(text);
       }
