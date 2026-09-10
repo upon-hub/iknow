@@ -207,6 +207,7 @@
                 <td class="muted">${escapeHtml(fmtDate(u.created_at))}</td>
                 <td>
                   <div class="actions">
+                    <button class="btn ghost small" data-action="role" data-id="${escapeHtml(u.id)}" data-email="${escapeHtml(u.email)}" data-role="${escapeHtml(u.role)}">${u.role === 'student' ? 'Make parent' : 'Make student'}</button>
                     <button class="btn ghost small" data-action="reset" data-id="${escapeHtml(u.id)}" data-email="${escapeHtml(u.email)}">Reset password</button>
                     <button class="btn danger small" data-action="delete" data-id="${escapeHtml(u.id)}" data-email="${escapeHtml(u.email)}">Delete</button>
                   </div>
@@ -268,9 +269,20 @@
     $('tableWrap').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
+      if (btn.dataset.action === 'role') changeRole(btn.dataset.id, btn.dataset.email, btn.dataset.role);
       if (btn.dataset.action === 'reset') openReset(btn.dataset.id, btn.dataset.email);
       if (btn.dataset.action === 'delete') openDelete(btn.dataset.id, btn.dataset.email);
     });
+
+    async function changeRole(userId, email, currentRole) {
+      const newRole = currentRole === 'student' ? 'parent' : 'student';
+      if (!confirm(`Change ${email} from ${currentRole} to ${newRole}?`)) return;
+      try {
+        const res = await api('/admin/users/update-role', { method: 'POST', body: JSON.stringify({ user_id: userId, role: newRole }) });
+        setMsg(`${res.email} is now ${res.role}.`, 'ok');
+        await loadUsers();
+      } catch (err) { setMsg(err.message, 'error'); }
+    }
 
     $('searchInput').addEventListener('input', (e) => {
       state.filter = e.target.value;

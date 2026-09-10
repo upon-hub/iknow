@@ -1015,3 +1015,21 @@ async def admin_delete_user(user_id: str) -> str | None:
         await db.execute("DELETE FROM users WHERE id = ?", (user_id,))
         await db.commit()
         return email
+
+
+async def admin_update_role(user_id: str, role: Role) -> tuple[str, Role] | None:
+    """Change a user's role. Returns (email, role) or None if the user is absent."""
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT email FROM users WHERE id = ?", (user_id,))
+        row = await cur.fetchone()
+        if row is None:
+            return None
+        await db.execute(
+            "UPDATE users SET role = ? WHERE id = ?",
+            (role.value, user_id),
+        )
+        await db.commit()
+        return str(row["email"]), role

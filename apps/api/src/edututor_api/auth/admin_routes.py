@@ -14,6 +14,8 @@ from edututor_api.auth.models import (
     AdminDeleteUserResponse,
     AdminResetPasswordBody,
     AdminResetPasswordResponse,
+    AdminUpdateRoleBody,
+    AdminUpdateRoleResponse,
     AdminUserListResponse,
     AdminUserResponse,
     UserResponse,
@@ -21,6 +23,7 @@ from edututor_api.auth.models import (
 from edututor_api.auth.service import (
     admin_delete_user,
     admin_reset_password,
+    admin_update_role,
     list_all_users,
 )
 
@@ -71,4 +74,24 @@ async def admin_delete_user_account(
         status="ok",
         message="Account deleted.",
         deleted_email=email,
+    )
+
+
+@router.post("/users/update-role", response_model=AdminUpdateRoleResponse)
+async def admin_update_user_role(
+    body: AdminUpdateRoleBody,
+    _admin: UserResponse = Depends(current_admin),  # noqa: B008
+) -> AdminUpdateRoleResponse:
+    result = await admin_update_role(body.user_id, body.role)
+    if result is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="user not found",
+        )
+    email, role = result
+    return AdminUpdateRoleResponse(
+        status="ok",
+        message="Role updated.",
+        email=email,
+        role=role,
     )

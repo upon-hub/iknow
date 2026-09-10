@@ -254,6 +254,22 @@ class AdminDeleteUserResponse(BaseModel):
     deleted_email: EmailStr | None = None
 
 
+class AdminUpdateRoleBody(BaseModel):
+    """Admin-initiated role change for any user (student <-> parent)."""
+
+    user_id: str = Field(min_length=1, max_length=64)
+    role: Role
+
+
+class AdminUpdateRoleResponse(BaseModel):
+    """Result of an admin role change."""
+
+    status: str
+    message: str
+    email: EmailStr | None = None
+    role: Role | None = None
+
+
 def new_user_id() -> str:
     """Generate a stable, unique user id."""
     return f"user_{uuid4().hex[:16]}"

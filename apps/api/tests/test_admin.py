@@ -101,3 +101,29 @@ def test_admin_reset_missing_user_404(client: TestClient) -> None:
         json={"user_id": "user_nonexistent", "new_password": "whatever123"},
     )
     assert resp.status_code == 404
+
+
+def test_admin_update_role(client: TestClient) -> None:
+    student = _register(client, "student@example.com")
+    _register(client, "admin@example.com")
+    resp = client.post(
+        "/admin/users/update-role",
+        json={"user_id": student["id"], "role": "parent"},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["email"] == "student@example.com"
+    assert body["role"] == "parent"
+
+    listing = client.get("/admin/users").json()
+    target = next(u for u in listing["users"] if u["email"] == "student@example.com")
+    assert target["role"] == "parent"
+
+
+def test_admin_update_role_missing_user_404(client: TestClient) -> None:
+    _register(client, "admin@example.com")
+    resp = client.post(
+        "/admin/users/update-role",
+        json={"user_id": "user_nonexistent", "role": "parent"},
+    )
+    assert resp.status_code == 404
