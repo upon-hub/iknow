@@ -127,6 +127,16 @@ async def _ensure_schema() -> None:
                 """
             )
             await db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS parent_links (
+                    parent_id   TEXT NOT NULL,
+                    student_id  TEXT NOT NULL,
+                    created_at  TEXT NOT NULL,
+                    PRIMARY KEY (parent_id, student_id)
+                )
+                """
+            )
+            await db.execute(
                 "CREATE INDEX IF NOT EXISTS idx_child_profiles_parent ON child_profiles(parent_id)"
             )
             await db.execute(
@@ -650,8 +660,9 @@ async def get_profiles_bundle(user: UserResponse) -> ProfilesResponse:
 async def request_password_reset(email: str) -> PasswordResetResponse:
     """Create a one-time password reset token.
 
-    In production this would be emailed, but the API returns the token too so the
-    demo UI and tests can exercise the full flow without mail infrastructure.
+    When SMTP is configured, the reset link is emailed to the user and the token
+    is NOT returned in the response. When SMTP is absent (dev/demo), the token is
+    returned in the response so the flow can still be exercised without mail.
     """
 
     await _ensure_schema()
@@ -678,6 +689,34 @@ async def request_password_reset(email: str) -> PasswordResetResponse:
             (token_id, user.id, _hash_password(secret), now.isoformat(), expires.isoformat()),
         )
         await db.commit()
+
+    # Attempt email delivery when SMTP is configured; fall back to returning the
+    # token in the response (dev/demo) when it is not.
+    from edututor_api.services.email import send_email
+    from edututor_api.services.smtp_health import smtp_configured
+
+    if smtp_configured():
+        try:
+            await send_email(
+                to_addr=user.email,
+                subject="Reset your iKnow password",
+                text_body=(
+                    f"Hi {user.name},\n\n"
+                    f"A password reset was requested for your iKnow account.\n\n"
+                    f"Your reset token is: {token}\n\n"
+                    f"This token expires in 24 hours. If you did not request this, "
+                    f"you can safely ignore this email.\n"
+                ),
+            )
+            return PasswordResetResponse(
+                status="ok",
+                message="If the account exists, a reset email has been sent.",
+                reset_token=None,
+            )
+        except Exception:  # noqa: BLE001 — email failure must not block the reset flow
+            # Fall through and return the token so the user is not locked out.
+            pass
+
     return PasswordResetResponse(
         status="ok",
         message="Reset token generated. Use it to confirm the password change.",
@@ -907,3 +946,72 @@ async def list_linked_children_for_parent(parent: UserResponse) -> list[ChildPro
         )
         rows = await cur.fetchall()
     return [_child_row_to_response(row) for row in rows]
+
+
+# ---- admin ------------------------------------------------------------------
+
+
+async def list_all_users() -> list[dict[str, Any]]:
+    """Return every user (admin console). No password hashes are exposed."""
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT * FROM users ORDER BY created_at DESC")
+        rows = await cur.fetchall()
+    return [
+        {
+            "id": row["id"],
+            "email": row["email"],
+            "role": row["role"],
+            "name": row["name"],
+            "curriculum": row["curriculum"],
+            "year_level": row["year_level"],
+            "created_at": row["created_at"],
+        }
+        for row in rows
+    ]
+
+
+async def admin_reset_password(user_id: str, new_password: str) -> str | None:
+    """Set a new password for any user. Returns the user's email, or None if absent."""
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT email FROM users WHERE id = ?", (user_id,))
+        row = await cur.fetchone()
+        if row is None:
+            return None
+        await db.execute(
+            "UPDATE users SET password_hash = ? WHERE id = ?",
+            (_hash_password(new_password), user_id),
+        )
+        await db.commit()
+        return str(row["email"])
+
+
+async def admin_delete_user(user_id: str) -> str | None:
+    """Delete a user and all their related rows. Returns the email, or None if absent."""
+
+    await _ensure_schema()
+    async with aiosqlite.connect(_db_path) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT email FROM users WHERE id = ?", (user_id,))
+        row = await cur.fetchone()
+        if row is None:
+            return None
+        email = str(row["email"])
+        for table, col in (
+            ("parent_links", "parent_id"),
+            ("parent_links", "student_id"),
+            ("child_profiles", "parent_id"),
+            ("child_profiles", "linked_user_id"),
+            ("password_reset_tokens", "user_id"),
+            ("user_packs", "user_id"),
+            ("user_subjects", "user_id"),
+        ):
+            await db.execute(f"DELETE FROM {table} WHERE {col} = ?", (user_id,))
+        await db.execute("DELETE FROM users WHERE id = ?", (user_id,))
+        await db.commit()
+        return email

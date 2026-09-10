@@ -19,6 +19,15 @@ services:
       AZURE_FOUNDRY_API_KEY: "${AZURE_FOUNDRY_API_KEY:-}"
       AZURE_FOUNDRY_BASE_URL: "${AZURE_FOUNDRY_BASE_URL:-https://aifunday.services.ai.azure.com/openai/v1}"
       LLM_PROVIDER: "${LLM_PROVIDER:-}"
+      # Admin console access (comma-separated emails).
+      ADMIN_EMAILS: "${ADMIN_EMAILS:-}"
+      # SMTP relay for password-reset + digest email.
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_TLS: "${SMTP_TLS:-true}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      SMTP_FROM: "${SMTP_FROM:-}"
     volumes:
       - iknow_data:/app/apps/api/data
     restart: unless-stopped

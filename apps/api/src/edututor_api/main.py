@@ -43,6 +43,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from edututor_api.api.questions import PHASE_QUESTIONS, SAMPLE_ANSWERS
+from edututor_api.auth.admin_routes import router as admin_router
 from edututor_api.auth.dependency import current_parent, current_user
 from edututor_api.auth.models import (
     Curriculum,
@@ -165,6 +166,7 @@ def _pack_curriculum(pack: Any) -> str:
 DATA_DIR = Path("data")
 _UI = Path(__file__).parent / "static" / "index.html"
 _PARENT_UI = Path(__file__).parent / "static" / "parent-dashboard.html"
+_ADMIN_UI = Path(__file__).parent / "static" / "admin.html"
 
 _logger = logging.getLogger("iknow.api")
 
@@ -220,6 +222,7 @@ _sessions: dict[str, Session] = {}
 init_auth(db_path=settings.auth_db_path, secret=settings.session_secret)
 
 app.include_router(auth_router)
+app.include_router(admin_router)
 
 _STATIC_DIR = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
@@ -677,6 +680,13 @@ async def parent_dashboard() -> str:
     if not _PARENT_UI.exists():
         raise HTTPException(status_code=404, detail="parent dashboard not available")
     return _PARENT_UI.read_text(encoding="utf-8")
+
+
+@app.get("/admin", response_class=HTMLResponse)
+async def admin_console() -> str:
+    if not _ADMIN_UI.exists():
+        raise HTTPException(status_code=404, detail="admin console not available")
+    return _ADMIN_UI.read_text(encoding="utf-8")
 
 
 @app.get("/api/health")

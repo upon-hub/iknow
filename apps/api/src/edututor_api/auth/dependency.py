@@ -52,6 +52,19 @@ async def current_parent(user: CurrentUser = Depends(current_user)) -> CurrentUs
     return user
 
 
+async def current_admin(user: CurrentUser = Depends(current_user)) -> CurrentUser:  # noqa: B008
+    """Layered guard: only users whose email is in the admin allow-list pass."""
+    from edututor_api.config import settings
+
+    allowed = {e.strip().lower() for e in settings.admin_emails.split(",") if e.strip()}
+    if not allowed or user.email.lower() not in allowed:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="admin only",
+        )
+    return user
+
+
 # Late import to avoid a circular reference at module load: the dependency
 # functions return a UserResponse, but `current_user` is defined before the
 # import resolves. Using a string annotation + this import keeps mypy happy.

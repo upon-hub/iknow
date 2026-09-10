@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     session_secret: str = "dev-only-change-me-in-production"
     auth_db_path: str = "data/users.db"
 
+    # Admin access: comma-separated list of emails that may use the admin console.
+    # When empty, the admin console is disabled (403 for everyone).
+    admin_emails: str = ""
+
     # Error alerting: optional free-tier hook. If set, structured errors are POSTed.
     slack_webhook_url: str | None = None
 

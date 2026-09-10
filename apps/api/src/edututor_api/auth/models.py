@@ -206,6 +206,54 @@ class ProfilesResponse(BaseModel):
     children: list[ChildProfileResponse] = Field(default_factory=list)
 
 
+class AdminUserResponse(BaseModel):
+    """Admin-facing user record (includes role + timestamps, no password hash)."""
+
+    id: str
+    email: EmailStr
+    role: Role
+    name: str
+    curriculum: str | None = None
+    year_level: str | None = None
+    created_at: datetime
+
+
+class AdminUserListResponse(BaseModel):
+    """Full user list for the admin console."""
+
+    users: list[AdminUserResponse]
+    total: int
+
+
+class AdminResetPasswordBody(BaseModel):
+    """Admin-initiated password reset for any user."""
+
+    user_id: str = Field(min_length=1, max_length=64)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class AdminResetPasswordResponse(BaseModel):
+    """Result of an admin password reset."""
+
+    status: str
+    message: str
+    email: EmailStr | None = None
+
+
+class AdminDeleteUserBody(BaseModel):
+    """Admin-initiated account deletion."""
+
+    user_id: str = Field(min_length=1, max_length=64)
+
+
+class AdminDeleteUserResponse(BaseModel):
+    """Result of an admin account deletion."""
+
+    status: str
+    message: str
+    deleted_email: EmailStr | None = None
+
+
 def new_user_id() -> str:
     """Generate a stable, unique user id."""
     return f"user_{uuid4().hex[:16]}"

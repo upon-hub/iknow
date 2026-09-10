@@ -22,15 +22,26 @@ async def send_digest_email(
 
     Raises on failure so callers can decide whether to retry or alert.
     """
+    await send_email(to_addr=to_addr, subject=subject, text_body=text_body, html_body=html_body)
+
+
+async def send_email(
+    *, to_addr: str, subject: str, text_body: str, html_body: str | None = None
+) -> None:
+    """Send one email via the configured SMTP relay.
+
+    Raises on failure so callers can decide whether to retry or alert.
+    """
     if not smtp_configured():
-        raise RuntimeError("SMTP is not configured; cannot send digest email.")
+        raise RuntimeError("SMTP is not configured; cannot send email.")
 
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = settings.smtp_from
     msg["To"] = to_addr
     msg.set_content(text_body)
-    msg.add_alternative(html_body, subtype="html")
+    if html_body:
+        msg.add_alternative(html_body, subtype="html")
 
     def _send() -> None:
         with smtplib.SMTP(settings.smtp_host or "", settings.smtp_port, timeout=30) as server:
