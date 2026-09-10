@@ -477,6 +477,85 @@ def test_chat_turn_ignores_invalid_concept_id(client: TestClient, ready_pack_id:
     assert resp.json()["concept_id"] == start["concept_id"]
 
 
+def test_chat_start_returns_concept_sequence(client: TestClient, ready_pack_id: str) -> None:
+    """chat_start exposes the full ordered concept list and the current index."""
+    _register_student(client)
+    start = client.post("/api/chat/start", json={"pack_id": ready_pack_id}).json()
+    assert "concepts" in start
+    assert "concept_index" in start
+    assert start["concepts"] == [
+        "wave_speed", "refraction", "reflection", "diffraction", "superposition",
+    ]
+    assert start["concept_index"] == 0
+    assert start["concept_id"] == "wave_speed"
+    _register_student(client)
+    start = client.post(
+        "/api/chat/start",
+        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "refraction"},
+    ).json()
+    assert start["concepts"] == [
+        "wave_speed", "refraction", "reflection", "diffraction", "superposition",
+    ]
+    assert start["concept_index"] == 1
+    assert start["concept_id"] == "refraction"
+
+
+def test_chat_start_concept_index_for_last_concept(client: TestClient, ready_pack_id: str) -> None:
+    """concept_index reflects the position when starting from the last concept."""
+    _register_student(client)
+    start = client.post(
+        "/api/chat/start",
+        json={"pack_id": ready_pack_id, "concept_id": "superposition"},
+    ).json()
+    assert start["concept_index"] == 4
+    assert start["concept_id"] == "superposition"
+    assert start["concepts"][-1] == "superposition"
+
+
+def test_parse_advance_marker_advances_to_next() -> None:
+    """Unit test: marker is stripped and concept advances."""
+    from edututor_api.main import _parse_advance_marker
+
+    concepts = ["wave_speed", "refraction", "reflection"]
+    reply = "You've got Wave Speed. Let's move on to Refraction.\n<<NEXT_CONCEPT>>"
+    cleaned, new_id = _parse_advance_marker(reply, concepts, "wave_speed")
+    assert "<<NEXT_CONCEPT>>" not in cleaned
+    assert new_id == "refraction"
+
+
+def test_parse_advance_marker_no_marker_keeps_concept() -> None:
+    """Unit test: without the marker the concept stays the same."""
+    from edututor_api.main import _parse_advance_marker
+
+    concepts = ["wave_speed", "refraction", "reflection"]
+    reply = "Great work on wave speed. Keep practicing."
+    cleaned, new_id = _parse_advance_marker(reply, concepts, "wave_speed")
+    assert cleaned == reply
+    assert new_id == "wave_speed"
+
+
+def test_parse_advance_marker_at_last_concept_stays() -> None:
+    """Unit test: marker at the last concept does not advance past the end."""
+    from edututor_api.main import _parse_advance_marker
+
+    concepts = ["wave_speed", "refraction", "reflection"]
+    reply = "You've mastered everything! Well done.\n<<NEXT_CONCEPT>>"
+    cleaned, new_id = _parse_advance_marker(reply, concepts, "reflection")
+    assert "<<NEXT_CONCEPT>>" not in cleaned
+    assert new_id == "reflection"
+
+
+def test_parse_advance_marker_multiple_occurrences() -> None:
+    """Unit test: multiple markers are all stripped."""
+    from edututor_api.main import _parse_advance_marker
+
+    concepts = ["wave_speed", "refraction", "reflection"]
+    reply = "Done!\n<<NEXT_CONCEPT>>\n<<NEXT_CONCEPT>>"
+    cleaned, new_id = _parse_advance_marker(reply, concepts, "wave_speed")
+    assert "<<NEXT_CONCEPT>>" not in cleaned
+    assert new_id == "refraction"
+
+
 def test_pack_ready_endpoint_rejects_placeholder_pack(
     client: TestClient, draft_pack_id: str
 ) -> None:

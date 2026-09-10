@@ -268,6 +268,10 @@ class ChatStartResponse(BaseModel):
     question: str
     sample_answers: dict[str, str]
     welcome: str
+    # Ordered concept sequence for the pack (front-end path visualisation).
+    concepts: list[str] = []
+    # Zero-based index of the current concept within *concepts*.
+    concept_index: int = 0
 
 
 class ChatMessageRequest(BaseModel):
@@ -428,6 +432,52 @@ def _concept_clusters_for_rollups() -> dict[str, str]:
     return clusters
 
 
+# Marker the tutor LLM emits to signal that the student has mastered the
+# current concept and the cursor should advance to the next one in sequence.
+# Kept distinctive so it won't appear in natural prose.
+_ADVANCE_MARKER = "<<NEXT_CONCEPT>>"
+
+
+def _next_concept(concepts: list[str], current_concept_id: str) -> str | None:
+    """Return the concept after *current_concept_id* in *concepts*, or None."""
+    try:
+        idx = concepts.index(current_concept_id)
+    except ValueError:
+        return None
+    return concepts[idx + 1] if idx + 1 < len(concepts) else None
+
+
+def _parse_advance_marker(
+    reply_text: str,
+    concepts: list[str],
+    current_concept_id: str,
+) -> tuple[str, str]:
+    """Strip the advance marker from *reply_text* and return (cleaned_text, new_concept_id).
+
+    If the marker ``<<NEXT_CONCEPT>>`` is present in the reply, the visible text
+    is cleaned of the marker (and any leftover whitespace lines it created) and
+    the concept cursor advances to the next concept in the ordered *concepts*
+    list.  If the current concept is already the last one, the cursor stays put
+    (the tutor should congratulate instead of advancing).
+
+    Returns:
+        cleaned_text – the reply with the marker removed.
+        new_concept_id – the concept id to use going forward (may equal
+            *current_concept_id* if no marker was found or we're at the end).
+    """
+    if _ADVANCE_MARKER not in reply_text:
+        return reply_text, current_concept_id
+
+    # Remove all occurrences of the marker.
+    cleaned = reply_text.replace(_ADVANCE_MARKER, "")
+    # Tidy up any empty lines left behind by the marker removal.
+    lines = [ln for ln in cleaned.splitlines() if ln.strip()]
+    cleaned = "\n".join(lines).strip() if lines else cleaned.strip()
+
+    nxt = _next_concept(concepts, current_concept_id)
+    return cleaned, nxt if nxt is not None else current_concept_id
+
+
 def _build_tutor_system_prompt(
     pack: Any,
     concept_id: str | None,
@@ -438,6 +488,46 @@ def _build_tutor_system_prompt(
     concept_title = (concept_id or "").replace("_", " ").title()
     subject = (pack.subject or "this subject").replace("_", " ").title()
     pack_title = pack.title or pack.pack_id
+
+    # Ordered concept sequence + current position for guided-but-free advancement.
+    concepts = pack.concepts
+    current_index = concepts.index(concept_id) if concept_id in concepts else 0
+    next_concept_id = _next_concept(concepts, concept_id) if concept_id else None
+    concept_titles = [c.replace("_", " ").title() for c in concepts]
+    concept_list_str = "\n".join(
+        f"  {i + 1}. {title}" for i, title in enumerate(concept_titles)
+    )
+    current_title = concept_titles[current_index] if concept_titles else concept_title
+    next_title = next_concept_id.replace("_", " ").title() if next_concept_id else None
+    n_concepts = len(concepts)
+    is_last_concept = current_index >= n_concepts - 1
+
+    if is_last_concept:
+        advancement_instruction = (
+            "  This is the LAST concept in the pack. When the student shows understanding,\n"
+            "  congratulate them and give a short summary of everything they learned across\n"
+            "  the whole pack. Do NOT emit the advance marker."
+        )
+    else:
+        advancement_instruction = (
+            f"  When the student shows understanding of {current_title}, say something like\n"
+            f"  \"You've got {current_title}. Let's move on to {next_title}.\" and then\n"
+            f"  begin teaching {next_title}. At the very end of your reply, emit the token\n"
+            f"  {_ADVANCE_MARKER} on its own line so the system can advance the concept cursor.\n"
+            f"  The token will be stripped from the visible text before the student sees it."
+        )
+
+    advancement_block = f"""Guided-but-free concept progression:
+This pack has {n_concepts} concepts in this order:
+{concept_list_str}
+The student is currently on concept #{current_index + 1} of {n_concepts}: {current_title}.
+- Default behaviour: teach the current concept, check understanding (use the
+  verification question), and when the student shows understanding, advance to
+  the next concept as described below.
+- The student may ask about ANY concept in the pack at any time. Answer it
+  directly, then gently steer back to the main sequence afterwards.
+- Never invent concepts outside the list above.
+{advancement_instruction}"""
 
     source_note = (
         f"Cite this source_ref when relevant: {content.source_ref}."
@@ -550,6 +640,8 @@ Visual-explanation rule — use the iKnow rich-content DSL:
   "What value belongs in the blank cell?", or "Label the highest point on the
   graph." Ask the student to point/label parts of a diagram, fill a table, or
   identify a force vector before giving the answer.
+
+{advancement_block}
 
 Guardrails — follow exactly:
 1. Never say "As an AI", "That's a great question",
@@ -1145,6 +1237,8 @@ async def chat_start(
     question = default_q
     if content:
         question = content.your_turn_question or content.verification_question or default_q
+    concepts = pack.concepts
+    concept_index = concepts.index(concept_id) if concept_id in concepts else 0
     return ChatStartResponse(
         session_id=session.session_id,
         pack_id=pack.pack_id,
@@ -1152,7 +1246,9 @@ async def chat_start(
         credential_schema=pack.credential_schema,
         question=question,
         sample_answers=_samples_for_phase(pack, session.phase),
-        welcome=f"Let\'s work on {concept_id.replace('_', ' ').title()}.",
+        welcome=f"Let\\'s work on {concept_id.replace('_', ' ').title()}.",
+        concepts=concepts,
+        concept_index=concept_index,
     )
 
 
@@ -1227,6 +1323,16 @@ async def chat_turn(
             status_code=502,
         )
         reply_text = rule_fallback(intent, concept_title)
+    # Parse the advance marker from the tutor reply and advance the concept
+    # cursor if the tutor signalled completion of the current concept.
+    reply_text, concept_id = _parse_advance_marker(
+        reply_text, pack.concepts, concept_id
+    )
+    if concept_id != session.concept_id:
+        session.concept_id = concept_id
+        # Reload content for the (possibly) new concept so practice/hint data
+        # matches the advanced cursor.
+        content = pack.content_for(concept_id)
     practice: dict[str, Any] | None = None
     hint_index: int | None = None
     wants_practice = req.mode == "practice" or ("practice" in req.message.lower())
