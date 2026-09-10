@@ -44,8 +44,8 @@ concepts:
     - Multiply the two given numbers and keep the unit as m/s.
     - 'Say what the unit means: metres travelled each second.'
     - 'Answer: v = 24 m/s.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 1
-    standard_code: AS90935-1
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 1
+    standard_code: AS90938-1
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   refraction:
@@ -77,8 +77,8 @@ concepts:
     - Remember frequency stays constant.
     - Use v = fλ to decide what happens to wavelength.
     - Bending toward the normal means slowing down.
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 2
-    standard_code: AS90935-2
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 2
+    standard_code: AS90938-2
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   reflection:
@@ -110,8 +110,8 @@ concepts:
     - Mark the angle of incidence.
     - The angle of reflection equals the angle of incidence.
     - 'Answer: 40°, measured from the normal.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 3
-    standard_code: AS90935-3
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 3
+    standard_code: AS90938-3
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   diffraction:
@@ -143,8 +143,8 @@ concepts:
     - Identify the spreading effect as diffraction.
     - Strong diffraction happens when gap ≈ wavelength.
     - 'Answer: the narrow entrance has gap ≈ wavelength, so diffraction is strong.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 4
-    standard_code: AS90935-4
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 4
+    standard_code: AS90938-4
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'
   superposition:
@@ -176,7 +176,7 @@ concepts:
     - Crest is positive displacement; trough is negative displacement.
     - Crest + trough = zero displacement — destructive superposition.
     - After passing, each wave continues unchanged.
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90935), 2024 assessment schedule, section 5
-    standard_code: AS90935-5
+    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 5
+    standard_code: AS90938-5
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-01T00:00:00+00:00'

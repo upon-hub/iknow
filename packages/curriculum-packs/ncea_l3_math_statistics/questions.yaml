@@ -42,7 +42,7 @@ concepts:
     - After one heart is removed, 12 of 51 cards are hearts.
     - After two hearts are removed, 39 of 50 cards are not hearts.
     - Multiply the three probabilities and simplify.
-    source_ref: NZQA AS91580 — Statistics; iKnow generated content pending official verification
-    standard_code: '91580'
+    source_ref: NZQA AS91581 — Statistics; iKnow generated content pending official verification
+    standard_code: '91581'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

@@ -42,7 +42,7 @@ concepts:
     - Divide the total by the number of values to get the mean.
     - Subtract the smallest value from the largest to get the range.
     - Mean = 14; range = 14.
-    source_ref: NZQA AS91026 — Statistics; iKnow generated content pending official verification
-    standard_code: '91026'
+    source_ref: NZQA AS91035 — Statistics; iKnow generated content pending official verification
+    standard_code: '91035'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

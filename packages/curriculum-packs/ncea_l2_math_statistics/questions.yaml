@@ -44,7 +44,7 @@ concepts:
     - Find the median of the lower half to get Q1.
     - Find the median of the upper half to get Q3.
     - IQR = Q3 − Q1; median here is 10, IQR = 11 − 5.5 = 5.5.
-    source_ref: NZQA AS91260 — Statistics; iKnow generated content pending official verification
-    standard_code: '91260'
+    source_ref: NZQA AS91264 — Statistics; iKnow generated content pending official verification
+    standard_code: '91264'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'

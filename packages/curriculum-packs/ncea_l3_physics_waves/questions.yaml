@@ -44,7 +44,7 @@ concepts:
     - Use d sin θ = mλ with m = 1.
     - 'Convert units consistently: d = 0.30 mm = 3.0×10⁻⁴ m, λ = 6.0×10⁻⁷ m.'
     - θ = sin⁻¹(λ/d) ≈ 0.20°.
-    source_ref: NZQA AS91521 — Waves; iKnow generated content pending official verification
-    standard_code: '91521'
+    source_ref: NZQA AS91523 — Wave Systems; iKnow generated content pending official verification
+    standard_code: '91523'
     verified_by: iknow-qc-phase-2a
     verified_at: '2026-08-02T09:06:00.979844+00:00'
