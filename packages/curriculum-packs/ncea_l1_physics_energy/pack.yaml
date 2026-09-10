@@ -1,0 +1,31 @@
+pack_id: ncea_l1_physics_energy
+schema_version: 2
+credential_schema: ncea_v2024
+subject: science
+level: l1
+cluster: energy
+title: NCEA Level 1 Physics, Earth and Space Science — Energy Concepts
+description: >-
+  NCEA Level 1 Physics, Earth and Space Science achievement standard 92047
+  "Demonstrate understanding of a physical system using energy concepts".
+  Covers gravitational potential and kinetic energy, power, thermal energy
+  (specific heat and latent heat), and electrical energy (V=IR, P=VI), with
+  multi-step analysis in integrated contexts.
+source: "NZQA AS92047 — Demonstrate understanding of a physical system using energy concepts, 2024 assessment schedule and 2024 candidate evidence exemplars"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
+band_descriptors:
+  N: 'Not Achieved: no evidence, or isolated correct fragments with no coherent
+    energy reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: demonstrates understanding — correctly identifies the relevant
+    energy change and carries out a straightforward calculation (e.g. Ep = mgh,
+    E = mL, V = IR) with correct formula and working. Score 7-12.'
+  M: 'Merit: explains — links two or more energy ideas with correct reasoning
+    (e.g. relates energy loss to air resistance, explains why specific heat is
+    lower than latent heat, links resistance change to current and voltage).
+    Score 13-17.'
+  E: 'Excellence: analyses — fully linked, correct physics reasoning applied to
+    an integrated or unfamiliar context, with correct units and no significant
+    gaps (e.g. complete power analysis with stated assumptions, full variable
+    resistor analysis). Score 18-24.'
+status: ready

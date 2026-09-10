@@ -1,0 +1,94 @@
+gold_set:
+  - id: e01
+    concept: energy_transfer
+    question: >-
+      A tennis ball of mass 0.0585 kg falls through 14.7 m. Describe the energy
+      change and calculate the impact speed.
+    student_answer: >-
+      Gravitational potential energy changes to kinetic energy. Ep = mgh =
+      0.0585 x 10 x 14.7 = 8.6 J, so v = 17.1 m/s.
+    expected_band: A
+    source: verified
+  - id: e02
+    concept: energy_transfer
+    question: >-
+      Explain why the real impact speed of the ball is less than the calculated
+      value.
+    student_answer: >-
+      The speed is less because some energy is lost to air resistance.
+    expected_band: A
+    source: verified
+  - id: e03
+    concept: energy_transfer
+    question: >-
+      Explain why the real impact speed of the ball is less than the calculated
+      value.
+    student_answer: >-
+      The speed is less because some of the energy is converted to heat energy
+      due to friction with the air particles hitting the surface of the ball.
+    expected_band: M
+    source: verified
+  - id: e04
+    concept: power
+    question: >-
+      A 48 kg person climbs 15 m in 34.2 s. Calculate the power.
+    student_answer: >-
+      Ep = mgh = 48 x 10 x 15 = 7200 J. P = E/t = 7200/34.2 = 210 W.
+    expected_band: A
+    source: verified
+  - id: e05
+    concept: power
+    question: >-
+      Define power and calculate it for the climbing person, stating assumptions.
+    student_answer: >-
+      Power is how quickly work is done. Kinetic energy changes to gravitational
+      potential energy. Assuming no friction loss, Ep = 7200 J and P = 210 W.
+    expected_band: E
+    source: verified
+  - id: e06
+    concept: thermal_energy
+    question: >-
+      0.750 kg of ice melts. Calculate the energy required (L = 334000 J/kg).
+    student_answer: >-
+      E = mL = 0.750 x 334000 = 250500 J.
+    expected_band: A
+    source: verified
+  - id: e07
+    concept: thermal_energy
+    question: >-
+      Explain why melting ice takes much longer than heating the same mass of
+      water by a few degrees.
+    student_answer: >-
+      The specific heat capacity of water is much less than the latent heat of
+      fusion, because the energy to get particles moving faster is less than the
+      energy to change state.
+    expected_band: M
+    source: verified
+  - id: e08
+    concept: heat_transfer
+    question: >-
+      Describe two features of a Thermos that reduce heat transfer.
+    student_answer: >-
+      The vacuum reduces heat loss by conduction and convection. The reflective
+      coating reduces heat loss by radiation.
+    expected_band: M
+    source: verified
+  - id: e09
+    concept: electrical_energy
+    question: >-
+      A coil has V = 4.0 V and I = 0.50 A. Calculate its resistance.
+    student_answer: >-
+      R = V/I = 4.0/0.50 = 8.0 ohms.
+    expected_band: A
+    source: verified
+  - id: e10
+    concept: electrical_energy
+    question: >-
+      Analyse the effect of increasing a variable resistor's resistance on the
+      circuit.
+    student_answer: >-
+      As the variable resistor's resistance increases, the total current
+      decreases. Because the total voltage of the circuit remains constant, the
+      voltage across the coil decreases in proportion to the current.
+    expected_band: E
+    source: verified

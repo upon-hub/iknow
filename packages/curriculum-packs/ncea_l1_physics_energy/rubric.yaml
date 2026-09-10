@@ -1,0 +1,41 @@
+criteria:
+  - id: energy_transfer
+    concept: energy_transfer
+    description: Describe and calculate energy changes (Ep, Ek) in a falling/rising object.
+    achieved: Correctly identifies the energy change (e.g. Ep -> Ek) and applies one formula correctly.
+    merit: Links the energy change to a second idea (e.g. energy loss to air resistance) with correct reasoning.
+    excellence: Fully linked analysis including a stated assumption and correct units.
+    standard_code: AS92047-1
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (a)-(d)
+  - id: power
+    concept: power
+    description: Define power and calculate it from energy and time.
+    achieved: Defines power OR calculates Ep correctly.
+    merit: Defines power AND calculates power correctly (units not required).
+    excellence: Definition + energy connection + assumption + both equations correct with units.
+    standard_code: AS92047-2
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (e)
+  - id: thermal_energy
+    concept: thermal_energy
+    description: Apply specific heat capacity and latent heat to heating/state-change problems.
+    achieved: Correct definition of latent heat OR correct E = mL calculation.
+    merit: Explains why specific heat capacity is lower than latent heat.
+    excellence: Correct thermal energy and power calculation with both units.
+    standard_code: AS92047-3
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Two (a)-(c)
+  - id: heat_transfer
+    concept: heat_transfer
+    description: Explain how a Thermos/vacuum flask reduces conduction, convection, and radiation.
+    achieved: One feature with the correct type of heat transfer.
+    merit: Two features with descriptions and correct heat-transfer type for each.
+    excellence: Two features named plus explanation of the nature of the heat loss.
+    standard_code: AS92047-4
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Two (d)
+  - id: electrical_energy
+    concept: electrical_energy
+    description: Apply V = IR and P = VI to a circuit, and analyse a variable resistor.
+    achieved: Correct resistance or power calculation with working.
+    merit: Links resistance increase to current decrease and voltage change.
+    excellence: 'Full analysis: resistance up -> current down -> coil voltage down because total voltage constant.'
+    standard_code: AS92047-5
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Three (a)-(e)

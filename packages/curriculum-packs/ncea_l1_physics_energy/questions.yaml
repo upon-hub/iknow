@@ -1,0 +1,172 @@
+phases:
+  anchor:
+    question: >-
+      A tennis ball of mass 0.0585 kg falls through a height of 14.7 m.
+      (a) Describe the energy change that takes place as the ball falls.
+      (b) Show that the gravitational potential energy the ball loses is 8.6 J.
+      (c) Calculate the speed with which the ball hits the ground.
+    sample_answers:
+      strong: >-
+        (a) Gravitational potential energy is converted to kinetic energy.
+        (b) Ep = mgh = 0.0585 x 10 x 14.7 = 8.6 J.
+        (c) Ek = 1/2 mv^2, so 8.6 = 1/2 x 0.0585 x v^2, v^2 = 294, v = 17.1 m/s.
+      weak: >-
+        The ball speeds up and hits the ground at about 17 m/s.
+  standard_practice:
+    question: >-
+      Maya (mass 48 kg) runs up two flights of stairs, a total height of 15 m,
+      in 34.2 s. Calculate the power. Begin by describing the meaning of power
+      and how it relates to Maya running up the stairs, and state any
+      assumptions you make.
+    sample_answers:
+      strong: >-
+        Power is how quickly work is done or energy is transferred. As Maya runs
+        up, her kinetic energy is converted to gravitational potential energy.
+        Assuming no energy is lost to friction, Ep = mgh = 48 x 10 x 15 = 7200 J,
+        so P = E/t = 7200/34.2 = 210 W.
+      weak: >-
+        Power is energy over time, so 7200 divided by 34.2 is 210.
+  transfer_challenge:
+    question: >-
+      A circuit has a power supply, a variable resistor, and a coil of resistance
+      wire submerged in water. (a) Explain how the variable resistor is used.
+      (b) Analyse the effect on both the current and the voltage across the coil
+      as the variable resistor's resistance is increased.
+    sample_answers:
+      strong: >-
+        (a) The variable resistor adjusts the total resistance of the circuit to
+        change the current. (b) As its resistance increases, the total current
+        decreases. The total voltage of the circuit stays constant, so the
+        voltage across the coil decreases in proportion to the current.
+      weak: >-
+        The variable resistor changes the resistance and makes the current smaller.
+concepts:
+  energy_transfer:
+    explanation: >-
+      When an object falls, gravitational potential energy (Ep = mgh) is
+      converted to kinetic energy (Ek = 1/2 mv^2). In an ideal system the two
+      are equal, so you can set mgh = 1/2 mv^2 and solve for speed. In reality
+      some energy is lost to air resistance (friction), so the real speed is
+      less than the ideal calculated speed.
+    worked_example: >-
+      A 0.0585 kg ball falls 14.7 m. Find its impact speed.
+      Step 1: Ep = mgh = 0.0585 x 10 x 14.7 = 8.6 J.
+      Step 2: Set Ek = Ep, so 1/2 mv^2 = 8.6.
+      Step 3: v^2 = 2 x 8.6 / 0.0585 = 294.
+      Step 4: v = 17.1 m/s.
+    your_turn_question: >-
+      A 0.5 kg ball falls 20 m. Calculate its impact speed, assuming no air
+      resistance.
+    verification_question: >-
+      If air resistance is significant, is the real impact speed greater or less
+      than the calculated value?
+    hint_ladder:
+      - Write Ep = mgh and Ek = 1/2 mv^2.
+      - Set them equal and cancel the mass.
+      - Solve v^2 = 2gh.
+      - 'Answer: v = sqrt(2 x 10 x 20) = 20 m/s.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (a)-(d)
+    standard_code: AS92047-1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  power:
+    explanation: >-
+      Power is the rate at which work is done or energy is transferred:
+      P = E/t. When a person climbs stairs, chemical energy in their muscles is
+      converted to gravitational potential energy (Ep = mgh). Power is found by
+      dividing the energy gained by the time taken.
+    worked_example: >-
+      A 48 kg person climbs 15 m in 34.2 s. Find the power.
+      Step 1: Ep = mgh = 48 x 10 x 15 = 7200 J.
+      Step 2: P = E/t = 7200 / 34.2 = 210 W.
+      Step 3: State the assumption: all energy goes to Ep, none lost to friction.
+    your_turn_question: >-
+      A 60 kg person climbs 10 m in 12 s. Calculate the power, stating your
+      assumption.
+    verification_question: >-
+      What are the correct units for power?
+    hint_ladder:
+      - Power is energy divided by time.
+      - First find Ep = mgh.
+      - Then divide by the time.
+      - 'Answer: Ep = 6000 J, P = 500 W.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (e)
+    standard_code: AS92047-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  thermal_energy:
+    explanation: >-
+      Specific heat capacity (c) is the energy to raise 1 kg by 1 degree
+      (E = mcΔT). Latent heat of fusion (L) is the energy to change state from
+      solid to liquid without a temperature change (E = mL). Latent heat is much
+      larger than specific heat because breaking the bonds between particles
+      takes far more energy than making them move faster.
+    worked_example: >-
+      0.750 kg of ice melts. Find the energy required (L = 334000 J/kg).
+      Step 1: E = mL = 0.750 x 334000 = 250500 J (250.5 kJ).
+      Step 2: Note the temperature does not change during melting.
+    your_turn_question: >-
+      0.5 kg of water is heated from 5 C to 12 C (c = 4200 J/kg/C). Calculate
+      the energy required.
+    verification_question: >-
+      Why does melting ice take much longer than heating the same mass of water
+      by a few degrees?
+    hint_ladder:
+      - Use E = mcΔT for heating, E = mL for melting.
+      - Find ΔT = 12 - 5 = 7 C.
+      - Multiply m x c x ΔT.
+      - 'Answer: E = 0.5 x 4200 x 7 = 14700 J.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Two (a)-(c)
+    standard_code: AS92047-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  heat_transfer:
+    explanation: >-
+      A Thermos (vacuum flask) reduces heat transfer three ways: the vacuum
+      stops conduction and convection (no particles to carry energy), the
+      reflective coating reduces radiation (reflects infrared back), and the
+      stopper prevents conduction/convection through the opening.
+    worked_example: >-
+      Describe two features of a Thermos that reduce heat transfer.
+      Step 1: The vacuum between the double walls stops conduction and
+      convection because there are no particles.
+      Step 2: The reflective coating reduces radiation by reflecting infrared.
+    your_turn_question: >-
+      Explain how the stopper of a Thermos reduces heat transfer, and name the
+      type of heat transfer it reduces.
+    verification_question: >-
+      Which feature of a Thermos reduces heat loss by radiation?
+    hint_ladder:
+      - Conduction and convection need particles.
+      - A vacuum has no particles.
+      - Radiation is infrared that a shiny surface reflects.
+      - 'Answer: the reflective coating reduces radiation.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Two (d)
+    standard_code: AS92047-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  electrical_energy:
+    explanation: >-
+      Ohm's law (V = IR) links voltage, current, and resistance. Electrical
+      power is P = VI. In a series circuit the total voltage is fixed, so
+      increasing the resistance decreases the current, which in turn decreases
+      the voltage across any one component.
+    worked_example: >-
+      A coil has V = 4.0 V and I = 0.50 A. Find its resistance.
+      Step 1: R = V/I = 4.0 / 0.50 = 8.0 ohms.
+      Step 2: The unit of resistance is the ohm.
+    your_turn_question: >-
+      A coil has V = 5.6 V and I = 0.7 A. Calculate the resistance and the
+      power.
+    verification_question: >-
+      If the resistance of a variable resistor increases, what happens to the
+      current in a series circuit?
+    hint_ladder:
+      - Use R = V/I and P = VI.
+      - Divide voltage by current for resistance.
+      - Multiply voltage by current for power.
+      - 'Answer: R = 8.0 ohms, P = 3.92 W.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Three (a)-(e)
+    standard_code: AS92047-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

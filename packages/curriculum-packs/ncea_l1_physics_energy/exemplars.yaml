@@ -1,0 +1,107 @@
+exemplars:
+  - id: ex_energy_transfer_A
+    concept: energy_transfer
+    band: A
+    question: >-
+      A tennis ball of mass 0.0585 kg falls through 14.7 m. Describe the energy
+      change and calculate the impact speed.
+    answer: >-
+      Gravitational potential energy changes to kinetic energy. Ep = mgh =
+      0.0585 x 10 x 14.7 = 8.6 J, so v = 17.1 m/s.
+  - id: ex_energy_transfer_M
+    concept: energy_transfer
+    band: M
+    question: >-
+      Explain why the real impact speed of the ball is less than the calculated
+      value.
+    answer: >-
+      The speed is less because some of the energy is converted to heat energy
+      due to friction with the air particles hitting the surface of the ball.
+  - id: ex_energy_transfer_E
+    concept: energy_transfer
+    band: E
+    question: >-
+      Analyse the energy changes as the ball falls, including the effect of air
+      resistance.
+    answer: >-
+      Gravitational potential energy is converted to kinetic energy. In an ideal
+      system Ep = Ek, giving v = 17.1 m/s. In reality some energy is lost to
+      heat due to air resistance as air particles hit the ball, so the real
+      speed is less than 17.1 m/s.
+  - id: ex_power_A
+    concept: power
+    band: A
+    question: >-
+      A 48 kg person climbs 15 m in 34.2 s. Calculate the power.
+    answer: >-
+      Ep = mgh = 48 x 10 x 15 = 7200 J. P = E/t = 7200/34.2 = 210 W.
+  - id: ex_power_M
+    concept: power
+    band: M
+    question: >-
+      Define power and calculate it for the climbing person.
+    answer: >-
+      Power is how quickly work is done or energy is transferred. Kinetic energy
+      is changed to gravitational potential energy, so Ep = 7200 J and
+      P = 210 W.
+  - id: ex_power_E
+    concept: power
+    band: E
+    question: >-
+      Analyse the power output of the climbing person, stating assumptions.
+    answer: >-
+      Power is the rate of energy transfer. As the person climbs, kinetic energy
+      is converted to gravitational potential energy. Assuming all kinetic
+      energy becomes potential (no friction loss), Ep = mgh = 7200 J and
+      P = E/t = 210 W.
+  - id: ex_thermal_energy_A
+    concept: thermal_energy
+    band: A
+    question: >-
+      0.750 kg of ice melts. Calculate the energy required (L = 334000 J/kg).
+    answer: >-
+      E = mL = 0.750 x 334000 = 250500 J.
+  - id: ex_thermal_energy_M
+    concept: thermal_energy
+    band: M
+    question: >-
+      Explain why melting ice takes much longer than heating the same mass of
+      water by a few degrees.
+    answer: >-
+      The specific heat capacity of water is much less than the latent heat of
+      fusion, because the energy to get particles moving faster is less than the
+      energy to change state.
+  - id: ex_heat_transfer_M
+    concept: heat_transfer
+    band: M
+    question: >-
+      Describe two features of a Thermos that reduce heat transfer.
+    answer: >-
+      The vacuum reduces heat loss by conduction and convection. The reflective
+      coating reduces heat loss by radiation.
+  - id: ex_electrical_energy_A
+    concept: electrical_energy
+    band: A
+    question: >-
+      A coil has V = 4.0 V and I = 0.50 A. Calculate its resistance.
+    answer: >-
+      R = V/I = 4.0/0.50 = 8.0 ohms.
+  - id: ex_electrical_energy_M
+    concept: electrical_energy
+    band: M
+    question: >-
+      Explain the effect of increasing a variable resistor's resistance on the
+      current and voltage.
+    answer: >-
+      As the resistance increases, the current decreases, and the voltage across
+      the coil decreases.
+  - id: ex_electrical_energy_E
+    concept: electrical_energy
+    band: E
+    question: >-
+      Analyse the effect of increasing a variable resistor's resistance on the
+      circuit.
+    answer: >-
+      As the variable resistor's resistance increases, the total current
+      decreases. Because the total voltage of the circuit remains constant, the
+      voltage across the coil decreases in proportion to the current.
