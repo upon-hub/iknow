@@ -4,17 +4,29 @@ credential_schema: ncea_v2024
 subject: math
 level: l1
 cluster: algebra
-title: NCEA Level 1 Mathematics — Algebra
-description: NCEA Level 1 Algebra topic covering linear equations, expansion, factorisation,
-  and setting up equations from word problems.
-source: NCEA Level 1 Mathematics and Statistics achievement standards; iKnow generated
-  content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 1 Mathematics — Mathematical Reasoning (Algebra)
+description: >-
+  NCEA Level 1 Mathematics and Statistics achievement standard 91947
+  "Demonstrate mathematical reasoning". Covers forming and solving linear
+  equations from geometric and word contexts, quadratic sequences, simultaneous
+  equations, index laws and exponential equations, and algebraic expressions in
+  terms of a variable. Calibrated to the 2024/2025 external exam, which demands
+  multi-step relational and extended-abstract reasoning, not single-step
+  plug-ins.
+source: "NZQA AS91947 — Demonstrate mathematical reasoning, 2024 and 2025 exam papers and assessment schedules"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of algebraic understanding.'
-  A: 'Achieved: demonstrates understanding of basic algebraic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application of algebra.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    mathematical reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: demonstrates mathematical reasoning — forms a correct equation
+    or carries out a correct single procedure (e.g. solves a linear equation,
+    finds a y-intercept, expands a bracket) with working. Score 7-13.'
+  M: 'Merit: demonstrates relational thinking — links two or more ideas (e.g.
+    forms an equation from a geometric context AND solves it, finds a quadratic
+    sequence rule AND justifies it, solves simultaneous equations). Score 14-20.'
+  E: 'Excellence: demonstrates extended abstract thinking — a sustained chain of
+    reasoning across an unfamiliar or integrated context (e.g. sphere-packing
+    volume comparison, prism volume in terms of k, index-law rearrangement for
+    y in terms of x) with correct working and justification. Score 21-24.'
 status: ready

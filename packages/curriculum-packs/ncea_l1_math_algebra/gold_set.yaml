@@ -1,13 +1,85 @@
 gold_set:
-- id: g01
-  concept: algebra
-  question: Solve 5x - 7 = 18.
-  student_answer: 5x = 25, so x = 5.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: algebra
-  question: Expand and simplify (x + 2)(x - 5).
-  student_answer: x² - 5x + 2x - 10 = x² - 3x - 10.
-  expected_band: M
-  source: iKnow-generated
+  - id: m01
+    concept: linear_equations
+    question: >-
+      The perimeter of a rectangle is 56 cm, length (3x - 5) cm, width (2x + 3) cm.
+      Form an equation and solve for x.
+    student_answer: >-
+      2(3x - 5 + 2x + 3) = 56, 2(5x - 2) = 56, 10x - 4 = 56, 10x = 60, x = 6.
+    expected_band: A
+    source: NZQA AS91947 2024 exam Q1(a)
+  - id: m02
+    concept: linear_equations
+    question: >-
+      In triangle ABC, AB = y, AC = y + k, BC = y + k - 4, perimeter = 5y.
+      Find the perimeter in terms of k.
+    student_answer: >-
+      y + (y + k) + (y + k - 4) = 5y, so 3y + 2k - 4 = 5y, 2y = 2k - 4,
+      y = k - 2, perimeter = 5k - 10.
+    expected_band: M
+    source: NZQA AS91947 2024 exam Q1(b)
+  - id: m03
+    concept: quadratic_sequences
+    question: >-
+      Sequence y = 24, 35, 48, 63, 80 for x = 1..5. Find the rule.
+    student_answer: >-
+      Second differences are 2, so quadratic. y = x^2 + 8x + 15.
+    expected_band: M
+    source: NZQA AS91947 2024 exam Q3(b)
+  - id: m04
+    concept: simultaneous_equations
+    question: >-
+      Line F through A(5,4) and B(9,-2); line G is x - 2y - 9 = 0. Find intersection.
+    student_answer: >-
+      F: y = -1.5x + 11.5. G: y = (x-9)/2. -1.5x + 11.5 = (x-9)/2, x = 8, y = -0.5.
+    expected_band: E
+    source: NZQA AS91947 2024 exam Q3(c)
+  - id: m05
+    concept: index_laws
+    question: >-
+      Given 3^(2x+3) × 9^x = 3^(4-3y), find y in terms of x.
+    student_answer: >-
+      3^(2x+3) × 3^(2x) = 3^(4x+3) = 3^(4-3y), so 4x+3 = 4-3y, y = (1-4x)/3.
+    expected_band: E
+    source: NZQA AS91947 2024 exam Q3(d)
+  - id: m06
+    concept: geometry_algebra
+    question: >-
+      A rhombus has perimeter 60 cm and diagonal 10 cm. Find angle BAD.
+    student_answer: >-
+      Side = 15, half-diagonal = 5, sin(x/2) = 5/15, x = 38.9°.
+    expected_band: M
+    source: NZQA AS91947 2024 exam Q2(a)
+  - id: m07
+    concept: geometry_algebra
+    question: >-
+      A prism has trapezium cross-section (4k, 2k, height 1.7321k) and length 8k.
+      Volume 649.519 m^3. Find k.
+    student_answer: >-
+      Area = 3k × 1.7321k = 5.1963k^2, volume = 41.5704k^3 = 649.519, k = 2.5.
+    expected_band: E
+    source: NZQA AS91947 2024 exam Q2(c)
+  - id: m08
+    concept: linear_equations
+    question: >-
+      Solve 2x + 5 = 13.
+    student_answer: >-
+      x = 4.
+    expected_band: N
+    source: iKnow-generated (below-standard single-step)
+  - id: m09
+    concept: quadratic_sequences
+    question: >-
+      Sequence y = 24, 35, 48, 63, 80. Find the rule.
+    student_answer: >-
+      The numbers go up by 11, 13, 15, 17 so it is a pattern.
+    expected_band: N
+    source: iKnow-generated (no rule found)
+  - id: m10
+    concept: index_laws
+    question: >-
+      Given 3^(2x+3) × 9^x = 3^(4-3y), find y in terms of x.
+    student_answer: >-
+      y = 1 - 4x over 3.
+    expected_band: A
+    source: iKnow-generated (correct answer, no working)

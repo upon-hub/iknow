@@ -1,24 +1,41 @@
 criteria:
-- id: algebra_conceptual_understanding
-  concept: algebra
-  description: Demonstrate understanding of algebraic expressions, equations, and
-    patterns.
-  achieved: Uses a correct algebraic procedure such as solving a linear equation or
-    simplifying a simple expression.
-  merit: Explains the reasoning behind each algebraic step in a familiar context.
-  excellence: Links multiple algebraic ideas and justifies conclusions in an unfamiliar
-    or extended context.
-  standard_code: '91947'
-  source_ref: NZQA AS91947 — Apply algebraic procedures in solving problems (1.2),
-    2024 assessment schedule
-- id: algebra_problem_solving
-  concept: algebra
-  description: Apply algebraic procedures to solve problems.
-  achieved: Selects and uses an appropriate procedure to solve a straightforward problem.
-  merit: Selects and carries out a logical sequence of algebraic steps to solve a
-    problem.
-  excellence: Uses a sustained chain of reasoning, including the formation of a model,
-    to solve a problem.
-  standard_code: '91947'
-  source_ref: NZQA AS91947 — Apply algebraic procedures in solving problems (1.2),
-    2024 candidate evidence exemplars
+  - id: linear_equations
+    concept: linear_equations
+    description: Form and solve linear equations, including from geometric and word contexts.
+    achieved: Forms a correct equation OR solves a linear equation with correct working.
+    merit: Forms an equation from a geometric/word context AND solves it correctly.
+    excellence: Forms and solves a multi-step equation in an unfamiliar context with full justification.
+    standard_code: AS91947-1
+    source_ref: NZQA AS91947 2024 exam, Question One (a)-(b)
+  - id: quadratic_sequences
+    concept: quadratic_sequences
+    description: Find and justify the rule for a quadratic sequence, and identify graph features.
+    achieved: Identifies the second difference is constant OR states a correct rule.
+    merit: Finds the quadratic rule AND justifies it with working.
+    excellence: Finds the rule AND identifies at least three graph features from it.
+    standard_code: AS91947-2
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)
+  - id: simultaneous_equations
+    concept: simultaneous_equations
+    description: Solve simultaneous linear equations algebraically or graphically.
+    achieved: Finds the equation of a line from two points OR solves one equation.
+    merit: Finds the line equation AND solves the simultaneous system correctly.
+    excellence: Solves the system with a clear, justified algebraic method and checks.
+    standard_code: AS91947-3
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)
+  - id: index_laws
+    concept: index_laws
+    description: Apply index laws to simplify and rearrange exponential expressions.
+    achieved: Applies one index law correctly (e.g. 9^x = 3^(2x)).
+    merit: Combines index laws to reach an intermediate stage.
+    excellence: Rearranges a multi-term exponential equation to express y in terms of x.
+    standard_code: AS91947-4
+    source_ref: NZQA AS91947 2024 exam, Question Three (d)
+  - id: geometry_algebra
+    concept: geometry_algebra
+    description: Combine geometry (perimeter, area, volume, trigonometry) with algebra.
+    achieved: Sets up one correct geometric relationship.
+    merit: Links geometry and algebra to reach a correct intermediate result.
+    excellence: Completes a multi-step geometric-algebraic problem (e.g. volume in terms of k) with justification.
+    standard_code: AS91947-5
+    source_ref: NZQA AS91947 2024 exam, Question Two (a)-(c)

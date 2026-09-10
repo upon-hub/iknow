@@ -1,13 +1,91 @@
 exemplars:
-- id: ex_linear_E
-  concept: algebra
-  band: E
-  question: Solve 3(x - 2) = 2x + 5 and explain each step.
-  answer: 'Expand: 3x - 6 = 2x + 5. Subtract 2x: x - 6 = 5. Add 6: x = 11. Check:
-    3(11 - 2) = 27 and 2(11) + 5 = 27, so the solution is correct.'
-- id: ex_factor_M
-  concept: algebra
-  band: M
-  question: Factorise x² + 5x + 6.
-  answer: 'Find two numbers that multiply to 6 and add to 5: 2 and 3. Therefore x²
-    + 5x + 6 = (x + 2)(x + 3).'
+  - id: ex_linear_A
+    concept: linear_equations
+    band: A
+    question: >-
+      The perimeter of a rectangle is 56 cm, with length (3x - 5) cm and width
+      (2x + 3) cm. Form an equation and solve for x.
+    answer: >-
+      2((3x - 5) + (2x + 3)) = 56, so 2(5x - 2) = 56, 10x - 4 = 56, x = 6.
+  - id: ex_linear_M
+    concept: linear_equations
+    band: M
+    question: >-
+      In triangle ABC, AB = y cm, AC is k cm longer than AB, and BC is 4 cm
+      shorter than AC. The perimeter is five times AB. Find the perimeter in
+      terms of k.
+    answer: >-
+      AC = y + k, BC = (y + k) - 4 = y + k - 4. Perimeter = y + (y + k) +
+      (y + k - 4) = 3y + 2k - 4. This equals 5y, so 3y + 2k - 4 = 5y, giving
+      2y = 2k - 4, y = k - 2. Perimeter = 5y = 5(k - 2) = 5k - 10.
+  - id: ex_quadratic_M
+    concept: quadratic_sequences
+    band: M
+    question: >-
+      A sequence gives y = 24, 35, 48, 63, 80 for x = 1..5. Find the rule for y
+      in terms of x.
+    answer: >-
+      First differences 11, 13, 15, 17; second differences 2, 2, 2, so quadratic.
+      Subtract x^2: 23, 31, 39, 47, 55, a linear sequence with difference 8, so
+      y = x^2 + 8x + 15.
+  - id: ex_quadratic_E
+    concept: quadratic_sequences
+    band: E
+    question: >-
+      For the sequence y = x^2 + 8x + 15, identify at least three features of
+      its graph.
+    answer: >-
+      It is a parabola opening upward (positive x^2 coefficient). It has a
+      minimum at the vertex x = -4 (y = -1). It crosses the y-axis at (0, 15)
+      and the x-axis at x = -3 and x = -5 (since x^2 + 8x + 15 = (x+3)(x+5)).
+  - id: ex_simultaneous_M
+    concept: simultaneous_equations
+    band: M
+    question: >-
+      Line F passes through A(5, 4) and B(9, -2). Find its equation.
+    answer: >-
+      Gradient m = (-2 - 4)/(9 - 5) = -6/4 = -1.5. Using A(5, 4):
+      4 = -1.5(5) + c, so c = 11.5. Equation: y = -1.5x + 11.5.
+  - id: ex_simultaneous_E
+    concept: simultaneous_equations
+    band: E
+    question: >-
+      Line F is y = -1.5x + 11.5 and line G is x - 2y - 9 = 0. Find their
+      intersection.
+    answer: >-
+      From G: 2y = x - 9, y = (x - 9)/2. Set equal: -1.5x + 11.5 = (x - 9)/2.
+      Multiply by 2: -3x + 23 = x - 9, so 32 = 4x, x = 8. Then
+      y = (8 - 9)/2 = -0.5. Intersection is (8, -0.5).
+  - id: ex_index_A
+    concept: index_laws
+    band: A
+    question: >-
+      Simplify 9^x as a power of 3.
+    answer: >-
+      9^x = (3^2)^x = 3^(2x).
+  - id: ex_index_E
+    concept: index_laws
+    band: E
+    question: >-
+      Given 3^(2x+3) × 9^x = 3^(4-3y), find y in terms of x.
+    answer: >-
+      9^x = 3^(2x), so 3^(2x+3) × 3^(2x) = 3^(4x+3). Equating indices:
+      4x + 3 = 4 - 3y, so 3y = 1 - 4x, y = (1 - 4x)/3.
+  - id: ex_geometry_M
+    concept: geometry_algebra
+    band: M
+    question: >-
+      A rhombus has perimeter 60 cm and diagonal BD = 10 cm. Find angle BAD.
+    answer: >-
+      Each side is 60/4 = 15 cm. The diagonals bisect each other at right
+      angles, so half of BD is 5 cm. In the right triangle, sin(x/2) = 5/15,
+      so x/2 = 19.47°, x = 38.9°.
+  - id: ex_geometry_E
+    concept: geometry_algebra
+    band: E
+    question: >-
+      A prism has a trapezium cross-section (parallel sides 4k and 2k, height
+      1.7321k) and length 8k. Its volume is 649.519 m^3. Find k.
+    answer: >-
+      Cross-section area = (4k + 2k)/2 × 1.7321k = 3k × 1.7321k = 5.1963k^2.
+      Volume = 5.1963k^2 × 8k = 41.5704k^3 = 649.519, so k^3 = 15.625, k = 2.5.

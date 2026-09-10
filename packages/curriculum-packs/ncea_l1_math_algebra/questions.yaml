@@ -1,50 +1,164 @@
 phases:
   anchor:
-    question: Solve the linear equation 2x + 5 = 13. Show your steps.
+    question: >-
+      The perimeter of a rectangle is 56 cm. Its length is (3x - 5) cm and its
+      width is (2x + 3) cm. Form an equation and solve it to find the value of x.
     sample_answers:
-      strong: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x = 4.'
-      weak: x is 4 because 8 divided by 2 is 4.
+      strong: >-
+        Perimeter = 2(length + width) = 2((3x - 5) + (2x + 3)) = 2(5x - 2) = 10x - 4.
+        Set 10x - 4 = 56, so 10x = 60, x = 6.
+      weak: >-
+        x = 6 because 56 divided by 2 is 28 and then I guessed.
   standard_practice:
-    question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
+    question: >-
+      A sequence is shown: x = 1, 2, 3, 4, 5 gives y = 24, 35, 48, 63, 80.
+      (a) Find an equation for y in terms of x, justifying your working.
+      (b) Identify at least three features of the graph of y.
     sample_answers:
-      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-      weak: It expands to x² + x - 6 and the answers are -3 and 2.
+      strong: >-
+        (a) First differences: 11, 13, 15, 17. Second differences: 2, 2, 2, so it
+        is quadratic. Subtract x^2 from each term: 23, 31, 39, 47, 55, which is
+        linear with difference 8, so the rule is y = x^2 + 8x + 15 (check x=1:
+        1+8+15=24; x=2: 4+16+15=35). (b) It is a parabola opening upward, has a
+        minimum (vertex), a y-intercept at (0, 15), and is symmetric about its axis.
+      weak: >-
+        The numbers go up by 11, 13, 15, 17 so it is a pattern.
   transfer_challenge:
-    question: A rectangle has perimeter 28 cm and length 4 cm more than its width. Set up and solve equations to find the dimensions.
+    question: >-
+      Given that 3^(2x+3) × 9^x = 3^(4-3y), find an expression for y in terms of x.
     sample_answers:
-      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so 4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
-      weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
+      strong: >-
+        Write 9^x = (3^2)^x = 3^(2x). Then 3^(2x+3) × 3^(2x) = 3^(4x+3).
+        So 3^(4x+3) = 3^(4-3y), hence 4x + 3 = 4 - 3y, so 3y = 1 - 4x,
+        y = (1 - 4x)/3.
+      weak: >-
+        y = 1 - 4x over 3.
 concepts:
-  algebra:
-    explanation: 'Algebra lets us use letters to stand for unknown numbers so we can describe patterns and solve problems. A linear equation has the unknown to the first power, such as 2x + 5 = 13. The golden rule is to do the same operation to both sides until the unknown is isolated, then substitute your answer back to check it.
-
-
-      On a number-line, isolate the variable by reversing each operation in turn:
-
-      ```iknow-chart
-
-      kind: number-line
-
-      range: -5 10
-
-      mark: 4 label x
-
-      ```'
-    worked_example: 'Solve 3x + 4 = 16 and check the answer.
-
-      Step 1: Subtract 4 from both sides: 3x = 12.
-
-      Step 2: Divide both sides by 3: x = 4.
-
-      Step 3: Check: 3(4) + 4 = 12 + 4 = 16. ✓'
-    your_turn_question: Solve 5x − 7 = 18. Show each step and check your answer.
-    verification_question: After isolating x in 5x − 7 = 18, what value should you get when you substitute it back?
+  linear_equations:
+    explanation: >-
+      A linear equation has the unknown to the first power. To solve, do the same
+      operation to both sides to isolate the unknown. In a geometric context,
+      first write the relationship (e.g. perimeter = 2(length + width)) as an
+      equation, then solve. Always substitute back to check.
+    worked_example: >-
+      Perimeter of a rectangle is 56 cm, length (3x-5), width (2x+3).
+      Step 1: 2((3x-5)+(2x+3)) = 56.
+      Step 2: 2(5x-2) = 56, so 10x - 4 = 56.
+      Step 3: 10x = 60, x = 6.
+      Step 4: Check: length = 13, width = 15, perimeter = 2(28) = 56. ✓
+    your_turn_question: >-
+      A triangle has sides y cm, (y + k) cm and (y + k - 4) cm. Its perimeter is
+      five times the length of the shortest side. Find the perimeter in terms of k.
+    verification_question: >-
+      After forming the perimeter equation, what is the first operation you apply
+      to both sides to isolate x?
     hint_ladder:
-    - 'Picture a number-line: start at 5x, move 7 left to reach 18. Reverse the move first.'
-    - Add 7 to both sides to undo the subtraction.
-    - Divide both sides by 5 to undo the multiplication.
-    - 'Answer: x = 5. Check: 5(5) − 7 = 25 − 7 = 18. ✓'
-    source_ref: NCEA Level 1 Mathematics and Statistics achievement standards; iKnow generated content pending official verification
-    standard_code: '91947'
+      - Write the perimeter as 2(length + width) and substitute the expressions.
+      - Combine like terms inside the bracket first.
+      - Set the expression equal to 56 and solve for x.
+      - 'Answer: x = 6. Check length 13, width 15, perimeter 56.'
+    source_ref: NZQA AS91947 2024 exam, Question One (a)
+    standard_code: AS91947-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  quadratic_sequences:
+    explanation: >-
+      A quadratic sequence has a constant second difference. To find the rule,
+      compare the sequence to n^2 (or x^2): the difference between the sequence
+      and x^2 is a linear sequence, which gives the remaining terms. The graph of
+      a quadratic is a parabola.
+    worked_example: >-
+      Sequence y = 24, 35, 48, 63, 80 for x = 1..5.
+      Step 1: First differences 11, 13, 15, 17; second differences 2, 2, 2.
+      Step 2: So y = x^2 + bx + c. Subtract x^2: 23, 31, 39, 47, 55.
+      Step 3: This is linear with difference 8, so b = 8, and c = 15.
+      Step 4: y = x^2 + 8x + 15. Check x=1: 1+8+15 = 24. ✓
+    your_turn_question: >-
+      A sequence is 3, 8, 15, 24, 35 for x = 1..5. Find the rule for y in terms of x.
+    verification_question: >-
+      How do you know a sequence is quadratic rather than linear?
+    hint_ladder:
+      - Find the first differences, then the second differences.
+      - A constant second difference means the rule is quadratic.
+      - Compare the sequence to x^2 to find the extra linear and constant terms.
+      - 'Answer: y = x^2 + 2x (check x=1: 1+2=3, x=2: 4+4=8).'
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)
+    standard_code: AS91947-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  simultaneous_equations:
+    explanation: >-
+      Two lines intersect at one point. To find it, either solve the two
+      equations simultaneously (substitution or elimination) or read the
+      intersection from a graph. First find each line's equation from two points
+      using the gradient formula m = (y2 - y1)/(x2 - x1).
+    worked_example: >-
+      Line F through A(5,4) and B(9,-2): m = (-2-4)/(9-5) = -6/4 = -1.5.
+      y = -1.5x + c; using A: 4 = -1.5(5) + c, c = 11.5, so y = -1.5x + 11.5.
+      Line G: x - 2y - 9 = 0, so y = (x - 9)/2.
+      Solve: -1.5x + 11.5 = (x - 9)/2 → -3x + 23 = x - 9 → 32 = 4x → x = 8,
+      y = (8-9)/2 = -0.5. Intersection (8, -0.5).
+    your_turn_question: >-
+      Line P passes through (1, 2) and (3, 8). Line Q is y = 2x - 1. Find their
+      intersection.
+    verification_question: >-
+      What does the intersection point of two lines represent?
+    hint_ladder:
+      - Find the gradient of line P from its two points.
+      - Write line P in the form y = mx + c.
+      - Set the two y-expressions equal and solve for x.
+      - 'Answer: P is y = 3x - 1; 3x - 1 = 2x - 1 gives x = 0, y = -1.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)
+    standard_code: AS91947-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  index_laws:
+    explanation: >-
+      Index laws: a^m × a^n = a^(m+n), (a^m)^n = a^(mn), and a^m = a^n implies
+      m = n. To solve exponential equations, write every term with the same base,
+      then equate the indices.
+    worked_example: >-
+      3^(2x+3) × 9^x = 3^(4-3y).
+      Step 1: 9^x = (3^2)^x = 3^(2x).
+      Step 2: 3^(2x+3) × 3^(2x) = 3^(4x+3).
+      Step 3: 4x + 3 = 4 - 3y.
+      Step 4: 3y = 1 - 4x, y = (1 - 4x)/3.
+    your_turn_question: >-
+      Given 2^(x+1) × 4^x = 2^7, find x.
+    verification_question: >-
+      Why must the bases be the same before you can equate the indices?
+    hint_ladder:
+      - Write 4^x as (2^2)^x = 2^(2x).
+      - Combine the left side into a single power of 2.
+      - Equate the indices and solve for x.
+      - 'Answer: 2^(x+1+2x) = 2^(3x+1) = 2^7, so 3x+1 = 7, x = 2.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (d)
+    standard_code: AS91947-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  geometry_algebra:
+    explanation: >-
+      Many reasoning problems combine geometry with algebra: use a known
+      geometric fact (perimeter, area, volume, Pythagoras, trigonometry) to
+      write an equation, then solve. For a prism, volume = area of cross-section
+      × length. For a trapezium, area = (a + b)/2 × height.
+    worked_example: >-
+      A prism has a trapezium cross-section with parallel sides 4k and 2k,
+      height PF = 1.7321k, and length 8k. Volume = 649.519 m^3.
+      Step 1: Cross-section area = (4k + 2k)/2 × 1.7321k = 3k × 1.7321k = 5.1963k^2.
+      Step 2: Volume = 5.1963k^2 × 8k = 41.5704k^3.
+      Step 3: 41.5704k^3 = 649.519, k^3 = 15.625, k = 2.5.
+    your_turn_question: >-
+      A rhombus has perimeter 60 cm and one diagonal 10 cm. Find the angle at a
+      vertex, showing working.
+    verification_question: >-
+      What geometric fact links the diagonals of a rhombus to its side length?
+    hint_ladder:
+      - A rhombus has four equal sides, so each side is perimeter/4.
+      - The diagonals of a rhombus bisect each other at right angles.
+      - Use trigonometry in the right-angled triangle formed by half-diagonals.
+      - 'Answer: side = 15, half-diagonal = 5, so sin(x/2) = 5/15, x ≈ 38.9°.'
+    source_ref: NZQA AS91947 2024 exam, Question Two (a)-(c)
+    standard_code: AS91947-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
