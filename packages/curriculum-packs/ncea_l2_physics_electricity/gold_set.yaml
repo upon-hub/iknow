@@ -1,17 +1,142 @@
 gold_set:
-- id: g01
-  concept: electricity
-  question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
-    resistance.
-  student_answer: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is
-    3 ohms.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: electricity
-  question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
-    the current in the circuit.
-  student_answer: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R
-    = 12 V / 8 Ω = 1.5 A.
-  expected_band: M
-  source: iKnow-generated
+  - id: p01
+    concept: electric_field_energy
+    question: >-
+      Two parallel plates are 0.06 m apart with 12 V across them. Calculate
+      the electric field strength.
+    student_answer: >-
+      E = V/d = 12 / 0.06 = 200 V/m.
+    expected_band: A
+    source: NZQA AS91173 2024 exam Q1(a)/(b)
+  - id: p02
+    concept: electric_field_energy
+    question: >-
+      An electron is released from the negative plate between two parallel
+      plates 0.06 m apart with 12 V across them. Calculate its speed at the
+      positive plate.
+    student_answer: >-
+      E = 200 V/m. Ep = Eqd = 200 x 1.6 x 10^-19 x 0.06 = 1.92 x 10^-18 J.
+      Ep = Ek = 1/2 mv^2. 1.92 x 10^-18 = 1/2 x 9.1 x 10^-31 x v^2.
+      v^2 = 4.22 x 10^12, v = 2.1 x 10^6 m/s.
+    expected_band: M
+    source: NZQA AS91173 2024 exam Q1(b)
+  - id: p03
+    concept: electric_field_energy
+    question: >-
+      An electron enters a uniform electric field horizontally. Explain the
+      path, referring to relevant forces.
+    student_answer: >-
+      The electron experiences a constant electric force away from the
+      negative plate, perpendicular to its initial velocity. Since the field
+      is uniform, the force is constant, producing constant acceleration
+      perpendicular to the horizontal motion. This results in a parabolic
+      path curving toward the positive plate.
+    expected_band: E
+    source: NZQA AS91173 2024 exam Q1(c)
+  - id: p04
+    concept: millikan_oil_drop
+    question: >-
+      An oil drop of mass 1.95 x 10^-15 kg is held stationary between plates
+      2.19 cm apart with 654 V across them. Calculate the number of excess
+      electrons. Use g = 9.8 m/s^2.
+    student_answer: >-
+      mg = 1.91 x 10^-14 N. E = 654/0.0219 = 29,900 V/m.
+      q = mg/E = 6.4 x 10^-19 C. n = q/e = 6.4 x 10^-19 / 1.6 x 10^-19 = 4.
+    expected_band: E
+    source: NZQA AS91173 2024 exam Q1(d)(ii)
+  - id: p05
+    concept: dc_circuits_analysis
+    question: >-
+      In a circuit with a 12 V battery, 3.5 ohm resistor in series with a
+      parallel branch (lamp D alone, lamps B+C in series), current in D is
+      1.4 A. Explain why current in B is 0.70 A.
+    student_answer: >-
+      The voltage is the same across both parallel branches. The B-C branch
+      has two lamps in series so double the resistance. Double resistance
+      with same voltage means half the current, so 0.70 A.
+    expected_band: M
+    source: NZQA AS91173 2024 exam Q2(a)
+  - id: p06
+    concept: dc_circuits_analysis
+    question: >-
+      Show that the resistance of a single lamp is 3.3 ohm given total
+      current 2.1 A, 3.5 ohm series resistor, 12 V battery.
+    student_answer: >-
+      Total current = 2.1 A. V across resistor = 2.1 x 3.5 = 7.35 V.
+      V across parallel = 12 - 7.35 = 4.65 V. R of D = 4.65/1.4 = 3.3 ohm.
+    expected_band: M
+    source: NZQA AS91173 2024 exam Q2(b)
+  - id: p07
+    concept: circuit_power_brightness
+    question: >-
+      Lamp D (3.3 ohm, 4.65 V, 1.4 A) is in a circuit with a 3.5 ohm series
+      resistor and 12 V battery. Lamp B stops working. Explain what happens
+      to the brightness of D.
+    student_answer: >-
+      Before: P = 1.4 x 4.65 = 6.4 W. After: circuit is series, R = 6.8 ohm,
+      I = 1.8 A, V_D = 5.9 V, P = 10.6 W. D is brighter because total R
+      increased, less V dropped across the resistor, more V for D.
+    expected_band: E
+    source: NZQA AS91173 2024 exam Q2(c)
+  - id: p08
+    concept: circuit_power_brightness
+    question: >-
+      Lamp D (3.3 ohm) converts 530 J of energy into light every minute.
+      Calculate the total current in the circuit (parallel branch with D alone
+      and B+C in series, each lamp 3.3 ohm, 3.5 ohm series resistor, 12 V).
+    student_answer: >-
+      P = 530/60 = 8.8 W. P = I^2 R, so I = sqrt(8.8/3.3) = 1.6 A through D.
+      Total current = 1.5 x 1.6 = 2.5 A.
+    expected_band: E
+    source: NZQA AS91173 2024 exam Q2(d)
+  - id: p09
+    concept: electromagnetic_induction
+    question: >-
+      A 9.8 m metal boom moves at 4.1 m/s through a magnetic field of
+      31 x 10^-6 T. Calculate the induced voltage.
+    student_answer: >-
+      V = BvL = 31 x 10^-6 x 4.1 x 9.8 = 1.24 x 10^-3 V.
+    expected_band: A
+    source: NZQA AS91173 2024 exam Q3(b)
+  - id: p10
+    concept: electromagnetic_induction
+    question: >-
+      Use physics principles to explain how a voltage is induced between the
+      ends of a metal sprayer boom moving through the Earth's magnetic field.
+    student_answer: >-
+      The electrons in the metal boom move with it through the magnetic field.
+      Each electron experiences a force due to being a moving charge in a
+      magnetic field. This causes charge separation, with electrons
+      accumulating at one end. The resulting potential difference is the
+      induced voltage.
+    expected_band: M
+    source: NZQA AS91173 2024 exam Q3(c)
+  - id: p11
+    concept: electromagnetic_force
+    question: >-
+      A 9.8 m wire carrying current from two 6 V 3 W lamps in series on a
+      12 V battery is in a 31 x 10^-6 T field. Calculate the electromagnetic
+      force on the wire.
+    student_answer: >-
+      I = P/V = 3/6 = 0.5 A. F = BIL = 31 x 10^-6 x 0.5 x 9.8 = 1.5 x 10^-4 N.
+    expected_band: M
+    source: NZQA AS91173 2024 exam Q3(d)(ii)
+  - id: p12
+    concept: electric_field_energy
+    question: >-
+      Two parallel plates are 0.06 m apart with 12 V across them. Calculate
+      the electric field strength.
+    student_answer: >-
+      E = 200 V/m.
+    expected_band: N
+    source: iKnow-generated (correct value, no working shown)
+  - id: p13
+    concept: dc_circuits_analysis
+    question: >-
+      In a circuit with a 12 V battery, 3.5 ohm resistor in series with a
+      parallel branch, current in D is 1.4 A and in B is 0.70 A. Explain why
+      the current in B is 0.70 A.
+    student_answer: >-
+      The current splits in a parallel circuit so each branch gets half.
+    expected_band: N
+    source: iKnow-generated (incorrect reasoning — ignores resistance difference)

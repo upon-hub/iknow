@@ -1,15 +1,136 @@
 gold_set:
-- id: g01
-  concept: mechanics
-  question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-    the acceleration.
-  student_answer: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: mechanics
-  question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
-  student_answer: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction
-    of the force.
-  expected_band: M
-  source: iKnow-generated
+  - id: p01
+    concept: circular_motion
+    question: >-
+      A 10 kg dog runs in a circle at 0.87 m/s with a centripetal force of
+      15 N. Calculate the radius of the dog's path.
+    student_answer: >-
+      Fc = mv^2/r, so r = mv^2/Fc = (10 x 0.87^2) / 15 = 7.569 / 15 = 0.50 m.
+    expected_band: A
+    source: NZQA AS91171 2024 exam Q1(b)(i)
+  - id: p02
+    concept: circular_motion
+    question: >-
+      The dog hits a slippery patch and slides off at a tangent. Explain the
+      dog's velocity immediately after it starts moving off at a tangent.
+    student_answer: >-
+      The centripetal force is lost. With no force acting on it, the dog
+      moves in a straight line at constant speed (0.87 m/s) tangent to the
+      circle, as described by Newton's first law.
+    expected_band: M
+    source: NZQA AS91171 2024 exam Q1(b)(ii)
+  - id: p03
+    concept: impulse_momentum
+    question: >-
+      A 10 kg dog slides at 0.87 m/s. Jono cushions it to rest over 2.0 s.
+      Calculate the force on the dog.
+    student_answer: >-
+      p = mv = 10 x 0.87 = 8.7 kg m/s. F = 8.7 / 2.0 = 4.4 N.
+    expected_band: A
+    source: NZQA AS91171 2024 exam Q1(c)
+  - id: p04
+    concept: impulse_momentum
+    question: >-
+      Explain why Jono cushions the dog over 2.0 s instead of letting it stop
+      in 0.10 s. Include calculations.
+    student_answer: >-
+      F = 4.4 N for 2.0 s stop. If the dog stopped in 0.10 s, F = 8.7 / 0.10
+      = 87 N. By increasing the time, the force is much less, so less harm
+      to the dog.
+    expected_band: E
+    source: NZQA AS91171 2024 exam Q1(c)
+  - id: p05
+    concept: conservation_of_momentum
+    question: >-
+      Jono's 10 kg dog runs at 1.1 m/s. The neighbour's 12 kg dog runs toward
+      it. They collide, stick, and slide at 0.30 m/s. Find the neighbour's
+      dog speed before collision.
+    student_answer: >-
+      Taking the neighbour's dog direction as positive: 12v - 10(1.1) =
+      22(0.30). 12v - 11 = 6.6, so 12v = 17.6, v = 1.5 m/s.
+    expected_band: M
+    source: NZQA AS91171 2024 exam Q1(d)
+  - id: p06
+    concept: conservation_of_momentum
+    question: >-
+      Jono's 10 kg dog runs at 1.1 m/s toward the neighbour's 12 kg dog. They
+      collide, stick, and slide at 0.30 m/s. Find the neighbour's dog speed.
+    student_answer: >-
+      p = mv = 10 x 1.1 = 11 kg m/s.
+    expected_band: N
+    source: iKnow-generated (only one momentum calculated, no conservation applied)
+  - id: p07
+    concept: springs_and_equilibrium
+    question: >-
+      0.11 kg of flour compresses 3 identical springs by 0.01 m each. Find
+      the spring constant of one spring.
+    student_answer: >-
+      F = mg = 0.11 x 9.8 = 1.078 N. k_total = F/x = 1.078/0.01 = 107.8 N/m.
+      k_one = 107.8/3 = 36 N/m.
+    expected_band: M
+    source: NZQA AS91171 2024 exam Q2(b)
+  - id: p08
+    concept: springs_and_equilibrium
+    question: >-
+      A 0.37 kg spice rack hangs by two wires. Ginger (0.030 kg) at 0.15 m
+      and salt (0.50 kg) at 0.050 m from left wire. Rack is 0.40 m. Each wire
+      holds max 5.0 N. Can the wires hold the rack?
+    student_answer: >-
+      Take torques about wire B. Ginger: 0.294 N at 0.25 m, tau = 0.0735.
+      Rack: 3.63 N at 0.20 m, tau = 0.726. Salt: 4.9 N at 0.35 m, tau = 1.72.
+      Total anticlockwise = 2.51 N m. TA = 2.51/0.40 = 6.28 N. 6.28 > 5.0 N,
+      so wire A breaks. The rack will fall.
+    expected_band: E
+    source: NZQA AS91171 2024 exam Q2(d)(ii)
+  - id: p09
+    concept: work_energy_power
+    question: >-
+      Compare climbing stairs vs using a ramp to the same height by
+      considering work done, force required, and power.
+    student_answer: >-
+      Work done is the same because the height is the same. The ramp is
+      longer so less force is needed. The ramp takes less time so power is
+      greater.
+    expected_band: E
+    source: NZQA AS91171 2024 exam Q2(c)
+  - id: p10
+    concept: work_energy_power
+    question: >-
+      Compare climbing stairs vs using a ramp considering work, force, and
+      power.
+    student_answer: >-
+      The ramp takes less time so it is faster.
+    expected_band: N
+    source: iKnow-generated (no physics reasoning, no mention of work or force)
+  - id: p11
+    concept: projectile_motion
+    question: >-
+      An apple is thrown at 5.0 m/s at 40 degrees. Calculate the vertical
+      and horizontal components of the initial velocity.
+    student_answer: >-
+      vx = 5 cos 40 = 3.8 m/s, vy = 5 sin 40 = 3.2 m/s.
+    expected_band: A
+    source: NZQA AS91171 2024 exam Q3(b)
+  - id: p12
+    concept: projectile_motion
+    question: >-
+      The ceiling is 1.5 m above the table. Tony is 2.0 m away. The apple is
+      thrown at 5.0 m/s at 40 degrees. Determine whether the apple reaches
+      Tony without hitting the ceiling.
+    student_answer: >-
+      vy = 3.2 m/s. Time to max height: t = 3.2/9.8 = 0.33 s. Max height =
+      3.2 x 0.33 - 0.5 x 9.8 x 0.33^2 = 0.52 m. This is below 1.5 m so it
+      clears the ceiling. Total time = 0.66 s. Range = 3.8 x 0.66 = 2.5 m.
+      2.5 m > 2.0 m so the apple reaches Tony.
+    expected_band: E
+    source: NZQA AS91171 2024 exam Q3(d)
+  - id: p13
+    concept: projectile_motion
+    question: >-
+      Describe how the vertical and horizontal velocity of the apple change
+      throughout its flight.
+    student_answer: >-
+      Horizontal velocity stays constant. Vertical velocity has constant
+      acceleration downward due to gravity.
+    expected_band: A
+    source: NZQA AS91171 2024 exam Q3(c)(iii)

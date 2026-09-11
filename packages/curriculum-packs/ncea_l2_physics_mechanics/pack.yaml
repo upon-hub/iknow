@@ -4,16 +4,34 @@ credential_schema: ncea_v2024
 subject: physics
 level: l2
 cluster: mechanics
-title: NCEA Level 2 Physics — Mechanics
-description: NCEA Level 2 Physics Mechanics topic covering motion, forces, Newton's
-  laws, energy, and momentum in physical systems.
-source: NZQA AS91171 — Mechanics; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Physics — Demonstrate Understanding of Mechanics
+description: >-
+  NCEA Level 2 Physics achievement standard 91171 "Demonstrate understanding
+  of mechanics". Covers centripetal force and circular motion, impulse and
+  momentum, conservation of momentum in collisions, Hooke's law and spring
+  constants, equilibrium conditions and torque, work-energy-power
+  relationships, and projectile motion including vector components, trajectory
+  analysis, maximum height, and range. Calibrated to the 2024 external exam,
+  which demands multi-step calculations, relational comparisons (cushioned vs
+  hard collisions, ramp vs stairs), and extended-abstract analysis (full
+  projectile problem with height and range justification, torque equilibrium
+  with conclusion).
+source: "NZQA AS91171 — Demonstrate understanding of mechanics, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    physics reasoning. Score 0-7 on the 24-point scale.'
+  A: 'Achieved: applies mechanics concepts — calculates centripetal force
+    radius, spring constant, acceleration, or velocity components with
+    correct working. Score 8-13.'
+  M: 'Merit: applies mechanics using relational thinking — links impulse
+    to force-time tradeoff, compares ramp vs stairs across work/force/power,
+    or applies conservation of momentum to find an unknown velocity. Score
+    14-18.'
+  E: 'Excellence: applies mechanics using extended abstract thinking —
+    solves a multi-step projectile problem (max height AND range with
+    justification), or a full torque equilibrium problem with a conclusion,
+    or a complete impulse-momentum explanation with numerical comparison.
+    Score 19-24.'
 status: ready

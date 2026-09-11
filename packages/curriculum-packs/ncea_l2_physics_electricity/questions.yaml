@@ -1,50 +1,267 @@
 phases:
   anchor:
-    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its resistance.
+    question: >-
+      Two parallel plates are 0.06 m apart and connected to a 12 V cell.
+      Calculate the electric field strength between the plates, and the
+      electric force on an electron placed in the field.
     sample_answers:
-      strong: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is 3 ohms.
-      weak: It is 3 because you divide 6 by 2.
+      strong: >-
+        E = V/d = 12 / 0.06 = 200 V/m. The electric force on an electron is
+        F = Eq = 200 x 1.6 x 10^-19 = 3.2 x 10^-17 N, directed from the
+        negative plate toward the positive plate.
+      weak: >-
+        E = 200 V/m.
   standard_practice:
-    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit.
+    question: >-
+      A 12 V battery is connected to a 3.5 ohm variable resistor in series
+      with a parallel branch. The parallel branch has lamp D (3.3 ohm) in one
+      path and lamps B and C (each 3.3 ohm) in series in the other path. The
+      current in lamp D is 1.4 A. (a) Explain why the current in lamp B is
+      0.70 A. (b) Show that the resistance of a single lamp is 3.3 ohm.
     sample_answers:
-      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12 V / 8 Ω = 1.5 A.
-      weak: Add the resistances to get 8, then the current is 12 divided by 8 which is 1.5.
+      strong: >-
+        (a) The voltage is the same across both parallel branches. The branch
+        with B and C has two lamps in series, so double the resistance of the
+        D branch (6.6 ohm vs 3.3 ohm). With the same voltage, double the
+        resistance means half the current, so I_B = 1.4/2 = 0.70 A.
+        (b) Total current = 1.4 + 0.7 = 2.1 A. Voltage across the resistor
+        = IR = 2.1 x 3.5 = 7.35 V. Voltage across the parallel branch
+        = 12 - 7.35 = 4.65 V. Resistance of lamp D = V/I = 4.65/1.4 = 3.3 ohm.
+      weak: >-
+        (a) The current splits so B gets half. (b) R = 3.3 ohm.
   transfer_challenge:
-    question: Explain why the total resistance of resistors in parallel is less than the smallest individual resistance.
+    question: >-
+      In the circuit from the standard practice question, lamp B stops working
+      (its filament breaks). Explain what happens to the brightness of lamp D.
+      Support your answer with calculations of the power dissipated by lamp D
+      before and after lamp B stops working.
     sample_answers:
-      strong: In parallel, each resistor provides a separate current path, so the total current from the battery is greater than the current through any single resistor. Since R = V / I and the voltage is the same across each branch, a larger total current means a smaller effective total resistance.
-      weak: There are more paths for the current so the resistance is less.
+      strong: >-
+        Before: V across D = 4.65 V, P = IV = 1.4 x 4.65 = 6.4 W (or
+        P = V^2/R = 4.65^2/3.3 = 6.4 W). After B breaks, the circuit is now
+        series: total R = 3.3 + 3.5 = 6.8 ohm. Current = 12/6.8 = 1.8 A.
+        V across D = 1.8 x 3.3 = 5.9 V. P = 5.9 x 1.8 = 10.6 W, approximately
+        11 W. Since 11 W > 6.4 W, lamp D is brighter. The total resistance
+        increases when B stops (parallel branch loses a path), so less current
+        flows through the variable resistor, dropping less voltage across it,
+        leaving more voltage for lamp D.
+      weak: >-
+        Lamp D gets brighter because there is more current going to it.
 concepts:
-  electricity:
-    explanation: 'Electric circuits obey conservation of charge and energy. Series resistances add directly; parallel resistances combine reciprocally. Power in a circuit is P = IV = I²R = V²/R, depending on which quantities you know. Kirchhoff’s laws formalise the conservation ideas: the sum of currents at a junction is zero, and the sum of voltage changes around a loop is zero.
-
-
-      Reference circuit diagram:
-
-      ```iknow-diagram
-
-      kind: circuit
-
-      nodes: battery 12V, resistor R
-
-      edges: battery → resistor
-
-      ```'
-    worked_example: 'Two resistors, 6 Ω and 12 Ω, are connected in parallel across a 12 V battery. Find the total current drawn.
-
-      Step 1: 1/R_total = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4, so R_total = 4 Ω.
-
-      Step 2: I_total = V/R_total = 12/4 = 3 A.
-
-      Step 3: Check: branch currents are 12/6 = 2 A and 12/12 = 1 A, which add to 3 A. ✓'
-    your_turn_question: A 24 V battery is connected to two 8 Ω resistors in series. Calculate the current and the power dissipated.
-    verification_question: In a parallel circuit, is the total resistance larger or smaller than the smallest branch resistance?
+  electric_field_energy:
+    explanation: >-
+      Between two parallel plates separated by distance d with voltage V, the
+      electric field is uniform with strength E = V/d. A charge q in this field
+      experiences a constant electric force F = Eq. When a charge moves through
+      the field, its electric potential energy changes by Ep = Eqd. By
+      conservation of energy, if a charge starts from rest, all Ep converts to
+      kinetic energy: Ep = Eqd = 1/2 mv^2, so v = sqrt(2Eqd/m). When an
+      electron enters the field horizontally (perpendicular to the field
+      direction), the constant vertical force produces constant vertical
+      acceleration, resulting in a parabolic path, just like projectile motion.
+    worked_example: >-
+      Two parallel plates are 0.06 m apart with 12 V across them. An electron
+      is released from the negative plate. Find its speed at the positive plate.
+      Step 1: E = V/d = 12 / 0.06 = 200 V/m.
+      Step 2: Ep = Eqd = 200 x 1.6 x 10^-19 x 0.06 = 1.92 x 10^-18 J.
+      Step 3: By conservation of energy, Ep = Ek = 1/2 mv^2.
+      Step 4: 1.92 x 10^-18 = 1/2 x 9.1 x 10^-31 x v^2.
+      Step 5: v^2 = (2 x 1.92 x 10^-18) / (9.1 x 10^-31) = 4.22 x 10^12.
+      Step 6: v = 2.1 x 10^6 m/s.
+    your_turn_question: >-
+      Two parallel plates are 0.04 m apart with 18 V across them. An electron
+      is released from rest at the negative plate. Calculate its speed when it
+      reaches the positive plate.
+    verification_question: >-
+      Why is the path of an electron entering a uniform electric field
+      horizontally parabolic rather than circular?
     hint_ladder:
-    - 'For series resistors, add the resistances: R_total = R1 + R2.'
-    - Use Ohm’s law to find the current through the series combination.
-    - Calculate power using P = IV or P = I²R.
-    - R_total = 16 Ω, I = 1.5 A, P = 36 W.
-    source_ref: NZQA AS91173 — Electricity and Magnetism; iKnow generated content pending official verification
-    standard_code: '91173'
+      - 'Start by finding the electric field strength: E = V/d.'
+      - 'Calculate the electric potential energy: Ep = Eqd.'
+      - 'Set Ep equal to kinetic energy: Ep = 1/2 mv^2, then solve for v.'
+      - 'Answer: E = 450 V/m, Ep = 2.88 x 10^-18 J, v = 2.5 x 10^6 m/s.'
+    source_ref: NZQA AS91173 2024 exam, Question One (b) and (c)
+    standard_code: AS91173-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  millikan_oil_drop:
+    explanation: >-
+      In Millikan's oil drop experiment, a negatively charged oil drop is held
+      stationary between two parallel plates. For the drop to be stationary,
+      the upward electric force must balance the downward gravitational force:
+      Eq = mg. Since E = V/d, we can write mg = (V/d)q, and solve for q. The
+      number of excess electrons is then n = q/e, where e = 1.6 x 10^-19 C is
+      the elementary charge. The answer should be a whole number since charge
+      is quantised.
+    worked_example: >-
+      An oil drop of mass 1.95 x 10^-15 kg is held stationary between plates
+      2.19 cm apart with 654 V across them. Find the number of excess electrons.
+      Use g = 9.8 m/s^2.
+      Step 1: mg = 1.95 x 10^-15 x 9.8 = 1.91 x 10^-14 N.
+      Step 2: E = V/d = 654 / 0.0219 = 29,900 V/m.
+      Step 3: For stationary drop, mg = Eq, so q = mg/E = 1.91 x 10^-14 /
+        29,900 = 6.4 x 10^-19 C.
+      Step 4: n = q/e = 6.4 x 10^-19 / 1.6 x 10^-19 = 4.
+      The oil drop has 4 excess electrons.
+    your_turn_question: >-
+      An oil drop of mass 2.5 x 10^-15 kg is held stationary between plates
+      1.5 cm apart with 800 V across them. Calculate the number of excess
+      electrons on the drop. Use g = 9.8 m/s^2.
+    verification_question: >-
+      Why must the number of excess electrons be a whole number?
+    hint_ladder:
+      - 'Set up the force balance: upward electric force = downward weight.'
+      - 'Write mg = Eq = (V/d)q and solve for q.'
+      - 'Divide q by the elementary charge e = 1.6 x 10^-19 C to find n.'
+      - 'Answer: E = 53,333 V/m, q = 4.59 x 10^-19 C, n = 3 (to nearest whole number).'
+    source_ref: NZQA AS91173 2024 exam, Question One (d)
+    standard_code: AS91173-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  dc_circuits_analysis:
+    explanation: >-
+      In a DC circuit, Ohm's law states V = IR. In a series circuit, the same
+      current flows through all components and total resistance is the sum of
+      individual resistances. In a parallel circuit, the same voltage appears
+      across each branch and the current splits between branches inversely
+      proportional to branch resistance. To analyse a mixed series-parallel
+      circuit, work step by step: find total current, then voltage drops
+      across series components, then the voltage across the parallel section,
+      and finally currents in each parallel branch.
+    worked_example: >-
+      A 12 V battery drives a 3.5 ohm resistor in series with a parallel branch.
+      One path has lamp D (3.3 ohm); the other has lamps B and C in series
+      (each 3.3 ohm, total 6.6 ohm). The current in D is 1.4 A. Show R of one
+      lamp is 3.3 ohm.
+      Step 1: Current in B-C branch: same voltage across parallel, double
+        resistance means half current: I_B = 0.70 A.
+      Step 2: Total current = 1.4 + 0.7 = 2.1 A.
+      Step 3: Voltage across the 3.5 ohm resistor = IR = 2.1 x 3.5 = 7.35 V.
+      Step 4: Voltage across the parallel branch = 12 - 7.35 = 4.65 V.
+      Step 5: R of lamp D = V/I = 4.65 / 1.4 = 3.3 ohm.
+    your_turn_question: >-
+      A 12 V battery drives a 2.0 ohm resistor in series with a parallel branch.
+      One path has a 4.0 ohm lamp; the other has two 4.0 ohm lamps in series.
+      The current in the single lamp is 1.5 A. Show that the resistance of one
+      lamp is 4.0 ohm.
+    verification_question: >-
+      Why does the branch with two identical lamps in series carry half the
+      current of the branch with one lamp?
+    hint_ladder:
+      - 'Find the total current by adding the currents in both parallel branches.'
+      - 'Calculate the voltage drop across the series resistor using V = IR.'
+      - 'Subtract from the battery voltage to find the voltage across the parallel branch.'
+      - 'Use R = V/I for the single lamp to find its resistance.'
+    source_ref: NZQA AS91173 2024 exam, Question Two (a) and (b)
+    standard_code: AS91173-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  circuit_power_brightness:
+    explanation: >-
+      The power dissipated by a component determines its brightness. Power can
+      be calculated as P = IV, P = I^2 R, or P = V^2 / R. When circuit
+      conditions change (e.g. a lamp stops working), the total resistance
+      changes, which changes the total current, which redistributes voltage
+      across components. To analyse brightness changes, calculate power before
+      and after the change. More power means brighter. Energy converted per
+      unit time is power: P = E/t, so if energy E is converted in time t,
+      P = E/t in watts.
+    worked_example: >-
+      Lamp D (3.3 ohm) has 4.65 V across it and 1.4 A flowing through it.
+      Lamp B stops working. Find the power of D before and after.
+      Before: P = IV = 1.4 x 4.65 = 6.4 W (or P = V^2/R = 4.65^2/3.3 = 6.4 W).
+      After B breaks: circuit is now series, total R = 3.3 + 3.5 = 6.8 ohm.
+      Current = 12/6.8 = 1.8 A. V across D = 1.8 x 3.3 = 5.9 V.
+      P = 5.9 x 1.8 = 10.6 W, approximately 11 W.
+      Lamp D is brighter (11 W > 6.4 W) because total resistance increased,
+      less voltage drops across the variable resistor, and more voltage is
+      available for lamp D.
+    your_turn_question: >-
+      Lamp D (4.0 ohm) has 6.0 V across it with current 1.5 A. The parallel
+      branch is then disconnected. The series resistor is 2.0 ohm and the
+      battery is 12 V. Calculate the power of D before and after, and state
+      whether D gets brighter or dimmer.
+    verification_question: >-
+      When a parallel branch is removed from a circuit, what happens to the
+      total resistance, and how does this affect the voltage available to the
+      remaining components?
+    hint_ladder:
+      - 'Calculate the power of D before the change using P = IV or P = V^2/R.'
+      - 'After the change, find the new total resistance and current.'
+      - 'Find the new voltage across D and calculate the new power.'
+      - 'Compare the two power values to determine brightness change.'
+    source_ref: NZQA AS91173 2024 exam, Question Two (c) and (d)
+    standard_code: AS91173-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  electromagnetic_induction:
+    explanation: >-
+      When a conductor of length L moves at velocity v perpendicular to a
+      magnetic field B, a voltage is induced across the conductor: V = BvL.
+      The mechanism is that free electrons in the conductor move with it,
+      cutting through the magnetic field lines. Each electron experiences a
+      force F = qvB (the motor effect on moving charges), causing charge
+      separation: one end becomes negative, the other positive. This charge
+      separation creates the induced voltage. The direction of the induced
+      voltage (which end is negative) can be determined using the right-hand
+      rule for the force on negative charges, or by Lenz's law.
+    worked_example: >-
+      A 9.8 m metal sprayer boom moves at 4.1 m/s through the Earth's vertical
+      magnetic field of 31 x 10^-6 T. Find the induced voltage and identify
+      which end is negative.
+      Step 1: V = BvL = 31 x 10^-6 x 4.1 x 9.8.
+      Step 2: V = 1.24 x 10^-3 V (approximately 1.2 mV).
+      Step 3: The electrons in the boom move horizontally through the vertical
+        magnetic field. Using the right-hand rule for the force on negative
+        charges, the electrons are pushed to one end. The right end (relative
+        to the direction of motion) becomes negative.
+    your_turn_question: >-
+      A 5.0 m metal rod moves at 8.0 m/s perpendicular to a magnetic field of
+      0.040 T. Calculate the induced voltage and explain how it arises.
+    verification_question: >-
+      Why does a conductor need to be moving to induce a voltage, even when it
+      is already inside a magnetic field?
+    hint_ladder:
+      - 'Use the formula V = BvL with the given values.'
+      - 'Check that all quantities are in SI units (T, m/s, m).'
+      - 'Explain that electrons in the conductor experience a force as they cut field lines.'
+      - 'Answer: V = 0.040 x 8.0 x 5.0 = 1.6 x 10^-3 V = 1.6 mV.'
+    source_ref: NZQA AS91173 2024 exam, Question Three (a), (b), and (c)
+    standard_code: AS91173-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  electromagnetic_force:
+    explanation: >-
+      A current-carrying conductor of length L in a magnetic field B experiences
+      a force F = BIL, where I is the current. The direction of the force is
+      determined by the right-hand rule (or Fleming's left-hand rule): point
+      fingers in the direction of current, curl toward B, and the thumb gives
+      the force direction. To find the current from lamp specifications, use
+      P = IV (so I = P/V) or R = V^2/P (so I = V/R). When multiple lamps are
+      in series on a battery, the total voltage divides across them.
+    worked_example: >-
+      A 9.8 m wire along a sprayer boom is connected to two 6 V 3 W warning
+      lamps in series across a 12 V battery. The Earth's vertical magnetic
+      field is 31 x 10^-6 T. Find the electromagnetic force on the wire.
+      Step 1: For each lamp, I = P/V = 3/6 = 0.5 A. R = V^2/P = 36/3 = 12 ohm.
+      Step 2: Two lamps in series on 12 V: total R = 24 ohm, I = 12/24 = 0.5 A.
+        (Or: each lamp is 6 V, two in series = 12 V, which matches the battery,
+        so each lamp gets exactly 6 V and draws 0.5 A.)
+      Step 3: F = BIL = 31 x 10^-6 x 0.5 x 9.8 = 1.5 x 10^-4 N.
+      Step 4: The direction is determined by the right-hand rule — downward
+        (into the ground) for the given field and current directions.
+    your_turn_question: >-
+      A 2.0 m wire carrying 3.0 A is placed perpendicular to a 0.050 T magnetic
+      field. Calculate the electromagnetic force on the wire.
+    verification_question: >-
+      How do you determine the direction of the electromagnetic force on a
+      current-carrying wire in a magnetic field?
+    hint_ladder:
+      - 'Find the current from the lamp specifications using I = P/V.'
+      - 'Verify the circuit current considering series or parallel connections.'
+      - 'Apply F = BIL using the correct values of B, I, and L.'
+      - 'Answer: F = 0.050 x 3.0 x 2.0 = 0.30 N.'
+    source_ref: NZQA AS91173 2024 exam, Question Three (d)
+    standard_code: AS91173-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

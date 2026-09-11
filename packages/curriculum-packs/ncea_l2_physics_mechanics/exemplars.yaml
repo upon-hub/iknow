@@ -1,15 +1,133 @@
 exemplars:
-- id: ex_mechanics_high
-  concept: mechanics
-  band: E
-  question: A ball is thrown vertically upward at 12 m/s. Calculate the maximum height
-    reached (take g = 10 m/s²) and explain the energy change.
-  answer: 'At max height final velocity is 0. Using v² = u² + 2as with v = 0, u =
-    12, a = -10: 0 = 144 - 20s, so s = 7.2 m. Kinetic energy decreases and gravitational
-    potential energy increases; total mechanical energy is conserved if air resistance
-    is ignored.'
-- id: ex_mechanics_mid
-  concept: mechanics
-  band: M
-  question: A bicycle travels 100 m at a steady speed of 5 m/s. How long does it take?
-  answer: time = distance / speed = 100 / 5 = 20 s.
+  - id: ex_circular_A
+    concept: circular_motion
+    band: A
+    question: >-
+      A 10 kg dog runs in a circle at 0.87 m/s with a centripetal force of
+      15 N. Calculate the radius of the dog's path.
+    answer: >-
+      Fc = mv^2/r, so r = mv^2/Fc = (10 x 0.87^2) / 15 = 7.569 / 15 = 0.50 m.
+  - id: ex_circular_M
+    concept: circular_motion
+    band: M
+    question: >-
+      The dog hits a slippery patch and slides off at a tangent. Use physics
+      principles to explain the dog's velocity immediately after it starts
+      moving off at a tangent.
+    answer: >-
+      When the dog hits the slippery patch, the centripetal force (friction)
+      is lost. With no net force acting on it, Newton's first law applies: the
+      dog continues at constant velocity in a straight line, tangent to the
+      circle. Its speed remains 0.87 m/s and direction is tangential.
+  - id: ex_impulse_A
+    concept: impulse_momentum
+    band: A
+    question: >-
+      A 10 kg dog slides at 0.87 m/s and is cushioned to rest over 2.0 s.
+      Calculate the force on the dog.
+    answer: >-
+      p = mv = 10 x 0.87 = 8.7 kg m/s. F = change in p / t = 8.7 / 2.0 =
+      4.35 N, approximately 4.4 N.
+  - id: ex_impulse_E
+    concept: impulse_momentum
+    band: E
+    question: >-
+      Explain why Jono cushions the dog over 2.0 s instead of letting it stop
+      in 0.10 s. Include calculations.
+    answer: >-
+      The change in momentum is the same in both cases: 8.7 kg m/s. With
+      cushioning: F = 8.7 / 2.0 = 4.4 N. Without cushioning: F = 8.7 / 0.10 =
+      87 N. The impulse-momentum theorem (F x t = change in p) shows that for
+      a fixed impulse, increasing the time decreases the force. The cushioned
+      stop reduces the force by a factor of 20, significantly reducing harm
+      to the dog.
+  - id: ex_momentum_A
+    concept: conservation_of_momentum
+    band: A
+    question: >-
+      Jono's 10 kg dog runs at 1.1 m/s. Calculate its momentum.
+    answer: >-
+      p = mv = 10 x 1.1 = 11 kg m/s.
+  - id: ex_momentum_E
+    concept: conservation_of_momentum
+    band: E
+    question: >-
+      Jono's 10 kg dog runs at 1.1 m/s toward the neighbour's 12 kg dog. They
+      collide, stick together, and slide at 0.30 m/s in Jono's dog's direction.
+      Calculate the speed of the neighbour's dog before the collision.
+    answer: >-
+      Let the neighbour's dog approach from the opposite direction with speed
+      v. Taking the neighbour's dog direction as positive, conservation of
+      momentum gives: 12v - 10(1.1) = (10 + 12)(0.30). So 12v - 11 = 6.6,
+      12v = 17.6, v = 1.47 m/s, approximately 1.5 m/s. The neighbour's dog
+      was moving at 1.5 m/s before the collision.
+  - id: ex_springs_A
+    concept: springs_and_equilibrium
+    band: A
+    question: >-
+      0.11 kg of flour compresses 3 identical springs by 0.01 m each. Find
+      the spring constant of one spring.
+    answer: >-
+      F = mg = 0.11 x 9.8 = 1.078 N. For the system: k = F/x = 1.078 / 0.01
+      = 107.8 N/m. For one spring: k = 107.8 / 3 = 35.9 N/m, approximately
+      36 N/m.
+  - id: ex_springs_E
+    concept: springs_and_equilibrium
+    band: E
+    question: >-
+      A uniform 0.37 kg spice rack (0.40 m long) hangs by two wires. Ginger
+      (0.030 kg) is 0.15 m from the left wire, salt (0.50 kg) is 0.050 m from
+      the left wire. Each wire can hold 5.0 N. Decide if the wires can hold
+      the rack.
+    answer: >-
+      Take torques about wire B (right wire, 0.40 m from left). Weights:
+      ginger = 0.03 x 9.8 = 0.294 N at 0.25 m from B; rack = 0.37 x 9.8 =
+      3.63 N at 0.20 m from B; salt = 0.50 x 9.8 = 4.9 N at 0.35 m from B.
+      Anticlockwise torque = 0.294 x 0.25 + 3.63 x 0.20 + 4.9 x 0.35 =
+      0.0735 + 0.726 + 1.715 = 2.51 N m. Clockwise torque = TA x 0.40.
+      Setting equal: TA = 2.51 / 0.40 = 6.28 N. Since 6.28 N > 5.0 N, wire A
+      will break. The wires cannot hold the spice rack.
+  - id: ex_work_M
+    concept: work_energy_power
+    band: M
+    question: >-
+      Compare climbing stairs vs using a ramp to the same height by
+      considering work done and force required.
+    answer: >-
+      The vertical height gained is the same in both cases, so the work done
+      (W = mgh) is the same. The ramp is longer than the stairs, so the force
+      required is less going up the ramp (W = Fd, same W but larger d means
+      smaller F).
+  - id: ex_work_E
+    concept: work_energy_power
+    band: E
+    question: >-
+      Jono finds the ramp takes less time than the stairs. Compare both
+      routes considering work, force, and power.
+    answer: >-
+      Work done is the same for both routes (same vertical height, W = mgh).
+      The ramp is longer, so the force required is less (W = Fd, larger d
+      gives smaller F). Since the ramp takes less time for the same work, the
+      power is greater going up the ramp (P = W/t, smaller t gives larger P).
+      So the ramp requires less force and more power.
+  - id: ex_projectile_A
+    concept: projectile_motion
+    band: A
+    question: >-
+      An apple is thrown at 5.0 m/s at 40 degrees. Calculate the vertical
+      and horizontal components of the initial velocity.
+    answer: >-
+      vx = 5.0 x cos 40 = 3.8 m/s. vy = 5.0 x sin 40 = 3.2 m/s.
+  - id: ex_projectile_E
+    concept: projectile_motion
+    band: E
+    question: >-
+      The ceiling is 1.5 m above the table. Tony is 2.0 m away. Determine
+      whether the apple thrown at 5.0 m/s at 40 degrees reaches Tony without
+      hitting the ceiling.
+    answer: >-
+      vx = 3.8 m/s, vy = 3.2 m/s. Time to max height: 0 = 3.2 - 9.8t, t =
+      0.33 s. Max height: d = 3.2 x 0.33 - 0.5 x 9.8 x 0.33^2 = 0.52 m. Since
+      0.52 m < 1.5 m, the apple clears the ceiling. Total time = 0.66 s.
+      Range = 3.8 x 0.66 = 2.5 m. Since 2.5 m > 2.0 m, the apple reaches
+      Tony. The apple will reach Tony without hitting the ceiling.

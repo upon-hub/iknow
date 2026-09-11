@@ -1,50 +1,238 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
+    question: >-
+      A 10 kg dog runs in a circle at a constant speed of 0.87 m/s. The
+      centripetal force is 15 N. Calculate the radius of the dog's path.
     sample_answers:
-      strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-      weak: Acceleration is 2 because 10 divided by 5 is 2.
+      strong: >-
+        Using Fc = mv^2/r, rearrange for r: r = mv^2/Fc.
+        r = (10 x 0.87^2) / 15 = (10 x 0.7569) / 15 = 7.569 / 15 = 0.50 m.
+        The radius is 0.50 m.
+      weak: >-
+        r = 0.50 m.
   standard_practice:
-    question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
+    question: >-
+      Jono's 10 kg dog slides toward him at 0.87 m/s. Jono cushions the dog
+      over 2.0 seconds to bring it to rest. (a) Calculate the force on the dog
+      during the cushioned stop. (b) If the dog had stopped hard in 0.10 s,
+      what force would it experience? (c) Explain why cushioning is safer.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
-      weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
+      strong: >-
+        (a) p = mv = 10 x 0.87 = 8.7 kg m/s. F = change in p / t = 8.7 / 2.0 =
+        4.35 N, so about 4.4 N. (b) F = 8.7 / 0.10 = 87 N. (c) The impulse
+        (change in momentum) is the same in both cases. By increasing the time
+        over which the stop occurs, the force is reduced from 87 N to 4.4 N —
+        a factor of 20. This means less harm to the dog.
+      weak: >-
+        (a) F = 4.4 N. (b) F = 87 N. (c) Cushioning is safer because it
+        reduces the force.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
+    question: >-
+      Tony throws an apple at 5.0 m/s at 40 degrees above horizontal. The
+      ceiling is 1.5 m above the table. Tony is 2.0 m away. By calculating the
+      maximum height and the horizontal range, determine whether the apple
+      reaches Tony without hitting the ceiling.
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
-      weak: The passenger keeps moving forward because of momentum.
+      strong: >-
+        vx = 5 cos 40 = 3.8 m/s, vy = 5 sin 40 = 3.2 m/s.
+        Time to max height: vf = vi + at, 0 = 3.2 - 9.8t, t = 0.33 s.
+        Max height: d = vi*t + 0.5*a*t^2 = 3.2*0.33 - 0.5*9.8*0.33^2 =
+        1.056 - 0.533 = 0.52 m. Since 0.52 m < 1.5 m, the apple clears the
+        ceiling.
+        Total time of flight = 2 x 0.33 = 0.66 s.
+        Horizontal range = vx * t_total = 3.8 x 0.66 = 2.5 m.
+        Since 2.5 m > 2.0 m, the apple reaches Tony (it travels far enough).
+        The apple will reach Tony without hitting the ceiling.
+      weak: >-
+        The apple goes up and comes down so it will reach Tony.
 concepts:
-  mechanics:
-    explanation: 'Mechanics links kinematics and dynamics through Newton’s laws and energy. SUVAT equations describe uniformly accelerated motion; work done, kinetic energy, and potential energy explain changes without tracking every force. Momentum is conserved in collisions when no external force acts, which lets us predict final velocities from initial ones.
-
-
-      Force diagram:
-
-      ```iknow-diagram
-
-      kind: fbd
-
-      objects: box
-
-      forces: push 8N right, weight down, normal up
-
-      ```'
-    worked_example: 'A 0.50 kg ball is thrown upwards at 8 m/s. Find the maximum height reached (g = 10 m/s²).
-
-      Step 1: At maximum height, final velocity v = 0.
-
-      Step 2: Use v² = u² + 2as with a = −g = −10 m/s².
-
-      Step 3: 0 = 8² + 2(−10)s → 0 = 64 − 20s → s = 3.2 m.'
-    your_turn_question: A car of mass 800 kg accelerates from rest to 20 m/s. Calculate the gain in kinetic energy.
-    verification_question: In the absence of external forces, what quantity is always conserved in a collision?
+  circular_motion:
+    explanation: >-
+      An object moving in a circle at constant speed has a centripetal force
+      directed toward the centre of the circle. The centripetal force is given
+      by Fc = mv^2/r, where m is mass, v is speed, and r is radius. If the
+      centripetal force is removed (e.g. hitting a slippery patch), the object
+      no longer accelerates toward the centre and moves off at a tangent to
+      the circle at constant velocity, as described by Newton's first law.
+    worked_example: >-
+      A 10 kg dog runs in a circle at 0.87 m/s with a centripetal force of
+      15 N. Find the radius.
+      Step 1: Rearrange Fc = mv^2/r for r: r = mv^2/Fc.
+      Step 2: r = (10 x 0.87^2) / 15 = (10 x 0.7569) / 15 = 7.569 / 15.
+      Step 3: r = 0.50 m.
+    your_turn_question: >-
+      A 2.0 kg ball on a string moves in a circle of radius 0.80 m at
+      3.0 m/s. Calculate the centripetal force acting on the ball.
+    verification_question: >-
+      What happens to the velocity of an object moving in a circle if the
+      centripetal force suddenly disappears?
     hint_ladder:
-    - Kinetic energy is ½mv².
-    - Initial KE = 0 because the car starts from rest.
-    - Final KE = ½ × 800 × 20².
-    - ΔKE = 160 000 J = 160 kJ.
-    source_ref: NZQA AS91171 — Mechanics; iKnow generated content pending official verification
-    standard_code: '91171'
+      - Start with the centripetal force formula Fc = mv^2/r.
+      - Rearrange to solve for the unknown variable.
+      - 'When force is removed: the object moves at a tangent at constant speed (Newton first law).'
+      - 'Answer: Fc = mv^2/r = 2 x 9 / 0.8 = 22.5 N.'
+    source_ref: NZQA AS91171 2024 exam, Question One (a), (b)(i), (b)(ii)
+    standard_code: AS91171-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  impulse_momentum:
+    explanation: >-
+      Momentum is p = mv. The impulse-momentum theorem states that the change
+      in momentum equals force multiplied by time: F x t = change in p. For a
+      given change in momentum (e.g. bringing an object to rest), increasing
+      the time over which the change occurs reduces the force. This is why
+      cushioning a collision (extending the time) results in a smaller force
+      and less harm.
+    worked_example: >-
+      A 10 kg dog slides at 0.87 m/s and is cushioned to rest over 2.0 s.
+      Find the force. Compare with a hard stop in 0.10 s.
+      Step 1: p = mv = 10 x 0.87 = 8.7 kg m/s.
+      Step 2: Cushioned: F = 8.7 / 2.0 = 4.35 N (about 4.4 N).
+      Step 3: Hard stop: F = 8.7 / 0.10 = 87 N.
+      Step 4: The cushioned stop reduces the force by a factor of 20.
+    your_turn_question: >-
+      A 0.15 kg cricket ball moving at 20 m/s is caught and brought to rest
+      in 0.050 s. Calculate the force on the ball. What would the force be
+      if the catcher took 0.20 s to stop it?
+    verification_question: >-
+      Why does increasing the time of a collision reduce the force on the
+      object, even though the change in momentum is the same?
+    hint_ladder:
+      - 'Calculate momentum first: p = mv.'
+      - 'Apply the impulse formula: F = change in p / t.'
+      - 'Compare the two scenarios: same impulse, different time means different force.'
+      - 'Answer: F1 = 3.0/0.050 = 60 N, F2 = 3.0/0.20 = 15 N.'
+    source_ref: NZQA AS91171 2024 exam, Question One (c)
+    standard_code: AS91171-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  conservation_of_momentum:
+    explanation: >-
+      In a collision, the total momentum before the collision equals the
+      total momentum after the collision (conservation of momentum), provided
+      no external forces act. For an inelastic collision where two objects
+      stick together: m1*v1 + m2*v2 = (m1 + m2)*v_final. This can be used to
+      find an unknown initial velocity.
+    worked_example: >-
+      Jono's 10 kg dog moves at 1.1 m/s toward the neighbour's 12 kg dog
+      moving at speed v from the opposite direction. They collide, stick
+      together, and slide at 0.30 m/s in the direction the neighbour's dog
+      was moving. Find v.
+      Step 1: Jono's dog momentum = 10 x 1.1 = 11 kg m/s (call this direction
+      negative).
+      Step 2: Neighbour's dog momentum = 12 x v (positive direction).
+      Step 3: After collision: (10 + 12) x 0.30 = 6.6 kg m/s (positive
+      direction, since the combined mass moves in the neighbour's dog
+      direction).
+      Step 4: Conservation: 12v - 11 = 6.6, so 12v = 17.6, v = 1.47 m/s,
+      approximately 1.5 m/s.
+    your_turn_question: >-
+      A 5.0 kg cart moving at 2.0 m/s collides and sticks to a 3.0 kg cart
+      moving toward it at 1.5 m/s. Find the velocity of the combined carts
+      after the collision.
+    verification_question: >-
+      What condition must be met for momentum to be conserved in a collision?
+    hint_ladder:
+      - Calculate the momentum of each object before the collision.
+      - 'Set up: total momentum before = total momentum after.'
+      - Account for direction using positive and negative signs.
+      - 'Answer: 5(2.0) - 3(1.5) = 10 - 4.5 = 5.5, v = 5.5/8 = 0.69 m/s in the 5 kg cart direction.'
+    source_ref: NZQA AS91171 2024 exam, Question One (d)
+    standard_code: AS91171-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  springs_and_equilibrium:
+    explanation: >-
+      Hooke's law states F = kx, where F is the force, k is the spring
+      constant, and x is the extension or compression. When multiple springs
+      share a load equally, the total force is divided among them. For
+      equilibrium, two conditions must be met: the sum of forces is zero
+      (upward forces = downward forces) and the sum of torques is zero
+      (clockwise torques = anticlockwise torques). Torque is calculated as
+      tau = F x d, where d is the perpendicular distance from the pivot.
+    worked_example: >-
+      0.11 kg of flour compresses each of 3 springs by 0.01 m. Find the spring
+      constant for one spring.
+      Step 1: Weight of flour: F = mg = 0.11 x 9.8 = 1.078 N.
+      Step 2: For the system: F = k_total x x, so 1.078 = k_total x 0.01.
+      Step 3: k_total = 107.8 N/m.
+      Step 4: For one spring: k = 107.8 / 3 = 35.9 N/m, approximately 36 N/m.
+    your_turn_question: >-
+      A 0.20 kg mass compresses each of 4 identical springs by 0.02 m. Find
+      the spring constant of one spring.
+    verification_question: >-
+      What two conditions must be satisfied for a rigid body to be in
+      equilibrium?
+    hint_ladder:
+      - 'Calculate the weight force: F = mg.'
+      - 'Apply Hooke law: F = kx, then divide by the number of springs.'
+      - 'For equilibrium: sum of forces = 0 AND sum of torques = 0.'
+      - 'Answer: F = 0.20 x 9.8 = 1.96 N, k_total = 1.96/0.02 = 98 N/m, k_one = 98/4 = 24.5 N/m.'
+    source_ref: NZQA AS91171 2024 exam, Question Two (a), (b), (d)(i), (d)(ii)
+    standard_code: AS91171-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  work_energy_power:
+    explanation: >-
+      Work done is W = Fd, where F is the force applied and d is the distance
+      in the direction of the force. When lifting an object to a height h, the
+      work done equals the change in gravitational potential energy (W = mgh),
+      which is the same regardless of the path taken. Power is P = W/t — the
+      rate at which work is done. A longer path (ramp) requires less force but
+      the same total work; if it takes less time, the power is greater.
+    worked_example: >-
+      Compare climbing stairs vs using a ramp to reach the same height.
+      Step 1: Work done: Both routes gain the same vertical height, so W =
+      mgh is the same for both.
+      Step 2: Force: The ramp is longer, so the force required is less (W =
+      Fd, same W but larger d means smaller F).
+      Step 3: Power: Since the ramp takes less time for the same work, P =
+      W/t is greater for the ramp.
+    your_turn_question: >-
+      A student pushes a 15 kg box up a 3.0 m ramp to a height of 1.2 m in
+      4.0 s. Compare this to lifting the box vertically 1.2 m in 2.0 s.
+      Calculate the force, work, and power for each method.
+    verification_question: >-
+      Why is the work done the same when lifting an object to a given height
+      regardless of the path taken?
+    hint_ladder:
+      - 'Work done depends only on the vertical height: W = mgh.'
+      - 'Force: a longer path means less force (W = Fd).'
+      - 'Power: P = W/t, so less time means more power.'
+      - 'Answer: W = 15 x 9.8 x 1.2 = 176.4 J for both. Ramp: F = 176.4/3.0 = 58.8 N, P = 176.4/4.0 = 44.1 W. Lift: F = 176.4/1.2 = 147 N, P = 176.4/2.0 = 88.2 W.'
+    source_ref: NZQA AS91171 2024 exam, Question Two (c)
+    standard_code: AS91171-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  projectile_motion:
+    explanation: >-
+      Projectile motion is parabolic motion where the horizontal and vertical
+      components are independent. The horizontal velocity is constant (no
+      horizontal force, ignoring air resistance). The vertical velocity has
+      constant acceleration downward due to gravity (a = -9.8 m/s^2). To
+      analyse a projectile, resolve the initial velocity into components
+      (vx = v cos theta, vy = v sin theta), use kinematic equations to find
+      time to max height (vf = vi + at), maximum height (d = vi*t + 0.5*a*t^2
+      or vf^2 = vi^2 + 2ad), and range (range = vx * total time).
+    worked_example: >-
+      An apple is thrown at 5.0 m/s at 40 degrees. Find max height and range.
+      Step 1: vx = 5 cos 40 = 3.8 m/s, vy = 5 sin 40 = 3.2 m/s.
+      Step 2: Time to max height: 0 = 3.2 - 9.8t, t = 0.33 s.
+      Step 3: Max height: d = 3.2 x 0.33 - 0.5 x 9.8 x 0.33^2 = 0.52 m.
+      Step 4: Total time = 2 x 0.33 = 0.66 s.
+      Step 5: Range = 3.8 x 0.66 = 2.5 m.
+    your_turn_question: >-
+      A ball is kicked at 12 m/s at 30 degrees above horizontal. Calculate
+      the maximum height and the horizontal range.
+    verification_question: >-
+      Why is the horizontal velocity of a projectile constant throughout its
+      flight?
+    hint_ladder:
+      - 'Resolve velocity: vx = v cos theta, vy = v sin theta.'
+      - 'At max height vy = 0, so use vf = vi + at to find time.'
+      - 'Use d = vi*t + 0.5*a*t^2 for height, then range = vx * total time.'
+      - 'Answer: vx = 10.4, vy = 6.0, t = 0.61 s, h = 1.84 m, range = 12.7 m.'
+    source_ref: NZQA AS91171 2024 exam, Question Three (a), (b), (c), (d)
+    standard_code: AS91171-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

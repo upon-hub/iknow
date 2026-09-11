@@ -1,19 +1,128 @@
 criteria:
-- id: waves_conceptual_understanding
-  concept: waves
-  description: Demonstrate understanding of waves ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple waves ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91170'
-  source_ref: NZQA AS91170 — Waves; iKnow generated content pending official verification
-- id: waves_problem_solving
-  concept: waves
-  description: Apply waves knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91170'
-  source_ref: NZQA AS91170 — Waves; iKnow generated content pending official verification
+  - id: wave_refraction
+    concept: wave_refraction
+    description: >-
+      Describe and explain refraction of waves at a boundary, including
+      changes to wavelength, velocity, amplitude, and frequency.
+    achieved: >-
+      Names refraction as the phenomenon, or states that the wave changes
+      speed/wavelength at the boundary.
+    merit: >-
+      Explains refraction with at least three correct linked points: wave
+      slows in shallow water, frequency stays constant, wavelength shortens
+      because v = f lambda.
+    excellence: >-
+      Explains refraction covering all four properties (wavelength, velocity,
+      frequency, amplitude) with clear causal links between them.
+    standard_code: AS91170-1
+    source_ref: NZQA AS91170 2024 exam, Question One (a), (c)
+  - id: wave_velocity_calculation
+    concept: wave_velocity_calculation
+    description: >-
+      Calculate wave velocity using v = f lambda across a boundary where
+      wavelength changes.
+    achieved: >-
+      Calculates frequency correctly (e.g. f = 6/8 = 0.75 Hz) or calculates
+      velocity in one region.
+    merit: >-
+      Calculates velocity in the deep region AND uses the velocity-wavelength
+      ratio to find velocity in the shallow region.
+    excellence: >-
+      Completes the full multi-step calculation (frequency, deep velocity,
+      shallow velocity via ratio) with correct units and clear working.
+    standard_code: AS91170-2
+    source_ref: NZQA AS91170 2024 exam, Question One (b)
+  - id: reflection_transmission_boundary
+    concept: reflection_transmission_boundary
+    description: >-
+      Describe reflected and transmitted pulses at a boundary between media
+      of different density, and compare their velocities.
+    achieved: >-
+      Draws or states that a reflected pulse and a transmitted pulse both
+      exist at the boundary, or identifies one correct property (e.g.
+      reflected pulse has opposite phase).
+    merit: >-
+      Draws a correctly labelled diagram showing at least three properties
+      (opposite phase reflected, same phase transmitted, both amplitudes
+      smaller) AND states that the reflected pulse is faster than the
+      transmitted pulse.
+    excellence: >-
+      Draws a fully labelled diagram with all four properties AND gives a
+      correct comparison of velocities with justification.
+    standard_code: AS91170-3
+    source_ref: NZQA AS91170 2024 exam, Question One (d)(i), (ii)
+  - id: spherical_mirrors
+    concept: spherical_mirrors
+    description: >-
+      Use the mirror equation and magnification formula to find image
+      properties for concave and convex mirrors, and construct ray diagrams.
+    achieved: >-
+      States one image property (e.g. virtual, upright, enlarged) or
+      calculates image distance using the mirror equation.
+    merit: >-
+      Calculates image distance AND uses the magnification formula to find
+      image height, or draws a correct ray diagram locating the image.
+    excellence: >-
+      Draws a correct ray diagram with arrows AND correctly describes all
+      three image properties (real/virtual, upright/inverted, magnified/
+      diminished/same size) with justification from the ray diagram.
+    standard_code: AS91170-4
+    source_ref: NZQA AS91170 2024 exam, Question Two (a), (b), (c)
+  - id: convex_lenses
+    concept: convex_lenses
+    description: >-
+      Explain real images formed by convex lenses, construct ray diagrams,
+      and explain how image size can be changed while remaining projected
+      on a screen.
+    achieved: >-
+      States that the image is real (can be projected on a screen), or
+      draws one correct ray, or states that moving the candle closer
+      enlarges the image.
+    merit: >-
+      Identifies two of: image is real, ray diagram needs two rays with
+      arrows, object must be moved closer to the lens (but not within f)
+      to enlarge the image.
+    excellence: >-
+      Identifies all three: image is real, ray diagram with two rays and
+      arrows and labels, object moved closer to lens (not within f) to
+      enlarge image, with explanation of why the image remains real.
+    standard_code: AS91170-5
+    source_ref: NZQA AS91170 2024 exam, Question Two (d)(i), (ii), (iii)
+  - id: total_internal_reflection
+    concept: total_internal_reflection
+    description: >-
+      State conditions for total internal reflection in a fibre optic cable,
+      calculate refractive index from velocities, and apply Snell's law to
+      find the angle of refraction.
+    achieved: >-
+      States that n1 and n2 are refractive indices, or names total internal
+      reflection, or draws the refracted ray bending away from the normal.
+    merit: >-
+      Calculates refractive index n1 = v2/v1 = 1.17 AND applies Snell's law
+      to find the angle of refraction, or states both TIR conditions (angle
+      greater than critical angle, cladding has lower refractive index).
+    excellence: >-
+      Completes the full calculation: finds n1 from velocity ratio, applies
+      Snell's law to find the refraction angle (35.8 degrees), AND draws
+      the refracted ray with label and arrow.
+    standard_code: AS91170-6
+    source_ref: NZQA AS91170 2024 exam, Question Three (a), (b), (c)
+  - id: wave_interference
+    concept: wave_interference
+    description: >-
+      Describe and explain two-source interference, linking loud and soft
+      sounds to constructive and destructive interference and path difference.
+    achieved: >-
+      Links loud sounds to constructive interference OR soft sounds to
+      destructive interference, or describes one type of interference.
+    merit: >-
+      Explains interference with at least three correct points: loud sounds
+      from constructive interference, soft sounds from destructive
+      interference, and path difference linked to wavelength.
+    excellence: >-
+      Gives a comprehensive explanation linking both constructive and
+      destructive interference to path difference (whole wavelengths for
+      constructive, half-wavelengths for destructive), with correct
+      terminology and optionally a diagram showing nodal and anti-nodal lines.
+    standard_code: AS91170-7
+    source_ref: NZQA AS91170 2024 exam, Question Three (d)

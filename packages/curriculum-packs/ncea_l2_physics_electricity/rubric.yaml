@@ -1,21 +1,107 @@
 criteria:
-- id: electricity_conceptual_understanding
-  concept: electricity
-  description: Demonstrate understanding of electricity and magnetism ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple electricity and magnetism ideas to explain or predict
-    in an unfamiliar or extended context.
-  standard_code: '91173'
-  source_ref: NZQA AS91173 — Electricity and Magnetism; iKnow generated content pending
-    official verification
-- id: electricity_problem_solving
-  concept: electricity
-  description: Apply electricity and magnetism knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91173'
-  source_ref: NZQA AS91173 — Electricity and Magnetism; iKnow generated content pending
-    official verification
+  - id: electric_field_energy
+    concept: electric_field_energy
+    description: >-
+      Calculate electric field strength E = V/d and use energy conservation
+      (Ep = Ek) to find the speed of a charged particle in a uniform field.
+    achieved: >-
+      Calculates electric field strength E = V/d or states that the field is
+      uniform between parallel plates.
+    merit: >-
+      Uses Ep = Eqd to find potential energy AND equates to Ek = 1/2 mv^2 to
+      find the speed of an electron, with correct working.
+    excellence: >-
+      Completes the full energy conservation calculation AND explains the
+      parabolic path of an electron entering a uniform field horizontally,
+      linking constant force to constant acceleration and parabolic trajectory.
+    standard_code: AS91173-1
+    source_ref: NZQA AS91173 2024 exam, Question One (b) and (c)
+  - id: millikan_oil_drop
+    concept: millikan_oil_drop
+    description: >-
+      Apply force balance (mg = Eq) to a stationary charged oil drop in an
+      electric field and determine the number of excess electrons.
+    achieved: >-
+      Identifies the two forces (weight mg and electric force Eq) acting on a
+      stationary oil drop, or calculates the electric field E = V/d.
+    merit: >-
+      Sets up mg = Eq, solves for charge q, AND divides by the elementary
+      charge e to find the number of excess electrons, with correct working.
+    excellence: >-
+      Completes the full calculation (mg, E, q, n) with correct SI units and
+      rounding to the nearest whole number, AND correctly labels force arrows
+      on the diagram.
+    standard_code: AS91173-2
+    source_ref: NZQA AS91173 2024 exam, Question One (d)
+  - id: dc_circuits_analysis
+    concept: dc_circuits_analysis
+    description: >-
+      Analyse series and parallel DC circuits using Ohm's law, Kirchhoff's
+      laws, and equivalent resistance to find unknown currents, voltages, and
+      resistances.
+    achieved: >-
+      States that voltage is the same across parallel branches, or that
+      current splits in a parallel circuit, or finds total current.
+    merit: >-
+      Combines series and parallel rules in a multi-step calculation to find
+      an unknown resistance (e.g. finds voltage across the series resistor,
+      then voltage across the parallel branch, then R = V/I for a lamp).
+    excellence: >-
+      Completes the full multi-step circuit analysis AND explains why current
+      differs between branches by linking resistance and voltage in a coherent
+      argument.
+    standard_code: AS91173-3
+    source_ref: NZQA AS91173 2024 exam, Question Two (a) and (b)
+  - id: circuit_power_brightness
+    concept: circuit_power_brightness
+    description: >-
+      Analyse power dissipation in circuits (P = IV, P = I^2 R, P = V^2/R) and
+      explain how brightness changes when circuit conditions change.
+    achieved: >-
+      Calculates power from given energy and time, or recognises that power
+      determines brightness.
+    merit: >-
+      Calculates power before and after a circuit change (e.g. lamp stopping)
+      AND compares the two values to determine brightness change.
+    excellence: >-
+      Provides a full linked explanation: total resistance changes, current
+      changes, voltage redistribution, power changes, and brightness changes,
+      supported by numerical calculations.
+    standard_code: AS91173-4
+    source_ref: NZQA AS91173 2024 exam, Question Two (c) and (d)
+  - id: electromagnetic_induction
+    concept: electromagnetic_induction
+    description: >-
+      Calculate induced voltage in a conductor moving through a magnetic field
+      (V = BvL) and explain the mechanism using charge separation and
+      electromagnetic principles.
+    achieved: >-
+      Identifies the direction of induced charge (which end is negative) or
+      substitutes into V = BvL to find induced voltage.
+    merit: >-
+      Calculates induced voltage correctly AND gives two linked points
+      explaining the mechanism (e.g. electrons move with conductor, cutting
+      field lines, experiencing a force).
+    excellence: >-
+      Provides a full explanation linking electron motion, force on charges,
+      charge separation, and the resulting induced voltage, with correct
+      direction determined by the right-hand rule or Lenz's law.
+    standard_code: AS91173-5
+    source_ref: NZQA AS91173 2024 exam, Question Three (a), (b), and (c)
+  - id: electromagnetic_force
+    concept: electromagnetic_force
+    description: >-
+      Calculate the electromagnetic force on a current-carrying conductor in a
+      magnetic field (F = BIL) and determine its direction.
+    achieved: >-
+      Determines the direction of the electromagnetic force on a current-carrying
+      wire, or calculates current from lamp specifications (P = IV).
+    merit: >-
+      Calculates current from lamp specifications AND uses F = BIL to find the
+      electromagnetic force, with correct direction indicated.
+    excellence: >-
+      Completes the full calculation (lamp resistance, circuit current, F = BIL)
+      with correct direction AND justifies the direction using the right-hand
+      rule or appropriate physics principle.
+    standard_code: AS91173-6
+    source_ref: NZQA AS91173 2024 exam, Question Three (d)

@@ -1,15 +1,161 @@
 exemplars:
-- id: ex_waves_high
-  concept: waves
-  band: E
-  question: A wave travels from air into glass. Its speed drops from 3.0 × 10⁸ m/s
-    to 2.0 × 10⁸ m/s. If its frequency is 6.0 × 10¹⁴ Hz, find its wavelength in glass.
-  answer: Frequency is constant, so λ_glass = v_glass / f = (2.0 × 10⁸) / (6.0 × 10¹⁴)
-    = 3.3 × 10⁻⁷ m (about 333 nm).
-- id: ex_waves_mid
-  concept: waves
-  band: M
-  question: Describe what happens when two crests of the same wave meet at the same
-    point.
-  answer: They undergo constructive interference, producing a larger crest because
-    the displacements add together.
+  - id: ex_refraction_A
+    concept: wave_refraction
+    band: A
+    question: >-
+      Name the physics phenomenon that causes water waves to change as they
+      move from deep to shallow water.
+    answer: >-
+      Refraction. The wave changes speed and wavelength as it enters the
+      shallow water.
+  - id: ex_refraction_M
+    concept: wave_refraction
+    band: M
+    question: >-
+      Describe and explain the phenomenon identified as water waves move from
+      deep to shallow water. Include changes to wavelength, velocity,
+      amplitude, and frequency.
+    answer: >-
+      As the wave moves from deep to shallow water it slows down (refraction).
+      The frequency stays the same because it is set by the source. Since
+      v = f x lambda and f is constant, the wavelength shortens. The amplitude
+      of the wave increases as it enters shallower water.
+  - id: ex_velocity_A
+    concept: wave_velocity_calculation
+    band: A
+    question: >-
+      Waves are generated at 6 waves in 8.0 seconds with an initial wavelength
+      of 4.0 cm. Calculate the frequency.
+    answer: >-
+      f = number of waves / time = 6 / 8.0 = 0.75 Hz.
+  - id: ex_velocity_M
+    concept: wave_velocity_calculation
+    band: M
+    question: >-
+      Waves are generated at 6 waves in 8.0 s. The wavelength reduces from
+      4.0 cm to 2.0 cm. Calculate the final velocity.
+    answer: >-
+      f = 6/8.0 = 0.75 Hz. Deep velocity v1 = f x lambda1 = 0.75 x 0.040 =
+      0.030 m/s. Since frequency is constant, v2/v1 = lambda2/lambda1 =
+      0.02/0.04 = 0.5. So v2 = 0.5 x 0.030 = 0.015 m/s.
+  - id: ex_boundary_M
+    concept: reflection_transmission_boundary
+    band: M
+    question: >-
+      A pulse travels from a less dense rope to a more dense rope. Draw and
+      label the transmitted and reflected pulses, and compare their velocities.
+    answer: >-
+      The transmitted pulse enters the more dense rope with the same phase,
+      smaller amplitude. The reflected pulse bounces back into the less dense
+      rope with opposite phase (inverted), smaller amplitude. The reflected
+      pulse is faster than the transmitted pulse because it travels in the
+      less dense medium.
+  - id: ex_boundary_E
+    concept: reflection_transmission_boundary
+    band: E
+    question: >-
+      A pulse travels from a less dense rope to a more dense rope. Draw a
+      fully labelled diagram and compare the velocities with justification.
+    answer: >-
+      The diagram shows: (1) the transmitted pulse on the more dense side
+      with same phase, smaller amplitude, closer to the boundary; (2) the
+      reflected pulse on the less dense side with opposite phase, smaller
+      amplitude, further from the boundary. The reflected pulse is faster
+      than the transmitted pulse because the reflected pulse travels back
+      in the less dense medium where wave speed is higher, while the
+      transmitted pulse travels in the denser medium where wave speed is
+      lower. Both amplitudes are smaller than the incident pulse because
+      energy is split between reflected and transmitted pulses.
+  - id: ex_mirror_A
+    concept: spherical_mirrors
+    band: A
+    question: >-
+      Anaru looks into a concave mirror and sees an image that is enlarged
+      and upright. State the third property of the image.
+    answer: >-
+      The image is virtual.
+  - id: ex_mirror_M
+    concept: spherical_mirrors
+    band: M
+    question: >-
+      A concave mirror has f = 2.0 m. An object 1.5 m tall stands 0.90 m in
+      front. Calculate the height of the image.
+    answer: >-
+      1/f = 1/di + 1/do => 1/2.0 = 1/di + 1/0.90. 1/di = 0.5 - 1.111 = -0.611.
+      di = -1.636 m. Magnification m = -di/do = 1.636/0.90 = 1.818.
+      hi = m x ho = 1.818 x 1.5 = 2.73 m. The image is 2.73 m tall.
+  - id: ex_mirror_E
+    concept: spherical_mirrors
+    band: E
+    question: >-
+      An object is placed 4.0 m in front of a concave mirror with f = 2.0 m.
+      Draw a ray diagram and state the three properties of the image.
+    answer: >-
+      Ray diagram: draw a ray from the top of the object parallel to the
+      axis, reflecting through F. Draw a ray from the top of the object
+      through F, reflecting parallel to the axis. The rays converge at the
+      image position. Image properties: real (rays converge), inverted,
+      same size as the object (object is at 2f, so di = 4.0 m and m = 1).
+  - id: ex_lens_M
+    concept: convex_lenses
+    band: M
+    question: >-
+      A candle is placed beyond 2f from a convex lens. The image is inverted
+      and diminished on a screen. State the property that allows the image
+      to be projected, and explain how to make the image larger while still
+      on a screen.
+    answer: >-
+      The image is real, which allows it to be projected on a screen. To
+      make the image larger, move the candle closer to the lens (but not
+      within f). The image remains real as long as the object is beyond f,
+      so it can still be projected on a screen. A ray diagram needs two
+      rays with arrows to show this.
+  - id: ex_tir_A
+    concept: total_internal_reflection
+    band: A
+    question: >-
+      Name the phenomenon that allows light to be transmitted along a fibre
+      optic cable, and state what n1 and n2 represent.
+    answer: >-
+      Total internal reflection. n1 and n2 are the refractive indices of
+      the glass core and the cladding respectively.
+  - id: ex_tir_E
+    concept: total_internal_reflection
+    band: E
+    question: >-
+      Light travels from oil (v1 = 2.56 x 10^8 m/s) into air (v2 = 3.00 x
+      10^8 m/s). The angle of incidence is 30 degrees. Calculate the angle
+      of refraction, and draw the refracted ray.
+    answer: >-
+      Refractive index of oil: n1 = v2/v1 = 3.00e8/2.56e8 = 1.17. Snell's
+      law: n1 sin(30) = n2 sin(theta2). 1.17 x 0.5 = 1.00 x sin(theta2).
+      sin(theta2) = 0.585. theta2 = 35.8 degrees. The refracted ray bends
+      away from the normal in air, labelled with an arrow pointing into the
+      air region.
+  - id: ex_interference_M
+    concept: wave_interference
+    band: M
+    question: >-
+      Two loudspeakers emit the same frequency. Describe and explain what
+      people hear as they walk past the speakers.
+    answer: >-
+      People hear alternating loud and soft sounds. Loud sounds are caused
+      by constructive interference where crests from both speakers combine.
+      Soft sounds are caused by destructive interference where a crest from
+      one speaker meets a trough from the other. The path difference
+      determines whether interference is constructive or destructive.
+  - id: ex_interference_E
+    concept: wave_interference
+    band: E
+    question: >-
+      Two loudspeakers emit the same frequency. Give a comprehensive
+      explanation of the interference pattern, linked to path difference.
+    answer: >-
+      As people walk past they hear alternating loud and soft sounds. Loud
+      sounds occur at anti-nodal lines where constructive interference
+      happens: crests from both speakers arrive together, path difference
+      = 0 or a whole number of wavelengths. Soft sounds occur at nodal
+      lines where destructive interference happens: a crest from one speaker
+      meets a trough from the other, path difference = half a wavelength or
+      an odd multiple of half wavelengths. The pattern of nodal and
+      anti-nodal lines radiates outward from the two sources.

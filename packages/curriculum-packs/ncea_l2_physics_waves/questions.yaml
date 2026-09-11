@@ -1,48 +1,303 @@
 phases:
   anchor:
-    question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave speed.
+    question: >-
+      A series of water waves moves from deep water into shallow water. The
+      waves are generated at a rate of 6 waves in 8.0 seconds. The initial
+      wavelength is 4.0 cm and this reduces to 2.0 cm at the shallow end.
+      Name the physics phenomenon that causes the changes in the waves, and
+      calculate the frequency of the waves.
     sample_answers:
-      strong: Using v = f λ, v = 4 × 2 = 8 m/s.
-      weak: Speed is 8 because 4 times 2 is 8.
+      strong: >-
+        The phenomenon is refraction. Frequency f = number of waves / time =
+        6 / 8.0 = 0.75 Hz. The frequency does not change when the wave moves
+        from deep to shallow water.
+      weak: >-
+        Refraction. The frequency is 0.75 Hz.
   standard_practice:
-    question: A wave travels from deep to shallow water and slows down. Explain what happens to its wavelength and direction.
+    question: >-
+      (a) A concave mirror has a focal length of 2.0 m. An object 1.5 m tall
+      stands 0.90 m in front of the mirror. Calculate the height of the image.
+      (b) Light travels from oil into air. The velocity of light in oil is
+      2.56 x 10^8 m/s and in air is 3.00 x 10^8 m/s. The angle of incidence
+      at the oil-air boundary is 30 degrees. Calculate the angle of refraction
+      in air.
     sample_answers:
-      strong: Frequency is set by the source and does not change. Since v = f λ, a decrease in speed means a decrease in wavelength. The change in speed at the boundary causes the wave to bend (refract) towards the normal.
-      weak: The wavelength gets shorter and the wave bends.
+      strong: >-
+        (a) Using the mirror equation 1/f = 1/di + 1/do: 1/2.0 = 1/di + 1/0.90,
+        so 1/di = 0.5 - 1.111 = -0.611, di = -1.636 m. Magnification
+        m = -di/do = -(-1.636)/0.90 = 1.818. Image height hi = m x ho =
+        1.818 x 1.5 = 2.73 m (upright and enlarged, virtual image). (b) First
+        find refractive index of oil: n1 = v2/v1 = 3.00e8 / 2.56e8 = 1.17.
+        Then Snell's law: n1 sin(theta1) = n2 sin(theta2), so
+        1.17 x sin(30) = 1.00 x sin(theta2). sin(theta2) = 1.17 x 0.5 = 0.585.
+        theta2 = arcsin(0.585) = 35.8 degrees.
+      weak: >-
+        (a) The image is about 2.7 m tall. (b) The angle is 35.8 degrees.
   transfer_challenge:
-    question: Explain why waves spread out more when passing through a narrow gap than through a wide gap.
+    question: >-
+      Two loudspeakers are set up side by side, both emitting the same single
+      frequency at the same volume. People walk past the speakers in a line
+      perpendicular to the line joining the speakers. Describe and explain
+      any changes to the sound experienced by the people as they walk past.
+      Include reference to constructive and destructive interference, path
+      difference, and the conditions for each.
     sample_answers:
-      strong: Diffraction is greatest when the gap width is similar to the wavelength. A narrow gap is comparable to the wavelength, so significant spreading occurs. A wide gap is much larger than the wavelength, so the wave passes through with little spreading.
-      weak: Waves spread out more through a small gap.
+      strong: >-
+        As people walk past the speakers they will hear alternating loud and
+        soft sounds. Loud sounds occur at positions of constructive
+        interference, where crests from both speakers arrive together (path
+        difference = 0, or a whole number of wavelengths). Soft sounds occur
+        at positions of destructive interference, where a crest from one
+        speaker arrives with a trough from the other (path difference = half
+        a wavelength, or an odd multiple of half wavelengths). The pattern
+        forms nodal lines (quiet) and anti-nodal lines (loud) radiating from
+        the speakers.
+      weak: >-
+        The sound will get louder and quieter as they walk past because of
+        interference.
+
 concepts:
-  waves:
-    explanation: 'Wave behaviour follows conservation of energy and boundary conditions. At a fixed end, reflection inverts the pulse; at a free end, it does not. Refraction changes wavelength because speed changes while frequency is determined by the source. Two-source interference produces patterns of constructive and destructive superposition depending on path difference.
-
-
-      Visualise with a wave diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: crest, trough, wavelength λ
-
-      ```'
-    worked_example: 'Light of wavelength 600 nm in air enters glass of refractive index 1.5. Find the wavelength in glass.
-
-      Step 1: Frequency is unchanged, so v_glass / v_air = λ_glass / λ_air = 1/n.
-
-      Step 2: λ_glass = λ_air / n = 600 nm / 1.5 = 400 nm.
-
-      Step 3: The speed in glass is also reduced by the same factor.'
-    your_turn_question: A water wave of wavelength 4 cm moves from deep water into shallow water where its speed halves. Find the new wavelength.
-    verification_question: When a wave slows down entering a new medium, does its wavelength increase or decrease?
+  wave_refraction:
+    explanation: >-
+      Refraction is the change in direction and speed of a wave when it passes
+      from one medium to another of different depth (or density). When water
+      waves move from deep to shallow water, they slow down. The frequency
+      remains unchanged because it is determined by the source. Since
+      v = f x lambda and f is constant, a decrease in velocity means the
+      wavelength must also decrease. The amplitude of the wave typically
+      increases as it enters shallower water.
+    worked_example: >-
+      Waves move from deep to shallow water in a tank.
+      Step 1: The phenomenon is refraction.
+      Step 2: The wave slows down as it enters the shallow region.
+      Step 3: Frequency remains unchanged (determined by the source).
+      Step 4: Since v = f x lambda and f is constant, wavelength shortens.
+      Step 5: The amplitude increases as the wave enters shallower water.
+    your_turn_question: >-
+      A water wave moves from shallow water into deep water. Describe and
+      explain what happens to the wave's velocity, wavelength, frequency,
+      and amplitude.
+    verification_question: >-
+      Why does the frequency of a wave remain unchanged when it refracts
+      from one medium to another?
     hint_ladder:
-    - 'Identify what stays constant: frequency is set by the source.'
-    - Use v = fλ; if v halves and f is constant, λ must also halve.
-    - New wavelength = 4 cm / 2 = 2 cm.
-    - Sketch wavefronts closer together in the slower medium.
-    source_ref: NZQA AS91170 — Waves; iKnow generated content pending official verification
-    standard_code: '91170'
+      - 'Identify the phenomenon: refraction (change of speed at a boundary).'
+      - 'State what happens to velocity: the wave speeds up in deep water.'
+      - 'Link velocity and wavelength using v = f lambda with constant f.'
+      - 'Answer: velocity increases, wavelength increases, frequency stays the same, amplitude may decrease.'
+    source_ref: NZQA AS91170 2024 exam, Question One (a), (c)
+    standard_code: AS91170-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  wave_velocity_calculation:
+    explanation: >-
+      The wave equation v = f x lambda connects velocity, frequency, and
+      wavelength. Frequency is found from the number of waves divided by the
+      time. When a wave moves from one medium to another, the frequency stays
+      constant but the wavelength and velocity change. The ratio of velocities
+      equals the ratio of wavelengths: v2/v1 = lambda2/lambda1. This lets you
+      find the velocity in the second medium without knowing the frequency
+      again.
+    worked_example: >-
+      Waves are generated at 6 waves in 8.0 s. Initial wavelength is 4.0 cm,
+      reducing to 2.0 cm. Find the final velocity.
+      Step 1: Frequency f = 6 / 8.0 = 0.75 Hz.
+      Step 2: Velocity in deep water v1 = f x lambda1 = 0.75 x 0.040 =
+      0.030 m/s.
+      Step 3: Use the ratio v2/v1 = lambda2/lambda1 = 0.02/0.04 = 0.5.
+      Step 4: v2 = 0.5 x 0.030 = 0.015 m/s.
+      The final velocity is 0.015 m/s.
+    your_turn_question: >-
+      Waves are generated at 10 waves in 5.0 s. The wavelength changes from
+      3.0 cm to 1.5 cm as they enter shallow water. Calculate the final
+      velocity.
+    verification_question: >-
+      When a wave crosses a boundary and its wavelength halves, what happens
+      to its velocity if the frequency stays constant?
+    hint_ladder:
+      - 'Calculate frequency first: f = number of waves / time.'
+      - 'Find velocity in the first medium: v1 = f x lambda1.'
+      - 'Use the velocity-wavelength ratio: v2/v1 = lambda2/lambda1.'
+      - 'Answer: f = 2.0 Hz, v1 = 0.060 m/s, v2 = 0.030 m/s.'
+    source_ref: NZQA AS91170 2024 exam, Question One (b)
+    standard_code: AS91170-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  reflection_transmission_boundary:
+    explanation: >-
+      When a wave pulse reaches a boundary between two media of different
+      density, part of the pulse is transmitted and part is reflected. The
+      transmitted pulse has the same phase as the incident pulse but smaller
+      amplitude. The reflected pulse has opposite phase (inverted) and also
+      smaller amplitude. When going from a less dense to a more dense medium,
+      the reflected pulse is faster than the transmitted pulse because it
+      travels back in the less dense medium.
+    worked_example: >-
+      A pulse travels along a less dense rope joined to a more dense rope.
+      Step 1: The transmitted pulse continues into the more dense rope with
+      the same phase, but smaller amplitude.
+      Step 2: The reflected pulse bounces back into the less dense rope with
+      opposite phase (inverted), and smaller amplitude.
+      Step 3: Both pulses have amplitudes smaller than the incident pulse.
+      Step 4: The reflected pulse is further from the boundary than the
+      transmitted pulse because it is faster (travelling in the less dense
+      medium).
+    your_turn_question: >-
+      A pulse travels from a more dense rope to a less dense rope. Describe
+      the phase and amplitude of the reflected and transmitted pulses, and
+      compare their velocities.
+    verification_question: >-
+      When a pulse reflects from a boundary with a denser medium, what is
+      the phase relationship between the reflected and incident pulses?
+    hint_ladder:
+      - 'Draw both pulses: one transmitted (same phase) and one reflected (opposite phase).'
+      - 'Both amplitudes are smaller than the incident pulse.'
+      - 'The reflected pulse is further from the boundary (it is faster).'
+      - 'Answer: transmitted pulse same phase and smaller, reflected pulse inverted and smaller, reflected is faster.'
+    source_ref: NZQA AS91170 2024 exam, Question One (d)(i), (ii)
+    standard_code: AS91170-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  spherical_mirrors:
+    explanation: >-
+      The mirror equation 1/f = 1/di + 1/do relates focal length (f), object
+      distance (do), and image distance (di). Magnification m = -di/do =
+      hi/ho. A concave mirror with the object inside the focal length produces
+      a virtual, upright, enlarged image. With the object beyond f, the image
+      is real and inverted. A convex mirror always produces a virtual,
+      upright, diminished image. Ray diagrams use two standard rays: one
+      parallel to the axis reflecting through F, and one through F reflecting
+      parallel.
+    worked_example: >-
+      A concave mirror has f = 2.0 m. An object 1.5 m tall stands 0.90 m
+      in front. Find the image height.
+      Step 1: 1/f = 1/di + 1/do => 1/2.0 = 1/di + 1/0.90.
+      Step 2: 1/di = 0.500 - 1.111 = -0.611, so di = -1.636 m.
+      Step 3: Magnification m = -di/do = -(-1.636)/0.90 = 1.818.
+      Step 4: Image height hi = m x ho = 1.818 x 1.5 = 2.73 m.
+      The image is virtual, upright, and enlarged (object is inside f).
+    your_turn_question: >-
+      A concave mirror has a focal length of 2.0 m. An object is placed 4.0 m
+      in front of the mirror. Calculate the image distance and state the
+      three properties of the image.
+    verification_question: >-
+      What does a negative image distance (di) tell you about the image
+      formed by a mirror?
+    hint_ladder:
+      - 'Apply the mirror equation: 1/f = 1/di + 1/do.'
+      - 'Solve for di, keeping track of signs.'
+      - 'Use magnification m = -di/do to find image height if needed.'
+      - 'Answer: di = 4.0 m, image is real, inverted, same size (object at 2f).'
+    source_ref: NZQA AS91170 2024 exam, Question Two (a), (b), (c)
+    standard_code: AS91170-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  convex_lenses:
+    explanation: >-
+      A convex (converging) lens forms a real image when the object is beyond
+      the focal length. A real image can be projected onto a screen because
+      the rays actually converge. To construct a ray diagram, draw two rays:
+      one parallel to the axis that refracts through the far focal point, and
+      one through the centre of the lens undeviated. To make the image larger
+      while keeping it real and projectable, move the object closer to the
+      lens (but not within f, which would produce a virtual image). As the
+      object approaches f, the image gets larger and moves further away.
+    worked_example: >-
+      A candle is placed beyond 2f from a convex lens. The image is inverted
+      and diminished, projected on a screen. To make the image larger:
+      Step 1: Move the candle closer to the lens (toward f, but not within f).
+      Step 2: As the object distance decreases (staying > f), the image
+      distance increases and the image gets larger.
+      Step 3: The image remains real because the object is still beyond f,
+      so the rays still converge.
+      Step 4: A ray diagram should show two rays with arrows: one parallel
+      to the axis refracting through the far focal point, and one through
+      the lens centre undeviated.
+    your_turn_question: >-
+      A convex lens produces a real, inverted, diminished image of a candle
+      on a screen. Explain two ways to tell from the ray diagram that the
+      image is real, and state what happens to the image if the candle is
+      moved to exactly the focal point.
+    verification_question: >-
+      Why must the object remain outside the focal length to produce a real
+      image that can be projected on a screen?
+    hint_ladder:
+      - 'A real image forms where rays actually converge (can be projected).'
+      - 'Draw two rays: parallel-to-axis through F, and through-lens-centre undeviated.'
+      - 'Move the object closer to the lens (but not within f) to enlarge the image.'
+      - 'Answer: the image is real because rays converge; at the focal point no image forms (rays are parallel).'
+    source_ref: NZQA AS91170 2024 exam, Question Two (d)(i), (ii), (iii)
+    standard_code: AS91170-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  total_internal_reflection:
+    explanation: >-
+      Total internal reflection (TIR) occurs when light travels from a denser
+      medium to a less dense medium and the angle of incidence exceeds the
+      critical angle. In a fibre optic cable, the glass core has refractive
+      index n1 and the cladding has n2, with n1 > n2. The refractive index
+      can be found from velocities: n1/n2 = v2/v1. Snell's law is
+      n1 sin(theta1) = n2 sin(theta2). When light goes from a denser to a
+      less dense medium, it bends away from the normal.
+    worked_example: >-
+      Light travels from oil (v1 = 2.56 x 10^8 m/s) into air (v2 = 3.00 x
+      10^8 m/s). Angle of incidence is 30 degrees. Find the angle of
+      refraction.
+      Step 1: Refractive index of oil n1 = v2/v1 = 3.00e8 / 2.56e8 = 1.17.
+      Step 2: n2 = 1.00 (air).
+      Step 3: Snell's law: n1 sin(theta1) = n2 sin(theta2).
+      Step 4: 1.17 x sin(30) = 1.00 x sin(theta2).
+      Step 5: sin(theta2) = 1.17 x 0.5 = 0.585.
+      Step 6: theta2 = arcsin(0.585) = 35.8 degrees.
+    your_turn_question: >-
+      A fibre optic cable has a glass core with refractive index 1.50 and
+      cladding with refractive index 1.30. State the two conditions required
+      for total internal reflection to occur in this cable.
+    verification_question: >-
+      What is the relationship between refractive index and the speed of
+      light in a medium?
+    hint_ladder:
+      - 'Find n1 using n1/n2 = v2/v1 (ratio of velocities).'
+      - 'Apply Snell law: n1 sin(theta1) = n2 sin(theta2).'
+      - 'Light going to a less dense medium bends away from the normal.'
+      - 'Answer: angle of incidence must exceed the critical angle, and n(cladding) must be less than n(core).'
+    source_ref: NZQA AS91170 2024 exam, Question Three (a), (b), (c)
+    standard_code: AS91170-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  wave_interference:
+    explanation: >-
+      When two sources emit waves of the same frequency and in phase, an
+      interference pattern forms. Constructive interference produces loud
+      sounds (or bright light): crests align with crests. This occurs where
+      the path difference is zero or a whole number of wavelengths. Destructive
+      interference produces quiet sounds (or dark regions): crests align with
+      troughs. This occurs where the path difference is a half wavelength or
+      an odd multiple of half wavelengths. The pattern consists of nodal
+      lines (quiet/destructive) and anti-nodal lines (loud/constructive).
+    worked_example: >-
+      Two loudspeakers emit the same frequency. People walk past them.
+      Step 1: Loud sounds are heard at positions of constructive interference.
+      Step 2: At these positions, crests from both speakers arrive together.
+      Step 3: Path difference = 0 (central) or a whole number of wavelengths.
+      Step 4: Soft sounds are heard at positions of destructive interference.
+      Step 5: At these positions, a crest from one speaker meets a trough
+      from the other.
+      Step 6: Path difference = half a wavelength or an odd multiple of half
+      wavelengths.
+    your_turn_question: >-
+      In a two-source interference pattern, the path difference at a certain
+      point is 3.5 wavelengths. Is this a point of constructive or destructive
+      interference? Explain your reasoning.
+    verification_question: >-
+      What path difference (in terms of wavelength) is required for
+      constructive interference?
+    hint_ladder:
+      - 'Loud sounds = constructive interference (crests align with crests).'
+      - 'Soft sounds = destructive interference (crests align with troughs).'
+      - 'Link to path difference: whole wavelengths for constructive, half wavelengths for destructive.'
+      - 'Answer: 3.5 wavelengths is an odd multiple of half wavelengths, so destructive interference (quiet).'
+    source_ref: NZQA AS91170 2024 exam, Question Three (d)
+    standard_code: AS91170-7
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

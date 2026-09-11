@@ -1,19 +1,106 @@
 criteria:
-- id: mechanics_conceptual_understanding
-  concept: mechanics
-  description: Demonstrate understanding of mechanics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple mechanics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91171'
-  source_ref: NZQA AS91171 — Mechanics; iKnow generated content pending official verification
-- id: mechanics_problem_solving
-  concept: mechanics
-  description: Apply mechanics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91171'
-  source_ref: NZQA AS91171 — Mechanics; iKnow generated content pending official verification
+  - id: circular_motion
+    concept: circular_motion
+    description: >-
+      Apply centripetal force relationships (Fc = mv^2/r) to analyse circular
+      motion and explain tangential velocity when the centripetal force is removed.
+    achieved: >-
+      Calculates the radius of a circular path using Fc = mv^2/r with correct
+      working, OR identifies the direction of centripetal force on a diagram.
+    merit: >-
+      Calculates the radius AND explains that when centripetal force is lost
+      the object moves at a tangent at constant velocity (Newton's first law).
+    excellence: >-
+      Provides a complete explanation of circular motion including force
+      direction, radius calculation, and tangential velocity with reference to
+      Newton's laws and the absence of a net force.
+    standard_code: AS91171-1
+    source_ref: NZQA AS91171 2024 exam, Question One (a), (b)(i), (b)(ii)
+  - id: impulse_momentum
+    concept: impulse_momentum
+    description: >-
+      Apply the impulse-momentum theorem (F x t = change in p) to explain how
+      increasing collision time reduces force.
+    achieved: >-
+      Calculates momentum (p = mv) or force (F = change in p / t) for a
+      single collision scenario.
+    merit: >-
+      Calculates the cushioned force AND compares it to the hard-stop force,
+      linking the time increase to force reduction.
+    excellence: >-
+      Provides a full explanation with both force calculations (cushioned and
+      hard stop), quantifies the reduction, and explains the physics principle
+      (impulse is constant; increasing t decreases F).
+    standard_code: AS91171-2
+    source_ref: NZQA AS91171 2024 exam, Question One (c)
+  - id: conservation_of_momentum
+    concept: conservation_of_momentum
+    description: >-
+      Apply conservation of momentum to a collision where two objects stick
+      together (inelastic collision).
+    achieved: >-
+      Calculates the momentum of one object before the collision (p = mv).
+    merit: >-
+      Sets up the conservation equation (total p before = total p after) and
+      solves for the unknown initial velocity with correct algebra.
+    excellence: >-
+      Solves the full inelastic collision problem, calculates all momenta,
+      applies conservation correctly, and states the unknown velocity with
+      correct units and direction.
+    standard_code: AS91171-3
+    source_ref: NZQA AS91171 2024 exam, Question One (d)
+  - id: springs_and_equilibrium
+    concept: springs_and_equilibrium
+    description: >-
+      Apply Hooke's law (F = kx) to find spring constants, and apply
+      equilibrium conditions (sum of forces = 0, sum of torques = 0) to
+      analyse a system with multiple springs and torques.
+    achieved: >-
+      Calculates the spring constant for a system of springs using F = kx,
+      or states the conditions for equilibrium.
+    merit: >-
+      Calculates individual spring constants from a shared load OR calculates
+      one torque in a torque equilibrium problem.
+    excellence: >-
+      Performs a full torque equilibrium analysis — calculates all torques,
+      solves for unknown tension forces, and draws a conclusion about whether
+      the system can hold.
+    standard_code: AS91171-4
+    source_ref: NZQA AS91171 2024 exam, Question Two (a), (b), (d)(i), (d)(ii)
+  - id: work_energy_power
+    concept: work_energy_power
+    description: >-
+      Compare two routes (ramp vs stairs) by analysing work done, force
+      required, and power, using P = W/t and W =Fd.
+    achieved: >-
+      States one correct comparison (e.g. work done is the same for both
+      routes, or more force is needed for the stairs).
+    merit: >-
+      Provides two linked statements comparing work, force, and power across
+      the two routes with correct physics reasoning.
+    excellence: >-
+      Provides a complete comparison: work done is the same (same height
+      change), ramp requires less force (longer distance), and ramp has more
+      power (less time for same work), with full justification.
+    standard_code: AS91171-5
+    source_ref: NZQA AS91171 2024 exam, Question Two (c)
+  - id: projectile_motion
+    concept: projectile_motion
+    description: >-
+      Analyse projectile motion: resolve velocity into components, describe
+      how vertical and horizontal velocities change, and calculate maximum
+      height and range to solve a real-world problem.
+    achieved: >-
+      Calculates vertical and horizontal velocity components (vx = v cos
+      theta, vy = v sin theta), or identifies projectile motion, or states
+      that horizontal velocity is constant.
+    merit: >-
+      Calculates either maximum height OR range using kinematic equations,
+      AND describes how vertical and horizontal velocities change during
+      flight.
+    excellence: >-
+      Calculates both maximum height and horizontal range, and uses both
+      results to justify whether the projectile reaches its target (e.g.
+      clears the ceiling and travels the required horizontal distance).
+    standard_code: AS91171-6
+    source_ref: NZQA AS91171 2024 exam, Question Three (a), (b), (c), (d)

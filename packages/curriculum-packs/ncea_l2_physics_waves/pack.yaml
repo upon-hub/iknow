@@ -4,16 +4,36 @@ credential_schema: ncea_v2024
 subject: physics
 level: l2
 cluster: waves
-title: NCEA Level 2 Physics — Waves
-description: NCEA Level 2 Physics Waves topic covering wave properties, the wave equation,
-  reflection, refraction, diffraction, and superposition.
-source: NZQA AS91170 — Waves; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Physics — Demonstrate Understanding of Waves
+description: >-
+  NCEA Level 2 Physics achievement standard 91170 "Demonstrate understanding
+  of waves". Covers wave properties (v = f lambda), refraction of water waves,
+  reflection and transmission at boundaries, spherical mirrors (concave/convex),
+  convex lenses and real images, total internal reflection in fibre optics,
+  Snell's law and refractive index, and two-source interference with path
+  difference. Calibrated to the 2024 external exam, which demands relational
+  and extended-abstract reasoning: multi-step velocity calculations, ray
+  diagram construction with magnification, and comprehensive explanations
+  of interference linked to path difference.
+source: "NZQA AS91170 — Demonstrate understanding of waves, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    wave reasoning. Score 0-7 on the 24-point scale.'
+  A: 'Achieved: applies wave concepts — names refraction, calculates
+    frequency or velocity using v = f lambda, identifies image properties,
+    states total internal reflection conditions, or links loud/soft sounds
+    to interference with correct working. Score 8-13.'
+  M: 'Merit: applies wave concepts using relational thinking — links two
+    or more ideas (e.g. calculates refractive index AND applies Snell law,
+    or uses the mirror equation AND magnification to find image height, or
+    explains wavelength/velocity/frequency changes in refraction with
+    linked reasoning). Score 14-18.'
+  E: 'Excellence: applies wave concepts using extended abstract thinking —
+    gives comprehensive explanations (e.g. interference linked to path
+    difference with constructive and destructive conditions, or full ray
+    diagram with image properties AND magnification justification, or
+    refraction explanation covering all four wave properties with clear
+    links). Score 19-24.'
 status: ready

@@ -4,18 +4,35 @@ credential_schema: ncea_v2024
 subject: physics
 level: l2
 cluster: electricity
-title: NCEA Level 2 Physics — Electricity and Magnetism
-description: NCEA Level 2 Physics Electricity and Magnetism topic covering electric
-  current, voltage, resistance, Ohm's law, series and parallel circuits, and simple
-  circuit analysis.
-source: NZQA AS91173 — Electricity and Magnetism; iKnow generated content pending
-  official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Physics — Demonstrate Understanding of Electricity and Electromagnetism
+description: >-
+  NCEA Level 2 Physics achievement standard 91173 "Demonstrate understanding
+  of electricity and electromagnetism". Covers electric fields between parallel
+  plates, energy conservation in electric fields (Ep = Ek), DC circuit analysis
+  with series and parallel combinations, power and brightness in circuits,
+  electromagnetic induction (V = BvL), and electromagnetic force on a
+  current-carrying conductor (F = BIL). Calibrated to the 2024 external exam,
+  which demands multi-step circuit analysis, energy conservation reasoning,
+  and extended-abstract explanations linking physics principles to observed
+  phenomena.
+source: "NZQA AS91173 — Demonstrate understanding of electricity and electromagnetism, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    application of electricity or electromagnetism principles. Score 0-7 on
+    the 24-point scale.'
+  A: 'Achieved: applies electricity/electromagnetism methods — calculates
+    electric field strength, uses Ohm''s law in a simple circuit, computes
+    induced voltage with V = BvL, or finds electromagnetic force with
+    F = BIL, with correct working. Score 8-13.'
+  M: 'Merit: applies in-depth reasoning — links two or more ideas (e.g.
+    energy conservation Ep = Ek to find electron speed, or multi-step
+    circuit analysis combining series and parallel rules, or explains
+    induction using electron motion and force). Score 14-18.'
+  E: 'Excellence: applies comprehensive reasoning — solves multi-step
+    problems with full justification (e.g. Millikan oil drop with force
+    balance and electron counting, or brightness change analysis with power
+    calculations before and after, or full explanation of induced voltage
+    linking charge separation to Lenz''s law). Score 19-24.'
 status: ready

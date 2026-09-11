@@ -1,17 +1,121 @@
 gold_set:
-- id: g01
-  concept: waves
-  question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave
-    speed.
-  student_answer: Using v = f λ, v = 4 × 2 = 8 m/s.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: waves
-  question: A wave travels from deep to shallow water and slows down. Explain what
-    happens to its wavelength and direction.
-  student_answer: Frequency is set by the source and does not change. Since v = f
-    λ, a decrease in speed means a decrease in wavelength. The change in speed at
-    the boundary causes the wave to bend (refract) towards the normal.
-  expected_band: M
-  source: iKnow-generated
+  - id: p01
+    concept: wave_refraction
+    question: >-
+      Name the physics phenomenon that causes the changes in water waves as
+      they move from deep to shallow water.
+    student_answer: >-
+      Refraction.
+    expected_band: A
+    source: NZQA AS91170 2024 exam Q1(a)
+  - id: p02
+    concept: wave_velocity_calculation
+    question: >-
+      Waves are generated at 6 waves in 8.0 s. The wavelength reduces from
+      4.0 cm to 2.0 cm. Calculate the final velocity.
+    student_answer: >-
+      f = 6/8.0 = 0.75 Hz. v1 = 0.75 x 0.04 = 0.030 m/s. v2/v1 = 0.02/0.04,
+      so v2 = 0.015 m/s.
+    expected_band: E
+    source: NZQA AS91170 2024 exam Q1(b)
+  - id: p03
+    concept: wave_refraction
+    question: >-
+      Describe and explain refraction as the wave moves from deep to shallow
+      water. Include changes to wavelength, velocity, amplitude, and frequency.
+    student_answer: >-
+      The wave slows down in shallow water. Frequency stays the same. Wavelength
+      gets shorter because v = f lambda. Amplitude increases.
+    expected_band: M
+    source: NZQA AS91170 2024 exam Q1(c)
+  - id: p04
+    concept: reflection_transmission_boundary
+    question: >-
+      A pulse travels from a less dense rope to a more dense rope. Compare
+      the velocity of the reflected pulse with the transmitted pulse.
+    student_answer: >-
+      The reflected pulse is faster than the transmitted pulse.
+    expected_band: A
+    source: NZQA AS91170 2024 exam Q1(d)(ii)
+  - id: p05
+    concept: spherical_mirrors
+    question: >-
+      A concave mirror has f = 2.0 m. An object 1.5 m tall stands 0.90 m in
+      front. Calculate the height of the image.
+    student_answer: >-
+      1/2 = 1/di + 1/0.9, di = -1.636 m. m = 1.636/0.9 = 1.818. hi = 1.818
+      x 1.5 = 2.73 m.
+    expected_band: M
+    source: NZQA AS91170 2024 exam Q2(b)
+  - id: p06
+    concept: spherical_mirrors
+    question: >-
+      An object is placed 4.0 m in front of a concave mirror with f = 2.0 m.
+      State the three properties of the image.
+    student_answer: >-
+      The image is real, inverted, and the same size as the object.
+    expected_band: M
+    source: NZQA AS91170 2024 exam Q2(c)(ii)
+  - id: p07
+    concept: convex_lenses
+    question: >-
+      A candle is placed beyond 2f from a convex lens. The image is inverted
+      and diminished on a screen. Explain how the image size can be made
+      larger and still formed on a screen.
+    student_answer: >-
+      Move the candle closer to the lens, but not within f. The image stays
+      real and gets larger. A ray diagram with two rays and arrows shows
+      this.
+    expected_band: E
+    source: NZQA AS91170 2024 exam Q2(d)(iii)
+  - id: p08
+    concept: total_internal_reflection
+    question: >-
+      Light travels from oil (v1 = 2.56 x 10^8 m/s) into air (v2 = 3.00 x
+      10^8 m/s). The angle of incidence is 30 degrees. Calculate the angle
+      of refraction.
+    student_answer: >-
+      n1 = 3.00e8/2.56e8 = 1.17. 1.17 x sin(30) = 1.00 x sin(theta2).
+      sin(theta2) = 0.585. theta2 = 35.8 degrees.
+    expected_band: E
+    source: NZQA AS91170 2024 exam Q3(c)(ii)
+  - id: p09
+    concept: wave_interference
+    question: >-
+      Two loudspeakers emit the same frequency. Describe and explain what
+      people hear as they walk past.
+    student_answer: >-
+      They hear loud and soft sounds. Loud is constructive interference,
+      soft is destructive interference. Path difference matters.
+    expected_band: A
+    source: NZQA AS91170 2024 exam Q3(d)
+  - id: p10
+    concept: wave_interference
+    question: >-
+      Two loudspeakers emit the same frequency. Give a comprehensive
+      explanation linked to path difference.
+    student_answer: >-
+      Loud sounds at anti-nodal lines: constructive interference, path
+      difference = 0 or whole number of wavelengths. Soft sounds at nodal
+      lines: destructive interference, path difference = half wavelength or
+      odd multiple of half wavelengths.
+    expected_band: E
+    source: NZQA AS91170 2024 exam Q3(d)
+  - id: p11
+    concept: wave_refraction
+    question: >-
+      Name the physics phenomenon that causes the changes in water waves as
+      they move from deep to shallow water.
+    student_answer: >-
+      Diffraction.
+    expected_band: N
+    source: iKnow-generated (incorrect phenomenon)
+  - id: p12
+    concept: wave_velocity_calculation
+    question: >-
+      Waves are generated at 6 waves in 8.0 s with wavelength 4.0 cm.
+      Calculate the frequency.
+    student_answer: >-
+      f = 0.75 Hz.
+    expected_band: A
+    source: iKnow-generated (correct value, no working shown)
