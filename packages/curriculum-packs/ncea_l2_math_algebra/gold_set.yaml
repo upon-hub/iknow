@@ -1,15 +1,82 @@
 gold_set:
-- id: g01
-  concept: algebra
-  question: Solve 2x + 5 = 13. Show your steps.
-  student_answer: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x =
-    4.'
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: algebra
-  question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
-  student_answer: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x -
-    6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-  expected_band: M
-  source: iKnow-generated
+  - id: a01
+    concept: completing_the_square
+    question: >-
+      Write x^2 + 8x - 5 in the form (x + p)^2 - q.
+    student_answer: >-
+      (x + 4)^2 - 16 - 5 = (x + 4)^2 - 21.
+    expected_band: A
+    source: NZQA AS91261 2024 exam Q1(a)
+  - id: a02
+    concept: discriminant
+    question: >-
+      Find the discriminant of 3x^2 + 2 = 5x.
+    student_answer: >-
+      3x^2 - 5x + 2 = 0, so b^2 - 4ac = 25 - 24 = 1.
+    expected_band: A
+    source: NZQA AS91261 2024 exam Q1(b)
+  - id: a03
+    concept: polynomial_roots
+    question: >-
+      A cubic has roots at x = -2, 1/3, and 4. Find a, b, c in 3x^3 + ax^2 + bx + c.
+    student_answer: >-
+      (3x - 1)(x + 2)(x - 4) = 3x^3 - 7x^2 - 22x + 8, so a = -7, b = -22, c = 8.
+    expected_band: M
+    source: NZQA AS91261 2024 exam Q1(d)
+  - id: a04
+    concept: algebraic_fractions
+    question: >-
+      Simplify 9x^2 + 30x + 25 over 5x + 3x^2.
+    student_answer: >-
+      (3x + 5)^2 / x(3x + 5) = (3x + 5)/x.
+    expected_band: M
+    source: NZQA AS91261 2024 exam Q2(b)
+  - id: a05
+    concept: logarithms
+    question: >-
+      Solve x = log_5 625.
+    student_answer: >-
+      5^x = 625 = 5^4, so x = 4.
+    expected_band: A
+    source: NZQA AS91261 2024 exam Q3(a)
+  - id: a06
+    concept: exponential_equations
+    question: >-
+      Solve 9^(2x+3) = (1/27)^x.
+    student_answer: >-
+      3^(4x+6) = 3^(-3x), so 4x + 6 = -3x, x = -6/7.
+    expected_band: M
+    source: NZQA AS91261 2024 exam Q3(b)
+  - id: a07
+    concept: logarithms
+    question: >-
+      A fan is 38 dB and a heat pump is 30 dB. Show the fan's intensity is more
+      than six times the heat pump's.
+    student_answer: >-
+      Ratio = 10^3.8 / 10^3.0 = 10^0.8 ≈ 6.31 > 6.
+    expected_band: E
+    source: NZQA AS91261 2024 exam Q3(e)
+  - id: a08
+    concept: completing_the_square
+    question: >-
+      Write x^2 + 8x - 5 in completed-square form.
+    student_answer: >-
+      (x + 4)^2 - 21.
+    expected_band: N
+    source: iKnow-generated (no working shown)
+  - id: a09
+    concept: discriminant
+    question: >-
+      Find the discriminant of 3x^2 + 2 = 5x.
+    student_answer: >-
+      The discriminant is 1.
+    expected_band: A
+    source: iKnow-generated (correct value, no working)
+  - id: a10
+    concept: polynomial_roots
+    question: >-
+      A cubic has roots at x = -2, 1/3, and 4. Find the polynomial.
+    student_answer: >-
+      a = -7, b = -22, c = 8.
+    expected_band: A
+    source: iKnow-generated (correct coefficients, no expansion shown)

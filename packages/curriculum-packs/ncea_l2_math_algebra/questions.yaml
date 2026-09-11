@@ -1,52 +1,191 @@
 phases:
   anchor:
-    question: Solve 2x + 5 = 13. Show your steps.
+    question: >-
+      Write x^2 + 8x - 5 in the form (x + p)^2 - q.
     sample_answers:
-      strong: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x = 4.'
-      weak: x is 4 because 8 divided by 2 is 4.
+      strong: >-
+        x^2 + 8x - 5 = (x + 4)^2 - 16 - 5 = (x + 4)^2 - 21.
+      weak: >-
+        (x + 4)^2 - 21.
   standard_practice:
-    question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
+    question: >-
+      (a) Find the discriminant of the quadratic equation 3x^2 + 2 = 5x.
+      (b) A cubic polynomial f(x) = 3x^3 + ax^2 + bx + c has roots at x = -2,
+      1/3, and 4. Find the values of a, b, and c.
     sample_answers:
-      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-      weak: It expands to x² + x - 6 and the answers are -3 and 2.
+      strong: >-
+        (a) Rearrange: 3x^2 - 5x + 2 = 0. Discriminant = b^2 - 4ac =
+        (-5)^2 - 4(3)(2) = 25 - 24 = 1. (b) Factors: (3x - 1)(x + 2)(x - 4).
+        Expand: (3x - 1)(x^2 - 2x - 8) = 3x^3 - 6x^2 - 24x - x^2 + 2x + 8 =
+        3x^3 - 7x^2 - 22x + 8. So a = -7, b = -22, c = 8.
+      weak: >-
+        (a) The discriminant is 1. (b) a = -7, b = -22, c = 8.
   transfer_challenge:
-    question: A rectangle has perimeter 28 cm and length 4 cm more than its width. Set up and solve equations to find the dimensions.
+    question: >-
+      The decibel level d of a sound is given by d = 10 log_10(P/P0), where P
+      is the sound intensity and P0 is the weakest sound the human ear can
+      hear. A cooling fan has a decibel level of 38 dB and a heat pump has a
+      decibel level of 30 dB. Show that the cooling fan's sound intensity is
+      more than six times that of the heat pump.
     sample_answers:
-      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so 4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
-      weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
+      strong: >-
+        Let P_f and P_h be the intensities. 38 = 10 log_10(P_f/P0) and
+        30 = 10 log_10(P_h/P0). So log_10(P_f/P0) = 3.8 and
+        log_10(P_h/P0) = 3.0. Therefore P_f/P0 = 10^3.8 and P_h/P0 = 10^3.0.
+        Ratio P_f/P_h = 10^3.8 / 10^3.0 = 10^0.8 ≈ 6.31 > 6. So the fan's
+        intensity is more than six times the heat pump's.
+      weak: >-
+        The fan is louder so its intensity is more than six times.
 concepts:
-  algebra:
-    explanation: 'Algebra generalises arithmetic by letting symbols represent variables and constants. Solving linear equations means reversing the operations that built the expression, keeping the equation balanced at every step. Brackets, fractions, and variables on both sides are handled by expanding, simplifying, and collecting like terms before isolating the unknown.
-
-
-      On a number-line, isolate the variable by reversing each operation in turn:
-
-      ```iknow-chart
-
-      kind: number-line
-
-      range: -5 10
-
-      mark: 4 label x
-
-      ```'
-    worked_example: 'Solve (2x + 3)/4 = 5.
-
-      Step 1: Multiply both sides by 4: 2x + 3 = 20.
-
-      Step 2: Subtract 3 from both sides: 2x = 17.
-
-      Step 3: Divide by 2: x = 8.5.
-
-      Step 4: Check: (2·8.5 + 3)/4 = (17 + 3)/4 = 20/4 = 5. ✓'
-    your_turn_question: Solve (3x − 5)/2 = 7. Show your steps and check.
-    verification_question: What is the first operation you undo when solving (3x − 5)/2 = 7?
+  completing_the_square:
+    explanation: >-
+      Completing the square rewrites x^2 + bx + c as (x + b/2)^2 - (b/2)^2 + c.
+      Take half the coefficient of x, square it, and adjust. This reveals the
+      vertex of the parabola at (-b/2, c - (b/2)^2) and lets you solve
+      quadratics that don't factorise.
+    worked_example: >-
+      Write x^2 + 8x - 5 in completed-square form.
+      Step 1: Half of 8 is 4, and 4^2 = 16.
+      Step 2: x^2 + 8x - 5 = (x + 4)^2 - 16 - 5.
+      Step 3: = (x + 4)^2 - 21.
+      Vertex is at (-4, -21).
+    your_turn_question: >-
+      Write x^2 - 6x + 2 in the form (x + p)^2 - q, and state the coordinates
+      of the vertex.
+    verification_question: >-
+      How do you find the value of p when completing the square for x^2 + bx + c?
     hint_ladder:
-    - 'Identify the outermost operation on the left side: division by 2.'
-    - Multiply both sides by 2 to remove the fraction.
-    - Undo the subtraction, then undo the multiplication to isolate x.
-    - 'Answer: x = 19/3 ≈ 6.33. Substitute back to verify.'
-    source_ref: NZQA AS91261 — Algebra; iKnow generated content pending official verification
-    standard_code: '91261'
+      - Take half the coefficient of x (that is p).
+      - Square p and subtract it to keep the expression equal.
+      - Combine the constant terms to find q.
+      - 'Answer: (x - 3)^2 - 7, vertex (3, -7).'
+    source_ref: NZQA AS91261 2024 exam, Question One (a)
+    standard_code: AS91261-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  discriminant:
+    explanation: >-
+      For a quadratic ax^2 + bx + c = 0, the discriminant is b^2 - 4ac. If it
+      is positive, there are two distinct real roots; if zero, one repeated
+      root; if negative, no real roots. It tells you the nature of the roots
+      without solving the equation.
+    worked_example: >-
+      Find the discriminant of 3x^2 + 2 = 5x.
+      Step 1: Rearrange to 3x^2 - 5x + 2 = 0.
+      Step 2: a = 3, b = -5, c = 2.
+      Step 3: Discriminant = (-5)^2 - 4(3)(2) = 25 - 24 = 1.
+      Step 4: Since 1 > 0, there are two distinct real roots.
+    your_turn_question: >-
+      Find the discriminant of 2x^2 - 4x + 3 = 0 and state the nature of its
+      roots.
+    verification_question: >-
+      What does a negative discriminant tell you about the roots of a quadratic?
+    hint_ladder:
+      - Identify a, b, and c from the standard form.
+      - Compute b^2 - 4ac.
+      - 'Interpret the sign: positive = two real roots, zero = one, negative = none.'
+      - 'Answer: (-4)^2 - 4(2)(3) = 16 - 24 = -8, so no real roots.'
+    source_ref: NZQA AS91261 2024 exam, Question One (b)
+    standard_code: AS91261-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  polynomial_roots:
+    explanation: >-
+      If a polynomial has a root at x = r, then (x - r) is a factor. To form a
+      polynomial from its roots, multiply the factors together and expand. For
+      a root at x = 1/3, the factor is (3x - 1) (to avoid fractions). Compare
+      coefficients with the general form to find unknown constants.
+    worked_example: >-
+      A cubic has roots at x = -2, 1/3, and 4. Find its coefficients.
+      Step 1: Factors are (x + 2), (3x - 1), and (x - 4).
+      Step 2: (3x - 1)(x + 2)(x - 4) = (3x - 1)(x^2 - 2x - 8).
+      Step 3: = 3x^3 - 6x^2 - 24x - x^2 + 2x + 8 = 3x^3 - 7x^2 - 22x + 8.
+      Step 4: So a = -7, b = -22, c = 8.
+    your_turn_question: >-
+      A cubic has roots at x = 1, -3, and 2. Find the polynomial in the form
+      x^3 + ax^2 + bx + c.
+    verification_question: >-
+      Why is the factor for a root at x = 1/3 written as (3x - 1) rather than
+      (x - 1/3)?
+    hint_ladder:
+      - 'Write one factor for each root: (x - r).'
+      - For a fractional root, multiply to clear the fraction.
+      - Expand the factors and collect like terms.
+      - 'Answer: (x - 1)(x + 3)(x - 2) = x^3 + 0x^2 - 7x + 6, so a = 0, b = -7, c = 6.'
+    source_ref: NZQA AS91261 2024 exam, Question One (d)
+    standard_code: AS91261-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  algebraic_fractions:
+    explanation: >-
+      To combine algebraic fractions, find a common denominator, rewrite each
+      fraction, then simplify the numerator. To simplify a single rational
+      expression, factorise both numerator and denominator and cancel common
+      factors.
+    worked_example: >-
+      Simplify 9x^2 + 30x + 25 over 5x + 3x^2.
+      Step 1: Factorise numerator: 9x^2 + 30x + 25 = (3x + 5)^2.
+      Step 2: Factorise denominator: 5x + 3x^2 = x(3x + 5).
+      Step 3: Cancel (3x + 5): (3x + 5)/x.
+    your_turn_question: >-
+      Simplify (x^2 - 1) / (x^2 - 2x + 1).
+    verification_question: >-
+      What must you do before you can cancel common factors in a rational
+      expression?
+    hint_ladder:
+      - Factorise the numerator and denominator fully.
+      - Identify common factors.
+      - Cancel the common factors.
+      - 'Answer: (x + 1)(x - 1) / (x - 1)^2 = (x + 1)/(x - 1).'
+    source_ref: NZQA AS91261 2024 exam, Question Two (b)
+    standard_code: AS91261-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  logarithms:
+    explanation: >-
+      A logarithm answers "what power?". log_b(x) = y means b^y = x. Key laws:
+      log_b(xy) = log_b(x) + log_b(y), log_b(x/y) = log_b(x) - log_b(y), and
+      log_b(x^n) = n log_b(x). To solve log_b(x) = y, rewrite as x = b^y.
+    worked_example: >-
+      Solve x = log_5 625.
+      Step 1: Rewrite as 5^x = 625.
+      Step 2: 625 = 5^4.
+      Step 3: So x = 4.
+    your_turn_question: >-
+      Solve x = log_3 81.
+    verification_question: >-
+      What does log_b(x) = y mean in exponential form?
+    hint_ladder:
+      - Rewrite the log equation in exponential form.
+      - Express the number as a power of the base.
+      - Equate the exponents.
+      - 'Answer: 3^x = 81 = 3^4, so x = 4.'
+    source_ref: NZQA AS91261 2024 exam, Question Three (a)
+    standard_code: AS91261-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  exponential_equations:
+    explanation: >-
+      To solve an exponential equation, write every term with the same base
+      using index laws, then equate the indices. For example, 9 = 3^2 and
+      1/27 = 3^-3. Once all terms share a base, set the exponents equal and
+      solve the resulting linear equation.
+    worked_example: >-
+      Solve 9^(2x+3) = (1/27)^x.
+      Step 1: 9 = 3^2, so 9^(2x+3) = 3^(2(2x+3)) = 3^(4x+6).
+      Step 2: 1/27 = 3^-3, so (1/27)^x = 3^(-3x).
+      Step 3: 3^(4x+6) = 3^(-3x), so 4x + 6 = -3x.
+      Step 4: 7x = -6, x = -6/7.
+    your_turn_question: >-
+      Solve 4^(x+1) = 8^(x-2).
+    verification_question: >-
+      Why must you write all terms with the same base before equating indices?
+    hint_ladder:
+      - Write 4 and 8 as powers of 2.
+      - Apply the power-of-a-power law to each side.
+      - Equate the indices and solve for x.
+      - 'Answer: 2^(2x+2) = 2^(3x-6), so 2x + 2 = 3x - 6, x = 8.'
+    source_ref: NZQA AS91261 2024 exam, Question Three (b)
+    standard_code: AS91261-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

@@ -4,16 +4,31 @@ credential_schema: ncea_v2024
 subject: math
 level: l2
 cluster: algebra
-title: NCEA Level 2 Mathematics — Algebra
-description: NCEA Level 2 Mathematics Algebra topic covering algebraic expressions,
-  equations, expansion, factorisation, and forming/solving equations from word problems.
-source: NZQA AS91261 — Algebra; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Mathematics — Apply Algebraic Methods in Solving Problems
+description: >-
+  NCEA Level 2 Mathematics and Statistics achievement standard 91261 "Apply
+  algebraic methods in solving problems". Covers completing the square, the
+  discriminant, algebraic fractions, polynomial roots (forming cubics from
+  roots), logarithms, and exponential equations. Calibrated to the 2024
+  external exam, which demands relational and extended-abstract algebraic
+  reasoning: completing the square, discriminant analysis, forming a cubic
+  from its roots, simplifying rational expressions, and solving logarithmic
+  and exponential equations with full working.
+source: "NZQA AS91261 — Apply algebraic methods in solving problems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    algebraic reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: applies algebraic methods — completes the square, finds a
+    discriminant, factorises a quadratic, or solves a simple logarithmic or
+    exponential equation with correct working. Score 7-13.'
+  M: 'Merit: applies algebraic methods using relational thinking — links two
+    or more ideas (e.g. forms a cubic from roots AND expands correctly, or
+    simplifies a rational expression AND solves a related equation). Score
+    14-20.'
+  E: 'Excellence: applies algebraic methods using extended abstract thinking —
+    solves a multi-step problem (e.g. decibel/logarithmic proof, roots with
+    opposite signs, or a full rational-expression simplification) with clear
+    justification. Score 21-24.'
 status: ready

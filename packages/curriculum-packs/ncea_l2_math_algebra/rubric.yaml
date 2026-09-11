@@ -1,19 +1,49 @@
 criteria:
-- id: algebra_conceptual_understanding
-  concept: algebra
-  description: Demonstrate understanding of algebra ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple algebra ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91261'
-  source_ref: NZQA AS91261 — Algebra; iKnow generated content pending official verification
-- id: algebra_problem_solving
-  concept: algebra
-  description: Apply algebra knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91261'
-  source_ref: NZQA AS91261 — Algebra; iKnow generated content pending official verification
+  - id: completing_the_square
+    concept: completing_the_square
+    description: Write a quadratic in completed-square form (x + p)^2 - q.
+    achieved: Completes the square for a simple quadratic with correct working.
+    merit: Completes the square AND uses the result to identify the vertex or solve the equation.
+    excellence: Completes the square AND interprets the result in a further context (e.g. minimum value, roots) with justification.
+    standard_code: AS91261-1
+    source_ref: NZQA AS91261 2024 exam, Question One (a)
+  - id: discriminant
+    concept: discriminant
+    description: Use the discriminant b^2 - 4ac to determine the nature of roots.
+    achieved: Correctly computes the discriminant of a quadratic.
+    merit: Computes the discriminant AND states the nature of the roots (real/distinct/equal/none).
+    excellence: Uses the discriminant to solve a problem (e.g. find k for a given root condition) with justification.
+    standard_code: AS91261-2
+    source_ref: NZQA AS91261 2024 exam, Question One (b)
+  - id: polynomial_roots
+    concept: polynomial_roots
+    description: Form a polynomial from its roots and find unknown coefficients.
+    achieved: Identifies the factors from given roots.
+    merit: Expands the factors to form the polynomial and finds the coefficients.
+    excellence: Forms a polynomial from roots AND uses it in a further context (e.g. finding a specific value) with full working.
+    standard_code: AS91261-3
+    source_ref: NZQA AS91261 2024 exam, Question One (d)
+  - id: algebraic_fractions
+    concept: algebraic_fractions
+    description: Simplify and combine algebraic fractions.
+    achieved: Puts two fractions over a common denominator.
+    merit: Combines fractions AND simplifies the numerator correctly.
+    excellence: Fully simplifies a rational expression (factorising numerator and denominator) with clear working.
+    standard_code: AS91261-4
+    source_ref: NZQA AS91261 2024 exam, Question One (c) and Question Two (b)
+  - id: logarithms
+    concept: logarithms
+    description: Solve logarithmic equations and apply log laws.
+    achieved: Solves a simple logarithmic equation (e.g. x = log_5 625).
+    merit: Applies log laws to relate two logarithmic equations.
+    excellence: Uses logarithms in a real-world context (e.g. decibel scale) to prove a relationship with full justification.
+    standard_code: AS91261-5
+    source_ref: NZQA AS91261 2024 exam, Question Three (a), (c), (e)
+  - id: exponential_equations
+    concept: exponential_equations
+    description: Solve exponential equations by writing terms with a common base.
+    achieved: Writes one term with a common base (e.g. 9 = 3^2).
+    merit: Writes all terms with a common base AND equates indices to reach an intermediate stage.
+    excellence: Solves a multi-term exponential equation with full working and justification.
+    standard_code: AS91261-6
+    source_ref: NZQA AS91261 2024 exam, Question Three (b)
