@@ -1,17 +1,153 @@
 gold_set:
-- id: g01
-  concept: electricity
-  question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
-    resistance.
-  student_answer: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is
-    3 ohms.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: electricity
-  question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
-    the current in the circuit.
-  student_answer: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R
-    = 12 V / 8 Ω = 1.5 A.
-  expected_band: M
-  source: iKnow-generated
+  - id: a01
+    concept: emf_internal_resistance
+    question: >-
+      A car battery has an EMF of 12.0 V and internal resistance of 0.0500 ohm.
+      Explain the meaning of the term EMF.
+    student_answer: >-
+      EMF is the voltage across the terminals of the battery when no current
+      flows. It is the energy gained by each coulomb of charge as it enters
+      the cell.
+    expected_band: A
+    source: NZQA AS91526 2024 exam Q1(a)
+  - id: a02
+    concept: emf_internal_resistance
+    question: >-
+      A 12.0 V battery with internal resistance 0.500 ohm is charged by a
+      24.0 V supply with a 15.5 ohm series resistor. Calculate the terminal
+      voltage across the car battery. Begin by calculating the circuit current.
+    student_answer: >-
+      Effective EMF = 24.0 - 12.0 = 12.0 V. Total R = 15.5 + 0.500 = 16.0 ohm.
+      I = 12.0 / 16.0 = 0.750 A. Voltage across 15.5 ohm = 0.750 * 15.5 =
+      11.625 V. Terminal voltage = 24.0 - 11.625 = 12.4 V.
+    expected_band: E
+    source: NZQA AS91526 2024 exam Q1(c)
+  - id: a03
+    concept: emf_internal_resistance
+    question: >-
+      Explain why the voltmeter reading is the same or different when the
+      switch is open vs closed across a 12.0 V battery with 0.0500 ohm internal
+      resistance and 7.00 ohm load.
+    student_answer: >-
+      When the switch is open the voltmeter reads 12.0 V. When closed it reads
+      less because voltage is lost across the internal resistance.
+    expected_band: M
+    source: NZQA AS91526 2024 exam Q1(b)
+  - id: a04
+    concept: capacitor_dc_circuits
+    question: >-
+      A 12.0 V supply is connected to a 0.140 F capacitor in series with lamp A
+      (10.0 ohm), and lamp B (10.0 ohm) in series with a 10.0 ohm resistor.
+      Compare the brightness of lamps A and B as soon as the switch is closed
+      and ten seconds after.
+    student_answer: >-
+      At switch closure lamp A glows brightly because the capacitor is
+      charging and a large current flows. Lamp B glows less brightly because
+      it has more resistance in its branch. After ten seconds lamp A has
+      stopped glowing because the capacitor is fully charged. Lamp B continues
+      to glow at the same brightness.
+    expected_band: E
+    source: NZQA AS91526 2024 exam Q1(d)
+  - id: a05
+    concept: electromagnetic_induction
+    question: >-
+      An average EMF of 250 microV is induced in a coil when the current
+      changes from 10.0 A to 6.00 A in 0.400 s. Calculate the self-inductance.
+    student_answer: >-
+      L = EMF * dt / dI = 250e-6 * 0.400 / 4.00 = 2.5 x 10^-5 H.
+    expected_band: A
+    source: NZQA AS91526 2024 exam Q2(a)
+  - id: a06
+    concept: electromagnetic_induction
+    question: >-
+      A 25-turn coil of area 1.60 x 10^-4 m^2 is placed perpendicular to a
+      1.80 T field in 0.300 s. Calculate the induced EMF.
+    student_answer: >-
+      d(phi) = B*A = 1.80 * 1.60e-4 = 2.88e-4 Wb. EMF = N * d(phi)/dt =
+      25 * 2.88e-4 / 0.300 = 0.0240 V.
+    expected_band: M
+    source: NZQA AS91526 2024 exam Q2(b)
+  - id: a07
+    concept: electromagnetic_induction
+    question: >-
+      A bar magnet is dropped through a metal ring. Explain why its
+      acceleration is not equal to g = 9.81 m/s^2. Include what happens when
+      the magnet enters and leaves the ring.
+    student_answer: >-
+      The acceleration is less than g. As the magnet enters, flux through the
+      ring increases, inducing eddy currents that create an opposing magnetic
+      field. As the magnet leaves, flux decreases, again inducing eddy currents
+      that oppose the motion. Both effects slow the magnet.
+    expected_band: E
+    source: NZQA AS91526 2024 exam Q2(c)
+  - id: a08
+    concept: rl_circuit_time_constant
+    question: >-
+      A 0.600 H inductor and 2.00 ohm lamp are connected to a 12.0 V battery.
+      Calculate the current after 0.600 s. Begin by calculating the time
+      constant.
+    student_answer: >-
+      tau = L/R = 0.600/2.00 = 0.300 s. Imax = 12/2 = 6.00 A. t = 0.600 s =
+      2*tau. I = 6.00*(1 - e^(-2)) = 6.00*0.865 = 5.19 A.
+    expected_band: E
+    source: NZQA AS91526 2024 exam Q2(d)
+  - id: a09
+    concept: ac_impedance_phase
+    question: >-
+      A 70.0 mH inductor and 40.0 ohm bulb are in series with a 110 Vrms,
+      60.0 Hz supply. Calculate the phase difference between the supply
+      voltage and the circuit current, and state which one leads. Begin by
+      showing that XL = 26.4 ohm.
+    student_answer: >-
+      XL = 2*pi*60*0.070 = 26.4 ohm. Z = sqrt(40^2 + 26.4^2) = 47.9 ohm.
+      theta = arctan(26.4/40) = 33 degrees. Source voltage leads current.
+    expected_band: M
+    source: NZQA AS91526 2024 exam Q3(b)
+  - id: a10
+    concept: ac_impedance_phase
+    question: >-
+      The 70.0 mH inductor has a soft iron core. Explain what Rachel would
+      observe in the brightness of the 40.0 ohm lamp when she slowly removes
+      the iron core.
+    student_answer: >-
+      Removing the core decreases L, so XL decreases, Z decreases, and I
+      increases. The lamp gets brighter because power increases.
+    expected_band: M
+    source: NZQA AS91526 2024 exam Q3(c)
+  - id: a11
+    concept: rlc_resonance
+    question: >-
+      A capacitor is added to the 70.0 mH, 40.0 ohm, 110 Vrms, 60.0 Hz circuit
+      to achieve resonance. Explain why the reactance of the capacitor needs
+      to be 26.4 ohm.
+    student_answer: >-
+      At resonance, current is maximum and Z is minimum (Z = R). This happens
+      when XL = XC because they are 180 degrees out of phase and cancel. Since
+      XL = 26.4 ohm, XC must also be 26.4 ohm.
+    expected_band: E
+    source: NZQA AS91526 2024 exam Q3(d)
+  - id: a12
+    concept: ac_impedance_phase
+    question: >-
+      Calculate the peak voltage of a 110 Vrms power supply.
+    student_answer: >-
+      Vpeak = sqrt(2) * 110 = 156 V.
+    expected_band: A
+    source: NZQA AS91526 2024 exam Q3(a)
+  - id: a13
+    concept: emf_internal_resistance
+    question: >-
+      A car battery has an EMF of 12.0 V. Explain the meaning of the term EMF.
+    student_answer: >-
+      EMF is the energy in the battery.
+    expected_band: N
+    source: iKnow-generated (vague, no correct definition)
+  - id: a14
+    concept: capacitor_dc_circuits
+    question: >-
+      A capacitor is in series with lamp A across a DC supply. What happens to
+      lamp A after a long time?
+    student_answer: >-
+      Lamp A will keep glowing because the current keeps flowing.
+    expected_band: N
+    source: iKnow-generated (incorrect — capacitor blocks DC when charged)

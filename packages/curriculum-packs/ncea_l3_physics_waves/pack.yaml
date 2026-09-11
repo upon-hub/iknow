@@ -4,16 +4,36 @@ credential_schema: ncea_v2024
 subject: physics
 level: l3
 cluster: waves
-title: NCEA Level 3 Physics — Waves
-description: NCEA Level 3 Physics Waves topic covering wave properties, the wave equation,
-  reflection, refraction, diffraction, and superposition.
-source: NZQA AS91523 — Wave Systems; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 3 Physics — Demonstrate Understanding of Wave Systems
+description: >-
+  NCEA Level 3 Physics achievement standard 91523 "Demonstrate understanding
+  of wave systems". Covers standing waves in closed and open pipes, harmonics
+  and resonant frequencies, beat frequency and tuning, diffraction gratings
+  and interference patterns, two-slit vs grating comparison, white light
+  spectra, and the Doppler effect including calculations and graphical
+  interpretation. Calibrated to the 2024 external exam, which demands
+  relational and extended-abstract reasoning: multi-step frequency
+  calculations with beat frequency tuning, justifying interference pattern
+  differences with reference to slit separation and number of slits, and
+  interpreting Doppler frequency-vs-position graphs to infer acceleration.
+source: "NZQA AS91523 — Demonstrate understanding of wave systems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    wave-systems reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: demonstrates understanding of wave systems — draws a correct
+    harmonic diagram, calculates a frequency or path difference, states that
+    pitch increases as a source approaches, or identifies a single difference
+    between interference patterns. Score 7-12.'
+  M: 'Merit: demonstrates in-depth understanding — calculates beat frequency
+    and pipe length adjustment with working, justifies one interference
+    pattern difference with reference to physics principles, or explains
+    Doppler effect with wavefront bunching and constant sound speed. Score
+    13-19.'
+  E: 'Excellence: demonstrates comprehensive understanding — calculates train
+    speed from approaching and receding frequencies with full algebraic
+    working, justifies three interference pattern differences, explains white
+    light spectra ordering via path difference, or interprets a
+    frequency-vs-position graph to infer acceleration. Score 20-24.'
 status: ready

@@ -1,15 +1,142 @@
 exemplars:
-- id: ex_mechanics_high
-  concept: mechanics
-  band: E
-  question: A ball is thrown vertically upward at 12 m/s. Calculate the maximum height
-    reached (take g = 10 m/s²) and explain the energy change.
-  answer: 'At max height final velocity is 0. Using v² = u² + 2as with v = 0, u =
-    12, a = -10: 0 = 144 - 20s, so s = 7.2 m. Kinetic energy decreases and gravitational
-    potential energy increases; total mechanical energy is conserved if air resistance
-    is ignored.'
-- id: ex_mechanics_mid
-  concept: mechanics
-  band: M
-  question: A bicycle travels 100 m at a steady speed of 5 m/s. How long does it take?
-  answer: time = distance / speed = 100 / 5 = 20 s.
+  - id: ex_rotkin_A
+    concept: rotational_kinematics
+    band: A
+    question: >-
+      A solid steel ball bearing with radius 7.00 mm reaches the bottom of a
+      dip with velocity 0.850 m/s. Calculate the angular velocity.
+    answer: >-
+      Using v = rω: 0.850 = 0.00700 × ω, so ω = 0.850/0.00700 = 121 rad/s.
+  - id: ex_rotkin_M
+    concept: rotational_kinematics
+    band: M
+    question: >-
+      A ball and cup on a flywheel (diameter 0.220 m) start from rest and fall
+      0.750 m with angular acceleration 16.6 rad/s². Calculate the final angular
+      velocity.
+    answer: >-
+      Angular displacement: d = rθ, so 0.750 = 0.110 × θ, θ = 6.818 rad.
+      Using ωf² = ωi² + 2αθ = 0 + 2(16.6)(6.818) = 226.4.
+      ωf = √226.4 = 15.0 rad/s.
+  - id: ex_centripetal_A
+    concept: centripetal_force_circular_motion
+    band: A
+    question: >-
+      Show that the maximum speed for a ball bearing to remain in contact with
+      a bump of radius 35.0 mm is 0.586 m/s.
+    answer: >-
+      At maximum speed, FR = 0, so weight provides centripetal force:
+      mg = mv²/r. v = √(gr) = √(9.81 × 0.0350) = √0.3434 = 0.586 m/s.
+  - id: ex_centripetal_E
+    concept: centripetal_force_circular_motion
+    band: E
+    question: >-
+      Compare the forces acting at the top (Point Y) and bottom (Point X) of a
+      bump of radius 35.0 mm, and explain how the net force varies.
+    answer: >-
+      In both positions, weight Fw acts downward and is constant. At the bottom
+      (X), the centre of the circle is above, so Fc is upward. FR is upward and
+      must be larger than Fw: Fc = FR - Fw. At the top (Y), the centre is below,
+      so Fc is downward. FR is upward and must be smaller than Fw: Fc = Fw - FR.
+      Since the same speed gives a larger Fc at X (FR - Fw > Fw - FR because
+      FR at X is large), the net force is greater at the bottom than at the top.
+      Free-body diagrams show FR(X) > Fw > FR(Y).
+  - id: ex_torque_M
+    concept: torque_rotational_inertia
+    band: M
+    question: >-
+      A golf ball of mass 0.0460 kg in a cup on a flywheel (diameter 0.220 m)
+      accelerates downward at 1.83 m/s². Angular acceleration is 16.6 rad/s².
+      Calculate the rotational inertia of the flywheel.
+    answer: >-
+      Tension: T = mg - ma = 0.0460(9.81 - 1.83) = 0.367 N.
+      Torque: τ = T × r = 0.367 × 0.110 = 0.0404 N·m.
+      I = τ/α = 0.0404/16.6 = 0.00243 kg·m².
+  - id: ex_torque_E
+    concept: torque_rotational_inertia
+    band: E
+    question: >-
+      Explain what happens to the final velocity of the ball and cup if the
+      flywheel is replaced with a solid disc of the same radius and mass.
+    answer: >-
+      Since I ∝ mr², and the disc has the same mass and radius, only the mass
+      distribution changes. In a solid disc, mass is distributed closer to the
+      axis on average compared to a flywheel (where mass is concentrated at the
+      rim), so I decreases. From τ = Iα (with the same torque initially), a
+      smaller I gives a larger α. Since a = rα, linear acceleration increases,
+      and therefore the final linear velocity increases. Note: tension is not
+      constant — it decreases as a increases, but the net effect is still an
+      increase in final velocity.
+  - id: ex_energy_M
+    concept: energy_rotational
+    band: M
+    question: >-
+      A solid steel ball bearing (mass 11.2 g, radius 7.00 mm) has a maximum
+      speed of 0.586 m/s at the top of a bump. Calculate the linear and
+      rotational kinetic energies separately.
+    answer: >-
+      ω = v/r = 0.586/0.00700 = 83.7 rad/s.
+      I = (2/5)mr² = (2/5)(0.0112)(0.00700)² = 2.20 × 10⁻⁷ kg·m².
+      Ek(lin) = ½mv² = ½(0.0112)(0.586)² = 1.92 × 10⁻³ J.
+      Ek(rot) = ½Iω² = ½(2.20 × 10⁻⁷)(83.7)² = 7.69 × 10⁻⁴ J.
+  - id: ex_energy_E
+    concept: energy_rotational
+    band: E
+    question: >-
+      Using conservation of energy with both linear and rotational kinetic
+      energy, find the maximum height h above the top of a bump from which a
+      solid sphere (I = 2/5 mr²) can be released to maintain contact, given
+      v_max = 0.586 m/s at the top.
+    answer: >-
+      mgh = ½mv² + ½Iω² = ½mv² + ½(2/5)mr²(v/r)² = ½mv² + (1/5)mv² = (7/10)mv².
+      gh = (7/10)v².
+      h = 7v²/(10g) = 7(0.586)²/(10 × 9.81) = 7(0.3434)/98.1 = 0.0245 m.
+  - id: ex_shm_A
+    concept: simple_harmonic_motion
+    band: A
+    question: >-
+      State the two conditions necessary for the ball bearing to be considered
+      to be moving with simple harmonic motion.
+    answer: >-
+      (1) The restoring force (or acceleration) is proportional to the
+      displacement from the equilibrium position. (2) The restoring force (or
+      acceleration) acts toward the equilibrium position, i.e. in the opposite
+      direction to the displacement.
+  - id: ex_shm_M
+    concept: simple_harmonic_motion
+    band: M
+    question: >-
+      A ball bearing is released 0.0400 m from equilibrium and oscillates with
+      period 0.882 s. Calculate the displacement after 1.20 s.
+    answer: >-
+      ω = 2π/T = 2π/0.882 = 7.124 rad/s.
+      y = Acos(ωt) = 0.0400 × cos(7.124 × 1.20) = 0.0400 × cos(8.549).
+      y = 0.0400 × (-0.640) = -0.0256 m.
+      The ball is 0.0256 m to the left of equilibrium.
+  - id: ex_damping_M
+    concept: damping_shm
+    band: M
+    question: >-
+      A ball bearing oscillates on a watch glass and eventually comes to rest.
+      Name the phenomenon and explain why the ball stops.
+    answer: >-
+      This is damping. As the ball oscillates, kinetic energy is lost from the
+      system as heat due to friction between the ball and the glass surface.
+      This decreases the total energy, which decreases the maximum gravitational
+      potential energy, so the amplitude decreases until the ball comes to rest.
+  - id: ex_damping_E
+    concept: damping_shm
+    band: E
+    question: >-
+      Draw a labelled displacement-time graph for five complete oscillations of
+      the damped ball bearing, and explain in detail why it comes to rest.
+    answer: >-
+      The graph shows a sinusoidal wave with exponentially decreasing amplitude
+      and constant period. Starting at maximum positive amplitude (0.0400 m),
+      the envelope decays as e^(-kt). Five oscillations span 5 × 0.882 = 4.41 s.
+      Explanation: As the ball oscillates, Egp transforms to Ek and vice versa
+      (Etotal = Egp + Ek). Over time, kinetic energy is lost from the system as
+      heat due to friction. This decreases total energy, which decreases maximum
+      Egp, which decreases maximum height, and hence amplitude decreases. The
+      period remains constant because it depends on the system properties (ω),
+      not on amplitude. The amplitude decays approximately exponentially to zero.

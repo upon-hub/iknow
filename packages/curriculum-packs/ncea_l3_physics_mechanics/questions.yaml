@@ -1,50 +1,249 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
+    question: >-
+      A solid steel ball bearing with radius 7.00 mm rolls along a track and
+      reaches the bottom of a dip with a velocity of 0.850 m/s. Calculate the
+      angular velocity of the ball bearing at this point.
     sample_answers:
-      strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-      weak: Acceleration is 2 because 10 divided by 5 is 2.
+      strong: >-
+        Using v = rω, where r = 0.00700 m and v = 0.850 m/s:
+        0.850 = 0.00700 × ω
+        ω = 0.850 / 0.00700 = 121.4 rad/s
+        ω ≈ 121 rad/s
+      weak: >-
+        ω = 121 rad/s
   standard_practice:
-    question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
+    question: >-
+      A golf ball of mass 0.0460 kg is placed in a light cup attached to a
+      flywheel of diameter 0.220 m. The cup accelerates downwards at 1.83 m/s².
+      (a) Show that the angular acceleration of the flywheel is 16.6 rad/s².
+      (b) If the ball and cup start from rest and fall through 0.750 m,
+      calculate the final angular velocity of the flywheel.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
-      weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
+      strong: >-
+        (a) Using a = rα, where r = 0.110 m (half the diameter):
+        1.83 = 0.110 × α
+        α = 1.83 / 0.110 = 16.64 rad/s² ≈ 16.6 rad/s²
+        (b) First find angular displacement: d = rθ, so 0.750 = 0.110 × θ,
+        θ = 6.818 rad.
+        Then ωf² = ωi² + 2αθ = 0 + 2(16.64)(6.818) = 226.9
+        ωf = √226.9 = 15.1 rad/s
+      weak: >-
+        (a) α = 16.6 rad/s². (b) ωf = 15.1 rad/s.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
+    question: >-
+      A solid steel ball bearing (radius 7.00 mm, mass 11.2 g) rolls without
+      slipping along a track with bumps of radius 35.0 mm. The maximum speed
+      for the ball to remain in contact at the top of a bump (Point Y) is
+      0.586 m/s. By considering energy changes (both linear and rotational),
+      calculate the maximum height h above the top of the first bump from which
+      the ball can be released and still maintain contact. The rotational
+      inertia of a solid sphere is I = (2/5)mr².
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
-      weak: The passenger keeps moving forward because of momentum.
+      strong: >-
+        At the top of the bump, the ball has both linear and rotational kinetic
+        energy. Conservation of energy: mgh = ½mv² + ½Iω².
+        With I = (2/5)mr² and ω = v/r:
+        mgh = ½mv² + ½(2/5)mr²(v/r)² = ½mv² + (1/5)mv² = (7/10)mv²
+        gh = (7/10)v²
+        h = 7v²/(10g) = 7(0.586)²/(10 × 9.81) = 7(0.3434)/98.1
+        h = 2.404/98.1 = 0.0245 m = 24.5 mm
+      weak: >-
+        mgh = ½mv² so h = v²/(2g) = (0.586)²/(2 × 9.81) = 0.0175 m. This
+        ignores rotational kinetic energy.
 concepts:
-  mechanics:
-    explanation: 'Advanced mechanics combines vectors, calculus, and energy methods to analyse complex motion. Projectile motion separates into independent horizontal and vertical components; circular motion requires a centripetal force directed toward the centre. Equilibrium, moments, and torque extend static analysis to rigid bodies, and energy methods often provide the most elegant path to a solution.
-
-
-      Force diagram:
-
-      ```iknow-diagram
-
-      kind: fbd
-
-      objects: box
-
-      forces: push 8N right, weight down, normal up
-
-      ```'
-    worked_example: 'A projectile is launched at 25 m/s, 30° above horizontal. Find the initial horizontal and vertical components.
-
-      Step 1: Horizontal component: v_x = v cos θ = 25 cos 30° ≈ 21.7 m/s.
-
-      Step 2: Vertical component: v_y = v sin θ = 25 sin 30° = 12.5 m/s.
-
-      Step 3: These components stay separate: horizontal velocity is constant (ignoring air resistance), vertical velocity changes due to gravity.'
-    your_turn_question: A ball is thrown at 20 m/s at 40° to the horizontal. Find its initial horizontal and vertical velocity components.
-    verification_question: Why is the horizontal component of projectile velocity approximately constant?
+  rotational_kinematics:
+    explanation: >-
+      Rotational kinematics relates linear motion to angular motion. The key
+      relationships are v = rω (linear velocity = radius × angular velocity) and
+      a = rα (linear acceleration = radius × angular acceleration). The
+      rotational kinematic equations mirror the linear ones: ωf² = ωi² + 2αθ,
+      ωf = ωi + αt, and θ = ωi·t + ½αt². Angular displacement θ relates to
+      linear distance via d = rθ.
+    worked_example: >-
+      A flywheel of diameter 0.220 m accelerates downwards at 1.83 m/s². Show
+      that the angular acceleration is 16.6 rad/s².
+      Step 1: The radius is r = 0.220/2 = 0.110 m.
+      Step 2: Using a = rα: 1.83 = 0.110 × α.
+      Step 3: α = 1.83 / 0.110 = 16.64 rad/s² ≈ 16.6 rad/s².
+    your_turn_question: >-
+      A ball bearing of radius 7.00 mm rolls with angular velocity 121 rad/s.
+      Calculate its linear velocity.
+    verification_question: >-
+      What is the relationship between linear acceleration and angular
+      acceleration, and what is the role of radius?
     hint_ladder:
-    - Resolve the launch velocity into perpendicular components using trigonometry.
-    - 'Horizontal: v_x = v cos θ.'
-    - 'Vertical: v_y = v sin θ.'
-    - v_x ≈ 15.3 m/s, v_y ≈ 12.9 m/s.
-    source_ref: NZQA AS91524 — Mechanics; iKnow generated content pending official verification
-    standard_code: '91524'
+      - Use the relationship v = rω (or a = rα).
+      - Make sure the radius is in metres (convert from mm or diameter).
+      - Substitute and solve for the unknown.
+      - 'Answer: v = 0.00700 × 121 = 0.847 m/s ≈ 0.850 m/s.'
+    source_ref: NZQA AS91524 2024 exam, Question One (a) and Question Two (a)
+    standard_code: AS91524-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  centripetal_force_circular_motion:
+    explanation: >-
+      When an object moves in a circular path, the net force toward the centre
+      provides the centripetal force: Fc = mv²/r. At the bottom of a dip (Point
+      X), the normal reaction force FR points up (toward the centre) and weight
+      Fw points down (away from the centre), so Fc = FR - Fw. At the top of a
+      bump (Point Y), Fw points down (toward the centre) and FR points up (away
+      from the centre), so Fc = Fw - FR. The maximum speed for maintaining
+      contact occurs when FR = 0 at the top, giving mg = mv²/r, so v = √(gr).
+    worked_example: >-
+      Show that the maximum speed for a ball bearing to remain in contact with
+      a bump of radius 35.0 mm is 0.586 m/s.
+      Step 1: At the maximum speed, the reaction force FR = 0 (contact is about
+      to be lost).
+      Step 2: Weight provides the centripetal force: mg = mv²/r.
+      Step 3: v = √(gr) = √(9.81 × 0.0350) = √0.3434 = 0.586 m/s.
+    your_turn_question: >-
+      A ball travels over a bump of radius 0.0500 m. Calculate the maximum
+      speed for the ball to remain in contact with the track at the top.
+    verification_question: >-
+      At the top of a bump, what force provides the centripetal force when the
+      ball is at maximum speed (just about to lose contact)?
+    hint_ladder:
+      - At maximum speed, the reaction force FR = 0 (ball is just losing contact).
+      - 'Weight mg alone provides the centripetal force: mg = mv²/r.'
+      - 'Cancel m and solve: v = √(gr).'
+      - 'Answer: v = √(9.81 × 0.0500) = √0.4905 = 0.700 m/s.'
+    source_ref: NZQA AS91524 2024 exam, Question One (b), (c)
+    standard_code: AS91524-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  torque_rotational_inertia:
+    explanation: >-
+      Torque is the rotational equivalent of force: τ = Fd, where d is the
+      perpendicular distance from the axis. Newton's second law for rotation is
+      τ = Iα, where I is rotational inertia and α is angular acceleration.
+      Rotational inertia depends on mass distribution: I ∝ mr², so mass further
+      from the axis contributes more. To find I, first calculate the net torque
+      (e.g. for a falling mass on a flywheel, the tension T = mg - ma provides
+      the torque: τ = Td = (mg - ma)d), then use I = τ/α.
+    worked_example: >-
+      A golf ball of mass 0.0460 kg in a cup on a flywheel (diameter 0.220 m)
+      accelerates downward at 1.83 m/s². The angular acceleration is 16.6 rad/s².
+      Calculate the rotational inertia of the flywheel.
+      Step 1: Find the tension (net force on the ball): T = mg - ma =
+      0.0460(9.81 - 1.83) = 0.0460 × 7.98 = 0.367 N.
+      Step 2: Torque: τ = T × r = 0.367 × 0.110 = 0.0404 N·m.
+      Step 3: I = τ/α = 0.0404 / 16.6 = 0.00243 kg·m².
+    your_turn_question: >-
+      If the flywheel has rotational inertia 0.00243 kg·m² and the ball
+      accelerates at 1.83 m/s², what would the angular acceleration be if the
+      rotational inertia were halved (keeping the same torque)?
+    verification_question: >-
+      Why must you use the tension (not the weight) when calculating the torque
+      on the flywheel?
+    hint_ladder:
+      - Draw a free-body diagram for the falling ball.
+      - The tension T = mg - ma (net force = mass × acceleration).
+      - Torque τ = T × r, then use τ = Iα to find I.
+      - 'Answer: If I is halved with same torque, α doubles: α = 2 × 16.6 = 33.2 rad/s².'
+    source_ref: NZQA AS91524 2024 exam, Question Two (c), (d)
+    standard_code: AS91524-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  energy_rotational:
+    explanation: >-
+      For a rolling object, total kinetic energy has two components: linear
+      (Ek = ½mv²) and rotational (Ek = ½Iω²). Conservation of energy gives
+      mgh = ½mv² + ½Iω². For a solid sphere, I = (2/5)mr² and ω = v/r, so the
+      rotational term becomes (1/5)mv². The total is (7/10)mv², giving
+      h = 7v²/(10g). This is larger than the frictionless-slide result
+      (v²/2g) because some energy goes into rotation.
+    worked_example: >-
+      A solid steel ball bearing (mass 11.2 g, radius 7.00 mm) is released from
+      height h above a bump of radius 35.0 mm. The maximum speed at the top of
+      the bump is 0.586 m/s. Find h using I = (2/5)mr².
+      Step 1: mgh = ½mv² + ½Iω², with I = (2/5)mr² and ω = v/r.
+      Step 2: mgh = ½mv² + ½(2/5)mr²(v/r)² = ½mv² + (1/5)mv² = (7/10)mv².
+      Step 3: gh = (7/10)v², so h = 7v²/(10g).
+      Step 4: h = 7(0.586)²/(10 × 9.81) = 7(0.3434)/98.1 = 0.0245 m = 24.5 mm.
+    your_turn_question: >-
+      A solid sphere rolls down a ramp and reaches the bottom at 2.00 m/s.
+      Using I = (2/5)mr², calculate the height of the ramp.
+    verification_question: >-
+      Why is the height calculated using rotational energy larger than the
+      height calculated using only linear kinetic energy?
+    hint_ladder:
+      - Write the energy conservation equation with both Ek(lin) and Ek(rot).
+      - Substitute I = (2/5)mr² and ω = v/r to simplify.
+      - Factor out mv² and solve for h.
+      - 'Answer: h = 7(2.00)²/(10 × 9.81) = 28/98.1 = 0.285 m.'
+    source_ref: NZQA AS91524 2024 exam, Question One (d)
+    standard_code: AS91524-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  simple_harmonic_motion:
+    explanation: >-
+      Simple harmonic motion (SHM) requires two conditions: (1) the restoring
+      force (or acceleration) is proportional to the displacement from
+      equilibrium, and (2) the restoring force acts toward the equilibrium
+      position (opposite to displacement). The displacement is given by
+      y = Acos(ωt), where A is amplitude, ω = 2π/T is angular frequency, and t
+      is time. A reference circle helps visualise this: the projection of
+      uniform circular motion onto one axis gives SHM.
+    worked_example: >-
+      A ball bearing is released 0.0400 m from equilibrium and oscillates with
+      period 0.882 s. Find the displacement after 1.20 s.
+      Step 1: ω = 2π/T = 2π/0.882 = 7.124 rad/s.
+      Step 2: y = Acos(ωt) = 0.0400 × cos(7.124 × 1.20).
+      Step 3: 7.124 × 1.20 = 8.549 rad.
+      Step 4: y = 0.0400 × cos(8.549) = 0.0400 × (-0.640) = -0.0256 m.
+      The negative sign means the ball is 0.0256 m to the left of equilibrium.
+    your_turn_question: >-
+      A ball bearing oscillates with amplitude 0.0300 m and period 1.50 s. Find
+      its displacement after 0.400 s.
+    verification_question: >-
+      What are the two conditions required for motion to be classified as
+      simple harmonic motion?
+    hint_ladder:
+      - 'First calculate angular frequency: ω = 2π/T.'
+      - Use the displacement equation y = Acos(ωt).
+      - Make sure your calculator is in radians mode.
+      - 'Answer: ω = 4.189 rad/s, y = 0.0300 × cos(4.189 × 0.400) = 0.0300 × cos(1.676) = 0.0300 × (-0.105) = -0.00314 m.'
+    source_ref: NZQA AS91524 2024 exam, Question Three (a), (b)
+    standard_code: AS91524-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  damping_shm:
+    explanation: >-
+      Damping is the gradual decrease in amplitude of an oscillating system due
+      to energy loss. As the ball oscillates, gravitational potential energy
+      transforms to kinetic energy and back (Etotal = Egp + Ek). Over time,
+      kinetic energy is lost from the system as heat due to friction. This
+      decreases the total energy, which decreases the maximum gravitational
+      potential energy, which decreases the maximum height, and hence the
+      amplitude decreases. The period remains constant throughout. The
+      displacement-time graph shows exponential decay of amplitude with
+      constant period.
+    worked_example: >-
+      A ball bearing oscillates on a watch glass and eventually comes to rest.
+      Explain why, and sketch the displacement-time graph.
+      Step 1: Name the phenomenon — damping.
+      Step 2: As the ball oscillates, Egp transforms to Ek and vice versa.
+      Step 3: Kinetic energy is lost as heat due to friction between the ball
+      and the glass.
+      Step 4: Total energy decreases → maximum Egp decreases → maximum height
+      decreases → amplitude decreases.
+      Step 5: The graph shows a sinusoidal wave with exponentially decreasing
+      amplitude and constant period, reaching zero displacement after ~5
+      oscillations.
+    your_turn_question: >-
+      A pendulum swings with decreasing amplitude and eventually stops. Explain
+      the energy transformations involved and state what happens to the period
+      as the amplitude decreases.
+    verification_question: >-
+      In a damped oscillation, does the period change as the amplitude
+      decreases? Why or why not?
+    hint_ladder:
+      - 'Name the phenomenon: damping.'
+      - 'Describe the energy loss: Ek is lost as heat due to friction.'
+      - 'Link energy loss to amplitude: less Etotal → less Egp(max) → smaller amplitude.'
+      - 'The period stays constant; amplitude decays exponentially to zero.'
+    source_ref: NZQA AS91524 2024 exam, Question Three (c), (d)
+    standard_code: AS91524-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

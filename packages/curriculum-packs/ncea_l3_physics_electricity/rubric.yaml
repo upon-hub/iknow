@@ -1,21 +1,106 @@
 criteria:
-- id: electricity_conceptual_understanding
-  concept: electricity
-  description: Demonstrate understanding of electricity and magnetism ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple electricity and magnetism ideas to explain or predict
-    in an unfamiliar or extended context.
-  standard_code: '91526'
-  source_ref: NZQA AS91526 — Electricity and Magnetism; iKnow generated content pending
-    official verification
-- id: electricity_problem_solving
-  concept: electricity
-  description: Apply electricity and magnetism knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91526'
-  source_ref: NZQA AS91526 — Electricity and Magnetism; iKnow generated content pending
-    official verification
+  - id: emf_internal_resistance
+    concept: emf_internal_resistance
+    description: >-
+      Explain EMF and internal resistance, and calculate terminal voltage in
+      DC circuits with internal resistance.
+    achieved: >-
+      Correctly defines EMF as the voltage across terminals when no current
+      flows, or states that voltage is lost across internal resistance.
+    merit: >-
+      Explains why the voltmeter reads less when the switch is closed (voltage
+      drop across internal resistance) AND/OR calculates terminal voltage using
+      effective EMF and circuit current.
+    excellence: >-
+      Calculates terminal voltage for a charging circuit with multiple EMFs
+      and internal resistance, beginning with the circuit current and showing
+      full Kirchhoff voltage law working.
+    standard_code: AS91526-1
+    source_ref: NZQA AS91526 2024 exam, Question One (a), (b), (c)
+  - id: capacitor_dc_circuits
+    concept: capacitor_dc_circuits
+    description: >-
+      Explain capacitor charging behaviour in DC circuits and compare brightness
+      of lamps in parallel/series capacitor circuits.
+    achieved: >-
+      States that lamp A glows initially then stops, or that lamp B continues
+      to glow.
+    merit: >-
+      Explains that lamp A glows while the capacitor charges then stops, AND
+      that lamp B continues to glow but less brightly because it shares voltage
+      with the resistor.
+    excellence: >-
+      Compares brightness of lamps A and B both at switch closure and after ten
+      seconds, linking to power (P = IV) with full reasoning about current,
+      voltage, and capacitor charging state.
+    standard_code: AS91526-2
+    source_ref: NZQA AS91526 2024 exam, Question One (d)
+  - id: electromagnetic_induction
+    concept: electromagnetic_induction
+    description: >-
+      Apply Faraday's law to calculate induced EMF from changing flux, and use
+      Lenz's law to explain eddy current effects.
+    achieved: >-
+      Calculates self-inductance from induced EMF and changing current, or
+      states that changing flux induces a voltage/current.
+    merit: >-
+      Calculates induced EMF in a coil placed in a magnetic field using
+      Faraday's law (V = -N dphi/dt) with correct multi-step working.
+    excellence: >-
+      Explains why a falling magnet's acceleration is less than g, describing
+      both entry and exit from the ring, linking changing flux to induced eddy
+      currents and opposing magnetic fields via Lenz's law.
+    standard_code: AS91526-3
+    source_ref: NZQA AS91526 2024 exam, Question Two (a), (b), (c)
+  - id: rl_circuit_time_constant
+    concept: rl_circuit_time_constant
+    description: >-
+      Calculate the time constant of an RL circuit and the current at a given
+      time using the exponential growth equation.
+    achieved: >-
+      Calculates Imax = V/R or identifies the time constant tau = L/R.
+    merit: >-
+      Calculates both Imax and the time constant, AND determines the number of
+      time constants for the given time.
+    excellence: >-
+      Calculates the current at a specific time using I = Imax(1 - e^(-t/tau))
+      with full working, correctly evaluating the exponential for two time
+      constants.
+    standard_code: AS91526-4
+    source_ref: NZQA AS91526 2024 exam, Question Two (d)
+  - id: ac_impedance_phase
+    concept: ac_impedance_phase
+    description: >-
+      Calculate inductive reactance, impedance, and phase angle in AC series
+      circuits, and explain the effect of changing inductance on brightness.
+    achieved: >-
+      Calculates peak voltage from RMS (Vpeak = sqrt(2) * Vrms), or calculates
+      inductive reactance XL = 2*pi*f*L.
+    merit: >-
+      Calculates reactance, impedance (Z = sqrt(R^2 + XL^2)), and phase angle
+      (theta = arctan(XL/R)), and states that voltage leads current.
+    excellence: >-
+      Explains that removing the iron core decreases L, which decreases XL and
+      Z, increasing current and therefore power/brightness, with full causal
+      reasoning linking inductance to reactance to impedance to power.
+    standard_code: AS91526-5
+    source_ref: NZQA AS91526 2024 exam, Question Three (a), (b), (c)
+  - id: rlc_resonance
+    concept: rlc_resonance
+    description: >-
+      Explain resonance in RLC series circuits and the condition for achieving
+      it by matching capacitive and inductive reactance.
+    achieved: >-
+      States that at resonance the current is maximum, or that Z = R, or that
+      the reactances cancel.
+    merit: >-
+      Explains that at resonance impedance is minimum (Z = R) because the
+      capacitive and inductive reactances are 180 degrees out of phase and
+      cancel each other.
+    excellence: >-
+      Explains why the capacitive reactance must equal the inductive reactance
+      (26.4 ohm) at resonance, beginning with a description of resonance
+      conditions and linking phase cancellation to minimum impedance and
+      maximum current.
+    standard_code: AS91526-6
+    source_ref: NZQA AS91526 2024 exam, Question Three (d)

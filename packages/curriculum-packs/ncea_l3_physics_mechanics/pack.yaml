@@ -4,16 +4,32 @@ credential_schema: ncea_v2024
 subject: physics
 level: l3
 cluster: mechanics
-title: NCEA Level 3 Physics — Mechanics
-description: NCEA Level 3 Physics Mechanics topic covering motion, forces, Newton's
-  laws, energy, and momentum in physical systems.
-source: NZQA AS91524 — Mechanics; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 3 Physics — Demonstrate Understanding of Mechanical Systems
+description: >-
+  NCEA Level 3 Physics achievement standard 91524 "Demonstrate understanding of
+  mechanical systems". Covers rotational motion (angular velocity, angular
+  acceleration), centripetal force and circular motion, torque and rotational
+  inertia, conservation of energy with rotational kinetic energy, simple
+  harmonic motion (displacement, reference circle), and damping. Calibrated to
+  the 2024 external exam, which demands multi-step relational reasoning and
+  extended-abstract explanations: comparing forces at different points on a
+  circular track, combining linear and rotational energy conservation, and
+  explaining damping with energy transformations.
+source: "NZQA AS91524 — Demonstrate understanding of mechanical systems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    mechanical reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: applies mechanical methods — calculates angular velocity, uses
+    a = rα, states SHM conditions, or finds centripetal force at a single
+    position with correct working. Score 7-13.'
+  M: 'Merit: applies mechanical methods using relational thinking — links two
+    or more ideas (e.g. compares forces at top and bottom of a bump, combines
+    torque and rotational inertia, or uses the SHM displacement equation with
+    a reference circle). Score 14-18.'
+  E: 'Excellence: applies mechanical methods using extended abstract thinking —
+    solves a multi-step problem (e.g. energy conservation with both linear and
+    rotational kinetic energy, or explains damping with energy transformations)
+    with clear justification. Score 19-24.'
 status: ready

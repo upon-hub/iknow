@@ -1,15 +1,172 @@
 exemplars:
-- id: ex_waves_high
-  concept: waves
-  band: E
-  question: A wave travels from air into glass. Its speed drops from 3.0 × 10⁸ m/s
-    to 2.0 × 10⁸ m/s. If its frequency is 6.0 × 10¹⁴ Hz, find its wavelength in glass.
-  answer: Frequency is constant, so λ_glass = v_glass / f = (2.0 × 10⁸) / (6.0 × 10¹⁴)
-    = 3.3 × 10⁻⁷ m (about 333 nm).
-- id: ex_waves_mid
-  concept: waves
-  band: M
-  question: Describe what happens when two crests of the same wave meet at the same
-    point.
-  answer: They undergo constructive interference, producing a larger crest because
-    the displacements add together.
+  - id: ex_standing_A
+    concept: standing_waves_pipes
+    band: A
+    question: >-
+      Draw a diagram of the third harmonic in a closed pipe and label nodes
+      and antinodes.
+    answer: >-
+      The diagram shows 3/4 of a wavelength in the pipe: a node (N) at the
+      closed end, an antinode (A) at the open end, with one additional
+      node-antinode pair in between. The wave reaches the open end of the
+      pipe.
+  - id: ex_standing_E
+    concept: standing_waves_pipes
+    band: E
+    question: >-
+      Explain how standing waves are formed in a pan flute pipe (open at one
+      end, closed at the other) and explain why not all harmonics can be
+      formed.
+    answer: >-
+      Standing waves form when sound waves travel down the pipe, reflect off
+      both ends, and interfere with themselves. At the closed end, the wave
+      reflects with a 180-degree phase change, producing destructive
+      interference and a node. At the open end, the wave reflects with no
+      phase change, producing constructive interference and an antinode. Only
+      odd harmonics can form because the pipe length must equal an odd
+      multiple of quarter wavelengths (L = n*lambda/4, n odd) to satisfy the
+      boundary conditions. Even harmonics would require nodes or antinodes at
+      both ends, which is impossible for a pipe with one closed and one open
+      end.
+  - id: ex_harmonic_A
+    concept: harmonic_frequency_calc
+    band: A
+    question: >-
+      The shortest pipe of a pan flute is 8.50 cm long. Calculate the
+      frequency of the third harmonic. Speed of sound = 343 m/s.
+    answer: >-
+      L = 3*lambda/4, so lambda = 4L/3 = 4(0.0850)/3 = 0.1133 m.
+      f = v/lambda = 343/0.1133 = 3030 Hz.
+  - id: ex_harmonic_M
+    concept: harmonic_frequency_calc
+    band: M
+    question: >-
+      The longest pipe of a pan flute is 17.5 cm long. Calculate the frequency
+      of the first harmonic and the third harmonic. Speed of sound = 343 m/s.
+    answer: >-
+      First harmonic: L = lambda/4, so lambda = 4L = 4(0.175) = 0.700 m.
+      f1 = 343/0.700 = 490 Hz. Third harmonic: L = 3*lambda/4, so lambda =
+      4L/3 = 4(0.175)/3 = 0.2333 m. f3 = 343/0.2333 = 1470 Hz. Note f3 =
+      3*f1, confirming the harmonic relationship.
+  - id: ex_beat_M
+    concept: beat_frequency_tuning
+    band: M
+    question: >-
+      An untuned pipe produces a 9.00 Hz beat with a tuned pipe (f = 523 Hz,
+      L = 0.164 m). The untuned pipe is too long. Find the frequency of the
+      untuned pipe and its length. Speed of sound = 343 m/s.
+    answer: >-
+      f_untuned = 523 - 9 = 514 Hz (pipe is too long, so lower frequency).
+      lambda = v/f = 343/514 = 0.6673 m. L = lambda/4 = 0.1668 m.
+  - id: ex_beat_E
+    concept: beat_frequency_tuning
+    band: E
+    question: >-
+      Calculate how much further the cork must be pushed into the untuned pipe
+      to tune it, and explain how it is possible to hear when the cork is in
+      the correct position.
+    answer: >-
+      delta_L = 0.1668 - 0.164 = 0.00283 m = 2.83 mm. As the cork gets closer
+      to the correct position, the beat frequency decreases (longer time
+      between loud sections). When the cork is in the correct position, no
+      beat is heard, indicating the frequencies match and the pipe is tuned.
+  - id: ex_grating_A
+    concept: diffraction_grating
+    band: A
+    question: >-
+      A diffraction grating has 200 lines per mm. What is the slit spacing d?
+    answer: >-
+      d = 1/(200 lines/mm) = 1/(200,000 lines/m) = 5.0 x 10^-6 m.
+  - id: ex_grating_M
+    concept: diffraction_grating
+    band: M
+    question: >-
+      A red laser (lambda = 638 nm) is shone through a diffraction grating
+      with 200 lines per mm onto a semicircular screen. Calculate the total
+      number of dots seen.
+    answer: >-
+      d = 5.0 x 10^-6 m. n_max = d/lambda = 5.0e-6 / 638e-9 = 7.84, so n_max =
+      7. Total dots = 2*7 + 1 = 15 (including the central maximum).
+  - id: ex_grating_E
+    concept: diffraction_grating
+    band: E
+    question: >-
+      Explain why white light forms spectra with violet on the inside and red
+      on the outside when passed through a diffraction grating.
+    answer: >-
+      White light is composed of multiple colours, each with its own
+      wavelength. From n*lambda = d*sin(theta), each colour diffracts at a
+      different angle. Violet/blue has a shorter wavelength, so its path
+      difference (n*lambda) is smaller, producing a maxima at a smaller angle
+      — hence violet appears on the inside of each spectrum. Red has a longer
+      wavelength, so its path difference is larger, producing a maxima at a
+      larger angle — hence red appears on the outside. The statement "longer
+      wavelengths diffract more" is not accepted; the explanation must use
+      path difference or the grating equation.
+  - id: ex_interference_M
+    concept: interference_patterns
+    band: M
+    question: >-
+      Describe TWO differences between the interference pattern from two slits
+      and from a diffraction grating, and justify one of them.
+    answer: >-
+      Difference 1: The two-slit pattern is less bright because fewer slits
+      mean less light passes through. Difference 2: The maxima are closer
+      together for two slits because the slits are further apart (larger d),
+      and from n*lambda = d*sin(theta), larger d gives a smaller angle.
+      Justification of difference 2: since the slit separation d is much
+      greater for two slits than for the grating, the angle to each maximum
+      is smaller, so the pattern covers a narrower area with maxima closer
+      together.
+  - id: ex_interference_E
+    concept: interference_patterns
+    band: E
+    question: >-
+      Describe the differences between two-slit and diffraction grating
+      patterns and explain the reason for each difference.
+    answer: >-
+      (1) Brightness: the two-slit pattern is less bright because only two
+      slits allow light through, whereas the grating has many slits
+      contributing light to each maximum. (2) Fringe spacing: the two slits
+      are further apart (larger d), so from n*lambda = d*sin(theta), the
+      angle to each maximum is smaller, making the maxima closer together.
+      (3) Definition: the two-slit pattern has fuzzy-edged maxima because
+      only two sources interfere, giving a gradual transition from bright to
+      dark. The grating produces sharp, well-defined maxima because the many
+      slits produce overall destructive interference even when adjacent slits
+      are only slightly out of phase.
+  - id: ex_doppler_A
+    concept: doppler_effect
+    band: A
+    question: >-
+      Describe what Jane and her friends would hear, compared to the driver,
+      as an approaching train blows its whistle.
+    answer: >-
+      Jane and her friends hear a higher frequency (higher pitch) than the
+      driver, because the train is moving toward them.
+  - id: ex_doppler_M
+    concept: doppler_effect
+    band: M
+    question: >-
+      Explain why Jane and her friends hear a change in frequency as the train
+      approaches.
+    answer: >-
+      As the train approaches, it moves toward the previously emitted
+      wavefront, so each successive wavefront is emitted closer to the
+      previous one. This causes the wavefronts to bunch up in front of the
+      train, decreasing the apparent wavelength. The speed of sound remains
+      constant at 343 m/s. Since v = f*lambda, when wavelength decreases and
+      speed is constant, the frequency increases. So Jane and her friends
+      hear a higher pitch.
+  - id: ex_doppler_E
+    concept: doppler_effect
+    band: E
+    question: >-
+      Jane hears 1270 Hz as a train approaches and 1190 Hz as it recedes at
+      the same constant speed. Calculate the speed of the train. Speed of
+      sound = 343 m/s.
+    answer: >-
+      f'_approach = f*v/(v - v_s) and f''_recede = f*v/(v + v_s). Setting f
+      equal: f'*(v - v_s) = f''*(v + v_s). 1270*(343 - v_s) = 1190*(343 +
+      v_s). 435610 - 1270*v_s = 408170 + 1190*v_s. 27440 = 2460*v_s. v_s =
+      11.2 m/s.

@@ -1,50 +1,312 @@
 phases:
   anchor:
-    question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave speed.
+    question: >-
+      A pan flute pipe is closed at one end and open at the other. The shortest
+      pipe is 8.50 cm long. The speed of sound in air is 343 m/s. Calculate the
+      frequency of the third harmonic produced in this pipe.
     sample_answers:
-      strong: Using v = f λ, v = 4 × 2 = 8 m/s.
-      weak: Speed is 8 because 4 times 2 is 8.
+      strong: >-
+        For a closed pipe, the 3rd harmonic has 3/4 wavelength fitting in the
+        pipe length. So L = 3*lambda/4, giving lambda = 4L/3 = 4(0.0850)/3 =
+        0.1133 m. Then f = v/lambda = 343/0.1133 = 3030 Hz.
+      weak: >-
+        f = v/lambda = 343/0.085 = 4035 Hz.
   standard_practice:
-    question: A wave travels from deep to shallow water and slows down. Explain what happens to its wavelength and direction.
+    question: >-
+      (a) A diffraction grating has 200 lines per mm. A red laser with
+      wavelength 638 nm is shone through it onto a semicircular screen.
+      Calculate the total number of dots seen on the screen.
+      (b) An untuned pan flute pipe produces a beat of 9.00 Hz with a tuned
+      pipe of length 0.164 m (first harmonic frequency 523 Hz). Calculate how
+      much further the cork must be pushed into the untuned pipe to tune it.
+      Speed of sound = 343 m/s.
     sample_answers:
-      strong: Frequency is set by the source and does not change. Since v = f λ, a decrease in speed means a decrease in wavelength. The change in speed at the boundary causes the wave to bend (refract) towards the normal.
-      weak: The wavelength gets shorter and the wave bends.
+      strong: >-
+        (a) d = 1/(200 lines/mm) = 1/(200,000 lines/m) = 5.0 x 10^-6 m.
+        n*lambda = d*sin(theta). Maximum n at sin(theta) = 1: n = d/lambda =
+        5.0e-6 / 638e-9 = 7.84. So n_max = 7. Total dots = 2*7 + 1 = 15
+        (including central maximum).
+        (b) Beat frequency = 9 Hz, so f_untuned = 523 - 9 = 514 Hz (pipe is
+        too long, so lower frequency). lambda = v/f = 343/514 = 0.6673 m.
+        L_untuned = lambda/4 = 0.1668 m. delta_L = 0.1668 - 0.164 = 0.00283 m
+        = 2.83 mm.
+      weak: >-
+        (a) n = 7.84 so about 16 dots. (b) The cork needs to go in by 2.8 mm.
   transfer_challenge:
-    question: Explain why waves spread out more when passing through a narrow gap than through a wide gap.
+    question: >-
+      Jane and her friends hear a frequency of 1270 Hz as a train approaches
+      them at constant speed, and 1190 Hz as it recedes at the same speed.
+      The speed of sound is 343 m/s. Calculate the speed of the train, showing
+      full algebraic working. Then explain what a frequency-vs-position graph
+      would look like if the train were accelerating instead of moving at
+      constant speed, referencing the shape of each section and the actual
+      frequency at the point closest to Jane.
     sample_answers:
-      strong: Diffraction is greatest when the gap width is similar to the wavelength. A narrow gap is comparable to the wavelength, so significant spreading occurs. A wide gap is much larger than the wavelength, so the wave passes through with little spreading.
-      weak: Waves spread out more through a small gap.
+      strong: >-
+        For approaching: f' = f*v/(v - v_s). For receding: f'' = f*v/(v + v_s).
+        Setting the source frequency f equal: f'*(v - v_s) = f''*(v + v_s).
+        1270*(343 - v_s) = 1190*(343 + v_s).
+        435610 - 1270*v_s = 408170 + 1190*v_s.
+        27440 = 2460*v_s. v_s = 11.2 m/s.
+        If accelerating, the frequency-vs-position graph would show a
+        positive gradient (increasing pitch) as the train approaches, because
+        the train's velocity toward Jane is increasing, so the Doppler shift
+        grows. At point B (train directly in front), the graph crosses the
+        actual frequency line, since there is no component of velocity toward
+        Jane. As the train recedes, the graph would show a negative gradient
+        (decreasing pitch) that steepens, because the train is accelerating
+        away, increasing the receding Doppler shift.
+      weak: >-
+        The train is going about 11 m/s. If it accelerates the graph goes up
+        then down.
+
 concepts:
-  waves:
-    explanation: 'Advanced wave physics combines oscillations, boundary conditions, and wave equations. Standing waves arise from two identical waves travelling in opposite directions; nodes are points of zero amplitude, antinodes are maxima. Diffraction and interference patterns depend on wavelength, slit separation, and distance, and are described quantitatively by path difference and phase.
-
-
-      Visualise with a wave diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: crest, trough, wavelength λ
-
-      ```'
-    worked_example: 'Two coherent sources 0.40 m apart produce waves of wavelength 0.20 m. Find the angle of the first maximum.
-
-      Step 1: For the first maximum, path difference = λ.
-
-      Step 2: Use d sin θ = mλ with m = 1.
-
-      Step 3: sin θ = λ/d = 0.20/0.40 = 0.50.
-
-      Step 4: θ = 30°.'
-    your_turn_question: A double-slit experiment uses slits 0.30 mm apart and light of wavelength 600 nm. Find the angle of the first-order bright fringe.
-    verification_question: For a double-slit maximum, what is the path difference in wavelengths?
+  standing_waves_pipes:
+    explanation: >-
+      Standing waves form in a pipe when sound waves travel down the pipe,
+      reflect off both ends, and interfere with themselves. At a closed end,
+      the wave reflects with a 180-degree phase change, producing destructive
+      interference and a node (minimum displacement). At an open end, the wave
+      reflects with no phase change, producing constructive interference and an
+      antinode (maximum displacement). For a pipe closed at one end and open
+      at the other, only odd harmonics (1st, 3rd, 5th, ...) can form, because
+      the pipe length must equal an odd multiple of quarter wavelengths
+      (L = n*lambda/4 where n is odd). Even harmonics would require a node or
+      antinode at both ends, which violates the boundary conditions.
+    worked_example: >-
+      Explain how standing waves form in a pan flute pipe (open at one end,
+      closed at the other) and why the second harmonic cannot be produced.
+      Step 1: Sound waves travel down the pipe and reflect off both ends.
+      Step 2: At the closed end, reflection includes a 180-degree phase
+      change, so the reflected wave destructively interferes with the incident
+      wave, forming a node.
+      Step 3: At the open end, reflection has no phase change, so the
+      reflected wave constructively interferes, forming an antinode.
+      Step 4: For a standing wave, the pipe length must be an odd multiple of
+      quarter wavelengths: L = (2k+1)*lambda/4.
+      Step 5: The second harmonic would require L = 2*lambda/4 = lambda/2,
+      which gives nodes (or antinodes) at both ends — this violates the
+      boundary condition of a node at the closed end and antinode at the open
+      end. So the second harmonic cannot form.
+    your_turn_question: >-
+      A pipe is open at both ends. Describe the boundary conditions at each
+      end and explain which harmonics (odd, even, or both) can form in this
+      pipe.
+    verification_question: >-
+      Why does a wave reflect with a 180-degree phase change at a closed end
+      but with no phase change at an open end?
     hint_ladder:
-    - 'State the condition for a bright fringe: path difference = mλ.'
-    - Use d sin θ = mλ with m = 1.
-    - 'Convert units consistently: d = 0.30 mm = 3.0×10⁻⁴ m, λ = 6.0×10⁻⁷ m.'
-    - θ = sin⁻¹(λ/d) ≈ 0.20°.
-    source_ref: NZQA AS91523 — Wave Systems; iKnow generated content pending official verification
-    standard_code: '91523'
+      - Sound waves reflect off both ends of the pipe and interfere.
+      - 'At the closed end: 180-degree phase change means a node forms. At the open end: no phase change means an antinode forms.'
+      - 'The pipe length must be an odd multiple of quarter wavelengths: L = (2k+1)*lambda/4.'
+      - 'Even harmonics need nodes or antinodes at both ends, which violates the boundary conditions, so only odd harmonics form.'
+    source_ref: NZQA AS91523 2024 exam, Question One (a) and (c)
+    standard_code: AS91523-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  harmonic_frequency_calc:
+    explanation: >-
+      For a pipe closed at one end, the nth odd harmonic has a wavelength
+      given by L = n*lambda/4, where n = 1, 3, 5, ... The first harmonic
+      (fundamental) has L = lambda/4. The third harmonic has L = 3*lambda/4,
+      so lambda = 4L/3. Once the wavelength is found, the frequency is
+      calculated using f = v/lambda, where v is the speed of sound in air
+      (343 m/s at 20 degrees C).
+    worked_example: >-
+      A pan flute's shortest pipe is 8.50 cm long (closed at one end).
+      Calculate the frequency of the third harmonic. Speed of sound = 343 m/s.
+      Step 1: For the 3rd harmonic in a closed pipe: L = 3*lambda/4.
+      Step 2: lambda = 4L/3 = 4(0.0850)/3 = 0.340/3 = 0.1133 m.
+      Step 3: f = v/lambda = 343/0.1133 = 3026.5 Hz.
+      Step 4: Rounded to 3 significant figures: f = 3030 Hz.
+    your_turn_question: >-
+      The longest pipe of the pan flute is 17.5 cm long. Calculate the
+      frequency of the first harmonic (fundamental) produced in this pipe.
+      Speed of sound = 343 m/s.
+    verification_question: >-
+      For a closed pipe, what is the relationship between pipe length L and
+      wavelength lambda for the third harmonic?
+    hint_ladder:
+      - 'For a closed pipe, the 3rd harmonic fits 3/4 of a wavelength in the pipe: L = 3*lambda/4.'
+      - 'Solve for lambda: lambda = 4L/3.'
+      - 'Use f = v/lambda to find the frequency.'
+      - 'Answer: lambda = 4(0.175)/3 = 0.2333 m, f = 343/0.2333 = 1470 Hz.'
+    source_ref: NZQA AS91523 2024 exam, Question One (b)
+    standard_code: AS91523-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  beat_frequency_tuning:
+    explanation: >-
+      When two sound sources of slightly different frequencies are played
+      simultaneously, beats are heard. The beat frequency equals the
+      difference between the two frequencies: f_beat = |f1 - f2|. If an
+      untuned pipe is too long, its frequency is lower than the tuned pipe
+      (since longer pipe means longer wavelength and lower frequency for a
+      closed pipe). To tune it, the cork is pushed in to shorten the pipe,
+      raising the frequency until the beat frequency decreases to zero. When
+      no beat is heard, the frequencies match and the pipe is tuned.
+    worked_example: >-
+      An untuned pan flute pipe produces a beat of 9.00 Hz with a tuned pipe
+      of length 0.164 m (first harmonic, f = 523 Hz). The untuned pipe is too
+      long. Calculate how much further the cork must be pushed in. Speed of
+      sound = 343 m/s.
+      Step 1: f_beat = f_tuned - f_untuned (untuned is lower because pipe is
+      too long). 9 = 523 - f_untuned, so f_untuned = 514 Hz.
+      Step 2: Find wavelength of untuned pipe: lambda = v/f = 343/514 =
+      0.6673 m.
+      Step 3: Find length of untuned pipe (first harmonic, closed pipe):
+      L = lambda/4 = 0.6673/4 = 0.1668 m.
+      Step 4: Change in length: delta_L = 0.1668 - 0.164 = 0.00283 m = 2.83
+      mm. The cork must be pushed in 2.83 mm further.
+      Step 5: As the cork approaches the correct position, the beat frequency
+      decreases (longer time between loud sections). When no beat is heard,
+      the pipe is tuned.
+    your_turn_question: >-
+      A tuned pipe produces 440 Hz. An untuned pipe produces a beat frequency
+      of 5 Hz with the tuned pipe, and the untuned pipe is too short. Calculate
+      the frequency of the untuned pipe and explain which direction the cork
+      must be moved to tune it.
+    verification_question: >-
+      If an untuned pipe is too long, is its frequency higher or lower than the
+      tuned pipe, and why?
+    hint_ladder:
+      - 'Beat frequency = difference between the two frequencies: f_beat = |f1 - f2|.'
+      - 'If the untuned pipe is too long, its frequency is lower: f_untuned = f_tuned - f_beat.'
+      - 'Find the untuned pipe wavelength from lambda = v/f, then its length from L = lambda/4.'
+      - 'delta_L = L_untuned - L_tuned. As the cork moves closer, beat frequency decreases to zero when tuned.'
+    source_ref: NZQA AS91523 2024 exam, Question One (d)
+    standard_code: AS91523-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  diffraction_grating:
+    explanation: >-
+      A diffraction grating has many closely spaced slits. The grating
+      equation is n*lambda = d*sin(theta), where n is the order number, lambda
+      is the wavelength, d is the slit spacing, and theta is the diffraction
+      angle. The term n*lambda represents the path difference between light
+      from adjacent slits. The slit spacing d = 1/N where N is the number of
+      lines per unit length. The maximum order occurs when sin(theta) = 1
+      (theta = 90 degrees), giving n_max = d/lambda (rounded down to the
+      nearest integer). The total number of dots is 2*n_max + 1 (including the
+      central maximum). For white light, each colour has a different
+      wavelength, so each colour diffracts at a different angle. Violet/blue
+      has shorter wavelength (smaller path difference, smaller angle) and
+      appears on the inside of each spectrum. Red has longer wavelength
+      (larger path difference, larger angle) and appears on the outside.
+    worked_example: >-
+      A diffraction grating has 200 lines per mm. A red laser (lambda = 638
+      nm) is shone through it onto a semicircular screen. Calculate the total
+      number of dots seen.
+      Step 1: Slit spacing d = 1/(200 lines/mm) = 1/(200,000 lines/m) =
+      5.0 x 10^-6 m.
+      Step 2: Maximum order at sin(theta) = 1: n = d/lambda = 5.0e-6 /
+      638e-9 = 7.84.
+      Step 3: Round down: n_max = 7. There are 7 dots on each side.
+      Step 4: Total dots = 2*7 + 1 = 15 (including the central maximum).
+    your_turn_question: >-
+      White light is shone through a diffraction grating. Explain why the
+      first-order spectrum has violet on the inside and red on the outside,
+      with reference to path difference and the grating equation.
+    verification_question: >-
+      What does the term n*lambda represent in the diffraction grating
+      equation n*lambda = d*sin(theta)?
+    hint_ladder:
+      - 'Calculate slit spacing: d = 1/(lines per metre). 200 lines/mm = 200,000 lines/m.'
+      - 'Maximum order: n = d/lambda at sin(theta) = 1. Round down to the nearest integer.'
+      - 'Total dots = 2*n_max + 1 (include the central maximum).'
+      - 'For white light: shorter wavelength (violet) gives smaller angle (inside), longer wavelength (red) gives larger angle (outside).'
+    source_ref: NZQA AS91523 2024 exam, Question Two (a), (b), and (d)
+    standard_code: AS91523-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  interference_patterns:
+    explanation: >-
+      When light passes through two slits versus a diffraction grating, the
+      interference patterns differ in three key ways. (1) Brightness: with
+      only two slits, less light passes through, so the maxima are less bright
+      than from a grating with many slits. (2) Fringe spacing: the two slits
+      are further apart (larger d), and since n*lambda = d*sin(theta),
+      increasing d decreases the angle theta, so the maxima are closer
+      together. (3) Definition: with only two slits, there is a gradual change
+      from maxima to minima, giving fuzzy-edged fringes. With a diffraction
+      grating, the interference from many slits produces overall destructive
+      interference even when adjacent slits are only slightly out of phase,
+      resulting in sharp, well-defined bright maxima with dark regions
+      between.
+    worked_example: >-
+      Compare the interference pattern from two slits with that from a
+      diffraction grating, where the two slits have the same width as the
+      grating slits but are further apart. Explain each difference.
+      Difference 1 (Brightness): The two-slit pattern is less bright because
+      only two slits allow light through, whereas the grating has many slits,
+      so more light contributes to each maximum.
+      Difference 2 (Fringe spacing): The two slits are further apart (larger
+      d). From n*lambda = d*sin(theta), larger d means smaller theta, so the
+      maxima are closer together on the screen.
+      Difference 3 (Definition): The two-slit pattern has fuzzy-edged maxima
+      because only two sources interfere, giving a gradual transition from
+      bright to dark. The grating pattern has sharp, well-defined maxima
+      because the many slits produce complete destructive interference between
+      maxima.
+    your_turn_question: >-
+      If the two slits were moved closer together (smaller d), how would the
+      interference pattern change compared to the original two-slit setup?
+      Explain with reference to the grating equation.
+    verification_question: >-
+      Why does a diffraction grating produce sharper, more well-defined
+      maxima than two slits?
+    hint_ladder:
+      - 'Identify the three differences: brightness, fringe spacing, and definition.'
+      - 'Brightness: fewer slits means less light, so dimmer maxima.'
+      - 'Fringe spacing: larger d means smaller angle (from n*lambda = d*sin(theta)), so maxima closer together.'
+      - 'Definition: many slits produce complete destructive interference between maxima, giving sharp bright lines. Two slits give gradual transitions.'
+    source_ref: NZQA AS91523 2024 exam, Question Two (c)
+    standard_code: AS91523-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  doppler_effect:
+    explanation: >-
+      The Doppler effect is the apparent change in frequency of a wave when
+      the source is moving relative to the observer. As a source approaches,
+      each successive wavefront is emitted closer to the previous one because
+      the source moves toward the previously emitted wavefront. This causes
+      wavefronts to bunch up in front of the source, decreasing the apparent
+      wavelength. Since the speed of sound remains constant (343 m/s), and
+      v = f*lambda, a decrease in wavelength means an increase in frequency
+      (higher pitch). As the source recedes, wavefronts spread out, wavelength
+      increases, and frequency decreases (lower pitch). The Doppler equations
+      are: f'_approach = f*v/(v - v_s) and f'_recede = f*v/(v + v_s), where f
+      is the actual frequency, v is the speed of sound, and v_s is the source
+      speed. By setting the source frequency equal from both equations, v_s
+      can be calculated. On a frequency-vs-position graph, a positive gradient
+      during approach indicates acceleration (increasing Doppler shift), the
+      graph crosses the actual frequency at the closest point (no velocity
+      component toward observer), and a negative gradient during recession
+      indicates acceleration away.
+    worked_example: >-
+      Jane hears 1270 Hz as a train approaches and 1190 Hz as it recedes at
+      the same constant speed. Speed of sound = 343 m/s. Calculate the train's
+      speed.
+      Step 1: Approaching: f' = f*v/(v - v_s), so f = f'*(v - v_s)/v.
+      Step 2: Receding: f'' = f*v/(v + v_s), so f = f''*(v + v_s)/v.
+      Step 3: Set equal: f'*(v - v_s) = f''*(v + v_s).
+      Step 4: 1270*(343 - v_s) = 1190*(343 + v_s).
+      Step 5: 435610 - 1270*v_s = 408170 + 1190*v_s.
+      Step 6: 27440 = 2460*v_s.
+      Step 7: v_s = 11.2 m/s.
+    your_turn_question: >-
+      A car approaches a stationary observer at 20 m/s while sounding its horn
+      at 400 Hz. The speed of sound is 343 m/s. Calculate the frequency the
+      observer hears as the car approaches and as it recedes.
+    verification_question: >-
+      Why does the apparent wavelength decrease as a sound source approaches
+      an observer?
+    hint_ladder:
+      - 'Write both Doppler equations: f_approach = f*v/(v - v_s) and f_recede = f*v/(v + v_s).'
+      - 'The actual frequency f is the same in both cases, so set the expressions for f equal.'
+      - 'Solve the resulting equation for v_s algebraically.'
+      - 'Answer: 1270*(343 - v_s) = 1190*(343 + v_s), giving v_s = 11.2 m/s. For graph interpretation: positive gradient = accelerating toward observer, crossing actual frequency at closest point, negative gradient = accelerating away.'
+    source_ref: NZQA AS91523 2024 exam, Question Three (a), (b), (c), and (d)
+    standard_code: AS91523-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

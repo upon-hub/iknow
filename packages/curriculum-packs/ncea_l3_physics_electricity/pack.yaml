@@ -4,18 +4,30 @@ credential_schema: ncea_v2024
 subject: physics
 level: l3
 cluster: electricity
-title: NCEA Level 3 Physics — Electricity and Magnetism
-description: NCEA Level 3 Physics Electricity and Magnetism topic covering electric
-  current, voltage, resistance, Ohm's law, series and parallel circuits, and simple
-  circuit analysis.
-source: NZQA AS91526 — Electricity and Magnetism; iKnow generated content pending
-  official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 3 Physics — Demonstrate Understanding of Electrical Systems
+description: >-
+  NCEA Level 3 Physics achievement standard 91526 "Demonstrate understanding of
+  electrical systems". Covers EMF and internal resistance, DC capacitor circuits,
+  electromagnetic induction (Faraday's and Lenz's laws), RL circuit time constants,
+  AC impedance and phase, and RLC resonance. Calibrated to the 2024 external exam,
+  which demands multi-step calculation, relational reasoning linking multiple
+  electrical concepts, and extended-abstract explanations of capacitor charging,
+  eddy current braking, inductor core effects, and resonance conditions.
+source: "NZQA AS91526 — Demonstrate understanding of electrical systems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    electrical reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: applies electrical concepts — defines EMF, calculates peak
+    voltage from RMS, finds self-inductance, or states basic capacitor or
+    induction behaviour with correct working. Score 7-13.'
+  M: 'Merit: applies electrical concepts using relational thinking — links two
+    or more ideas (e.g. computes effective EMF AND terminal voltage, or
+    calculates reactance AND impedance AND phase angle). Score 14-18.'
+  E: 'Excellence: applies electrical concepts using extended abstract thinking —
+    gives a multi-step explanation linking cause and effect (e.g. capacitor
+    brightness comparison over time, eddy current braking on entering and
+    leaving a ring, iron core removal effect on brightness via power, or
+    resonance conditions with phase cancellation). Score 19-24.'
 status: ready

@@ -1,15 +1,127 @@
 gold_set:
-- id: g01
-  concept: mechanics
-  question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-    the acceleration.
-  student_answer: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: mechanics
-  question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
-  student_answer: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction
-    of the force.
-  expected_band: M
-  source: iKnow-generated
+  - id: p01
+    concept: rotational_kinematics
+    question: >-
+      A solid steel ball bearing with radius 7.00 mm reaches the bottom of a
+      dip with velocity 0.850 m/s. Calculate the angular velocity.
+    student_answer: >-
+      v = rω, so 0.850 = 0.00700 × ω, ω = 121 rad/s.
+    expected_band: A
+    source: NZQA AS91524 2024 exam Q1(a)
+  - id: p02
+    concept: rotational_kinematics
+    question: >-
+      A ball and cup on a flywheel (diameter 0.220 m) start from rest and fall
+      0.750 m with angular acceleration 16.6 rad/s². Calculate the final
+      angular velocity.
+    student_answer: >-
+      d = rθ, so θ = 0.750/0.110 = 6.818 rad. ωf² = 0 + 2(16.6)(6.818) = 226.4,
+      ωf = 15.0 rad/s.
+    expected_band: M
+    source: NZQA AS91524 2024 exam Q2(b)
+  - id: p03
+    concept: centripetal_force_circular_motion
+    question: >-
+      Show that the maximum speed for a ball bearing to remain in contact with
+      a bump of radius 35.0 mm is 0.586 m/s.
+    student_answer: >-
+      At max speed FR = 0, so mg = mv²/r. v = √(gr) = √(9.81 × 0.0350) =
+      0.586 m/s.
+    expected_band: A
+    source: NZQA AS91524 2024 exam Q1(b)
+  - id: p04
+    concept: centripetal_force_circular_motion
+    question: >-
+      Compare the forces acting at the top (Point Y) and bottom (Point X) of a
+      bump, and explain how the net force varies.
+    student_answer: >-
+      At X (bottom), Fc = FR - Fw, with FR upward and larger than Fw. At Y
+      (top), Fc = Fw - FR, with FR upward and smaller than Fw. Fw is constant
+      and downward at both. The net force (centripetal) is larger at X because
+      FR(X) is large, while at Y the net force is smaller because FR(Y) is small.
+      Free-body diagrams show FR(X) > Fw > FR(Y).
+    expected_band: E
+    source: NZQA AS91524 2024 exam Q1(c)
+  - id: p05
+    concept: torque_rotational_inertia
+    question: >-
+      A golf ball of mass 0.0460 kg in a cup on a flywheel (diameter 0.220 m)
+      accelerates downward at 1.83 m/s². Angular acceleration is 16.6 rad/s².
+      Calculate the rotational inertia of the flywheel.
+    student_answer: >-
+      T = mg - ma = 0.0460(9.81 - 1.83) = 0.367 N. τ = Tr = 0.367 × 0.110 =
+      0.0404 N·m. I = τ/α = 0.0404/16.6 = 0.00243 kg·m².
+    expected_band: M
+    source: NZQA AS91524 2024 exam Q2(c)
+  - id: p06
+    concept: torque_rotational_inertia
+    question: >-
+      Explain what happens to the final velocity if the flywheel is replaced
+      with a solid disc of the same radius and mass.
+    student_answer: >-
+      I decreases because mass is closer to the axis (I ∝ mr²). With smaller I,
+      α increases (τ = Iα), so a increases (a = rα), and final velocity
+      increases. Tension decreases as a increases but the net effect is higher
+      final velocity.
+    expected_band: E
+    source: NZQA AS91524 2024 exam Q2(d)
+  - id: p07
+    concept: energy_rotational
+    question: >-
+      Using conservation of energy, find the maximum height h above the top of
+      a bump from which a solid sphere (I = 2/5 mr²) can be released, given
+      v_max = 0.586 m/s.
+    student_answer: >-
+      mgh = ½mv² + ½Iω² = ½mv² + (1/5)mv² = (7/10)mv².
+      h = 7v²/(10g) = 7(0.586)²/(98.1) = 0.0245 m.
+    expected_band: E
+    source: NZQA AS91524 2024 exam Q1(d)
+  - id: p08
+    concept: simple_harmonic_motion
+    question: >-
+      State the two conditions necessary for motion to be simple harmonic.
+    student_answer: >-
+      The restoring force is proportional to displacement and directed toward
+      equilibrium.
+    expected_band: A
+    source: NZQA AS91524 2024 exam Q3(a)
+  - id: p09
+    concept: simple_harmonic_motion
+    question: >-
+      A ball bearing is released 0.0400 m from equilibrium with period 0.882 s.
+      Calculate the displacement after 1.20 s.
+    student_answer: >-
+      ω = 2π/0.882 = 7.124 rad/s. y = 0.0400cos(7.124 × 1.20) = 0.0400cos(8.549)
+      = -0.0256 m.
+    expected_band: M
+    source: NZQA AS91524 2024 exam Q3(b)
+  - id: p10
+    concept: damping_shm
+    question: >-
+      A ball bearing oscillates on a watch glass and eventually comes to rest.
+      Name the phenomenon and explain why.
+    student_answer: >-
+      Damping. Energy is lost as heat due to friction, so total energy
+      decreases, maximum height decreases, and amplitude decreases until the
+      ball stops. Etotal = Egp + Ek, and Ek is gradually lost.
+    expected_band: M
+    source: NZQA AS91524 2024 exam Q3(d)
+  - id: p11
+    concept: rotational_kinematics
+    question: >-
+      A solid steel ball bearing with radius 7.00 mm reaches the bottom of a
+      dip with velocity 0.850 m/s. Calculate the angular velocity.
+    student_answer: >-
+      ω = 121 rad/s.
+    expected_band: N
+    source: iKnow-generated (answer only, no working shown)
+  - id: p12
+    concept: energy_rotational
+    question: >-
+      Using conservation of energy, find the maximum height h above the top of
+      a bump from which a solid sphere (I = 2/5 mr²) can be released, given
+      v_max = 0.586 m/s.
+    student_answer: >-
+      mgh = ½mv², so h = v²/(2g) = (0.586)²/(2 × 9.81) = 0.0175 m.
+    expected_band: A
+    source: iKnow-generated (correct energy approach but omits rotational Ek)

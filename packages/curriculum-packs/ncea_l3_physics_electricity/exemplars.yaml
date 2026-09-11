@@ -1,13 +1,154 @@
 exemplars:
-- id: ex_electricity_high
-  concept: electricity
-  band: E
-  question: Calculate the effective resistance of two 6 Ω resistors in parallel and
-    the current drawn from a 12 V battery.
-  answer: 1/R_total = 1/6 + 1/6 = 2/6 = 1/3, so R_total = 3 Ω. Current I = V / R =
-    12 / 3 = 4 A.
-- id: ex_electricity_mid
-  concept: electricity
-  band: M
-  question: State the rule for the current in a series circuit.
-  answer: The current is the same at all points in a series circuit.
+  - id: ex_emf_A
+    concept: emf_internal_resistance
+    band: A
+    question: >-
+      A car battery has an EMF of 12.0 V and internal resistance of 0.0500 ohm.
+      Explain the meaning of the term EMF.
+    answer: >-
+      EMF is the voltage across the terminals of the battery when no current
+      flows. It is the energy gained by each coulomb of charge as it enters
+      the cell.
+  - id: ex_emf_M
+    concept: emf_internal_resistance
+    band: M
+    question: >-
+      A 12.0 V battery with internal resistance 0.500 ohm is charged by a
+      24.0 V supply with a 15.5 ohm series resistor. Calculate the terminal
+      voltage across the battery. Begin by calculating the circuit current.
+    answer: >-
+      Effective EMF = 24.0 - 12.0 = 12.0 V. Total resistance = 15.5 + 0.500 =
+      16.0 ohm. Circuit current I = 12.0 / 16.0 = 0.750 A. Voltage drop across
+      15.5 ohm resistor = 0.750 * 15.5 = 11.625 V. Terminal voltage =
+      24.0 - 11.625 = 12.4 V. (Alternatively: 12.0 + 0.750 * 0.500 = 12.4 V.)
+  - id: ex_cap_A
+    concept: capacitor_dc_circuits
+    band: A
+    question: >-
+      A 12.0 V supply is connected to a capacitor in series with lamp A, and
+      lamp B in series with a resistor. What does Stefan observe when the
+      switch is closed?
+    answer: >-
+      Lamp A glows brightly at the start as the capacitor charges. Once the
+      capacitor is fully charged, current through lamp A stops and it stops
+      glowing. Lamp B continues to glow.
+  - id: ex_cap_E
+    concept: capacitor_dc_circuits
+    band: E
+    question: >-
+      Compare the brightness of lamps A and B (A in series with a capacitor,
+      B in series with a 10.0 ohm resistor, both 10.0 ohm) as soon as the
+      switch is closed and ten seconds after.
+    answer: >-
+      At switch closure: Lamp A glows brightly because the capacitor is
+      uncharged and offers little opposition to current, so a large initial
+      current flows. Lamp B glows less brightly because its branch has 20.0
+      ohm total resistance, so less current flows (I = 12/20 = 0.6 A) and
+      voltage is shared with the resistor (V_B = 6.0 V, P = 3.6 W).
+      After 10 seconds: Lamp A has stopped glowing because the capacitor is
+      fully charged and no current flows in that branch. Lamp B continues to
+      glow at the same reduced brightness.
+  - id: ex_ind_A
+    concept: electromagnetic_induction
+    band: A
+    question: >-
+      An average EMF of 250 microV is induced in a coil when the current
+      changes from 10.0 A to 6.00 A in 0.400 s. Calculate the self-inductance.
+    answer: >-
+      L = EMF * dt / dI = 250 x 10^-6 * 0.400 / (10.0 - 6.00) =
+      250 x 10^-6 * 0.400 / 4.00 = 2.5 x 10^-5 H.
+  - id: ex_ind_M
+    concept: electromagnetic_induction
+    band: M
+    question: >-
+      A 25-turn coil of area 1.60 x 10^-4 m^2 is placed perpendicular to a
+      1.80 T magnetic field in 0.300 s. Calculate the induced EMF.
+    answer: >-
+      Flux change per turn: d(phi) = B*A = 1.80 * 1.60 x 10^-4 =
+      2.88 x 10^-4 Wb. Total flux linkage change = N * d(phi) =
+      25 * 2.88 x 10^-4 = 7.20 x 10^-3 Wb. EMF = 7.20 x 10^-3 / 0.300 =
+      2.40 x 10^-2 V = 0.0240 V.
+  - id: ex_ind_E
+    concept: electromagnetic_induction
+    band: E
+    question: >-
+      A bar magnet is dropped through a metal ring. Explain why its
+      acceleration is not equal to g = 9.81 m/s^2. Include what happens when
+      the magnet enters and leaves the ring.
+    answer: >-
+      As the magnet enters the ring, the magnetic flux linking the ring
+      increases. By Faraday's law, this induces a voltage and eddy currents in
+      the ring. By Lenz's law, these eddy currents create a magnetic field that
+      opposes the increase in flux, i.e. it repels the magnet, reducing its
+      acceleration below g. As the magnet leaves the ring, the flux through the
+      ring decreases. This again induces eddy currents, which now create a
+      magnetic field that opposes the decrease, i.e. it attracts the magnet,
+      further slowing it. Hence the acceleration is always less than 9.81 m/s^2.
+  - id: ex_rl_M
+    concept: rl_circuit_time_constant
+    band: M
+    question: >-
+      A 0.600 H inductor and a 2.00 ohm lamp are connected in series to a
+      12.0 V battery. Calculate the time constant and Imax.
+    answer: >-
+      Imax = V/R = 12.0 / 2.00 = 6.00 A. Time constant tau = L/R = 0.600 / 2.00
+      = 0.300 s. The time 0.600 s is 2 * tau (two time constants).
+  - id: ex_rl_E
+    concept: rl_circuit_time_constant
+    band: E
+    question: >-
+      A 0.600 H inductor and a 2.00 ohm lamp are connected in series to a
+      12.0 V battery. Calculate the current through the lamp after 0.600 s.
+      Begin by calculating the time constant.
+    answer: >-
+      tau = L/R = 0.600 / 2.00 = 0.300 s. Imax = 12.0 / 2.00 = 6.00 A.
+      t = 0.600 s = 2 * tau. I = Imax * (1 - e^(-t/tau)) = 6.00 * (1 - e^(-2))
+      = 6.00 * (1 - 0.1353) = 6.00 * 0.8647 = 5.19 A.
+  - id: ex_ac_A
+    concept: ac_impedance_phase
+    band: A
+    question: >-
+      A 110 Vrms, 60.0 Hz supply is connected to a series circuit. Calculate
+      the peak voltage.
+    answer: >-
+      Vpeak = sqrt(2) * Vrms = sqrt(2) * 110 = 155.6 V ≈ 156 V.
+  - id: ex_ac_M
+    concept: ac_impedance_phase
+    band: M
+    question: >-
+      A 70.0 mH inductor and 40.0 ohm bulb are in series with a 110 Vrms,
+      60.0 Hz supply. Show that XL = 26.4 ohm and calculate the phase angle.
+      State which leads.
+    answer: >-
+      XL = 2*pi*f*L = 2*pi*60*0.070 = 26.4 ohm. Z = sqrt(40^2 + 26.4^2) =
+      47.9 ohm. theta = arctan(26.4/40) = 33 degrees (0.583 rad). The source
+      voltage leads the circuit current (inductive circuit).
+  - id: ex_ac_E
+    concept: ac_impedance_phase
+    band: E
+    question: >-
+      The 70.0 mH inductor has a soft iron core. Explain what happens to the
+      brightness of the 40.0 ohm lamp when the iron core is slowly removed.
+    answer: >-
+      Removing the iron core decreases the inductance L. Since XL = 2*pi*f*L
+      and XL is proportional to L, the reactance XL decreases. Since
+      Z = sqrt(R^2 + XL^2), the impedance Z also decreases. With lower Z, the
+      circuit current I = V/Z increases. Brightness depends on power
+      (P = I^2*R or P = IV). Both the current through the lamp and the voltage
+      across the lamp increase, so the power and brightness increase. The lamp
+      gets brighter.
+  - id: ex_res_E
+    concept: rlc_resonance
+    band: E
+    question: >-
+      A capacitor is added to the 70.0 mH, 40.0 ohm, 110 Vrms, 60.0 Hz circuit
+      to achieve resonance. Explain why the reactance of the capacitor needs
+      to be 26.4 ohm. Begin by describing what happens at resonance.
+    answer: >-
+      At resonance, the circuit current is a maximum. This occurs when the
+      impedance is a minimum, which happens when Z = R. In a series RLC
+      circuit, the inductive and capacitive reactances are 180 degrees out of
+      phase. At resonance they cancel: XL = XC. Since XL = 26.4 ohm
+      (from 2*pi*60*0.070), XC must also be 26.4 ohm. When XC = XL, the net
+      reactance is zero, Z = R = 40 ohm (minimum), and the current is maximum
+      (I = 110/40 = 2.75 A).

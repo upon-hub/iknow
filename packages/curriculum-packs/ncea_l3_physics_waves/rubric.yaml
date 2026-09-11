@@ -1,19 +1,122 @@
 criteria:
-- id: waves_conceptual_understanding
-  concept: waves
-  description: Demonstrate understanding of waves ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple waves ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91523'
-  source_ref: NZQA AS91523 — Waves; iKnow generated content pending official verification
-- id: waves_problem_solving
-  concept: waves
-  description: Apply waves knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91523'
-  source_ref: NZQA AS91523 — Waves; iKnow generated content pending official verification
+  - id: standing_waves_pipes
+    concept: standing_waves_pipes
+    description: >-
+      Explain the formation of standing waves in pipes open at one end and
+      closed at the other, including end conditions and why only odd harmonics
+      form.
+    achieved: >-
+      Identifies ONE of: waves reflect and interfere; waves in phase produce
+      antinodes; waves 180 degrees out of phase produce nodes; a closed pipe
+      must have a node at the closed end and an antinode at the open end.
+    merit: >-
+      Justifies end condition(s) OR explains that odd multiples of quarter
+      wavelengths are required to have a node at the closed end and an
+      antinode at the open end.
+    excellence: >-
+      Justifies end condition(s) AND explains why only odd multiples of
+      quarter wavelengths resonate, producing a node at the closed end and an
+      antinode at the open end, with full reasoning about why even harmonics
+      cannot form.
+    standard_code: AS91523-1
+    source_ref: NZQA AS91523 2024 exam, Question One (a) and (c)
+  - id: harmonic_frequency_calc
+    concept: harmonic_frequency_calc
+    description: >-
+      Calculate the frequency of a given harmonic in a closed pipe using the
+      relationship between pipe length, wavelength, and wave speed.
+    achieved: >-
+      Correctly calculates the wavelength for the harmonic OR makes one error
+      in the calculation chain.
+    merit: >-
+      Correctly calculates the wavelength AND the frequency with appropriate
+      working, reaching the correct numerical answer with SI units.
+    excellence: >-
+      Correctly calculates the frequency AND uses the result in a further
+      context (e.g. comparing harmonics across different pipe lengths, or
+      linking to beat frequency calculations) with full justification.
+    standard_code: AS91523-2
+    source_ref: NZQA AS91523 2024 exam, Question One (b)
+  - id: beat_frequency_tuning
+    concept: beat_frequency_tuning
+    description: >-
+      Use beat frequency to determine the frequency of an untuned pipe,
+      calculate the required length adjustment, and explain how beats are used
+      for tuning.
+    achieved: >-
+      Correctly calculates the untuned pipe frequency (f2 = 514 Hz) OR states
+      that no beat is heard when tuned.
+    merit: >-
+      Correctly calculates the untuned pipe frequency AND the length of the
+      untuned pipe, OR explains that beat frequency decreases as frequencies
+      get closer.
+    excellence: >-
+      Correctly calculates the change in length (delta L) AND explains that
+      beat frequency decreases as the cork approaches the correct position,
+      so no beat is heard when tuned, with full working.
+    standard_code: AS91523-3
+    source_ref: NZQA AS91523 2024 exam, Question One (d)
+  - id: diffraction_grating
+    concept: diffraction_grating
+    description: >-
+      Use the diffraction grating equation n*lambda = d*sin(theta) to find
+      slit spacing, maximum order, and total number of visible dots, and
+      explain white light spectra formation.
+    achieved: >-
+      Correctly calculates the slit spacing d = 5 x 10^-6 m OR identifies that
+      n*lambda represents path difference.
+    merit: >-
+      Correctly calculates the maximum order n = 7.83 AND determines the total
+      number of dots (15) including the central maximum, OR justifies that red
+      is further from the central maximum using path difference or the formula.
+    excellence: >-
+      Explains white light spectra formation with reference to each colour
+      having its own wavelength, path difference differences between blue and
+      red, and the resulting angular separation (violet inside, red outside),
+      with full justification using the grating equation.
+    standard_code: AS91523-4
+    source_ref: NZQA AS91523 2024 exam, Question Two (a), (b), and (d)
+  - id: interference_patterns
+    concept: interference_patterns
+    description: >-
+      Compare and explain the differences between two-slit and diffraction
+      grating interference patterns, including brightness, fringe spacing, and
+      definition.
+    achieved: >-
+      Identifies ONE of: maxima closer together, less bright, or less
+      well-defined fringes for two slits compared to a diffraction grating.
+    merit: >-
+      Justifies ONE of the three differences (maxima closer together, less
+      bright, or less well-defined) with reference to slit separation or
+      number of slits.
+    excellence: >-
+      Justifies ALL THREE differences: maxima closer together (larger d
+      decreases angle), less bright (fewer slits, less light passes through),
+      and less well-defined (only two slits means gradual change from maxima
+      to minima, unlike a grating where many slits produce sharp maxima).
+    standard_code: AS91523-5
+    source_ref: NZQA AS91523 2024 exam, Question Two (c)
+  - id: doppler_effect
+    concept: doppler_effect
+    description: >-
+      Describe, explain, and calculate the Doppler effect for a moving sound
+      source, including using approaching and receding frequencies to find
+      source speed, and interpreting frequency-vs-position graphs.
+    achieved: >-
+      States that Jane hears a higher frequency/pitch than the driver, OR
+      identifies TWO features of the frequency-vs-position graph (increasing
+      pitch approaching, actual frequency at point B, decreasing pitch
+      receding).
+    merit: >-
+      Explains that wavefronts bunch up causing apparent wavelength to
+      decrease while sound speed remains constant, so frequency increases,
+      AND/OR justifies ONE section of the frequency-vs-position graph, OR
+      calculates the train speed with one error.
+    excellence: >-
+      Correctly calculates the train speed (11.2 m/s) using both approaching
+      and receding Doppler equations with full algebraic working, OR provides
+      a complete interpretation of the frequency-vs-position graph inferring
+      acceleration on approach and recession with justification of actual
+      frequency at point B.
+    standard_code: AS91523-6
+    source_ref: NZQA AS91523 2024 exam, Question Three (a), (b), (c), and (d)

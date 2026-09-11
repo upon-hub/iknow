@@ -1,17 +1,173 @@
 gold_set:
-- id: g01
-  concept: waves
-  question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave
-    speed.
-  student_answer: Using v = f λ, v = 4 × 2 = 8 m/s.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: waves
-  question: A wave travels from deep to shallow water and slows down. Explain what
-    happens to its wavelength and direction.
-  student_answer: Frequency is set by the source and does not change. Since v = f
-    λ, a decrease in speed means a decrease in wavelength. The change in speed at
-    the boundary causes the wave to bend (refract) towards the normal.
-  expected_band: M
-  source: iKnow-generated
+  - id: g01
+    concept: standing_waves_pipes
+    question: >-
+      Explain how standing waves are formed in a pan flute pipe (open at one
+      end, closed at the other) and explain why not all harmonics can be
+      formed.
+    student_answer: >-
+      Waves reflect off both ends and interfere. A node forms at the closed
+      end and an antinode at the open end. Only odd harmonics form because the
+      pipe length must be an odd multiple of quarter wavelengths.
+    expected_band: M
+    source: NZQA AS91523 2024 exam Q1(c)
+  - id: g02
+    concept: standing_waves_pipes
+    question: >-
+      Explain how standing waves are formed in a pan flute pipe (open at one
+      end, closed at the other) and explain why not all harmonics can be
+      formed.
+    student_answer: >-
+      Waves reflect and interfere. The closed end has a node and the open end
+      has an antinode.
+    expected_band: A
+    source: NZQA AS91523 2024 exam Q1(c)
+  - id: g03
+    concept: harmonic_frequency_calc
+    question: >-
+      The shortest pipe of a pan flute is 8.50 cm long. Calculate the
+      frequency of the third harmonic. Speed of sound = 343 m/s.
+    student_answer: >-
+      L = 3*lambda/4, so lambda = 4L/3 = 4(0.0850)/3 = 0.1133 m.
+      f = v/lambda = 343/0.1133 = 3030 Hz.
+    expected_band: A
+    source: NZQA AS91523 2024 exam Q1(b)
+  - id: g04
+    concept: harmonic_frequency_calc
+    question: >-
+      The shortest pipe is 8.50 cm and the longest pipe is 17.5 cm. Calculate
+      the ratio of the third harmonic frequency of the shortest pipe to the
+      first harmonic frequency of the longest pipe. Speed of sound = 343 m/s.
+    student_answer: >-
+      Shortest pipe 3rd harmonic: lambda = 4(0.0850)/3 = 0.1133 m, f = 343/0.1133
+      = 3030 Hz. Longest pipe 1st harmonic: lambda = 4(0.175) = 0.700 m, f =
+      343/0.700 = 490 Hz. Ratio = 3030/490 = 6.18. The third harmonic of the
+      shortest pipe is about 6.2 times the fundamental of the longest pipe.
+    expected_band: E
+    source: iKnow-generated (extended from NZQA AS91523 2024 exam Q1(b))
+  - id: g05
+    concept: beat_frequency_tuning
+    question: >-
+      An untuned pipe produces a 9.00 Hz beat with a tuned pipe (f = 523 Hz,
+      L = 0.164 m). The untuned pipe is too long. Calculate how much further
+      the cork must be pushed in and explain how you know when it is tuned.
+    student_answer: >-
+      f_untuned = 523 - 9 = 514 Hz. lambda = 343/514 = 0.6673 m. L = 0.6673/4
+      = 0.1668 m. delta_L = 0.1668 - 0.164 = 0.00283 m = 2.83 mm. As the cork
+      gets closer to the correct position, the beat frequency decreases, so
+      no beat is heard when tuned.
+    expected_band: E
+    source: NZQA AS91523 2024 exam Q1(d)
+  - id: g06
+    concept: beat_frequency_tuning
+    question: >-
+      An untuned pipe produces a 9.00 Hz beat with a tuned pipe (f = 523 Hz).
+      The untuned pipe is too long. Find the frequency of the untuned pipe.
+    student_answer: >-
+      f_untuned = 523 - 9 = 514 Hz.
+    expected_band: A
+    source: NZQA AS91523 2024 exam Q1(d)
+  - id: g07
+    concept: diffraction_grating
+    question: >-
+      A diffraction grating has 200 lines per mm. A red laser (lambda = 638
+      nm) is shone through it onto a semicircular screen. Calculate the total
+      number of dots seen.
+    student_answer: >-
+      d = 5.0 x 10^-6 m. n = d/lambda = 5.0e-6/638e-9 = 7.84, so n_max = 7.
+      Total dots = 2*7 + 1 = 15.
+    expected_band: M
+    source: NZQA AS91523 2024 exam Q2(b)
+  - id: g08
+    concept: diffraction_grating
+    question: >-
+      Explain why white light forms spectra with violet on the inside and red
+      on the outside when passed through a diffraction grating.
+    student_answer: >-
+      White light has many colours with different wavelengths. Red has a
+      longer wavelength so it diffracts more and appears on the outside. Blue
+      has a shorter wavelength so it appears on the inside.
+    expected_band: M
+    source: NZQA AS91523 2024 exam Q2(d)
+  - id: g09
+    concept: diffraction_grating
+    question: >-
+      Explain why white light forms spectra with violet on the inside and red
+      on the outside when passed through a diffraction grating.
+    student_answer: >-
+      White light is composed of several colours, each with its own
+      wavelength. From n*lambda = d*sin(theta), each colour produces a maxima
+      at a different angle. Blue has a shorter wavelength, so its path
+      difference n*lambda is smaller, giving a smaller angle — blue forms on
+      the inside. Red has a longer wavelength, so its path difference is
+      larger, giving a larger angle — red forms on the outside.
+    expected_band: E
+    source: NZQA AS91523 2024 exam Q2(d)
+  - id: g10
+    concept: interference_patterns
+    question: >-
+      Describe the differences between two-slit and diffraction grating
+      interference patterns and explain the reason for each difference.
+    student_answer: >-
+      The two-slit pattern is less bright because less light passes through
+      only two slits. The maxima are closer together because the slits are
+      further apart (larger d), and from n*lambda = d*sin(theta), larger d
+      gives smaller angles. The fringes are less well-defined because with
+      only two slits there is a gradual change from maxima to minima, whereas
+      the grating's many slits produce sharp maxima through overall
+      destructive interference.
+    expected_band: E
+    source: NZQA AS91523 2024 exam Q2(c)
+  - id: g11
+    concept: interference_patterns
+    question: >-
+      Describe ONE difference between the two-slit and diffraction grating
+      interference patterns.
+    student_answer: >-
+      The two-slit pattern is less bright than the grating pattern.
+    expected_band: A
+    source: NZQA AS91523 2024 exam Q2(c)
+  - id: g12
+    concept: doppler_effect
+    question: >-
+      Jane hears 1270 Hz as a train approaches and 1190 Hz as it recedes at
+      the same constant speed. Calculate the speed of the train. Speed of
+      sound = 343 m/s.
+    student_answer: >-
+      f'*(v - v_s) = f''*(v + v_s). 1270*(343 - v_s) = 1190*(343 + v_s).
+      435610 - 1270*v_s = 408170 + 1190*v_s. 27440 = 2460*v_s. v_s = 11.2 m/s.
+    expected_band: E
+    source: NZQA AS91523 2024 exam Q3(c)
+  - id: g13
+    concept: doppler_effect
+    question: >-
+      Describe what Jane would hear compared to the driver as the train
+      approaches blowing its whistle.
+    student_answer: >-
+      Jane hears a higher pitch than the driver.
+    expected_band: A
+    source: NZQA AS91523 2024 exam Q3(a)
+  - id: g14
+    concept: doppler_effect
+    question: >-
+      Explain why Jane hears a change in frequency as the train approaches.
+    student_answer: >-
+      The wave fronts bunch up in front of the train so the apparent
+      wavelength decreases. The speed of sound stays the same, so the
+      frequency increases and Jane hears a higher pitch.
+    expected_band: M
+    source: NZQA AS91523 2024 exam Q3(b)
+  - id: g15
+    concept: doppler_effect
+    question: >-
+      A frequency-vs-position graph shows a positive gradient as the train
+      approaches and a negative gradient as it recedes. Explain what is
+      happening.
+    student_answer: >-
+      The positive gradient means pitch is increasing as the train
+      approaches, so the train is accelerating toward Jane. At point B the
+      graph crosses the actual frequency because there is no component of
+      velocity toward Jane. The negative gradient means pitch is decreasing
+      as the train recedes, so it is accelerating away from Jane.
+    expected_band: E
+    source: NZQA AS91523 2024 exam Q3(d)

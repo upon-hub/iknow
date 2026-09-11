@@ -1,19 +1,105 @@
 criteria:
-- id: mechanics_conceptual_understanding
-  concept: mechanics
-  description: Demonstrate understanding of mechanics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple mechanics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91524'
-  source_ref: NZQA AS91524 — Mechanics; iKnow generated content pending official verification
-- id: mechanics_problem_solving
-  concept: mechanics
-  description: Apply mechanics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91524'
-  source_ref: NZQA AS91524 — Mechanics; iKnow generated content pending official verification
+  - id: rotational_kinematics
+    concept: rotational_kinematics
+    description: >-
+      Relate linear and angular quantities using v = rω and a = rα, and use
+      rotational kinematic equations.
+    achieved: >-
+      Correctly converts between linear and angular velocity or acceleration
+      using v = rω or a = rα with correct substitution.
+    merit: >-
+      Uses rotational kinematic equations (e.g. ωf² = ωi² + 2αθ) to find an
+      unknown angular quantity over multiple steps.
+    excellence: >-
+      Combines rotational kinematics with other principles (e.g. linear
+      kinematics, energy) in a multi-step solution with justification.
+    standard_code: AS91524-1
+    source_ref: NZQA AS91524 2024 exam, Question One (a) and Question Two (a), (b)
+  - id: centripetal_force_circular_motion
+    concept: centripetal_force_circular_motion
+    description: >-
+      Analyse forces providing centripetal acceleration at different positions
+      on a circular path, including the contact-loss condition.
+    achieved: >-
+      Identifies that centripetal force is provided by the net force toward the
+      centre, and writes Fc = mv²/r for a single position.
+    merit: >-
+      Compares forces at two positions (e.g. top and bottom of a bump),
+      correctly writing Fc = FR - Fw at the bottom and Fc = Fw - FR at the top,
+      with correct free-body diagrams.
+    excellence: >-
+      Explains how the net force varies between positions, links to the
+      contact-loss condition (FR = 0), and derives the maximum speed for
+      maintaining contact with full justification.
+    standard_code: AS91524-2
+    source_ref: NZQA AS91524 2024 exam, Question One (b), (c)
+  - id: torque_rotational_inertia
+    concept: torque_rotational_inertia
+    description: >-
+      Calculate torque and rotational inertia using τ = Fd and τ = Iα, and
+      explain how mass distribution affects rotational inertia.
+    achieved: >-
+      Identifies the torque-producing force (e.g. tension, not weight) and
+      writes τ = Fd or τ = Iα.
+    merit: >-
+      Calculates rotational inertia by first finding the net torque (e.g.
+      τ = (mg - ma)d) and then using τ = Iα, with correct working.
+    excellence: >-
+      Explains qualitatively and quantitatively how replacing a flywheel with a
+      solid disc of the same mass and radius changes rotational inertia, angular
+      acceleration, and final velocity, linking I ∝ mr² to τ = Iα to a = rα.
+    standard_code: AS91524-3
+    source_ref: NZQA AS91524 2024 exam, Question Two (c), (d)
+  - id: energy_rotational
+    concept: energy_rotational
+    description: >-
+      Apply conservation of energy including both linear and rotational kinetic
+      energy for a rolling object.
+    achieved: >-
+        States that gravitational potential energy converts to kinetic energy
+        (mgh = Ek) and attempts a calculation.
+    merit: >-
+      Correctly calculates both linear kinetic energy (½mv²) and rotational
+      kinetic energy (½Iω²) separately, or combines them with one minor error.
+    excellence: >-
+      Sets up and solves the full energy conservation equation mgh = ½mv² +
+      ½Iω² with I = (2/5)mr² and ω = v/r, simplifying to h = 7v²/10g and
+      obtaining the correct numerical answer.
+    standard_code: AS91524-4
+    source_ref: NZQA AS91524 2024 exam, Question One (d)
+  - id: simple_harmonic_motion
+    concept: simple_harmonic_motion
+    description: >-
+      State the conditions for SHM and use the displacement equation y =
+      Acos(ωt) with a reference circle.
+    achieved: >-
+      States both conditions for SHM: restoring force/acceleration is
+      proportional to displacement and directed toward equilibrium.
+    merit: >-
+      Calculates angular frequency ω = 2π/T and uses y = Acos(ωt) to find
+      displacement at a given time, with correct substitution.
+    excellence: >-
+      Uses a reference circle to justify the use of cos vs sin, interprets the
+      sign of displacement, and links the SHM equation to the physical motion
+      of the object.
+    standard_code: AS91524-5
+    source_ref: NZQA AS91524 2024 exam, Question Three (a), (b)
+  - id: damping_shm
+    concept: damping_shm
+    description: >-
+      Explain damping in oscillating systems, including energy transformations
+      and amplitude decay.
+    achieved: >-
+      Identifies damping as the phenomenon and states that amplitude decreases
+      or energy is lost due to friction.
+    merit: >-
+      Links damping to kinetic energy being lost as heat due to friction, and
+      explains that decreased total energy means decreased maximum gravitational
+      potential energy and hence decreased amplitude.
+    excellence: >-
+      Gives a full explanation: Egp transforms to Ek and vice versa (Etotal =
+      Egp + Ek), energy is lost from the system as heat due to friction, total
+      energy decreases, maximum height decreases, amplitude decreases
+      exponentially — with relevant formulae.
+    standard_code: AS91524-6
+    source_ref: NZQA AS91524 2024 exam, Question Three (c), (d)
