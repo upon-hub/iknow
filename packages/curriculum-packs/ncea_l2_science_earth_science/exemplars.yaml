@@ -1,17 +1,219 @@
 exemplars:
-- id: ex_earth_science_high
-  concept: earth_science
-  band: E
-  question: Discuss how human activity and natural processes both contribute to changes
-    in atmospheric carbon dioxide levels.
-  answer: Natural processes such as respiration, decomposition, and volcanic activity
-    release CO₂, while photosynthesis removes it. Human activities, especially burning
-    fossil fuels and deforestation, have increased CO₂ levels rapidly since the industrial
-    revolution, enhancing the greenhouse effect.
-- id: ex_earth_science_mid
-  concept: earth_science
-  band: M
-  question: What is the greenhouse effect?
-  answer: Greenhouse gases in the atmosphere trap heat radiated from Earth's surface,
-    warming the planet. Without it Earth would be much colder, but increasing these
-    gases can cause extra warming.
+  - id: ex_basaltic_A
+    concept: basaltic_magma_properties
+    band: A
+    question: >-
+      Complete the table for basaltic magma: state whether temperature, silica
+      content, viscosity, and gas content are high, low, or intermediate.
+    answer: >-
+      Basaltic magma: temperature = high, silica content = low, viscosity =
+      low, gas content = low.
+  - id: ex_basaltic_M
+    concept: basaltic_magma_properties
+    band: M
+    question: >-
+      Explain how the Auckland volcanic field eruptions formed from one
+      basaltic magma source.
+    answer: >-
+      An active hotspot of molten rock exists about 100 km beneath Auckland.
+      Periodically, rock melts and separates from the surrounding mantle rock
+      because it is less dense. This hot magma rises through the crust via
+      cracks and weaknesses, reaching the surface through a new pathway each
+      time (monogenetic), causing a volcanic eruption in a new location. The
+      basaltic magma has high temperature and low viscosity, so the lava is
+      runny and flows easily.
+  - id: ex_eruption_A
+    concept: basaltic_eruption_types
+    band: A
+    question: >-
+      Describe the role of water in a submarine basaltic eruption in the
+      Auckland volcanic field.
+    answer: >-
+      When basaltic magma meets cold seawater, the rapid cooling turns the
+      water to steam, causing an explosive eruption. This forms a tuff ring.
+  - id: ex_eruption_E
+    concept: basaltic_eruption_types
+    band: E
+    question: >-
+      Explain, in detail, the different types of basaltic eruption in the
+      Auckland volcanic field and the volcanic features formed, comparing
+      subaerial and submarine settings.
+    answer: >-
+      Both subaerial and submarine eruptions share the same basaltic magma
+      source. In a submarine setting (or where groundwater is present), the
+      first stage is phreatomagmatic: cold water meets hot magma, rapid
+      cooling creates explosive steam, and a tuff ring forms. Once water can
+      no longer reach the magma, the eruption transitions to fire fountains
+      that build scoria cones from loose pyroclastic material. On dry land,
+      the eruption may begin directly with fire fountains. In both settings,
+      later stages produce basaltic lava flows from the cone base; because the
+      lava has low viscosity (low silica), it spreads long distances, forming
+      gentle-sloping shield volcanoes like Rangitoto. The key difference is
+      the initial explosive water-magma interaction in submarine eruptions
+      versus the more effusive onset in dry subaerial eruptions.
+  - id: ex_plate_A
+    concept: plate_tectonics_earthquakes
+    band: A
+    question: >-
+      Explain the difference between the focus and the epicentre of an
+      earthquake, referring to the 2023 Kāpiti Coast earthquake.
+    answer: >-
+      The focus is the position below the surface where the rupture occurs —
+      for the Kāpiti Coast earthquake this was 54 km deep. The epicentre is
+      the position directly above the focus on the surface — 50 km NW of
+      Paraparaumu.
+  - id: ex_plate_M
+    concept: plate_tectonics_earthquakes
+    band: M
+    question: >-
+      Explain how tectonic processes led to the Kāpiti Coast earthquake
+      occurring over 100 km from the plate boundary.
+    answer: >-
+      The North Island sits on the Australian plate. The Pacific plate
+      subducts beneath it from the east. As the plates converge, stress
+      builds up in the overriding Australian plate. Over time, the stress is
+      transferred into the plate far from the boundary. When the rock cannot
+      withstand the stress, a fault off the Kāpiti Coast ruptures, releasing
+      energy as a magnitude 6.0 earthquake. The earthquake occurred within the
+      Australian plate.
+  - id: ex_plate_E
+    concept: plate_tectonics_earthquakes
+    band: E
+    question: >-
+      Explain comprehensively how tectonic processes led to the Kāpiti Coast
+      earthquake, including why it occurred in the Australian plate over 100 km
+      from the boundary, and link the plate movement to the large magnitude.
+    answer: >-
+      The North Island of New Zealand sits on the Australian (continental)
+      plate. Off the east coast, the denser Pacific (oceanic) plate converges
+      with and subducts beneath the less dense Australian plate at the
+      Hikurangi subduction zone. The convergent motion builds stress (elastic
+      potential energy) in the overriding Australian plate over time. This
+      stress is not confined to the boundary — it propagates through the rigid
+      Australian plate to faults over 100 km away, including one off the
+      Kāpiti Coast on the west side of the North Island. When the rock on this
+      fault could no longer withstand the accumulated stress, it ruptured at
+      54 km depth, releasing large amounts of stored elastic energy as
+      kinetic energy (seismic waves), producing a magnitude 6.0 earthquake.
+      The large magnitude reflects the significant energy accumulated from the
+      ongoing subduction process. The earthquake occurred within the
+      Australian plate, not at the plate boundary, because the fault that
+      ruptured is part of the overriding plate's internal fracture system,
+      stressed by the subduction beneath it.
+  - id: ex_seismic_M
+    concept: seismic_waves_depth
+    band: M
+    question: >-
+      Explain why the Kāpiti Coast earthquake (54 km depth) was felt by many
+      people but caused little damage.
+    answer: >-
+      Seismic waves lose energy to the surrounding rock as they travel through
+      the crust. Because the focus was 54 km deep, the waves travelled a long
+      distance to the surface and lost significant energy, so the shaking at
+      the surface was less intense and caused little damage. Also, waves from
+      a deep focus spread out over a larger area by the time they reach the
+      surface, so the quake was felt over a wide area (Auckland to
+      Christchurch) but at low intensity.
+  - id: ex_seismic_E
+    concept: seismic_waves_depth
+    band: E
+    question: >-
+      Explain comprehensively why the Kāpiti Coast earthquake was felt across
+      the country with little to no damage, considering energy, seismic wave
+      movement, and what causes damage.
+    answer: >-
+      When stress is released at the focus, energy travels outward as seismic
+      waves. Two processes explain the observation. First, energy dissipation:
+      as seismic waves travel through 54 km of crust, they lose energy to the
+      surrounding rock. The further they travel, the more energy is lost, so
+      by the time the waves reach the surface, they carry less energy and
+      produce less intense shaking. Since damage to infrastructure is caused
+      by surface shaking intensity, the reduced energy means little to no
+      damage near the epicentre. Second, wave spreading: waves radiate
+      spherically from the focus, so a deep focus means the waves have spread
+      over a much larger area by the surface. This is why over 60,000 people
+      from Auckland to Christchurch felt the quake — the energy was
+      distributed over a wide region. The combination of energy loss (less
+      damage) and wave spreading (felt widely) explains why this deep
+      magnitude 6.0 earthquake was felt across the country without causing
+      significant damage.
+  - id: ex_tsunami_A
+    concept: tsunami_generation_waves
+    band: A
+    question: >-
+      Describe what a tsunami is and how it is generated by a fault rupture.
+    answer: >-
+      A tsunami is a series of waves caused by the displacement of the water
+      column. When a fault ruptures and one side moves upward, the seafloor
+      rises and pushes the water above it upward, generating a tsunami.
+  - id: ex_tsunami_M
+    concept: tsunami_generation_waves
+    band: M
+    question: >-
+      Explain how a rupture along a fault line results in a tsunami, and how
+      the wave changes as it approaches the shoreline.
+    answer: >-
+      Stress builds along a fault as elastic potential energy. When the fault
+      ruptures, one side moves upward, converting the energy to kinetic
+      energy. The rising seafloor displaces the water column, generating a
+      tsunami. In deep water the wave moves at high speed with long wavelength
+      and small amplitude. As it approaches shallow water, friction with the
+      seafloor slows the wave, the wavelength shortens, and the amplitude
+      increases.
+  - id: ex_tsunami_E
+    concept: tsunami_generation_waves
+    band: E
+    question: >-
+      Explain comprehensively how the Kaikōura fault rupture generated a
+      tsunami, including all energy transformations and wave dynamics from
+      deep to shallow water.
+    answer: >-
+      During the 2016 Kaikōura earthquake, over 21 fault ruptures occurred,
+      some offshore. Stress had accumulated along these faults as elastic
+      potential energy due to tectonic forces. When the faults ruptured, one
+      side of each fault moved upward, converting stored elastic potential
+      energy into kinetic energy. The upward movement of the seafloor
+      physically displaced the water column above it, generating a tsunami
+      that radiated outward in all directions. In the deep ocean, the tsunami
+      travelled at high speed (hundreds of km/h) with a long wavelength (often
+      over 100 km) and small amplitude (less than 1 m), making it barely
+      noticeable at sea. As the wave approached the shallow coastal waters
+      near Kaikōura, friction with the rising seafloor slowed the leading edge
+      of the wave. The trailing water, still moving fast, caught up and
+      bunched together, shortening the wavelength. Conservation of energy
+      meant the lost kinetic energy (from slowing) was converted into
+      potential energy (increased height), so the amplitude grew
+      significantly. This is why the tsunami arrived as a tall, destructive
+      wave at the coast despite being barely detectable in deep water.
+  - id: ex_runup_A
+    concept: tsunami_runup_inundation
+    band: A
+    question: >-
+      What is meant by the run-up height and inundation of a tsunami?
+    answer: >-
+      Run-up height is the maximum vertical height onshore above mean sea
+      level reached by the tsunami. Inundation is the horizontal distance the
+      tsunami travels inland from the coastline.
+  - id: ex_runup_E
+    concept: tsunami_runup_inundation
+    band: E
+    question: >-
+      Explain why Goose Bay recorded a 6.9 m run-up height while Oaro recorded
+      5.3 m with 250 m inundation, and why these differ for different
+      locations.
+    answer: >-
+      Run-up height is the maximum vertical height above mean sea level
+      reached onshore; inundation is the horizontal distance travelled inland.
+      These differ by location due to coastal topography and other factors.
+      At Goose Bay (6.9 m run-up), the shoreline likely had steep features or
+      cliffs that forced the incoming wave upward, converting kinetic energy
+      into height. At Oaro (5.3 m run-up, 250 m inundation), flatter terrain
+      offered less resistance, allowing water to flow inland rather than being
+      forced upward, resulting in lower run-up but greater inundation
+      distance. Additional factors include how the tsunami's energy was
+      focused by the coastal configuration (bay shape can concentrate energy),
+      the travel path of the wave (direction of approach relative to
+      coastline), and river channels that can funnel water inland, increasing
+      localised inundation. The combination of these factors explains why two
+      nearby locations experienced significantly different run-up and
+      inundation values from the same tsunami event.

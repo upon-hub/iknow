@@ -1,21 +1,127 @@
 criteria:
-- id: earth_science_conceptual_understanding
-  concept: earth_science
-  description: Demonstrate understanding of earth science ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple earth science ideas to explain or predict in an
-    unfamiliar or extended context.
-  standard_code: '91191'
-  source_ref: NZQA AS91191 — Earth Science; iKnow generated content pending official
-    verification
-- id: earth_science_problem_solving
-  concept: earth_science
-  description: Apply earth science knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91191'
-  source_ref: NZQA AS91191 — Earth Science; iKnow generated content pending official
-    verification
+  - id: basaltic_magma_properties
+    concept: basaltic_magma_properties
+    description: >-
+      Describe and explain the characteristics of basaltic magma (temperature,
+      silica, viscosity, gas) and how these control eruption style.
+    achieved: >-
+      Describes two or more characteristics of basaltic magma (high temperature,
+      low silica, low viscosity, low gas) OR identifies the Auckland volcanic
+      field as intraplate/hotspot.
+    merit: >-
+      Explains how molten, less dense rock separates from surrounding mantle
+      rock and rises through crust via cracks, linking magma properties to
+      eruption behaviour (e.g. low viscosity producing lava flows).
+    excellence: >-
+      Explains comprehensively how the Auckland volcanic field formed from one
+      basaltic magma source, linking mantle melting, density-driven ascent,
+      monogenetic eruption style, and the full sequence from magma generation
+      to surface eruption.
+    standard_code: AS91191-1
+    source_ref: NZQA AS91191 2024 exam, Question One (a) and (b)
+  - id: basaltic_eruption_types
+    concept: basaltic_eruption_types
+    description: >-
+      Compare subaerial and submarine basaltic eruptions, including the role of
+      water, eruption stages, explosiveness, and volcanic features formed.
+    achieved: >-
+      Describes the role of water in producing explosive eruptions when basaltic
+      magma meets seawater OR describes dry eruption forming scoria cones.
+    merit: >-
+      Explains the phreatomagmatic stage (steam explosion from water-magma
+      contact forming tuff rings) AND the subsequent fire-fountain stage
+      building scoria cones, linking each to basaltic magma properties.
+    excellence: >-
+      Explains comprehensively the similarities and differences between
+      subaerial and submarine basaltic eruptions, covering all stages, the role
+      of water, explosiveness, and the full range of volcanic features (tuff
+      rings, scoria cones, shield volcanoes, lava flows) with linked reasoning.
+    standard_code: AS91191-2
+    source_ref: NZQA AS91191 2024 exam, Question One (c)
+  - id: plate_tectonics_earthquakes
+    concept: plate_tectonics_earthquakes
+    description: >-
+      Explain how tectonic plate interactions generate earthquakes, including
+      intraplate earthquakes distant from plate boundaries.
+    achieved: >-
+      Describes the focus and epicentre of an earthquake OR names the
+      Australian and Pacific plates and their convergent boundary OR describes
+      stress build-up and release on a fault.
+    merit: >-
+      Explains how the subduction of the Pacific plate beneath the Australian
+      plate generates stress in the overriding plate, and how this stress
+      accumulates and is released as a rupture on a fault, producing an
+      earthquake within the Australian plate over 100 km from the boundary.
+    excellence: >-
+      Explains comprehensively how tectonic processes led to the Kāpiti Coast
+      earthquake occurring off the west coast of the North Island over 100 km
+      from the plate boundary, linking plate convergence, subduction, stress
+      transfer into the overriding Australian plate, fault rupture, and energy
+      release with full tectonic context.
+    standard_code: AS91191-3
+    source_ref: NZQA AS91191 2024 exam, Question Two (a) and (b)
+  - id: seismic_waves_depth
+    concept: seismic_waves_depth
+    description: >-
+      Explain why deep earthquakes are felt over a wider area but cause less
+      damage, in terms of energy, seismic wave movement, and damage mechanisms.
+    achieved: >-
+      Describes that seismic waves lose energy as they travel through crust OR
+      that waves spread out more for a deeper quake OR that surface shaking
+      causes damage.
+    merit: >-
+      Explains how seismic waves lose energy to surrounding rock as they travel
+      (so deeper quakes have less energy at surface) AND how waves spread out
+      over a larger area for deeper quakes (so felt more widely), linking both
+      to the 54 km depth of the Kāpiti Coast earthquake.
+    excellence: >-
+      Explains comprehensively why the Kāpiti Coast earthquake was felt by many
+      across the country with little damage, integrating energy dissipation
+      through crust, wave spreading with depth, the relationship between
+      shaking intensity and damage, and the specific magnitude/depth context
+      of the event.
+    standard_code: AS91191-4
+    source_ref: NZQA AS91191 2024 exam, Question Two (c)
+  - id: tsunami_generation_waves
+    concept: tsunami_generation_waves
+    description: >-
+      Explain how a fault rupture generates a tsunami and how tsunami wave
+      properties change from deep to shallow water.
+    achieved: >-
+      Describes a tsunami as displacement of water OR describes that speed
+      decreases in shallow water OR describes amplitude increasing near shore.
+    merit: >-
+      Explains how a fault rupture causes seafloor uplift, displacing the water
+      column to generate a tsunami, AND explains the energy transformations
+      (elastic potential to kinetic) and the changes in speed, wavelength, and
+      amplitude as the wave moves from deep to shallow water.
+    excellence: >-
+      Explains comprehensively the full chain from fault rupture to seafloor
+      uplift to water displacement to tsunami propagation, integrating the
+      energy transformations and the detailed wave dynamics (high speed, long
+      wavelength, small amplitude in deep water; slowing, shortening
+      wavelength, increasing amplitude in shallow water due to seafloor
+      friction) as a connected physical process.
+    standard_code: AS91191-5
+    source_ref: NZQA AS91191 2024 exam, Question Three (a) and (b)
+  - id: tsunami_runup_inundation
+    concept: tsunami_runup_inundation
+    description: >-
+      Explain run-up height and inundation of a tsunami and why they differ
+      between locations.
+    achieved: >-
+      Describes run-up height as the maximum vertical height onshore above sea
+      level OR describes inundation as the horizontal distance a tsunami
+      travels inland.
+    merit: >-
+      Explains the difference between run-up height and inundation AND
+      identifies factors that affect them (coastal topography, wave energy,
+      travel path, coastal configuration).
+    excellence: >-
+      Explains comprehensively why run-up height and inundation differ for
+      different locations, integrating topography (flat shorelines allow
+      greater inundation, steep cliffs force greater run-up), energy focusing,
+      coastal configuration, and river channels, using the Goose Bay (6.9 m)
+      and Oaro (5.3 m, 250 m inundation) examples as evidence.
+    standard_code: AS91191-6
+    source_ref: NZQA AS91191 2024 exam, Question Three (c)

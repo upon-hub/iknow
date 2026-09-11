@@ -1,16 +1,203 @@
 exemplars:
-- id: ex_biology_high
-  concept: biology
-  band: E
-  question: Explain the importance of surface area to volume ratio for single-celled
-    organisms.
-  answer: A high surface area to volume ratio allows efficient exchange of substances
-    with the environment. As a cell grows, its volume increases faster than its surface
-    area, limiting diffusion; this is why large organisms need specialised exchange
-    surfaces.
-- id: ex_biology_mid
-  concept: biology
-  band: M
-  question: State the function of mitochondria in a cell.
-  answer: Mitochondria carry out aerobic respiration, releasing energy from glucose
-    for the cell's activities.
+  - id: ex_rel_A
+    concept: interspecific_relationships
+    band: A
+    question: >-
+      Identify the relationship between the kauri snail and the possum,
+      and between the possum and the hedgehog.
+    answer: >-
+      The relationship between the kauri snail and the possum is
+      predation — the possum hunts and kills the snail for food. The
+      relationship between the possum and the hedgehog is interspecific
+      competition — both species compete for the same food resource
+      (kauri snails).
+  - id: ex_rel_E
+    concept: interspecific_relationships
+    band: E
+    question: >-
+      Evaluate how predation and interspecific competition together
+      shape the coexistence of kauri snails, possums, and hedgehogs in
+      Northland.
+    answer: >-
+      The possum preys on the kauri snail (predation, positive/negative),
+      gaining energy for survival and reproduction while reducing snail
+      numbers. The possum and hedgehog are in interspecific competition
+      for the limited snail resource (negative/negative), meaning each
+      gets fewer snails than if alone. When the hedgehog hibernates in
+      winter, competition pressure on the possum decreases, temporarily
+      increasing the possum's food intake and reproductive success.
+      However, the snail population is suppressed by both predators. The
+      snail's strategy of laying eggs three times a year mitigates this
+      pressure by spreading reproductive effort across conditions that
+      may sometimes have fewer active predators. The coexistence of all
+      three species is maintained by this balance of predation pressure,
+      seasonal competition reduction through hibernation, and the snail's
+      reproductive strategy.
+  - id: ex_noct_A
+    concept: nocturnal_behaviour_hibernation
+    band: A
+    question: >-
+      Describe one advantage and one disadvantage of being nocturnal
+      for the kauri snail.
+    answer: >-
+      Advantage: the snail's food (earthworms) comes to the soil surface
+      at night, and the snail avoids desiccation from the sun.
+      Disadvantage: the snail is more vulnerable to nocturnal predators
+      such as possums and hedgehogs.
+  - id: ex_noct_E
+    concept: nocturnal_behaviour_hibernation
+    band: E
+    question: >-
+      Discuss the trade-off of nocturnal behaviour for the kauri snail
+      and evaluate how hibernation in hedgehogs indirectly affects the
+      coexistence of species.
+    answer: >-
+      Being nocturnal gives the kauri snail greater food availability
+      (earthworms surface at night) and reduced desiccation risk,
+      increasing survival and reproductive success. However, it also
+      exposes the snail to nocturnal mammalian predators (possums and
+      hedgehogs), which can reduce snail numbers and reproductive
+      success. The snail can still be active in daytime, giving it some
+      opportunity to forage undisturbed by exclusively nocturnal
+      predators. Hedgehog hibernation during winter reduces interspecific
+      competition with possums for snails, temporarily benefiting the
+      possum's food intake. This seasonal reduction in competition
+      allows both predator species to coexist without one permanently
+      outcompeting the other, while the snail's strategy of laying eggs
+      three times a year spreads reproductive risk across conditions
+      that may sometimes have fewer active predators.
+  - id: ex_trop_A
+    concept: plant_tropisms_auxin
+    band: A
+    question: >-
+      Identify the type of tropic response shown by kōwhai shoots and
+      state the advantage of this response.
+    answer: >-
+      The kōwhai shoots show negative geotropism — growth away from
+      gravity. The advantage is that the shoots grow upwards towards
+      light, enabling photosynthesis.
+  - id: ex_trop_M
+    concept: plant_tropisms_auxin
+    band: M
+    question: >-
+      Explain the auxin mechanism that causes negative geotropism in
+      kōwhai shoots.
+    answer: >-
+      Auxin is produced in the meristematic regions of the shoot. When
+      the shoot is horizontal, auxin migrates to the lower side. Auxin
+      increases cell wall permeability, causing the lower cells to
+      elongate faster than the upper cells. This differential elongation
+      bends the shoot upwards, away from gravity.
+  - id: ex_photo_A
+    concept: photoperiodism_short_day_plants
+    band: A
+    question: >-
+      Is the kōwhai a short-day plant or a long-day plant? Provide
+      evidence.
+    answer: >-
+      The kōwhai is a short-day plant (SDP). It is induced to flower
+      when lengthening nights reach a critical length, which occurs in
+      winter. The evidence is that the kōwhai blooms in late winter to
+      early spring, after the long nights of winter.
+  - id: ex_photo_E
+    concept: photoperiodism_short_day_plants
+    band: E
+    question: >-
+      Discuss how the timing of kōwhai flowering, controlled by its
+      short-day response, provides a selective advantage and links to
+      reproductive success.
+    answer: >-
+      As a short-day plant, the kōwhai flowers when nights exceed a
+      critical length in late winter. This timing provides a selective
+      advantage because flowering too early risks frost damage to blooms,
+      while flowering in mid-summer risks water stress and drought. Late
+      winter to early spring flowering avoids both extremes. Crucially,
+      this timing coincides with bumblebee pollinator activity — bees
+      are emerging and foraging as temperatures rise. The biological
+      clock ensures the circannual rhythm is entrained to photoperiod,
+      so flowering synchronises with pollinator availability, ensuring
+      cross-pollination, increasing genetic diversity, and maximising
+      reproductive success.
+  - id: ex_chemo_M
+    concept: animal_taxis_chemotaxis
+    band: M
+    question: >-
+      Explain the type of movement response the bumblebee shows towards
+      kōwhai nectar and the advantage it provides.
+    answer: >-
+      The bumblebee exhibits positive chemotaxis (or positive
+      trophotaxis) — directed movement towards the chemical stimulus
+      of volatile organic compounds released by the kōwhai nectar. The
+      bee moves along the chemical gradient directly to the food source,
+      using less energy and time than random searching. The energy
+      saved can go towards predator avoidance or visiting more flowers.
+  - id: ex_clock_M
+    concept: biological_clocks_entrainment
+    band: M
+    question: >-
+      Explain how the Arctic actogram provides evidence for an
+      endogenous rhythm in bumblebees, and identify the zeitgeber for
+      the kōwhai's flowering rhythm.
+    answer: >-
+      The Arctic actogram shows periodic foraging bursts under 24-hour
+      constant light rather than continuous foraging. Since the
+      environment is constant, the rhythm must be generated internally
+      by a biological clock — it is endogenous. The zeitgeber for the
+      kōwhai's circannual flowering rhythm is photoperiod (night
+      length), which resets the biological clock to trigger flowering
+      when nights exceed the critical length.
+  - id: ex_clock_E
+    concept: biological_clocks_entrainment
+    band: E
+    question: >-
+      Discuss how biological clocks in both the kōwhai and the
+      bumblebee are entrained to ensure reproductive success for both
+      species.
+    answer: >-
+      The kōwhai has a circannual rhythm controlled by a biological
+      clock entrained by photoperiod (night length) as the zeitgeber.
+      This triggers flowering in late winter when nights exceed the
+      critical length. The bumblebee has an endogenous circadian rhythm
+      (evidenced by periodic foraging under constant Arctic light),
+      which in New Zealand is entrained by light intensity and
+      temperature zeitgebers, making bees active during cooler parts of
+      the day. The biological clocks of both species are entrained to
+      environmental factors so that flowering and pollinator activity
+      synchronise: the kōwhai blooms when bumblebees are foraging,
+      ensuring cross-pollination and increased genetic diversity for
+      the kōwhai, and a reliable nectar source for the bumblebee. This
+      synchronisation maximises reproductive success for both species.
+  - id: ex_kin_A
+    concept: cooperative_breeding_kin_selection
+    band: A
+    question: >-
+      Define territory and kin selection in the context of the
+      chestnut-crowned babbler.
+    answer: >-
+      A territory is an area with defined boundaries defended by its
+      owner(s) against other members of the same species. Kin selection
+      is altruism towards genetic relatives — individuals assist
+      relatives with tasks like chick-rearing because helping them
+      survive increases the chance that shared alleles are passed on.
+  - id: ex_kin_E
+    concept: cooperative_breeding_kin_selection
+    band: E
+    question: >-
+      Examine how cooperative breeding and kin selection together drive
+      reproductive success in the chestnut-crowned babbler.
+    answer: >-
+      Cooperative breeding in babblers means the entire group builds one
+      nest, feeds incubating females, and defends the breeding territory.
+      Up to 12 non-breeding helper-males assist with chick-rearing
+      through kin selection — they share alleles with the chicks (e.g.
+      as uncles), so by ensuring chick survival they pass on their own
+      alleles indirectly. More helper-males means more food gathering
+      and nest defence, increasing chick survival to reproductive age.
+      Non-related females do not assist because they share insufficient
+      alleles with the chicks, confirming kin selection is operating —
+      altruism scales with genetic relatedness. Social preening
+      strengthens group bonds and removes parasites, increasing survival.
+      The defended territory provides exclusive access to food and
+      nesting resources. Together, cooperative breeding and kin selection
+      ensure greater parental care, higher chick survival, and the
+      continuation of shared genes and the cooperative breeding system.

@@ -1,16 +1,153 @@
 exemplars:
-- id: ex_chemistry_high
-  concept: chemistry
-  band: E
-  question: Compare ionic and covalent bonding, giving an example of each and explaining
-    how the bonding affects melting point.
-  answer: Ionic bonding involves transfer of electrons and strong electrostatic attraction
-    between ions (e.g. NaCl), giving high melting points. Covalent bonding involves
-    sharing electrons (e.g. H₂O), forming molecules with weaker intermolecular forces
-    and usually lower melting points than giant ionic structures.
-- id: ex_chemistry_mid
-  concept: chemistry
-  band: M
-  question: Name the particles found in the nucleus of an atom.
-  answer: Protons and neutrons are found in the nucleus. Electrons orbit outside the
-    nucleus.
+  - id: ex_lewis_A
+    concept: lewis_shapes
+    band: A
+    question: >-
+      Draw the Lewis structure for NI3 and name its shape.
+    answer: >-
+      N is central with three single bonds to I atoms and one lone pair on N.
+      The shape is trigonal pyramidal.
+  - id: ex_lewis_E
+    concept: lewis_shapes
+    band: E
+    question: >-
+      Compare and contrast the shapes and bond angles of SiH4 and HNO.
+    answer: >-
+      SiH4 has four regions of electron density around central Si, all bonding,
+      no lone pairs. These repel to maximum separation, giving a tetrahedral
+      arrangement with bond angles of 109.5 degrees. Since all regions are
+      bonded, the shape is also tetrahedral. HNO has three regions of electron
+      density around central N: two bonding (to H and O) and one lone pair. These
+      repel to maximum separation giving a trigonal planar arrangement with 120
+      degree angles. With one lone pair, the molecular shape is bent, which
+      differs from the parent arrangement due to the lone pair.
+  - id: ex_polarity_A
+    concept: molecular_polarity
+    band: A
+    question: >-
+      Circle the word that identifies the polarity of both H2S and HCN: polar
+      or non-polar.
+    answer: >-
+      Both H2S and HCN are polar.
+  - id: ex_polarity_M
+    concept: molecular_polarity
+    band: M
+    question: >-
+      Justify why H2S is polar by linking bonding and structure to how polarity
+      is determined.
+    answer: >-
+      H2S has two polar S-H bonds due to the electronegativity difference
+      between S and H. The molecule has a bent shape with two lone pairs on S,
+      so the bond dipoles are asymmetrically arranged and do not cancel out.
+      Therefore H2S is polar.
+  - id: ex_polarity_E
+    concept: molecular_polarity
+    band: E
+    question: >-
+      Justify the polarity of both H2S and HCN with reference to
+      electronegativity, bond polarity, and symmetry.
+    answer: >-
+      Both molecules contain polar bonds due to electronegativity differences.
+      H2S has two polar S-H bonds and two lone pairs, giving a bent shape. The
+      dipoles are asymmetrically arranged so they do not cancel, making H2S
+      polar. HCN is linear and symmetrical, but the C-N and C-H bond dipoles are
+      unequal (different electronegativity differences), so they cannot cancel
+      despite the symmetry. The dipole reinforces, making HCN polar.
+  - id: ex_enthalpy_A
+    concept: enthalpy_calculations
+    band: A
+    question: >-
+      For HCN + 2H2 to CH3NH2, delta-r H = -158 kJ/mol. Calculate the mass of
+      methanamine formed when 1890 kJ is released. M = 31.0 g/mol.
+    answer: >-
+      n = 1890 / 158 = 11.962 mol. m = 11.962 x 31.0 = 371 g (3 s.f.).
+  - id: ex_enthalpy_M
+    concept: enthalpy_calculations
+    band: M
+    question: >-
+      Calculate the energy released by 1.00 kg of propane combustion.
+      C3H8 + 5O2 to 3CO2 + 4H2O, delta-r H = -2044 kJ/mol, M = 44.1 g/mol.
+    answer: >-
+      n(propane) = 1000 / 44.1 = 22.676 mol. Energy = 22.676 x 2044 = 46349 kJ.
+      So about 46300 kJ released (3 s.f.).
+  - id: ex_enthalpy_E
+    concept: enthalpy_calculations
+    band: E
+    question: >-
+      Calculate how much more energy is released per 1.00 kg of propane
+      compared to 1.00 kg of butane. Propane: delta-r H = -2044 kJ/mol, M =
+      44.1. Butane: 2C4H10 + 13O2 to 8CO2 + 10H2O, delta-r H = -2877 kJ/mol,
+      M = 58.1.
+    answer: >-
+      Propane: n = 1000/44.1 = 22.676 mol, energy = 22.676 x 2044 = 46349 kJ
+      (approx 46300 kJ). Butane: n = 1000/58.1 = 17.212 mol, but delta-r H is
+      per 2 mol butane, so energy = 17.212 x (2877/2) = 17.212 x 1438.5 = 24759
+      kJ (approx 24800 kJ). Difference = 46300 - 24800 = 21500 kJ more from
+      propane per kg.
+  - id: ex_bond_energy_A
+    concept: bond_energy
+    band: A
+    question: >-
+      For 2H2 + O2 to 2H2O, calculate the total energy of bonds broken.
+      H-H = 436, O=O = 498 kJ/mol.
+    answer: >-
+      Bonds broken = 2 x 436 + 1 x 498 = 872 + 498 = 1370 kJ/mol.
+  - id: ex_bond_energy_E
+    concept: bond_energy
+    band: E
+    question: >-
+      For 2H2 + O2 to 2H2O, delta-r H = -484 kJ/mol. H-H = 436, O=O = 498.
+      Calculate the average O-H bond energy.
+    answer: >-
+      Bonds broken = 2(436) + 498 = 1370. Bonds formed = 4x (4 O-H bonds in 2
+      H2O). delta-r H = 1370 - 4x = -484. So 4x = 1854, x = 463.5 = 464 kJ/mol
+      (3 s.f.).
+  - id: ex_solid_A
+    concept: solid_structure_properties
+    band: A
+    question: >-
+      Complete the table: identify the type of solid and attractive forces for
+      SiO2 and Al.
+    answer: >-
+      SiO2: 3D covalent network, atoms, covalent bonds. Al: metallic, metal
+      cations and delocalised electrons, metallic bonds.
+  - id: ex_solid_E
+    concept: solid_structure_properties
+    band: E
+    question: >-
+      Explain why aluminium conducts electricity and is malleable, and link to
+      its uses in overhead power lines and smartphone shells.
+    answer: >-
+      Al is a metallic solid with metal cations in a 3D lattice and delocalised
+      valence electrons held by non-directional metallic bonds. The delocalised
+      electrons are free-moving and charged, so Al conducts electricity, making
+      it suitable for power lines and electrical components. The non-directional
+      metallic bonds allow layers of atoms to slide over each other under force
+      without breaking bonds, so Al is malleable, making it suitable for shaping
+      into protective shells for smartphones and laptops.
+  - id: ex_solubility_M
+    concept: solubility
+    band: M
+    question: >-
+      Explain why CuCl2 dissolves in water, linking to structure and bonding.
+    answer: >-
+      CuCl2 is ionic. The partially negative O atoms of water attract Cu2+ ions
+      and the partially positive H atoms attract Cl- ions. These ion-dipole
+      attractions are strong enough to overcome the ionic bonds in the lattice
+      and the forces between water molecules, so CuCl2 dissolves.
+  - id: ex_solubility_E
+    concept: solubility
+    band: E
+    question: >-
+      Explain why SiCl4 does not dissolve in water but CuCl2 does, including
+      the type of solvent SiCl4 would dissolve in and why.
+    answer: >-
+      SiCl4 is non-polar (polar Si-Cl bonds arranged symmetrically in a
+      tetrahedron). Water is polar. The solute-solvent attractions between
+      non-polar SiCl4 and polar water are too weak to overcome the existing
+      forces between water molecules or between SiCl4 molecules, so SiCl4 does
+      not dissolve. SiCl4 would dissolve in a non-polar solvent because the
+      intermolecular forces are similar and can replace each other. CuCl2 is
+      ionic. The partially negative O of water attracts Cu2+ and the partially
+      positive H attracts Cl-. These ion-dipole attractions overcome the ionic
+      lattice bonds and water-water forces, so CuCl2 dissolves.

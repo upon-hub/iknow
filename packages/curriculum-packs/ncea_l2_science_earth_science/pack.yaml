@@ -4,16 +4,35 @@ credential_schema: ncea_v2024
 subject: science
 level: l2
 cluster: earth_science
-title: NCEA Level 2 Science — Earth Science
-description: NCEA Level 2 Science Earth Science topic covering Earth systems, rocks
-  and minerals, plate tectonics, atmosphere, oceans, and natural hazards.
-source: NZQA AS91191 — Earth Science; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Earth and Space Science — Causes of Extreme Earth Events in New Zealand
+description: >-
+  NCEA Level 2 Earth and Space Science achievement standard 91191 "Demonstrate
+  understanding of the causes of extreme Earth events in New Zealand". Covers
+  basaltic magma and Auckland volcanic field eruptions, tectonic plate
+  interactions and earthquake generation, seismic wave propagation and depth
+  effects, tsunami generation from fault ruptures, tsunami wave dynamics in
+  deep versus shallow water, and run-up height and inundation factors.
+  Calibrated to the 2024 external exam, which demands relational and
+  extended-abstract reasoning: linking plate boundary processes to intraplate
+  earthquakes, explaining energy transformations through seismic waves, and
+  comprehensively comparing subaerial versus submarine basaltic eruptions and
+  tsunami run-up variation across coastal topographies.
+source: "NZQA AS91191 — Demonstrate understanding of the causes of extreme Earth events in New Zealand, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    understanding of extreme Earth events. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: describes characteristics of basaltic magma, identifies focus
+    and epicentre, names tectonic plates, or describes tsunami formation.
+    Score 7-13.'
+  M: 'Merit: explains in detail how processes lead to events — links magma
+    properties to eruption types, explains plate convergence and stress
+    accumulation, explains tsunami energy transformations and wave changes
+    in shallow water. Score 14-19.'
+  E: 'Excellence: explains comprehensively — compares subaerial and submarine
+    basaltic eruptions with linked stages, explains intraplate earthquake
+    generation far from plate boundary with full energy reasoning, or
+    integrates tsunami generation, wave dynamics, and coastal topography
+    effects on run-up and inundation. Score 20-24.'
 status: ready

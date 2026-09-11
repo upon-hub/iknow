@@ -1,17 +1,129 @@
 gold_set:
-- id: g01
-  concept: chemistry
-  question: State the number of protons, neutrons, and electrons in an atom of carbon-14
-    (atomic number 6).
-  student_answer: Protons = 6 (same as atomic number), electrons = 6 (neutral atom),
-    neutrons = 14 - 6 = 8.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: chemistry
-  question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ +
-    H₂O.'
-  student_answer: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each
-    side.
-  expected_band: M
-  source: iKnow-generated
+  - id: c01
+    concept: lewis_shapes
+    question: >-
+      Draw the Lewis structure for NI3 and name its shape and bond angle.
+    student_answer: >-
+      N is central with three single bonds to I and one lone pair. Four
+      electron density regions give a tetrahedral arrangement, 109.5 degrees.
+      With one lone pair the shape is trigonal pyramidal.
+    expected_band: A
+    source: NZQA AS91164 2024 exam Q1(a)
+  - id: c02
+    concept: lewis_shapes
+    question: >-
+      Compare and contrast the shapes and bond angles of SiH4 and HNO.
+    student_answer: >-
+      SiH4 has 4 bonding regions around Si, no lone pairs, so tetrahedral with
+      109.5 degrees. HNO has 3 regions around N (2 bonding + 1 lone pair), so
+      trigonal planar arrangement with 120 degrees, but the shape is bent due to
+      the lone pair. The shapes differ because HNO has a lone pair that changes
+      the molecular shape from the parent arrangement.
+    expected_band: E
+    source: NZQA AS91164 2024 exam Q1(b)
+  - id: c03
+    concept: molecular_polarity
+    question: >-
+      Both H2S and HCN are polar. Justify this by explaining bonding, structure,
+      and how polarity is determined.
+    student_answer: >-
+      Both have polar bonds because of electronegativity differences. H2S is
+      bent so the dipoles do not cancel. HCN is linear but the dipoles are
+      different so they do not cancel either. So both are polar.
+    expected_band: M
+    source: NZQA AS91164 2024 exam Q1(c)
+  - id: c04
+    concept: molecular_polarity
+    question: >-
+      Justify the polarity of both H2S and HCN with reference to
+      electronegativity, bond polarity, and symmetry of dipole arrangement.
+    student_answer: >-
+      Both molecules contain polar bonds due to electronegativity differences
+      between the atoms in each bond. H2S has two polar S-H bonds and two lone
+      pairs, giving a bent shape. The bond dipoles are asymmetrically arranged
+      and do not cancel out, so H2S is polar. HCN is a linear, symmetrical
+      molecule, but the bond dipoles (C-H and C-N) are not equal because the
+      electronegativity differences differ. Therefore the dipoles cannot cancel
+      despite the symmetry, and the dipole reinforces, so HCN is polar.
+    expected_band: E
+    source: NZQA AS91164 2024 exam Q1(c)
+  - id: c05
+    concept: enthalpy_calculations
+    question: >-
+      For HCN + 2H2 to CH3NH2, delta-r H = -158 kJ/mol. Calculate the mass of
+      methanamine formed when 1890 kJ is released. M = 31.0 g/mol.
+    student_answer: >-
+      n = 1890 / 158 = 11.962 mol. m = 11.962 x 31.0 = 371 g.
+    expected_band: A
+    source: NZQA AS91164 2024 exam Q1(d)(i)
+  - id: c06
+    concept: enthalpy_calculations
+    question: >-
+      Calculate how much more energy is released per 1.00 kg of propane
+      compared to 1.00 kg of butane.
+    student_answer: >-
+      Propane: n = 1000/44.1 = 22.676 mol, energy = 22.676 x 2044 = 46349 kJ
+      (46300 kJ). Butane: n = 1000/58.1 = 17.212 mol, energy = 17.212 x
+      (2877/2) = 24759 kJ (24800 kJ). Difference = 46300 - 24800 = 21500 kJ
+      more from propane per kg.
+    expected_band: E
+    source: NZQA AS91164 2024 exam Q3(a)
+  - id: c07
+    concept: bond_energy
+    question: >-
+      For 2H2 + O2 to 2H2O, delta-r H = -484 kJ/mol. H-H = 436, O=O = 498.
+      Calculate the average O-H bond energy.
+    student_answer: >-
+      Bonds broken = 2(436) + 498 = 1370. Bonds formed = 4x. -484 = 1370 - 4x.
+      4x = 1854. x = 463.5 = 464 kJ/mol (3 s.f.).
+    expected_band: E
+    source: NZQA AS91164 2024 exam Q3(b)
+  - id: c08
+    concept: solid_structure_properties
+    question: >-
+      Explain why SiO2 has a melting point of 1700 degrees C but SiCl4 has a
+      melting point of -69 degrees C.
+    student_answer: >-
+      SiO2 has strong bonds so it needs lots of energy to melt. SiCl4 has weak
+      bonds so it melts easily.
+    expected_band: N
+    source: NZQA AS91164 2024 exam Q2(b)
+  - id: c09
+    concept: solid_structure_properties
+    question: >-
+      Explain why aluminium conducts electricity and is malleable, and link to
+      its uses.
+    student_answer: >-
+      Al has delocalised electrons that can move and carry charge, so it
+      conducts electricity. This is why it is used in power lines. The atoms
+      are in layers that can slide, so it is malleable. This is why it is used
+      for smartphone shells.
+    expected_band: M
+    source: NZQA AS91164 2024 exam Q3(c)
+  - id: c10
+    concept: solubility
+    question: >-
+      Explain why SiCl4 does not dissolve in water but CuCl2 does.
+    student_answer: >-
+      SiCl4 is non-polar and water is polar, so they do not mix. CuCl2 is ionic
+      and water is polar so it dissolves. SiCl4 would dissolve in a non-polar
+      solvent.
+    expected_band: A
+    source: NZQA AS91164 2024 exam Q2(c)
+  - id: c11
+    concept: bond_energy
+    question: >-
+      For 2H2 + O2 to 2H2O, calculate the total energy of bonds broken.
+      H-H = 436, O=O = 498 kJ/mol.
+    student_answer: >-
+      2 x 436 + 498 = 1370 kJ/mol.
+    expected_band: A
+    source: NZQA AS91164 2024 exam Q3(b)
+  - id: c12
+    concept: lewis_shapes
+    question: >-
+      Draw the Lewis structure for CS2 and name its shape.
+    student_answer: >-
+      CS2 is linear with 180 degrees.
+    expected_band: N
+    source: iKnow-generated (answer only, no Lewis structure or working)

@@ -1,19 +1,167 @@
 criteria:
-- id: biology_conceptual_understanding
-  concept: biology
-  description: Demonstrate understanding of biology ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple biology ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91603'
-  source_ref: NZQA AS91603 — Biology; iKnow generated content pending official verification
-- id: biology_problem_solving
-  concept: biology
-  description: Apply biology knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91603'
-  source_ref: NZQA AS91603 — Biology; iKnow generated content pending official verification
+  - id: interspecific_relationships
+    concept: interspecific_relationships
+    description: >-
+      Identify and explain interspecific relationships (predation,
+      interspecific competition) between coexisting species and their
+      effects on survival.
+    achieved: >-
+      Describes the relationship between possum and snail as predation
+      (positive/negative) and the relationship between possum and hedgehog
+      as interspecific competition (negative/negative).
+    merit: >-
+      Explains that predation provides energy for the predator's survival
+      and reproduction while reducing prey numbers, and that interspecific
+      competition for a limited resource means each species gets less than
+      if alone, reducing survival for both.
+    excellence: >-
+      Discusses how predation and interspecific competition together shape
+      the coexistence of all three species — e.g. how hedgehog hibernation
+      reduces competition pressure on the possum, increasing possum
+      reproductive success, and evaluates the net effect on snail survival.
+    standard_code: AS91603-1
+    source_ref: NZQA AS91603 2024 exam, Question One
+  - id: nocturnal_behaviour_hibernation
+    concept: nocturnal_behaviour_hibernation
+    description: >-
+      Explain how nocturnal behaviour and hibernation provide selective
+      advantages for animal survival and reproduction.
+    achieved: >-
+      Describes an advantage of being nocturnal for the kauri snail (food
+      availability, avoiding desiccation) and a disadvantage (vulnerability
+      to nocturnal predators), and describes hibernation in hedgehogs.
+    merit: >-
+      Explains that nocturnal activity synchronises feeding with prey
+      activity (earthworms surface at night) while reducing desiccation
+      risk, but increases exposure to nocturnal mammalian predators; and
+      that hibernation conserves energy when food is scarce in cold
+      conditions, increasing survival.
+    excellence: >-
+      Discusses the trade-off of nocturnal behaviour for the snail —
+      greater food availability and reduced desiccation versus increased
+      predation risk — and links this to reproductive success; and
+      evaluates how hibernation in hedgehogs reduces interspecific
+      competition with possums during winter, indirectly benefiting both
+      species' survival.
+    standard_code: AS91603-2
+    source_ref: NZQA AS91603 2024 exam, Question One
+  - id: plant_tropisms_auxin
+    concept: plant_tropisms_auxin
+    description: >-
+      Explain the mechanism of geotropism in plant shoots and how auxin
+      mediates directional growth responses.
+    achieved: >-
+      Identifies the kōwhai shoot response as negative geotropism (growth
+      away from gravity) and describes the advantage of upward growth
+      towards light.
+    merit: >-
+      Explains the auxin mechanism — auxin produced in meristematic
+      regions migrates to the lower side of the shoot, causing cell
+      elongation by increasing cell wall permeability, so lower cells
+      elongate faster, bending the shoot upwards — and links this to
+      competitive advantage for light capture.
+    excellence: >-
+      Discusses how negative geotropism in kōwhai shoots provides a
+      selective advantage by enabling rapid emergence from soil and
+      upward growth past competing plants for photosynthesis, and links
+      the auxin-mediated response to overall plant fitness and
+      reproductive success (energy for flowering and nectar production).
+    standard_code: AS91603-3
+    source_ref: NZQA AS91603 2024 exam, Question Two
+  - id: photoperiodism_short_day_plants
+    concept: photoperiodism_short_day_plants
+    description: >-
+      Explain photoperiodism in plants, distinguishing short-day and
+      long-day plants, and relate flowering timing to reproductive
+      success.
+    achieved: >-
+      Describes the kōwhai as a short-day plant (SDP) that flowers when
+      nights lengthen beyond a critical length, with evidence that it
+      blooms in late winter to early spring.
+    merit: >-
+      Explains that short-day plants are induced to flower after nights
+      reach a critical length, and relates the late-winter flowering of
+      kōwhai to the selective advantage of timing reproduction before
+      summer water stress or frost damage.
+    excellence: >-
+      Discusses how the circannual rhythm controlled by a biological
+      clock ensures kōwhai flowers at an optimal time — early enough to
+      avoid summer drought but late enough to avoid frost — and links
+      this to synchronisation with bumblebee pollinator activity, ensuring
+      cross-pollination and maximising reproductive success.
+    standard_code: AS91603-4
+    source_ref: NZQA AS91603 2024 exam, Question Two
+  - id: animal_taxis_chemotaxis
+    concept: animal_taxis_chemotaxis
+    description: >-
+      Identify and explain taxis responses in animals, particularly
+      chemotaxis towards food sources.
+    achieved: >-
+      Describes the bumblebee's movement towards kōwhai nectar as
+      positive chemotaxis (or positive trophotaxis) — directed movement
+      towards a chemical stimulus.
+    merit: >-
+      Explains that the bumblebee detects volatile organic compounds
+      released by kōwhai nectar and moves along the chemical gradient
+      directly to the food source, saving energy and time that can be
+      redirected to safety or visiting more flowers.
+    excellence: >-
+      Discusses how positive chemotaxis provides a selective advantage
+      to both the bumblebee (efficient foraging, energy conservation)
+      and the kōwhai (reliable pollinator attraction), and links the
+      mutualistic relationship to reproductive success of both species
+      through cross-pollination.
+    standard_code: AS91603-5
+    source_ref: NZQA AS91603 2024 exam, Question Two
+  - id: biological_clocks_entrainment
+    concept: biological_clocks_entrainment
+    description: >-
+      Explain biological clocks, endogenous rhythms, entrainment, and
+      zeitgebers, and their role in synchronising life processes.
+    achieved: >-
+      Defines biological clocks as cells or groups of cells that measure
+      time, and describes entrainment as the resetting of the clock by
+      environmental factors (zeitgebers) such as light onset or darkness.
+    merit: >-
+      Explains that the bumblebee maintains an endogenous circadian
+      rhythm under constant light (evidenced by the actogram showing
+      periodic foraging rather than continuous activity), and that the
+      kōwhai's circannual flowering rhythm is entrained by photoperiod
+      as the zeitgeber.
+    excellence: >-
+      Discusses how biological clocks in both kōwhai and bumblebee are
+      entrained to environmental factors to ensure flowering coincides
+      with pollinator activity — the kōwhai's circannual clock entrained
+      by night length, the bumblebee's circadian clock entrained by
+      light intensity and temperature — and evaluates how this
+      synchronisation ensures cross-pollination and reproductive success
+      for both species.
+    standard_code: AS91603-6
+    source_ref: NZQA AS91603 2024 exam, Question Two
+  - id: cooperative_breeding_kin_selection
+    concept: cooperative_breeding_kin_selection
+    description: >-
+      Explain cooperative breeding, kin selection, altruism, and
+      territory defence, and how they drive reproductive success.
+    achieved: >-
+      Defines territory as a defended area with defined boundaries, and
+      kin selection as altruism towards genetic relatives; and describes
+      an advantage of group behaviour such as cooperative food gathering.
+    merit: >-
+      Explains that kin selection operates because helper-males share
+      alleles with chicks, so assisting chick survival passes on their
+      own genes indirectly; and that non-related females do not assist
+      because they share insufficient alleles to justify the altruistic
+      trade-off; and explains how a defended territory increases access
+      to resources.
+    excellence: >-
+      Discusses how cooperative breeding and kin selection together
+      drive reproductive success in babblers — helper-males ensure chick
+      survival through cooperative nest-building and food gathering,
+      passing on shared alleles indirectly; social preening strengthens
+      bonds and removes parasites; territory defence secures resources;
+      and the exclusion of non-related females from altruistic behaviour
+      confirms kin selection is operating, ensuring the continuation of
+      shared genes and the cooperative breeding system.
+    standard_code: AS91603-7
+    source_ref: NZQA AS91603 2024 exam, Question Three

@@ -1,17 +1,151 @@
 gold_set:
-- id: g01
-  concept: earth_science
-  question: Name the three main types of rock and briefly describe how one type can
-    become another.
-  student_answer: Igneous, sedimentary, and metamorphic. For example, sedimentary
-    rock can be buried and subjected to heat and pressure to become metamorphic rock.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: earth_science
-  question: Describe how a convergent plate boundary can create mountains or volcanoes.
-  student_answer: At a convergent boundary two plates move towards each other. If
-    both are continental, crust is pushed upwards to form mountains. If one plate
-    is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-  expected_band: M
-  source: iKnow-generated
+  - id: es01
+    concept: basaltic_magma_properties
+    question: >-
+      Complete the table for basaltic magma: state whether temperature, silica
+      content, viscosity, and gas content are high, low, or intermediate.
+    student_answer: >-
+      Basaltic magma: temperature = high, silica = low, viscosity = low,
+      gas = low.
+    expected_band: A
+    source: NZQA AS91191 2024 exam Q1(a)
+  - id: es02
+    concept: basaltic_magma_properties
+    question: >-
+      Explain how the Auckland volcanic field eruptions formed from one
+      basaltic magma source.
+    student_answer: >-
+      There is a hotspot of molten rock about 100 km below Auckland. The magma
+      rises through cracks in the crust because it is less dense than the
+      surrounding rock. Each eruption uses a new pathway, so volcanoes form in
+      different places across the field.
+    expected_band: M
+    source: NZQA AS91191 2024 exam Q1(b)
+  - id: es03
+    concept: basaltic_eruption_types
+    question: >-
+      Explain the different types of basaltic eruption in the Auckland
+      volcanic field, including the role of water, eruption stages,
+      explosiveness, and volcanic features formed.
+    student_answer: >-
+      When magma meets water it explodes and makes a tuff ring. Then it makes
+      scoria cones and lava flows.
+    expected_band: A
+    source: NZQA AS91191 2024 exam Q1(c)
+  - id: es04
+    concept: plate_tectonics_earthquakes
+    question: >-
+      Explain the difference between the focus and epicentre of an earthquake,
+      referring to the 2023 Kāpiti Coast earthquake (50 km NW of Paraparaumu,
+      depth 54 km).
+    student_answer: >-
+      The focus is where the earthquake starts underground, 54 km deep. The
+      epicentre is the point on the surface directly above it, 50 km NW of
+      Paraparaumu.
+    expected_band: A
+    source: NZQA AS91191 2024 exam Q2(a)
+  - id: es05
+    concept: plate_tectonics_earthquakes
+    question: >-
+      Explain how tectonic processes led to the Kāpiti Coast earthquake
+      occurring over 100 km from the plate boundary. Name the plates, describe
+      their motion, state which plate the earthquake was in, and link plate
+      movement to the large magnitude.
+    student_answer: >-
+      The North Island is on the Australian plate. The Pacific plate subducts
+      beneath it from the east. Stress builds up in the Australian plate as the
+      plates converge. Over time this stress is transferred into the plate far
+      from the boundary. A fault off the Kāpiti Coast in the Australian plate
+      ruptured, releasing energy as a magnitude 6.0 earthquake. The large
+      magnitude is because a lot of stress had built up from the ongoing
+      subduction.
+    expected_band: M
+    source: NZQA AS91191 2024 exam Q2(b)
+  - id: es06
+    concept: seismic_waves_depth
+    question: >-
+      Explain why the Kāpiti Coast earthquake (54 km depth, magnitude 6.0) was
+      felt by so many people across the country with little to no damage.
+    student_answer: >-
+      The waves lost energy travelling through 54 km of rock so there was less
+      shaking at the surface. The waves also spread out from the deep focus so
+      it was felt over a big area. Damage is caused by surface shaking, so
+      less energy at the surface meant less damage.
+    expected_band: M
+    source: NZQA AS91191 2024 exam Q2(c)
+  - id: es07
+    concept: tsunami_generation_waves
+    question: >-
+      Explain how a rupture along a fault line results in the seafloor
+      uplifting, causing a tsunami, and how the tsunami wave changes as it
+      approaches the shoreline.
+    student_answer: >-
+      The fault moves and the seafloor goes up, pushing the water up to make
+      a tsunami. The wave gets bigger near the shore.
+    expected_band: A
+    source: NZQA AS91191 2024 exam Q3(b)
+  - id: es08
+    concept: tsunami_generation_waves
+    question: >-
+      Explain how a rupture along a fault line results in a tsunami, including
+      energy changes and the speed, wavelength, and amplitude in deep and
+      shallow water.
+    student_answer: >-
+      Stress builds as elastic potential energy on the fault. When it ruptures,
+      one side moves up, converting to kinetic energy. The rising seafloor
+      displaces the water column, generating a tsunami. In deep water the wave
+      is fast with long wavelength and small amplitude. In shallow water,
+      friction with the seafloor slows it down, the wavelength shortens, and
+      the amplitude increases.
+    expected_band: M
+    source: NZQA AS91191 2024 exam Q3(b)
+  - id: es09
+    concept: tsunami_runup_inundation
+    question: >-
+      Explain what is meant by run-up height and inundation of a tsunami, and
+      why these differ for different locations. Goose Bay recorded 6.9 m
+      run-up; Oaro recorded 5.3 m with 250 m inundation.
+    student_answer: >-
+      Run-up height is how high the water goes up onshore above sea level.
+      Inundation is how far the water goes inland. They are different at
+      different places because of the shape of the land. Flat places let water
+      go further inland so more inundation. Steep places force water up so
+      more run-up. Goose Bay probably had steep cliffs and Oaro had flatter
+      land. Other things like the direction the wave comes from and river
+      channels also matter.
+    expected_band: E
+    source: NZQA AS91191 2024 exam Q3(c)
+  - id: es10
+    concept: basaltic_magma_properties
+    question: >-
+      Explain how the Auckland volcanic field eruptions formed from one
+      basaltic magma source, including how magma rises from the mantle.
+    student_answer: >-
+      The magma is hot so it comes up.
+    expected_band: N
+    source: iKnow-generated (no coherent reasoning)
+  - id: es11
+    concept: basaltic_eruption_types
+    question: >-
+      Compare subaerial and submarine basaltic eruptions in the Auckland
+      volcanic field, covering the role of water, eruption stages,
+      explosiveness, and volcanic features.
+    student_answer: >-
+      Both use the same basaltic magma. Submarine eruptions start explosive
+      because water turns to steam when it meets magma, making tuff rings.
+      Once water is cut off or on dry land, fire fountains build scoria cones.
+      Later, low-viscosity lava flows spread out making shield volcanoes like
+      Rangitoto. The main difference is the explosive water stage in submarine
+      eruptions versus the effusive start on dry land, but both end with lava
+      flows and cones from the same magma.
+    expected_band: E
+    source: NZQA AS91191 2024 exam Q1(c)
+  - id: es12
+    concept: plate_tectonics_earthquakes
+    question: >-
+      Explain how tectonic processes led to the Kāpiti Coast earthquake over
+      100 km from the plate boundary.
+    student_answer: >-
+      The plates moved and caused an earthquake near Paraparaumu.
+    expected_band: N
+    source: iKnow-generated (no coherent reasoning)

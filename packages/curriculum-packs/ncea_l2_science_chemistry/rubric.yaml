@@ -1,19 +1,49 @@
 criteria:
-- id: chemistry_conceptual_understanding
-  concept: chemistry
-  description: Demonstrate understanding of chemistry ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple chemistry ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91164'
-  source_ref: NZQA AS91164 — Chemistry; iKnow generated content pending official verification
-- id: chemistry_problem_solving
-  concept: chemistry
-  description: Apply chemistry knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91164'
-  source_ref: NZQA AS91164 — Chemistry; iKnow generated content pending official verification
+  - id: lewis_shapes
+    concept: lewis_shapes
+    description: Draw Lewis structures and determine molecular shapes using VSEPR theory.
+    achieved: Draws correct Lewis structures OR identifies correct shapes for simple molecules.
+    merit: Links total number of electron density regions around the central atom to arrangement, bond angle, and shape for one molecule using repulsion theory.
+    excellence: Explains bond angles and shapes of both molecules by referring to regions of electron density, repulsion theory, and bonding AND non-bonding electron areas (lone pairs).
+    standard_code: AS91164-1
+    source_ref: NZQA AS91164 2024 exam, Question One (a) and (b)
+  - id: molecular_polarity
+    concept: molecular_polarity
+    description: Determine and justify the polarity of molecules using electronegativity and symmetry.
+    achieved: Correctly identifies the polarity of a molecule.
+    merit: Links asymmetry of a molecule to non-cancellation or reinforcement of dipoles, or links relative strength of polar bonds to polarity despite symmetry.
+    excellence: Correctly justifies polarity of both molecules with reference to electronegativity differences between atoms in bonds, bond polarity, and symmetry of dipole arrangement.
+    standard_code: AS91164-2
+    source_ref: NZQA AS91164 2024 exam, Question One (c)
+  - id: enthalpy_calculations
+    concept: enthalpy_calculations
+    description: Calculate enthalpy changes, mass from energy released, and compare energy output of fuels.
+    achieved: Performs one step of a stoichiometric enthalpy calculation correctly, or correctly labels an energy diagram with reactants, products, and enthalpy change.
+    merit: Calculates the correct answer for a multi-step enthalpy calculation (e.g. moles from energy, mass from moles) with correct process and units.
+    excellence: Calculates and compares energy output per unit mass for two fuels with correct process, units, and significant figures, demonstrating full understanding of the stoichiometric relationship.
+    standard_code: AS91164-3
+    source_ref: NZQA AS91164 2024 exam, Question One (d) and Question Three (a)
+  - id: bond_energy
+    concept: bond_energy
+    description: Use average bond energies to calculate enthalpy changes or unknown bond energies.
+    achieved: Correctly calculates total energy of bonds broken OR gives an expression for bonds formed.
+    merit: Sets up the bond energy equation with correct process and minor or no error, relating bonds broken and formed to the enthalpy change.
+    excellence: Calculates an unknown bond energy (or enthalpy change) with correct answer, units, and significant figures, showing full working using the bond energy method.
+    standard_code: AS91164-4
+    source_ref: NZQA AS91164 2024 exam, Question Three (b)
+  - id: solid_structure_properties
+    concept: solid_structure_properties
+    description: Classify solids by type and link structure and bonding to physical properties including melting point, conductivity, and malleability.
+    achieved: Identifies the type of solid, type of particle, or attractive forces for a given substance, or describes the structure of a metallic solid.
+    merit: Links strength of forces between particles to the energy requirement for melting for one substance, or links conductivity to delocalised electrons, or identifies non-directional bonds for malleability.
+    excellence: Links structure and bonding in each substance to the difference in properties (e.g. melting point, conductivity, malleability), and comprehensively explains properties of metals and links to their uses.
+    standard_code: AS91164-5
+    source_ref: NZQA AS91164 2024 exam, Question Two (a), (b) and Question Three (c)
+  - id: solubility
+    concept: solubility
+    description: Explain solubility in terms of polarity, relative strength of attractive forces, and like-dissolves-like.
+    achieved: Identifies a substance as polar or non-polar, or identifies that attractions between solute and solvent are needed for dissolution.
+    merit: Links relative strength of attractive forces between solute and solvent particles to solubility for one solute, or links polarity to solubility.
+    excellence: Justifies solubility of both solutes with reference to polarity, relative strength of attractive forces, need to overcome existing forces, and explains why a non-polar solute would dissolve in a non-polar solvent.
+    standard_code: AS91164-6
+    source_ref: NZQA AS91164 2024 exam, Question Two (c)

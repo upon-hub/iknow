@@ -1,39 +1,331 @@
 phases:
   anchor:
-    question: Name the three main types of rock and briefly describe how one type can become another.
+    question: >-
+      The Auckland volcanic field contains over 53 volcanic eruptions from one
+      basaltic magma source. Complete the table: for basaltic magma, state
+      whether temperature, silica content, viscosity, and gas content are
+      high, low, or intermediate. Then explain what the focus and epicentre
+      of an earthquake are, using the 2023 Kāpiti Coast earthquake (depth
+      54 km, 50 km NW of Paraparaumu) as your example.
     sample_answers:
-      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock can be buried and subjected to heat and pressure to become metamorphic rock.
-      weak: 'There are three types: igneous, sedimentary, metamorphic.'
+      strong: >-
+        Basaltic magma: temperature = high, silica = low, viscosity = low,
+        gas = low. The focus is the point below the surface where the rupture
+        occurs — for the Kāpiti Coast earthquake this was 54 km deep. The
+        epicentre is the point on the surface directly above the focus —
+        50 km NW of Paraparaumu.
+      weak: >-
+        Basaltic magma is hot. The epicentre is where the earthquake happens.
   standard_practice:
-    question: Describe how a convergent plate boundary can create mountains or volcanoes.
+    question: >-
+      (a) Explain, in detail, how tectonic processes led to the Kāpiti Coast
+      earthquake occurring off the west coast of the North Island over 100 km
+      away from the plate boundary. In your answer, name the tectonic plates
+      involved and their motion, state which plate the earthquake occurred in,
+      and link the plate movement to this large magnitude earthquake.
+      (b) Explain, in detail, how a rupture along a fault line can result in
+      the seafloor uplifting, causing a tsunami, and how a tsunami wave changes
+      as it approaches the shoreline. Consider energy changes, speed,
+      wavelength, and amplitude in deep and shallow water.
     sample_answers:
-      strong: At a convergent boundary two plates move towards each other. If both are continental, crust is pushed upwards to form mountains. If one plate is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-      weak: Plates crash together and make mountains or volcanoes.
+      strong: >-
+        (a) The North Island sits on the Australian (continental) plate. Off
+        the east coast, the Pacific (oceanic) plate converges and subducts
+        beneath the Australian plate. As the plates converge, stress (elastic
+        potential energy) builds up over time in the overriding Australian
+        plate. Over 100 km from the boundary, the rock eventually cannot
+        withstand the stress and ruptures along a fault off the Kāpiti Coast,
+        releasing large amounts of kinetic energy as an earthquake. The
+        earthquake occurred within the Australian plate.
+        (b) An earthquake rupture along a fault causes one side to move
+        upwards, converting elastic potential energy to kinetic energy. The
+        rising seafloor displaces the water column above it, generating a
+        tsunami. In deep water the wave travels at high speed with long
+        wavelength and small amplitude. As it approaches shallow water,
+        friction with the seafloor slows the wave, the wavelength shortens,
+        and the amplitude increases.
+      weak: >-
+        (a) The plates moved and caused an earthquake. (b) A fault moves and
+        makes a big wave that gets taller near the shore.
   transfer_challenge:
-    question: Explain why earthquakes are common along the Pacific Ring of Fire.
+    question: >-
+      The highest tsunami from the 2016 Kaikōura earthquake was recorded at
+      Goose Bay with a run-up height of 6.9 m above tide level, while at Oaro
+      the height was 5.3 m with inundation extending 250 m inland. Explain,
+      in detail, what is meant by run-up height and inundation of a tsunami,
+      and why these differ for different locations. In your answer, consider
+      coastal topography, energy focusing, and any other relevant factors,
+      and compare the Auckland volcanic field's subaerial versus submarine
+      eruptions in terms of how water changes the eruption style and the
+      volcanic features formed.
     sample_answers:
-      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and interact. Subduction, collision, and transform boundaries release stored energy as earthquakes, and subduction also produces magma that forms volcanoes.
-      weak: There are lots of plate boundaries there.
+      strong: >-
+        Run-up height is the maximum vertical height onshore above mean sea
+        level reached by the tsunami. Inundation is the horizontal distance
+        the tsunami travels inland from the coastline. These differ by
+        location because of coastal topography: flat shorelines offer little
+        resistance, allowing greater inundation distances, while steep cliffs
+        or walls force the wave upward, causing greater run-up height. At
+        Goose Bay (6.9 m), the coastal configuration likely focused energy and
+        the topography forced the wave up. At Oaro (5.3 m but 250 m inundation),
+        flatter terrain allowed the water to travel further inland. Other
+        factors include the travel path of the tsunami, energy focusing by
+        coastal shape, and river channels that can channel water inland for
+        greater inundation in localised areas.
+        The Auckland volcanic field shows both subaerial and submarine basaltic
+        eruptions. When basaltic magma meets seawater or groundwater, the rapid
+        cooling produces explosive steam (phreatomagmatic eruption), forming
+        tuff rings. Once water can no longer reach the magma, or on dry land,
+        fire fountains build scoria cones from loose erupted material. Later
+        stages produce basaltic lava flows that, due to low viscosity, spread
+        long distances forming gentle shield volcanoes like Rangitoto. The key
+        difference is the role of water: submarine eruptions begin explosively
+        (tuff rings) while subaerial eruptions are effusive (scoria cones,
+        lava flows), though both share the same basaltic magma source.
+      weak: >-
+        Run-up is how high the water goes and inundation is how far it goes.
+        Different places have different shapes so the water behaves
+        differently. Volcanoes in Auckland erupt differently in water versus
+        on land.
 concepts:
-  earth_science:
-    explanation: Earth systems interact over timescales from seconds to millions of years. The atmosphere is layered by temperature and composition; weather and climate arise from energy transfer by radiation, conduction, and convection. Ocean currents and wind patterns redistribute heat globally, while the greenhouse effect keeps Earth warm enough for life.
-    worked_example: 'Explain why coastal areas often have milder climates than inland places at the same latitude.
-
-      Step 1: Water has a high specific heat capacity, so it warms and cools slowly.
-
-      Step 2: Sea breezes bring cooler air inland during the day.
-
-      Step 3: At night, sea releases stored heat, warming coastal air.
-
-      Step 4: Inland surfaces heat and cool quickly, giving larger day-night temperature ranges.'
-    your_turn_question: Why does increasing carbon dioxide in the atmosphere tend to raise global average temperature?
-    verification_question: Which property of water makes oceans slow to warm and cool?
+  basaltic_magma_properties:
+    explanation: >-
+      Basaltic magma is characterised by high temperature, low silica content,
+      low viscosity, and low gas content. These properties mean basaltic lava
+      is runny and flows easily, producing relatively gentle effusive eruptions
+      rather than explosive ones. The Auckland volcanic field is an intraplate
+      (hotspot) volcanic field: molten rock forms about 100 km beneath the
+      surface, separates from surrounding rock due to its lower density, and
+      rises through cracks in the crust to erupt at the surface in a new
+      location each time (monogenetic).
+    worked_example: >-
+      Explain how the Auckland volcanic field eruptions formed from one
+      basaltic magma source.
+      Step 1: An active hotspot of molten rock exists about 100 km beneath
+      Auckland. Periodically, rock melts and separates from the surrounding
+      mantle rock.
+      Step 2: The molten rock is less dense than the surrounding rock, so it
+      rises buoyantly through the crust via cracks and weaknesses.
+      Step 3: The magma reaches the surface through a new pathway (monogenetic
+      — each eruption uses a new vent), causing a volcanic eruption in a new
+      location.
+      Step 4: Because the magma is basaltic (high temperature, low viscosity),
+      the lava is runny and flows easily, producing scoria cones, lava flows,
+      and shield volcanoes like Rangitoto.
+    your_turn_question: >-
+      The Auckland volcanic field is described as monogenetic and intraplate.
+      Explain what each of these terms means and how they relate to the
+      basaltic magma source beneath Auckland.
+    verification_question: >-
+      Why does basaltic magma produce less explosive eruptions than andesitic
+      or rhyolitic magma?
     hint_ladder:
-    - CO₂ is a greenhouse gas that absorbs outgoing infrared radiation.
-    - More CO₂ means more heat is trapped in the lower atmosphere.
-    - This shifts the energy balance toward warming.
-    - Water’s high specific heat capacity moderates coastal temperatures.
-    source_ref: NZQA AS91191 — Earth Science; iKnow generated content pending official verification
-    standard_code: '91191'
+      - 'State the four properties: high temperature, low silica, low viscosity, low gas.'
+      - 'Explain that low viscosity means the lava is runny and gas escapes easily.'
+      - 'Link density difference to why magma rises through the crust.'
+      - 'Answer: monogenetic means each volcano erupts once from a new vent; intraplate means it is not at a plate boundary but fed by a hotspot.'
+    source_ref: NZQA AS91191 2024 exam, Question One (a) and (b)
+    standard_code: AS91191-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  basaltic_eruption_types:
+    explanation: >-
+      Basaltic eruptions in the Auckland volcanic field occur both on land and
+      under water. When basaltic magma contacts seawater or groundwater, the
+      rapid cooling turns water to steam, causing an explosive
+      phreatomagmatic eruption that builds a tuff ring. Once water can no
+      longer reach the magma, or on dry land, fire fountains eject loose
+      material forming scoria cones. Later stages produce lava flows from the
+      cone base; because basaltic lava has low viscosity, it spreads long
+      distances, forming gentle-sloping shield volcanoes.
+    worked_example: >-
+      Compare subaerial and submarine basaltic eruptions in the Auckland
+      volcanic field.
+      Stage 1 (phreatomagmatic): If magma meets water (submarine or
+      groundwater), rapid cooling creates explosive steam, forming a tuff ring.
+      This can happen in both settings if water is present.
+      Stage 2 (fire fountain): Once water is excluded or on dry land, fire
+      fountains build scoria cones from loose pyroclastic material.
+      Stage 3 (lava flows): Low-viscosity basaltic lava flows from the cone
+      base, spreading widely to form shield volcanoes (e.g. Rangitoto).
+      Similarity: both share the same basaltic magma source and progress
+      through eruption stages. Difference: submarine eruptions begin with
+      explosive water-magma interaction (tuff rings) while dry subaerial
+      eruptions are more effusive from the start (scoria cones, lava flows).
+    your_turn_question: >-
+      Explain why the first stage of a submarine basaltic eruption is typically
+      more explosive than the first stage of a dry subaerial eruption, and
+      describe the volcanic feature each stage produces.
+    verification_question: >-
+      What causes the transition from an explosive phreatomagmatic stage to an
+      effusive fire-fountain stage during a basaltic eruption?
+    hint_ladder:
+      - 'Consider what happens when cold water meets hot magma.'
+      - 'Rapid cooling turns water to steam — explosive expansion.'
+      - 'Once water is excluded, the eruption becomes effusive (fire fountains).'
+      - 'Answer: phreatomagmatic stage forms tuff rings; effusive stage forms scoria cones and lava flows / shield volcanoes.'
+    source_ref: NZQA AS91191 2024 exam, Question One (c)
+    standard_code: AS91191-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  plate_tectonics_earthquakes:
+    explanation: >-
+      The North Island of New Zealand sits on the Australian (continental)
+      plate. Off the east coast, the Pacific (oceanic) plate converges and
+      subducts beneath the Australian plate. As the plates converge, stress
+      (elastic potential energy) builds up over time. Although the plate
+      boundary is over 100 km east, the subduction process transfers stress
+      into the overriding Australian plate. When the rock cannot withstand
+      further stress, a rupture occurs along a fault within the Australian
+      plate (e.g. off the Kāpiti Coast), releasing kinetic energy as an
+      earthquake. The focus is where the rupture occurs below ground; the
+      epicentre is directly above it on the surface.
+    worked_example: >-
+      Explain how tectonic processes led to the Kāpiti Coast earthquake
+      occurring over 100 km from the plate boundary.
+      Step 1: The North Island sits on the Australian plate. The Pacific plate
+      subducts beneath it from the east.
+      Step 2: Convergence builds stress (elastic potential energy) in the
+      overriding Australian plate over time.
+      Step 3: The stress is transferred into the Australian plate far from the
+      boundary — over 100 km inland to the west coast.
+      Step 4: A fault in the Australian plate off the Kāpiti Coast ruptures,
+      releasing stored energy as a magnitude 6.0 earthquake at 54 km depth.
+      Step 5: The earthquake occurred within the Australian plate, not at the
+      boundary itself.
+    your_turn_question: >-
+      Name the two tectonic plates involved in the North Island's plate
+      boundary, describe their relative motion, and explain why an earthquake
+      can occur within the Australian plate over 100 km from the boundary.
+    verification_question: >-
+      What is the difference between the focus and the epicentre of an
+      earthquake?
+    hint_ladder:
+      - 'Identify the two plates: Australian (continental) and Pacific (oceanic).'
+      - 'Describe the motion: Pacific plate subducts beneath the Australian plate.'
+      - 'Explain that stress builds in the overriding plate and can be released on faults far from the boundary.'
+      - 'Answer: focus is the underground rupture point; epicentre is the surface point directly above.'
+    source_ref: NZQA AS91191 2024 exam, Question Two (a) and (b)
+    standard_code: AS91191-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  seismic_waves_depth:
+    explanation: >-
+      When an earthquake occurs, energy radiates from the focus as seismic
+      waves through the crust. Two factors explain why deep earthquakes are
+      felt widely but cause less damage. First, seismic waves lose energy to
+      the surrounding rock as they travel — the further they travel to reach
+      the surface (54 km in the Kāpiti case), the more energy is dissipated,
+      so surface shaking is weaker and causes less damage. Second, as waves
+      travel outward from a deep focus, they spread over a larger area,
+      meaning the quake is felt over a wider region but at lower intensity.
+      Damage is caused by surface shaking intensity, not by the total energy
+      released.
+    worked_example: >-
+      Explain why the 54 km deep Kāpiti Coast earthquake was felt widely but
+      caused little damage.
+      Factor 1 (energy loss): Seismic waves travel 54 km through crust to
+      reach the surface. Energy is lost to surrounding rock along the way, so
+      less energy reaches the surface — less shaking, less damage.
+      Factor 2 (spreading): Waves from a deep focus spread over a larger
+      area by the time they reach the surface, so the quake is felt across a
+      wide region (Auckland to Christchurch) but at low intensity.
+      Factor 3 (damage mechanism): Damage is caused by surface shaking
+      intensity. With less energy at the surface, the shaking was insufficient
+      to cause significant damage despite the magnitude 6.0.
+    your_turn_question: >-
+      A shallow earthquake (10 km depth) and a deep earthquake (50 km depth)
+      both have magnitude 6.0. Explain which one would cause more damage near
+      the epicentre and which would be felt over a larger area, and why.
+    verification_question: >-
+      What causes damage to infrastructure during an earthquake — the total
+      energy released or the intensity of surface shaking?
+    hint_ladder:
+      - 'Consider how far the waves must travel to reach the surface.'
+      - 'More travel means more energy lost to surrounding rock.'
+      - 'Waves from a deeper focus spread over a larger area at the surface.'
+      - 'Answer: the shallow quake causes more damage (less energy lost); the deep quake is felt over a wider area (more spreading). Damage is caused by surface shaking intensity.'
+    source_ref: NZQA AS91191 2024 exam, Question Two (c)
+    standard_code: AS91191-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  tsunami_generation_waves:
+    explanation: >-
+      A tsunami is a series of waves caused by the physical displacement of
+      the water column, typically by an earthquake, volcanic eruption, or
+      landslide. In the Kaikōura case, a fault rupture caused one side of the
+      fault to move upward, converting stored elastic potential energy into
+      kinetic energy. The rising seafloor displaced the water column above it,
+      generating a tsunami that radiated outward in all directions. In deep
+      water, the tsunami travels at high speed with long wavelength and small
+      amplitude. As it approaches shallow coastal water, friction with the
+      seafloor slows the wave, the wavelength shortens, and the amplitude
+      increases — the wave "bunches up" and grows taller.
+    worked_example: >-
+      Explain how the Kaikōura fault rupture generated a tsunami and how the
+      wave changed approaching shore.
+      Step 1: Stress builds along the fault as elastic potential energy.
+      Step 2: The rupture releases energy — one side of the fault moves
+      upward (kinetic energy), uplifting the seafloor.
+      Step 3: The rising seafloor displaces the water column upward,
+      generating a tsunami that moves out in all directions.
+      Step 4: In deep water — high speed, long wavelength, small amplitude.
+      Step 5: In shallow water — friction with seafloor slows the wave,
+      wavelength shortens, amplitude increases (wave grows taller).
+    your_turn_question: >-
+      Describe the energy transformations that occur from the build-up of
+      stress on a fault to the arrival of a tsunami at the shoreline, and
+      explain why the wave grows taller as it approaches the coast.
+    verification_question: >-
+      What happens to the speed, wavelength, and amplitude of a tsunami as it
+      moves from deep to shallow water?
+    hint_ladder:
+      - 'Start with elastic potential energy stored in the stressed fault.'
+      - 'Rupture converts it to kinetic energy — seafloor moves up.'
+      - 'Displaced water column generates the tsunami; it radiates outward.'
+      - 'Answer: in deep water — high speed, long wavelength, small amplitude. In shallow water — speed decreases, wavelength shortens, amplitude increases due to seafloor friction.'
+    source_ref: NZQA AS91191 2024 exam, Question Three (a) and (b)
+    standard_code: AS91191-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  tsunami_runup_inundation:
+    explanation: >-
+      Run-up height is the maximum vertical height onshore above mean sea
+      level reached by a tsunami. Inundation is the horizontal distance the
+      tsunami travels inland from the coastline. These differ by location
+      because of coastal topography: flat shorelines offer little resistance,
+      allowing water to continue inland for greater inundation distances,
+      while steep cliffs or walls force the wave upward, causing greater
+      run-up height. Other factors include how tsunami energy is focused by
+      coastal configuration, the travel path of the wave, and river channels
+      that can channel water inland for greater localised inundation.
+    worked_example: >-
+      Explain why Goose Bay recorded a 6.9 m run-up while Oaro recorded 5.3 m
+      with 250 m inundation.
+      Step 1: Run-up height = maximum vertical height above sea level onshore.
+      Inundation = horizontal distance travelled inland.
+      Step 2: At Goose Bay (6.9 m run-up), the coastal topography likely
+      included steep features that forced the wave upward, increasing run-up
+      height.
+      Step 3: At Oaro (5.3 m run-up, 250 m inundation), flatter terrain
+      allowed water to spread inland rather than forced upward, giving lower
+      run-up but greater inundation distance.
+      Step 4: Other factors — energy focusing by coastal shape, the wave's
+      travel path, and river channels — can further vary both measurements
+      between locations.
+    your_turn_question: >-
+      Two coastal towns are hit by the same tsunami. Town A has a steep cliff
+      coastline; Town B has a flat beach. Predict which town would have a
+      greater run-up height and which would have greater inundation, and
+      explain why.
+    verification_question: >-
+      What is the difference between run-up height and inundation distance?
+    hint_ladder:
+      - 'Define run-up height (vertical) and inundation (horizontal).'
+      - 'Consider how coastal shape affects the wave: cliffs force water up, flat land lets it flow inland.'
+      - 'Mention other factors: energy focusing, travel path, river channels.'
+      - 'Answer: Town A (cliff) has greater run-up height; Town B (flat) has greater inundation. Cliffs force the wave upward; flat terrain allows it to flow inland.'
+    source_ref: NZQA AS91191 2024 exam, Question Three (c)
+    standard_code: AS91191-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

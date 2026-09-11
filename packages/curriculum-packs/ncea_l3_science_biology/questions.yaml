@@ -1,37 +1,380 @@
 phases:
   anchor:
-    question: List three characteristics shared by all living organisms.
+    question: >-
+      The kauri snail (pūpū-rangi) is most active at night. Describe one
+      advantage and one disadvantage of being nocturnal for the kauri
+      snail, and identify the type of relationship between the kauri
+      snail and the nocturnal possum.
     sample_answers:
-      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete waste, move, and obtain nutrition. Any three of these are correct.
-      weak: They are alive because they breathe and eat.
+      strong: >-
+        Advantage: being active at night means the snail's food
+        (earthworms) comes to the soil surface, and the snail avoids
+        desiccation from the sun. Disadvantage: being nocturnal makes the
+        snail vulnerable to nocturnal predators such as possums and
+        hedgehogs, which hunt at night. The relationship between the
+        kauri snail and the possum is predation — the possum hunts and
+        kills the snail for food (positive for possum, negative for
+        snail).
+      weak: >-
+        The snail is active at night. Possums eat snails.
   standard_practice:
-    question: Describe the role of the cell membrane and the nucleus in an animal cell.
+    question: >-
+      (a) Explain the auxin mechanism that causes negative geotropism in
+      kōwhai shoots, and state the selective advantage of this response.
+      (b) The kōwhai is a short-day plant. Explain what this means and
+      why flowering in late winter to early spring provides a selective
+      advantage. (c) Define kin selection and explain why helper-males
+      in the chestnut-crowned babbler assist with chick-rearing while
+      non-related females do not.
     sample_answers:
-      strong: The cell membrane controls what enters and leaves the cell. The nucleus contains genetic material and controls the cell's activities.
-      weak: The nucleus is the brain and the membrane is the skin of the cell.
+      strong: >-
+        (a) Auxin is produced in meristematic regions and migrates to the
+        lower side of the shoot when the shoot is horizontal. Auxin
+        causes cell elongation by increasing cell wall permeability, so
+        the lower cells elongate faster than the upper cells, bending the
+        shoot upwards (away from gravity). The advantage is rapid growth
+        towards light for photosynthesis, outcompeting surrounding plants.
+        (b) A short-day plant is induced to flower when nights lengthen
+        beyond a critical length. The kōwhai flowers in late winter to
+        early spring because nights are long enough to trigger flowering.
+        This timing avoids frost damage to early blooms and avoids summer
+        drought, and coincides with bumblebee pollinator activity. (c)
+        Kin selection is altruism towards genetic relatives. Helper-males
+        share alleles with the chicks (e.g. as uncles), so by helping
+        chicks survive they increase the chance their own alleles are
+        passed on indirectly. Non-related females share insufficient
+        alleles with the chicks, so the altruistic trade-off is not
+        worthwhile for them.
+      weak: >-
+        (a) Auxin makes the plant grow up. (b) Short-day plants flower
+        when days are short. (c) Helper-males help because they are
+        related.
   transfer_challenge:
-    question: A plant cell and an animal cell both contain mitochondria and a nucleus. Explain why a plant cell can make its own food but an animal cell cannot.
+    question: >-
+      Evaluate how biological clocks and entrainment ensure the
+      reproductive success of both the kōwhai and the bumblebee. In your
+      answer, discuss the circannual rhythm of the kōwhai entrained by
+      photoperiod, the circadian rhythm of the bumblebee evidenced by
+      the Arctic actogram under constant light, and how the
+      synchronisation of flowering and pollinator activity through
+      biological clocks provides a selective advantage for both species.
     sample_answers:
-      strong: Plant cells contain chloroplasts with chlorophyll, which trap light energy for photosynthesis. Animal cells lack chloroplasts, so they cannot photosynthesise and must obtain food from other organisms.
-      weak: Plants have chloroplasts and animals don't.
+      strong: >-
+        The kōwhai has a circannual rhythm controlled by a biological
+        clock that is entrained by photoperiod (night length) as the
+        zeitgeber. When nights reach a critical length in late winter,
+        the clock triggers flowering. This ensures blooms appear at an
+        optimal time — avoiding frost damage from too-early flowering
+        and avoiding summer water stress — and crucially coincides with
+        when bumblebee pollinators are active. The bumblebee has an
+        endogenous circadian rhythm, evidenced by the Arctic actogram
+        showing periodic foraging bursts under 24-hour constant light
+        rather than continuous foraging. In New Zealand, this circadian
+        clock is entrained by light intensity and temperature zeitgebers,
+        making bees more active during cooler parts of the day. The
+        biological clocks of both species are entrained to environmental
+        factors so that flowering and pollinator activity synchronise,
+        ensuring cross-pollination. This increases genetic diversity in
+        the kōwhai population and ensures a reliable nectar source for
+        the bumblebee, maximising reproductive success for both.
+      weak: >-
+        Biological clocks tell plants and animals when to do things. The
+        kōwhai flowers in winter and bees pollinate it.
 concepts:
-  biology:
-    explanation: Advanced biology integrates molecular biology, genetics, ecology, and evolution. DNA replication, transcription, and translation follow precise base-pairing rules; mutations and natural selection drive evolution. Ecosystems are modelled through energy flow, nutrient cycles, and population dynamics, and conclusions are supported by quantitative evidence and uncertainty analysis.
-    worked_example: 'A DNA strand reads 3′-TAC GGC AAT-5′. Write the mRNA codons produced during transcription.
-
-      Step 1: mRNA is built 5′→3′ using the DNA template, pairing A→U, T→A, C→G, G→C.
-
-      Step 2: Complementary mRNA: 5′-AUG CCG UUA-3′.
-
-      Step 3: These codons will be read by ribosomes during translation to assemble amino acids.'
-    your_turn_question: If a DNA template strand is 3′-ATG CCG TTA-5′, what is the corresponding mRNA sequence?
-    verification_question: In transcription, which nitrogenous base in RNA pairs with adenine in DNA?
+  interspecific_relationships:
+    explanation: >-
+      Interspecific relationships describe interactions between different
+      species in an ecosystem. Predation is a positive/negative
+      relationship where one species (predator) hunts and kills another
+      (prey) for food, gaining energy for survival and reproduction.
+      Interspecific competition is a negative/negative relationship where
+      two or more species compete for the same limited resource, meaning
+      each gets less than if the competitor were absent. Understanding
+      these relationships is essential for evaluating why species
+      coexist and how their populations are regulated.
+    worked_example: >-
+      In the 2024 exam, kauri snails, possums, and hedgehogs coexist in
+      Northland. The possum preys on the kauri snail — the possum gains
+      food (energy for survival and reproduction) while snail numbers
+      are reduced (positive/negative = predation). The possum and
+      hedgehog both eat kauri snails, so they are in interspecific
+      competition for the same limited food resource — each species gets
+      fewer snails than if alone (negative/negative = competition).
+      When the hedgehog hibernates in winter, competition pressure on
+      the possum decreases, temporarily benefiting the possum.
+    your_turn_question: >-
+      A stoat is introduced to the Northland forest and begins hunting
+      kauri snails alongside possums and hedgehogs. Identify the
+      relationship between the stoat and the hedgehog, and explain how
+      this additional predator could affect the coexistence of all four
+      species.
+    verification_question: >-
+      Why is interspecific competition described as a negative/negative
+      relationship rather than positive/negative?
     hint_ladder:
-    - 'Identify the template strand direction: mRNA is complementary and antiparallel.'
-    - 'Replace each DNA base with its RNA partner: A→U, T→A, C→G, G→C.'
-    - Write the mRNA 5′ to 3′.
-    - 'Answer: 5′-UAC GGC AAU-3′.'
-    source_ref: NZQA AS91603 — Biology; iKnow generated content pending official verification
-    standard_code: '91603'
+      - Identify what each species eats and whether the resource is limited.
+      - 'Determine the relationship type: predation is positive/negative, competition is negative/negative.'
+      - Explain how each species is affected and link to survival.
+      - >-
+        Answer: Stoat and hedgehog are in interspecific competition for
+        kauri snails (negative/negative). An additional predator reduces
+        snail numbers further, increasing competition among all three
+        predators and potentially driving one predator to switch prey or
+        decline.
+    source_ref: NZQA AS91603 2024 exam, Question One
+    standard_code: AS91603-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  nocturnal_behaviour_hibernation:
+    explanation: >-
+      Nocturnal behaviour means an animal is most active at night. This
+      can provide selective advantages such as synchronising activity
+      with prey availability (e.g. earthworms surface at night),
+      avoiding desiccation in dry conditions, and reducing competition
+      with diurnal species. However, it can also increase vulnerability
+      to nocturnal predators. Hibernation is a state of reduced
+      metabolic activity during unfavourable conditions (e.g. winter),
+      allowing an animal to conserve energy when food is scarce and
+      environmental conditions are harsh, increasing chances of
+      survival.
+    worked_example: >-
+      The kauri snail is nocturnal. Advantage: earthworms (its main
+      food) come to the soil surface at night, and the snail avoids
+      desiccation from the sun. Disadvantage: nocturnal predators like
+      possums and hedgehogs are also active at night, making the snail
+      more vulnerable. The hedgehog hibernates when ground temperature
+      drops below 11 degrees Celsius, conserving energy when food is
+      scarce and cold conditions would require more energy to sustain
+      its warm-blooded metabolism. This increases its survival through
+      winter. Hibernation also temporarily reduces interspecific
+      competition with possums for snails.
+    your_turn_question: >-
+      A small rodent in the same forest is nocturnal and does not
+      hibernate. Explain one advantage and one disadvantage of its
+      nocturnal behaviour, and discuss why not hibernating might be a
+      disadvantage in a cold winter.
+    verification_question: >-
+      How does hibernation increase an animal's chances of survival
+      during winter?
+    hint_ladder:
+      - Think about what nocturnal animals gain by being active at night.
+      - Consider what risks nocturnal animals face from other night-active species.
+      - Relate hibernation to energy conservation and food scarcity.
+      - >-
+        Answer: Advantage — access to nocturnal prey and reduced
+        desiccation. Disadvantage — exposure to nocturnal predators.
+        Not hibernating means the rodent must find food in winter when
+        resources are scarce, risking starvation.
+    source_ref: NZQA AS91603 2024 exam, Question One
+    standard_code: AS91603-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  plant_tropisms_auxin:
+    explanation: >-
+      Tropisms are directional growth responses of plants to
+      environmental stimuli. Negative geotropism (gravitropism) is
+      growth away from gravity, seen in shoots. Positive geotropism is
+      growth towards gravity, seen in roots. Auxin is a plant growth
+      hormone produced in meristematic regions. In a horizontal shoot,
+      auxin migrates to the lower side, causing those cells to elongate
+      faster (by increasing cell wall permeability) than cells on the
+      upper side, bending the shoot upwards. This enables the plant to
+      grow towards light for photosynthesis.
+    worked_example: >-
+      The kōwhai shoot exhibits negative geotropism. Auxin is produced
+      in the meristematic region and migrates to the lower side of the
+      horizontally placed shoot. The auxin causes the lower cells to
+      elongate faster by increasing cell wall permeability, so the shoot
+      bends upwards, growing away from gravity. This allows the kōwhai
+      to grow rapidly out of the soil and up past competing plants to
+      capture light for photosynthesis, producing glucose for respiration
+      and energy for flowering and nectar production.
+    your_turn_question: >-
+      A kōwhai shoot is placed horizontally. Describe the distribution
+      of auxin in the shoot after one hour, and explain how this causes
+      the shoot to bend upwards. State the selective advantage of this
+      response.
+    verification_question: >-
+      Why does auxin cause the lower side of a horizontal shoot to
+      elongate faster than the upper side?
+    hint_ladder:
+      - Recall that auxin is produced in meristematic regions.
+      - Auxin migrates to the lower side of a horizontal shoot due to gravity.
+      - Auxin increases cell wall permeability, causing faster elongation on the lower side.
+      - >-
+        Answer: Auxin accumulates on the lower side, lower cells elongate
+        faster, bending the shoot upwards. Advantage: rapid growth towards
+        light for photosynthesis.
+    source_ref: NZQA AS91603 2024 exam, Question Two
+    standard_code: AS91603-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  photoperiodism_short_day_plants:
+    explanation: >-
+      Photoperiodism is a plant's response to the relative lengths of
+      day and night. Short-day plants (SDPs) are induced to flower when
+      the lengthening night exceeds a critical length (critical night
+      length). Long-day plants flower when nights are shorter than a
+      critical length. The timing of flowering is critical for
+      reproductive success: flowering at the right time ensures blooms
+      are not damaged by frost or drought, and coincides with the
+      availability of pollinators.
+    worked_example: >-
+      The kōwhai is a short-day plant. It flowers in late winter to
+      early spring because the long nights of winter exceed the critical
+      night length, triggering flowering. Evidence: the kōwhai blooms
+      after the winter solstice when nights are long but beginning to
+      shorten. This timing provides a selective advantage because
+      flowering too early risks frost damage to blooms, while flowering
+      in mid-summer risks water stress. Late winter to early spring
+      flowering also coincides with bumblebee pollinator activity,
+      ensuring cross-pollination and reproductive success.
+    your_turn_question: >-
+      A gardener notices that a particular plant flowers in late spring
+      when days are becoming longer. Is this plant more likely a
+      short-day plant or a long-day plant? Explain your reasoning and
+      suggest one selective advantage of this flowering time.
+    verification_question: >-
+      What is the difference between a short-day plant and a long-day
+      plant in terms of critical night length?
+    hint_ladder:
+      - Consider whether the plant flowers when nights are long or short.
+      - Short-day plants flower when nights exceed a critical length; long-day plants flower when nights are shorter.
+      - Relate the flowering time to environmental conditions and pollinator availability.
+      - >-
+        Answer: Long-day plant, because it flowers as days lengthen and
+        nights shorten in late spring. Advantage: warmer temperatures and
+        longer days support seed development, and pollinators are
+        abundant.
+    source_ref: NZQA AS91603 2024 exam, Question Two
+    standard_code: AS91603-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  animal_taxis_chemotaxis:
+    explanation: >-
+      Taxis is a directed movement response of an animal towards
+      (positive) or away from (negative) a stimulus. Chemotaxis is
+      movement towards or away from a chemical gradient. Trophotaxis is
+      movement towards a food source. The bumblebee exhibits positive
+      chemotaxis (or positive trophotaxis) towards kōwhai nectar: it
+      detects volatile organic compounds released by the nectar and
+      moves along the chemical gradient directly to the food source.
+      This saves energy and time compared to random searching.
+    worked_example: >-
+      When a bumblebee detects the volatile organic compounds released
+      by kōwhai nectar, it exhibits positive chemotaxis — directed
+      movement along the chemical gradient towards the nectar source.
+      This means the bee reaches the food source more directly, using
+      less energy and time. The energy saved can be redirected to
+      predator avoidance or visiting more flowers. For the kōwhai, the
+      nectar attracts pollinators, ensuring pollen transfer between
+      flowers and cross-pollination, which increases genetic diversity
+      and reproductive success.
+    your_turn_question: >-
+      A moth is attracted to the scent of a night-blooming flower.
+      Identify the type of taxis response the moth is exhibiting, and
+      explain how this response benefits both the moth and the flower.
+    verification_question: >-
+      What is the difference between chemotaxis and trophotaxis?
+    hint_ladder:
+      - Identify the stimulus (chemical/scent from the flower).
+      - Movement towards a chemical stimulus is positive chemotaxis.
+      - Consider how directed movement saves energy for the animal.
+      - >-
+        Answer: Positive chemotaxis (or trophotaxis). The moth reaches the
+        flower efficiently, saving energy. The flower gets pollinated,
+        ensuring reproductive success.
+    source_ref: NZQA AS91603 2024 exam, Question Two
+    standard_code: AS91603-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  biological_clocks_entrainment:
+    explanation: >-
+      Biological clocks are cells or groups of cells that measure time
+      and generate endogenous rhythms. Circadian rhythms have a period
+      of approximately 24 hours; circannual rhythms have a period of
+      approximately one year. Entrainment is the resetting of the
+      biological clock by environmental factors called zeitgebers (e.g.
+      light onset, temperature, photoperiod). If a rhythm persists under
+      constant conditions (e.g. constant light), it is endogenous. If
+      the rhythm adjusts to environmental cues, it is entrained.
+    worked_example: >-
+      In the 2024 exam, Arctic bumblebees were observed under 24-hour
+      constant light. The actograms showed periodic foraging bursts
+      rather than continuous foraging, demonstrating an endogenous
+      circadian rhythm maintained by a biological clock. In New Zealand,
+      this circadian clock is entrained by light intensity and
+      temperature as zeitgebers, making bees more active during cooler
+      parts of the day. The kōwhai has a circannual rhythm controlled by
+      a biological clock, entrained by photoperiod (night length) as the
+      zeitgeber, triggering flowering in late winter. The biological
+      clocks of both species are entrained so that flowering and
+      pollinator activity synchronise, ensuring cross-pollination and
+      reproductive success.
+    your_turn_question: >-
+      An experiment places bumblebees in constant darkness for several
+      days. The bees continue to show periodic rest-activity cycles.
+      What does this demonstrate about the bumblebee's biological clock,
+      and what would happen if a light-dark cycle was reintroduced?
+    verification_question: >-
+      What is a zeitgeber, and how does it relate to entrainment?
+    hint_ladder:
+      - A rhythm that persists under constant conditions is endogenous.
+      - The biological clock generates the rhythm internally.
+      - When environmental cues return, the clock is entrained (reset) by the zeitgeber.
+      - >-
+        Answer: The continued periodic cycles demonstrate an endogenous
+        circadian rhythm. Reintroducing a light-dark cycle would entrain
+        the clock to the new zeitgeber, resetting the rhythm to match
+        the environmental cycle.
+    source_ref: NZQA AS91603 2024 exam, Question Two
+    standard_code: AS91603-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  cooperative_breeding_kin_selection:
+    explanation: >-
+      Cooperative breeding is a social system where non-breeding
+      individuals help raise offspring that are not their own. Kin
+      selection is altruism towards genetic relatives: individuals
+      assist relatives because helping them survive increases the
+      chance that shared alleles are passed on indirectly. A territory
+      is an area with defined boundaries defended against conspecifics,
+      providing exclusive access to resources. Altruism is costly to
+      the individual but beneficial to relatives who share alleles. The
+      more alleles shared, the greater the altruism shown.
+    worked_example: >-
+      Chestnut-crowned babblers live in groups of up to 25 individuals.
+      They cooperatively build one nest, feed incubating females, and
+      defend the breeding territory. There are about 4 breeding males
+      but up to 12 non-breeding helper-males. The helper-males assist
+      with chick-rearing because they share alleles with the chicks
+      (e.g. as uncles), so by helping chicks survive they increase the
+      chance their own alleles are passed on indirectly (kin selection).
+      Non-related females do not assist because they share insufficient
+      alleles with the chicks to justify the altruistic trade-off. The
+      defended territory gives the group exclusive access to food and
+      nesting resources, increasing survival and reproductive success.
+      Social preening strengthens bonds and removes parasites, further
+      increasing survival.
+    your_turn_question: >-
+      In a babbler group, a helper-male is removed and the chicks'
+      survival rate drops. Explain why this happens in terms of kin
+      selection, and predict whether a non-related female would increase
+      her helping behaviour to compensate.
+    verification_question: >-
+      Why do non-related females not assist with chick-rearing in the
+      babbler group?
+    hint_ladder:
+      - Consider what the helper-male contributes to chick survival.
+      - Relate the helper-male's assistance to shared alleles (kin selection).
+      - Think about whether non-related females share alleles with the chicks.
+      - >-
+        Answer: Without the helper-male, fewer individuals gather food
+        and defend the nest, so chick survival drops. A non-related
+        female would not compensate because she shares insufficient
+        alleles with the chicks, making the altruistic trade-off not
+        worthwhile.
+    source_ref: NZQA AS91603 2024 exam, Question Three
+    standard_code: AS91603-7
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

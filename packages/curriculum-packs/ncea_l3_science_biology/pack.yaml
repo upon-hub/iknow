@@ -1,19 +1,52 @@
 pack_id: ncea_l3_science_biology
 schema_version: 2
 credential_schema: ncea_v2024
-subject: science
+subject: biology
 level: l3
-cluster: biology
-title: NCEA Level 3 Science — Biology
-description: NCEA Level 3 Science Biology topic covering cell structure and function,
-  characteristics of living things, genetics, ecology, and biological processes.
-source: NZQA AS91603 — Biology; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+cluster: environmental_responses
+title: >-
+  NCEA Level 3 Biology — Demonstrate Understanding of the Responses of Plants
+  and Animals to Their External Environment
+description: >-
+  NCEA Level 3 Biology achievement standard 91603 "Demonstrate understanding
+  of the responses of plants and animals to their external environment."
+  Covers interspecific relationships (predation, competition), nocturnal
+  behaviour and hibernation as animal responses, plant tropisms (geotropism
+  and auxin mechanism), photoperiodism (short-day plants), animal taxis
+  responses (chemotaxis), biological clocks and entrainment (circadian and
+  circannual rhythms), and cooperative breeding with kin selection and
+  altruism. Calibrated to the 2024 external exam, which demands relational
+  and extended-abstract reasoning: linking biological ideas to explain why
+  responses provide a selective advantage, evaluating coexistence of
+  species, and discussing how social behaviour leads to reproductive
+  success.
+source: >-
+  NZQA AS91603 — Demonstrate understanding of the responses of plants and
+  animals to their external environment, 2024 exam paper and assessment
+  schedule
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: >-
+    Not Achieved: no response, or isolated fragments with no coherent
+    biological reasoning. Score 0-7 on the 24-point scale.
+  A: >-
+    Achieved: describes the processes within each response and/or the
+    selective advantage provided for the organism in relation to its
+    ecological niche — identifies relationships (predation, competition),
+    defines tropisms or taxis, describes biological clocks, or defines
+    kin selection and territory. Score 8-13.
+  M: >-
+    Merit: uses biological ideas to explain how responses occur and why
+    they provide a selective advantage — explains auxin mechanism in
+    geotropism, links nocturnal behaviour to food availability and
+    predator avoidance, explains kin selection in terms of shared alleles,
+    or relates entrainment to zeitgebers. Score 14-18.
+  E: >-
+    Excellence: links biological ideas to explain why responses provide a
+    selective advantage — evaluates coexistence and survival across
+    multiple species, discusses how biological clocks ensure reproductive
+    synchronisation between plant and pollinator, or analyses how
+    cooperative behaviour and kin selection together drive reproductive
+    success. Links, justifies, compares and contrasts. Score 19-24.
 status: ready

@@ -4,16 +4,36 @@ credential_schema: ncea_v2024
 subject: science
 level: l2
 cluster: chemistry
-title: NCEA Level 2 Science — Chemistry
-description: NCEA Level 2 Science Chemistry topic covering atomic structure, the periodic
-  table, bonding, chemical reactions, and quantitative chemistry.
-source: NZQA AS91164 — Chemistry; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Chemistry — Bonding, Structure, Properties and Energy Changes
+description: >-
+  NCEA Level 2 Chemistry achievement standard 91164 "Demonstrate understanding
+  of bonding, structure, properties and energy changes". Covers Lewis structures
+  and molecular shapes (VSEPR), molecular polarity, enthalpy changes and
+  stoichiometry, bond energy calculations, types of solids and their properties
+  (covalent network, molecular, ionic, metallic), and solubility. Calibrated to
+  the 2024 external exam, which demands relational and extended-abstract
+  reasoning: comparing shapes and bond angles using repulsion theory, justifying
+  polarity with electronegativity and symmetry, linking structure and bonding to
+  macroscopic properties (melting point, conductivity, malleability, solubility),
+  and multi-step enthalpy and bond energy calculations.
+source: "NZQA AS91164 — Demonstrate understanding of bonding, structure, properties and energy changes, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    understanding of bonding, structure, or energy changes. Score 0-7 on the
+    24-point scale.'
+  A: 'Achieved: demonstrates understanding — draws Lewis structures, identifies
+    shapes, classifies solids, identifies polarity, or performs a single-step
+    enthalpy calculation with correct working. Score 8-13.'
+  M: 'Merit: demonstrates in-depth understanding — links electron density
+    regions to shapes and bond angles, links structure and bonding to
+    properties for one substance, or performs multi-step enthalpy calculations
+    with correct process and units. Score 14-18.'
+  E: 'Excellence: demonstrates comprehensive understanding — justifies polarity
+    of both molecules with electronegativity and symmetry, compares and
+    contrasts structure-bonding-property relationships across substances,
+    explains solubility with reference to relative strength of forces, or
+    comprehensively explains metallic properties and links to uses. Score
+    19-24.'
 status: ready

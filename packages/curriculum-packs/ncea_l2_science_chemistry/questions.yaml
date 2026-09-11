@@ -1,37 +1,294 @@
 phases:
   anchor:
-    question: State the number of protons, neutrons, and electrons in an atom of carbon-14 (atomic number 6).
+    question: >-
+      Draw the Lewis structure for NI3 (nitrogen triiodide) and name its shape.
+      State the approximate bond angle around the central atom.
     sample_answers:
-      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons = 14 - 6 = 8.
-      weak: Carbon has 6 protons and 6 electrons.
+      strong: >-
+        Nitrogen is the central atom with 5 valence electrons. It forms three
+        single bonds to iodine atoms, using 3 electrons, leaving one lone pair.
+        So there are 4 regions of electron density (3 bonding + 1 lone pair).
+        The electron arrangement is tetrahedral, giving a bond angle of 109.5
+        degrees. With one lone pair, the molecular shape is trigonal pyramidal.
+        Lewis structure: N in centre with single bonds to three I atoms, and one
+        lone pair on N.
+      weak: >-
+        NI3 is trigonal pyramidal with a 109.5 degree angle.
   standard_practice:
-    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ + H₂O.'
+    question: >-
+      (a) Compare and contrast the shapes and bond angles of SiH4 (silicon
+      tetrahydride) and HNO (azanone). In your answer, refer to regions of
+      electron density, repulsion theory, and lone pairs.
+
+      (b) Silicon dioxide, SiO2, has a melting point of 1700 degrees C, while
+      silicon tetrachloride, SiCl4, has a melting point of -69 degrees C.
+      Explain why there is a difference in melting point, linking to the
+      structure and bonding of each substance.
     sample_answers:
-      strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
-      weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
+      strong: >-
+        (a) SiH4 has four regions of electron density around the central Si atom,
+        all bonding regions with no lone pairs. These repel to maximum separation
+        giving a tetrahedral arrangement with bond angles of 109.5 degrees. Since
+        all four regions are bonded, the molecular shape is also tetrahedral.
+        HNO has three regions of electron density around the central N atom: two
+        bonding regions (to H and O) and one lone pair. These repel to maximum
+        separation giving a trigonal planar arrangement with bond angles of 120
+        degrees. Since one region is a lone pair, the molecular shape is bent,
+        which differs from the parent arrangement due to the lone pair.
+
+        (b) SiO2 is a 3D covalent network solid made of Si and O atoms held
+        together by strong covalent bonds. Large amounts of energy are required
+        to overcome these strong covalent bonds to melt, so the melting point is
+        high. SiCl4 is a molecular substance made of discrete SiCl4 molecules.
+        Within the molecules there are strong covalent bonds, but between the
+        molecules there are only weak intermolecular forces. Only a small amount
+        of energy is needed to break these weak intermolecular forces, so the
+        melting point is much lower.
+      weak: >-
+        (a) SiH4 is tetrahedral with 109.5 degrees. HNO is bent with 120 degrees.
+        (b) SiO2 has strong bonds so high melting point. SiCl4 has weak bonds so
+        low melting point.
   transfer_challenge:
-    question: A student says all atoms of an element have the same mass. Explain why this is not always true.
+    question: >-
+      Silicon tetrachloride, SiCl4, does not dissolve in water, but copper(II)
+      chloride, CuCl2, does. Explain why, in your answer linking to their
+      structure and bonding, including the type of solvent that SiCl4 will
+      dissolve in and why, and describing how CuCl2 dissolves in water with
+      reference to the polarity and relative strength of attractive forces.
     sample_answers:
-      strong: Atoms of the same element have the same number of protons, but they can have different numbers of neutrons. These are isotopes, so they have different masses but the same chemical properties.
-      weak: Isotopes have different numbers of neutrons.
+      strong: >-
+        SiCl4 is a molecular compound with polar Si-Cl bonds arranged
+        symmetrically (tetrahedral), making the molecule non-polar overall.
+        Water is a polar solvent with partially positive H atoms and partially
+        negative O atom. The attractive forces between the non-polar SiCl4 and
+        polar water are not strong enough to overcome the existing attractive
+        forces between water molecules or between SiCl4 molecules. So SiCl4 does
+        not dissolve in water. SiCl4 would dissolve in a non-polar solvent,
+        because the attractive forces between SiCl4 molecules are similar to
+        those between non-polar solvent molecules, so they can replace each
+        other. CuCl2 is an ionic compound. When placed in water, the partially
+        negative O atoms of water attract the positive Cu2+ ions, and the
+        partially positive H atoms attract the negative Cl- ions. These
+        ion-dipole attractions are strong enough to overcome the ionic bonds in
+        the CuCl2 lattice and the forces between water molecules, so CuCl2
+        dissolves.
+      weak: >-
+        SiCl4 is non-polar so it does not dissolve in water. CuCl2 is ionic so
+        it dissolves. SiCl4 dissolves in non-polar solvents.
 concepts:
-  chemistry:
-    explanation: Chemical understanding links structure, bonding, and properties. Ionic compounds form giant lattices with high melting points; covalent substances may be small molecules or giant structures like diamond. Moles link the macroscopic mass to the number of particles, and balanced equations give mole ratios for stoichiometric calculations.
-    worked_example: 'How many moles are in 11 g of carbon dioxide (CO₂)? (M_r = 44 g/mol)
-
-      Step 1: Molar mass of CO₂ = 12 + 2×16 = 44 g/mol.
-
-      Step 2: moles = mass ÷ molar mass = 11 ÷ 44 = 0.25 mol.
-
-      Step 3: This is the amount of CO₂ molecules; it contains 0.25 × 6.02×10²³ molecules.'
-    your_turn_question: 'Calculate the mass of 0.50 mol of calcium carbonate, CaCO₃. (A_r: Ca=40, C=12, O=16)'
-    verification_question: What is the relationship between moles, mass, and molar mass?
+  lewis_shapes:
+    explanation: >-
+      Lewis structures show all valence electrons as bonding pairs (lines) and
+      lone pairs (dots). VSEPR theory states that regions of electron density
+      around a central atom repel each other to positions of maximum separation
+      and minimum repulsion. The total number of electron density regions
+      determines the arrangement and bond angle: 2 regions = linear (180
+      degrees), 3 regions = trigonal planar (120 degrees), 4 regions = tetrahedral
+      (109.5 degrees). Lone pairs occupy space but are not counted in the
+      molecular shape name: 4 regions with 1 lone pair = trigonal pyramidal, 4
+      regions with 2 lone pairs = bent.
+    worked_example: >-
+      Determine the shape of NI3 (nitrogen triiodide).
+      Step 1: N has 5 valence electrons. It bonds to 3 I atoms, using 3
+      electrons for bonding, leaving one lone pair.
+      Step 2: Total electron density regions = 3 bonding + 1 lone pair = 4.
+      Step 3: 4 regions give a tetrahedral arrangement with bond angles of
+      109.5 degrees.
+      Step 4: With 3 bonding and 1 lone pair, the molecular shape is trigonal
+      pyramidal.
+    your_turn_question: >-
+      Draw the Lewis structure for CS2 (carbon disulfide) and name its shape
+      and bond angle.
+    verification_question: >-
+      Why does a molecule with 4 electron density regions and one lone pair
+      have a different shape name from one with 4 regions and no lone pairs?
     hint_ladder:
-    - 'Find the molar mass by adding atomic masses: 40 + 12 + 3×16 = 100 g/mol.'
-    - Use moles = mass / molar mass, rearranged to mass = moles × molar mass.
-    - 'Substitute: mass = 0.50 × 100.'
-    - 'Answer: 50 g.'
-    source_ref: NZQA AS91164 — Chemistry; iKnow generated content pending official verification
-    standard_code: '91164'
+      - Count the valence electrons of the central atom.
+      - Count bonding regions and lone pairs to get total electron density regions.
+      - 'Match the region count to the arrangement: 2 = linear, 3 = trigonal planar, 4 = tetrahedral.'
+      - 'Answer: CS2 has 2 bonding regions and 0 lone pairs on C, so linear, 180 degrees.'
+    source_ref: NZQA AS91164 2024 exam, Question One (a) and (b)
+    standard_code: AS91164-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  molecular_polarity:
+    explanation: >-
+      A molecule is polar if it has polar bonds (due to electronegativity
+      differences between atoms) AND the bond dipoles do not cancel out due to
+      the molecular geometry. In an asymmetric molecule like H2S (bent), the
+      dipoles cannot cancel and the molecule is polar. In a symmetric linear
+      molecule like HCN, the bond dipoles are unequal (C-H vs C-N have different
+      electronegativity differences), so they cannot cancel despite the symmetry,
+      and the molecule is polar. A molecule with identical polar bonds arranged
+      symmetrically (like CO2 or SiCl4) is non-polar because the dipoles cancel.
+    worked_example: >-
+      Justify the polarity of H2S and HCN, which are both polar.
+      H2S: S is more electronegative than H, so the S-H bonds are polar. H2S
+      has a bent shape with two lone pairs on S, so the bond dipoles are
+      asymmetrically arranged and cannot cancel. The molecule is polar.
+      HCN: The C-N bond is polar (N is more electronegative) and the C-H bond
+      is polar (C is more electronegative than H). HCN is linear and symmetric,
+      but the bond dipoles are unequal, so they cannot cancel. The dipole
+      reinforces, so the molecule is polar.
+    your_turn_question: >-
+      Explain why SiCl4 is non-polar even though the Si-Cl bonds are polar.
+    verification_question: >-
+      What two factors must be considered to determine if a molecule is polar?
+    hint_ladder:
+      - Identify if the individual bonds are polar using electronegativity differences.
+      - Determine the molecular shape using VSEPR.
+      - 'Check if the bond dipoles cancel: symmetric arrangement with equal dipoles = non-polar.'
+      - 'Answer: SiCl4 is tetrahedral with four equal Si-Cl dipoles arranged symmetrically, so they cancel, making it non-polar.'
+    source_ref: NZQA AS91164 2024 exam, Question One (c)
+    standard_code: AS91164-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  enthalpy_calculations:
+    explanation: >-
+      The enthalpy change of a reaction (delta-r H) tells us the energy released
+      or absorbed per mole of reaction. For an exothermic reaction (negative
+      delta-r H), energy is released. To find the moles of product from energy
+      released, divide the total energy by the magnitude of delta-r H. Then
+      multiply moles by molar mass (M) to get mass. To compare fuels, calculate
+      energy per unit mass: find moles in 1 kg (1000 g / M), multiply by
+      delta-r H, and compare the results. An energy diagram for an exothermic
+      reaction shows products lower than reactants, with delta-r H labelled.
+    worked_example: >-
+      For HCN(g) + 2H2(g) to CH3NH2(g), delta-r H = -158 kJ/mol. Calculate the
+      mass of methanamine formed when 1890 kJ of energy is released.
+      M(CH3NH2) = 31.0 g/mol.
+      Step 1: n(CH3NH2) = 1890 / 158 = 11.962 mol.
+      Step 2: m = n x M = 11.962 x 31.0 = 370.82 g = 371 g (3 s.f.).
+    your_turn_question: >-
+      Calculate how much more energy is released per 1.00 kg of propane
+      (C3H8, M = 44.1 g/mol, delta-r H = -2044 kJ/mol) compared to 1.00 kg of
+      butane (C4H10, M = 58.1 g/mol, delta-r H = -2877 kJ/mol for the equation
+      2C4H10 + 13O2 to 8CO2 + 10H2O).
+    verification_question: >-
+      Why must you divide the butane enthalpy value by 2 when calculating energy
+      per mole of butane?
+    hint_ladder:
+      - Calculate moles of each fuel in 1.00 kg using n = m/M.
+      - 'Multiply moles by delta-r H: note butane delta-r H is per 2 mol, so divide by 2.'
+      - Subtract to find the difference in energy released.
+      - 'Answer: propane releases about 46300 kJ/kg, butane about 24800 kJ/kg, difference about 21500 kJ/kg.'
+    source_ref: NZQA AS91164 2024 exam, Question One (d) and Question Three (a)
+    standard_code: AS91164-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  bond_energy:
+    explanation: >-
+      The enthalpy change of a reaction can be calculated from average bond
+      energies using: delta-r H = sum of bonds broken - sum of bonds formed.
+      Bonds broken are in the reactants (energy absorbed, positive). Bonds
+      formed are in the products (energy released, so subtracted). Count all
+      bonds in the balanced equation. If one bond energy is unknown, set up the
+      equation with the known values and solve for the unknown.
+    worked_example: >-
+      For 2H2(g) + O2(g) to 2H2O(g), delta-r H = -484 kJ/mol. H-H = 436
+      kJ/mol, O=O = 498 kJ/mol. Calculate the average O-H bond energy.
+      Step 1: Bonds broken = 2 x H-H + 1 x O=O = 2(436) + 498 = 872 + 498 =
+      1370 kJ/mol.
+      Step 2: Bonds formed = 4 x O-H = 4x kJ/mol (2 H2O molecules each have 2
+      O-H bonds).
+      Step 3: delta-r H = bonds broken - bonds formed. -484 = 1370 - 4x.
+      Step 4: 4x = 1370 + 484 = 1854. x = 1854/4 = 463.5 = 464 kJ/mol (3 s.f.).
+    your_turn_question: >-
+      For the reaction H2(g) + Cl2(g) to 2HCl(g), delta-r H = -184 kJ/mol.
+      Given H-H = 436 kJ/mol and Cl-Cl = 243 kJ/mol, calculate the average
+      H-Cl bond energy.
+    verification_question: >-
+      Why are the bonds formed subtracted rather than added in the bond energy
+      equation?
+    hint_ladder:
+      - Count all bonds broken in reactants and all bonds formed in products.
+      - 'Set up: delta-r H = bonds broken - bonds formed.'
+      - Substitute known values and solve for the unknown.
+      - 'Answer: bonds broken = 436 + 243 = 679. bonds formed = 2x. -184 = 679 - 2x. 2x = 863. x = 431.5 = 432 kJ/mol.'
+    source_ref: NZQA AS91164 2024 exam, Question Three (b)
+    standard_code: AS91164-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  solid_structure_properties:
+    explanation: >-
+      Solids are classified by the type of particles and attractive forces
+      between them. Covalent network solids (e.g. SiO2) consist of atoms held by
+      strong covalent bonds in a 3D lattice, giving very high melting points.
+      Molecular solids (e.g. SiCl4) consist of discrete molecules with strong
+      covalent bonds within molecules but weak intermolecular forces between
+      them, giving low melting points. Ionic solids (e.g. CuCl2) consist of ions
+      held by strong electrostatic ionic bonds, giving high melting points.
+      Metallic solids (e.g. Al) consist of metal cations in a lattice with
+      delocalised valence electrons held by non-directional metallic bonds.
+      Delocalised electrons enable electrical conductivity (free-moving charged
+      particles). Non-directional bonding allows layers to slide without breaking
+      bonds, giving malleability.
+    worked_example: >-
+      Explain why aluminium conducts electricity and is malleable, and link to
+      its uses in overhead power lines and smartphone shells.
+      Conductivity: Al is a metallic solid with metal cations in a 3D lattice
+      and delocalised valence electrons. These electrons are free-moving and
+      charged, so Al conducts electricity. This makes it suitable for overhead
+      power lines and electrical components.
+      Malleability: The non-directional metallic bonds allow layers of atoms to
+      slide over each other when a force is applied, without breaking the
+      bonding. This makes Al malleable, suitable for shaping into protective
+      shells for devices.
+    your_turn_question: >-
+      Complete the table for SiO2, SiCl4, CuCl2, and Al: type of solid, type of
+      particle, and attractive forces between particles. Then explain why SiO2
+      has a much higher melting point than SiCl4.
+    verification_question: >-
+      What type of bonding allows layers of metal atoms to slide without the
+      metal breaking, and why?
+    hint_ladder:
+      - 'Identify the type of solid: covalent network, molecular, ionic, or metallic.'
+      - 'Identify the particles: atoms, molecules, ions, or metal cations and electrons.'
+      - Link the strength of attractive forces to the energy needed to melt.
+      - 'Answer: SiO2 is covalent network with strong covalent bonds (high mp). SiCl4 is molecular with weak intermolecular forces (low mp). The difference is the strength of forces broken on melting.'
+    source_ref: NZQA AS91164 2024 exam, Question Two (a), (b) and Question Three (c)
+    standard_code: AS91164-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  solubility:
+    explanation: >-
+      Solubility depends on the relative strength of attractive forces between
+      solute and solvent particles compared to the existing forces within each.
+      Like dissolves like: polar solvents dissolve polar or ionic solutes;
+      non-polar solvents dissolve non-polar solutes. For an ionic compound like
+      CuCl2 in water, the partially negative O of water attracts cations and the
+      partially positive H attracts anions. If these ion-dipole attractions are
+      strong enough to overcome the ionic lattice bonds and water-water forces,
+      the compound dissolves. For a non-polar molecular compound like SiCl4 in
+      water, the solute-solvent attractions are too weak to overcome existing
+      forces, so it does not dissolve. SiCl4 would dissolve in a non-polar
+      solvent because the intermolecular forces are similar and can replace each
+      other.
+    worked_example: >-
+      Explain why SiCl4 does not dissolve in water but CuCl2 does.
+      SiCl4: The Si-Cl bonds are polar but arranged symmetrically (tetrahedral),
+      so SiCl4 is non-polar. Water is polar. The attractive forces between
+      non-polar SiCl4 and polar water are not strong enough to overcome the
+      existing forces between water molecules or between SiCl4 molecules. So
+      SiCl4 does not dissolve in water. SiCl4 would dissolve in a non-polar
+      solvent, as the forces between SiCl4 molecules and non-polar solvent
+      molecules are similar and can replace each other.
+      CuCl2: CuCl2 is ionic. The partially negative O atoms of water attract
+      Cu2+ ions and the partially positive H atoms attract Cl- ions. These
+      ion-dipole attractions are strong enough to overcome the ionic bonds in
+      the lattice and the forces between water molecules. So CuCl2 dissolves.
+    your_turn_question: >-
+      A student says that all ionic compounds dissolve in water. Give an example
+      or explanation that shows the limitation of this claim, referring to the
+      relative strength of attractive forces.
+    verification_question: >-
+      Why does SiCl4 dissolve in a non-polar solvent but not in water?
+    hint_ladder:
+      - Identify the polarity of the solute and the solvent.
+      - Compare the strength of solute-solvent attractions to existing forces.
+      - 'Apply like dissolves like: polar dissolves polar, non-polar dissolves non-polar.'
+      - 'Answer: Solubility depends on whether solute-solvent attractions can overcome existing forces. Not all ionic compounds dissolve if the lattice energy is too high for water to overcome.'
+    source_ref: NZQA AS91164 2024 exam, Question Two (c)
+    standard_code: AS91164-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

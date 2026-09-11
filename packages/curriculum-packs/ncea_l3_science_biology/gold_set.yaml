@@ -1,15 +1,157 @@
 gold_set:
-- id: g01
-  concept: biology
-  question: List three characteristics shared by all living organisms.
-  student_answer: Living organisms can respire, grow, reproduce, respond to stimuli,
-    excrete waste, move, and obtain nutrition. Any three of these are correct.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: biology
-  question: Describe the role of the cell membrane and the nucleus in an animal cell.
-  student_answer: The cell membrane controls what enters and leaves the cell. The
-    nucleus contains genetic material and controls the cell's activities.
-  expected_band: M
-  source: iKnow-generated
+  - id: g01
+    concept: interspecific_relationships
+    question: >-
+      Identify the relationship between the kauri snail and the possum,
+      and between the possum and the hedgehog.
+    student_answer: >-
+      The possum predates the snail — it hunts and kills it for food, so
+      it is a positive/negative relationship. The possum and hedgehog
+      both eat snails, so they are in interspecific competition for the
+      same limited resource — a negative/negative relationship.
+    expected_band: A
+    source: NZQA AS91603 2024 exam Q1
+  - id: g02
+    concept: interspecific_relationships
+    question: >-
+      Evaluate how predation and interspecific competition together
+      shape the coexistence of kauri snails, possums, and hedgehogs.
+    student_answer: >-
+      The possum preys on the snail, gaining energy for survival and
+      reproduction while reducing snail numbers. The possum and hedgehog
+      compete for the limited snail resource, each getting less than if
+      alone. When the hedgehog hibernates in winter, competition on the
+      possum decreases, increasing possum reproductive success. The
+      snail's strategy of laying three times a year spreads reproductive
+      risk across conditions with potentially fewer active predators,
+      helping maintain the snail population despite predation pressure.
+      The coexistence of all three species is maintained by this balance.
+    expected_band: E
+    source: NZQA AS91603 2024 exam Q1
+  - id: g03
+    concept: nocturnal_behaviour_hibernation
+    question: >-
+      Describe one advantage and one disadvantage of being nocturnal
+      for the kauri snail.
+    student_answer: >-
+      Advantage: the snail's food (earthworms) comes to the surface at
+      night, and it avoids desiccation. Disadvantage: it is vulnerable
+      to nocturnal predators like possums and hedgehogs.
+    expected_band: A
+    source: NZQA AS91603 2024 exam Q1
+  - id: g04
+    concept: nocturnal_behaviour_hibernation
+    question: >-
+      Explain how hibernation increases the hedgehog's chances of
+      survival and discuss how it indirectly affects competition with
+      possums.
+    student_answer: >-
+      Hibernation conserves energy when food is scarce and conditions
+      are cold, as the hedgehog would need more energy to sustain its
+      warm-blooded metabolism in winter. By hibernating, it survives
+      the harsh season using stored reserves. This also temporarily
+      reduces interspecific competition with possums for snails, as the
+      hedgehog is not foraging, giving the possum more access to the
+      snail resource during winter.
+    expected_band: M
+    source: NZQA AS91603 2024 exam Q1
+  - id: g05
+    concept: plant_tropisms_auxin
+    question: >-
+      Explain the auxin mechanism that causes negative geotropism in
+      kōwhai shoots and state the selective advantage.
+    student_answer: >-
+      Auxin is produced in the meristematic region and moves to the
+      lower side of a horizontal shoot. It causes the lower cells to
+      elongate faster by increasing cell wall permeability, so the shoot
+      bends upwards away from gravity. The advantage is rapid growth
+      towards light for photosynthesis, allowing the kōwhai to outcompete
+      surrounding plants.
+    expected_band: M
+    source: NZQA AS91603 2024 exam Q2
+  - id: g06
+    concept: plant_tropisms_auxin
+    question: >-
+      Identify the tropic response of kōwhai shoots.
+    student_answer: >-
+      The shoots grow upwards, which is negative geotropism.
+    expected_band: A
+    source: NZQA AS91603 2024 exam Q2
+  - id: g07
+    concept: photoperiodism_short_day_plants
+    question: >-
+      Is the kōwhai a short-day plant or a long-day plant? Provide
+      evidence.
+    student_answer: >-
+      It is a short-day plant because it flowers in late winter to early
+      spring when nights are long. The critical night length is exceeded
+      during winter, which induces flowering.
+    expected_band: A
+    source: NZQA AS91603 2024 exam Q2
+  - id: g08
+    concept: animal_taxis_chemotaxis
+    question: >-
+      Identify the type of movement response of the bumblebee to kōwhai
+      nectar and explain the advantage.
+    student_answer: >-
+      Positive chemotaxis — the bee moves towards the volatile organic
+      compounds from the nectar along a chemical gradient. This gets it
+      to the food source directly, saving energy and time.
+    expected_band: M
+    source: NZQA AS91603 2024 exam Q2
+  - id: g09
+    concept: biological_clocks_entrainment
+    question: >-
+      Discuss how biological clocks in both the kōwhai and the bumblebee
+      are entrained to ensure reproductive success for both species.
+    student_answer: >-
+      The kōwhai has a circannual rhythm entrained by photoperiod as the
+      zeitgeber, triggering flowering in late winter when nights exceed
+      the critical length. The bumblebee has an endogenous circadian
+      rhythm shown by periodic foraging in the Arctic actogram under
+      constant light, entrained in New Zealand by light intensity and
+      temperature. The clocks synchronise flowering with pollinator
+      activity, ensuring cross-pollination for the kōwhai and a reliable
+      nectar source for the bumblebee, maximising reproductive success
+      for both.
+    expected_band: E
+    source: NZQA AS91603 2024 exam Q2
+  - id: g10
+    concept: cooperative_breeding_kin_selection
+    question: >-
+      Define territory and kin selection, and explain why helper-males
+      assist with chick-rearing while non-related females do not.
+    student_answer: >-
+      Territory is a defended area with defined boundaries. Kin selection
+      is altruism towards genetic relatives. Helper-males share alleles
+      with the chicks, so helping them survive passes on their own genes
+      indirectly. Non-related females do not share enough alleles with
+      the chicks, so the altruistic trade-off is not worthwhile.
+    expected_band: M
+    source: NZQA AS91603 2024 exam Q3
+  - id: g11
+    concept: cooperative_breeding_kin_selection
+    question: >-
+      Examine how cooperative breeding and kin selection together drive
+      reproductive success in the chestnut-crowned babbler.
+    student_answer: >-
+      Cooperative breeding means the whole group builds the nest, feeds
+      females, and defends the territory. Helper-males assist through
+      kin selection — they share alleles with the chicks, so helping
+      chicks survive passes on their own alleles indirectly. More
+      helpers mean more food and better nest defence, increasing chick
+      survival. Non-related females do not help, confirming kin selection
+      operates — altruism scales with genetic relatedness. Social
+      preening strengthens bonds and removes parasites. The defended
+      territory secures resources. Together these ensure high chick
+      survival and continuation of shared genes.
+    expected_band: E
+    source: NZQA AS91603 2024 exam Q3
+  - id: g12
+    concept: interspecific_relationships
+    question: >-
+      Identify the relationship between the possum and the hedgehog.
+    student_answer: >-
+      They both eat snails so they are friends.
+    expected_band: N
+    source: iKnow-generated (incorrect — no biological reasoning)
