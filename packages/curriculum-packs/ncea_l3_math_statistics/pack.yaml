@@ -3,17 +3,36 @@ schema_version: 2
 credential_schema: ncea_v2024
 subject: math
 level: l3
-cluster: statistics
-title: NCEA Level 3 Mathematics — Statistics
-description: NCEA Level 3 Mathematics Statistics topic covering data collection, representation,
-  measures of centre and spread, probability, and interpretation.
-source: NZQA AS91582 — Statistics; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+cluster: probability
+title: NCEA Level 3 Mathematics and Statistics — Apply Probability Concepts in Solving Problems
+description: >-
+  NCEA Level 3 Mathematics and Statistics achievement standard 91585 "Apply
+  probability concepts in solving problems". Covers conditional probability
+  and Bayes' theorem (false positives, sensitivity/specificity), independence
+  of events, Venn diagram probability with three sets, probability trends and
+  relative risk, complementary probability and repeated trials, and sequential
+  probability with simulation analysis. Calibrated to the 2024 external exam,
+  which demands relational and extended-abstract reasoning: multi-step
+  conditional probability calculations, independence arguments with contextual
+  interpretation, Venn diagram construction with conditional probability
+  claims, relative proportion analysis over time, and simulation-based
+  evaluation of biased models.
+source: "NZQA AS91585 — Apply probability concepts in solving problems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    probabilistic reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: applies probability concepts — calculates a conditional
+    probability, tests independence, constructs a Venn diagram region, or
+    computes a simple probability with correct working. Score 7-12.'
+  M: 'Merit: applies probability concepts using relational thinking — links
+    two or more ideas (e.g. computes P(A|B) AND interprets in context, or
+    tests independence AND explains the relationship, or constructs a full
+    Venn diagram AND evaluates a conditional probability claim). Score 13-18.'
+  E: 'Excellence: applies probability concepts using extended abstract thinking
+    — solves a multi-step problem (e.g. sequential probability in the Hazard
+    game, simulation-based bias analysis with experimental/theoretical/true
+    probability distinctions, or relative proportion analysis with
+    contextual justification) with clear reasoning. Score 19-24.'
 status: ready

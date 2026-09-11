@@ -1,15 +1,143 @@
 exemplars:
-- id: ex_statistics_high
-  concept: statistics
-  band: E
-  question: Compare the mean and median as measures of centre, giving a situation
-    where one is preferable.
-  answer: The mean uses all data and is good for symmetric distributions. The median
-    is the middle value and is preferable when there are outliers or skewed data,
-    because it is not distorted by extreme values.
-- id: ex_statistics_mid
-  concept: statistics
-  band: M
-  question: A die is rolled. What is the probability of rolling an even number?
-  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
-    = 3/6 = 1/2.
+  - id: ex_normal_A
+    concept: normal_distribution
+    band: A
+    question: >-
+      Young people's physical activity: mean 10.8 hours, SD 3.2 hours. Find
+      P(6 < X < 10.8).
+    answer: >-
+      z = (6 - 10.8) / 3.2 = -1.5. P(-1.5 < Z < 0) = 0.5 - 0.0668 = 0.4332.
+  - id: ex_normal_M
+    concept: normal_distribution
+    band: M
+    question: >-
+      Students aged 15-17 have mean 8.1 hours. 5% spend less than 0.5 hours.
+      Calculate the standard deviation.
+    answer: >-
+      P(X < 0.5) = 0.05, so z = -1.6449. sigma = (0.5 - 8.1) / (-1.6449)
+      = -7.6 / -1.6449 = 4.62 hours.
+  - id: ex_normal_E
+    concept: normal_distribution
+    band: E
+    question: >-
+      12% of young people do less than the suggested amount of physical
+      activity. Mean is 10.8, SD is 3.2. What is the minimum weekly hours
+      needed to meet the guidelines?
+    answer: >-
+      P(X < x) = 0.12, so z = -1.175. x = 10.8 + (-1.175)(3.2) = 10.8 - 3.76
+      = 7.04. So about 7 hours per week (1 hour per day).
+  - id: ex_assumptions_A
+    concept: normal_model_assumptions
+    band: A
+    question: >-
+      For students aged 15-17, sigma = 4.62 and mean = 8.1. Give one reason
+      why a normal distribution may not be appropriate.
+    answer: >-
+      The distribution is unlikely to be bell-shaped and symmetrical. It is
+      likely to have a cluster of students at 0 hours, which would not be
+      normally distributed (truncated distribution).
+  - id: ex_assumptions_M
+    concept: normal_model_assumptions
+    band: M
+    question: >-
+      For students aged 15-17, sigma = 4.62 and mean = 8.1. Give two different
+      reasons why a normal distribution may not be appropriate.
+    answer: >-
+      Reason 1 (shape): The data is likely skewed right with a cluster at 0,
+      not symmetric and bell-shaped. Reason 2 (spread): 3 sigma below the mean
+      is 8.1 - 3(4.62) = -5.76 hours, which is impossible. P(X < 0) = 0.0398,
+      meaning the model predicts negative hours.
+  - id: ex_assumptions_E
+    concept: normal_model_assumptions
+    band: E
+    question: >-
+      Adults aged 75+ (excluding those with zero activity) have mean 7.2 hours,
+      SD 2.4 hours. The median is estimated at 280-400 minutes. Compare centre,
+      spread, and shape to a normal distribution.
+    answer: >-
+      Centre: Mean (7.2h = 432 min) is above the median (280-400 min). In a
+      normal distribution they would be equal, so the data is right-skewed.
+      Spread: SD of 2.4h (144 min) suggests 99% spend 0 to 14.4 hours, which
+      roughly matches the dot plot with only two values outside that range.
+      Shape: The mean being in the top 40% confirms the data is not
+      symmetrical — it is skewed to the right, unlike a normal distribution.
+  - id: ex_tree_A
+    concept: probability_trees
+    band: A
+    question: >-
+      22% of app users are under 18, and 15% of those use it for travel. What
+      is the probability a random user is under 18 and uses it for travel?
+    answer: >-
+      P(under 18 and travel) = 0.22 x 0.15 = 0.033.
+  - id: ex_tree_M
+    concept: probability_trees
+    band: M
+    question: >-
+      Out of 40 users aged 18-30, how many would you expect to use the app for
+      academic or travel purposes? (25% academic, 60% travel for this age group.)
+    answer: >-
+      P(18-30 and (academic or travel)) = 0.35 x 0.25 + 0.35 x 0.6
+      = 0.0875 + 0.21 = 0.2975. Expected = 0.2975 x 40 = 11.9, so about 12 users.
+  - id: ex_conditional_M
+    concept: conditional_probability
+    band: M
+    question: >-
+      43% of users are over 30. Of those, 3x use it for travel and x for other.
+      Overall 55% of all users use it for travel. Find P(academic | over 30).
+    answer: >-
+      0.22 x 0.15 + 0.35 x 0.6 + 0.43 x 3x = 0.55. So 0.243 + 1.29x = 0.55,
+      1.29x = 0.307, x = 0.238. P(travel | over 30) = 0.714, P(other) = 0.238,
+      so P(academic | over 30) = 1 - 0.714 - 0.238 = 0.048.
+  - id: ex_conditional_E
+    concept: conditional_probability
+    band: E
+    question: >-
+      5% of users install premium. Premium users are 4.2 times as likely to
+      finish as standard users. P(standard user who finishes) = 3.8%. What is
+      the overall probability of finishing?
+    answer: >-
+      P(finish | standard) = 0.038 / 0.95 = 0.04. P(finish | premium)
+      = 4.2 x 0.04 = 0.168. P(finish) = 0.95 x 0.04 + 0.05 x 0.168
+      = 0.038 + 0.0084 = 0.0464.
+  - id: ex_twoway_A
+    concept: two_way_tables
+    band: A
+    question: >-
+      From the study of 964 participants, 396 developed MCI. What percentage
+      developed MCI?
+    answer: >-
+      P(MCI) = 396 / 964 = 0.411 = 41.1%.
+  - id: ex_twoway_E
+    concept: two_way_tables
+    band: E
+    question: >-
+      Susie says "twice as likely to develop MCI if learn music over 4 years
+      than language over 4 years." Explain her incorrect reasoning and correct
+      her statement.
+    answer: >-
+      Susie looked at raw counts: 85 (music) vs 42 (language), seeing 85 as
+      more than double 42. But the group sizes differ. P(MCI | music over 4)
+      = 85/258 = 0.3295 and P(MCI | language over 4) = 42/124 = 0.3387. These
+      are nearly identical (RR = 1.03), so the chance of developing MCI is
+      very similar for both groups, not twice as likely.
+  - id: ex_rr_M
+    concept: relative_risk
+    band: M
+    question: >-
+      RR for developing MCI (music over 4 years vs none) = 0.708. P(MCI |
+      music over 4) = 85/258 = 0.3295. Find the number of participants who
+      developed MCI but learned no music (alpha).
+    answer: >-
+      0.708 = 0.3295 / (alpha/346). So alpha/346 = 0.3295 / 0.708 = 0.4653.
+      alpha = 0.4653 x 346 = 161.006, so 161 participants.
+  - id: ex_rr_E
+    concept: relative_risk
+    band: E
+    question: >-
+      A claim states "either learning music or a language for over 4 years
+      reduces the risk of MCI by about 30%." Evaluate using the data.
+    answer: >-
+      RR(language over 4 vs none) = (42/124) / (130/264) = 0.3387 / 0.4924
+      = 0.6878, so 31.2% less likely. RR(music over 4 vs none) = 0.708,
+      so 29.2% less likely. Both are approximately 30% (31% and 29%), so the
+      claim is approximately valid.

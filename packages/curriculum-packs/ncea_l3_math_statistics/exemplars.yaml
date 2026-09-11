@@ -1,15 +1,143 @@
 exemplars:
-- id: ex_statistics_high
-  concept: statistics
-  band: E
-  question: Compare the mean and median as measures of centre, giving a situation
-    where one is preferable.
-  answer: The mean uses all data and is good for symmetric distributions. The median
-    is the middle value and is preferable when there are outliers or skewed data,
-    because it is not distorted by extreme values.
-- id: ex_statistics_mid
-  concept: statistics
-  band: M
-  question: A die is rolled. What is the probability of rolling an even number?
-  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
-    = 3/6 = 1/2.
+  - id: ex_cond_A
+    concept: conditional_probability
+    band: A
+    question: >-
+      An AI writing detector has a 1% false positive rate and fails to detect
+      74% of AI writing. 22% of work is AI-generated. If 120 pieces are
+      screened, approximately how many would be flagged as potentially
+      AI-generated?
+    answer: >-
+      P(flagged) = P(human)×P(flagged|human) + P(AI)×P(flagged|AI)
+      = 0.78×0.01 + 0.22×0.26 = 0.0078 + 0.0572 = 0.065.
+      Number flagged = 0.065 × 120 = 7.8 ≈ 8 pieces.
+  - id: ex_cond_E
+    concept: conditional_probability
+    band: E
+    question: >-
+      A piece of writing is flagged as potentially AI-generated. Should a
+      teacher be concerned that the student could be unfairly accused? Support
+      your answer with statistical reasoning.
+    answer: >-
+      P(human | flagged) = P(human∩flagged)/P(flagged) = 0.0078/0.065 = 0.12.
+      About 12% of flagged work is actually human-written — roughly 1 in 8.
+      This is a significant proportion, so the teacher should be concerned
+      that a student could be unfairly accused of cheating.
+  - id: ex_indep_M
+    concept: independence_of_events
+    band: M
+    question: >-
+      P(cheat) = 0.01, P(time<25%) = 0.2, P(time<25%|cheat) = 0.8. Are the
+      events "student cheats" and "completes in less than 25% of allocated
+      time" independent?
+    answer: >-
+      If independent, P(time<25%|cheat) should equal P(time<25%). But
+      0.8 ≠ 0.2, so the events are not independent. Equivalently,
+      P(cheat∩time<25%) = 0.8×0.01 = 0.008 while P(cheat)×P(time<25%) =
+      0.01×0.2 = 0.002. Since 0.008 ≠ 0.002, not independent.
+  - id: ex_indep_E
+    concept: independence_of_events
+    band: E
+    question: >-
+      Interpret the independence result and give two reasons why care should
+      be taken when generalising this data to all NCEA students.
+    answer: >-
+      Students who cheat are about four times as likely to finish in less
+      than 25% of the allocated time compared to all students. Reasons for
+      caution: (1) Data is from one school only — students at other schools
+      may have different cheating behaviours. (2) Data is for one specific
+      standard — other assessments may have different time pressure and
+      cheating patterns. (3) Some cheating may go undetected, so the true
+      cheating rate may be higher.
+  - id: ex_venn_A
+    concept: venn_diagram_probability
+    band: A
+    question: >-
+      From 35 applicants with three desired skills, 7 had none and 9 had
+      exactly two. How many were selected for the shortlist (all three skills)
+      if 3/8 of those with only one skill had only math?
+    answer: >-
+      Let x = only one skill. At least one skill: 35-7 = 28.
+      x + 9 + all_three = 28. Also 21+16+6 = x + 2(9) + 3(all_three).
+      43 = x + 18 + 3(19-x). Solving: x = 16, all_three = 3.
+      So 3 applicants were shortlisted.
+  - id: ex_venn_E
+    concept: venn_diagram_probability
+    band: E
+    question: >-
+      It is claimed that for applicants with mathematical and statistical
+      knowledge, subject-specific understanding is twice as likely as coding
+      skills. Does the data support this claim?
+    answer: >-
+      P(coding | math) = (7+3)/16 = 10/16 = 0.625.
+      P(subject | math) = (0+3)/16 = 3/16 = 0.1875.
+      Ratio = 0.625/0.1875 = 3.333. Coding is over 3 times as likely as
+      subject-specific understanding for those with math skills. The data
+      does NOT support the claim — the opposite is true.
+  - id: ex_trend_M
+    concept: probability_trends_relative_risk
+    band: M
+    question: >-
+      In 2012, 77.3% of 18-year-olds had NCEA L2. In 2022, 82.4% did. Has the
+      total proportion increased?
+    answer: >-
+      Yes, the proportion increased from 77.3% to 82.4%, a 5.1 percentage
+      point increase. Students are 82.4/77.3 = 1.066 times as likely to have
+      NCEA L2 in 2022 vs 2012. However, the trend peaked in 2018 at 85.1%,
+      so the increase is not consistent year to year.
+  - id: ex_trend_E
+    concept: probability_trends_relative_risk
+    band: E
+    question: >-
+      Comment on the contribution of post-school qualifications to the total
+      proportion of 18-year-olds with NCEA L2 between 2012 and 2022.
+    answer: >-
+      Post-school share in 2012: 6.1/77.3 = 0.0789. In 2022: 4.1/82.4 = 0.0498.
+      Relative proportion: 0.0498/0.0789 = 0.631, a 37% decrease. So
+      18-year-olds are much less likely to gain their L2 qualification
+      post-school in 2022 compared to 2012, both in absolute and relative
+      terms.
+  - id: ex_comp_A
+    concept: complementary_probability
+    band: A
+    question: >-
+      For game A, a player wins if two dice total between 5 and 10 inclusive.
+      What is the probability of winning one game?
+    answer: >-
+      Favourable outcomes: totals 5,6,7,8,9,10. Count = 4+5+6+5+4+3 = 27.
+      P(win) = 27/36 = 3/4.
+  - id: ex_comp_M
+    concept: complementary_probability
+    band: M
+    question: >-
+      Calculate the probability that a player wins at least once when playing
+      game A three times.
+    answer: >-
+      P(win at least once) = 1 - P(lose all three) = 1 - (1/4)^3
+      = 1 - 1/64 = 63/64 = 0.984375.
+  - id: ex_seq_M
+    concept: sequential_probability_simulation
+    band: M
+    question: >-
+      In Hazard, calculate the probability that the game is lost before the
+      player has to roll the dice for a third time.
+    answer: >-
+      P(lose on first) = P(2,3,11,12) = 6/36 = 1/6.
+      P(point on first) = 1 - 6/36 - 6/36 = 24/36.
+      P(lose on second) = (24/36)(6/36) = 144/1296 = 1/9.
+      P(lost before third roll) = 1/6 + 1/9 = 3/18 + 2/18 = 5/18 ≈ 0.2778.
+  - id: ex_seq_E
+    concept: sequential_probability_simulation
+    band: E
+    question: >-
+      A die is rolled 1000 times with outcomes: 1→138, 2→189, 3→197, 4→143,
+      5→179, 6→154. Should the player be concerned the die is biased? Explain
+      using experimental, theoretical, and true probability.
+    answer: >-
+      Theoretical probability of each outcome on a fair die: 1/6 ≈ 0.167.
+      Experimental (observed) probability of 1: 138/1000 = 0.138, well below
+      0.167. The simulation model shows that, accounting for sampling
+      variation with n=1000, we very rarely see as few 1s as were observed.
+      The true probability for this die is unknown, but the evidence suggests
+      it may be biased. If fewer 1s occur, P(total=2) = P(1)×P(1) is reduced,
+      making it less likely to lose by rolling a 2 in Hazard.

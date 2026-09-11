@@ -1,15 +1,129 @@
 gold_set:
-- id: g01
-  concept: statistics
-  question: Calculate the mean of 5, 6, 8, 9, 12.
-  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: statistics
-  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-    one red and one blue marble in two draws without replacement.
-  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
-    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-  expected_band: M
-  source: iKnow-generated
+  - id: a01
+    concept: conditional_probability
+    question: >-
+      An AI writing detector has a 1% false positive rate and fails to detect
+      74% of AI writing. 22% of work is AI-generated. If 120 pieces are
+      screened, approximately how many would be flagged?
+    student_answer: >-
+      P(flagged) = 0.78×0.01 + 0.22×0.26 = 0.0078 + 0.0572 = 0.065.
+      0.065 × 120 = 7.8 ≈ 8 pieces.
+    expected_band: A
+    source: NZQA AS91585 2024 exam Q1(a)(i)
+  - id: a02
+    concept: conditional_probability
+    question: >-
+      A piece of writing is flagged as potentially AI-generated. Should a
+      teacher be concerned that the student could be unfairly accused?
+    student_answer: >-
+      P(human|flagged) = 0.0078/0.065 = 0.12. About 12% of flagged work is
+      human-written, roughly 1 in 8. This is a significant proportion, so
+      the teacher should be concerned about unfair accusations.
+    expected_band: E
+    source: NZQA AS91585 2024 exam Q1(a)(ii)
+  - id: a03
+    concept: independence_of_events
+    question: >-
+      P(cheat) = 0.01, P(time<25%) = 0.2, P(time<25%|cheat) = 0.8. Are the
+      events independent? Interpret the relationship.
+    student_answer: >-
+      P(time<25%|cheat) = 0.8 ≠ P(time<25%) = 0.2, so not independent.
+      Students who cheat are about 4 times as likely to complete in less
+      than 25% of the allocated time.
+    expected_band: M
+    source: NZQA AS91585 2024 exam Q1(b)(i)
+  - id: a04
+    concept: independence_of_events
+    question: >-
+      Give two reasons why care should be taken when using this data to
+      estimate the proportion of NCEA students who cheat and finish quickly.
+    student_answer: >-
+      (1) Data is from one school only — other schools may have different
+      cheating rates. (2) Data is for one specific standard — other exams
+      may have different time pressures. (3) Some cheating goes undetected,
+      so true rates may be higher.
+    expected_band: E
+    source: NZQA AS91585 2024 exam Q1(b)(iii)
+  - id: a05
+    concept: venn_diagram_probability
+    question: >-
+      From 35 applicants: 7 had no skills, 21 coding, 16 math, 6 subject,
+      9 exactly two, 7 coding+math only, 1 only subject, 3/8 of only-one had
+      only math. How many had all three skills?
+    student_answer: >-
+      Let x = only one skill. x + 9 + all_three = 28 and
+      43 = x + 18 + 3(19-x). Solving: x = 16, all_three = 3.
+    expected_band: M
+    source: NZQA AS91585 2024 exam Q2(a)(i)
+  - id: a06
+    concept: venn_diagram_probability
+    question: >-
+      Is the claim that subject-specific understanding is twice as likely as
+      coding skills for those with math knowledge supported?
+    student_answer: >-
+      P(coding|math) = 10/16 = 0.625. P(subject|math) = 3/16 = 0.1875.
+      Ratio = 3.33, so coding is 3.33× as likely. The claim is not supported.
+    expected_band: E
+    source: NZQA AS91585 2024 exam Q2(a)(iii)
+  - id: a07
+    concept: probability_trends_relative_risk
+    question: >-
+      Has the total proportion of 18-year-olds with NCEA L2 increased between
+      2012 (77.3%) and 2022 (82.4%)?
+    student_answer: >-
+      Yes, from 77.3% to 82.4%, an increase of 5.1 percentage points.
+      Students are 1.066 times as likely to have L2 in 2022.
+    expected_band: A
+    source: NZQA AS91585 2024 exam Q2(b)(i)
+  - id: a08
+    concept: probability_trends_relative_risk
+    question: >-
+      Comment on the contribution of post-school qualifications to the total
+      proportion of 18-year-olds with NCEA L2 between 2012 and 2022.
+    student_answer: >-
+      Post-school share: 2012 = 6.1/77.3 = 0.0789, 2022 = 4.1/82.4 = 0.0498.
+      Relative proportion = 0.631, a 37% decrease. 18-year-olds are much
+      less likely to gain L2 post-school in 2022 vs 2012.
+    expected_band: E
+    source: NZQA AS91585 2024 exam Q2(b)(ii)
+  - id: a09
+    concept: complementary_probability
+    question: >-
+      Calculate P(win at least once in 3 games) if P(win one game) = 3/4.
+    student_answer: >-
+      1 - (1/4)^3 = 1 - 1/64 = 63/64 = 0.984375.
+    expected_band: M
+    source: NZQA AS91585 2024 exam Q3(a)(i)
+  - id: a10
+    concept: sequential_probability_simulation
+    question: >-
+      In Hazard, calculate P(lost before the third roll).
+    student_answer: >-
+      P(lose first) = 6/36 = 1/6. P(point first) = 24/36.
+      P(lose second) = (24/36)(6/36) = 1/9.
+      Total = 1/6 + 1/9 = 5/18 ≈ 0.2778.
+    expected_band: M
+    source: NZQA AS91585 2024 exam Q3(a)(ii)
+  - id: a11
+    concept: sequential_probability_simulation
+    question: >-
+      Should the player be concerned the die is biased? Outcomes from 1000
+      rolls: 1→138, 2→189, 3→197, 4→143, 5→179, 6→154. Explain using
+      experimental, theoretical, and true probability.
+    student_answer: >-
+      Theoretical P(1) = 1/6 ≈ 0.167. Experimental P(1) = 0.138, well below
+      expected. The simulation shows this is unusual even accounting for
+      sampling variation. The true probability is unknown but the die may
+      be biased. Fewer 1s means P(total=2) is reduced.
+    expected_band: E
+    source: NZQA AS91585 2024 exam Q3(b)(ii)-(iii)
+  - id: a12
+    concept: conditional_probability
+    question: >-
+      An AI writing detector has a 1% false positive rate and fails to detect
+      74% of AI writing. 22% of work is AI-generated. If 120 pieces are
+      screened, approximately how many would be flagged?
+    student_answer: >-
+      About 8 pieces.
+    expected_band: N
+    source: iKnow-generated (correct answer, no working shown)

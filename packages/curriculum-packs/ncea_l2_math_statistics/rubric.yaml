@@ -1,21 +1,49 @@
 criteria:
-- id: statistics_conceptual_understanding
-  concept: statistics
-  description: Demonstrate understanding of statistics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91264'
-  source_ref: NZQA AS91264 — Statistics; iKnow generated content pending official
-    verification
-- id: statistics_problem_solving
-  concept: statistics
-  description: Apply statistics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91264'
-  source_ref: NZQA AS91264 — Statistics; iKnow generated content pending official
-    verification
+  - id: normal_distribution
+    concept: normal_distribution
+    description: Calculate probabilities using the normal distribution, including inverse normal problems.
+    achieved: Calculates a straightforward normal probability (e.g. P(X > x) or P(a < X < b)) using z-scores.
+    merit: Solves an inverse normal problem (e.g. find x given P(X < x) = p) AND/OR finds an unknown standard deviation given a probability, with valid working.
+    excellence: Uses normal distribution results in a further context (e.g. combining inverse normal with interpretation, or multi-step calculations) with full justification.
+    standard_code: AS91267-1
+    source_ref: NZQA AS91267 2024 exam, Question One (a)(i)-(iii), (b)(i)
+  - id: normal_model_assumptions
+    concept: normal_model_assumptions
+    description: Assess whether a normal distribution is an appropriate model for given data, comparing centre, spread, and shape.
+    achieved: States one valid reason why a normal distribution may not be appropriate for a given data set.
+    merit: Gives two different reasons linking the calculated standard deviation to the context (e.g. left tail below zero, skew or cluster at zero).
+    excellence: Compares a real data distribution to a normal model across centre, spread, and shape, using calculations and sketches to support the answer.
+    standard_code: AS91267-2
+    source_ref: NZQA AS91267 2024 exam, Question One (b)(ii), (c)(i)-(iii)
+  - id: probability_trees
+    concept: probability_trees
+    description: Construct and use probability trees to calculate compound probabilities and expected values.
+    achieved: Calculates a simple compound probability from a two-branch tree (e.g. P(A and B) = P(A) × P(B|A)).
+    merit: Calculates an expected value from a probability tree (e.g. expected number out of n users) OR adds extra branches to a tree for a multi-step calculation.
+    excellence: Sets up and solves a multi-branch probability tree problem involving three or more outcome categories with full working and correct interpretation.
+    standard_code: AS91267-3
+    source_ref: NZQA AS91267 2024 exam, Question Two (a)(i)-(ii), (iv)
+  - id: conditional_probability
+    concept: conditional_probability
+    description: Set up and solve conditional probability problems, including algebraic unknowns on probability trees.
+    achieved: Identifies a conditional probability from a tree or table and sets up the correct calculation.
+    merit: Sets up an algebraic equation from a probability tree with an unknown (e.g. 3x and x on branches) AND solves for the unknown.
+    excellence: Solves a multi-step conditional probability problem (e.g. premium vs standard user finish rates) with clear working and correct overall probability.
+    standard_code: AS91267-4
+    source_ref: NZQA AS91267 2024 exam, Question Two (a)(iii), (b)
+  - id: two_way_tables
+    concept: two_way_tables
+    description: Read and interpret two-way tables to calculate and compare probabilities.
+    achieved: Reads a probability or percentage directly from a two-way table.
+    merit: Calculates a conditional probability from a two-way table (e.g. P(MCI | learned language 1-4 or over 4 years)) with correct working.
+    excellence: Compares probabilities from two different two-way tables, explains incorrect reasoning based on raw numbers, and corrects a misleading statement with valid calculations.
+    standard_code: AS91267-5
+    source_ref: NZQA AS91267 2024 exam, Question Three (a)(i)-(ii), (b)(i)-(ii)
+  - id: relative_risk
+    concept: relative_risk
+    description: Calculate and interpret relative risk, and evaluate real-world claims using relative risk.
+    achieved: Calculates a relative risk from a two-way table or given probabilities.
+    merit: Uses a given relative risk to find an unknown value in a table AND interprets the relative risk as a percentage reduction in context.
+    excellence: Evaluates a real-world claim by calculating and interpreting two relative risks, comparing them, and justifying whether the claim is valid.
+    standard_code: AS91267-6
+    source_ref: NZQA AS91267 2024 exam, Question Three (c)(i)-(ii)

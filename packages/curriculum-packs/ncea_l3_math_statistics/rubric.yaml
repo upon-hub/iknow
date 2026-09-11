@@ -1,21 +1,49 @@
 criteria:
-- id: statistics_conceptual_understanding
-  concept: statistics
-  description: Demonstrate understanding of statistics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91582'
-  source_ref: NZQA AS91582 — Statistics; iKnow generated content pending official
-    verification
-- id: statistics_problem_solving
-  concept: statistics
-  description: Apply statistics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91582'
-  source_ref: NZQA AS91582 — Statistics; iKnow generated content pending official
-    verification
+  - id: conditional_probability
+    concept: conditional_probability
+    description: Calculate and interpret conditional probability using Bayes' theorem, including false positives and sensitivity/specificity.
+    achieved: Computes a single conditional probability or joint probability with correct working.
+    merit: Computes P(A|B) using Bayes' theorem AND interprets the result in context (e.g. comments on false positive risk).
+    excellence: Uses Bayes' theorem to quantify false positive/negative rates AND justifies a real-world decision (e.g. whether a teacher should be concerned about unfair accusations) with statistical reasoning.
+    standard_code: AS91585-1
+    source_ref: NZQA AS91585 2024 exam, Question One (a)(i)-(ii)
+  - id: independence_of_events
+    concept: independence_of_events
+    description: Test independence of two events and interpret the relationship in context.
+    achieved: Calculates relevant probabilities (e.g. P(A|B), P(A), or P(A∩B)) as part of an independence argument.
+    merit: Correctly determines whether events are independent AND explains the relationship between the events in context.
+    excellence: Determines independence AND provides a clear contextual interpretation of the relationship (e.g. cheaters are approximately four times as likely to finish quickly) AND identifies limitations of generalising the data.
+    standard_code: AS91585-2
+    source_ref: NZQA AS91585 2024 exam, Question One (b)(i)-(iii)
+  - id: venn_diagram_probability
+    concept: venn_diagram_probability
+    description: Construct a three-set Venn diagram and use it to calculate probabilities, including conditional probability claims.
+    achieved: Identifies at least one correct Venn diagram region or counts the intersection of all three sets.
+    merit: Constructs a full Venn diagram with at least 5 correct values AND calculates a correct proportion from it.
+    excellence: Evaluates a conditional probability claim (e.g. "twice as likely") by computing both conditional probabilities, comparing them, and stating whether the claim is supported with reasoning.
+    standard_code: AS91585-3
+    source_ref: NZQA AS91585 2024 exam, Question Two (a)(i)-(iii)
+  - id: probability_trends_relative_risk
+    concept: probability_trends_relative_risk
+    description: Compare proportions over time and calculate relative changes in probability contexts.
+    achieved: Compares two proportions and states whether an increase or decrease has occurred.
+    merit: Calculates a relative change or ratio of proportions AND draws a supported conclusion about the trend.
+    excellence: Computes relative proportions across time periods AND discusses the contribution of a sub-component (e.g. post-school qualifications) with full justification, including recognition of non-monotonic trends.
+    standard_code: AS91585-4
+    source_ref: NZQA AS91585 2024 exam, Question Two (b)(i)-(ii)
+  - id: complementary_probability
+    concept: complementary_probability
+    description: Use the complement rule to calculate the probability of at least one success in repeated independent trials.
+    achieved: Calculates the probability of winning a single trial correctly.
+    merit: Uses the complement rule (1 - P(lose all)) to find P(at least one win) across multiple trials.
+    excellence: Uses the complement rule correctly AND extends to a related multi-step scenario (e.g. sequential probability in a game with point rules) with full working.
+    standard_code: AS91585-5
+    source_ref: NZQA AS91585 2024 exam, Question Three (a)(i)
+  - id: sequential_probability_simulation
+    concept: sequential_probability_simulation
+    description: Calculate multi-step sequential probabilities and evaluate model bias using experimental, theoretical, and true probability.
+    achieved: Calculates a relative frequency from observed data and compares it to a theoretical probability.
+    merit: Calculates a sequential probability over multiple rolls (e.g. P(lost before third roll)) OR discusses how simulation results allow comparison of observed vs expected outcomes.
+    excellence: Calculates sequential probability with full working AND discusses experimental, theoretical, and true probability in the context of a simulation model, including the effect of bias on downstream probabilities.
+    standard_code: AS91585-6
+    source_ref: NZQA AS91585 2024 exam, Question Three (a)(ii) and (b)(i)-(iii)

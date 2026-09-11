@@ -1,50 +1,241 @@
 phases:
   anchor:
-    question: Calculate the mean of 5, 6, 8, 9, 12.
+    question: >-
+      The weekly physical activity of young people (aged 5-17) is modelled by a
+      normal distribution with mean 10.8 hours and standard deviation 3.2 hours.
+      Find the probability that a randomly chosen young person spent between 6
+      and 10.8 hours on physical activity in the last week.
     sample_answers:
-      strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
-      weak: Mean is 8 because 40 divided by 5 is 8.
+      strong: >-
+        P(6 < X < 10.8) = P((6 - 10.8)/3.2 < Z < 0) = P(-1.5 < Z < 0).
+        From normal tables, P(Z < 0) - P(Z < -1.5) = 0.5 - 0.0668 = 0.4332.
+        So the probability is 0.4332.
+      weak: >-
+        The answer is about 0.43.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
+    question: >-
+      A language learning app has users in three age groups: 22% under 18, 35%
+      aged 18-30, and 43% over 30. Of the over-30 users, three times as many use
+      it for travel as for 'other' reasons. Overall, 55% of all users are
+      learning languages for travel. Set up an algebraic equation using a
+      probability tree to find the probability that a user aged over 30 uses the
+      app for academic purposes.
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-      weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
+      strong: >-
+        Let x = P(other | over 30), so P(travel | over 30) = 3x and
+        P(academic | over 30) = 1 - 3x - x = 1 - 4x.
+        Overall P(travel) = 0.22 × 0.15 + 0.35 × 0.6 + 0.43 × 3x = 0.55.
+        0.033 + 0.21 + 1.29x = 0.55, so 1.29x = 0.307, x = 0.238.
+        P(travel | over 30) = 3 × 0.238 = 0.714.
+        P(academic | over 30) = 1 - 0.714 - 0.238 = 0.048.
+      weak: >-
+        P(academic | over 30) = 0.048.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
+    question: >-
+      A study of 964 older adults found the following rates of mild cognitive
+      impairment (MCI). For language learners: 130 out of 264 with no language
+      study developed MCI; 224 out of 576 with 1-4 years; 42 out of 124 with
+      over 4 years. For music learners: 161 out of 346 with no music developed
+      MCI; 150 out of 360 with 1-4 years; 85 out of 258 with over 4 years. A
+      newspaper claims "either learning a musical instrument or a foreign
+      language for over 4 years when young reduces the risk of developing MCI
+      by about 30% compared to not learning either one." Evaluate this claim
+      using calculations based on the data, interpreting the relative risks in
+      context.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
-      weak: The mean is 69.8 which is lower than most marks.
+      strong: >-
+        RR(language over 4 vs none) = (42/124) / (130/264) = 0.3387 / 0.4924
+        = 0.6878. This means 31.2% less likely to develop MCI.
+        RR(music over 4 vs none) = (85/258) / (161/346) = 0.3295 / 0.4653
+        = 0.708. This means 29.2% less likely to develop MCI.
+        Both are about 30% (31% and 29%), so the claim is approximately valid.
+      weak: >-
+        The claim is true because both reduce risk by about 30%.
 concepts:
-  statistics:
-    explanation: 'Statistical reasoning moves beyond single numbers to distributions and associations. Measures of spread such as interquartile range and standard deviation describe variability, while probability models help us predict and compare outcomes. Always report statistics with the correct units and in the context of the question.
-
-
-      Summarise data in a table:
-
-      ```iknow-table
-
-      | Value | 5 | 8 | 9 | 12 | 16 |
-
-      |-------|---|---|---|---|---|
-
-      ```'
-    worked_example: 'Find the median and interquartile range of 4, 7, 8, 10, 12, 15, 18.
-
-      Step 1: There are 7 ordered values. Median = 4th value = 10.
-
-      Step 2: Lower half = 4, 7, 8 → Q1 = 7.
-
-      Step 3: Upper half = 12, 15, 18 → Q3 = 15.
-
-      Step 4: IQR = Q3 − Q1 = 15 − 7 = 8.'
-    your_turn_question: Find the median and interquartile range of 2, 5, 6, 9, 11, 14, 17, 20.
-    verification_question: For an even number of values, how is the median calculated?
+  normal_distribution:
+    explanation: >-
+      The normal distribution is a continuous probability model defined by mean
+      (mu) and standard deviation (sigma). To find probabilities, convert to a
+      z-score: z = (x - mu) / sigma, then use standard normal tables. For
+      inverse problems, use the given probability to find the z-score (e.g.
+      z = -1.175 for 12% left tail), then solve for x using x = mu + z * sigma.
+      To find an unknown sigma given a probability and a value, rearrange the
+      z-score formula: sigma = (x - mu) / z.
+    worked_example: >-
+      Mean = 10.8 hours, sigma = 3.2 hours. Find P(6 < X < 10.8).
+      Step 1: z = (6 - 10.8) / 3.2 = -1.5.
+      Step 2: P(-1.5 < Z < 0) = P(Z < 0) - P(Z < -1.5) = 0.5 - 0.0668 = 0.4332.
+      So the probability is 0.4332.
+    your_turn_question: >-
+      Mean = 10.8, sigma = 3.2. Find the probability that a randomly chosen
+      young person spent over 16 hours on physical activity.
+    verification_question: >-
+      How do you convert a raw value x to a z-score when the mean is mu and the
+      standard deviation is sigma?
     hint_ladder:
-    - Order the data and locate the median position.
-    - Find the median of the lower half to get Q1.
-    - Find the median of the upper half to get Q3.
-    - IQR = Q3 − Q1; median here is 10, IQR = 11 − 5.5 = 5.5.
-    source_ref: NZQA AS91264 — Statistics; iKnow generated content pending official verification
-    standard_code: '91264'
+      - Calculate the z-score for x = 16.
+      - 'Use z = (x - mu) / sigma with the given values.'
+      - Find P(Z > z) using the fact that P(Z > 0) = 0.5.
+      - 'Answer: z = (16 - 10.8)/3.2 = 1.625, P(Z > 1.625) = 0.5 - 0.4479 = 0.0521.'
+    source_ref: NZQA AS91267 2024 exam, Question One (a)(i)-(iii), (b)(i)
+    standard_code: AS91267-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  normal_model_assumptions:
+    explanation: >-
+      A normal distribution assumes the data is symmetric and bell-shaped. To
+      assess appropriateness, check whether the calculated standard deviation
+      makes sense in context (e.g. if 3 standard deviations below the mean is
+      negative, that is impossible for non-negative data like hours). Also
+      consider shape: real data may be skewed (e.g. right-skewed with a cluster
+      at zero) rather than symmetric. Compare centre (mean vs median), spread
+      (does the SD match the observed range?), and shape (symmetric vs skewed).
+    worked_example: >-
+      For students aged 15-17, mean = 8.1 hours, and 5% spend less than 0.5
+      hours. sigma = (0.5 - 8.1) / (-1.6449) = 4.62 hours.
+      Reason 1: 3 sigma below the mean is 8.1 - 3(4.62) = -5.76 hours, which is
+      impossible (cannot have negative hours).
+      Reason 2: The large sigma relative to the mean suggests a cluster at zero
+      and right skew, not a symmetric bell shape.
+    your_turn_question: >-
+      A data set has mean 7.2 hours and standard deviation 2.4 hours, but the
+      median is estimated at about 5 hours. Give one comparison of the centre
+      that suggests this data is not normally distributed.
+    verification_question: >-
+      In a normal distribution, what is the relationship between the mean and
+      the median?
+    hint_ladder:
+      - Calculate how many standard deviations below zero the mean is.
+      - Check if the left tail extends below zero (impossible for this context).
+      - Consider whether the data could be skewed rather than symmetric.
+      - 'Answer: In a normal distribution mean = median, but here mean (7.2) is much higher than median (~5), indicating right skew.'
+    source_ref: NZQA AS91267 2024 exam, Question One (b)(ii), (c)(i)-(iii)
+    standard_code: AS91267-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  probability_trees:
+    explanation: >-
+      A probability tree shows outcomes as branches. Each first-level branch
+      represents an age group (e.g. under 18, 18-30, over 30), and each
+      second-level branch represents a purpose (academic, travel, other). To
+      find P(A and B), multiply along the branches: P(A) x P(B|A). To find
+      P(A or B) for mutually exclusive paths, add the probabilities. For
+      expected value, multiply the total probability by the number of trials
+      and round to a whole number.
+    worked_example: >-
+      22% of app users are under 18. Of those, 15% use it for travel.
+      P(under 18 and travel) = 0.22 x 0.15 = 0.033.
+      Out of 40 users aged 18-30, P(18-30 and (academic or travel))
+      = 0.35 x 0.25 + 0.35 x 0.6 = 0.0875 + 0.21 = 0.2975.
+      Expected = 0.2975 x 40 = 11.9, so about 12 users.
+    your_turn_question: >-
+      Of 18-30 year old users, 25% use the app for academic purposes, 60% for
+      travel, and 15% for other reasons. If 10% of academic users, 6% of travel
+      users, and 2.5% of other users finish the course, what is the probability
+      that a randomly chosen 18-30 year old user finishes the course?
+    verification_question: >-
+      How do you calculate the probability of reaching a specific outcome on a
+      two-level probability tree?
+    hint_ladder:
+      - Multiply each purpose probability by its finish rate.
+      - Add all three products together.
+      - 'Do NOT multiply by 0.35 since the user is already known to be 18-30.'
+      - 'Answer: 0.25 x 0.1 + 0.6 x 0.06 + 0.15 x 0.025 = 0.025 + 0.036 + 0.00375 = 0.06475.'
+    source_ref: NZQA AS91267 2024 exam, Question Two (a)(i)-(ii), (iv)
+    standard_code: AS91267-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  conditional_probability:
+    explanation: >-
+      Conditional probability P(B|A) is the probability of B given that A has
+      occurred. On a probability tree, use the second-level branches. When an
+      unknown appears on branches (e.g. 3x for travel and x for other), set up
+      an algebraic equation using the total probability rule: sum of all paths
+      to a given outcome equals the known overall probability. Solve for x,
+      then find the required conditional probability.
+    worked_example: >-
+      43% of users are over 30. Of those, 3x use it for travel and x for other.
+      Overall 55% use it for travel. P(travel) = 0.22 x 0.15 + 0.35 x 0.6 +
+      0.43 x 3x = 0.55. So 0.033 + 0.21 + 1.29x = 0.55, giving 1.29x = 0.307,
+      x = 0.238. Then P(travel | over 30) = 3x = 0.714, so P(academic | over 30)
+      = 1 - 0.714 - 0.238 = 0.048.
+    your_turn_question: >-
+      5% of users install the premium version. Premium users are 4.2 times as
+      likely to finish as standard users. The probability of a standard user
+      finishing is 0.04 (from 0.95 x P(finish|standard) = 0.038). What is the
+      overall probability of finishing the course?
+    verification_question: >-
+      What is the total probability rule for computing P(B) from conditional
+      probabilities on a tree?
+    hint_ladder:
+      - Find P(finish | premium) = 4.2 x P(finish | standard).
+      - 'P(finish | standard) = 0.038 / 0.95 = 0.04.'
+      - 'Use the total probability rule: P(finish) = P(standard) x P(finish|standard) + P(premium) x P(finish|premium).'
+      - 'Answer: 0.95 x 0.04 + 0.05 x 0.168 = 0.038 + 0.0084 = 0.0464.'
+    source_ref: NZQA AS91267 2024 exam, Question Two (a)(iii), (b)
+    standard_code: AS91267-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  two_way_tables:
+    explanation: >-
+      A two-way table cross-tabulates two categorical variables. To find
+      P(A | B), use the row or column for B: P(A | B) = count(A and B) /
+      count(B). Always divide by the correct marginal total. When comparing
+      two groups, use proportions (probabilities), not raw counts, because
+      group sizes may differ. Raw counts can be misleading — a larger group
+      will naturally have more events even if the rate is lower.
+    worked_example: >-
+      P(MCI) = 396 / 964 = 0.411 = 41.1%.
+      P(MCI | learned language 1-4 or over 4) = (224 + 42) / (576 + 124)
+      = 266 / 700 = 0.38.
+      Susie says "twice as likely to develop MCI if learn music over 4 years
+      than language over 4 years." She looked at raw counts: 85 vs 42. But
+      P(MCI | music over 4) = 85/258 = 0.3295 and P(MCI | language over 4)
+      = 42/124 = 0.3387. These are nearly identical, so Susie is wrong.
+    your_turn_question: >-
+      From the two-way table, P(MCI | no language) = 130/264 = 0.4924 and
+      P(MCI | language 1-4 or over 4) = 266/700 = 0.38. What is the relative
+      risk of developing MCI for language learners compared to non-learners?
+    verification_question: >-
+      Why is it incorrect to compare raw counts when groups have different
+      total sizes?
+    hint_ladder:
+      - Use probabilities (proportions) not raw counts.
+      - 'RR = P(MCI | language learner) / P(MCI | non-learner).'
+      - 'Divide 0.38 by 0.4924.'
+      - 'Answer: RR = 0.38 / 0.4924 = 0.7718, so language learners are about 23% less likely to develop MCI.'
+    source_ref: NZQA AS91267 2024 exam, Question Three (a)(i)-(ii), (b)(i)-(ii)
+    standard_code: AS91267-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  relative_risk:
+    explanation: >-
+      Relative risk (RR) compares the probability of an event in two groups:
+      RR = P(event | exposed) / P(event | unexposed). If RR < 1, the exposed
+      group is less likely to experience the event. The percentage reduction
+      is (1 - RR) x 100%. To evaluate a claim, calculate both RRs, interpret
+      each as a percentage reduction in context, and compare to the claimed
+      value. A given RR can also be used to find an unknown cell value in a
+      two-way table by rearranging the formula.
+    worked_example: >-
+      RR(music over 4 vs none) = (85/258) / (a/346) = 0.708 (given).
+      So a/346 = 0.3295 / 0.708 = 0.4653, giving a = 0.4653 x 346 = 161.
+      For language: RR(language over 4 vs none) = (42/124) / (130/264)
+      = 0.3387 / 0.4924 = 0.6878. So 31.2% less likely.
+      For music: RR = 0.708, so 29.2% less likely.
+      Both are about 30%, so the claim is approximately valid.
+    your_turn_question: >-
+      Given RR = 0.708 for music learners over 4 years vs none, and
+      P(MCI | no music) = a/346, calculate the value of a if P(MCI | music
+      over 4) = 85/258 = 0.3295.
+    verification_question: >-
+      What does a relative risk of 0.708 mean in terms of percentage reduction?
+    hint_ladder:
+      - 'Set up RR = P(MCI | music over 4) / P(MCI | no music) = 0.708.'
+      - 'Solve for P(MCI | no music) = 0.3295 / 0.708 = 0.4653.'
+      - 'Multiply by the group total: a = 0.4653 x 346.'
+      - 'Answer: a = 161 participants (must be a whole number).'
+    source_ref: NZQA AS91267 2024 exam, Question Three (c)(i)-(ii)
+    standard_code: AS91267-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

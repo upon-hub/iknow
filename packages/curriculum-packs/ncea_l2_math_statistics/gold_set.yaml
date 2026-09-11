@@ -1,15 +1,135 @@
 gold_set:
-- id: g01
-  concept: statistics
-  question: Calculate the mean of 5, 6, 8, 9, 12.
-  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: statistics
-  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-    one red and one blue marble in two draws without replacement.
-  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
-    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-  expected_band: M
-  source: iKnow-generated
+  - id: p01
+    concept: normal_distribution
+    question: >-
+      Young people's physical activity: mean 10.8 hours, SD 3.2 hours. Find
+      P(6 < X < 10.8).
+    student_answer: >-
+      z = (6 - 10.8)/3.2 = -1.5. P(-1.5 < Z < 0) = 0.5 - 0.0668 = 0.4332.
+    expected_band: A
+    source: NZQA AS91267 2024 exam Q1(a)(i)
+  - id: p02
+    concept: normal_distribution
+    question: >-
+      12% of young people do less than the suggested activity. Mean 10.8,
+      SD 3.2. Find the minimum weekly hours to meet guidelines.
+    student_answer: >-
+      z = -1.175. x = 10.8 + (-1.175)(3.2) = 7.04, so about 7 hours per week.
+    expected_band: A
+    source: NZQA AS91267 2024 exam Q1(a)(iii)
+  - id: p03
+    concept: normal_distribution
+    question: >-
+      Students aged 15-17: mean 8.1 hours, 5% spend less than 0.5 hours.
+      Calculate the standard deviation.
+    student_answer: >-
+      z = -1.6449. sigma = (0.5 - 8.1)/(-1.6449) = 4.62 hours.
+    expected_band: M
+    source: NZQA AS91267 2024 exam Q1(b)(i)
+  - id: p04
+    concept: normal_model_assumptions
+    question: >-
+      sigma = 4.62, mean = 8.1 for students aged 15-17. Give two reasons why
+      normal distribution may not be appropriate.
+    student_answer: >-
+      The distribution is likely skewed with a cluster at 0, not bell-shaped.
+      Also, 3 sigma below mean = -5.76 hours which is impossible, and
+      P(X < 0) = 0.0398 which makes no sense for hours.
+    expected_band: M
+    source: NZQA AS91267 2024 exam Q1(b)(ii)
+  - id: p05
+    concept: normal_model_assumptions
+    question: >-
+      Adults 75+ have mean 7.2h, SD 2.4h, median about 280-400 min. Compare
+      centre, spread, and shape to a normal distribution.
+    student_answer: >-
+      Centre: mean (432 min) above median (280-400 min), unlike normal where
+      they are equal — indicates right skew. Spread: SD of 144 min suggests 99%
+      between 0 and 14.4h, roughly matching the dot plot. Shape: mean in top
+      40% confirms right skew, not symmetric bell shape.
+    expected_band: E
+    source: NZQA AS91267 2024 exam Q1(c)(iii)
+  - id: p06
+    concept: probability_trees
+    question: >-
+      22% under 18, 15% of those for travel. P(under 18 and travel)?
+    student_answer: >-
+      0.22 x 0.15 = 0.033.
+    expected_band: A
+    source: NZQA AS91267 2024 exam Q2(a)(i)
+  - id: p07
+    concept: probability_trees
+    question: >-
+      Out of 40 users aged 18-30, how many expected to use for academic or
+      travel? (25% academic, 60% travel.)
+    student_answer: >-
+      0.35 x 0.25 + 0.35 x 0.6 = 0.2975. 0.2975 x 40 = 11.9, so 12 users.
+    expected_band: M
+    source: NZQA AS91267 2024 exam Q2(a)(ii)
+  - id: p08
+    concept: conditional_probability
+    question: >-
+      43% over 30, 3x travel and x other. Overall 55% travel. Find
+      P(academic | over 30).
+    student_answer: >-
+      0.243 + 1.29x = 0.55, x = 0.238. P(academic) = 1 - 0.714 - 0.238 = 0.048.
+    expected_band: M
+    source: NZQA AS91267 2024 exam Q2(a)(iii)
+  - id: p09
+    concept: conditional_probability
+    question: >-
+      5% premium, 4.2x as likely to finish. P(standard who finishes) = 3.8%.
+      Overall P(finish)?
+    student_answer: >-
+      P(finish|standard) = 0.04, P(finish|premium) = 0.168.
+      P(finish) = 0.95 x 0.04 + 0.05 x 0.168 = 0.0464.
+    expected_band: E
+    source: NZQA AS91267 2024 exam Q2(b)
+  - id: p10
+    concept: two_way_tables
+    question: >-
+      Susie says "twice as likely to develop MCI if learn music over 4 years
+      than language over 4 years." Explain her error and correct it.
+    student_answer: >-
+      Susie used raw counts (85 vs 42). But P(MCI|music>4) = 85/258 = 0.3295
+      and P(MCI|lang>4) = 42/124 = 0.3387. These are nearly identical (RR=1.03),
+      so the chances are very similar, not double.
+    expected_band: E
+    source: NZQA AS91267 2024 exam Q3(b)
+  - id: p11
+    concept: relative_risk
+    question: >-
+      RR = 0.708 for music over 4 vs none. P(MCI|music>4) = 0.3295. Find
+      alpha (MCI, no music) given total no-music = 346.
+    student_answer: >-
+      0.708 = 0.3295/(alpha/346). alpha/346 = 0.4653. alpha = 161.
+    expected_band: M
+    source: NZQA AS91267 2024 exam Q3(c)(i)
+  - id: p12
+    concept: relative_risk
+    question: >-
+      Evaluate the claim that learning music or language for over 4 years
+      reduces MCI risk by about 30%.
+    student_answer: >-
+      RR(lang>4 vs none) = 0.3387/0.4924 = 0.6878, so 31.2% less likely.
+      RR(music>4 vs none) = 0.708, so 29.2% less likely. Both about 30%,
+      so the claim is approximately valid.
+    expected_band: E
+    source: NZQA AS91267 2024 exam Q3(c)(ii)
+  - id: p13
+    concept: normal_distribution
+    question: >-
+      Find P(X > 16) given mean 10.8, SD 3.2.
+    student_answer: >-
+      The probability is 0.05.
+    expected_band: N
+    source: iKnow-generated (no working shown)
+  - id: p14
+    concept: probability_trees
+    question: >-
+      P(18-30 and finishes course) where 25% academic (10% finish), 60% travel
+      (6% finish), 15% other (2.5% finish).
+    student_answer: >-
+      0.25 x 0.1 + 0.6 x 0.06 + 0.15 x 0.025 = 0.06475.
+    expected_band: M
+    source: NZQA AS91267 2024 exam Q2(a)(iv)

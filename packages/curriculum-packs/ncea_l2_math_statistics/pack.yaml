@@ -3,17 +3,37 @@ schema_version: 2
 credential_schema: ncea_v2024
 subject: math
 level: l2
-cluster: statistics
-title: NCEA Level 2 Mathematics — Statistics
-description: NCEA Level 2 Mathematics Statistics topic covering data collection, representation,
-  measures of centre and spread, probability, and interpretation.
-source: NZQA AS91264 — Statistics; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+cluster: probability
+title: NCEA Level 2 Mathematics — Apply Probability Methods in Solving Problems
+description: >-
+  NCEA Level 2 Mathematics and Statistics achievement standard 91267 "Apply
+  probability methods in solving problems". Covers the normal distribution
+  (probabilities, inverse normal, finding standard deviation, model
+  appropriateness), probability trees (multi-branch trees, expected value),
+  conditional probability (algebraic setup, tree-based reasoning), two-way
+  tables (reading and comparing probabilities), and relative risk (calculation
+  and evaluation of claims). Calibrated to the 2024 external exam, which
+  demands relational and extended-abstract reasoning: multi-step normal
+  distribution problems, algebraic probability tree analysis, correcting
+  misleading probability statements, and evaluating real-world claims using
+  relative risk.
+source: "NZQA AS91267 — Apply probability methods in solving problems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    probability reasoning. Score 0-7 on the 24-point scale.'
+  A: 'Achieved: applies probability methods — calculates a normal distribution
+    probability, reads a probability tree, completes a two-way table, or
+    computes a simple relative risk with correct working. Score 8-13.'
+  M: 'Merit: applies probability methods using relational thinking — links two
+    or more ideas (e.g. finds a standard deviation AND assesses model
+    appropriateness, or sets up an algebraic equation from a probability tree
+    AND solves for an unknown, or corrects a misleading probability statement
+    with valid calculations). Score 14-18.'
+  E: 'Excellence: applies probability methods using extended abstract thinking —
+    solves a multi-step problem (e.g. evaluating a real-world claim using
+    relative risk with calculations and interpretation, or comparing a real
+    data distribution to a normal model across centre, spread, and shape)
+    with clear justification. Score 19-24.'
 status: ready

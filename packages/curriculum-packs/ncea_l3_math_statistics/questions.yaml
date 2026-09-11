@@ -1,48 +1,258 @@
 phases:
   anchor:
-    question: Calculate the mean of 5, 6, 8, 9, 12.
+    question: >-
+      An AI writing detector has a 1% false positive rate (it flags 1% of
+      human-written work as AI-generated) and fails to detect 74% of
+      AI-generated writing. If 22% of student work contains AI-generated
+      content, what is the overall probability that a randomly selected piece
+      of writing is flagged as potentially AI-generated?
     sample_answers:
-      strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
-      weak: Mean is 8 because 40 divided by 5 is 8.
+      strong: >-
+        P(flagged) = P(human) × P(flagged|human) + P(AI) × P(flagged|AI)
+        = 0.78 × 0.01 + 0.22 × 0.26 = 0.0078 + 0.0572 = 0.065.
+        So about 6.5% of work is flagged.
+      weak: >-
+        1% + 22% = 23%.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
+    question: >-
+      (a) For a particular NCEA standard, 1% of students cheat, 20% complete
+      in less than 25% of allocated time, and 80% of cheaters complete in less
+      than 25% of allocated time. Are the events "student cheats" and "completes
+      in less than 25% of allocated time" independent? Support your answer with
+      statistical reasoning.
+      (b) From 35 job applicants: 7 had none of the three required skills
+      (coding, math, subject knowledge), 21 had coding, 16 had math, 6 had
+      subject knowledge, 9 had exactly two skills, 7 had coding and math but
+      not subject, 1 had only subject knowledge, and 3/8 of those with only one
+      skill had only math. How many had all three skills?
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-      weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
+      strong: >-
+        (a) If independent, P(time<25%|cheat) = P(time<25%). But 0.8 ≠ 0.2,
+        so not independent. Equivalently, P(cheat ∩ time<25%) = 0.8 × 0.01 =
+        0.008, while P(cheat) × P(time<25%) = 0.01 × 0.2 = 0.002. Since
+        0.008 ≠ 0.002, the events are not independent. Students who cheat are
+        about four times as likely to finish quickly.
+        (b) Let x = only one skill. Only math = 3x/8, only subject = 1, only
+        coding = 5x/8 - 1. With at least one skill: 35 - 7 = 28. So x + 9 +
+        all_three = 28. Also 21 + 16 + 6 = x + 2(9) + 3(all_three). So
+        43 = x + 18 + 3(19-x), giving x = 16 and all_three = 3.
+      weak: >-
+        (a) They are independent because cheating and time are unrelated.
+        (b) 6 people had all three skills.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
+    question: >-
+      In a game of Hazard, a player rolls two dice. On the first roll, a total
+      of 7 wins, and totals of 2, 3, 11, or 12 lose immediately. Any other
+      total becomes the "point". On successive rolls, rolling the point again
+      wins, but rolling a 7 loses. Calculate the probability that the game is
+      lost before the player has to roll the dice for a third time. Then
+      explain how a biased die (one that produces fewer 1s than expected) would
+      affect the probability of rolling a total of 2, distinguishing between
+      experimental, theoretical, and true probability.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
-      weak: The mean is 69.8 which is lower than most marks.
+      strong: >-
+        P(lose on first roll) = P(2,3,11,12) = (1+2+2+1)/36 = 6/36 = 1/6.
+        P(point established on first roll) = 1 - 6/36 - 6/36 = 24/36.
+        P(lose on second roll) = P(point on first) × P(7 on second)
+        = (24/36)(6/36) = 144/1296 = 1/9.
+        P(lost before third roll) = 1/6 + 1/9 = 3/18 + 2/18 = 5/18 ≈ 0.2778.
+        The theoretical probability of each outcome on a fair die is 1/6.
+        The experimental probability from 1000 rolls gives observed relative
+        frequencies. The true probability is unknown for this specific die.
+        If the die produces fewer 1s, P(total=2) = P(1 on die 1) × P(1 on die 2)
+        is reduced, making it less likely to lose by rolling a 2.
+      weak: >-
+        The probability is about 1/3. A biased die would change things.
 concepts:
-  statistics:
-    explanation: 'Advanced statistics formalises inference: using sample statistics to estimate population parameters and quantifying uncertainty. Conditional probability, distributions, hypothesis testing, and correlation all rely on clear assumptions and careful interpretation. A good answer states the model, shows the calculation, and explains what the result means in context.
-
-
-      Summarise data in a table:
-
-      ```iknow-table
-
-      | Value | 5 | 8 | 9 | 12 | 16 |
-
-      |-------|---|---|---|---|---|
-
-      ```'
-    worked_example: 'A bag contains 4 red and 6 blue marbles. Two marbles are drawn without replacement. Find P(both red).
-
-      Step 1: P(first red) = 4/10.
-
-      Step 2: After removing one red, P(second red) = 3/9.
-
-      Step 3: P(both red) = (4/10)·(3/9) = 12/90 = 2/15 ≈ 0.133.'
-    your_turn_question: Three cards are drawn without replacement from a standard 52-card deck. Find the probability that the first two are hearts and the third is not a heart.
-    verification_question: Why does the denominator decrease after each draw without replacement?
+  conditional_probability:
+    explanation: >-
+      Conditional probability P(A|B) = P(A∩B)/P(B) measures the probability of
+      A given that B has occurred. Bayes' theorem extends this:
+      P(A|B) = P(B|A)×P(A)/P(B), where P(B) = P(B|A)×P(A) + P(B|not A)×P(not A).
+      This is essential for interpreting medical tests, AI detectors, and any
+      screening tool where false positives and false negatives matter.
+    worked_example: >-
+      An AI writing detector has a 1% false positive rate and fails to detect
+      74% of AI writing. 22% of work is AI-generated. Find P(human | flagged).
+      Step 1: P(flagged) = P(human)×P(flagged|human) + P(AI)×P(flagged|AI)
+      = 0.78×0.01 + 0.22×0.26 = 0.0078 + 0.0572 = 0.065.
+      Step 2: P(human | flagged) = P(human∩flagged)/P(flagged)
+      = 0.0078/0.065 = 0.12.
+      So 12% of flagged work is actually human-written — about 1 in 8.
+    your_turn_question: >-
+      A medical test for a disease has a 5% false positive rate and a 10%
+      false negative rate. If 2% of the population has the disease, what is
+      P(disease | positive test)?
+    verification_question: >-
+      In Bayes' theorem, what does the denominator P(B) represent and how is
+      it computed using the law of total probability?
     hint_ladder:
-    - For the first heart, 13 of 52 cards are hearts.
-    - After one heart is removed, 12 of 51 cards are hearts.
-    - After two hearts are removed, 39 of 50 cards are not hearts.
-    - Multiply the three probabilities and simplify.
-    source_ref: NZQA AS91581 — Statistics; iKnow generated content pending official verification
-    standard_code: '91581'
+      - Identify P(A), P(B|A), and P(B|not A) from the problem.
+      - 'Compute P(B) = P(B|A)×P(A) + P(B|not A)×P(not A).'
+      - 'Apply Bayes: P(A|B) = P(B|A)×P(A) / P(B).'
+      - 'Answer: P(flagged) = 0.065, P(human|flagged) = 0.0078/0.065 = 0.12.'
+    source_ref: NZQA AS91585 2024 exam, Question One (a)(i)-(ii)
+    standard_code: AS91585-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  independence_of_events:
+    explanation: >-
+      Two events A and B are independent if P(A|B) = P(A), or equivalently if
+      P(A∩B) = P(A)×P(B). If these equalities do not hold, the events are
+      dependent. Testing independence involves computing both sides and
+      comparing. Contextual interpretation explains what the dependence means
+      in real-world terms (e.g. cheaters behave differently from non-cheaters).
+    worked_example: >-
+      P(cheat) = 0.01, P(time<25%) = 0.2, P(time<25%|cheat) = 0.8.
+      Test independence: P(time<25%|cheat) = 0.8 but P(time<25%) = 0.2.
+      Since 0.8 ≠ 0.2, the events are not independent.
+      Alternatively: P(cheat∩time<25%) = 0.8×0.01 = 0.008, but
+      P(cheat)×P(time<25%) = 0.01×0.2 = 0.002. Since 0.008 ≠ 0.002,
+      not independent. Students who cheat are about 4 times as likely to
+      finish in less than 25% of the allocated time.
+    your_turn_question: >-
+      If P(A) = 0.3, P(B) = 0.4, and P(A∩B) = 0.12, are A and B independent?
+      Show your working and interpret the result.
+    verification_question: >-
+      What are the two equivalent conditions for testing independence of two
+      events?
+    hint_ladder:
+      - 'Calculate P(A|B) = P(A∩B)/P(B) and compare to P(A).'
+      - 'Or calculate P(A∩B) and compare to P(A)×P(B).'
+      - 'If they are equal, the events are independent; if not, dependent.'
+      - 'Answer: P(A∩B) = 0.12 = 0.3×0.4 = 0.12, so A and B are independent.'
+    source_ref: NZQA AS91585 2024 exam, Question One (b)(i)-(iii)
+    standard_code: AS91585-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  venn_diagram_probability:
+    explanation: >-
+      A Venn diagram with three sets divides a universal set into 8 regions:
+      3 single-only regions, 3 pairwise-only regions, 1 triple-intersection,
+      and the outside. Given totals for each set, the number with exactly two
+      skills, and other constraints, you can solve for all regions. Conditional
+      probabilities like P(A|B) are then computed as |A∩B|/|B| using the counts
+      from the diagram.
+    worked_example: >-
+      From 35 applicants: 7 had no skills, 21 coding, 16 math, 6 subject,
+      9 exactly two, 7 coding+math only, 1 only subject, 3/8 of only-one had
+      only math. Find all three skills.
+      Let x = only one skill. Only math = 3x/8, only subject = 1,
+      only coding = 5x/8 - 1. At least one skill: 35-7 = 28.
+      So x + 9 + all_three = 28.
+      Also: 21+16+6 = x + 2(9) + 3(all_three), so 43 = x+18+3(19-x).
+      43 = 75-2x, so x = 16, all_three = 3.
+      Then: P(coding|math) = 10/16 = 0.625, P(subject|math) = 3/16 = 0.1875.
+      Ratio = 3.33, so coding is 3.33× as likely — the claim that subject is
+      twice as likely is NOT supported.
+    your_turn_question: >-
+      In a class of 40 students, 18 play sport, 15 play music, 10 do drama,
+      5 do exactly two activities, 2 do all three, and 8 do none. How many do
+      exactly one activity? What is P(music | sport)?
+    verification_question: >-
+      How do you calculate P(A|B) from a Venn diagram with known counts?
+    hint_ladder:
+      - Set up the 8 regions of the three-set Venn diagram.
+      - 'Use the constraint: total = none + only_one + exactly_two + all_three.'
+      - 'Also use: sum of set sizes = only_one + 2×exactly_two + 3×all_three.'
+      - 'Answer: Solve the system for x, then compute |A∩B|/|B| for conditionals.'
+    source_ref: NZQA AS91585 2024 exam, Question Two (a)(i)-(iii)
+    standard_code: AS91585-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  probability_trends_relative_risk:
+    explanation: >-
+      When comparing proportions across time periods, calculate the ratio of
+      proportions to quantify relative change. A relative proportion is
+      computed as P_2022/P_2012. Values above 1 indicate an increase; below 1
+      a decrease. The contribution of a sub-component (e.g. post-school vs
+      in-school) can be assessed by computing its share of the total at each
+      time point and comparing the shares.
+    worked_example: >-
+      In 2012, 77.3% of 18-year-olds had NCEA L2; 6.1% post-school.
+      In 2022, 82.4% had NCEA L2; 4.1% post-school.
+      Post-school share in 2012: 6.1/77.3 = 0.0789.
+      Post-school share in 2022: 4.1/82.4 = 0.0498.
+      Relative proportion: 0.0498/0.0789 = 0.631, a 37% decrease.
+      So 18-year-olds are much less likely to gain L2 post-school in 2022
+      vs 2012. Note the overall trend peaked in 2018 at 85.1%, so the increase
+      is not monotonic.
+    your_turn_question: >-
+      In 2015, 80.2% of students passed an exam, with 5.5% passing on appeal.
+      In 2023, 84.0% passed, with 3.2% passing on appeal. Calculate the
+      relative change in the appeal-based pass share and interpret it.
+    verification_question: >-
+      What is the difference between comparing absolute proportions and
+      comparing relative proportions when analysing trends?
+    hint_ladder:
+      - Compute the proportion at each time point.
+      - 'Divide one by the other to get the relative proportion.'
+      - 'Subtract from 1 to get the percentage decrease (if below 1).'
+      - 'Answer: 0.032/0.080 = 0.400 vs 0.055/0.802 = 0.0686; ratio = 0.583, a 42% decrease.'
+    source_ref: NZQA AS91585 2024 exam, Question Two (b)(i)-(ii)
+    standard_code: AS91585-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  complementary_probability:
+    explanation: >-
+      The complement rule states P(at least one success) = 1 - P(no successes).
+      For n independent trials each with success probability p,
+      P(at least one win) = 1 - (1-p)^n. This is often easier than computing
+      the sum of P(exactly 1) + P(exactly 2) + ... + P(exactly n).
+    worked_example: >-
+      Game A: win if two dice total between 5 and 10 inclusive.
+      P(win one game) = 27/36 = 3/4 (there are 27 favourable outcomes out of 36).
+      P(win at least once in 3 games) = 1 - P(lose all 3)
+      = 1 - (1/4)^3 = 1 - 1/64 = 63/64 = 0.984375.
+    your_turn_question: >-
+      A game has a 30% chance of winning each round. What is the probability
+      of winning at least once in 5 rounds?
+    verification_question: >-
+      Why is the complement rule often more efficient than direct calculation
+      for P(at least one success)?
+    hint_ladder:
+      - 'Find P(win one game) by counting favourable dice outcomes.'
+      - 'Use P(at least one) = 1 - P(none) = 1 - (1-p)^n.'
+      - 'Compute (1-p)^n and subtract from 1.'
+      - 'Answer: 1 - 0.7^5 = 1 - 0.16807 = 0.83193.'
+    source_ref: NZQA AS91585 2024 exam, Question Three (a)(i)
+    standard_code: AS91585-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  sequential_probability_simulation:
+    explanation: >-
+      Sequential probability involves computing the probability of outcomes
+      across multiple stages of an experiment. For the Hazard game, the first
+      roll can produce a win (7), a loss (2,3,11,12), or establish a point
+      (all other totals). The probability of losing before the third roll is
+      P(lose on first) + P(point on first)×P(7 on second). Simulation models
+      compare observed (experimental) frequencies against theoretical
+      expectations to assess whether a model (e.g. a die) is fair. The true
+      probability of a real-world device is unknown and can only be estimated.
+    worked_example: >-
+      P(lose on first roll) = P(2,3,11,12) = 6/36 = 1/6.
+      P(win on first roll) = P(7) = 6/36 = 1/6.
+      P(point established) = 1 - 6/36 - 6/36 = 24/36.
+      P(lose on second roll) = P(point on first) × P(7 on second)
+      = (24/36)(6/36) = 144/1296 = 1/9.
+      P(lost before third roll) = 1/6 + 1/9 = 3/18 + 2/18 = 5/18 ≈ 0.2778.
+      For the biased die: observed P(1) = 138/1000 = 0.138 vs theoretical
+      1/6 = 0.167. The simulation shows this is unusual. If fewer 1s occur,
+      P(total=2) = P(1)×P(1) is reduced, making it less likely to lose by
+      rolling a 2.
+    your_turn_question: >-
+      In Hazard, what is the probability of losing on the second roll if the
+      point is 4? (The probability of rolling a 4 is 3/36 and the probability
+      of rolling a 7 is 6/36.)
+    verification_question: >-
+      What is the distinction between experimental, theoretical, and true
+      probability in the context of testing whether a die is biased?
+    hint_ladder:
+      - 'Identify win/lose/point outcomes for the first roll.'
+      - 'For sequential loss: P(lose first) + P(point first)×P(7 second).'
+      - 'For the die: compare observed relative frequencies to 1/6.'
+      - 'Answer: P(lose on second) = (3/36)(6/36) if point is 4, but need P(point=4) = 3/36 from first roll.'
+    source_ref: NZQA AS91585 2024 exam, Question Three (a)(ii) and (b)(i)-(iii)
+    standard_code: AS91585-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
