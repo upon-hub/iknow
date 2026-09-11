@@ -1,17 +1,172 @@
 exemplars:
-- id: ex_earth_science_high
-  concept: earth_science
-  band: A*
-  question: Discuss how human activity and natural processes both contribute to changes
-    in atmospheric carbon dioxide levels.
-  answer: Natural processes such as respiration, decomposition, and volcanic activity
-    release CO₂, while photosynthesis removes it. Human activities, especially burning
-    fossil fuels and deforestation, have increased CO₂ levels rapidly since the industrial
-    revolution, enhancing the greenhouse effect.
-- id: ex_earth_science_mid
-  concept: earth_science
-  band: B
-  question: What is the greenhouse effect?
-  answer: Greenhouse gases in the atmosphere trap heat radiated from Earth's surface,
-    warming the planet. Without it Earth would be much colder, but increasing these
-    gases can cause extra warming.
+  - id: ex_atmos_E
+    concept: atmosphere_composition
+    band: E
+    question: >-
+      State the names and approximate percentages of the two most abundant gases
+      in clean, dry air.
+    answer: >-
+      Nitrogen approximately 78% and oxygen approximately 21%.
+  - id: ex_atmos_C
+    concept: atmosphere_composition
+    band: C
+    question: >-
+      Describe how air is separated into its components by fractional
+      distillation, and explain why this method works.
+    answer: >-
+      Air is filtered to remove dust, then cooled to below -200 degrees C to
+      liquefy it. The liquid air is then warmed gradually. Each gas boils off at
+      its boiling point: nitrogen (boiling point -196 degrees C) boils off first,
+      then argon (-186 degrees C), then oxygen (-183 degrees C). Fractional
+      distillation works because the gases have different boiling points, so
+      they can be separated by selective evaporation and condensation.
+  - id: ex_atmos_A
+    concept: atmosphere_composition
+    band: A
+    question: >-
+      Explain how the Earth's atmosphere has changed over geological time, and
+      describe the role of photosynthetic organisms in this change.
+    answer: >-
+      The early Earth's atmosphere was formed by volcanic activity and contained
+      large amounts of carbon dioxide, water vapour, and small amounts of
+      methane and ammonia, but little or no oxygen. As the Earth cooled, water
+      vapour condensed to form oceans. Over millions of years, photosynthetic
+      organisms (early bacteria and later plants) absorbed CO2 and released O2.
+      This gradually increased the oxygen concentration and decreased the CO2
+      concentration, with carbon locked away in fossil fuels and sedimentary
+      rocks. The result is the current atmosphere: approximately 78% nitrogen,
+      21% oxygen, and only 0.04% CO2.
+  - id: ex_pollution_D
+    concept: air_water_quality
+    band: D
+    question: >-
+      State two air pollutants produced by burning fossil fuels in car engines
+      and describe one harmful effect of each.
+    answer: >-
+      Carbon monoxide (CO): toxic gas that reduces the oxygen-carrying capacity
+      of blood, leading to health problems or death. Sulfur dioxide (SO2):
+      causes acid rain which damages trees, acidifies lakes harming aquatic
+      life, and erodes stone buildings.
+  - id: ex_pollution_B
+    concept: air_water_quality
+    band: B
+    question: >-
+      Describe how a catalytic converter reduces the emissions of harmful gases
+      from car exhausts, and write equations for the reactions that occur.
+    answer: >-
+      A catalytic converter contains a catalyst (platinum, palladium, or
+      rhodium) that converts harmful exhaust gases into less harmful ones.
+      Carbon monoxide is oxidised to carbon dioxide: 2CO + O2 -> 2CO2. Nitrogen
+      oxides are reduced to nitrogen: 2NO -> N2 + O2 (or 2NO2 -> N2 + 2O2).
+      Unburnt hydrocarbons are also oxidised to CO2 and H2O. The converter works
+      because the catalyst provides a surface for the reactions to occur at a
+      faster rate, at the temperature of the exhaust gases.
+  - id: ex_pollution_A
+    concept: air_water_quality
+    band: A
+    question: >-
+      A water sample from a river is found to have a low pH, high nitrate
+      concentration, and low dissolved oxygen. Explain the likely causes of each
+      observation and describe the environmental consequences.
+    answer: >-
+      Low pH: likely caused by acid rain from SO2 and NOx emissions from
+      industrial processes or vehicle exhausts, or from mine drainage. Consequence:
+      harms aquatic organisms, particularly fish and invertebrates sensitive to
+      acidity. High nitrates: likely from agricultural runoff (excess fertiliser
+      leaching into rivers). Consequence: eutrophication — rapid algal growth
+      blocks sunlight, algae die and are decomposed by bacteria, which use up
+      dissolved oxygen. Low dissolved oxygen: a consequence of eutrophication
+      (bacterial decomposition consumes O2) and possibly warm water from
+      industrial cooling (warm water holds less dissolved oxygen). Result: fish
+      and other aquatic organisms suffocate and die.
+  - id: ex_carbon_D
+    concept: carbon_cycle
+    band: D
+    question: >-
+      State three processes that release carbon dioxide into the atmosphere.
+    answer: >-
+      Respiration in living organisms, combustion of fossil fuels, and
+      decomposition of dead organisms by decomposers.
+  - id: ex_carbon_B
+    concept: carbon_cycle
+    band: B
+    question: >-
+      Describe the carbon cycle, including at least five processes, and explain
+      how deforestation affects the balance of the cycle.
+    answer: >-
+      The carbon cycle: (1) Photosynthesis removes CO2 from the atmosphere,
+      converting it to glucose in plants. (2) Respiration by plants and animals
+      releases CO2 back into the atmosphere. (3) Decomposition of dead organisms
+      by bacteria and fungi releases CO2. (4) Combustion of fossil fuels (coal,
+      oil, gas) releases CO2 that was locked away millions of years ago. (5)
+      Formation of fossil fuels from dead organisms over millions of years
+      removes carbon from the short-term cycle. Deforestation reduces the number
+      of trees carrying out photosynthesis, so less CO2 is removed from the
+      atmosphere. Additionally, burning or decomposing felled trees releases
+      stored carbon. This disrupts the balance, leading to increased atmospheric
+      CO2 and contributing to the enhanced greenhouse effect.
+  - id: ex_energy_C
+    concept: energy_resources
+    band: C
+    question: >-
+      Compare coal and wind power as energy resources, giving two advantages and
+      two disadvantages of each.
+    answer: >-
+      Coal advantages: reliable (can produce electricity on demand), high energy
+      density (large amount of energy per kg of fuel). Coal disadvantages:
+      non-renewable (will run out), produces CO2 and SO2 emissions causing
+      pollution and climate change. Wind advantages: renewable (will never run
+      out), no fuel costs and no harmful emissions. Wind disadvantages:
+      unreliable (depends on wind speed, no power when calm), visual and noise
+      pollution from turbines, requires large areas of land.
+  - id: ex_energy_A
+    concept: energy_resources
+    band: A
+    question: >-
+      A power station burns coal to generate electricity. The energy input from
+      the coal is 5000 MJ, and the useful electrical energy output is 1800 MJ.
+      Calculate the efficiency of the power station, explain where the remaining
+      energy goes, and suggest two ways the efficiency could be improved.
+    answer: >-
+      Efficiency = useful output / total input = 1800/5000 = 0.36 = 36%. The
+      remaining 64% is lost as waste heat to the surroundings (heating water in
+      cooling towers, heat lost through the chimney, friction in turbines and
+      generators). Efficiency could be improved by: (1) using combined heat and
+      power (CHP) — capturing waste heat for district heating; (2) using
+      supercritical steam conditions to improve thermal efficiency; (3)
+      upgrading to more efficient turbine and generator designs.
+  - id: ex_climate_B
+    concept: climate_greenhouse_effect
+    band: B
+    question: >-
+      Explain the difference between the natural greenhouse effect and the
+      enhanced greenhouse effect, and describe three consequences of the
+      enhanced greenhouse effect.
+    answer: >-
+      The natural greenhouse effect is the process by which greenhouse gases
+      (CO2, water vapour, methane) in the atmosphere absorb and re-emit
+      infrared radiation emitted by the Earth's surface, keeping the planet warm
+      enough to sustain life. The enhanced greenhouse effect is the additional
+      warming caused by human activities (burning fossil fuels, deforestation,
+      agriculture) increasing the concentration of greenhouse gases beyond
+      natural levels, trapping more infrared radiation and raising the global
+      temperature. Three consequences: (1) melting of polar ice caps and
+      glaciers causing sea level rise and flooding of low-lying areas; (2) more
+      frequent and severe extreme weather events (hurricanes, droughts,
+      heatwaves); (3) disruption of ecosystems and loss of biodiversity as
+      species cannot adapt quickly enough to changing temperatures.
+  - id: ex_plastics_C
+    concept: environmental_plastics
+    band: C
+    question: >-
+      Explain why plastics cause environmental problems when disposed of in
+      landfill sites, and describe one alternative method of disposal that is
+      more sustainable.
+    answer: >-
+      Plastics cause environmental problems in landfill because most are
+      non-biodegradable — microorganisms cannot break them down, so they persist
+      for hundreds of years, taking up space and potentially releasing harmful
+      chemicals into the soil and groundwater. A more sustainable alternative is
+      recycling: plastics are sorted by type, melted down, and remoulded into
+      new products, reducing the need for raw materials and the amount of waste
+      sent to landfill.

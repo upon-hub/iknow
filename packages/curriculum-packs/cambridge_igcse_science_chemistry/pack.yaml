@@ -1,21 +1,47 @@
 pack_id: cambridge_igcse_science_chemistry
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: science
+subject: chemistry
 level: igcse
 cluster: chemistry
-title: Cambridge IGCSE Science — Chemistry
-description: Cambridge IGCSE Science Chemistry topic covering atomic structure, the
-  periodic table, bonding, chemical reactions, and quantitative chemistry.
-source: Cambridge IGCSE Science; syllabus section 0620-1.1; iKnow generated content
-  pending official verification
+title: Cambridge IGCSE Chemistry (0620) — Core Science Cluster
+description: >-
+  Cambridge IGCSE Chemistry 0620 syllabus for 2023-2025. Covers atomic structure
+  and the Periodic Table, chemical bonding and structure, stoichiometry and the
+  mole concept, acids bases and salts, metals and reactivity, electrochemistry,
+  and organic chemistry (alkanes, alkenes, alcohols, carboxylic acids, polymers).
+  Calibrated to Core (grades C-G) and Extended (grades A*-G) exam tiers, requiring
+  recall of specific chemical facts alongside application, calculation, and
+  analysis of unfamiliar contexts.
+source: "Cambridge IGCSE Chemistry 0620 syllabus for 2023, 2024 and 2025 — Cambridge Assessment International Education"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E (Core minimum): recalls basic chemical facts — states of matter,
+    names of common elements and compounds, simple word equations. Identifies
+    apparatus. Limited calculation or explanation ability.'
+  D: 'Grade D (Core competent): describes atomic structure (protons, neutrons,
+    electrons), writes simple word equations, describes states of matter using
+    kinetic particle theory, and identifies trends in the Periodic Table. Can
+    perform simple formula writing and balancing.'
+  C: 'Grade C (Core/Extended boundary): writes balanced symbol equations, performs
+    mole calculations (mass to moles), describes bonding (ionic, covalent,
+    metallic) with correct terminology, and explains acid-base reactions. Core
+    tier maximum or Extended tier minimum.'
+  B: 'Grade B (Extended proficient): performs multi-step stoichiometric
+    calculations (limiting reagents, gas volumes, concentration), explains
+    Periodic Table trends in terms of electronic structure, describes
+    electrolysis of specific molten compounds and aqueous solutions, and
+    identifies organic homologous series by formula and reaction type.'
+  A: 'Grade A (Extended excellent): analyses complex chemical scenarios, predicts
+    products of unfamiliar reactions using patterns, evaluates factors affecting
+    reaction rate, and links structure to properties across ionic, covalent, and
+    metallic bonding. Constructs full ionic equations and performs titration
+    calculations with correct stoichiometric reasoning.'
+  A*: 'Grade A* (Extended mastery): demonstrates extended abstract reasoning
+    across multiple syllabus sections. Synthesises knowledge to predict reaction
+    pathways in organic chemistry, evaluates industrial processes (e.g. Haber
+    process, contact process) with economic and environmental considerations,
+    and constructs coherent arguments integrating atomic structure, bonding,
+    reactivity, and quantitative chemistry. Full accuracy and precision.'
 status: ready

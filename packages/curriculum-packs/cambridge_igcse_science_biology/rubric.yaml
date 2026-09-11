@@ -1,21 +1,120 @@
 criteria:
-- id: biology_conceptual_understanding
-  concept: biology
-  description: Demonstrate understanding of biology ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple biology ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 0610-1.1
-  source_ref: Cambridge IGCSE Science; syllabus section 0610-1.1; iKnow generated
-    content pending official verification
-- id: biology_problem_solving
-  concept: biology
-  description: Apply biology knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 0610-1.1
-  source_ref: Cambridge IGCSE Science; syllabus section 0610-1.1; iKnow generated
-    content pending official verification
+  - id: cell_structure
+    concept: cell_structure
+    description: >-
+      Describe and compare the structure of plant, animal, and bacterial cells;
+      identify structures in diagrams; state functions of cell components.
+    achieved: >-
+      Identifies key cell structures (nucleus, cell membrane, cytoplasm, cell wall,
+      chloroplasts, vacuole) from diagrams and states at least two functions.
+    merit: >-
+      Compares plant and animal cells, identifying differences in structures present
+      and explaining at least three functions of organelles including mitochondria
+      and ribosomes.
+    excellence: >-
+      Explains how specialised cells (root hair, palisade mesophyll, neurones, red
+      blood cells) are adapted to their functions, and relates cell structure to
+      tissue, organ, and organ system hierarchy with specific examples.
+    standard_code: '0610-2.1'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 2.1 Cell structure (Core 1-7, Supplement)'
+  - id: biological_molecules_enzymes
+    concept: biological_molecules_enzymes
+    description: >-
+      List chemical elements in carbohydrates, fats, and proteins; describe food
+      tests; explain enzyme action as biological catalysts with reference to
+      active site, substrate, and denaturation.
+    achieved: >-
+      Lists elements making up carbohydrates, fats, and proteins, and states that
+      enzymes are biological catalysts that speed up reactions.
+    merit: >-
+      Describes food tests (iodine for starch, Benedict's for reducing sugars,
+      biuret for proteins, ethanol emulsion for fats) and explains enzyme-substrate
+      complementarity using the lock-and-key model.
+    excellence: >-
+      Explains the effect of temperature and pH on enzyme activity in terms of
+      kinetic energy, active site shape, frequency of effective collisions, and
+      denaturation. Interprets enzyme activity graphs and predicts optimum
+      conditions from data.
+    standard_code: '0610-4.1, 0610-5.1'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 4.1 Biological molecules (Core 1-4, Supplement 4) and Section 5.1 Enzymes (Core 1-5, Supplement 6-9)'
+  - id: transport_in_out_cells
+    concept: transport_in_out_cells
+    description: >-
+      Describe diffusion, osmosis, and active transport; explain their importance
+      in living organisms; investigate factors affecting these processes.
+    achieved: >-
+      Defines diffusion as net movement of particles down a concentration gradient
+      and states that osmosis involves water moving through partially permeable
+      membranes.
+    merit: >-
+      Explains osmosis in terms of water potential, describes the effects of
+      solutions of different concentrations on plant cells (turgid, plasmolysed,
+      flaccid), and explains the importance of active transport in root hair ion
+      uptake.
+    excellence: >-
+      Compares and contrasts diffusion, osmosis, and active transport in terms of
+      energy requirement, direction of movement, and membrane involvement. Analyses
+      experimental data on osmosis (e.g. mass changes in potato chips) and explains
+      results using water potential gradients.
+    standard_code: '0610-3.1, 0610-3.2, 0610-3.3'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 3.1 Diffusion, Section 3.2 Osmosis, Section 3.3 Active transport (Core and Supplement)'
+  - id: photosynthesis_plant_nutrition
+    concept: photosynthesis_plant_nutrition
+    description: >-
+      State the word and symbol equations for photosynthesis; explain limiting
+      factors; describe leaf structure and gas exchange in plants.
+    achieved: >-
+      States the word equation for photosynthesis and identifies chlorophyll and
+      chloroplasts as essential for the process. Names light, CO2, and temperature
+      as factors affecting rate.
+    merit: >-
+      States the balanced symbol equation for photosynthesis, explains the role of
+      nitrate and magnesium ions, and describes how leaf structures (stomata,
+      palisade mesophyll, xylem, phloem) are adapted for photosynthesis.
+    excellence: >-
+      Identifies and explains limiting factors of photosynthesis in different
+      environmental conditions, interprets graphs of rate vs light intensity / CO2
+      concentration / temperature, and explains the design of photosynthesis
+      experiments with appropriate controls.
+    standard_code: '0610-6.1, 0610-6.2'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 6.1 Photosynthesis (Core 1-9, Supplement 10-11) and Section 6.2 Leaf structure (Core 1-3)'
+  - id: respiration
+    concept: respiration
+    description: >-
+      Describe aerobic and anaerobic respiration; state word and symbol equations;
+      explain oxygen debt and the uses of energy in living organisms.
+    achieved: >-
+      States the word equation for aerobic respiration and identifies that energy
+      is released for muscle contraction and growth. States that anaerobic
+      respiration occurs without oxygen.
+    merit: >-
+      States balanced symbol equations for aerobic and anaerobic respiration
+      (including yeast and muscle), and explains why anaerobic respiration releases
+      less energy than aerobic respiration.
+    excellence: >-
+      Explains the concept of oxygen debt, describing how lactic acid is transported
+      to the liver and broken down after exercise. Compares the two types of
+      anaerobic respiration (yeast fermentation vs muscle) and analyses experimental
+      data on the effect of temperature on yeast respiration.
+    standard_code: '0610-12.1, 0610-12.2, 0610-12.3'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 12.1 Respiration (Core 1-2), Section 12.2 Aerobic respiration (Core 1-2, Supplement 3), Section 12.3 Anaerobic respiration (Core 1-4, Supplement 5-7)'
+  - id: inheritance
+    concept: inheritance
+    description: >-
+      Define chromosome, gene, and allele; describe mitosis and meiosis; use
+      Punnett squares for monohybrid crosses; interpret pedigree diagrams.
+    achieved: >-
+      Defines chromosome, gene, and allele, and describes the inheritance of sex
+      using X and Y chromosomes. Distinguishes between dominant and recessive
+      alleles.
+    merit: >-
+      Uses Punnett squares to predict results of monohybrid crosses and calculate
+      phenotypic ratios (3:1 and 1:1). Describes the differences between mitosis
+      and meiosis in terms of chromosome number and genetic variation.
+    excellence: >-
+      Explains codominance using ABO blood groups (IA, IB, Io alleles), describes
+      sex-linked inheritance (e.g. red-green colour blindness), and uses genetic
+      diagrams to predict outcomes of crosses involving codominance or sex linkage.
+      Interprets pedigree diagrams and applies the test cross concept.
+    standard_code: '0610-17.1, 0610-17.2, 0610-17.3, 0610-17.4'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 17.1 Chromosomes genes and proteins, Section 17.2 Mitosis, Section 17.3 Meiosis, Section 17.4 Monohybrid inheritance (Core and Supplement)'

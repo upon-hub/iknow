@@ -1,15 +1,127 @@
 exemplars:
-- id: ex_waves_high
-  concept: waves
-  band: A*
-  question: A wave travels from air into glass. Its speed drops from 3.0 × 10⁸ m/s
-    to 2.0 × 10⁸ m/s. If its frequency is 6.0 × 10¹⁴ Hz, find its wavelength in glass.
-  answer: Frequency is constant, so λ_glass = v_glass / f = (2.0 × 10⁸) / (6.0 × 10¹⁴)
-    = 3.3 × 10⁻⁷ m (about 333 nm).
-- id: ex_waves_mid
-  concept: waves
-  band: B
-  question: Describe what happens when two crests of the same wave meet at the same
-    point.
-  answer: They undergo constructive interference, producing a larger crest because
-    the displacements add together.
+  - id: ex_wav_E_a
+    concept: wave_equation_properties
+    band: E
+    question: >-
+      A wave has a frequency of 10 Hz and a wavelength of 20 m. Calculate the
+      wave speed.
+    answer: >-
+      v = f x wavelength = 10 x 20 = 200 m/s. An E-grade response may give the
+      number without working or units.
+  - id: ex_wav_D_a
+    concept: wave_equation_properties
+    band: D
+    question: >-
+      A wave has a frequency of 50 Hz and a wavelength of 6.0 m. Calculate the
+      wave speed and the period.
+    answer: >-
+      v = 50 x 6.0 = 300 m/s. T = 1/50 = 0.020 s. A D-grade response may
+      calculate v correctly but forget to find the period or give it in
+      milliseconds without converting.
+  - id: ex_wav_C_a
+    concept: wave_equation_properties
+    band: C
+    question: >-
+      A sound wave in air has a frequency of 680 Hz and travels at 340 m/s.
+      Calculate the wavelength and the period. State whether this is transverse
+      or longitudinal.
+    answer: >-
+      wavelength = v/f = 340/680 = 0.50 m. T = 1/680 = 0.00147 s ≈ 1.5 ms.
+      Sound is a longitudinal wave.
+  - id: ex_wav_B_a
+    concept: reflection_refraction
+    band: B
+    question: >-
+      Light travels from air into glass with refractive index 1.50. The speed of
+      light in air is 3.0 x 10^8 m/s. Calculate the speed of light in the glass
+      and the angle of refraction for an angle of incidence of 35 degrees.
+    answer: >-
+      v = c/n = (3.0 x 10^8) / 1.50 = 2.0 x 10^8 m/s.
+      sin(r) = sin(35)/1.50 = 0.574/1.50 = 0.383. r = 22.5 degrees ≈ 23 degrees.
+  - id: ex_wav_A_a
+    concept: reflection_refraction
+    band: A
+    question: >-
+      Light travels from air into water (n = 1.33) at an angle of incidence of
+      50 degrees. Calculate (a) the speed of light in water and (b) the angle of
+      refraction. (c) Explain why the light bends toward the normal.
+    answer: >-
+      (a) v = 3.0 x 10^8 / 1.33 = 2.26 x 10^8 m/s.
+      (b) sin(r) = sin(50)/1.33 = 0.766/1.33 = 0.576. r = 35.1 degrees.
+      (c) When light enters water (a denser medium), its speed decreases. The
+      component of the wavefront that enters first slows down, causing the wave
+      to change direction toward the normal.
+  - id: ex_wav_C_b
+    concept: total_internal_reflection
+    band: C
+    question: >-
+      A glass has a refractive index of 1.50. Calculate the critical angle for
+      the glass-air boundary.
+    answer: >-
+      sin(c) = 1/n = 1/1.50 = 0.667. c = sin^-1(0.667) = 41.8 degrees ≈ 42
+      degrees.
+  - id: ex_wav_B_b
+    concept: total_internal_reflection
+    band: B
+    question: >-
+      A transparent material has n = 1.60. Calculate the critical angle and
+      determine whether TIR occurs for a ray hitting the surface at 35 degrees.
+    answer: >-
+      sin(c) = 1/1.60 = 0.625. c = 38.7 degrees. Since 35 degrees is less than
+      38.7 degrees, TIR does not occur — the light refracts out.
+  - id: ex_wav_A_b
+    concept: total_internal_reflection
+    band: A
+    question: >-
+      An optical fibre has a core with n = 1.52 and cladding with n = 1.40.
+      Calculate the critical angle for the core-cladding interface and explain
+      why cladding is used instead of air.
+    answer: >-
+      sin(c) = n_cladding/n_core = 1.40/1.52 = 0.921. c = 67.0 degrees.
+      Cladding is used because it protects the core surface from scratches and
+      contamination, ensures a well-defined boundary for TIR, and prevents
+      crosstalk between adjacent fibres.
+  - id: ex_wav_B_c
+    concept: lenses
+    band: B
+    question: >-
+      A converging lens has a focal length of 10 cm. An object is placed 30 cm
+      from the lens. Calculate the image distance and magnification.
+    answer: >-
+      1/v = 1/10 - 1/30 = 2/30 = 1/15. v = 15 cm.
+      M = v/u = 15/30 = 0.50. The image is real, inverted and diminished.
+  - id: ex_wav_A_c
+    concept: lenses
+    band: A
+    question: >-
+      A converging lens has f = 8.0 cm. An object is placed 12 cm from the lens.
+      Calculate the image distance, magnification, and state the nature of the
+      image.
+    answer: >-
+      1/v = 1/8 - 1/12 = 3/24 - 2/24 = 1/24. v = 24 cm.
+      M = 24/12 = 2.0. The image is real, inverted and magnified (twice the
+      size of the object).
+  - id: ex_wav_C_c
+    concept: sound_waves
+    band: C
+    question: >-
+      A person stands 255 m from a cliff and shouts. Speed of sound = 340 m/s.
+      Calculate the time before the echo is heard.
+    answer: >-
+      Total distance = 2 x 255 = 510 m. t = 510/340 = 1.5 s.
+  - id: ex_wav_Astar_a
+    concept: total_internal_reflection
+    band: A*
+    question: >-
+      An optical fibre has a core (n = 1.52) and cladding (n = 1.40). A pulse
+      travels 4.0 km along the core where the speed of light is
+      1.97 x 10^8 m/s. (a) Calculate the critical angle for the core-cladding
+      interface. (b) Calculate the travel time. (c) Explain why the cladding is
+      necessary rather than just having the core surrounded by air.
+    answer: >-
+      (a) sin(c) = 1.40/1.52 = 0.921. c = 67.0 degrees.
+      (b) t = 4000 / (1.97 x 10^8) = 2.03 x 10^-5 s = 20.3 microseconds.
+      (c) Without cladding, scratches or contamination on the core surface
+      would scatter light out of the fibre. The cladding provides a clean,
+      controlled boundary with a defined refractive index, ensuring reliable TIR
+      and preventing signal loss and crosstalk between adjacent fibres.

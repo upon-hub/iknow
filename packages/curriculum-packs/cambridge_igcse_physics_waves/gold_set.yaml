@@ -1,17 +1,97 @@
 gold_set:
-- id: g01
-  concept: waves
-  question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave
-    speed.
-  student_answer: Using v = f λ, v = 4 × 2 = 8 m/s.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: waves
-  question: A wave travels from deep to shallow water and slows down. Explain what
-    happens to its wavelength and direction.
-  student_answer: Frequency is set by the source and does not change. Since v = f
-    λ, a decrease in speed means a decrease in wavelength. The change in speed at
-    the boundary causes the wave to bend (refract) towards the normal.
-  expected_band: A
-  source: iKnow-generated
+  - id: wav01
+    concept: wave_equation_properties
+    question: >-
+      A wave has a frequency of 10 Hz and a wavelength of 20 m. Calculate the
+      wave speed.
+    student_answer: >-
+      v = 10 x 20 = 200 m/s.
+    expected_band: E
+    source: iKnow-generated, calibrated to 0625 Section 3.1 Core
+  - id: wav02
+    concept: wave_equation_properties
+    question: >-
+      A sound wave in air has frequency 680 Hz and speed 340 m/s. Calculate the
+      wavelength and the period. State whether transverse or longitudinal.
+    student_answer: >-
+      wavelength = 340/680 = 0.50 m. T = 1/680 ≈ 1.5 ms. Longitudinal.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 3.1 Extended
+  - id: wav03
+    concept: reflection_refraction
+    question: >-
+      Light enters glass (n = 1.50) from air at 35 degrees incidence. Speed of
+      light in air = 3.0 x 10^8 m/s. Calculate speed in glass and angle of
+      refraction.
+    student_answer: >-
+      v = 3.0e8/1.50 = 2.0e8 m/s. sin(r) = sin(35)/1.50 = 0.383. r = 22.5
+      degrees.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 3.2.1 Extended
+  - id: wav04
+    concept: reflection_refraction
+    question: >-
+      Light enters water (n = 1.33) at 50 degrees incidence. Calculate speed in
+      water and angle of refraction. Explain why light bends toward the normal.
+    student_answer: >-
+      v = 2.26e8 m/s. r = 35 degrees. Light bends toward the normal because it
+      slows down in the denser medium.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 3.2.1 Extended
+  - id: wav05
+    concept: total_internal_reflection
+    question: >-
+      Glass has n = 1.50. Calculate the critical angle for the glass-air
+      boundary.
+    student_answer: >-
+      sin(c) = 1/1.50 = 0.667. c = 41.8 degrees.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 3.2.2 Extended
+  - id: wav06
+    concept: total_internal_reflection
+    question: >-
+      A material has n = 1.60. A ray hits the surface at 35 degrees. Calculate
+      the critical angle and determine whether TIR occurs.
+    student_answer: >-
+      c = 38.7 degrees. 35 < 38.7, so no TIR. Light refracts out.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 3.2.2 Extended
+  - id: wav07
+    concept: total_internal_reflection
+    question: >-
+      Optical fibre: core n = 1.52, cladding n = 1.40. Calculate critical angle
+      for core-cladding interface. A pulse travels 4.0 km at 1.97 x 10^8 m/s.
+      Find travel time. Explain why cladding is necessary.
+    student_answer: >-
+      (a) c = 67.0 degrees. (b) t = 4000/1.97e8 = 20.3 microseconds. (c)
+      Cladding prevents surface scratches from scattering light, ensures defined
+      TIR boundary, prevents crosstalk.
+    expected_band: A*
+    source: iKnow-generated, calibrated to 0625 Section 3.2.2 Extended
+  - id: wav08
+    concept: lenses
+    question: >-
+      A converging lens has f = 10 cm. Object at 30 cm. Calculate image
+      distance and magnification.
+    student_answer: >-
+      1/v = 1/10 - 1/30 = 1/15. v = 15 cm. M = 15/30 = 0.50.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 3.2.3 Extended
+  - id: wav09
+    concept: lenses
+    question: >-
+      A converging lens has f = 8.0 cm. Object at 12 cm. Calculate image
+      distance, magnification, and state the nature of the image.
+    student_answer: >-
+      v = 24 cm. M = 2.0. Real, inverted, magnified.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 3.2.3 Extended
+  - id: wav10
+    concept: sound_waves
+    question: >-
+      A ship sends an ultrasound pulse to the seabed. Echo returns in 2.0 s.
+      Speed of sound in seawater = 1500 m/s. Calculate the depth.
+    student_answer: >-
+      depth = (1500 x 2.0)/2 = 1500 m.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 3.3 Extended

@@ -1,37 +1,315 @@
 phases:
   anchor:
-    question: List three characteristics shared by all living organisms.
+    question: >-
+      (a) Name two structures found in a plant cell that are not found in an
+      animal cell.
+      (b) State the word equation for photosynthesis.
+      (c) Define osmosis.
     sample_answers:
-      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete waste, move, and obtain nutrition. Any three of these are correct.
-      weak: They are alive because they breathe and eat.
+      strong: >-
+        (a) Cell wall (made of cellulose, provides support) and chloroplasts
+        (contain chlorophyll for photosynthesis). A large permanent vacuole is
+        also acceptable.
+        (b) Carbon dioxide + water -> glucose + oxygen, in the presence of light
+        and chlorophyll.
+        (c) Osmosis is the net movement of water molecules from a region of
+        higher water potential to a region of lower water potential through a
+        partially permeable membrane.
+      weak: >-
+        (a) Cell wall and chloroplasts.
+        (b) CO2 + H2O -> glucose + O2.
+        (c) Water moves through a membrane.
   standard_practice:
-    question: Describe the role of the cell membrane and the nucleus in an animal cell.
+    question: >-
+      (a) Explain why enzymes are specific to their substrates, using the terms
+      active site, complementary shape, and enzyme-substrate complex.
+      (b) A student investigates the effect of pH on amylase activity. The
+      optimum pH is 7. Explain what happens to the enzyme at pH 2 in terms of
+      shape and fit.
+      (c) A plant cell is placed in a concentrated salt solution. Explain what
+      happens to the cell using the terms water potential, osmosis, plasmolysis,
+      and flaccid.
     sample_answers:
-      strong: The cell membrane controls what enters and leaves the cell. The nucleus contains genetic material and controls the cell's activities.
-      weak: The nucleus is the brain and the membrane is the skin of the cell.
+      strong: >-
+        (a) Each enzyme has an active site with a particular shape that is
+        complementary to its substrate. Only the correct substrate can fit to
+        form an enzyme-substrate complex. The reaction proceeds and products
+        are released. A different substrate with a non-complementary shape
+        cannot bind, so no reaction occurs.
+        (b) At pH 2, the extreme acidity changes the shape of the active site.
+        The active site is no longer complementary to starch. The enzyme is
+        denatured — its protein structure is irreversibly altered — and
+        catalytic activity falls to near zero.
+        (c) The concentrated salt solution has a lower water potential than the
+        cell contents. Water moves out of the cell by osmosis down the water
+        potential gradient. The vacuole shrinks, the cytoplasm pulls away from
+        the cell wall, and the cell becomes plasmolysed and flaccid.
+      weak: >-
+        (a) Enzymes only work with one substrate because of their shape.
+        (b) The enzyme stops working at pH 2 because it is too acidic.
+        (c) Water leaves the cell and it shrinks.
   transfer_challenge:
-    question: A plant cell and an animal cell both contain mitochondria and a nucleus. Explain why a plant cell can make its own food but an animal cell cannot.
+    question: >-
+      A woman with blood group A (genotype IAIO) has a child with a man with
+      blood group B (genotype IBIO). (a) Use a Punnett square to determine all
+      possible blood groups of their children and the probability of each.
+      (b) Explain why the ABO blood group system demonstrates both codominance
+      and multiple alleles. (c) Another couple both have blood group AB. What is
+      the probability that their child will have blood group O? Explain your
+      answer.
     sample_answers:
-      strong: Plant cells contain chloroplasts with chlorophyll, which trap light energy for photosynthesis. Animal cells lack chloroplasts, so they cannot photosynthesise and must obtain food from other organisms.
-      weak: Plants have chloroplasts and animals don't.
+      strong: >-
+        (a) Punnett square:
+        IA     IO
+        IB  IAIB  IBIO
+        IO  IAIO  IOIO
+        Results: 25% IAIB (group AB), 25% IAIO (group A), 25% IBIO (group B),
+        25% IOIO (group O). All four blood groups are possible.
+        (b) Codominance: IA and IB are both expressed when present together
+        (IAIB = group AB), so neither is dominant over the other. Multiple
+        alleles: there are three alleles (IA, IB, IO) for the same gene, though
+        any individual carries only two.
+        (c) If both parents are IAIB, the Punnett square gives 25% IAIA, 50%
+        IAIB, 25% IBIB. No IO allele is present in either parent, so the
+        probability of blood group O (IOIO) is 0%.
+      weak: >-
+        (a) The children could have blood group A, B, AB, or O.
+        (b) Both alleles show at the same time.
+        (c) Zero because neither parent has O.
 concepts:
-  biology:
-    explanation: Biology is the study of living things. All organisms are made of cells, carry out life processes, respond to their environment, grow, reproduce, and maintain a stable internal environment. The cell is the basic unit of life, with structures such as the nucleus, cytoplasm, cell membrane, and mitochondria performing specialised roles.
-    worked_example: 'Describe the roles of three cell structures.
-
-      Step 1: Cell membrane — controls what enters and leaves the cell.
-
-      Step 2: Nucleus — contains genetic instructions and controls cell activities.
-
-      Step 3: Mitochondria — release energy from respiration for the cell’s use.'
-    your_turn_question: Name two structures found in plant cells but not in animal cells and explain their functions.
-    verification_question: What is the smallest unit that can carry out all life processes in most organisms?
+  cell_structure:
+    explanation: >-
+      Cells are the basic units of life. Plant cells have a cell wall (cellulose),
+      chloroplasts (chlorophyll for photosynthesis), a large permanent vacuole
+      (cell sap, turgor pressure), and ribosomes. Animal cells have a cell
+      membrane, nucleus, cytoplasm, mitochondria, and ribosomes. Bacterial cells
+      have a cell wall, cell membrane, cytoplasm, ribosomes, circular DNA, and
+      plasmids, but no true nucleus. Specialised cells are adapted to their
+      functions: root hair cells (large surface area for absorption), palisade
+      mesophyll cells (many chloroplasts for photosynthesis), neurones (long
+      axons for electrical impulse conduction), red blood cells (haemoglobin,
+      no nucleus, biconcave shape for oxygen transport).
+    worked_example: >-
+      Compare a plant cell and an animal cell, identifying three key differences.
+      Step 1: Plant cells have a cell wall made of cellulose; animal cells do
+      not have a cell wall.
+      Step 2: Plant cells contain chloroplasts for photosynthesis; animal cells
+      do not.
+      Step 3: Plant cells have a large permanent vacuole; animal cells have
+      small temporary vacuoles or none.
+      Both cell types share: cell membrane, nucleus, cytoplasm, mitochondria,
+      and ribosomes.
+    your_turn_question: >-
+      Describe how a palisade mesophyll cell is adapted to its function of
+      photosynthesis, and state the role of mitochondria in a cell.
+    verification_question: >-
+      What three structures are found in a bacterial cell but NOT in a plant or
+      animal cell (in terms of genetic material)?
     hint_ladder:
-    - 'Recall MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.'
-    - Plant cells have a cell wall for support and chloroplasts for photosynthesis.
-    - Chloroplasts contain chlorophyll to trap light energy.
-    - Animal cells lack these structures.
-    source_ref: Cambridge IGCSE Science; syllabus section 0610-1.1; iKnow generated content pending official verification
-    standard_code: 0610-1.1
+      - 'Think about what a palisade cell needs for photosynthesis: light absorption.'
+      - 'It has many chloroplasts positioned near the top of the leaf to absorb maximum light.'
+      - 'Mitochondria release energy through respiration for the cell activities.'
+      - 'Answer: Palisade cells have many chloroplasts for absorbing light, a tall shape for efficient CO2 diffusion, and are near the upper epidermis for maximum light. Mitochondria release energy from respiration for cell processes.'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 2.1 Cell structure (Core 1-7, Supplement)'
+    standard_code: '0610-2.1'
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  biological_molecules_enzymes:
+    explanation: >-
+      Carbohydrates are made of carbon, hydrogen, and oxygen. Fats and oils are
+      made of carbon, hydrogen, and oxygen. Proteins are made of carbon,
+      hydrogen, oxygen, and nitrogen. Large molecules are built from smaller
+      ones: starch and cellulose from glucose; proteins from amino acids; fats
+      from fatty acids and glycerol. Food tests: iodine solution turns
+      blue-black for starch; Benedict's solution turns red-orange for reducing
+      sugars (heated); biuret turns purple for proteins; ethanol emulsion turns
+      cloudy for fats. Enzymes are proteins that function as biological
+      catalysts. They have an active site complementary to their substrate.
+      Temperature and pH affect enzyme activity: high temperatures or extreme pH
+      denature enzymes by changing the active site shape.
+    worked_example: >-
+      Explain why increasing temperature increases enzyme activity up to the
+      optimum, then decreases it above the optimum.
+      Step 1: Below optimum, increasing temperature gives particles more kinetic
+      energy.
+      Step 2: Enzyme and substrate move faster and collide more frequently,
+      forming more enzyme-substrate complexes.
+      Step 3: Above the optimum, the high kinetic energy disrupts bonds in the
+      enzyme, changing the active site shape.
+      Step 4: The active site is no longer complementary to the substrate — the
+      enzyme is denatured and activity drops sharply.
+    your_turn_question: >-
+      Describe the Benedict's test for reducing sugars, including the procedure
+      and the colour change for a positive result. Then explain why the biuret
+      test can be used to distinguish between a glucose solution and a protein
+      solution.
+    verification_question: >-
+      Why do enzymes stop working when they are denatured, and is this process
+      reversible?
+    hint_ladder:
+      - 'Benedict test: add Benedict solution to the sample and heat in a water bath.'
+      - 'A positive result is a colour change from blue to green, yellow, or brick-red depending on concentration.'
+      - 'Biuret test turns purple with protein but stays blue with glucose (a sugar, not a protein).'
+      - 'Answer: Benedict test: add Benedict solution and heat; positive = blue to brick-red. Biuret turns purple with protein but not with glucose, distinguishing them. Denaturation is irreversible because the active site shape is permanently changed.'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 4.1 Biological molecules and Section 5.1 Enzymes (Core and Supplement)'
+    standard_code: '0610-4.1,0610-5.1'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  transport_in_out_cells:
+    explanation: >-
+      Diffusion is the net movement of particles from a region of higher
+      concentration to lower concentration (down a gradient), driven by random
+      molecular motion. Osmosis is the net movement of water from a region of
+      higher water potential to lower water potential through a partially
+      permeable membrane. Active transport moves particles against a
+      concentration gradient using energy from respiration, via protein
+      carriers. In plant cells, turgor pressure from water in the vacuole
+      provides support. Plasmolysis occurs when water leaves and the membrane
+      pulls away from the cell wall. Factors affecting diffusion: surface area,
+      temperature, concentration gradient, and distance.
+    worked_example: >-
+      A potato chip is placed in distilled water. Explain what happens to its
+      mass and why.
+      Step 1: Distilled water has the highest possible water potential (pure
+      water).
+      Step 2: The potato cell sap has a lower water potential (contains dissolved
+      solutes).
+      Step 3: Water enters the cells by osmosis down the water potential gradient.
+      Step 4: The cells become turgid as the vacuole swells and pushes against
+      the cell wall. The chip gains mass.
+    your_turn_question: >-
+      A student places three potato chips in sucrose solutions of 0.0, 0.4, and
+      0.8 mol/dm3. After 30 minutes, the chip in 0.0 mol/dm3 gains 6% mass and
+      the chip in 0.8 mol/dm3 loses 10% mass. Explain both results and predict
+      what would happen to the chip in 0.4 mol/dm3 if the cell sap concentration
+      is approximately 0.4 mol/dm3.
+    verification_question: >-
+      What is the key difference between osmosis and active transport in terms
+      of energy requirement and direction of movement?
+    hint_ladder:
+      - 'In 0.0 mol/dm3 (distilled water), water potential is highest, so water enters by osmosis and mass increases.'
+      - 'In 0.8 mol/dm3, the external solution has lower water potential than the cell, so water leaves and mass decreases.'
+      - 'If cell sap is 0.4 mol/dm3 and the external solution is also 0.4, water potentials are equal and there is no net movement.'
+      - 'Answer: 0.0 mol/dm3: water enters by osmosis, cells become turgid, +6% mass. 0.8 mol/dm3: water leaves by osmosis, cells become plasmolysed, -10% mass. 0.4 mol/dm3: no net change in mass because water potentials are equal. Active transport requires energy from respiration and moves substances against the gradient; osmosis is passive and moves water down the gradient.'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 3.1 Diffusion, Section 3.2 Osmosis, Section 3.3 Active transport (Core and Supplement)'
+    standard_code: '0610-3.1,0610-3.2,0610-3.3'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  photosynthesis_plant_nutrition:
+    explanation: >-
+      Photosynthesis is the process by which plants synthesise carbohydrates from
+      carbon dioxide and water using light energy, with chlorophyll in
+      chloroplasts. Word equation: carbon dioxide + water -> glucose + oxygen
+      (in light, with chlorophyll). Symbol equation: 6CO2 + 6H2O -> C6H12O6 +
+      6O2. Glucose is used for starch storage, cellulose for cell walls,
+      respiration, sucrose for transport, and nectar. Nitrate ions are needed
+      for amino acid synthesis; magnesium ions for chlorophyll. Limiting factors:
+      light intensity, CO2 concentration, and temperature. Leaf adaptations:
+      large surface area, thin for short diffusion distance, stomata for gas
+      exchange, palisade mesophyll with many chloroplasts, xylem for water
+      transport, phloem for sucrose transport.
+    worked_example: >-
+      A graph shows photosynthesis rate vs light intensity. The rate increases
+      linearly at low light, then plateaus. Explain.
+      Step 1: At low light intensity, light is the limiting factor — more light
+      means more energy for chlorophyll, so rate increases.
+      Step 2: At high light intensity, the rate plateaus because another factor
+      is now limiting.
+      Step 3: The new limiting factor could be CO2 concentration or temperature.
+      Step 4: Increasing light further has no effect until the new limiting
+      factor is addressed.
+    your_turn_question: >-
+      Describe three ways the structure of a leaf is adapted for efficient
+      photosynthesis, and explain why a plant deficient in magnesium ions shows
+      yellow leaves.
+    verification_question: >-
+      What is a limiting factor in photosynthesis, and how can you identify
+      which factor is limiting from a graph?
+    hint_ladder:
+      - 'Leaf adaptations: large surface area to capture more light, thin for short gas diffusion distance, palisade cells with many chloroplasts.'
+      - 'Stomata allow CO2 to enter and O2 to leave; xylem brings water; phloem transports sucrose away.'
+      - 'Magnesium is needed to make chlorophyll. Without it, chlorophyll cannot be made and the leaf turns yellow (chlorosis).'
+      - 'Answer: (1) Large surface area captures maximum light. (2) Thin structure means short diffusion distance for CO2. (3) Palisade mesophyll has many chloroplasts near the upper surface for light absorption. Magnesium deficiency causes yellow leaves because Mg is a component of chlorophyll — without it, the green pigment cannot be synthesised. A limiting factor is the factor that is in shortest supply relative to demand; on a graph, it is the factor beyond which increasing another variable causes no further increase in rate.'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 6.1 Photosynthesis (Core 1-9, Supplement 10-11) and Section 6.2 Leaf structure (Core 1-3)'
+    standard_code: '0610-6.1,0610-6.2'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  respiration:
+    explanation: >-
+      Respiration is the chemical reaction in cells that breaks down nutrient
+      molecules to release energy. Energy is used for muscle contraction, protein
+      synthesis, cell division, active transport, growth, nerve impulses, and
+      maintaining body temperature. Aerobic respiration uses oxygen:
+      glucose + oxygen -> carbon dioxide + water. Symbol: C6H12O6 + 6O2 ->
+      6CO2 + 6H2O. Anaerobic respiration in yeast: glucose -> alcohol + carbon
+      dioxide (fermentation). Symbol: C6H12O6 -> 2C2H5OH + 2CO2. Anaerobic
+      respiration in muscles: glucose -> lactic acid. Anaerobic releases much
+      less energy per glucose molecule. During vigorous exercise, lactic acid
+      builds up causing an oxygen debt. After exercise, lactic acid is transported
+      to the liver, where it is broken down using oxygen (continued fast
+      breathing and heart rate supply this oxygen).
+    worked_example: >-
+      Compare aerobic and anaerobic respiration in muscle cells.
+      Step 1: Aerobic uses oxygen, anaerobic does not.
+      Step 2: Aerobic products: CO2 + H2O. Anaerobic product: lactic acid.
+      Step 3: Aerobic releases much more energy per glucose molecule.
+      Step 4: Anaerobic occurs during vigorous exercise when oxygen supply is
+      insufficient. Lactic acid causes fatigue and oxygen debt.
+    your_turn_question: >-
+      Explain what is meant by oxygen debt and describe how the body removes
+      lactic acid after vigorous exercise. Include the roles of the liver,
+      continued fast breathing, and heart rate.
+    verification_question: >-
+      Why does anaerobic respiration release less energy than aerobic
+      respiration per glucose molecule?
+    hint_ladder:
+      - 'Oxygen debt is the extra oxygen needed after exercise to break down lactic acid.'
+      - 'Lactic acid is transported in the blood from muscles to the liver.'
+      - 'The heart continues beating fast to transport lactic acid, and breathing stays deep and fast to supply oxygen.'
+      - 'Answer: Oxygen debt is the amount of oxygen needed to oxidise lactic acid after vigorous exercise. The heart rate stays elevated to transport lactic acid in the blood from muscles to the liver. Breathing remains deep and fast to supply oxygen for aerobic respiration of lactic acid in the liver. Anaerobic respiration releases less energy because glucose is only partially broken down (to lactic acid) rather than fully oxidised to CO2 and water.'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 12.1 Respiration, Section 12.2 Aerobic respiration, Section 12.3 Anaerobic respiration (Core and Supplement)'
+    standard_code: '0610-12.1,0610-12.2,0610-12.3'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  inheritance:
+    explanation: >-
+      Chromosomes are made of DNA containing genes. A gene is a length of DNA
+      coding for a protein. An allele is an alternative form of a gene. The
+      genotype is the genetic make-up (alleles present). The phenotype is the
+      observable features. Homozygous = two identical alleles (pure-breeding).
+      Heterozygous = two different alleles. Dominant alleles are expressed if
+      present; recessive alleles only expressed when no dominant allele is
+      present. Mitosis produces genetically identical cells (growth, repair,
+      asexual reproduction). Meiosis is a reduction division producing haploid
+      gametes that are genetically different. Monohybrid crosses use Punnett
+      squares to predict phenotypic ratios (3:1, 1:1). Codominance: both alleles
+      contribute to the phenotype (ABO blood groups: IA, IB, IO). Sex linkage:
+      genes on sex chromosomes (e.g. red-green colour blindness on X
+      chromosome).
+    worked_example: >-
+      Cross a heterozygous tall pea plant (Tt) with a short pea plant (tt).
+      Step 1: Parent genotypes: Tt x tt.
+      Step 2: Gametes: T, t and t, t.
+      Step 3: Punnett square:
+      T     t
+      t  Tt    tt
+      t  Tt    tt
+      Step 4: Genotypes: 50% Tt, 50% tt. Phenotypes: 50% tall, 50% short.
+      Phenotypic ratio: 1:1.
+    your_turn_question: >-
+      Two parents, both heterozygous for a dominant trait (Tt x Tt), produce
+      offspring. Use a Punnett square to determine the genotypic and phenotypic
+      ratios. Then explain how meiosis contributes to genetic variation in the
+      offspring.
+    verification_question: >-
+      What is the difference between mitosis and meiosis in terms of chromosome
+      number in the daughter cells and genetic variation?
+    hint_ladder:
+      - 'Set up the Punnett square with Tt x Tt: gametes are T,t from each parent.'
+      - 'Cross them: TT, Tt, Tt, tt. Genotypic ratio 1:2:1, phenotypic ratio 3:1 (tall:short).'
+      - 'Meiosis produces genetically different gametes through crossing over and independent assortment.'
+      - 'Answer: Punnett square gives TT, Tt, Tt, tt. Genotypic ratio 1 TT : 2 Tt : 1 tt. Phenotypic ratio 3 tall : 1 short. Meiosis contributes to variation because it halves the chromosome number (diploid to haploid), produces genetically different gametes through crossing over and random assortment of chromosomes, and random fertilisation then combines different gametes. Mitosis produces identical diploid cells; meiosis produces varied haploid gametes.'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 17.1-17.4 Chromosomes, Mitosis, Meiosis, Monohybrid inheritance (Core and Supplement)'
+    standard_code: '0610-17.1,0610-17.2,0610-17.3,0610-17.4'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

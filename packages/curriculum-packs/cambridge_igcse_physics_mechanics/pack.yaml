@@ -1,21 +1,36 @@
 pack_id: cambridge_igcse_physics_mechanics
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: science
+subject: physics
 level: igcse
 cluster: mechanics
-title: Cambridge IGCSE Physics — Mechanics
-description: Cambridge IGCSE Physics Mechanics topic covering motion, forces, Newton's
-  laws, energy, and momentum in physical systems.
-source: Cambridge IGCSE Physics; syllabus section 0625-1.1; iKnow generated content
-  pending official verification
+title: Cambridge IGCSE Physics — Motion, Forces, Momentum and Energy
+description: >-
+  Cambridge IGCSE Physics 0625 mechanics cluster. Covers sections 1.2 Motion,
+  1.5 Forces (including F=ma, moments, circular motion), 1.6 Momentum
+  (conservation, impulse), and 1.7 Energy, work and power (kinetic energy,
+  gravitational potential energy, efficiency, power). Calibrated to Extended
+  exam questions requiring multi-step numerical calculations with correct units.
+source: "Cambridge IGCSE Physics 0625 syllabus (2023/2024/2025), Sections 1.2, 1.5, 1.6, 1.7"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'E: No response, or isolated fragments with no physical reasoning. Cannot
+    identify or use basic equations. Score 0-20% on extended paper.'
+  D: 'D: Recall basic definitions (speed, force, energy). Can attempt single-step
+    calculations but with frequent unit or arithmetic errors. Limited
+    understanding of Newton''s laws. Core-level only.'
+  C: 'C: Correctly applies F=ma, W=Fd, P=E/t in straightforward contexts. Can
+    interpret distance-time and speed-time graphs. Understands conservation of
+    energy in simple systems. Core-level competence.'
+  B: 'B: Multi-step problem solving — combines equations (e.g. F=ma with v^2=u^2+2as,
+    or conservation of momentum with energy). Correctly handles units and
+    significant figures. Extended-level relational thinking.'
+  A: 'A: Applies mechanics to unfamiliar contexts. Links multiple concepts
+    (momentum + energy + forces) in extended problems. Interprets complex graphs
+    and Sankey diagrams. Justifies answers with physical reasoning.'
+  A*: 'A*: Extended abstract reasoning — derives relationships, evaluates
+    assumptions (e.g. neglecting air resistance), solves open-ended mechanics
+    problems with full justification and clear communication. Top-level extended
+    abstract thinking.'
 status: ready

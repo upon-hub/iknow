@@ -1,119 +1,246 @@
-questions:
-  phases:
-    anchor:
-      question: What would you like to work on?
-      sample_answers:
-        strong: A clear response.
-        weak: A partial response.
-    standard_practice:
-      question: Try a similar problem and show your working.
-      sample_answers:
-        strong: Correct working.
-        weak: Some working.
-    transfer_challenge:
-      question: Apply this idea to a new context.
-      sample_answers:
-        strong: Correct transfer.
-        weak: Partial transfer.
+phases:
+  anchor:
+    question: >-
+      A 2.0 kg block of aluminium is heated from 20 degrees C to 50 degrees C.
+      The specific heat capacity of aluminium is 900 J/(kg degrees C).
+      (a) Calculate the energy transferred to the aluminium. (b) If the heater
+      has a power of 150 W, calculate the minimum time needed (assuming no heat
+      loss).
+    sample_answers:
+      strong: >-
+        (a) E = mcΔT = 2.0 x 900 x (50 - 20) = 2.0 x 900 x 30 = 54 000 J
+        = 54 kJ.
+        (b) t = E/P = 54 000 / 150 = 360 s = 6.0 min.
+      weak: >-
+        (a) 54000 J. (b) 360 s.
+  standard_practice:
+    question: >-
+      A 0.40 kg ice cube at 0 degrees C is heated until it melts completely and
+      then the resulting water is heated to 30 degrees C. The specific latent
+      heat of fusion of ice is 334 000 J/kg. The specific heat capacity of
+      water is 4200 J/(kg degrees C). (a) Calculate the energy needed to melt
+      the ice. (b) Calculate the energy needed to heat the water from 0 to 30
+      degrees C. (c) Calculate the total energy supplied. (d) If a 200 W heater
+      is used with 100% efficiency, calculate the total time required.
+    sample_answers:
+      strong: >-
+        (a) E_fusion = mL = 0.40 x 334 000 = 133 600 J ≈ 134 kJ.
+        (b) E_heating = mcΔT = 0.40 x 4200 x 30 = 50 400 J ≈ 50.4 kJ.
+        (c) Total E = 133 600 + 50 400 = 184 000 J = 184 kJ.
+        (d) t = E/P = 184 000 / 200 = 920 s = 15.3 min.
+      weak: >-
+        (a) 134000 J. (b) 50400 J. (c) 184000 J. (d) 920 s.
+  transfer_challenge:
+    question: >-
+      A radioactive isotope has a half-life of 15 years. The initial activity
+      of a sample is 3200 counts per minute. (a) Calculate the activity after
+      45 years. (b) Calculate the activity after 60 years. (c) A second sample
+      of the same isotope has an activity of 200 counts per minute. If its
+      original activity was 6400 counts per minute, calculate how many years
+      ago it was prepared. (d) Explain why alpha radiation is more ionising but
+      less penetrating than gamma radiation, and state appropriate shielding
+      for each.
+    sample_answers:
+      strong: >-
+        (a) 45 years = 3 half-lives. Activity = 3200 / 2^3 = 3200 / 8
+        = 400 counts/min.
+        (b) 60 years = 4 half-lives. Activity = 3200 / 2^4 = 3200 / 16
+        = 200 counts/min.
+        (c) Number of half-lives n: 6400 / 2^n = 200. 2^n = 6400/200 = 32.
+        2^n = 32, so n = 5. Time = 5 x 15 = 75 years ago.
+        (d) Alpha particles are heavy and carry a +2 charge, so they interact
+        strongly with atoms, causing more ionisation per unit path length. But
+        this also means they lose energy quickly and are stopped by paper or a
+        few cm of air (low penetration). Gamma rays are uncharged
+        electromagnetic waves, interacting weakly, so they cause less
+        ionisation per unit length but penetrate deeply (require thick lead or
+        concrete). Shielding: alpha — paper or skin; gamma — thick lead or
+        concrete.
+      weak: >-
+        (a) 400. (b) 200. (c) 75 years. (d) Alpha is bigger so it stops faster
+        but ionises more. Use paper for alpha and lead for gamma.
 concepts:
-  kinematics:
-    explanation: Kinematics describes motion using speed, velocity and acceleration. Speed is distance
-      ÷ time (v = d/t); acceleration is the change in velocity ÷ time.
-    worked_example: 'A car travels 120 m in 8 s.
-
-      Step 1: speed = distance ÷ time.
-
-      Step 2: v = 120/8 = 15 m/s.'
-    your_turn_question: 'A runner covers 200 m in 25 s. Find the speed (answer: 8 m/s).'
-    verification_question: Does v = d/t give 8 m/s?
+  thermal_expansion_particle_model:
+    explanation: >-
+      Matter is made of particles (atoms or molecules) that are in constant
+      motion. In solids, particles vibrate about fixed positions in a regular
+      lattice. In liquids, particles move more freely but are still close
+      together. In gases, particles move randomly at high speed with large
+      spacing. When a substance is heated, particles gain kinetic energy and
+      move faster and further apart, causing thermal expansion. Gases expand
+      the most, liquids less, and solids the least. Water is anomalous: it
+      contracts from 0 to 4 degrees C and expands below 4 degrees C, which is
+      why ice floats and lakes freeze from the top.
+    worked_example: >-
+      Explain, in terms of particles, why a bimetallic strip bends when heated.
+      Step 1: The strip is made of two different metals bonded together. One
+      metal expands more than the other when heated.
+      Step 2: The particles in the metal with greater expansion gain more
+      kinetic energy and move further apart, causing that side to lengthen
+      more.
+      Step 3: The difference in expansion causes the strip to bend toward the
+      side that expands less.
+    your_turn_question: >-
+      Explain, in terms of particle motion and spacing, why a gas expands more
+      than a solid when heated by the same temperature change.
+    verification_question: >-
+      Describe the particle arrangement and motion in a solid, a liquid and a
+      gas. Which state expands most when heated and why?
     hint_ladder:
-    - What is the formula for speed?
-    - v = d/t.
-    - Divide 200 by 25.
-    - 'Answer: 8 m/s.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion); iKnow generated content
-      pending official verification
-    standard_code: 0625-1.1
+      - 'Consider how tightly bonded particles are in each state.'
+      - 'In a gas, particles are far apart and move freely; heating increases
+        their speed and spacing significantly.'
+      - 'In a solid, particles are in a rigid lattice; expansion is limited.'
+      - 'Answer: In a gas, particles are widely spaced and move at high speed.
+        Heating increases their kinetic energy and the space between particles
+        increases greatly. In a solid, particles are in a fixed lattice and can
+        only vibrate more, so expansion is small.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 2.1 Kinetic particle model of matter
+    standard_code: 0625-2.1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  forces:
-    explanation: 'A force is a push or pull that can change an object''s motion. Newton''s second law
-      links net force, mass and acceleration: F = ma.'
-    worked_example: 'A 3 kg object accelerates at 2 m/s².
-
-      Step 1: F = ma.
-
-      Step 2: F = 3 × 2 = 6 N.'
-    your_turn_question: 'A 5 kg object accelerates at 4 m/s². Find the net force (answer: 20 N).'
-    verification_question: Does F = ma give 20 N?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  specific_heat_capacity:
+    explanation: >-
+      Specific heat capacity (c) is the energy required to raise the
+      temperature of 1 kg of a substance by 1 degree C (or 1 K). It is measured
+      in J/(kg degrees C). The formula is E = mcΔT, where E is the energy in
+      joules, m is the mass in kg, c is the specific heat capacity, and ΔT is
+      the temperature change. Water has a high specific heat capacity
+      (4200 J/(kg degrees C)), which makes it useful as a coolant and explains
+      why coastal climates are moderate.
+    worked_example: >-
+      A 500 W electric heater is immersed in 0.80 kg of water. The temperature
+      rises from 20 to 45 degrees C in 70 s. Calculate the specific heat
+      capacity of the water.
+      Step 1: Energy supplied = P x t = 500 x 70 = 35 000 J.
+      Step 2: E = mcΔT, so c = E / (m x ΔT) = 35 000 / (0.80 x 25)
+      = 35 000 / 20 = 1750 J/(kg degrees C).
+      (Note: This is lower than the true value of 4200 due to heat losses in
+      the experiment.)
+    your_turn_question: >-
+      A 300 W heater supplies energy to 0.50 kg of a liquid for 120 s. The
+      temperature rises by 15 degrees C. Calculate the specific heat capacity
+      of the liquid, assuming no heat loss.
+    verification_question: >-
+      Define specific heat capacity. Why does water have a high specific heat
+      capacity and why is this important for climate?
     hint_ladder:
-    - What equation links force, mass and acceleration?
-    - F = ma.
-    - Multiply 5 by 4.
-    - 'Answer: 20 N.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.2 (Forces); iKnow generated content
-      pending official verification
-    standard_code: 0625-1.2
+      - 'Energy supplied by heater: E = P x t.'
+      - 'Use E = mcΔT, rearranged: c = E / (m x ΔT).'
+      - 'Substitute all values with correct units.'
+      - 'Answer: E = 300 x 120 = 36 000 J. c = 36 000 / (0.50 x 15) = 36 000 /
+        7.5 = 4800 J/(kg degrees C).'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 2.2 Thermal properties and temperature
+    standard_code: 0625-2.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  energy:
-    explanation: 'Energy is the capacity to do work. Kinetic energy is ½mv² and gravitational potential
-      energy is mgh. Energy is conserved: it is transferred, not created or destroyed.'
-    worked_example: 'A 2 kg ball at height 5 m.
-
-      Step 1: GPE = mgh.
-
-      Step 2: GPE = 2 × 9.8 × 5 = 98 J.'
-    your_turn_question: 'A 1 kg ball is at height 10 m. Find its gravitational potential energy (g = 9.8
-      m/s²) (answer: 98 J).'
-    verification_question: Does mgh = 1 × 9.8 × 10 = 98 J?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  latent_heat:
+    explanation: >-
+      Latent heat is the energy required to change the state of a substance
+      without changing its temperature. Specific latent heat of fusion (L_f) is
+      the energy to melt 1 kg of solid to liquid at its melting point. Specific
+      latent heat of vaporisation (L_v) is the energy to boil 1 kg of liquid to
+      gas at its boiling point. Formula: E = mL, measured in J/kg. During
+      melting and boiling, the energy goes into breaking inter-particle bonds
+      rather than increasing kinetic energy, so the temperature stays constant.
+      On a heating curve, the flat sections represent changes of state.
+    worked_example: >-
+      A 2.0 kW kettle boils 0.50 kg of water at 100 degrees C into steam. The
+      specific latent heat of vaporisation of water is 2 260 000 J/kg. Calculate
+      (a) the energy needed and (b) the time taken (assuming no heat loss).
+      Step 1: E = mL = 0.50 x 2 260 000 = 1 130 000 J = 1.13 MJ.
+      Step 2: P = 2000 W. t = E/P = 1 130 000 / 2000 = 565 s = 9.4 min.
+    your_turn_question: >-
+      A 500 W heater melts 0.20 kg of ice at 0 degrees C. The specific latent
+      heat of fusion of ice is 334 000 J/kg. Calculate (a) the energy needed to
+      melt the ice and (b) the time taken (assuming no heat loss).
+    verification_question: >-
+      Why does the temperature stay constant during melting and boiling, even
+      though energy is still being supplied? Where does the energy go?
     hint_ladder:
-    - What is the formula for gravitational potential energy?
-    - GPE = mgh.
-    - Multiply 1 × 9.8 × 10.
-    - 'Answer: 98 J.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.7 (Energy); iKnow generated content
-      pending official verification
-    standard_code: 0625-1.3
+      - 'Energy to melt: E = m x L_f.'
+      - 'Time: t = E / P.'
+      - 'Convert power to watts and energy to joules.'
+      - 'Answer: (a) E = 0.20 x 334 000 = 66 800 J. (b) t = 66 800 / 500 = 133.6
+        s ≈ 134 s ≈ 2.2 min.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 2.2 Thermal properties and temperature, latent heat
+    standard_code: 0625-2.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  waves:
-    explanation: Waves transfer energy without transferring matter. Wave speed equals frequency × wavelength
-      (v = fλ). Frequency is measured in hertz (Hz).
-    worked_example: 'A wave has frequency 4 Hz and wavelength 2 m.
-
-      Step 1: v = fλ.
-
-      Step 2: v = 4 × 2 = 8 m/s.'
-    your_turn_question: 'A wave has frequency 5 Hz and wavelength 3 m. Find the speed (answer: 15 m/s).'
-    verification_question: Does v = fλ give 15 m/s?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  radioactivity_half_life:
+    explanation: >-
+      Radioactive decay is the random emission of radiation from unstable
+      nuclei. There are three main types: alpha (a helium nucleus, +2 charge,
+      stopped by paper, highly ionising), beta (a fast electron, -1 charge,
+      stopped by aluminium, moderately ionising), and gamma (an electromagnetic
+      wave, no charge, stopped by thick lead or concrete, weakly ionising but
+      highly penetrating). Half-life is the time for the activity (or mass) of
+      a radioactive sample to halve. After n half-lives, the remaining fraction
+      is (1/2)^n. Background radiation comes from rocks, cosmic rays, and
+      human-made sources.
+    worked_example: >-
+      A radioactive isotope has a half-life of 8.0 days. The initial activity
+      is 640 counts/s. Calculate the activity after 32 days.
+      Step 1: Number of half-lives = 32 / 8.0 = 4.
+      Step 2: Activity = 640 x (1/2)^4 = 640 / 16 = 40 counts/s.
+    your_turn_question: >-
+      A radioactive sample has an initial activity of 1600 counts/min and a
+      half-life of 10 years. Calculate (a) the activity after 30 years and
+      (b) the activity after 50 years.
+    verification_question: >-
+      What is meant by the half-life of a radioactive isotope? Why is
+      radioactive decay described as random?
     hint_ladder:
-    - What links wave speed, frequency and wavelength?
-    - v = fλ.
-    - Multiply 5 by 3.
-    - 'Answer: 15 m/s.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 3.1 (Waves); iKnow generated content
-      pending official verification
-    standard_code: 0625-3.1
+      - 'Count the number of half-lives: n = total time / half-life.'
+      - 'Remaining activity = initial x (1/2)^n.'
+      - 'For 30 years: n = 3, so 1600/8. For 50 years: n = 5, so 1600/32.'
+      - 'Answer: (a) n = 30/10 = 3, activity = 1600/8 = 200 counts/min.
+        (b) n = 50/10 = 5, activity = 1600/32 = 50 counts/min.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 5.2 Radioactivity, half-life
+    standard_code: 0625-5.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  electricity:
-    explanation: 'Electric current is the flow of charge. Ohm''s law links voltage, current and resistance:
-      V = IR. Current is measured in amperes, voltage in volts, resistance in ohms.'
-    worked_example: 'A resistor of 4 Ω carries 3 A.
-
-      Step 1: V = IR.
-
-      Step 2: V = 3 × 4 = 12 V.'
-    your_turn_question: 'A 6 Ω resistor carries 2 A. Find the voltage (answer: 12 V).'
-    verification_question: Does V = IR give 12 V?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  nuclear_space:
+    explanation: >-
+      Nuclear fission is the splitting of a heavy nucleus (e.g. uranium-235)
+      into two lighter nuclei, releasing energy and neutrons that sustain a
+      chain reaction. Nuclear fusion is the joining of light nuclei (e.g.
+      hydrogen isotopes) to form a heavier nucleus, releasing even more energy
+      — this powers the Sun and requires extremely high temperature and
+      pressure. In both, mass is converted to energy (E = mc^2). The Solar
+      System consists of the Sun, eight planets orbiting in elliptical paths
+      due to gravitational attraction, and smaller bodies (moons, asteroids,
+      comets). Stars form from collapsing gas clouds (protostars), enter the
+      main sequence (stable fusion), then evolve into red giants or supergiants
+      and end as white dwarfs, neutron stars or black holes depending on mass.
+      The Big Bang model is supported by the cosmic microwave background
+      radiation and the redshift of distant galaxies (Hubble's law).
+    worked_example: >-
+      A star has a mass similar to the Sun. Describe its life cycle from
+      formation to end state.
+      Step 1: Gas and dust collapse under gravity to form a protostar.
+      Step 2: As temperature and pressure rise, fusion of hydrogen begins —
+      the star enters the main sequence and is stable for billions of years.
+      Step 3: When hydrogen fuel runs low, the core contracts and the outer
+      layers expand — the star becomes a red giant.
+      Step 4: The outer layers are ejected (planetary nebula) and the core
+      collapses to a white dwarf, which gradually cools.
+    your_turn_question: >-
+      A much more massive star (8 solar masses) follows a different path.
+      Describe its life cycle from main sequence to end state, naming each
+      stage.
+    verification_question: >-
+      What is the difference between nuclear fission and fusion? Give one
+      example of where each occurs.
     hint_ladder:
-    - What is Ohm's law?
-    - V = IR.
-    - Multiply 2 by 6.
-    - 'Answer: 12 V.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 4.2 (Electricity); iKnow generated content
-      pending official verification
-    standard_code: 0625-4.1
+      - 'A massive star goes through the same early stages but ends
+        differently.'
+      - 'After the main sequence, a massive star becomes a red supergiant.'
+      - 'The star then explodes as a supernova.'
+      - 'Answer: Protostar to main sequence (hydrogen fusion) to red supergiant
+        to supernova (explosion) to neutron star or black hole (depending on
+        the remaining core mass).'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 5.3 Nuclear fission and fusion, Section 6 Space physics
+    standard_code: 0625-5.3
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'

@@ -4,18 +4,41 @@ credential_schema: cambridge_v2024
 subject: math
 level: igcse
 cluster: calculus
-title: Cambridge IGCSE Mathematics — Calculus
-description: Cambridge IGCSE Mathematics Calculus topic covering differentiation,
-  gradients, rates of change, basic integration, and applying calculus to solve problems.
-source: Cambridge IGCSE Mathematics; syllabus section 0580-7.1; iKnow generated content
-  pending official verification
+title: 'Cambridge IGCSE Mathematics — Calculus: Differentiation and Integration (0580 E2.12/E2.13)'
+description: >-
+  Cambridge IGCSE Mathematics 0580 calculus cluster. Covers estimating
+  gradients of curves by drawing tangents, derived functions of the form
+  ax^n (and simple sums of up to three terms), applying differentiation to
+  find gradients and turning points (stationary points), discriminating
+  between maxima and minima, and interpreting distance as area under a
+  speed-time graph. IGCSE calculus is deliberately basic — no chain rule,
+  product rule, quotient rule, or formal integration. The emphasis is on
+  graphical interpretation, rate of change, and optimisation in kinematic
+  contexts. All content maps to the Extended curriculum only.
+source: "Cambridge IGCSE Mathematics 0580 syllabus, Subject Content E2.12 and E2.13 (Algebra and graphs, Extended)"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E: identifies that gradient represents rate of change on a
+    distance-time or speed-time graph. Can read values from a graph.
+    Limited ability to differentiate or interpret gradients.'
+  D: 'Grade D: estimates the gradient of a curve at a point by drawing a
+    tangent. Differentiates simple expressions of the form ax^n with
+    positive n. Identifies that dy/dx gives the gradient.'
+  C: 'Grade C: differentiates functions that are simple sums of ax^n terms.
+    Finds the gradient of a curve at a given point. Calculates distance
+    travelled as area under a speed-time graph for simple shapes.'
+  B: 'Grade B: finds the equation of a tangent to a curve at a given point
+    using differentiation. Finds turning points by setting dy/dx = 0 and
+    determines whether they are maxima or minima. Calculates area under
+    speed-time graphs involving trapeziums and triangles.'
+  A: 'Grade A: uses differentiation to solve optimisation problems in
+    context (e.g. maximising area, minimising cost). Interprets the second
+    derivative or uses sign analysis to classify stationary points. Relates
+    displacement, velocity, and acceleration graphs with full justification.'
+  A*: 'Grade A*: combines differentiation with algebraic manipulation to
+    solve unfamiliar problems — e.g. finding the maximum volume of an
+    open box formed by cutting squares from a sheet, determining where two
+    curves have parallel tangents, or proving that a function has exactly
+    one turning point. Interprets rate of change in non-kinematic contexts.'
 status: ready

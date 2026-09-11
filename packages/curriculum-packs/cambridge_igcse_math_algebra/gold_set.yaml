@@ -1,15 +1,85 @@
 gold_set:
-- id: g01
-  concept: algebra
-  question: Solve 2x + 5 = 13. Show your steps.
-  student_answer: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x =
-    4.'
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: algebra
-  question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
-  student_answer: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x -
-    6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-  expected_band: A
-  source: iKnow-generated
+  - id: alg_g01
+    concept: linear_equations
+    question: >-
+      Solve 5x - 7 = 2x + 14.
+    student_answer: >-
+      5x - 2x = 14 + 7, 3x = 21, x = 7.
+    expected_band: C
+    source: 0580 C2.5 — linear equations
+  - id: alg_g02
+    concept: quadratic_factorisation
+    question: >-
+      Factorise 6x^2 - 11x - 10 and hence solve 6x^2 - 11x - 10 = 0.
+    student_answer: >-
+      AC = -60, numbers -15 and 4. Split and factorise: (3x + 2)(2x - 5).
+      So x = -2/3 or x = 5/2.
+    expected_band: B
+    source: 0580 E2.2 — factorise ax^2 + bx + c
+  - id: alg_g03
+    concept: simultaneous_equations
+    question: >-
+      Solve simultaneously: y = 2x + 1 and x^2 + y^2 = 10.
+    student_answer: >-
+      Substitute: 5x^2 + 4x - 9 = 0, (5x + 9)(x - 1) = 0. Points (1, 3) and
+      (-1.8, -2.6).
+    expected_band: A
+    source: 0580 E2.5 — simultaneous linear-quadratic
+  - id: alg_g04
+    concept: algebraic_fractions
+    question: >-
+      Simplify fully: (2x^2 + 5x - 3) / (4x^2 - 1).
+    student_answer: >-
+      Numerator: (2x - 1)(x + 3). Denominator: (2x - 1)(2x + 1). Cancel
+      (2x - 1): (x + 3)/(2x + 1).
+    expected_band: A
+    source: 0580 E2.3 — simplify rational expressions
+  - id: alg_g05
+    concept: indices_and_standard_form
+    question: >-
+      Simplify (3x^(-2))^3 / (x^4)^(-1), giving your answer with positive indices.
+    student_answer: >-
+      27x^(-6) / x^(-4) = 27x^(-2) = 27/x^2.
+    expected_band: B
+    source: 0580 E2.4 — negative indices and rules of indices
+  - id: alg_g06
+    concept: rearranging_formulae
+    question: >-
+      Make x the subject of y = (3x + 5)/(x - 2).
+    student_answer: >-
+      y(x - 2) = 3x + 5, xy - 3x = 2y + 5, x(y - 3) = 2y + 5,
+      x = (2y + 5)/(y - 3).
+    expected_band: A
+    source: 0580 E2.1 — rearrange complicated formulae
+  - id: alg_g07
+    concept: linear_equations
+    question: >-
+      Solve (3x + 1)/4 - (x - 2)/3 = 2.
+    student_answer: >-
+      x = 2.6.
+    expected_band: E
+    source: 0580 C2.5 — linear equations with fractions
+  - id: alg_g08
+    concept: simultaneous_equations
+    question: >-
+      Solve simultaneously: 3x + 2y = 16, 5x - 2y = 8.
+    student_answer: >-
+      Add equations: 8x = 24, x = 3. Then 9 + 2y = 16, y = 3.5.
+    expected_band: C
+    source: 0580 C2.5 — simultaneous linear equations
+  - id: alg_g09
+    concept: quadratic_factorisation
+    question: >-
+      Factorise 9x^2 - 25y^2.
+    student_answer: >-
+      (3x + 5y)(3x - 5y).
+    expected_band: B
+    source: 0580 E2.2 — difference of two squares
+  - id: alg_g10
+    concept: indices_and_standard_form
+    question: >-
+      Solve 2^(3x) = 32. Show all working.
+    student_answer: >-
+      32 = 2^5, so 3x = 5, x = 5/3.
+    expected_band: A
+    source: 0580 E2.4 — solving equations with indices

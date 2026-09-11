@@ -1,14 +1,93 @@
 gold_set:
-- id: g01
-  concept: electricity
-  question: A 9 V battery is connected to a 3 Ω resistor. Find the current.
-  student_answer: I = V / R = 9 / 3 = 3 A.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: electricity
-  question: Explain why adding resistors in parallel decreases total resistance.
-  student_answer: Parallel branches give extra paths for current, so the total current
-    increases for the same voltage, which means the overall resistance must be lower.
-  expected_band: B
-  source: iKnow-generated
+  - id: ele01
+    concept: current_voltage_resistance
+    question: >-
+      A 10 ohm resistor has a current of 2 A. What is the voltage across it?
+    student_answer: >-
+      V = IR = 2 x 10 = 20 V.
+    expected_band: E
+    source: iKnow-generated, calibrated to 0625 Section 4.2 Core
+  - id: ele02
+    concept: current_voltage_resistance
+    question: >-
+      A charge of 360 C flows through a resistor in 2.0 minutes. The voltage is
+      12 V. Calculate the current and the resistance.
+    student_answer: >-
+      t = 120 s, I = 360/120 = 3.0 A, R = 12/3.0 = 4.0 ohms.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 4.2 Extended
+  - id: ele03
+    concept: series_circuits
+    question: >-
+      A 12 V battery is connected to two series resistors R1 = 4.0 ohm and
+      R2 = 8.0 ohm. Calculate total resistance, current, voltage across each
+      resistor, and power dissipated by R2.
+    student_answer: >-
+      R = 12 ohms, I = 1.0 A, V1 = 4.0 V, V2 = 8.0 V, P2 = 8.0 W.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 4.3 Extended
+  - id: ele04
+    concept: parallel_circuits
+    question: >-
+      A 24 V battery is connected to a parallel circuit. Branch 1: 6.0 ohm.
+      Branch 2: 8.0 ohm + 4.0 ohm in series. Find total current and total power.
+    student_answer: >-
+      Branch 1: 4.0 A. Branch 2: 2.0 A. Total 6.0 A. P = 24 x 6 = 144 W.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 4.3 Extended
+  - id: ele05
+    concept: electrical_power_energy
+    question: >-
+      A 2.0 kW heater runs for 3.0 hours at $0.25/kWh. Calculate energy in kWh,
+      energy in joules, and cost.
+    student_answer: >-
+      6.0 kWh = 21.6 MJ. Cost = $1.50.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 4.2.5 Core
+  - id: ele06
+    concept: electrical_power_energy
+    question: >-
+      A household runs a 1500 W AC for 8 h/day for 30 days at $0.28/kWh. Find
+      total cost. If replaced with 900 W unit, find percentage saving.
+    student_answer: >-
+      Total energy = 360 kWh, cost = $100.80. New cost = $60.48. Saving = 40%.
+    expected_band: A*
+    source: iKnow-generated, calibrated to 0625 Section 4.2.5 Extended
+  - id: ele07
+    concept: parallel_circuits
+    question: >-
+      A 12 V battery is connected to two parallel resistors: 6.0 ohm and
+      3.0 ohm. Find current in each branch, total current, total resistance.
+    student_answer: >-
+      I1 = 2.0 A, I2 = 4.0 A, total = 6.0 A, R = 2.0 ohms.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 4.3 Extended
+  - id: ele08
+    concept: emf_internal_resistance
+    question: >-
+      A 9.0 V battery with 0.50 ohm internal resistance is connected to a
+      4.0 ohm external resistor. Find the current and terminal voltage.
+    student_answer: >-
+      I = 9.0/4.5 = 2.0 A. V = 9.0 - 1.0 = 8.0 V.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 4.2.4 Extended
+  - id: ele09
+    concept: emf_internal_resistance
+    question: >-
+      A 12 V battery with 0.25 ohm internal resistance drives 4.0 A through a
+      2.75 ohm load. Find the terminal voltage and the power wasted in the
+      internal resistance.
+    student_answer: >-
+      V = 12 - 4.0 x 0.25 = 11 V. Power wasted = 4.0^2 x 0.25 = 4.0 W.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 4.2.4 Extended
+  - id: ele10
+    concept: series_circuits
+    question: >-
+      Three resistors (3.0, 5.0, 7.0 ohm) in series are connected to a 15 V
+      battery. Find the total resistance, current, and voltage across the
+      5.0 ohm resistor.
+    student_answer: >-
+      R = 15 ohms, I = 1.0 A, V_5ohm = 5.0 V.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 4.3 Extended

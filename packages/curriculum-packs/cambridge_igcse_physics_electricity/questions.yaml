@@ -1,52 +1,217 @@
 phases:
   anchor:
-    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its resistance.
+    question: >-
+      A resistor has a resistance of 20 ohms. A current of 0.50 A flows through
+      it. (a) Calculate the voltage across the resistor. (b) Calculate the
+      power dissipated by the resistor.
     sample_answers:
-      strong: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is 3 ohms.
-      weak: It is 3 because you divide 6 by 2.
+      strong: >-
+        (a) V = IR = 0.50 x 20 = 10 V.
+        (b) P = VI = 10 x 0.50 = 5.0 W.
+      weak: >-
+        (a) 10 V. (b) 5 W.
   standard_practice:
-    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit.
+    question: >-
+      A 12 V battery is connected to a series circuit containing two resistors:
+      R1 = 4.0 ohms and R2 = 8.0 ohms. (a) Calculate the total resistance of
+      the circuit. (b) Calculate the current in the circuit. (c) Calculate the
+      voltage across each resistor. (d) Calculate the power dissipated by R2.
     sample_answers:
-      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12 V / 8 Ω = 1.5 A.
-      weak: Add the resistances to get 8, then the current is 12 divided by 8 which is 1.5.
+      strong: >-
+        (a) Total resistance R = 4.0 + 8.0 = 12 ohms.
+        (b) I = V/R = 12/12 = 1.0 A.
+        (c) V1 = IR1 = 1.0 x 4.0 = 4.0 V. V2 = IR2 = 1.0 x 8.0 = 8.0 V.
+        Check: V1 + V2 = 4.0 + 8.0 = 12 V (equals battery voltage).
+        (d) P2 = V2 x I = 8.0 x 1.0 = 8.0 W. Alternatively P2 = I^2 x R2
+        = 1.0^2 x 8.0 = 8.0 W.
+      weak: >-
+        (a) 12 ohms. (b) 1 A. (c) 4 V and 8 V. (d) 8 W.
   transfer_challenge:
-    question: Explain why the total resistance of resistors in parallel is less than the smallest individual resistance.
+    question: >-
+      A 24 V battery (with negligible internal resistance) is connected to a
+      parallel circuit with two branches. Branch 1 has a 6.0 ohm resistor.
+      Branch 2 has two resistors in series: 8.0 ohm and 4.0 ohm. (a) Calculate
+      the total resistance of each branch. (b) Calculate the current in each
+      branch. (c) Calculate the total current drawn from the battery. (d)
+      Calculate the total power supplied by the battery. (e) Calculate the
+      energy supplied by the battery in 5.0 minutes.
     sample_answers:
-      strong: In parallel, each resistor provides a separate current path, so the total current from the battery is greater than the current through any single resistor. Since R = V / I and the voltage is the same across each branch, a larger total current means a smaller effective total resistance.
-      weak: There are more paths for the current so the resistance is less.
+      strong: >-
+        (a) Branch 1: R = 6.0 ohms. Branch 2: R = 8.0 + 4.0 = 12 ohms.
+        (b) Both branches have 24 V across them.
+        I1 = 24/6.0 = 4.0 A. I2 = 24/12 = 2.0 A.
+        (c) Total current = 4.0 + 2.0 = 6.0 A.
+        (d) P = VI = 24 x 6.0 = 144 W.
+        (e) t = 5.0 x 60 = 300 s. E = VIt = 24 x 6.0 x 300 = 43 200 J
+        = 43.2 kJ.
+      weak: >-
+        (a) 6 and 12 ohms. (b) 4 A and 2 A. (c) 6 A. (d) 144 W. (e) 43200 J.
 concepts:
-  electricity:
-    explanation: 'Electricity in circuits is described by voltage, current, and resistance. Voltage is the push that drives charge around the circuit; current is the rate of flow of charge; resistance opposes that flow. Ohm’s law links them: V = IR. In a series circuit the current is the same everywhere; in a parallel circuit the voltage across each branch is the same.
-
-
-      Reference circuit diagram:
-
-      ```iknow-diagram
-
-      kind: circuit
-
-      nodes: battery 12V, resistor R
-
-      edges: battery → resistor
-
-      ```'
-    worked_example: 'A 12 V battery is connected to a 4 Ω resistor. Find the current.
-
-      Step 1: Write Ohm’s law: V = IR.
-
-      Step 2: Rearrange: I = V/R.
-
-      Step 3: Substitute: I = 12/4 = 3 A.
-
-      Step 4: The current is 3 coulombs per second through the resistor.'
-    your_turn_question: A 9 V battery drives a current of 0.5 A through a resistor. Calculate the resistance.
-    verification_question: In Ohm’s law V = IR, which quantity represents the “push” on the charges?
+  current_voltage_resistance:
+    explanation: >-
+      Electric current is the rate of flow of charge: I = Q/t, measured in
+      amperes (A). Charge is measured in coulombs (C). Voltage (potential
+      difference) is the energy converted per unit charge: V = E/Q, measured in
+      volts (V). Resistance is the ratio of voltage to current: R = V/I,
+      measured in ohms. Ohm's law states that for an ohmic conductor at
+      constant temperature, the current is directly proportional to the
+      voltage (V = IR). A V-I graph for an ohmic conductor is a straight line
+      through the origin; the gradient gives the resistance. A filament lamp
+      has a curved V-I graph (resistance increases with temperature) and a
+      diode only conducts in one direction.
+    worked_example: >-
+      A charge of 360 C flows through a resistor in 2.0 minutes. The voltage
+      across the resistor is 12 V. Calculate (a) the current and (b) the
+      resistance.
+      Step 1: t = 2.0 x 60 = 120 s. I = Q/t = 360/120 = 3.0 A.
+      Step 2: R = V/I = 12/3.0 = 4.0 ohms.
+    your_turn_question: >-
+      A current of 0.80 A flows through a 15 ohm resistor for 30 s. Calculate
+      (a) the voltage across the resistor, (b) the charge that flows through it,
+      and (c) the energy converted in the resistor.
+    verification_question: >-
+      What is the difference between an ohmic and a non-ohmic conductor? Describe
+      the V-I graph for each.
     hint_ladder:
-    - Draw a simple circuit with a battery and one resistor.
-    - 'Write Ohm’s law: V = IR.'
-    - Rearrange to R = V/I.
-    - 'Substitute V = 9 V and I = 0.5 A: R = 18 Ω.'
-    source_ref: Cambridge IGCSE Physics (0625) syllabus, Electricity and Magnetism topic; iKnow generated content pending official verification
-    standard_code: 0625-4.1
+      - 'Use V = IR to find the voltage.'
+      - 'Use Q = It to find the charge that flows.'
+      - 'Use E = VQ or E = VIt to find the energy converted.'
+      - 'Answer: (a) V = 0.80 x 15 = 12 V. (b) Q = 0.80 x 30 = 24 C.
+        (c) E = 12 x 24 = 288 J.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.2 Electrical quantities
+    standard_code: 0625-4.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  series_circuits:
+    explanation: >-
+      In a series circuit, components are connected end to end in a single loop.
+      The current is the same at all points in the circuit. The total voltage
+      across the circuit is the sum of the voltages across each component:
+      V = V1 + V2 + ... The total resistance is the sum of the individual
+      resistances: R = R1 + R2 + ... If one component fails (e.g. a bulb
+      breaks), the circuit is broken and no current flows.
+    worked_example: >-
+      A 6.0 V battery is connected to two resistors in series: 2.0 ohm and
+      4.0 ohm. Find the current and the voltage across each resistor.
+      Step 1: R_total = 2.0 + 4.0 = 6.0 ohms.
+      Step 2: I = V/R = 6.0/6.0 = 1.0 A.
+      Step 3: V1 = IR1 = 1.0 x 2.0 = 2.0 V. V2 = IR2 = 1.0 x 4.0 = 4.0 V.
+      Check: 2.0 + 4.0 = 6.0 V.
+    your_turn_question: >-
+      Three resistors (3.0 ohm, 5.0 ohm, 7.0 ohm) are connected in series to a
+      15 V battery. Calculate (a) the total resistance, (b) the current, and
+      (c) the voltage across the 5.0 ohm resistor.
+    verification_question: >-
+      In a series circuit, what happens to the current if one bulb breaks?
+      Explain why.
+    hint_ladder:
+      - 'Total resistance of series: R = R1 + R2 + R3.'
+      - 'Current: I = V / R_total.'
+      - 'Voltage across one resistor: V_n = I x R_n.'
+      - 'Answer: (a) 15 ohms. (b) 1.0 A. (c) V = 1.0 x 5.0 = 5.0 V.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.3 Electric circuits, series circuits
+    standard_code: 0625-4.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  parallel_circuits:
+    explanation: >-
+      In a parallel circuit, components are connected in separate branches
+      across the same two points. The voltage is the same across each branch.
+      The total current is the sum of the currents in each branch:
+      I = I1 + I2 + ... The total resistance is less than the smallest
+      individual resistance. For two resistors in parallel:
+      1/R = 1/R1 + 1/R2. If one branch fails, current can still flow through
+      other branches — this is why household circuits are wired in parallel.
+    worked_example: >-
+      A 12 V battery is connected to two resistors in parallel: 6.0 ohm and
+      3.0 ohm. Find the current in each branch, the total current, and the total
+      resistance.
+      Step 1: Both branches have 12 V. I1 = 12/6.0 = 2.0 A. I2 = 12/3.0 = 4.0 A.
+      Step 2: Total current = 2.0 + 4.0 = 6.0 A.
+      Step 3: R_total = V/I = 12/6.0 = 2.0 ohms.
+      Check: 1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2. So R = 2.0 ohms.
+    your_turn_question: >-
+      A 24 V battery is connected to two resistors in parallel: 8.0 ohm and
+      12 ohm. Calculate (a) the current in each branch, (b) the total current,
+      and (c) the total resistance of the circuit.
+    verification_question: >-
+      Why is the total resistance of two parallel resistors always less than
+      either individual resistance?
+    hint_ladder:
+      - 'Each branch has the full battery voltage. Use I = V / R for each branch.'
+      - 'Total current = sum of branch currents.'
+      - 'Total resistance: R = V / I_total, or use 1/R = 1/R1 + 1/R2.'
+      - 'Answer: (a) I1 = 24/8 = 3.0 A, I2 = 24/12 = 2.0 A. (b) 5.0 A.
+        (c) R = 24/5.0 = 4.8 ohms.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.3 Electric circuits, parallel circuits
+    standard_code: 0625-4.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  electrical_power_energy:
+    explanation: >-
+      Electrical power is the rate at which electrical energy is transferred:
+      P = VI, measured in watts (W). Combining with Ohm's law gives P = I^2 R
+      and P = V^2 / R. Electrical energy: E = VIt = Pt, measured in joules (J).
+      For practical billing, the kilowatt-hour (kWh) is used: 1 kWh is the
+      energy used when a 1 kW appliance runs for 1 hour. 1 kWh = 3 600 000 J.
+      Cost = power (kW) x time (h) x price per kWh.
+    worked_example: >-
+      A 2.0 kW electric heater runs for 3.0 hours. Electricity costs
+      $0.25 per kWh. Calculate (a) the energy used in kWh, (b) the energy in
+      joules, and (c) the cost.
+      Step 1: Energy = 2.0 x 3.0 = 6.0 kWh.
+      Step 2: 6.0 x 3 600 000 = 21 600 000 J = 21.6 MJ.
+      Step 3: Cost = 6.0 x 0.25 = $1.50.
+    your_turn_question: >-
+      A kettle rated at 2400 W is used for 5.0 minutes. (a) Calculate the
+      energy used in joules. (b) Calculate the energy in kWh. (c) If electricity
+      costs $0.30 per kWh, what is the cost of boiling the kettle?
+    verification_question: >-
+      What is a kilowatt-hour? How many joules are in one kilowatt-hour?
+    hint_ladder:
+      - 'Energy in joules: E = P x t (convert time to seconds).'
+      - 'Energy in kWh: P in kW x t in hours.'
+      - 'Cost = energy in kWh x price per kWh.'
+      - 'Answer: (a) E = 2400 x 300 = 720 000 J. (b) 2.4 kW x (5/60) h =
+        0.20 kWh. (c) 0.20 x 0.30 = $0.06.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.2.5 D.C. circuits, electrical power
+    standard_code: 0625-4.2.5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  emf_internal_resistance:
+    explanation: >-
+      Electromotive force (e.m.f.) is the total energy converted from chemical
+      (or other) energy to electrical energy per unit charge by a source such
+      as a battery. It is measured in volts. The terminal voltage (potential
+      difference across the terminals) is less than the e.m.f. when current
+      flows because some energy is lost overcoming the internal resistance of
+      the battery. The relationship is: V = E - Ir, where E is the e.m.f., r is
+      the internal resistance, I is the current, and V is the terminal voltage.
+      When no current flows (open circuit), V = E.
+    worked_example: >-
+      A battery has an e.m.f. of 9.0 V and an internal resistance of 0.50 ohm.
+      It is connected to a 4.0 ohm external resistor. Calculate (a) the current
+      and (b) the terminal voltage.
+      Step 1: Total resistance = 4.0 + 0.50 = 4.5 ohms. I = E/(R + r)
+      = 9.0/4.5 = 2.0 A.
+      Step 2: V = E - Ir = 9.0 - (2.0 x 0.50) = 9.0 - 1.0 = 8.0 V.
+      Alternatively V = IR = 2.0 x 4.0 = 8.0 V.
+    your_turn_question: >-
+      A battery has an e.m.f. of 12 V and internal resistance of 0.25 ohm. It
+      is connected to a 2.75 ohm external resistor. Calculate (a) the current
+      and (b) the terminal voltage. (c) What is the terminal voltage when no
+      current flows?
+    verification_question: >-
+      What is the difference between e.m.f. and terminal voltage? Why is the
+      terminal voltage always less than the e.m.f. when current flows?
+    hint_ladder:
+      - 'Total circuit resistance includes the internal resistance: R_total =
+        R_external + r.'
+      - 'Current: I = E / (R + r).'
+      - 'Terminal voltage: V = E - Ir or V = IR_external.'
+      - 'Answer: (a) I = 12 / (2.75 + 0.25) = 12/3.0 = 4.0 A. (b) V = 12 -
+        (4.0 x 0.25) = 11 V. (c) When I = 0, V = E = 12 V.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.2.4 Electromotive force and internal resistance
+    standard_code: 0625-4.2.4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

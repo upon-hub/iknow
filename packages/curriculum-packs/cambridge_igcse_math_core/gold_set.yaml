@@ -1,26 +1,90 @@
-# PLACEHOLDER - replace with verified gold set before trusting.
 gold_set:
-- id: g01
-  concept: number_basics
-  question: Apply number basics.
-  student_answer: A reasonable attempt at number basics.
-  expected_band: C
-  source: placeholder
-- id: g02
-  concept: algebra_basics
-  question: Apply algebra basics.
-  student_answer: A reasonable attempt at algebra basics.
-  expected_band: C
-  source: placeholder
-- id: g03
-  concept: geometry_basics
-  question: Apply geometry basics.
-  student_answer: A reasonable attempt at geometry basics.
-  expected_band: C
-  source: placeholder
-- id: g04
-  concept: statistics_basics
-  question: Apply statistics basics.
-  student_answer: A reasonable attempt at statistics basics.
-  expected_band: C
-  source: placeholder
+  - id: core_g01
+    concept: number_and_finance
+    question: >-
+      A pair of trainers cost $80. A 15% discount is applied. Find the sale
+      price.
+    student_answer: >-
+      Discount = 15% of 80 = $12. Sale price = $68.
+    expected_band: D
+    source: 0580 C1 — percentages
+  - id: core_g02
+    concept: number_and_finance
+    question: >-
+      $2000 is invested at 3.5% compound interest for 4 years. Find the
+      final amount.
+    student_answer: >-
+      A = 2000 * (1.035)^4 = $2295.05.
+    expected_band: C
+    source: 0580 C1 — compound interest
+  - id: core_g03
+    concept: number_and_finance
+    question: >-
+      After a 20% discount, a TV costs $480. What was the original price?
+    student_answer: >-
+      80% of original = 480. Original = 480/0.80 = $600.
+    expected_band: B
+    source: 0580 C1 — reverse percentages
+  - id: core_g04
+    concept: algebra_and_sequences
+    question: >-
+      The nth term of a sequence is n^2 + 3n. Find the 4th term and determine
+      whether 50 is a term.
+    student_answer: >-
+      4th term = 28. n^2 + 3n - 50 = 0 has discriminant 209 (not perfect
+      square), so 50 is not a term.
+    expected_band: A
+    source: 0580 C2 — sequences, nth term
+  - id: core_g05
+    concept: geometry_and_mensuration
+    question: >-
+      A sector has radius 8 cm and central angle 135 degrees. Find the arc
+      length and area in terms of pi.
+    student_answer: >-
+      Arc = (3/8)(16pi) = 6pi cm. Area = (3/8)(64pi) = 24pi cm^2.
+    expected_band: C
+    source: 0580 C4/C5 — sector area and arc length
+  - id: core_g06
+    concept: trigonometry
+    question: >-
+      A ladder of length 5 m leans against a wall at 72 degrees to the
+      ground. How far up the wall does it reach?
+    student_answer: >-
+      5 * sin(72) ≈ 4.76 m.
+    expected_band: B
+    source: 0580 C6 — trigonometric ratios
+  - id: core_g07
+    concept: coordinate_geometry_and_graphs
+    question: >-
+      Find the equation of the line perpendicular to y = 2x + 3 through
+      (4, 1).
+    student_answer: >-
+      Perpendicular gradient -1/2. y - 1 = -0.5(x - 4). y = -0.5x + 3.
+    expected_band: B
+    source: 0580 C3 — perpendicular lines
+  - id: core_g08
+    concept: probability
+    question: >-
+      A bag has 4 red and 6 blue counters. Two drawn without replacement.
+      Find P(both same colour).
+    student_answer: >-
+      P(both red) = 12/90, P(both blue) = 30/90. Total = 42/90 = 7/15.
+    expected_band: A
+    source: 0580 C9 — probability, tree diagrams
+  - id: core_g09
+    concept: algebra_and_sequences
+    question: >-
+      Find the nth term of the sequence 4, 7, 10, 13, 16, ...
+    student_answer: >-
+      Common difference 3, so 3n + b. When n = 1: 3 + b = 4, b = 1.
+      nth term = 3n + 1.
+    expected_band: C
+    source: 0580 C2 — linear sequences
+  - id: core_g10
+    concept: number_and_finance
+    question: >-
+      Calculate 25% of 360.
+    student_answer: >-
+      25% = 1/4, so 360/4 = 90.
+    expected_band: E
+    source: 0580 C1 — basic percentages

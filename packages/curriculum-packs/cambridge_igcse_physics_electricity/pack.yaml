@@ -1,25 +1,40 @@
 pack_id: cambridge_igcse_physics_electricity
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: science
+subject: physics
 level: igcse
 cluster: electricity
-title: Cambridge IGCSE Physics — Electricity
-description: Cambridge IGCSE Physics Electricity topic covering current, voltage,
-  resistance, Ohm's law, series and parallel circuits.
-source: Cambridge IGCSE Physics (0625) syllabus, Electricity and Magnetism topic;
-  iKnow generated content pending official verification
+title: Cambridge IGCSE Physics — Electricity and Magnetism (Circuits, Ohm's Law, Power)
+description: >-
+  Cambridge IGCSE Physics 0625 electricity cluster. Covers sections 4.2
+  Electrical quantities (current, voltage, resistance, electromotive force) and
+  4.3 Electric circuits (series and parallel, Ohm's law, electrical power and
+  energy). Calibrated to Extended exam questions requiring multi-step circuit
+  analysis with correct SI units.
+source: "Cambridge IGCSE Physics 0625 syllabus (2023/2024/2025), Sections 4.2 and 4.3"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant electricity ideas.'
-  D: 'Grade D: limited understanding of straightforward circuit concepts.'
-  C: 'Grade C: sound understanding of current, voltage, resistance, and simple circuit
-    calculations.'
-  B: 'Grade B: confident application of Ohm''s law and series/parallel rules in familiar
-    and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned explanations and calculations
-    for electrical circuits.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation of complex circuit
-    behaviour.'
+  E: "E: No response or isolated fragments. Cannot define current or voltage.
+    Score 0-20% on extended paper."
+  D: "D: Recognises basic circuit symbols and can identify series vs parallel
+    connections. Applies V = IR in a single-step calculation but with unit
+    errors. Core-level recall only."
+  C: "C: Correctly uses V = IR to find unknown quantities in simple series or
+    parallel circuits. Calculates electrical power P = VI and energy E = VIt.
+    Understands that current is the same in all parts of a series circuit and
+    that voltage is the same across parallel branches. Core-level competence."
+  B: "B: Solves multi-step circuit problems combining series and parallel
+    rules with Ohm's law. Calculates total resistance of series and parallel
+    combinations. Determines current and voltage for individual components in
+    mixed circuits. Extended-level relational thinking."
+  A: "A: Analyses complex circuits with multiple branches. Links power, energy,
+    and cost calculations. Explains the effect of adding or removing components
+    on circuit behaviour. Uses the V-I graph to determine resistance and
+    distinguishes ohmic and non-ohmic conductors. Applies concepts to unfamiliar
+    contexts with justification."
+  A*: "A*: Extended abstract reasoning — designs circuits to meet specifications,
+    evaluates efficiency and power dissipation across multiple components, and
+    solves open-ended problems with full justification and clear communication
+    of physical reasoning."
 status: ready

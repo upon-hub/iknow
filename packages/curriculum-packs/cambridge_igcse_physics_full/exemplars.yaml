@@ -1,27 +1,124 @@
-# PLACEHOLDER - replace with verified exemplars before trusting.
 exemplars:
-- id: ex_kinematics_band
-  concept: kinematics
-  band: C
-  question: Apply kinematics.
-  answer: A clear, correct answer for kinematics.
-- id: ex_forces_band
-  concept: forces
-  band: C
-  question: Apply forces.
-  answer: A clear, correct answer for forces.
-- id: ex_energy_band
-  concept: energy
-  band: C
-  question: Apply energy.
-  answer: A clear, correct answer for energy.
-- id: ex_waves_intro_band
-  concept: waves_intro
-  band: C
-  question: Apply waves intro.
-  answer: A clear, correct answer for waves intro.
-- id: ex_electricity_intro_band
-  concept: electricity_intro
-  band: C
-  question: Apply electricity intro.
-  answer: A clear, correct answer for electricity intro.
+  - id: ex_ful_E_a
+    concept: specific_heat_capacity
+    band: E
+    question: >-
+      What is meant by the specific heat capacity of a substance?
+    answer: >-
+      It is the amount of energy needed to raise the temperature of 1 kg of the
+      substance by 1 degree C. An E-grade response may only say "how much heat
+      it can hold."
+  - id: ex_ful_D_a
+    concept: thermal_expansion_particle_model
+    band: D
+    question: >-
+      Describe the arrangement and motion of particles in a liquid.
+    answer: >-
+      In a liquid, particles are close together but not in fixed positions. They
+      move freely and slide past one another. A D-grade response may say "they
+      move around" without mentioning the close spacing or that there is no
+      regular arrangement.
+  - id: ex_ful_C_a
+    concept: specific_heat_capacity
+    band: C
+    question: >-
+      A 2.0 kg block of aluminium (c = 900 J/(kg degrees C)) is heated from
+      20 to 50 degrees C. Calculate the energy transferred.
+    answer: >-
+      E = mcΔT = 2.0 x 900 x 30 = 54 000 J = 54 kJ.
+  - id: ex_ful_B_a
+    concept: specific_heat_capacity
+    band: B
+    question: >-
+      A 500 W heater is immersed in 0.80 kg of water. The temperature rises
+      from 20 to 45 degrees C in 70 s. Calculate the specific heat capacity
+      implied by this data.
+    answer: >-
+      E = Pt = 500 x 70 = 35 000 J. c = E/(m x ΔT) = 35 000 / (0.80 x 25)
+      = 1750 J/(kg degrees C). (Lower than true value due to heat losses.)
+  - id: ex_ful_C_b
+    concept: latent_heat
+    band: C
+    question: >-
+      Calculate the energy needed to melt 0.20 kg of ice at 0 degrees C.
+      L_f = 334 000 J/kg.
+    answer: >-
+      E = mL = 0.20 x 334 000 = 66 800 J ≈ 67 kJ.
+  - id: ex_ful_B_b
+    concept: latent_heat
+    band: B
+    question: >-
+      A 0.40 kg ice cube at 0 degrees C is melted and the water heated to
+      30 degrees C. L_f = 334 000 J/kg, c_water = 4200 J/(kg degrees C).
+      Calculate the total energy and the time with a 200 W heater.
+    answer: >-
+      E_fusion = 0.40 x 334 000 = 133 600 J. E_heating = 0.40 x 4200 x 30
+      = 50 400 J. Total = 184 000 J. t = 184 000/200 = 920 s = 15.3 min.
+  - id: ex_ful_A_a
+    concept: latent_heat
+    band: A
+    question: >-
+      A 2.0 kW kettle boils 0.50 kg of water at 100 degrees C into steam.
+      L_v = 2 260 000 J/kg. Calculate the energy needed and the time taken
+      (assuming no heat loss).
+    answer: >-
+      E = mL = 0.50 x 2 260 000 = 1 130 000 J = 1.13 MJ.
+      t = E/P = 1 130 000 / 2000 = 565 s = 9.4 min.
+  - id: ex_ful_C_c
+    concept: radioactivity_half_life
+    band: C
+    question: >-
+      A radioactive isotope has a half-life of 8.0 days. Initial activity is
+      640 counts/s. Calculate the activity after 32 days.
+    answer: >-
+      n = 32/8 = 4 half-lives. Activity = 640 / 2^4 = 640/16 = 40 counts/s.
+  - id: ex_ful_B_c
+    concept: radioactivity_half_life
+    band: B
+    question: >-
+      A sample has initial activity 1600 counts/min and half-life 10 years.
+      Calculate the activity after 30 years and after 50 years.
+    answer: >-
+      After 30 years: n = 3, activity = 1600/8 = 200 counts/min.
+      After 50 years: n = 5, activity = 1600/32 = 50 counts/min.
+  - id: ex_ful_A_b
+    concept: radioactivity_half_life
+    band: A
+    question: >-
+      A sample currently has activity 200 counts/min. The original activity was
+      6400 counts/min and the half-life is 15 years. How many years ago was the
+      sample prepared?
+    answer: >-
+      6400 / 2^n = 200, so 2^n = 32, n = 5. Time = 5 x 15 = 75 years ago.
+  - id: ex_ful_Astar_a
+    concept: radioactivity_half_life
+    band: A*
+    question: >-
+      A radioactive isotope has a half-life of 15 years. Initial activity is
+      3200 counts/min. (a) Find the activity after 45 and 60 years. (b) A second
+      sample has 200 counts/min and was originally 6400 counts/min — when was
+      it prepared? (c) Explain why alpha is more ionising but less penetrating
+      than gamma and state appropriate shielding for each.
+    answer: >-
+      (a) After 45 years: n = 3, activity = 3200/8 = 400 counts/min. After 60
+      years: n = 4, activity = 3200/16 = 200 counts/min.
+      (b) 6400/2^n = 200, 2^n = 32, n = 5. Time = 5 x 15 = 75 years ago.
+      (c) Alpha particles are heavy and doubly charged, so they interact
+      strongly with atoms, causing high ionisation per unit length, but lose
+      energy quickly (stopped by paper). Gamma rays are uncharged EM waves,
+      interacting weakly, so they ionise less but penetrate deeply (need thick
+      lead or concrete). Shielding: alpha — paper or skin; gamma — thick lead
+      or concrete.
+  - id: ex_ful_A_c
+    concept: nuclear_space
+    band: A
+    question: >-
+      Describe the life cycle of a star similar in mass to the Sun, naming each
+      stage from formation to end state.
+    answer: >-
+      Gas and dust collapse under gravity to form a protostar. As temperature
+      rises, hydrogen fusion begins and the star enters the main sequence
+      (stable for billions of years). When hydrogen runs low, the core
+      contracts and outer layers expand — it becomes a red giant. The outer
+      layers are ejected as a planetary nebula and the core collapses to a
+      white dwarf, which gradually cools.

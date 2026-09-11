@@ -1,16 +1,147 @@
 exemplars:
-- id: ex_chemistry_high
-  concept: chemistry
-  band: A*
-  question: Compare ionic and covalent bonding, giving an example of each and explaining
-    how the bonding affects melting point.
-  answer: Ionic bonding involves transfer of electrons and strong electrostatic attraction
-    between ions (e.g. NaCl), giving high melting points. Covalent bonding involves
-    sharing electrons (e.g. H₂O), forming molecules with weaker intermolecular forces
-    and usually lower melting points than giant ionic structures.
-- id: ex_chemistry_mid
-  concept: chemistry
-  band: B
-  question: Name the particles found in the nucleus of an atom.
-  answer: Protons and neutrons are found in the nucleus. Electrons orbit outside the
-    nucleus.
+  - id: ex_atomic_E
+    concept: atomic_structure_periodic_table
+    band: E
+    question: >-
+      State the relative charge and relative mass of a proton, a neutron, and
+      an electron.
+    answer: >-
+      Proton: charge +1, mass 1. Neutron: charge 0, mass 1. Electron: charge
+      -1, mass 1/1836 (negligible).
+  - id: ex_atomic_C
+    concept: atomic_structure_periodic_table
+    band: C
+    question: >-
+      An atom of chlorine has proton number 17 and nucleon number 35. Calculate
+      the number of protons, neutrons, and electrons in this atom, and state its
+      electronic configuration.
+    answer: >-
+      Protons = 17 (proton number). Neutrons = 35 - 17 = 18. Electrons = 17
+      (equal to protons in a neutral atom). Electronic configuration: 2, 8, 7.
+  - id: ex_atomic_A
+    concept: atomic_structure_periodic_table
+    band: A
+    question: >-
+      Explain why reactivity increases down Group I (alkali metals) but
+      decreases down Group VII (halogens).
+    answer: >-
+      Group I: As you go down the group, atoms gain more electron shells, so the
+      outermost electron is further from the nucleus. The attraction between the
+      nucleus and the outer electron decreases, so the electron is lost more
+      easily. Since Group I metals react by losing an electron, reactivity
+      increases down the group. Group VII: As you go down, the outer shell is
+      further from the nucleus, so the attraction for an incoming electron
+      decreases. Since halogens react by gaining an electron, it becomes harder
+      to attract one, so reactivity decreases down the group.
+  - id: ex_bonding_D
+    concept: bonding_structure
+    band: D
+    question: >-
+      Describe the bonding in sodium chloride and explain why it conducts
+      electricity when molten but not when solid.
+    answer: >-
+      Sodium chloride has ionic bonding: sodium transfers its outer electron to
+      chlorine, forming Na+ and Cl- ions held together by electrostatic
+      attraction in a giant ionic lattice. When solid, the ions are fixed in
+      position and cannot move, so it does not conduct. When molten, the ions
+      are free to move and carry charge, so it conducts electricity.
+  - id: ex_bonding_B
+    concept: bonding_structure
+    band: B
+    question: >-
+      Explain why diamond is hard and does not conduct electricity, while
+      graphite is soft and does conduct electricity, even though both are forms
+      of carbon.
+    answer: >-
+      Diamond: each carbon atom forms four strong covalent bonds in a rigid
+      tetrahedral giant covalent structure. All outer electrons are used in
+      bonding, so none are free to conduct electricity. The rigid structure
+      makes diamond very hard. Graphite: each carbon forms only three covalent
+      bonds in layers. The fourth electron is delocalised between layers, so
+      graphite conducts electricity. The layers are held together by weak
+      intermolecular forces, so they slide over each other, making graphite soft
+      and slippery.
+  - id: ex_bonding_A
+    concept: bonding_structure
+    band: A
+    question: >-
+      A substance X has a high melting point, conducts electricity when molten
+      but not when solid, and is soluble in water. A substance Y has a low
+      melting point, does not conduct electricity in any state, and is insoluble
+      in water. Identify the bonding type in each and justify your answers.
+    answer: >-
+      X is ionic: high melting point because strong electrostatic forces between
+      ions require a lot of energy to break; conducts when molten because ions
+      are free to move; soluble in water because water molecules can separate
+      the ions. Y is simple molecular covalent: low melting point because weak
+      intermolecular forces between molecules require little energy to overcome;
+      does not conduct because there are no free ions or delocalised electrons;
+      insoluble in water because the molecules are non-polar and do not interact
+      with water.
+  - id: ex_stoich_C
+    concept: stoichiometry_mole_calculations
+    band: C
+    question: >-
+      Calculate the molar mass of CaCO3 and the number of moles in 25 g of
+      CaCO3. (Ca = 40, C = 12, O = 16)
+    answer: >-
+      Molar mass = 40 + 12 + (3 x 16) = 100 g/mol. Moles = mass / molar mass =
+      25 / 100 = 0.25 mol.
+  - id: ex_stoich_B
+    concept: stoichiometry_mole_calculations
+    band: B
+    question: >-
+      When calcium carbonate is heated it decomposes: CaCO3 -> CaO + CO2.
+      Calculate the mass of CaO produced when 50 g of CaCO3 is fully decomposed.
+      (Ca = 40, C = 12, O = 16)
+    answer: >-
+      Molar mass CaCO3 = 100 g/mol, CaO = 56 g/mol. Moles CaCO3 = 50/100 = 0.5
+      mol. From the equation, 1 mol CaCO3 produces 1 mol CaO. So 0.5 mol CaO
+      is produced. Mass CaO = 0.5 x 56 = 28 g.
+  - id: ex_stoich_A
+    concept: stoichiometry_mole_calculations
+    band: A
+    question: >-
+      A compound contains 40% carbon, 6.7% hydrogen, and 53.3% oxygen by mass.
+      Its relative molecular mass is 60. Determine its empirical and molecular
+      formulae. (C = 12, H = 1, O = 16)
+    answer: >-
+      Empirical: C = 40/12 = 3.33, H = 6.7/1 = 6.7, O = 53.3/16 = 3.33.
+      Divide by smallest (3.33): C = 1, H = 2, O = 1. Empirical formula = CH2O.
+      Empirical mass = 12 + 2 + 16 = 30. Molecular mass / empirical mass = 60/30
+      = 2. Molecular formula = C2H4O2.
+  - id: ex_acids_D
+    concept: acids_bases_salts
+    band: D
+    question: >-
+      Write a word equation for the reaction between hydrochloric acid and zinc
+      oxide, and state the type of salt produced.
+    answer: >-
+      Hydrochloric acid + zinc oxide -> zinc chloride + water. The salt produced
+      is zinc chloride, a normal salt.
+  - id: ex_acids_B
+    concept: acids_bases_salts
+    band: B
+    question: >-
+      Describe how to prepare a pure dry sample of copper(II) sulfate crystals
+      from copper(II) oxide and dilute sulfuric acid, including the method and
+      the reason for each step.
+    answer: >-
+      (1) Add copper(II) oxide to warm dilute sulfuric acid and stir until no
+      more dissolves — the base reacts with the acid to form the salt, and
+      excess base ensures all the acid is neutralised. (2) Filter the excess
+      copper(II) oxide — it is insoluble and remains as residue. (3) Heat the
+      filtrate gently to evaporate some water and concentrate the solution. (4)
+      Leave to crystallise — as water evaporates, copper(II) sulfate crystals
+      form. (5) Filter off the crystals and dry them between filter paper.
+  - id: ex_organic_C
+    concept: organic_chemistry
+    band: C
+    question: >-
+      Draw the displayed formula of ethene and explain why it is described as an
+      unsaturated hydrocarbon.
+    answer: >-
+      Ethene: C2H4, displayed formula shows H2C=CH2 with a double bond between
+      the two carbon atoms. It is unsaturated because it contains a C=C double
+      bond (not all carbon-carbon bonds are single bonds). It is a hydrocarbon
+      because it contains only carbon and hydrogen atoms.

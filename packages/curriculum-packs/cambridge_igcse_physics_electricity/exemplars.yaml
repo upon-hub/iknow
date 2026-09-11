@@ -1,13 +1,123 @@
 exemplars:
-- id: ex_ohms_A
-  concept: electricity
-  band: A
-  question: Calculate the current through a 10 Ω resistor connected to a 5 V battery.
-  answer: Using Ohm's law, I = V / R = 5 V / 10 Ω = 0.5 A. The current is 0.5 amperes.
-- id: ex_parallel_C
-  concept: electricity
-  band: C
-  question: Two identical resistors are connected in parallel to a battery. How does
-    the total current compare with one resistor alone?
-  answer: The total current is larger because there are two paths. The effective resistance
-    is smaller than one resistor, so more current flows from the battery.
+  - id: ex_ele_E_a
+    concept: current_voltage_resistance
+    band: E
+    question: >-
+      A 10 ohm resistor has a current of 2 A. What is the voltage across it?
+    answer: >-
+      V = IR = 2 x 10 = 20 V. An E-grade response may give the answer without
+      working or units.
+  - id: ex_ele_D_a
+    concept: current_voltage_resistance
+    band: D
+    question: >-
+      A current of 2.0 A flows through a 5.0 ohm resistor. Calculate the voltage
+      and the power.
+    answer: >-
+      V = IR = 2.0 x 5.0 = 10 V. P = VI = 10 x 2.0 = 20 W. A D-grade response
+      may state the values but omit units on one or both.
+  - id: ex_ele_C_a
+    concept: current_voltage_resistance
+    band: C
+    question: >-
+      A charge of 360 C flows through a resistor in 2.0 minutes. The voltage
+      across the resistor is 12 V. Calculate the current and the resistance.
+    answer: >-
+      t = 120 s. I = Q/t = 360/120 = 3.0 A. R = V/I = 12/3.0 = 4.0 ohms.
+  - id: ex_ele_B_a
+    concept: series_circuits
+    band: B
+    question: >-
+      A 12 V battery is connected to two series resistors: R1 = 4.0 ohm and
+      R2 = 8.0 ohm. Calculate the total resistance, current, voltage across
+      each resistor, and power dissipated by R2.
+    answer: >-
+      R_total = 12 ohms. I = 12/12 = 1.0 A.
+      V1 = 1.0 x 4.0 = 4.0 V. V2 = 1.0 x 8.0 = 8.0 V.
+      P2 = 8.0 x 1.0 = 8.0 W.
+  - id: ex_ele_B_b
+    concept: parallel_circuits
+    band: B
+    question: >-
+      A 12 V battery is connected to two parallel resistors: 6.0 ohm and
+      3.0 ohm. Find the current in each branch, the total current, and the total
+      resistance.
+    answer: >-
+      I1 = 12/6.0 = 2.0 A. I2 = 12/3.0 = 4.0 A.
+      Total current = 6.0 A. R_total = 12/6.0 = 2.0 ohms.
+  - id: ex_ele_A_a
+    concept: parallel_circuits
+    band: A
+    question: >-
+      A 24 V battery is connected to a parallel circuit. Branch 1 has a
+      6.0 ohm resistor. Branch 2 has two resistors in series: 8.0 ohm and
+      4.0 ohm. Calculate the total current drawn from the battery and the total
+      power supplied.
+    answer: >-
+      Branch 1: R = 6.0 ohm, I1 = 24/6.0 = 4.0 A.
+      Branch 2: R = 8.0 + 4.0 = 12 ohm, I2 = 24/12 = 2.0 A.
+      Total current = 6.0 A.
+      Total power P = VI = 24 x 6.0 = 144 W.
+  - id: ex_ele_C_b
+    concept: electrical_power_energy
+    band: C
+    question: >-
+      A 2.0 kW heater runs for 3.0 hours. Calculate the energy used in kWh and
+      the cost at $0.25 per kWh.
+    answer: >-
+      Energy = 2.0 x 3.0 = 6.0 kWh. Cost = 6.0 x 0.25 = $1.50.
+  - id: ex_ele_A_b
+    concept: electrical_power_energy
+    band: A
+    question: >-
+      A kettle rated at 2400 W is used for 5.0 minutes. (a) Calculate the energy
+      in joules. (b) Calculate the energy in kWh. (c) If electricity costs
+      $0.30 per kWh, what is the cost?
+    answer: >-
+      (a) E = 2400 x 300 = 720 000 J.
+      (b) E = 2.4 kW x (5/60) h = 0.20 kWh.
+      (c) Cost = 0.20 x 0.30 = $0.06.
+  - id: ex_ele_Astar_a
+    concept: electrical_power_energy
+    band: A*
+    question: >-
+      A household runs a 1500 W air conditioner for 8.0 hours per day for 30
+      days. Electricity costs $0.28 per kWh. (a) Calculate the total energy used
+      in kWh. (b) Calculate the total cost. (c) If the air conditioner is
+      replaced with a 900 W unit, calculate the percentage saving in cost.
+    answer: >-
+      (a) Daily energy = 1.5 x 8 = 12 kWh. Total = 12 x 30 = 360 kWh.
+      (b) Cost = 360 x 0.28 = $100.80.
+      (c) New daily energy = 0.9 x 8 = 7.2 kWh. New total = 7.2 x 30 = 216 kWh.
+      New cost = 216 x 0.28 = $60.48.
+      Saving = 100.80 - 60.48 = $40.32.
+      Percentage saving = 40.32/100.80 x 100 = 40%.
+  - id: ex_ele_B_c
+    concept: emf_internal_resistance
+    band: B
+    question: >-
+      A battery has an e.m.f. of 9.0 V and internal resistance of 0.50 ohm. It
+      is connected to a 4.0 ohm external resistor. Calculate the current and
+      the terminal voltage.
+    answer: >-
+      Total resistance = 4.5 ohms. I = 9.0/4.5 = 2.0 A.
+      V = E - Ir = 9.0 - (2.0 x 0.50) = 8.0 V.
+  - id: ex_ele_A_c
+    concept: emf_internal_resistance
+    band: A
+    question: >-
+      A 12 V battery has an internal resistance of 0.25 ohm. It is connected to
+      a 2.75 ohm external resistor. Calculate the current, terminal voltage, and
+      the power wasted in the internal resistance.
+    answer: >-
+      I = 12 / (2.75 + 0.25) = 12/3.0 = 4.0 A.
+      V = 12 - (4.0 x 0.25) = 11 V.
+      Power wasted = I^2 r = 4.0^2 x 0.25 = 16 x 0.25 = 4.0 W.
+  - id: ex_ele_D_b
+    concept: series_circuits
+    band: D
+    question: >-
+      State what happens to the current in a series circuit if one bulb breaks.
+    answer: >-
+      The circuit is broken, so no current flows. A D-grade response may simply
+      say "it stops" without explaining that the circuit loop is broken.

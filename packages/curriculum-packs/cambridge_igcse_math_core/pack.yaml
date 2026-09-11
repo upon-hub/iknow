@@ -3,42 +3,45 @@ schema_version: 2
 credential_schema: cambridge_v2024
 subject: math
 level: igcse
-cluster: number_and_algebra
-title: Cambridge IGCSE Mathematics — Core Number and Algebra
-description: 'Foundation IGCSE math: number, fractions, percentages, ratio, basic algebra, and linear
-  graphs.'
-source: Cambridge IGCSE Mathematics (0580) Core; iKnow generated content pending official verification
+cluster: core
+title: 'Cambridge IGCSE Mathematics — Core Foundation (0580 C1–C9)'
+description: >-
+  Cambridge IGCSE Mathematics 0580 core foundation cluster. Covers the full
+  Core curriculum content across all nine syllabus sections: C1 Number
+  (integers, fractions, percentages, ratio, standard form), C2 Algebra and
+  graphs (linear equations, sequences, functions), C3 Coordinate geometry
+  (midpoint, gradient, distance), C4 Geometry (angles, polygons,
+  constructions, congruence, similarity), C5 Mensuration (area and volume of
+  2D and 3D shapes), C6 Trigonometry (Pythagoras, SOHCAHTOA, bearings), C7
+  Vectors and transformations (column vectors, translations, rotations,
+  reflections, enlargements), C8 Statistics (collecting, displaying,
+  interpreting data), C9 Probability (simple probability, combined events).
+  This is the foundation pack designed to ensure all Core-grade competencies
+  are secure before Extended content.
+source: "Cambridge IGCSE Mathematics 0580 syllabus, Subject Content C1–C9 (Core)"
 license: educational_use
-last_updated: '2026-08-17'
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: does not meet the Achieved criteria. Significant errors or missing reasoning.'
-  A: 'Achieved: demonstrates understanding by correctly applying a concept in a straightforward context.'
-  M: 'Merit: demonstrates in-depth understanding by explaining and linking ideas in a multi-step context.'
-  E: 'Excellence: demonstrates comprehensive understanding by justifying, evaluating, or applying concepts
-    in unfamiliar or integrated contexts.'
-criteria:
-- id: number_operations
-  concept: number_operations
-  description: Perform calculations with fractions, decimals, and percentages.
-  achieved: Performs a correct calculation with a calculator.
-  merit: Chooses appropriate exact or rounded forms and shows working.
-  excellence: Explains the reasonableness of the answer in context.
-- id: ratio_proportion
-  concept: ratio_and_proportion
-  description: Solve ratio and proportion problems.
-  achieved: Divides a quantity in a given ratio.
-  merit: Solves multi-step ratio or proportion problems.
-  excellence: Justifies the method and checks units/scale are consistent.
-- id: basic_algebra
-  concept: basic_algebra
-  description: Simplify expressions and solve linear equations.
-  achieved: Collects like terms or solves a one-step equation.
-  merit: Simplifies expressions with brackets and solves two-step equations.
-  excellence: Rearranges formulas and explains each algebraic step.
-- id: linear_graphs
-  concept: linear_graphs
-  description: Plot and interpret straight-line graphs.
-  achieved: Plots a line from a table of values.
-  merit: Finds gradient and intercept from a graph or equation.
-  excellence: Links equation, table, and graph to solve problems.
+  E: 'Grade E: identifies basic number types and performs simple arithmetic.
+    Solves straightforward one-step problems involving percentages, area of
+    rectangles, and reading from charts. Limited algebraic manipulation.'
+  D: 'Grade D: applies standard techniques reliably — percentage change,
+    ratio sharing, area/volume of standard shapes, Pythagoras in 2D, simple
+    probability. Solves linear equations with brackets. Plots linear graphs
+    from a table of values.'
+  C: 'Grade C: combines multiple techniques in multi-step problems —
+    compound measures, similar triangles, trigonometric ratios for finding
+    sides and angles, cumulative frequency, probability trees. Rearranges
+    formulae and interprets real-world graphs.'
+  B: 'Grade B: operates confidently across all Core topics and begins
+    Extended-level work — upper and lower bounds, compound interest,
+    surds, factorising quadratics, simultaneous equations, sector area and
+    arc length, transformations of functions.'
+  A: 'Grade A: solves unfamiliar problems requiring selection and sequencing
+    of multiple Core techniques. Interprets results in context, justifies
+    methods, and handles constrained optimisation within Core scope.'
+  A*: 'Grade A*: synthesises across all nine content areas to solve
+    multi-constraint, multi-step problems. Demonstrates full mathematical
+    communication — clear reasoning, appropriate rounding, and verification
+    of answers against context.'
 status: ready

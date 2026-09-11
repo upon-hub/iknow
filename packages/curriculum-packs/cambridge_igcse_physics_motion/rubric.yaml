@@ -1,28 +1,93 @@
 criteria:
-- id: speed_calc
-  concept: motion
-  description: Use v = d / t in simple motion calculations.
-  achieved: Correctly identifies the quantities and performs a straightforward speed calculation.
-  merit: Uses the formula correctly with units and a clear working step.
-  excellence: Explains the calculation cleanly, with units, rearrangement, and interpretation.
-  standard_code: 0625-1.1
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion); iKnow generated content pending
-    official verification
-- id: force_balance
-  concept: forces
-  description: Relate force, mass, and acceleration in Newtonian motion.
-  achieved: States that a bigger force gives a bigger acceleration or uses F = ma in a simple case.
-  merit: Applies F = ma correctly in a one-step scenario.
-  excellence: Connects resultant force, mass, and acceleration in a clear explanation.
-  standard_code: 0625-1.2
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.2 (Forces); iKnow generated content pending
-    official verification
-- id: graph_interpretation
-  concept: graphs
-  description: Read a speed-time graph and interpret slope or area.
-  achieved: Reads a basic feature of the graph correctly.
-  merit: Interprets gradient or area with some working.
-  excellence: Interprets the graph fully and explains the physics meaning.
-  standard_code: 0625-1.1
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion graphs); iKnow generated content
-    pending official verification
+  - id: speed_velocity_definition
+    concept: speed_velocity_definition
+    description: >-
+      Define speed as distance per unit time and velocity as speed in a given
+      direction; recall and use v = s/t and average speed = total distance / total time.
+    achieved: >-
+      Defines speed and velocity and calculates v = s/t for a single
+      straightforward case with correct units.
+    merit: >-
+      Distinguishes between speed and velocity, and calculates average speed for
+      a journey with multiple segments using total distance / total time.
+    excellence: >-
+      Explains why two objects with the same speed can have different velocities,
+      and solves problems where direction changes affect average velocity vs
+      average speed, with full justification.
+    standard_code: 0625-1.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core items 1-3
+  - id: distance_time_graphs
+    concept: distance_time_graphs
+    description: >-
+      Sketch, plot and interpret distance-time graphs; calculate speed from the
+      gradient; identify at rest, constant speed, and acceleration.
+    achieved: >-
+      Identifies at rest (horizontal line) and constant speed (straight line
+      with non-zero gradient) on a distance-time graph.
+    merit: >-
+      Calculates speed from the gradient of a straight-line section of a
+      distance-time graph and interprets a curved section as acceleration or
+      deceleration.
+    excellence: >-
+      Plots a distance-time graph from data, determines instantaneous speed at a
+      point by drawing a tangent, and compares speeds at different points on a
+      curved graph with justification.
+    standard_code: 0625-1.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core items 4-6
+  - id: speed_time_graphs
+    concept: speed_time_graphs
+    description: >-
+      Interpret speed-time graphs; calculate acceleration from the gradient and
+      distance from the area; identify constant acceleration, changing
+      acceleration, and deceleration.
+    achieved: >-
+      Identifies constant acceleration (straight line with positive gradient),
+      deceleration (negative gradient), and constant speed (horizontal line) on a
+      speed-time graph.
+    merit: >-
+      Calculates acceleration from the gradient of a speed-time graph and
+      distance from the area under a speed-time graph for constant acceleration.
+    excellence: >-
+      Analyses a speed-time graph with multiple phases including changing
+      acceleration, computes total distance, average speed, and compares
+      accelerations in different phases with full justification.
+    standard_code: 0625-1.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core items 4-5,7 and Supplement items 9-12
+  - id: acceleration_calculations
+    concept: acceleration_calculations
+    description: >-
+      Define acceleration as change in velocity per unit time (a = Δv/Δt);
+      use deceleration as negative acceleration in calculations.
+    achieved: >-
+      Calculates acceleration using a = Δv/Δt for a straightforward case with
+      correct units (m/s^2).
+    merit: >-
+      Combines acceleration calculations with other kinematic quantities
+      (e.g. finds final velocity after a given time, or distance travelled during
+      constant acceleration using area or average speed).
+    excellence: >-
+      Solves multi-step problems involving acceleration, deceleration, and
+      direction changes — correctly handles sign conventions and links to
+      real-world contexts (e.g. vehicle braking distances) with justification.
+    standard_code: 0625-1.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Supplement items 9-12
+  - id: free_fall_terminal_velocity
+    concept: free_fall_terminal_velocity
+    description: >-
+      State that g ≈ 9.8 m/s^2 near Earth's surface; describe motion of falling
+      objects with and without air resistance, including terminal velocity.
+    achieved: >-
+      States that the acceleration of free fall g is approximately 9.8 m/s^2
+      and calculates the speed of a freely falling object after a given time
+      (ignoring air resistance).
+    merit: >-
+      Describes the motion of a falling object including the effect of air
+      resistance — explains that drag increases with speed until it equals
+      weight, resulting in terminal velocity.
+    excellence: >-
+      Analyses the full motion of a falling object: acceleration phase (g
+      decreasing as drag increases), terminal velocity (drag = weight, zero
+      acceleration), and explains how factors like mass, surface area, and
+      medium affect terminal velocity, with reference to a speed-time graph.
+    standard_code: 0625-1.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core item 8 and Supplement item 13

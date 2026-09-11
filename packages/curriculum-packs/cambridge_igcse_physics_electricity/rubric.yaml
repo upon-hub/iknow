@@ -1,23 +1,92 @@
 criteria:
-- id: electricity_conceptual_understanding
-  concept: electricity
-  description: Demonstrate understanding of current, voltage, resistance, and circuit
-    behaviour.
-  achieved: States the meanings of current, voltage, and resistance and recalls that
-    current is the same in series components.
-  merit: Explains how voltage is shared in series and current is shared in parallel
-    using the circuit rules.
-  excellence: Synthesises current, voltage, and resistance relationships to predict
-    and explain behaviour in unfamiliar circuits.
-  standard_code: 0625-4.1
-  source_ref: Cambridge IGCSE Physics (0625) syllabus, topic 4.1 Electrical quantities
-- id: electricity_problem_solving
-  concept: electricity
-  description: Apply Ohm's law and circuit rules to solve problems.
-  achieved: Uses V = IR to find one unknown when the other two are given.
-  merit: Selects and applies series/parallel resistance rules and Ohm's law correctly
-    in multi-step calculations.
-  excellence: Chooses efficient strategies, justifies reasoning, and combines circuit
-    rules with power/energy ideas.
-  standard_code: 0625-4.2
-  source_ref: Cambridge IGCSE Physics (0625) syllabus, topic 4.2 Electric circuits
+  - id: current_voltage_resistance
+    concept: current_voltage_resistance
+    description: >-
+      Define electric current as the rate of flow of charge (I = Q/t);
+      define voltage (potential difference) as energy per unit charge;
+      define resistance (R = V/I) and state Ohm's law.
+    achieved: >-
+      States that current is the flow of charge and uses V = IR to find one
+      unknown in a single-step calculation with correct units.
+    merit: >-
+      Combines I = Q/t with V = IR, or calculates current from charge and time
+      and then resistance from V and I, in a multi-step problem.
+    excellence: >-
+      Interprets V-I graphs to determine resistance, distinguishes ohmic
+      (straight line through origin) from non-ohmic (filament lamp, diode)
+      conductors, and justifies which component a graph represents.
+    standard_code: 0625-4.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.2 Electrical quantities
+  - id: series_circuits
+    concept: series_circuits
+    description: >-
+      Describe series circuits: current is the same at all points, total
+      voltage is the sum of individual voltages, total resistance is the sum of
+      individual resistances.
+    achieved: >-
+      States that current is the same at all points in a series circuit and
+      that voltages add up, and uses these rules in a simple calculation.
+    merit: >-
+      Calculates total resistance of a series circuit and determines the
+      current, then the voltage across individual resistors using Ohm's law.
+    excellence: >-
+      Solves a multi-step series circuit problem with three or more components,
+      determining all currents and voltages, and explains what happens to the
+      current if one component fails (the circuit is broken).
+    standard_code: 0625-4.3
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.3 Electric circuits, series circuits
+  - id: parallel_circuits
+    concept: parallel_circuits
+    description: >-
+      Describe parallel circuits: voltage is the same across each branch,
+      total current is the sum of branch currents, total resistance is less
+      than the smallest individual resistance.
+    achieved: >-
+      States that voltage is the same across parallel branches and total
+      current is the sum of branch currents, and calculates branch currents
+      using Ohm's law.
+    merit: >-
+      Calculates the total current in a parallel circuit with two or three
+      branches and determines the effective resistance of two resistors in
+      parallel.
+    excellence: >-
+      Solves a mixed series-parallel circuit problem, determining all currents
+      and voltages, and explains why the total resistance of parallel resistors
+      is less than the smallest individual resistance.
+    standard_code: 0625-4.3
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.3 Electric circuits, parallel circuits
+  - id: electrical_power_energy
+    concept: electrical_power_energy
+    description: >-
+      Recall and use P = VI, P = I^2 R, E = VIt; calculate the cost of
+      electrical energy using the kilowatt-hour.
+    achieved: >-
+      Calculates electrical power using P = VI for a single component and
+      energy using E = VIt for a given time.
+    merit: >-
+      Combines P = VI with V = IR to calculate power as P = I^2 R or
+      P = V^2 / R, and calculates energy used over time in a multi-step problem.
+    excellence: >-
+      Calculates the cost of running electrical appliances using kilowatt-hours,
+      compares the energy consumption and cost of different devices, and
+      justifies the most efficient choice with full working.
+    standard_code: 0625-4.2.5
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.2.5 D.C. circuits, electrical power
+  - id: emf_internal_resistance
+    concept: emf_internal_resistance
+    description: >-
+      Define electromotive force (e.m.f.) and distinguish it from potential
+      difference; recall that a real battery has internal resistance.
+    achieved: >-
+      States that e.m.f. is the energy converted from chemical to electrical
+      per unit charge and distinguishes it from the terminal voltage.
+    merit: >-
+      Uses the relationship V = E - Ir (terminal voltage = e.m.f. minus
+      internal voltage drop) to calculate the terminal voltage or internal
+      resistance in a straightforward problem.
+    excellence: >-
+      Analyses a circuit with internal resistance, determining how terminal
+      voltage varies with load current, and evaluates the efficiency of energy
+      transfer from the battery to the external circuit.
+    standard_code: 0625-4.2.4
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 4.2.4 Electromotive force and internal resistance

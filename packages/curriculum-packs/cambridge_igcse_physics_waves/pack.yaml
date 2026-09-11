@@ -1,21 +1,40 @@
 pack_id: cambridge_igcse_physics_waves
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: science
+subject: physics
 level: igcse
 cluster: waves
-title: Cambridge IGCSE Physics — Waves
-description: Cambridge IGCSE Physics Waves topic covering wave properties, the wave
-  equation, reflection, refraction, diffraction, and superposition.
-source: Cambridge IGCSE Physics; syllabus section 0625-3.1; iKnow generated content
-  pending official verification
+title: "Cambridge IGCSE Physics — Waves (Wave Properties, Light, Sound)"
+description: >-
+  Cambridge IGCSE Physics 0625 waves cluster. Covers section 3.1 General wave
+  properties (wave equation v = f x wavelength, transverse and longitudinal
+  waves, amplitude, frequency, wavelength), 3.2 Light (reflection, refraction,
+  refractive index, total internal reflection, lenses), and 3.3 Sound. Calibrated
+  to Extended exam questions requiring multi-step calculations and ray diagram
+  interpretation with correct SI units.
+source: "Cambridge IGCSE Physics 0625 syllabus (2023/2024/2025), Sections 3.1, 3.2, 3.3"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: "E: No response or isolated fragments. Cannot define a wave or identify
+    wavelength on a diagram."
+  D: "D: Defines wavelength and frequency and can label a wave diagram. Applies
+    v = f x wavelength in a single-step calculation but with unit errors.
+    Core-level recall only."
+  C: "C: Correctly uses the wave equation v = f x wavelength in straightforward
+    calculations. Describes reflection and refraction qualitatively. Identifies
+    transverse and longitudinal waves. Calculates refractive index using
+    n = sin(i) / sin(r). Core-level competence."
+  B: "B: Solves multi-step wave problems combining the wave equation with
+    frequency and period (f = 1/T). Applies Snell's law in numerical problems.
+    Describes total internal reflection and calculates the critical angle.
+    Extended-level relational thinking."
+  A: "A: Analyses complex wave phenomena including lens ray diagrams and
+    magnification. Links wave properties to real applications (optical fibres,
+    ultrasound). Explains refraction in terms of changing speed. Applies
+    concepts to unfamiliar contexts with justification."
+  A*: "A*: Extended abstract reasoning — evaluates experimental designs for
+    measuring wave speed or refractive index, derives relationships from wave
+    principles, and solves open-ended problems with full justification and clear
+    communication of physical reasoning."
 status: ready

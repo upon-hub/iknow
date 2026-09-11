@@ -1,31 +1,102 @@
 gold_set:
-  - id: g01
-    concept: motion
-    question: A cyclist travels 180 m in 30 s. Find the speed.
-    student_answer: speed = distance / time = 180 / 30 = 6 m/s.
-    expected_band: A
-    source: placeholder
-  - id: g02
-    concept: forces
-    question: A 5 kg trolley accelerates at 2 m/s². Calculate the force.
-    student_answer: F = ma = 5 × 2 = 10 N.
-    expected_band: A
-    source: placeholder
-  - id: g03
-    concept: forces
-    question: A larger resultant force acts on the same mass. What happens to acceleration?
-    student_answer: The acceleration increases because F = ma and the mass is unchanged.
+  - id: mot01
+    concept: speed_velocity_definition
+    question: >-
+      A runner jogs 400 m in 80 s at constant speed on a circular track.
+      Calculate the speed and state whether velocity is constant.
+    student_answer: >-
+      speed = 400/80 = 5.0 m/s. Velocity is not constant because the direction
+      is changing around the circular track.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Core
+  - id: mot02
+    concept: speed_velocity_definition
+    question: >-
+      A cyclist rides 6.0 km east in 20 min, then 2.0 km west in 10 min.
+      Calculate average speed and average velocity in m/s.
+    student_answer: >-
+      Average speed = 8000/1800 = 4.44 m/s. Average velocity = 4000/1800 =
+      2.22 m/s east.
     expected_band: B
-    source: placeholder
-  - id: g04
-    concept: graphs
-    question: On a speed-time graph, what does a steeper slope mean?
-    student_answer: It means greater acceleration.
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: mot03
+    concept: distance_time_graphs
+    question: >-
+      A distance-time graph shows a straight line from (0, 0) to (5.0, 150).
+      Calculate the speed. What does a horizontal section after t = 5.0 s
+      indicate?
+    student_answer: >-
+      Speed = 150/5.0 = 30 m/s. A horizontal line means the object is at rest.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Core
+  - id: mot04
+    concept: speed_time_graphs
+    question: >-
+      A speed-time graph shows a straight line from (0, 30) to (10, 0).
+      Calculate the deceleration and distance travelled.
+    student_answer: >-
+      Deceleration = 30/10 = 3.0 m/s^2. Distance = 1/2 x 10 x 30 = 150 m.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: mot05
+    concept: speed_time_graphs
+    question: >-
+      A speed-time graph: acceleration 0 to 30 m/s in 10 s, constant 30 m/s for
+      20 s, deceleration to 0 in 5 s. Calculate total distance and average
+      speed.
+    student_answer: >-
+      Total = 150 + 600 + 75 = 825 m. Average speed = 825/35 = 23.6 m/s.
     expected_band: A
-    source: placeholder
-  - id: g05
-    concept: graphs
-    question: On a speed-time graph, what does a horizontal line mean?
-    student_answer: Constant speed, so the acceleration is zero.
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: mot06
+    concept: acceleration_calculations
+    question: >-
+      A motorcycle accelerates from 12 m/s to 28 m/s in 4.0 s. Calculate the
+      acceleration and distance travelled.
+    student_answer: >-
+      a = (28 - 12)/4.0 = 4.0 m/s^2. Distance = ((12 + 28)/2) x 4.0 = 80 m.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: mot07
+    concept: free_fall_terminal_velocity
+    question: >-
+      A stone is dropped from a cliff and takes 2.5 s to reach the ground
+      (ignore air resistance, g = 9.8 m/s^2). Calculate the speed at impact and
+      the height of the cliff.
+    student_answer: >-
+      v = 9.8 x 2.5 = 24.5 m/s. Height = (0 + 24.5)/2 x 2.5 = 30.6 m.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: mot08
+    concept: free_fall_terminal_velocity
+    question: >-
+      Explain in terms of forces why a falling object reaches terminal velocity.
+      What is the resultant force at terminal velocity?
+    student_answer: >-
+      As the object speeds up, air resistance increases until it equals the
+      weight. The resultant force is then zero, so acceleration is zero and the
+      object falls at constant speed.
     expected_band: A
-    source: placeholder
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: mot09
+    concept: free_fall_terminal_velocity
+    question: >-
+      A skydiver falls from rest. After 5.0 s (air resistance negligible), find
+      the speed. Sketch and explain the speed-time graph for the full descent
+      including parachute opening. Why is terminal velocity lower with a
+      parachute?
+    student_answer: >-
+      (a) 49 m/s. (b) Straight line (gradient 9.8), then curves to horizontal
+      (terminal velocity), then steep drop and new lower horizontal line after
+      parachute. Lower terminal velocity because larger surface area means
+      more drag at any speed, so drag equals weight at a lower speed.
+    expected_band: A*
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: mot10
+    concept: speed_velocity_definition
+    question: >-
+      A car travels 100 m in 20 s. Calculate the speed.
+    student_answer: >-
+      5 m/s.
+    expected_band: E
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Core

@@ -1,50 +1,230 @@
 phases:
   anchor:
-    question: Find the derivative of f(x) = 2x².
+    question: >-
+      A distance-time graph shows a straight line from (0, 0) to (10, 80).
+      (a) What is the speed represented by this graph? (b) Differentiate
+      y = 4x^3 - 5x + 2.
     sample_answers:
-      strong: Using the power rule, f'(x) = 2·2x¹ = 4x.
-      weak: The derivative is 4x because you bring the power down.
+      strong: >-
+        (a) Speed = gradient = 80/10 = 8 units per unit time. (b) dy/dx =
+        12x^2 - 5.
+      weak: >-
+        (a) 8. (b) 12x^2 - 5.
   standard_practice:
-    question: Find the gradient of the curve y = x² + 3x at x = 2.
+    question: >-
+      A curve has equation y = x^3 - 6x^2 + 9x + 1. (a) Find dy/dx. (b) Find
+      the coordinates of the turning points. (c) Determine whether each
+      turning point is a maximum or a minimum.
     sample_answers:
-      strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
-      weak: Gradient is 7 because 4 plus 3 is 7.
+      strong: >-
+        (a) dy/dx = 3x^2 - 12x + 9. (b) Set dy/dx = 0: 3x^2 - 12x + 9 = 0,
+        divide by 3: x^2 - 4x + 3 = 0, (x - 1)(x - 3) = 0, so x = 1 or x = 3.
+        When x = 1, y = 1 - 6 + 9 + 1 = 5. When x = 3, y = 27 - 54 + 27 + 1
+        = 1. Turning points: (1, 5) and (3, 1). (c) At x = 1: check x = 0,
+        dy/dx = 9 > 0; x = 2, dy/dx = 12 - 24 + 9 = -3 < 0. Gradient changes
+        from + to -, so (1, 5) is a maximum. At x = 3: check x = 2, dy/dx =
+        -3 < 0; x = 4, dy/dx = 48 - 48 + 9 = 9 > 0. Gradient changes from -
+        to +, so (3, 1) is a minimum.
+      weak: >-
+        (a) 3x^2 - 12x + 9. (b) (1, 5) and (3, 1). (c) (1,5) is max, (3,1) is
+        min.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
+    question: >-
+      An open box is made from a rectangular sheet of card measuring 20 cm by
+      16 cm by cutting equal squares of side x cm from each corner and folding
+      up the sides. (a) Show that the volume V of the box is
+      V = 4x^3 - 72x^2 + 320x. (b) Find the value of x that gives the maximum
+      volume. (c) Calculate this maximum volume, giving your answer to the
+      nearest cm^3.
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
-      weak: t = 2.5 seconds because that is when it stops going up.
+      strong: >-
+        (a) After cutting, the base is (20 - 2x) by (16 - 2x) and height is x.
+        V = x(20 - 2x)(16 - 2x) = x(320 - 40x - 32x + 4x^2) = x(4x^2 - 72x +
+        320) = 4x^3 - 72x^2 + 320x. (b) dV/dx = 12x^2 - 144x + 320. Set to 0:
+        12x^2 - 144x + 320 = 0. Use the formula: x = (144 ± sqrt(144^2 -
+        4*12*320))/(2*12) = (144 ± sqrt(20736 - 15360))/24 = (144 ± sqrt(5376))/24
+        = (144 ± 73.32)/24. So x = 217.32/24 ≈ 9.06 (impossible, since 2x > 16)
+        or x = 70.68/24 ≈ 2.945. So x ≈ 2.95 cm. (c) V = 4(2.945)^3 - 72(2.945)^2
+        + 320(2.945) ≈ 102.3 - 624.2 + 942.4 ≈ 420.5 cm^3. To the nearest cm^3:
+        421 cm^3.
+      weak: >-
+        (a) V = x(20-2x)(16-2x). (b) x ≈ 2.95. (c) 421.
 concepts:
-  calculus:
-    explanation: 'Calculus is the mathematics of change. Differentiation tells us the gradient, or steepness, of a curve at any point. For a power term xⁿ, the derivative is n·xⁿ⁻¹. Integration goes the other way: it builds the original function back from its gradient, and can find areas under curves.
-
-
-      Sketch the curve and mark the gradient at a point:
-
-      ```iknow-chart
-
-      kind: line
-
-      x: 0 1 2 3
-
-      y: 0 1 4 9
-
-      ```'
-    worked_example: 'Differentiate f(x) = 4x³.
-
-      Step 1: Identify n = 3 and coefficient 4.
-
-      Step 2: Apply the power rule: f′(x) = 3·4·x³⁻¹ = 12x².
-
-      Step 3: Interpret: when x = 2, the gradient is 12·2² = 48.'
-    your_turn_question: Find the derivative of f(x) = 5x² and evaluate it at x = 3.
-    verification_question: What does the derivative f′(x) represent on the graph of y = f(x)?
+  gradient_estimation:
+    explanation: >-
+      The gradient of a curve at a point is the gradient of the tangent to
+      the curve at that point. To estimate it, draw a tangent line with a
+      ruler at the point, then calculate rise/run using two points on the
+      tangent. On a distance-time graph, the gradient represents speed. On a
+      speed-time graph, the gradient represents acceleration. Where the
+      tangent is horizontal, the gradient is zero — this is a stationary
+      (turning) point.
+    worked_example: >-
+      A distance-time graph shows a curve through the origin. A tangent drawn
+      at the point where t = 4 passes through (2, 10) and (6, 30).
+      Gradient = (30 - 10)/(6 - 2) = 20/4 = 5.
+      So the speed at t = 4 is 5 m/s.
+    your_turn_question: >-
+      On a speed-time graph, a tangent at t = 3 passes through (1, 8) and
+      (5, 20). What is the acceleration at t = 3?
+    verification_question: >-
+      What does the gradient of a distance-time graph represent?
     hint_ladder:
-    - Sketch y = 5x²; the gradient is positive and increases as x moves away from 0.
-    - 'Use the power rule: bring the exponent down and reduce it by 1.'
-    - f′(x) = 10x.
-    - At x = 3 the gradient is 30.
-    source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-7.1; iKnow generated content pending official verification
-    standard_code: 0580-7.1
+      - 'The gradient of the tangent gives the acceleration on a speed-time graph.'
+      - 'Use gradient = rise/run = (20 - 8)/(5 - 1).'
+      - 'Calculate: 12/4 = 3.'
+      - 'Answer: acceleration = 3 m/s^2.'
+    source_ref: 0580 syllabus E2.12 — estimate gradients of curves by drawing tangents
+    standard_code: 0580-E2.12
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  differentiation_rule:
+    explanation: >-
+      The derivative of ax^n is axn^(n-1) — multiply by the power and reduce
+      the power by 1. The derivative of a constant is 0. For a sum of terms,
+      differentiate each term separately. To differentiate a function with
+      brackets, expand first. To differentiate a function with roots, rewrite
+      using fractional indices first (e.g. sqrt(x) = x^(1/2)).
+    worked_example: >-
+      Differentiate y = 2x^3 - 5x^2 + 7x - 3.
+      Step 1: dy/dx = 2*3*x^2 - 5*2*x + 7 - 0.
+      Step 2: = 6x^2 - 10x + 7.
+      Evaluating at x = 2: dy/dx = 24 - 20 + 7 = 11.
+    your_turn_question: >-
+      Differentiate y = (2x + 1)(x - 3) and find dy/dx when x = 4.
+    verification_question: >-
+      What is the derivative of a constant term, and why?
+    hint_ladder:
+      - 'Expand the brackets first: (2x + 1)(x - 3) = 2x^2 - 6x + x - 3 = 2x^2 - 5x - 3.'
+      - 'Differentiate each term: dy/dx = 4x - 5.'
+      - 'Substitute x = 4: 16 - 5 = 11.'
+      - 'Answer: dy/dx = 4x - 5, and at x = 4, dy/dx = 11.'
+    source_ref: 0580 syllabus E2.13 — derived functions of the form ax^n and simple sums
+    standard_code: 0580-E2.13
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  turning_points:
+    explanation: >-
+      A turning point (stationary point) occurs where dy/dx = 0. To find it,
+      differentiate, set the derivative equal to zero, and solve for x. Then
+      substitute back into y = f(x) to find the y-coordinate. To classify:
+      check the sign of dy/dx on either side of the stationary point. If it
+      changes from positive to negative, it is a maximum. If from negative to
+      positive, it is a minimum.
+    worked_example: >-
+      Find and classify the turning points of y = x^3 - 6x^2 + 9x + 1.
+      Step 1: dy/dx = 3x^2 - 12x + 9.
+      Step 2: Set to 0: 3(x^2 - 4x + 3) = 0, (x - 1)(x - 3) = 0.
+      So x = 1 or x = 3.
+      Step 3: At x = 1, y = 5. At x = 3, y = 1.
+      Step 4: At x = 0, dy/dx = 9 > 0. At x = 2, dy/dx = -3 < 0. At x = 4,
+      dy/dx = 9 > 0. So (1, 5) is a maximum and (3, 1) is a minimum.
+    your_turn_question: >-
+      Find the coordinates of the turning point of y = x^2 - 8x + 15 and
+      determine whether it is a maximum or minimum.
+    verification_question: >-
+      How do you determine whether a stationary point is a maximum or a
+      minimum?
+    hint_ladder:
+      - 'Differentiate: dy/dx = 2x - 8. Set to 0: x = 4.'
+      - 'Substitute: y = 16 - 32 + 15 = -1. Turning point is (4, -1).'
+      - 'Since the x^2 coefficient is positive, or check: at x = 3, dy/dx = -2 < 0; at x = 5, dy/dx = 2 > 0.'
+      - 'Answer: (4, -1) is a minimum.'
+    source_ref: 0580 syllabus E2.13 — apply differentiation to turning points; discriminate maxima/minima
+    standard_code: 0580-E2.13
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  tangent_equation:
+    explanation: >-
+      To find the equation of a tangent to a curve at a point, first
+      differentiate to find dy/dx. Evaluate dy/dx at the x-coordinate of the
+      point — this gives the gradient m. Then use y - y1 = m(x - x1) with the
+      point of tangency to find the equation. The normal is perpendicular to
+      the tangent, so its gradient is -1/m.
+    worked_example: >-
+      Find the equation of the tangent to y = x^2 + 3x at the point (1, 4).
+      Step 1: dy/dx = 2x + 3.
+      Step 2: At x = 1, gradient = 2 + 3 = 5.
+      Step 3: y - 4 = 5(x - 1), so y = 5x - 1.
+    your_turn_question: >-
+      Find the equation of the tangent to y = x^3 - 2x at the point where
+      x = 2.
+    verification_question: >-
+      What is the relationship between the gradient of a tangent and the
+      gradient of the normal at the same point?
+    hint_ladder:
+      - 'Differentiate: dy/dx = 3x^2 - 2. At x = 2: gradient = 12 - 2 = 10.'
+      - 'Find y at x = 2: y = 8 - 4 = 4. Point is (2, 4).'
+      - 'Use y - 4 = 10(x - 2).'
+      - 'Answer: y = 10x - 16.'
+    source_ref: 0580 syllabus E2.13 — apply differentiation to gradients
+    standard_code: 0580-E2.13
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  area_under_speed_time:
+    explanation: >-
+      On a speed-time graph, the area between the graph and the time axis
+      represents the distance travelled. For constant speed (horizontal line),
+      the area is a rectangle: distance = speed * time. For uniform
+      acceleration (straight sloped line), the area is a triangle or
+      trapezium. For a journey with multiple phases, calculate each area
+      separately and add them. The gradient of a speed-time graph gives
+      acceleration. A negative gradient means deceleration.
+    worked_example: >-
+      A speed-time graph shows: 0 to 4 s, speed increases uniformly from 0
+      to 12 m/s; 4 to 10 s, constant speed 12 m/s; 10 to 14 s, speed
+      decreases uniformly to 0.
+      Phase 1 (triangle): area = 0.5 * 4 * 12 = 24 m.
+      Phase 2 (rectangle): area = 6 * 12 = 72 m.
+      Phase 3 (triangle): area = 0.5 * 4 * 12 = 24 m.
+      Total distance = 24 + 72 + 24 = 120 m.
+      Average speed = 120/14 ≈ 8.57 m/s.
+    your_turn_question: >-
+      A car accelerates uniformly from rest to 20 m/s in 5 s, maintains 20 m/s
+      for 10 s, then brakes to rest in 4 s. Find the total distance travelled
+      and the average speed for the whole journey.
+    verification_question: >-
+      On a speed-time graph, what does the area represent and what does the
+      gradient represent?
+    hint_ladder:
+      - 'Calculate the area of each section: triangle (0.5*5*20), rectangle (10*20), triangle (0.5*4*20).'
+      - 'Phase 1: 50 m. Phase 2: 200 m. Phase 3: 40 m.'
+      - 'Total distance = 50 + 200 + 40 = 290 m. Total time = 19 s.'
+      - 'Answer: Distance = 290 m, average speed = 290/19 ≈ 15.3 m/s.'
+    source_ref: 0580 syllabus E2.10 — distance as area under speed-time graph, acceleration
+    standard_code: 0580-E2.10
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  optimisation:
+    explanation: >-
+      Optimisation uses differentiation to find the maximum or minimum value
+      of a quantity. First, express the quantity as a function of one
+      variable (this may require eliminating a variable using a constraint).
+      Then differentiate, set to zero, and solve. Verify the result is a
+      maximum or minimum. Always check that the solution makes sense in the
+      context (e.g. dimensions must be positive).
+    worked_example: >-
+      A rectangle has a perimeter of 24 cm. Show that the area A = x(12 - x)
+      and find the dimensions that maximise the area.
+      Step 1: Perimeter = 2x + 2y = 24, so y = 12 - x.
+      Step 2: Area = xy = x(12 - x) = 12x - x^2.
+      Step 3: dA/dx = 12 - 2x. Set to 0: x = 6.
+      Step 4: When x = 6, y = 6. It is a square.
+      Check: d^2A/dx^2 = -2 < 0, confirming a maximum.
+      Maximum area = 36 cm^2.
+    your_turn_question: >-
+      An open cylindrical can has surface area 200 cm^2 (base + curved side,
+      no top). Show that the volume V = 100r - pi*r^3, and find the radius
+      that maximises the volume.
+    verification_question: >-
+      When solving an optimisation problem, why must you check that your
+      answer is physically meaningful?
+    hint_ladder:
+      - 'Surface area = pi*r^2 + 2*pi*r*h = 200. Solve for h: h = (200 - pi*r^2)/(2*pi*r).'
+      - 'Volume = pi*r^2*h. Substitute h: V = pi*r^2*(200 - pi*r^2)/(2*pi*r) = r(200 - pi*r^2)/2 = 100r - pi*r^3/2.'
+      - 'Differentiate: dV/dr = 100 - (3/2)*pi*r^2. Set to 0: r^2 = 200/(3*pi).'
+      - 'Answer: r = sqrt(200/(3*pi)) ≈ 4.61 cm (check that this is a maximum by second derivative test).'
+    source_ref: 0580 syllabus E2.13 — apply differentiation to turning points in context
+    standard_code: 0580-E2.13
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

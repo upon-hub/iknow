@@ -1,39 +1,306 @@
 phases:
   anchor:
-    question: State the number of protons, neutrons, and electrons in an atom of carbon-14 (atomic number 6).
+    question: >-
+      (a) State the relative charge and relative mass of a proton, a neutron,
+      and an electron.
+      (b) An atom of lithium has proton number 3 and nucleon number 7. Calculate
+      the number of protons, neutrons, and electrons, and state its electronic
+      configuration.
+      (c) State the formula for methane and state whether it is saturated or
+      unsaturated.
     sample_answers:
-      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons = 14 - 6 = 8.
-      weak: Carbon has 6 protons and 6 electrons.
+      strong: >-
+        (a) Proton: charge +1, mass 1. Neutron: charge 0, mass 1. Electron:
+        charge -1, mass 1/1836 (negligible).
+        (b) Protons = 3, neutrons = 7 - 3 = 4, electrons = 3. Electronic
+        configuration: 2, 1.
+        (c) CH4. Methane is saturated because it contains only single C-C and
+        C-H bonds.
+      weak: >-
+        (a) Proton is +1 and 1, neutron is 0 and 1, electron is -1 and very small.
+        (b) 3 protons, 4 neutrons, 3 electrons. Configuration 2,1.
+        (c) CH4, saturated.
   standard_practice:
-    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ + H₂O.'
+    question: >-
+      (a) Explain why graphite conducts electricity but diamond does not, even
+      though both are allotropes of carbon. Refer to bonding and delocalised
+      electrons in your answer.
+      (b) Calculate the mass of carbon dioxide produced when 20 g of calcium
+      carbonate decomposes completely: CaCO3 -> CaO + CO2. (Ca = 40, C = 12,
+      O = 16)
+      (c) Write a balanced symbol equation for the reaction between hydrochloric
+      acid and sodium carbonate, and state the names of all products.
     sample_answers:
-      strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
-      weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
+      strong: >-
+        (a) In graphite, each carbon atom forms three covalent bonds with other
+        carbon atoms in layered sheets. The fourth outer electron is delocalised
+        between the layers and can move freely, carrying charge, so graphite
+        conducts electricity. In diamond, each carbon forms four covalent bonds
+        in a rigid tetrahedral structure. All four outer electrons are used in
+        bonding, leaving none free to move, so diamond does not conduct.
+        (b) Molar mass CaCO3 = 40 + 12 + 48 = 100 g/mol. Molar mass CO2 = 12 +
+        32 = 44 g/mol. Moles CaCO3 = 20/100 = 0.2 mol. From equation, 1 mol
+        CaCO3 produces 1 mol CO2, so 0.2 mol CO2. Mass = 0.2 x 44 = 8.8 g.
+        (c) 2HCl + Na2CO3 -> 2NaCl + H2O + CO2. Products: sodium chloride,
+        water, and carbon dioxide.
+      weak: >-
+        (a) Graphite has free electrons but diamond does not.
+        (b) 20/100 = 0.2 mol, so 0.2 x 44 = 8.8 g.
+        (c) HCl + Na2CO3 -> NaCl + H2O + CO2.
   transfer_challenge:
-    question: A student says all atoms of an element have the same mass. Explain why this is not always true.
+    question: >-
+      A compound X contains 40.0% carbon, 6.7% hydrogen, and 53.3% oxygen by
+      mass. Its relative molecular mass is 60.
+      (a) Determine the empirical formula of X.
+      (b) Determine the molecular formula of X.
+      (c) X reacts with ethanol in the presence of an acid catalyst to form an
+      ester and water. Identify X and write the equation for this reaction.
+      (C = 12, H = 1, O = 16)
     sample_answers:
-      strong: Atoms of the same element have the same number of protons, but they can have different numbers of neutrons. These are isotopes, so they have different masses but the same chemical properties.
-      weak: Isotopes have different numbers of neutrons.
+      strong: >-
+        (a) In 100 g: C = 40/12 = 3.33, H = 6.7/1 = 6.7, O = 53.3/16 = 3.33.
+        Divide by 3.33: C = 1, H = 2, O = 1. Empirical formula = CH2O.
+        (b) Empirical mass = 12 + 2 + 16 = 30. Molecular mass / empirical mass
+        = 60/30 = 2. Molecular formula = C2H4O2. This is ethanoic acid (CH3COOH).
+        (c) Ethanoic acid reacts with ethanol: CH3COOH + C2H5OH -> CH3COOC2H5 +
+        H2O. The ester formed is ethyl ethanoate.
+      weak: >-
+        (a) CH2O.
+        (b) C2H4O2.
+        (c) It makes an ester.
 concepts:
-  chemistry:
-    explanation: Chemistry studies matter, its composition, and the changes it undergoes. Atoms are made of protons, neutrons, and electrons; elements contain only one type of atom, while compounds contain atoms of different elements chemically bonded. Chemical equations must be balanced to show atoms are conserved in a reaction.
-    worked_example: 'Balance the equation H₂ + O₂ → H₂O.
-
-      Step 1: Count atoms on each side: left has 2 H and 2 O; right has 2 H and 1 O.
-
-      Step 2: Place a 2 in front of H₂O: H₂ + O₂ → 2H₂O.
-
-      Step 3: Now right has 4 H, so place 2 in front of H₂: 2H₂ + O₂ → 2H₂O.
-
-      Step 4: Check: 4 H and 2 O on each side. ✓'
-    your_turn_question: Balance the equation Mg + O₂ → MgO.
-    verification_question: In a balanced chemical equation, what is conserved on both sides?
+  atomic_structure_periodic_table:
+    explanation: >-
+      Atoms consist of a nucleus containing protons (charge +1, mass 1) and
+      neutrons (charge 0, mass 1), surrounded by electrons (charge -1, negligible
+      mass) in energy shells. Proton number = number of protons (defines the
+      element). Nucleon number = protons + neutrons. Isotopes are atoms of the
+      same element with different numbers of neutrons. Electronic configuration
+      describes the arrangement of electrons in shells (e.g. Na: 2, 8, 1). The
+      Periodic Table arranges elements by proton number: groups (columns) share
+      the same number of outer shell electrons; periods (rows) share the same
+      number of shells. Group I metals increase in reactivity down the group
+      (outer electron easier to lose). Group VII halogens decrease in reactivity
+      (harder to gain electron). Group 0 noble gases are unreactive (full outer
+      shell).
+    worked_example: >-
+      An atom of chlorine has proton number 17 and nucleon number 35. Find the
+      number of each subatomic particle and the electronic configuration.
+      Step 1: Protons = 17 (equals proton number).
+      Step 2: Neutrons = 35 - 17 = 18 (nucleon number minus proton number).
+      Step 3: Electrons = 17 (equals protons in a neutral atom).
+      Step 4: Fill shells: 2, 8, 7. (First shell holds 2, second holds 8,
+      remaining 7 go in the third shell.)
+    your_turn_question: >-
+      An atom of potassium has proton number 19 and nucleon number 39. Calculate
+      the number of protons, neutrons, and electrons, and state its electronic
+      configuration. Then explain why potassium is in Group I of the Periodic
+      Table.
+    verification_question: >-
+      What is the relationship between the group number and the number of outer
+      shell electrons for main group elements?
     hint_ladder:
-    - Count atoms of each element on both sides.
-    - Add coefficients to balance the oxygen first.
-    - Then adjust magnesium to match.
-    - 'Answer: 2Mg + O₂ → 2MgO.'
-    source_ref: Cambridge IGCSE Science; syllabus section 0620-1.1; iKnow generated content pending official verification
-    standard_code: 0620-1.1
+      - 'Protons = proton number = 19. Neutrons = 39 - 19 = 20. Electrons = 19.'
+      - 'Fill shells: 2, 8, 8, 1. The first three shells hold 2, 8, 8, and the last electron goes in the fourth shell.'
+      - 'Potassium has 1 outer shell electron, which places it in Group I.'
+      - 'Answer: 19 protons, 20 neutrons, 19 electrons. Configuration 2, 8, 8, 1. Potassium is in Group I because it has 1 electron in its outermost shell. Group number equals the number of outer shell electrons for main group elements.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 2.1 Atomic structure (Core 1-6, Supplement 7-9) and Section 8.1 Periodic Table (Core 1-5, Supplement)'
+    standard_code: '0620-2.1,0620-8.1'
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  bonding_structure:
+    explanation: >-
+      Ionic bonding: metal transfers electrons to non-metal, forming positive
+      and negative ions held by electrostatic attraction in a giant lattice.
+      Properties: high melting point (strong ionic bonds), soluble in water,
+      conduct when molten or dissolved (ions free to move). Covalent bonding:
+      non-metals share electron pairs. Simple molecular covalent: low melting
+      point (weak intermolecular forces), non-conducting (no free charges).
+      Giant covalent: diamond (hard, non-conducting, all 4 bonds used),
+      graphite (soft, conducting, 3 bonds + 1 delocalised electron, layers
+      slide). Metallic bonding: lattice of positive ions in a sea of
+      delocalised electrons. Properties: conduct (delocalised electrons),
+      malleable (layers slide), high melting point (strong attraction).
+    worked_example: >-
+      Explain why sodium chloride has a high melting point and conducts
+      electricity when molten but not when solid.
+      Step 1: NaCl has ionic bonding — Na+ and Cl- ions in a giant lattice held
+      by strong electrostatic forces.
+      Step 2: High melting point because a lot of energy is needed to break the
+      strong ionic bonds.
+      Step 3: When solid, ions are fixed in the lattice and cannot move, so it
+      does not conduct.
+      Step 4: When molten, the ions are free to move and carry charge, so it
+      conducts electricity.
+    your_turn_question: >-
+      Draw a dot-and-cross diagram for the covalent bonding in a water molecule
+      and explain why water has a low melting point despite containing covalent
+      bonds. Contrast this with the bonding in diamond.
+    verification_question: >-
+      Why do metals conduct electricity but ionic compounds only conduct when
+      molten or in solution?
+    hint_ladder:
+      - 'Water: oxygen shares one pair of electrons with each hydrogen atom, forming two single covalent bonds (O in centre, two bonding pairs, two lone pairs).'
+      - 'Water has a low melting point because it is a simple molecular substance — the covalent bonds within molecules are strong but the intermolecular forces between molecules are weak and require little energy to overcome.'
+      - 'Diamond is a giant covalent structure — every carbon is bonded to four others by strong covalent bonds throughout the entire structure, so a huge amount of energy is needed to break them.'
+      - 'Answer: Water dot-and-cross: O shares 2 electrons with each H, forming O-H single bonds, with 2 lone pairs on O. Low melting point because weak intermolecular forces between H2O molecules need little energy. Diamond has a high melting point because it is a giant covalent lattice with all bonds being strong covalent bonds. Metals conduct because delocalised electrons are free to move throughout the structure; ionic compounds only conduct when molten/dissolved because only then are ions free to move.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 3.1 Ionic bonding, Section 3.2 Covalent bonding, Section 3.3 Metallic bonding (Core and Supplement)'
+    standard_code: '0620-3.1,0620-3.2,0620-3.3'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  stoichiometry_mole_calculations:
+    explanation: >-
+      The mole is the amount of substance containing 6 x 10^23 particles (Avogadro
+      constant). Molar mass = mass of one mole in grams (equals relative formula
+      mass). Moles = mass / molar mass. At room temperature and pressure, one
+      mole of any gas occupies 24 dm3. Concentration = moles / volume (in dm3).
+      Balanced equations show the mole ratios of reactants and products. Empirical
+      formula is the simplest whole-number ratio of atoms in a compound.
+      Molecular formula is the actual number of atoms of each element in one
+      molecule. To find empirical formula from percentage composition: divide
+      each percentage by the element's relative atomic mass, then divide all
+      results by the smallest. To find molecular formula: multiply empirical
+      formula by (molecular mass / empirical mass).
+    worked_example: >-
+      Calculate the mass of water produced when 4 g of methane burns completely:
+      CH4 + 2O2 -> CO2 + 2H2O. (C = 12, H = 1, O = 16)
+      Step 1: Molar mass CH4 = 16 g/mol. Moles CH4 = 4/16 = 0.25 mol.
+      Step 2: From equation, 1 mol CH4 produces 2 mol H2O. So 0.25 mol CH4
+      produces 0.5 mol H2O.
+      Step 3: Molar mass H2O = 18 g/mol.
+      Step 4: Mass H2O = 0.5 x 18 = 9 g.
+    your_turn_question: >-
+      When 10 g of calcium carbonate decomposes: CaCO3 -> CaO + CO2, calculate
+      the mass of CO2 produced and the volume it occupies at room temperature
+      and pressure. (Ca = 40, C = 12, O = 16; molar volume = 24 dm3)
+    verification_question: >-
+      How do you convert a mass of a substance to a number of moles, and what
+      additional information do you need?
+    hint_ladder:
+      - 'Molar mass CaCO3 = 100 g/mol. Moles = 10/100 = 0.1 mol.'
+      - 'From equation, 1 mol CaCO3 produces 1 mol CO2, so 0.1 mol CO2.'
+      - 'Mass CO2 = 0.1 x 44 = 4.4 g. Volume = 0.1 x 24 = 2.4 dm3.'
+      - 'Answer: 4.4 g of CO2, occupying 2.4 dm3 at RTP. To convert mass to moles, divide mass by molar mass; you need the molar mass (from the Periodic Table by summing relative atomic masses).'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 4.1 Stoichiometry, Section 4.2 Formulae, Section 4.3 Moles (Core and Supplement)'
+    standard_code: '0620-4.1,0620-4.2,0620-4.3'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  acids_bases_salts:
+    explanation: >-
+      Acids have pH below 7, turn blue litmus red, and release H+ ions in
+      solution. Bases have pH above 7; alkalis are soluble bases that release
+      OH- ions. Acid + metal -> salt + hydrogen. Acid + base (metal oxide) ->
+      salt + water. Acid + alkali (metal hydroxide) -> salt + water
+      (neutralisation). Acid + metal carbonate -> salt + water + carbon dioxide.
+      The pH scale (0-14) measures acidity/alkalinity. Strong acids (HCl, H2SO4,
+      HNO3) ionise completely; weak acids (ethanoic acid) partially ionise. Soluble
+      salts are prepared by reacting an acid with an insoluble base (add excess
+      base, filter, evaporate, crystallise). Insoluble salts are prepared by
+      precipitation (mix two soluble salts, filter the precipitate, wash, dry).
+      Indicators: methyl orange (red in acid, yellow in alkali), phenolphthalein
+      (colourless in acid, pink in alkali).
+    worked_example: >-
+      Write a balanced symbol equation for the reaction between sulfuric acid
+      and copper(II) oxide, and describe how to prepare copper(II) sulfate
+      crystals from this reaction.
+      Step 1: H2SO4 + CuO -> CuSO4 + H2O.
+      Step 2: Add excess copper(II) oxide to warm dilute sulfuric acid.
+      Step 3: Filter off the excess insoluble CuO.
+      Step 4: Heat the filtrate to evaporate some water.
+      Step 5: Leave to crystallise, then filter and dry the crystals.
+    your_turn_question: >-
+      Write balanced symbol equations for: (a) hydrochloric acid + sodium
+      hydroxide, (b) nitric acid + calcium carbonate, (c) sulfuric acid + zinc.
+      Then explain the difference between a strong acid and a weak acid, giving
+      one example of each.
+    verification_question: >-
+      How does the method for preparing a soluble salt differ from preparing an
+      insoluble salt, and why?
+    hint_ladder:
+      - '(a) HCl + NaOH -> NaCl + H2O. (b) 2HNO3 + CaCO3 -> Ca(NO3)2 + H2O + CO2. (c) H2SO4 + Zn -> ZnSO4 + H2.'
+      - 'A strong acid (e.g. HCl) ionises completely in water, releasing all its H+ ions. A weak acid (e.g. ethanoic acid) only partially ionises.'
+      - 'Soluble salts: react acid with insoluble base, filter excess, crystallise. Insoluble salts: mix two soluble salts to form a precipitate, filter, wash, dry.'
+      - 'Answer: (a) HCl + NaOH -> NaCl + H2O. (b) 2HNO3 + CaCO3 -> Ca(NO3)2 + H2O + CO2. (c) H2SO4 + Zn -> ZnSO4 + H2. Strong acids ionise completely (HCl); weak acids partially ionise (ethanoic acid). Soluble salts use acid + insoluble base then crystallisation; insoluble salts use precipitation because the product does not dissolve.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 8.3 Properties of acids and bases, Section 8.4 Preparation of salts (Core and Supplement)'
+    standard_code: '0620-8.3,0620-8.4'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  metals_electrochemistry:
+    explanation: >-
+      The reactivity series orders metals by their tendency to lose electrons:
+      potassium, sodium, calcium, magnesium, aluminium, (carbon), zinc, iron,
+      tin, lead, (hydrogen), copper, silver, gold. More reactive metals displace
+      less reactive metals from their compounds. Metals above carbon are extracted
+      by electrolysis; metals below carbon are extracted by reduction with carbon.
+      Iron is extracted from haematite (Fe2O3) in a blast furnace using carbon
+      monoxide. Aluminium is extracted by electrolysis of molten aluminium oxide
+      (with cryolite to lower the melting point). Electrolysis: positive ions
+      move to the cathode (reduction, gain electrons); negative ions move to the
+      anode (oxidation, lose electrons). In aqueous solutions, H+ may be
+      discharged at the cathode if the metal is less reactive than hydrogen; OH-
+      may be discharged at the anode if halide ions are dilute.
+    worked_example: >-
+      Predict the products of electrolysis of molten lead(II) bromide and write
+      half-equations.
+      Step 1: Molten PbBr2 contains Pb2+ and Br- ions.
+      Step 2: At the cathode (negative): Pb2+ + 2e- -> Pb (lead metal forms).
+      Step 3: At the anode (positive): 2Br- -> Br2 + 2e- (bromine gas forms).
+      Step 4: Lead is produced at the cathode, bromine at the anode.
+    your_turn_question: >-
+      Explain why aluminium is extracted by electrolysis but iron is extracted
+      by reduction with carbon. Include the position of each metal in the
+      reactivity series and the name of the ore used for each. Then write the
+      half-equation for the formation of aluminium at the cathode.
+    verification_question: >-
+      In the electrolysis of an aqueous solution, what determines whether
+      hydrogen or the metal is produced at the cathode?
+    hint_ladder:
+      - 'Aluminium is above carbon in the reactivity series, so carbon cannot reduce it — electrolysis is needed. Iron is below carbon, so carbon can reduce iron oxide.'
+      - 'Aluminium ore: bauxite (Al2O3). Iron ore: haematite (Fe2O3). Cryolite is added to lower the melting point of Al2O3.'
+      - 'At the cathode: Al3+ + 3e- -> Al (reduction).'
+      - 'Answer: Aluminium is above carbon in the reactivity series, so it cannot be reduced by carbon and must be extracted by electrolysis of molten Al2O3 (with cryolite). Iron is below carbon, so it is extracted by reduction of haematite (Fe2O3) with carbon monoxide in a blast furnace. Cathode half-equation: Al3+ + 3e- -> Al. In aqueous electrolysis, if the metal is more reactive than hydrogen, H+ is discharged instead (hydrogen produced); if less reactive, the metal is produced.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 9.1-9.3 Metals and reactivity, Section 10.1 Electrolysis (Core and Supplement)'
+    standard_code: '0620-9.1,0620-9.2,0620-9.3,0620-10.1'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  organic_chemistry:
+    explanation: >-
+      Alkanes are saturated hydrocarbons with single C-C bonds only. General
+      formula CnH2n+2. First four: methane (CH4), ethane (C2H6), propane (C3H8),
+      butane (C4H10). Alkenes are unsaturated with at least one C=C double bond.
+      General formula CnH2n. First two: ethene (C2H4), propene (C3H6). Alkenes
+      undergo addition reactions: with bromine (decolorises bromine water — test
+      for unsaturation), with hydrogen (forms alkane, nickel catalyst), with
+      steam (forms alcohol, acid catalyst). Alcohols: general formula CnH2n+1OH.
+      Ethanol made by fermentation (glucose + yeast, 25-35 degrees C, no oxygen)
+      or by catalytic addition of steam to ethene (300 degrees C, 60 atm, acid
+      catalyst). Carboxylic acids: ethanoic acid (CH3COOH) formed by oxidation
+      of ethanol. Reacts with alcohols to form esters (sweet-smelling compounds).
+      Polymers: addition polymerisation (alkene monomers join, e.g. polyethene);
+      condensation polymerisation (monomers join with loss of water, e.g. nylon,
+      PET).
+    worked_example: >-
+      Describe the addition reaction between ethene and bromine water and the
+      colour change observed.
+      Step 1: Ethene (C2H4) has a C=C double bond.
+      Step 2: The double bond breaks open and one bromine atom adds to each
+      carbon.
+      Step 3: Product is 1,2-dibromoethane (C2H4Br2).
+      Step 4: Bromine water changes from orange-brown to colourless.
+      Step 5: This is the test for unsaturation — alkanes do not react.
+    your_turn_question: >-
+      Describe two methods of manufacturing ethanol, giving the conditions for
+      each. Then state two advantages of fermentation over the catalytic
+      addition of steam to ethene, and two advantages of the catalytic method.
+    verification_question: >-
+      What is the difference between addition polymerisation and condensation
+      polymerisation in terms of the monomers and the by-products?
+    hint_ladder:
+      - 'Method 1: Fermentation of glucose using yeast at 25-35 degrees C in the absence of oxygen. Method 2: Catalytic addition of steam to ethene at 300 degrees C and 60 atm with an acid catalyst.'
+      - 'Fermentation advantages: uses renewable resources (sucose from plants), low temperature and pressure (low energy cost).'
+      - 'Catalytic method advantages: produces pure ethanol (no water), faster and continuous process.'
+      - 'Answer: Fermentation: glucose + yeast at 25-35 C, no oxygen -> ethanol + CO2. Catalytic: ethene + steam at 300 C, 60 atm, acid catalyst -> ethanol. Fermentation advantages: renewable raw materials, low energy. Catalytic advantages: pure product, continuous/faster. Addition polymerisation: monomers add with no by-product (alkene -> polymer). Condensation polymerisation: monomers join with loss of a small molecule (e.g. water), using different monomers with two functional groups each.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 11.1 Alkanes, Section 11.4 Alkenes, Section 11.6 Alcohols, Section 11.8 Polymers (Core and Supplement)'
+    standard_code: '0620-11.1,0620-11.4,0620-11.6,0620-11.8'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

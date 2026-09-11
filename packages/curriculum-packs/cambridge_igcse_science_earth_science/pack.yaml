@@ -1,21 +1,49 @@
 pack_id: cambridge_igcse_science_earth_science
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: science
+subject: earth_science
 level: igcse
 cluster: earth_science
-title: Cambridge IGCSE Science — Earth Science
-description: Cambridge IGCSE Science Earth Science topic covering Earth systems, rocks
-  and minerals, plate tectonics, atmosphere, oceans, and natural hazards.
-source: Cambridge IGCSE Science; syllabus section 0680-1.1; iKnow generated content
-  pending official verification
+title: Cambridge IGCSE Earth Science — Environmental and Atmospheric Chemistry
+description: >-
+  Cambridge IGCSE Earth Science cluster drawing from 0620 Chemistry Section 10
+  (Chemistry of the environment: air and water quality, the atmosphere), 0620
+  Section 11.8 (Polymers and environmental impact), and 0625 Physics Section 2
+  (Thermal physics and energy resources). Covers the composition of the
+  atmosphere, air and water quality, the carbon cycle, energy resources
+  (renewable and non-renewable), and climate. Calibrated to Core and Extended
+  exam tiers, requiring recall of specific facts alongside data interpretation,
+  analysis of environmental processes, and evaluation of energy resource
+  sustainability.
+source: "Cambridge IGCSE Chemistry 0620 syllabus for 2023-2025, Section 10 Chemistry of the environment; Cambridge IGCSE Physics 0625 syllabus, Section 2 Thermal physics"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E (Core minimum): recalls basic facts about the atmosphere (names
+    of main gases), identifies renewable and non-renewable energy resources,
+    and states that pollution harms the environment. Limited explanation.'
+  D: 'Grade D (Core competent): states the composition of clean air as
+    percentages, describes the basic carbon cycle (photosynthesis, respiration,
+    combustion), and describes the greenhouse effect in simple terms. Can
+    identify sources of air and water pollution.'
+  C: 'Grade C (Core/Extended boundary): explains the processes of the carbon
+    cycle with correct terminology, describes how human activities affect air
+    and water quality, and compares renewable and non-renewable energy resources
+    with at least two advantages and disadvantages each.'
+  B: 'Grade B (Extended proficient): analyses data on atmospheric gas
+    concentrations and water quality, explains the enhanced greenhouse effect
+    in terms of molecular absorption of infrared radiation, and evaluates the
+    sustainability of different energy resources. Links chemical processes
+    (combustion, photosynthesis) to atmospheric composition changes.'
+  A: 'Grade A (Extended excellent): constructs detailed explanations of the
+    carbon cycle integrating biological and chemical processes, analyses the
+    effects of specific pollutants (CO2, SO2, NOx, particulates) on
+    environmental systems, and evaluates energy resource strategies with
+    quantitative reasoning (e.g. efficiency, energy density, carbon footprint).'
+  A*: 'Grade A* (Extended mastery): demonstrates extended abstract reasoning
+    across chemistry, physics, and environmental science. Evaluates global
+    climate scenarios using data, predicts the consequences of atmospheric
+    composition changes on ecosystems and the carbon cycle, and constructs
+    coherent evidence-based arguments integrating energy policy, pollution
+    chemistry, and climate science. Full accuracy and precision.'
 status: ready

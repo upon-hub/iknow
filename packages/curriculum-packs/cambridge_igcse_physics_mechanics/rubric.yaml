@@ -1,21 +1,88 @@
 criteria:
-- id: mechanics_conceptual_understanding
-  concept: mechanics
-  description: Demonstrate understanding of mechanics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple mechanics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 0625-1.1
-  source_ref: Cambridge IGCSE Physics; syllabus section 0625-1.1; iKnow generated
-    content pending official verification
-- id: mechanics_problem_solving
-  concept: mechanics
-  description: Apply mechanics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 0625-1.1
-  source_ref: Cambridge IGCSE Physics; syllabus section 0625-1.1; iKnow generated
-    content pending official verification
+  - id: motion_kinematics
+    concept: motion_kinematics
+    description: >-
+      Define and calculate speed, velocity and acceleration; interpret
+      distance-time and speed-time graphs.
+    achieved: >-
+      Calculates speed using v = s/t and identifies constant speed / at rest /
+      accelerating from a graph.
+    merit: >-
+      Calculates acceleration from the gradient of a speed-time graph and
+      distance from the area under a speed-time graph for constant acceleration.
+    excellence: >-
+      Analyses a complex speed-time graph with multiple phases (changing
+      acceleration), computes total distance and average speed, and justifies
+      the physical interpretation.
+    standard_code: 0625-1.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion
+  - id: newtons_laws
+    concept: newtons_laws
+    description: >-
+      Apply Newton's laws: F = ma, resultant force changes velocity, inertia.
+    achieved: >-
+      States that a resultant force changes velocity and calculates F = ma for a
+      single straightforward case.
+    merit: >-
+      Combines F = ma with other equations (e.g. finds acceleration from a
+      speed-time graph then computes force, or resolves multiple forces along a
+      line to find resultant force then acceleration).
+    excellence: >-
+      Solves multi-step problems linking forces, acceleration, and energy
+      (e.g. braking force from deceleration then work done and stopping
+      distance), with correct units and justification.
+    standard_code: 0625-1.5.1
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.5.1 Effects of forces
+  - id: momentum_conservation
+    concept: momentum_conservation
+    description: >-
+      Define momentum (p = mv), impulse (FΔt = Δ(mv)), and apply conservation
+      of momentum in one dimension.
+    achieved: >-
+      Calculates momentum p = mv for a single object and states the principle of
+      conservation of momentum.
+    merit: >-
+      Applies conservation of momentum to a collision or explosion in one
+      dimension, finding an unknown velocity or mass.
+    excellence: >-
+      Combines momentum conservation with impulse or energy considerations
+      (e.g. determines average force during a collision from Δp and Δt, then
+      evaluates energy transfer), with full working.
+    standard_code: 0625-1.6
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.6 Momentum
+  - id: energy_work_power
+    concept: energy_work_power
+    description: >-
+      Recall and use Ek = 1/2 mv^2, ΔEp = mgΔh, W = Fd, P = E/t; apply
+      conservation of energy and efficiency.
+    achieved: >-
+      Calculates kinetic energy or gravitational potential energy for a given
+      mass and speed/height, and power from energy and time.
+    merit: >-
+      Applies conservation of energy to a multi-step problem (e.g. falling
+      object: GPE to KE, or a vehicle braking: KE to work done by friction),
+      and calculates efficiency.
+    excellence: >-
+      Solves an extended problem linking energy, work, and power across
+      multiple stages (e.g. a motor lifting a load with known efficiency —
+      finds input power, energy wasted, and output speed), with a Sankey
+      diagram interpretation and full justification.
+    standard_code: 0625-1.7
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.7 Energy, work and power
+  - id: moments_equilibrium
+    concept: moments_equilibrium
+    description: >-
+      Define moment of a force, apply the principle of moments to equilibrium
+      situations.
+    achieved: >-
+      Calculates the moment of a force about a pivot using moment = force x
+      perpendicular distance.
+    merit: >-
+      Applies the principle of moments to balance a beam with one force each
+      side of the pivot, finding an unknown force or distance.
+    excellence: >-
+      Applies the principle of moments to a complex situation with multiple
+      forces on one or both sides of the pivot, and states the conditions for
+      equilibrium (no resultant force AND no resultant moment).
+    standard_code: 0625-1.5.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.5.2 Turning effect of forces

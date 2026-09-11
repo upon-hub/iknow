@@ -1,14 +1,91 @@
 gold_set:
-- id: g01
-  concept: calculus
-  question: Find the derivative of f(x) = 2x².
-  student_answer: Using the power rule, f'(x) = 2·2x¹ = 4x.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: calculus
-  question: Find the gradient of the curve y = x² + 3x at x = 2.
-  student_answer: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is
-    7.
-  expected_band: A
-  source: iKnow-generated
+  - id: calc_g01
+    concept: differentiation_rule
+    question: >-
+      Differentiate y = 4x^3 - 5x + 2.
+    student_answer: >-
+      dy/dx = 12x^2 - 5.
+    expected_band: C
+    source: 0580 E2.13 — differentiate ax^n
+  - id: calc_g02
+    concept: turning_points
+    question: >-
+      Find and classify the turning points of y = x^3 - 6x^2 + 9x + 1.
+    student_answer: >-
+      dy/dx = 3x^2 - 12x + 9 = 3(x-1)(x-3). At x = 1, y = 5 (max). At x = 3,
+      y = 1 (min). Verified by sign change of dy/dx.
+    expected_band: B
+    source: 0580 E2.13 — turning points and classification
+  - id: calc_g03
+    concept: tangent_equation
+    question: >-
+      Find the equation of the tangent to y = x^3 - 2x at x = 2, and find
+      where this tangent meets the curve again.
+    student_answer: >-
+      Gradient = 10 at x = 2, point (2, 4). Tangent: y = 10x - 16.
+      Substituting: x^3 - 12x + 16 = 0, (x-2)^2(x+4) = 0. Meets again at
+      (-4, -56).
+    expected_band: A
+    source: 0580 E2.13 — tangent equation and intersection
+  - id: calc_g04
+    concept: area_under_speed_time
+    question: >-
+      A car accelerates from 0 to 20 m/s in 5 s, holds 20 m/s for 10 s, then
+      brakes to rest in 4 s. Find total distance and average speed.
+    student_answer: >-
+      50 + 200 + 40 = 290 m. Average = 290/19 ≈ 15.3 m/s.
+    expected_band: B
+    source: 0580 E2.10 — area under speed-time graph
+  - id: calc_g05
+    concept: optimisation
+    question: >-
+      A rectangle has perimeter 24 cm. Find dimensions maximising area.
+    student_answer: >-
+      Area = x(12-x) = 12x - x^2. dA/dx = 12 - 2x = 0, x = 6. Dimensions
+      6 by 6, area 36 cm^2. Second derivative -2 < 0 confirms max.
+    expected_band: A
+    source: 0580 E2.13 — optimisation by differentiation
+  - id: calc_g06
+    concept: gradient_estimation
+    question: >-
+      A tangent to a curve at x = 3 passes through (1, 4) and (5, 12).
+      Estimate the gradient at x = 3.
+    student_answer: >-
+      Gradient = (12 - 4)/(5 - 1) = 2.
+    expected_band: D
+    source: 0580 E2.12 — estimate gradients by drawing tangents
+  - id: calc_g07
+    concept: differentiation_rule
+    question: >-
+      Differentiate y = (2x + 1)(x - 3) and evaluate dy/dx at x = 4.
+    student_answer: >-
+      Expand: 2x^2 - 5x - 3. dy/dx = 4x - 5. At x = 4: 11.
+    expected_band: B
+    source: 0580 E2.13 — differentiate after expansion
+  - id: calc_g08
+    concept: turning_points
+    question: >-
+      Find the x-coordinate of the stationary point of y = x^2 - 8x + 15.
+    student_answer: >-
+      dy/dx = 2x - 8 = 0, x = 4.
+    expected_band: C
+    source: 0580 E2.13 — stationary points
+  - id: calc_g09
+    concept: optimisation
+    question: >-
+      An open box from a 20 by 16 cm sheet, cutting x cm squares from corners.
+      Find x for maximum volume.
+    student_answer: >-
+      V = 4x^3 - 72x^2 + 320x. dV/dx = 12x^2 - 144x + 320 = 0.
+      x ≈ 2.945 cm. V ≈ 421 cm^3.
+    expected_band: A
+    source: 0580 E2.13 — optimisation in context
+  - id: calc_g10
+    concept: gradient_estimation
+    question: >-
+      A speed-time graph has a tangent at t = 3 passing through (1, 8) and
+      (5, 20). Find the acceleration at t = 3.
+    student_answer: >-
+      Gradient = (20 - 8)/(5 - 1) = 3 m/s^2.
+    expected_band: E
+    source: 0580 E2.12 — gradient as rate of change

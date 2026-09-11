@@ -1,50 +1,208 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
+    question: >-
+      A car travels at a constant speed of 24 m/s for 15 s. Calculate the
+      distance travelled. Then state whether the car is accelerating during this
+      interval and explain your answer.
     sample_answers:
-      strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-      weak: Acceleration is 2 because 10 divided by 5 is 2.
+      strong: >-
+        Distance = speed x time = 24 m/s x 15 s = 360 m. The car is NOT
+        accelerating because its speed is constant and its direction is not
+        changing, so its velocity is constant and the change in velocity per
+        unit time (acceleration) is zero.
+      weak: >-
+        360 m. It is not accelerating because it is going fast.
   standard_practice:
-    question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
+    question: >-
+      A 1200 kg car accelerates uniformly from 8 m/s to 20 m/s in 6.0 s.
+      (a) Calculate the acceleration of the car.
+      (b) Calculate the resultant force needed to produce this acceleration.
+      (c) The car then brakes uniformly to a stop in 4.0 s. Calculate the
+      braking force.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
-      weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
+      strong: >-
+        (a) a = (v - u) / t = (20 - 8) / 6.0 = 12 / 6.0 = 2.0 m/s^2.
+        (b) F = ma = 1200 x 2.0 = 2400 N.
+        (c) Deceleration = (0 - 20) / 4.0 = -5.0 m/s^2. Braking force
+        F = 1200 x 5.0 = 6000 N (opposing motion).
+      weak: >-
+        (a) 2 m/s^2. (b) 2400 N. (c) 6000 N.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
+    question: >-
+      A 1500 kg car travelling at 25 m/s collides with a stationary 900 kg
+      vehicle. The two vehicles lock together on impact and slide as a single
+      mass. (a) Calculate the velocity of the combined vehicles immediately
+      after the collision. (b) The combined vehicles slide 12 m before coming
+      to rest. Calculate the average frictional force that brings them to a
+      stop. (c) Comment on whether kinetic energy is conserved in this collision
+      and justify your answer with a calculation.
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
-      weak: The passenger keeps moving forward because of momentum.
+      strong: >-
+        (a) By conservation of momentum: (1500 x 25) + (900 x 0) = (1500 + 900)
+        x v. So 37 500 = 2400v, giving v = 15.625 m/s ≈ 15.6 m/s.
+        (b) KE after collision = 1/2 x 2400 x (15.625)^2 = 1200 x 244.14
+        ≈ 292 969 J ≈ 293 000 J. Work done by friction = F x d = KE lost.
+        So F = 293 000 / 12 = 24 414 N ≈ 24 000 N.
+        (c) KE before = 1/2 x 1500 x 25^2 = 750 x 625 = 468 750 J. KE after
+        = 292 969 J. KE is NOT conserved — 175 781 J is lost (about 37.5%),
+        converted to heat, sound, and deformation. This is an inelastic
+        collision.
+      weak: >-
+        (a) 15.6 m/s. (b) About 24000 N. (c) No, energy is lost.
 concepts:
-  mechanics:
-    explanation: 'Mechanics describes how objects move and respond to forces. Distance and speed are scalars; displacement, velocity, and acceleration are vectors with direction. A net force causes acceleration in the direction of that force (F = ma). Forces can be drawn on a free-body diagram to keep track of directions and sizes.
-
-
-      Force diagram:
-
-      ```iknow-diagram
-
-      kind: fbd
-
-      objects: box
-
-      forces: push 8N right, weight down, normal up
-
-      ```'
-    worked_example: 'A 2 kg box is pushed by a net force of 8 N. Find its acceleration.
-
-      Step 1: Draw a free-body diagram showing the 8 N push and weight/normal forces.
-
-      Step 2: Use F = ma.
-
-      Step 3: a = F/m = 8/2 = 4 m/s² in the direction of the push.'
-    your_turn_question: A 5 kg trolley is pulled by a net force of 15 N. Calculate its acceleration and state the direction.
-    verification_question: On a free-body diagram, what does the length of an arrow represent?
+  motion_kinematics:
+    explanation: >-
+      Speed is distance travelled per unit time (v = s/t). Velocity is speed in
+      a given direction. Acceleration is the change in velocity per unit time
+      (a = Δv/Δt). On a distance-time graph, the gradient gives speed. On a
+      speed-time graph, the gradient gives acceleration and the area under the
+      line gives distance travelled. Deceleration is negative acceleration.
+    worked_example: >-
+      A cyclist accelerates from 4 m/s to 12 m/s in 5.0 s. Find the acceleration
+      and the distance travelled.
+      Step 1: a = (v - u) / t = (12 - 4) / 5.0 = 8.0 / 5.0 = 1.6 m/s^2.
+      Step 2: Distance = area under speed-time graph = average speed x time.
+      Average speed = (4 + 12) / 2 = 8 m/s. Distance = 8 x 5.0 = 40 m.
+    your_turn_question: >-
+      A train decelerates uniformly from 30 m/s to 10 m/s in 8.0 s. Calculate
+      the deceleration and the distance travelled during this time.
+    verification_question: >-
+      What two quantities can you determine from a speed-time graph, and how do
+      you calculate each?
     hint_ladder:
-    - Draw a dot for the trolley and arrows for all forces.
-    - Identify the net force causing acceleration.
-    - 'Use Newton’s second law: a = F_net / m.'
-    - a = 15 N / 5 kg = 3 m/s² in the direction of the pull.
-    source_ref: Cambridge IGCSE Physics; syllabus section 0625-1.1; iKnow generated content pending official verification
-    standard_code: 0625-1.1
+      - Use a = (v - u) / t with the final and initial speeds.
+      - Remember deceleration means the acceleration value is negative.
+      - 'Distance = area under the speed-time graph: use the trapezium formula.'
+      - 'Answer: a = -2.5 m/s^2, distance = (30 + 10)/2 x 8 = 160 m.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion
+    standard_code: 0625-1.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  newtons_laws:
+    explanation: >-
+      Newton's first law: an object remains at rest or moves at constant
+      velocity unless acted on by a resultant force. Newton's second law:
+      F = ma, where F is the resultant force, m is mass, and a is acceleration.
+      The force and acceleration are in the same direction. Newton's third law:
+      every action has an equal and opposite reaction. Friction (including air
+      resistance) opposes motion and produces heating.
+    worked_example: >-
+      A 2000 kg truck has a driving force of 8000 N and experiences a total
+      frictional force of 2000 N. Find its acceleration.
+      Step 1: Resultant force = 8000 - 2000 = 6000 N.
+      Step 2: a = F / m = 6000 / 2000 = 3.0 m/s^2.
+    your_turn_question: >-
+      A 800 kg car has a driving force of 3200 N. Air resistance and friction
+      total 800 N. Calculate the acceleration of the car.
+    verification_question: >-
+      What happens to the motion of an object if there is no resultant force
+      acting on it?
+    hint_ladder:
+      - Find the resultant force by subtracting opposing forces.
+      - 'Apply Newton''s second law: a = F / m.'
+      - Ensure the force is the NET force, not just the driving force.
+      - 'Answer: Resultant = 2400 N, a = 2400/800 = 3.0 m/s^2.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.5.1 Effects of forces
+    standard_code: 0625-1.5.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  momentum_conservation:
+    explanation: >-
+      Momentum is mass times velocity (p = mv). It is a vector quantity. The
+      principle of conservation of momentum states that in a closed system, the
+      total momentum before a collision or explosion equals the total momentum
+      after. Impulse is force times time (impulse = FΔt) and equals the change
+      in momentum (Δ(mv)). Resultant force can also be defined as the rate of
+      change of momentum (F = Δp/Δt).
+    worked_example: >-
+      A 2.0 kg ball moving at 6.0 m/s collides with a stationary 4.0 kg ball.
+      They stick together. Find the common velocity after collision.
+      Step 1: Total momentum before = (2.0 x 6.0) + (4.0 x 0) = 12 kg m/s.
+      Step 2: By conservation: (2.0 + 4.0) x v = 12.
+      Step 3: 6.0v = 12, so v = 2.0 m/s.
+    your_turn_question: >-
+      A 0.40 kg ball moving at 15 m/s strikes a wall and rebounds at 10 m/s in
+      the opposite direction. The contact time is 0.050 s. Calculate the average
+      force exerted by the wall on the ball.
+    verification_question: >-
+      State the principle of conservation of momentum. Why must the system be
+      closed for this principle to apply?
+    hint_ladder:
+      - 'Calculate momentum before and after: remember velocity changes sign on
+        rebound.'
+      - 'Change in momentum: Δp = m(v_after - v_before), taking direction into
+        account.'
+      - 'Use impulse: F = Δp / Δt.'
+      - 'Answer: Δp = 0.40 x (10 - (-15)) = 0.40 x 25 = 10 kg m/s. F = 10/0.050
+        = 200 N.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.6 Momentum
+    standard_code: 0625-1.6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  energy_work_power:
+    explanation: >-
+      Kinetic energy: Ek = 1/2 mv^2. Gravitational potential energy:
+      ΔEp = mgΔh. Work done: W = Fd. Power: P = W/t = E/t. Efficiency =
+      (useful output / total input) x 100%. The principle of conservation of
+      energy states that energy cannot be created or destroyed, only transferred
+      between stores. In real systems, some energy is always wasted (usually as
+      thermal energy).
+    worked_example: >-
+      A 500 W motor lifts a 20 kg load vertically upward at constant speed.
+      (a) How much work is done in 3.0 s? (b) What height is the load raised to?
+      (c) If the motor is 80% efficient, what is the electrical input power?
+      Step 1: W = P x t = 500 x 3.0 = 1500 J (useful output energy).
+      Step 2: W = mgh, so h = W / (mg) = 1500 / (20 x 9.8) = 1500 / 196
+      = 7.65 m.
+      Step 3: Efficiency = useful output / input, so input = 500 / 0.80
+      = 625 W.
+    your_turn_question: >-
+      A 60 kg student runs up a flight of stairs of height 5.0 m in 8.0 s.
+      (a) Calculate the gain in gravitational potential energy. (b) Calculate
+      the student's power output. (c) If the student's muscles are 25%
+      efficient, how much chemical energy is converted?
+    verification_question: >-
+      A falling object converts gravitational potential energy to kinetic
+      energy. Why is the kinetic energy at the bottom always less than the
+      potential energy at the top in a real situation?
+    hint_ladder:
+      - 'GPE: ΔEp = mgΔh with g = 9.8 m/s^2.'
+      - 'Power: P = ΔEp / t.'
+      - 'Efficiency: input energy = useful output / efficiency fraction.'
+      - 'Answer: (a) ΔEp = 60 x 9.8 x 5.0 = 2940 J. (b) P = 2940/8.0 = 367.5 W
+        ≈ 370 W. (c) Chemical energy = 2940/0.25 = 11 760 J ≈ 12 000 J.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.7 Energy, work and power
+    standard_code: 0625-1.7
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  moments_equilibrium:
+    explanation: >-
+      The moment of a force is its turning effect about a pivot. Moment =
+      force x perpendicular distance from the pivot. The principle of moments
+      states that for an object in equilibrium, the sum of clockwise moments
+      equals the sum of anticlockwise moments. An object is in equilibrium when
+      there is no resultant force AND no resultant moment.
+    worked_example: >-
+      A uniform beam of length 2.0 m has a weight of 40 N and pivots at its
+      centre. A 15 N weight is hung 0.60 m to the left of the pivot. Where must
+      a 20 N weight be placed to balance the beam?
+      Step 1: Clockwise moment from the 20 N weight = 20 x d (where d is
+      distance right of pivot).
+      Step 2: Anticlockwise moment from the 15 N weight = 15 x 0.60 = 9.0 Nm.
+      Step 3: For balance: 20 x d = 9.0, so d = 0.45 m to the right of the
+      pivot.
+    your_turn_question: >-
+      A seesaw has a pivot at its centre. A 300 N child sits 1.5 m to the left
+      of the pivot. A 450 N child sits on the right side. Where must the 450 N
+      child sit for the seesaw to balance?
+    verification_question: >-
+      What two conditions must be satisfied for an object to be in equilibrium?
+    hint_ladder:
+      - 'Set clockwise moment = anticlockwise moment.'
+      - 'Moment = force x perpendicular distance from pivot.'
+      - Solve for the unknown distance.
+      - 'Answer: 300 x 1.5 = 450 x d, so d = 450/450 = 1.0 m to the right.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.5.2 Turning effect of forces
+    standard_code: 0625-1.5.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

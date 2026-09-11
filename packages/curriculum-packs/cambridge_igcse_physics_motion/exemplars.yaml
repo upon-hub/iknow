@@ -1,16 +1,132 @@
 exemplars:
-  - id: e01
-    concept: motion
+  - id: ex_mot_E_a
+    concept: speed_velocity_definition
     band: E
-    question: A runner covers 120 m in 15 s. Calculate their speed.
-    answer: speed = distance / time = 120 / 15 = 8 m/s.
-  - id: e02
-    concept: forces
+    question: >-
+      A car travels 100 m in 20 s. Calculate the speed.
+    answer: >-
+      speed = distance / time = 100 / 20 = 5 m/s. An E-grade response may state
+      only the number without units or working.
+  - id: ex_mot_D_a
+    concept: speed_velocity_definition
+    band: D
+    question: >-
+      A student walks 300 m north in 5.0 min. Calculate the average speed in m/s.
+    answer: >-
+      time = 5.0 x 60 = 300 s. speed = 300 / 300 = 1.0 m/s. A D-grade response
+      shows the method but may not convert minutes to seconds correctly.
+  - id: ex_mot_C_a
+    concept: speed_velocity_definition
+    band: C
+    question: >-
+      A cyclist rides 6.0 km east in 20 min, then 2.0 km west in 10 min.
+      Calculate the average speed and the average velocity.
+    answer: >-
+      Total distance = 8000 m, total time = 1800 s. Average speed = 8000/1800
+      = 4.44 m/s. Displacement = 4000 m east. Average velocity = 4000/1800
+      = 2.22 m/s east.
+  - id: ex_mot_D_b
+    concept: distance_time_graphs
+    band: D
+    question: >-
+      A distance-time graph shows a straight line from (0, 0) to (4, 80). What
+      is the speed?
+    answer: >-
+      Gradient = 80/4 = 20 m/s. A D-grade response may compute the gradient
+      correctly but not interpret it as speed.
+  - id: ex_mot_C_b
+    concept: distance_time_graphs
+    band: C
+    question: >-
+      A distance-time graph shows a horizontal line between t = 5 s and t = 10 s.
+      What does this indicate about the object's motion?
+    answer: >-
+      The object is at rest — the distance from the starting point is not
+      changing, so the speed is zero.
+  - id: ex_mot_B_a
+    concept: speed_time_graphs
     band: B
-    question: A 2 kg object accelerates at 3 m/s². Calculate the resultant force.
-    answer: F = ma = 2 × 3 = 6 N.
-  - id: e03
-    concept: graphs
+    question: >-
+      A speed-time graph shows a straight line from (0, 0) to (8, 24), then a
+      horizontal line from (8, 24) to (20, 24). Calculate the acceleration and
+      the total distance travelled.
+    answer: >-
+      Acceleration = gradient = 24/8 = 3.0 m/s^2.
+      Phase 1 distance = 1/2 x 8 x 24 = 96 m.
+      Phase 2 distance = 12 x 24 = 288 m.
+      Total = 384 m.
+  - id: ex_mot_A_a
+    concept: speed_time_graphs
+    band: A
+    question: >-
+      A speed-time graph shows acceleration from 0 to 30 m/s in 10 s, constant
+      speed at 30 m/s for 20 s, then deceleration to 0 in 5 s. Calculate the
+      total distance and the average speed for the entire journey.
+    answer: >-
+      Phase 1: 1/2 x 30 x 10 = 150 m. Phase 2: 30 x 20 = 600 m.
+      Phase 3: 1/2 x 30 x 5 = 75 m. Total = 825 m.
+      Total time = 35 s. Average speed = 825/35 = 23.6 m/s ≈ 24 m/s.
+  - id: ex_mot_B_b
+    concept: acceleration_calculations
+    band: B
+    question: >-
+      A car decelerates from 24 m/s to 6.0 m/s in 6.0 s. Calculate the
+      deceleration and the distance travelled.
+    answer: >-
+      a = (6.0 - 24) / 6.0 = -3.0 m/s^2, so deceleration = 3.0 m/s^2.
+      Distance = average speed x time = ((24 + 6.0) / 2) x 6.0 = 15 x 6.0
+      = 90 m.
+  - id: ex_mot_A_b
+    concept: acceleration_calculations
+    band: A
+    question: >-
+      A train accelerates from rest to 25 m/s in 50 s, travels at constant speed
+      for 120 s, then decelerates to rest in 30 s. Calculate the total distance
+      and average speed for the entire journey.
+    answer: >-
+      Phase 1: 1/2 x 25 x 50 = 625 m. Phase 2: 25 x 120 = 3000 m.
+      Phase 3: 1/2 x 25 x 30 = 375 m. Total = 4000 m.
+      Total time = 200 s. Average speed = 4000/200 = 20 m/s.
+  - id: ex_mot_C_c
+    concept: free_fall_terminal_velocity
+    band: C
+    question: >-
+      A ball is dropped from rest. Calculate its speed after 3.0 s of free fall
+      (g = 9.8 m/s^2, ignore air resistance).
+    answer: >-
+      v = u + at = 0 + 9.8 x 3.0 = 29.4 m/s ≈ 29 m/s.
+  - id: ex_mot_A_c
+    concept: free_fall_terminal_velocity
+    band: A
+    question: >-
+      Explain, in terms of forces, why a falling object reaches terminal
+      velocity and why the terminal velocity is lower when a parachute is
+      deployed.
+    answer: >-
+      As the object falls, air resistance (drag) increases with speed. Initially
+      drag is small and the net force is downward (weight minus drag), so the
+      object accelerates. As speed increases, drag increases until it equals the
+      weight. At this point the resultant force is zero, acceleration is zero,
+      and the object falls at a constant speed — terminal velocity. A parachute
+      greatly increases surface area, which increases drag at any given speed.
+      Therefore the speed at which drag equals weight is much lower, giving a
+      lower terminal velocity.
+  - id: ex_mot_Astar_a
+    concept: free_fall_terminal_velocity
     band: A*
-    question: A speed-time graph is a straight line from 0 m/s to 20 m/s in 10 s. Explain the motion.
-    answer: The speed increases steadily, so the acceleration is constant and the gradient is 2 m/s².
+    question: >-
+      A skydiver falls from rest. For the first 5.0 s air resistance is
+      negligible. After that, drag increases until terminal velocity is reached.
+      (a) Calculate the speed after 5.0 s (g = 9.8 m/s^2). (b) Sketch the
+      speed-time graph for the entire descent including parachute opening and
+      explain the shape. (c) Explain why a heavier skydiver has a higher
+      terminal velocity.
+    answer: >-
+      (a) v = 9.8 x 5.0 = 49 m/s.
+      (b) The graph starts as a straight line with gradient 9.8 (constant
+      acceleration, drag negligible). It then curves with decreasing gradient
+      as drag increases, levelling off to a horizontal line at terminal
+      velocity. When the parachute opens, speed drops steeply (large
+      deceleration) then levels off at a new lower terminal velocity.
+      (c) A heavier skydiver has a greater weight. A higher speed is needed for
+      drag to equal the larger weight, so the terminal velocity is higher.

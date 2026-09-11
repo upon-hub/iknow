@@ -1,46 +1,102 @@
 criteria:
-- id: kinematics
-  concept: kinematics
-  description: Use speed, velocity, acceleration, and motion graphs.
-  achieved: Uses v=d/t or reads a distance-time graph.
-  merit: Calculates acceleration and interprets speed-time graphs.
-  excellence: Derives kinematic relationships and solves multi-stage problems.
-  standard_code: 0625-1.1
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion); iKnow generated content pending
-    official verification
-- id: forces
-  concept: forces
-  description: Apply Newton’s laws and resolve forces.
-  achieved: States Newton’s laws or calculates F=ma.
-  merit: Resolves forces and explains resultant force.
-  excellence: Solves equilibrium and dynamics problems with vectors.
-  standard_code: 0625-1.2
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.2 (Forces); iKnow generated content pending
-    official verification
-- id: energy
-  concept: energy
-  description: Use work, power, kinetic and potential energy.
-  achieved: Calculates one form of energy.
-  merit: Applies conservation of energy to simple systems.
-  excellence: Links work, energy, and power in multi-step contexts.
-  standard_code: 0625-1.3
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.7 (Energy); iKnow generated content pending
-    official verification
-- id: waves
-  concept: waves
-  description: Describe wave properties, sound, and light behaviour.
-  achieved: Uses v=fλ or labels wave features.
-  merit: Explains reflection, refraction, and diffraction.
-  excellence: Links wave behaviour to frequency, wavelength, and medium changes.
-  standard_code: 0625-3.1
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 3.1 (Waves); iKnow generated content pending
-    official verification
-- id: electricity
-  concept: electricity
-  description: Understand current, voltage, resistance, and simple circuits.
-  achieved: Uses V=IR in a simple circuit.
-  merit: Analyses series/parallel circuits and power.
-  excellence: Designs and justifies circuit solutions with energy reasoning.
-  standard_code: 0625-4.1
-  source_ref: Cambridge IGCSE Physics (0625), syllabus section 4.2 (Electricity); iKnow generated content
-    pending official verification
+  - id: thermal_expansion_particle_model
+    concept: thermal_expansion_particle_model
+    description: >-
+      Describe the kinetic particle model of matter; explain thermal expansion
+      in solids, liquids and gases; describe changes of state in terms of
+      particle behaviour.
+    achieved: >-
+      Describes solids, liquids and gases in terms of particle arrangement and
+      motion, and explains that thermal expansion occurs because particles
+      move further apart when heated.
+    merit: >-
+      Explains changes of state (melting, boiling, condensation, freezing) in
+      terms of particle energy and bonds, and relates the expansion of
+      different states to their particle spacing.
+    excellence: >-
+      Analyses the anomalous expansion of water (density maximum at 4 degrees
+      Celsius) and explains its environmental significance, and evaluates the
+      consequences of thermal expansion in real-world engineering contexts
+      (e.g. railway gaps, bimetallic strips).
+    standard_code: 0625-2.1
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 2.1 Kinetic particle model of matter
+  - id: specific_heat_capacity
+    concept: specific_heat_capacity
+    description: >-
+      Define and use specific heat capacity: E = mcΔT; calculate temperature
+      change or energy transferred.
+    achieved: >-
+      Uses E = mcΔT to find the energy needed to raise the temperature of a
+      known mass by a known amount, with correct units.
+    merit: >-
+      Combines E = mcΔT with power and time (E = Pt) to find the specific heat
+      capacity of a substance from experimental data, or solves a multi-step
+      problem involving two substances.
+    excellence: >-
+      Solves an extended problem involving a substance being heated through a
+      temperature range that spans a change of state, combining specific heat
+      capacity and latent heat calculations with full working and justification.
+    standard_code: 0625-2.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 2.2 Thermal properties and temperature
+  - id: latent_heat
+    concept: latent_heat
+    description: >-
+      Define specific latent heat of fusion and vaporisation; use E = mL;
+      interpret heating and cooling curves.
+    achieved: >-
+      States that latent heat is the energy required to change state without a
+      change in temperature, and uses E = mL in a single-step calculation.
+    merit: >-
+      Combines E = mL with power and time (E = Pt) in a multi-step calculation,
+      and interprets a heating curve to identify the sections representing
+      temperature change and change of state.
+    excellence: >-
+      Solves a multi-stage problem where a substance is heated from below
+      freezing to above boiling, combining specific heat capacity (solid,
+      liquid, gas phases) and latent heat (fusion and vaporisation) with full
+      working.
+    standard_code: 0625-2.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 2.2 Thermal properties and temperature, latent heat
+  - id: radioactivity_half_life
+    concept: radioactivity_half_life
+    description: >-
+      Describe the nature of alpha, beta and gamma radiation; define half-life
+      and calculate remaining quantity or activity after a given number of
+      half-lives.
+    achieved: >-
+      Identifies alpha, beta and gamma radiation by their nature (helium
+      nucleus, electron, electromagnetic wave) and penetration power, and
+      calculates the remaining fraction of a sample after a given number of
+      half-lives.
+    merit: >-
+      Calculates the half-life from experimental data (activity vs time), or
+      determines the number of half-lives from an initial and final activity,
+      and uses this to find the age of a sample.
+    excellence: >-
+      Solves an extended problem involving radioactive decay, including
+      determining the original quantity from the remaining fraction and
+      elapsed time, and evaluates the appropriate radiation type and shielding
+      for a given application.
+    standard_code: 0625-5.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 5.2 Radioactivity, half-life
+  - id: nuclear_space
+    concept: nuclear_space
+    description: >-
+      Describe nuclear fission and fusion; describe the Solar System, orbital
+      motion, stellar evolution and the Big Bang model with evidence.
+    achieved: >-
+      Describes nuclear fission as the splitting of a heavy nucleus and fusion
+      as the joining of light nuclei, and names the planets in order or
+      describes the structure of the Solar System.
+    merit: >-
+      Explains the conditions required for fusion (high temperature and
+      pressure) and fission (chain reaction with neutrons), and describes the
+      balance between gravitational force and orbital velocity that keeps
+      planets in orbit.
+    excellence: >-
+      Explains stellar evolution (protostar, main sequence, red giant, white
+      dwarf or supernova and neutron star/black hole) and describes the
+      evidence for the Big Bang (cosmic microwave background, redshift of
+      galaxies), linking observations to the model with justification.
+    standard_code: 0625-5.3
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 5.3 Nuclear fission and fusion, Section 6 Space physics

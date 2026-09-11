@@ -1,37 +1,113 @@
 criteria:
-- id: number_operations
-  concept: number_operations
-  description: Perform calculations with fractions, decimals, and percentages.
-  achieved: Performs a correct calculation with a calculator.
-  merit: Chooses appropriate exact or rounded forms and shows working.
-  excellence: Explains the reasonableness of the answer in context.
-  standard_code: 0580-C1.1
-  source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 1 (Number); iKnow generated content
-    pending official verification
-- id: ratio_proportion
-  concept: ratio_and_proportion
-  description: Solve ratio and proportion problems.
-  achieved: Divides a quantity in a given ratio.
-  merit: Solves multi-step ratio or proportion problems.
-  excellence: Justifies the method and checks units/scale are consistent.
-  standard_code: 0580-C1.2
-  source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 1 (Ratio and proportion); iKnow
-    generated content pending official verification
-- id: basic_algebra
-  concept: basic_algebra
-  description: Simplify expressions and solve linear equations.
-  achieved: Collects like terms or solves a one-step equation.
-  merit: Simplifies expressions with brackets and solves two-step equations.
-  excellence: Rearranges formulas and explains each algebraic step.
-  standard_code: 0580-C2.1
-  source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 2 (Algebra); iKnow generated content
-    pending official verification
-- id: linear_graphs
-  concept: linear_graphs
-  description: Plot and interpret straight-line graphs.
-  achieved: Plots a line from a table of values.
-  merit: Finds gradient and intercept from a graph or equation.
-  excellence: Links equation, table, and graph to solve problems.
-  standard_code: 0580-C3.1
-  source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 3 (Coordinate geometry); iKnow
-    generated content pending official verification
+  - id: number_and_finance
+    concept: number_and_finance
+    description: >-
+      Apply number skills (integers, fractions, percentages, ratio, standard
+      form) to solve problems including financial contexts.
+    achieved: >-
+      Performs basic arithmetic with fractions, calculates a percentage of a
+      quantity, and shares an amount in a given ratio.
+    merit: >-
+      Calculates percentage increase/decrease, compound interest over multiple
+      periods, and solves problems involving reverse percentages. Converts
+      between ordinary numbers and standard form.
+    excellence: >-
+      Solves multi-step financial problems (e.g. comparing two investment
+      options with different rates and compounding periods), and uses upper
+      and lower bounds in calculations involving measurements.
+    standard_code: 0580-C1
+    source_ref: 0580 syllabus C1 — Number, including percentages, ratio, standard form, bounds
+  - id: algebra_and_sequences
+    concept: algebra_and_sequences
+    description: >-
+      Use letters to represent numbers, manipulate algebraic expressions,
+      solve linear equations, and continue/describe sequences.
+    achieved: >-
+      Substitutes values into expressions, simplifies by collecting like
+      terms, expands single brackets, and solves simple linear equations.
+    merit: >-
+      Factorises expressions, solves equations with brackets and fractions,
+      generates terms of a sequence from a rule, and finds the nth term of a
+      linear sequence.
+    excellence: >-
+      Finds the nth term of a quadratic sequence, uses algebraic
+      manipulation to prove or disprove a conjecture, and translates a
+      worded problem into an equation to solve.
+    standard_code: 0580-C2
+    source_ref: 0580 syllabus C2 — Algebra and graphs, including sequences and equations
+  - id: geometry_and_mensuration
+    concept: geometry_and_mensuration
+    description: >-
+      Apply properties of angles, polygons, circles, and 3D shapes to
+      calculate unknown angles, areas, surface areas, and volumes.
+    achieved: >-
+      Finds missing angles on lines, around a point, and in triangles;
+      calculates area of rectangles, triangles, and circles; calculates
+      volume of prisms and cuboids.
+    merit: >-
+      Uses properties of regular polygons, applies circle theorems (tangent-
+      radius, angle at centre), calculates sector area and arc length, and
+      finds surface area and volume of cylinders, cones, and spheres.
+    excellence: >-
+      Combines mensuration with algebra (e.g. expressing volume in terms of
+      a variable and solving), uses similarity to find unknown lengths,
+      areas, and volumes, and handles compound shapes with full working.
+    standard_code: 0580-C4
+    source_ref: 0580 syllabus C4 (Geometry) and C5 (Mensuration)
+  - id: trigonometry
+    concept: trigonometry
+    description: >-
+      Use Pythagoras' theorem and trigonometric ratios to find unknown sides
+      and angles in right-angled triangles, and apply bearings.
+    achieved: >-
+      Applies Pythagoras' theorem to find a hypotenuse or shorter side, and
+      uses SOHCAHTOA to find a missing side in a right-angled triangle.
+    merit: >-
+      Uses inverse trigonometric ratios to find angles, applies Pythagoras
+      and trigonometry in 3D problems (e.g. diagonal of a cuboid), and solves
+      bearing problems with clear diagrams.
+    excellence: >-
+      Solves multi-step problems combining trigonometry with area,
+      similarity, or constructions. Interprets angles of elevation and
+      depression in real-world contexts, and justifies whether a triangle is
+      right-angled using given information.
+    standard_code: 0580-C6
+    source_ref: 0580 syllabus C6 — Trigonometry, including Pythagoras, SOHCAHTOA, bearings
+  - id: coordinate_geometry_and_graphs
+    concept: coordinate_geometry_and_graphs
+    description: >-
+      Plot and interpret graphs of linear and quadratic functions, find
+      midpoints, gradients, and distances, and interpret real-life graphs.
+    achieved: >-
+      Plots points in all four quadrants, finds the midpoint of a line
+      segment, and calculates the gradient from two points or a graph.
+    merit: >-
+      Finds the equation of a line through two points or with a given
+      gradient and point, determines parallel and perpendicular gradients,
+      and interprets distance-time and speed-time graphs.
+    excellence: >-
+      Sketches quadratic graphs identifying key features (intercepts, axis
+      of symmetry, turning point), solves quadratic equations graphically,
+      and interprets piecewise real-life graphs (e.g. tariff structures)
+      with full justification.
+    standard_code: 0580-C3
+    source_ref: 0580 syllabus C3 — Coordinate geometry, and C2 — graphs of functions
+  - id: probability
+    concept: probability
+    description: >-
+      Calculate probabilities of single and combined events using sample
+      spaces, tree diagrams, and the addition and multiplication rules.
+    achieved: >-
+      Calculates the probability of a single event and its complement,
+      and lists sample spaces for simple experiments (e.g. rolling two dice).
+    merit: >-
+      Uses tree diagrams for two-stage events with and without replacement,
+      applies the addition rule for mutually exclusive events, and calculates
+      expected frequency from probability.
+    excellence: >-
+      Solves problems combining probability with algebra (e.g. finding an
+      unknown probability from a tree diagram), uses conditional probability
+      language correctly, and evaluates whether a game is fair from expected
+      outcomes.
+    standard_code: 0580-C9
+    source_ref: 0580 syllabus C9 — Probability, including tree diagrams and combined events

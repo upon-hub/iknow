@@ -1,36 +1,42 @@
 pack_id: cambridge_igcse_physics_motion
-title: Cambridge IGCSE Science — Motion and Forces
-description: Average speed, Newton's second law, and interpreting motion graphs.
-source: Cambridge IGCSE Physics (0625); iKnow generated content pending official verification
-last_updated: '2026-08-17'
-subject: science
-cluster: motion
-level: igcse
+schema_version: 2
 credential_schema: cambridge_v2024
+subject: physics
+level: igcse
+cluster: motion
+title: Cambridge IGCSE Physics — Motion (Kinematics, Graphs, Free Fall, Terminal Velocity)
+description: >-
+  Cambridge IGCSE Physics 0625 motion cluster. Covers section 1.2 Motion in
+  depth: defining speed, velocity and acceleration; distance-time and
+  speed-time graphs (gradient and area); equations of motion for constant
+  acceleration; free fall under gravity (g = 9.8 m/s^2); terminal velocity and
+  the effect of air resistance. Calibrated to Extended exam questions requiring
+  multi-step graph interpretation and numerical calculations with correct
+  SI units.
+source: "Cambridge IGCSE Physics 0625 syllabus (2023/2024/2025), Section 1.2 Motion"
+license: educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  E: Grade E
-  D: Grade D
-  C: Grade C
-  B: Grade B
-  A: Grade A
-  A*: Grade A*
-criteria:
-- id: speed_calc
-  concept: motion
-  description: Use v = d / t in simple motion calculations.
-  achieved: Correctly identifies the quantities and performs a straightforward speed calculation.
-  merit: Uses the formula correctly with units and a clear working step.
-  excellence: Explains the calculation cleanly, with units, rearrangement, and interpretation.
-- id: force_balance
-  concept: forces
-  description: Relate force, mass, and acceleration in Newtonian motion.
-  achieved: States that a bigger force gives a bigger acceleration or uses F = ma in a simple case.
-  merit: Applies F = ma correctly in a one-step scenario.
-  excellence: Connects resultant force, mass, and acceleration in a clear explanation.
-- id: graph_interpretation
-  concept: graphs
-  description: Read a speed-time graph and interpret slope or area.
-  achieved: Reads a basic feature of the graph correctly.
-  merit: Interprets gradient or area with some working.
-  excellence: Interprets the graph fully and explains the physics meaning.
+  E: 'E: No response, or isolated fragments. Cannot define speed or interpret a
+    simple distance-time graph.'
+  D: 'D: Defines speed and calculates v = s/t for straightforward cases. Can
+    read values from a graph but struggles to determine gradient or area.
+    Core-level recall only.'
+  C: 'C: Correctly interprets distance-time and speed-time graphs — identifies
+    constant speed, acceleration, and at rest. Calculates speed from the
+    gradient of a distance-time graph and acceleration from the gradient of a
+    speed-time graph. Calculates distance from the area under a speed-time graph.
+    Core-level competence.'
+  B: 'B: Solves multi-step kinematics problems combining equations
+    (a = Δv/Δt, v = u + at, distance from area). Interprets complex graphs with
+    multiple phases. Correctly handles deceleration as negative acceleration.
+    Extended-level relational thinking.'
+  A: 'A: Analyses motion involving changing acceleration and terminal velocity.
+    Links graph features to physical situations (e.g. explains why the gradient
+    of a speed-time graph approaches zero at terminal velocity). Applies
+    kinematics to unfamiliar contexts with justification.'
+  A*: 'A*: Extended abstract reasoning — evaluates assumptions (e.g. when air
+    resistance can be neglected vs when it dominates), derives relationships from
+    graph data, and solves open-ended motion problems with full justification
+    and clear communication of physical reasoning.'
 status: ready

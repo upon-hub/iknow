@@ -4,18 +4,45 @@ credential_schema: cambridge_v2024
 subject: math
 level: igcse
 cluster: statistics
-title: Cambridge IGCSE Mathematics — Statistics
-description: Cambridge IGCSE Mathematics Statistics topic covering data collection,
-  representation, measures of centre and spread, probability, and interpretation.
-source: Cambridge IGCSE Mathematics; syllabus section 0580-4.1; iKnow generated content
-  pending official verification
+title: 'Cambridge IGCSE Mathematics — Statistics and Probability (0580 C8/C9, E8/E9)'
+description: >-
+  Cambridge IGCSE Mathematics 0580 statistics and probability cluster.
+  Covers Core and Extended content: C8/E8 Statistics (collecting, tabulating,
+  displaying, and interpreting data; bar charts, pie charts, pictograms,
+  histograms with equal and unequal class intervals, frequency density,
+  cumulative frequency curves and ogives, box-and-whisker plots, quartiles
+  and interquartile range, mean/median/mode from raw data and grouped
+  frequency tables, comparison of distributions) and C9/E9 Probability
+  (simple probability, relative frequency, combined events, tree diagrams
+  with and without replacement, mutually exclusive and independent events,
+  conditional probability language, expected frequency). All concepts map
+  to specific 0580 syllabus sections.
+source: "Cambridge IGCSE Mathematics 0580 syllabus, Subject Content C8/E8 (Statistics) and C9/E9 (Probability)"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E: reads values from simple bar charts and pictograms. Finds
+    the mode of a small data set. Calculates the probability of a single
+    event from equally likely outcomes.'
+  D: 'Grade D: calculates the mean of a small data set, constructs a bar
+    chart or pie chart from given data, and lists sample spaces for simple
+    experiments. Finds the median of an odd-sized data set.'
+  C: 'Grade C: calculates mean from a grouped frequency table using
+    midpoints, draws and interprets cumulative frequency diagrams, finds
+    quartiles and IQR from a cumulative frequency graph, and uses tree
+    diagrams for two-stage probability problems.'
+  B: 'Grade B: draws histograms with frequency density for unequal class
+    widths, interprets and compares distributions using median, IQR, and
+    range, solves probability problems involving tree diagrams with and
+    without replacement, and calculates conditional probabilities from
+    two-way tables.'
+  A: 'Grade A: combines statistical measures to compare and contrast
+    distributions with full justification, interprets histograms to
+    estimate frequencies and medians, and solves multi-step probability
+    problems with algebraic unknowns.'
+  A*: 'Grade A*: critically evaluates statistical representations and
+    chooses appropriate measures for skewed vs symmetric data, solves
+    unfamiliar probability problems involving three-stage events or
+    conditional probability with algebraic reasoning, and justifies
+    whether a game is fair using expected value calculations.'
 status: ready

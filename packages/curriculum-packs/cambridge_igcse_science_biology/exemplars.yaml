@@ -1,16 +1,157 @@
 exemplars:
-- id: ex_biology_high
-  concept: biology
-  band: A*
-  question: Explain the importance of surface area to volume ratio for single-celled
-    organisms.
-  answer: A high surface area to volume ratio allows efficient exchange of substances
-    with the environment. As a cell grows, its volume increases faster than its surface
-    area, limiting diffusion; this is why large organisms need specialised exchange
-    surfaces.
-- id: ex_biology_mid
-  concept: biology
-  band: B
-  question: State the function of mitochondria in a cell.
-  answer: Mitochondria carry out aerobic respiration, releasing energy from glucose
-    for the cell's activities.
+  - id: ex_cell_E
+    concept: cell_structure
+    band: E
+    question: >-
+      Name two structures found in a plant cell that are not found in an animal
+      cell.
+    answer: >-
+      Cell wall and chloroplasts. (A large permanent vacuole is also acceptable.)
+  - id: ex_cell_C
+    concept: cell_structure
+    band: C
+    question: >-
+      Describe three differences between a plant cell and an animal cell and
+      explain how each difference relates to the cell's function.
+    answer: >-
+      (1) Plant cells have a cell wall made of cellulose for structural support,
+      which animal cells lack. (2) Plant cells contain chloroplasts with
+      chlorophyll for photosynthesis, which animal cells do not have because
+      animals do not photosynthesise. (3) Plant cells have a large permanent
+      vacuole containing cell sap that maintains turgor pressure to keep the
+      cell rigid, whereas animal cells have small temporary vacuoles or none.
+  - id: ex_cell_A
+    concept: cell_structure
+    band: A
+    question: >-
+      Explain how a root hair cell is adapted to its function of absorbing water
+      and mineral ions from the soil.
+    answer: >-
+      The root hair cell has an elongated extension (the root hair) that greatly
+      increases the surface area for absorption of water and mineral ions. It has
+      a thin cell wall to reduce the diffusion distance for water and ions. The
+      cytoplasm contains many mitochondria to release energy through respiration
+      for active transport of mineral ions against the concentration gradient.
+      Water enters by osmosis down a water potential gradient.
+  - id: ex_enzyme_E
+    concept: biological_molecules_enzymes
+    band: E
+    question: >-
+      State what is meant by the term biological catalyst and name the type of
+      molecule that enzymes are.
+    answer: >-
+      A biological catalyst is a substance that increases the rate of a chemical
+      reaction in living organisms without being changed itself. Enzymes are
+      proteins.
+  - id: ex_enzyme_B
+    concept: biological_molecules_enzymes
+    band: B
+    question: >-
+      Explain why enzymes are specific to their substrates, using the terms active
+      site, complementary shape, and enzyme-substrate complex.
+    answer: >-
+      Enzymes are specific because each enzyme has an active site with a
+      particular shape that is complementary to the shape of its substrate. Only
+      the correct substrate can fit into the active site to form an
+      enzyme-substrate complex. The reaction occurs and products are released.
+      If a different substrate with a non-complementary shape approaches, it
+      cannot bind, so no reaction occurs. This is why each enzyme catalyses only
+      one type of reaction.
+  - id: ex_enzyme_A
+    concept: biological_molecules_enzymes
+    band: A
+    question: >-
+      A student investigates the effect of pH on the activity of amylase. They
+      find that the optimum pH is 7. Explain, in terms of shape and fit, what
+      happens to the enzyme activity at pH 2 and pH 12.
+    answer: >-
+      At pH 2 (very acidic) and pH 12 (very alkaline), the extreme pH changes
+      the shape of the amylase's active site. The active site is no longer
+      complementary to the substrate (starch), so the substrate cannot bind to
+      form an enzyme-substrate complex. The enzyme is denatured — its protein
+      structure is irreversibly altered — and catalytic activity falls to near
+      zero. At pH 7, the active site has the correct shape for starch to bind,
+      so the enzyme works at maximum rate.
+  - id: ex_osmosis_D
+    concept: transport_in_out_cells
+    band: D
+    question: >-
+      A plant cell is placed in a concentrated salt solution. Describe what
+      happens to the cell.
+    answer: >-
+      Water moves out of the cell by osmosis because the salt solution has a
+      lower water potential than the cell contents. The cell loses water, the
+      cytoplasm shrinks, and the cell membrane pulls away from the cell wall.
+      The cell becomes plasmolysed and flaccid.
+  - id: ex_osmosis_B
+    concept: transport_in_out_cells
+    band: B
+    question: >-
+      A student places potato chips in sucrose solutions of different
+      concentrations and measures the percentage change in mass. In 0.2 mol/dm3
+      sucrose, the chip gains 8% mass. In 0.8 mol/dm3 sucrose, it loses 12% mass.
+      Explain these results and predict the concentration of the cell sap.
+    answer: >-
+      In 0.2 mol/dm3 sucrose, the external solution has a higher water potential
+      than the potato cell sap, so water enters the cells by osmosis and mass
+      increases. In 0.8 mol/dm3 sucrose, the external solution has a lower water
+      potential than the cell sap, so water leaves the cells by osmosis and mass
+      decreases. The concentration of the cell sap is between 0.2 and 0.8
+      mol/dm3, where there would be no net change in mass (the point where water
+      potential inside equals water potential outside).
+  - id: ex_photosynth_C
+    concept: photosynthesis_plant_nutrition
+    band: C
+    question: >-
+      State the balanced symbol equation for photosynthesis and explain why
+      magnesium ions are important for the process.
+    answer: >-
+      6CO2 + 6H2O -> C6H12O6 + 6O2 (in the presence of light and chlorophyll).
+      Magnesium ions are needed because they are a component of chlorophyll,
+      the green pigment that absorbs light energy. Without magnesium, the plant
+      cannot synthesise chlorophyll, so photosynthesis cannot occur effectively.
+  - id: ex_photosynth_A
+    concept: photosynthesis_plant_nutrition
+    band: A
+    question: >-
+      A graph shows the rate of photosynthesis increasing as light intensity
+      increases, then levelling off to a plateau. Explain why the rate plateaus
+      and name the limiting factor at this point.
+    answer: >-
+      At low light intensity, light is the limiting factor — as light intensity
+      increases, more light energy is available for chlorophyll to absorb, and
+      the rate of photosynthesis increases. However, at high light intensity,
+      the rate plateaus because another factor is now limiting the rate. This
+      could be carbon dioxide concentration (not enough CO2 for the Calvin
+      cycle) or temperature (enzymes controlling the reactions are working at
+      their maximum rate for that temperature). Increasing light further has no
+      effect until the new limiting factor is addressed.
+  - id: ex_respiration_B
+    concept: respiration
+    band: B
+    question: >-
+      Compare aerobic and anaerobic respiration in muscle cells, including word
+      equations and the relative amount of energy released.
+    answer: >-
+      Aerobic respiration uses oxygen and breaks down glucose completely:
+      glucose + oxygen -> carbon dioxide + water. It releases a large amount of
+      energy per glucose molecule. Anaerobic respiration in muscles does not use
+      oxygen and partially breaks down glucose: glucose -> lactic acid. It
+      releases much less energy per glucose molecule because the glucose is not
+      fully oxidised. Anaerobic respiration occurs during vigorous exercise when
+      oxygen cannot be delivered fast enough to meet demand.
+  - id: ex_inheritance_A
+    concept: inheritance
+    band: A
+    question: >-
+      A woman with blood group A (genotype IAIO) has a child with a man with
+      blood group B (genotype IBIO). Use a Punnett square to determine the
+      possible blood groups of their children and the probability of each.
+    answer: >-
+      Punnett square: IA | IO on one axis, IB | IO on the other.
+      IAIB = blood group AB (codominance).
+      IAIO = blood group A (IA dominant over IO).
+      IBIO = blood group B (IB dominant over IO).
+      IOIO = blood group O (recessive).
+      Probabilities: 25% AB, 25% A, 25% B, 25% O. All four blood groups are
+      possible because both parents are heterozygous.

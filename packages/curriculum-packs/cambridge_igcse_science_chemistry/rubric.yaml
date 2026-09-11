@@ -1,21 +1,139 @@
 criteria:
-- id: chemistry_conceptual_understanding
-  concept: chemistry
-  description: Demonstrate understanding of chemistry ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple chemistry ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 0620-1.1
-  source_ref: Cambridge IGCSE Science; syllabus section 0620-1.1; iKnow generated
-    content pending official verification
-- id: chemistry_problem_solving
-  concept: chemistry
-  description: Apply chemistry knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 0620-1.1
-  source_ref: Cambridge IGCSE Science; syllabus section 0620-1.1; iKnow generated
-    content pending official verification
+  - id: atomic_structure_periodic_table
+    concept: atomic_structure_periodic_table
+    description: >-
+      Describe atomic structure (protons, neutrons, electrons); define proton
+      number and nucleon number; describe the Periodic Table in terms of groups
+      and periods; explain trends in Group I, Group VII, and Group 0.
+    achieved: >-
+      States that atoms consist of protons, neutrons, and electrons, and identifies
+      the positions of protons and neutrons in the nucleus and electrons in shells.
+      Locates groups and periods in the Periodic Table.
+    merit: >-
+      Defines proton number and nucleon number, calculates the number of each
+      subatomic particle for a given isotope, and explains the arrangement of the
+      Periodic Table in terms of electronic configuration.
+    excellence: >-
+      Explains trends in Group I (increasing reactivity down the group due to
+      increasing atomic radius and easier electron loss) and Group VII (decreasing
+      reactivity down the group due to harder electron gain), and describes the
+      inertness of Group 0 in terms of full outer electron shells. Predicts
+      properties of unfamiliar elements from their position.
+    standard_code: '0620-2.1, 0620-8.1'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 2.1 Atomic structure (Core 1-6, Supplement 7-9) and Section 8.1 The Periodic Table (Core 1-5, Supplement)'
+  - id: bonding_structure
+    concept: bonding_structure
+    description: >-
+      Describe ionic, covalent, and metallic bonding; relate bonding type to
+      properties (melting point, conductivity, solubility); draw dot-and-cross
+      diagrams for simple molecules and ionic compounds.
+    achieved: >-
+      Identifies ionic bonding as transfer of electrons between metals and
+      non-metals, covalent bonding as sharing of electrons between non-metals,
+      and metallic bonding as a lattice of positive ions in a sea of delocalised
+      electrons.
+    merit: >-
+      Draws dot-and-cross diagrams for ionic compounds (NaCl, MgO) and covalent
+      molecules (H2, O2, H2O, CO2, CH4, NH3), and explains the macroscopic
+      properties of ionic compounds (high melting point, conduct when molten) and
+      simple molecular covalent compounds (low melting point, non-conducting).
+    excellence: >-
+      Explains the high melting point and conductivity of graphite and diamond
+      in terms of giant covalent structures, and contrasts metallic bonding
+      properties (malleability, conductivity) with ionic and covalent. Predicts
+      the properties of an unknown substance from its bonding type and justifies
+      with reference to structure.
+    standard_code: '0620-3.1, 0620-3.2, 0620-3.3'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 3.1 Ionic bonding, Section 3.2 Covalent bonding, Section 3.3 Metallic bonding (Core and Supplement)'
+  - id: stoichiometry_mole_calculations
+    concept: stoichiometry_mole_calculations
+    description: >-
+      Use the mole concept to calculate masses, volumes of gases, and
+      concentrations of solutions; construct and use balanced chemical equations;
+      determine empirical and molecular formulae.
+    achieved: >-
+      States that one mole contains 6 x 10^23 particles and calculates the molar
+      mass of a compound from the Periodic Table. Balances simple symbol equations
+      by inspection.
+    merit: >-
+      Performs mole-mass and mass-mole conversions, calculates the volume of a
+      gas at room temperature and pressure (molar volume = 24 dm3), and determines
+      the empirical formula of a compound from percentage composition data.
+    excellence: >-
+      Performs multi-step calculations involving limiting reagents, calculates
+      concentrations in mol/dm3 from titration data, determines the molecular
+      formula from the empirical formula and relative molecular mass, and
+      calculates percentage yield and atom economy from balanced equations.
+    standard_code: '0620-4.1, 0620-4.2, 0620-4.3'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 4.1 Stoichiometry (Core 1-4, Supplement), Section 4.2 Formulae and formula mass (Core), Section 4.3 Moles (Core and Supplement)'
+  - id: acids_bases_salts
+    concept: acids_bases_salts
+    description: >-
+      Describe the characteristic properties of acids and bases; describe reactions
+      of acids with metals, bases, and carbonates; describe methods of preparing
+      soluble and insoluble salts; describe the pH scale.
+    achieved: >-
+      States that acids have pH below 7, turn litmus red, and react with metals,
+      bases, and carbonates. Names the products of acid + base reactions as salt
+      and water.
+    merit: >-
+      Writes balanced symbol equations for reactions of acids with metals,
+      metal oxides, metal hydroxides, and metal carbonates. Describes the
+      preparation of a soluble salt by reacting an acid with a base (titration
+      method) and an insoluble salt by precipitation.
+    excellence: >-
+      Distinguishes between strong and weak acids in terms of degree of
+      ionisation, explains the difference between dilute and concentrated, and
+      performs titration calculations to find the concentration of an unknown
+      acid or alkali. Describes the use of indicators (methyl orange, phenolphthalein)
+      and selects the appropriate indicator for a specific titration.
+    standard_code: '0620-8.3, 0620-8.4'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 8.3 Properties of acids and bases (Core and Supplement) and Section 8.4 Preparation of salts (Core and Supplement)'
+  - id: metals_electrochemistry
+    concept: metals_electrochemistry
+    description: >-
+      Describe the reactivity series; explain displacement reactions; describe
+      extraction of metals by reduction and electrolysis; describe electrolysis
+      of molten ionic compounds and aqueous solutions, including electrode
+      reactions.
+    achieved: >-
+      Lists at least five metals in order of reactivity and states that more
+      reactive metals displace less reactive metals from their compounds. States
+      that electrolysis uses electricity to decompose ionic compounds.
+    merit: >-
+      Explains why carbon can be used to extract iron from haematite but not
+      aluminium, and predicts whether a displacement reaction will occur given
+      the reactivity series. Describes the products at the cathode and anode
+      during electrolysis of molten salts.
+    excellence: >-
+      Explains electrolysis of aqueous solutions, including the competing
+      discharge of H+ and OH- ions at the electrodes, predicts products based
+      on the reactivity of ions, writes half-equations for electrode reactions,
+      and explains the industrial extraction of aluminium by electrolysis of
+      molten aluminium oxide with cryolite.
+    standard_code: '0620-9.1, 0620-9.2, 0620-9.3'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 9.1 Properties of metals (Core), Section 9.2 Reactivity series (Core and Supplement), Section 9.3 Extraction of metals (Core and Supplement), Section 10.1 Electrolysis (Core and Supplement)'
+  - id: organic_chemistry
+    concept: organic_chemistry
+    description: >-
+      Name and draw structures of alkanes, alkenes, alcohols, and carboxylic
+      acids; describe addition reactions of alkenes; describe fermentation and
+      combustion of ethanol; describe polymerisation.
+    achieved: >-
+      Names the first four members of the alkane homologous series (methane,
+      ethane, propane, butane) and states that alkanes are saturated
+      hydrocarbons with single C-C bonds only.
+    merit: >-
+      Describes the reaction of alkenes with bromine (addition reaction),
+      distinguishes between saturated and unsaturated hydrocarbons using bromine
+      water, and describes the manufacture of ethanol by fermentation of glucose
+      using yeast and by catalytic addition of steam to ethene.
+    excellence: >-
+      Deduces the repeat unit of an addition polymer from a given alkene and
+      vice versa, describes the formation of condensation polymers (polyamides
+      and polyesters) from their monomers, compares addition and condensation
+      polymerisation, and evaluates the environmental challenges caused by
+      plastic disposal with reference to landfill, ocean accumulation, and
+      toxic gas formation from burning.
+    standard_code: '0620-11.1, 0620-11.4, 0620-11.6, 0620-11.8'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 11.1 Alkanes (Core), Section 11.4 Alkenes (Core and Supplement), Section 11.6 Alcohols (Core and Supplement), Section 11.8 Polymers (Core and Supplement)'

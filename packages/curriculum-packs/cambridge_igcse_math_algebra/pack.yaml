@@ -4,18 +4,43 @@ credential_schema: cambridge_v2024
 subject: math
 level: igcse
 cluster: algebra
-title: Cambridge IGCSE Mathematics — Algebra
-description: Cambridge IGCSE Mathematics Algebra topic covering algebraic expressions,
-  equations, expansion, factorisation, and forming/solving equations from word problems.
-source: Cambridge IGCSE Mathematics; syllabus section 0580-2.1; iKnow generated content
-  pending official verification
+title: Cambridge IGCSE Mathematics — Algebra and Graphs (0580 C2/E2)
+description: >-
+  Cambridge IGCSE Mathematics 0580 Algebra and Graphs cluster. Covers linear
+  equations, quadratic factorisation and solving, simultaneous equations
+  (linear-linear and linear-quadratic), algebraic fractions, and index laws.
+  Calibrated to the 0580 Extended exam (Papers 2 and 4), which demands
+  multi-step algebraic manipulation, rearrangement of formulae, factorisation
+  of quadratics including difference of two squares and perfect squares,
+  manipulation of rational expressions, and solving simultaneous equations
+  with one linear and one quadratic component. Core-level content (C2) is
+  included as the anchor band.
+source: "Cambridge IGCSE Mathematics 0580 syllabus, Subject Content C2/E2 (Algebra and graphs)"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E: attempts basic algebraic manipulation with limited success.
+    Can substitute into simple formulae and solve one-step linear equations.
+    Significant errors in multi-step work.'
+  D: 'Grade D: solves simple linear equations and expands single brackets.
+    Factorises by extracting a common factor. Substitutes into formulae
+    reliably. Inconsistent with quadratics and simultaneous equations.'
+  C: 'Grade C: solves linear equations reliably, expands double brackets,
+    factorises simple quadratics (x^2 + bx + c), and solves simultaneous
+    linear equations. Uses index laws for positive integer powers. Plots
+    linear and quadratic graphs from tables of values.'
+  B: 'Grade B: factorises all quadratic forms (ax^2 + bx + c, difference of
+    two squares, perfect squares), solves simultaneous linear-quadratic
+    equations, simplifies algebraic fractions by factorising, and uses
+    negative and zero indices fluently. Rearranges formulae where the
+    subject appears twice.'
+  A: 'Grade A: manipulates complex algebraic fractions, rearranges complex
+    formulae, solves quadratic equations by factorisation/completing the
+    square/formula, and interprets graphs of functions including turning
+    points. Uses fractional indices and relates them to roots.'
+  A*: 'Grade A*: combines multiple algebraic techniques in unfamiliar
+    contexts — e.g. simplifies nested rational expressions, solves
+    simultaneous equations with algebraic coefficients, uses completing the
+    square to find max/min values, and proves algebraic results. Links
+    algebraic and graphical representations with full justification.'
 status: ready

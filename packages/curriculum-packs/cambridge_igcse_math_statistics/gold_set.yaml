@@ -1,15 +1,95 @@
 gold_set:
-- id: g01
-  concept: statistics
-  question: Calculate the mean of 5, 6, 8, 9, 12.
-  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: statistics
-  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-    one red and one blue marble in two draws without replacement.
-  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
-    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-  expected_band: A
-  source: iKnow-generated
+  - id: stat_g01
+    concept: averages_and_spread
+    question: >-
+      The marks of 7 students are: 45, 52, 38, 67, 52, 49, 61. Find the
+      mean, median, mode, and range.
+    student_answer: >-
+      Mean = 364/7 = 52. Ordered: 38, 45, 49, 52, 52, 61, 67. Median = 52.
+      Mode = 52. Range = 29.
+    expected_band: D
+    source: 0580 C8 — mean, median, mode, range
+  - id: stat_g02
+    concept: averages_and_spread
+    question: >-
+      Estimate the mean from grouped data: midpoints 45, 52.5, 57.5, 65, 75;
+      frequencies 8, 15, 24, 20, 13.
+    student_answer: >-
+      Sum f*x = 4802.5. Mean = 4802.5/80 ≈ 60.0 kg.
+    expected_band: C
+    source: 0580 C8 — mean from grouped frequency table
+  - id: stat_g03
+    concept: cumulative_frequency
+    question: >-
+      From a cumulative frequency curve for 200 scores, estimate the median
+      and IQR.
+    student_answer: >-
+      Median at CF = 100: ≈ 58. Q1 at CF = 50: ≈ 45. Q3 at CF = 150: ≈ 72.
+      IQR = 72 - 45 = 27.
+    expected_band: B
+    source: 0580 E8 — cumulative frequency, quartiles, IQR
+  - id: stat_g04
+    concept: histograms
+    question: >-
+      A histogram bar from 20 to 25 has frequency density 4.2. Another from
+      25 to 35 has frequency density 1.8. Find the frequency of each bar.
+    student_answer: >-
+      Bar 1: 4.2 * 5 = 21. Bar 2: 1.8 * 10 = 18.
+    expected_band: B
+    source: 0580 E8 — histograms, frequency density
+  - id: stat_g05
+    concept: probability_trees
+    question: >-
+      A bag has 4 green and 5 yellow sweets. Two drawn without replacement.
+      Find P(different colours).
+    student_answer: >-
+      P(G then Y) + P(Y then G) = (4/9)(5/8) + (5/9)(4/8) = 40/72 = 5/9.
+    expected_band: B
+    source: 0580 C9 — probability, tree diagrams
+  - id: stat_g06
+    concept: probability_trees
+    question: >-
+      A bag has x red and 6 blue counters. Two drawn with replacement.
+      P(both red) = 1/4. Find x.
+    student_answer: >-
+      (x/(x+6))^2 = 1/4. x/(x+6) = 1/2. 2x = x + 6. x = 6.
+    expected_band: A
+    source: 0580 E9 — probability with algebraic unknowns
+  - id: stat_g07
+    concept: expected_value_and_fairness
+    question: >-
+      A game costs $5. Spinner: 1/8 wins $30, 3/8 wins $10, 4/8 wins $0.
+      Is the game fair?
+    student_answer: >-
+      Expected = 30/8 + 30/8 = $7.50. Cost $5. Player advantage $2.50.
+      Not fair.
+    expected_band: B
+    source: 0580 E9 — expected value, fairness
+  - id: stat_g08
+    concept: expected_value_and_fairness
+    question: >-
+      Same game as above, played 500 times. Estimate the organiser's total
+      profit or loss.
+    student_answer: >-
+      Organiser collects $2500, pays 500 * $7.50 = $3750. Loss = $1250.
+    expected_band: A
+    source: 0580 E9 — expected value over multiple trials
+  - id: stat_g09
+    concept: data_display_and_comparison
+    question: >-
+      Team X: median goals = 2, IQR = 2. Team Y: median = 1, IQR = 3.
+      Compare performances.
+    student_answer: >-
+      Team X is better on average (median 2 vs 1) and more consistent
+      (IQR 2 vs 3). Team Y is more variable.
+    expected_band: C
+    source: 0580 C8 — compare distributions
+  - id: stat_g10
+    concept: data_display_and_comparison
+    question: >-
+      A pie chart shows 120 students. The Maths sector has angle 90 degrees.
+      How many chose Maths?
+    student_answer: >-
+      90/360 = 1/4 of 120 = 30 students.
+    expected_band: E
+    source: 0580 C8 — pie charts

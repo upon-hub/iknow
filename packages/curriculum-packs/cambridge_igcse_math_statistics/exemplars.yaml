@@ -1,15 +1,133 @@
 exemplars:
-- id: ex_statistics_high
-  concept: statistics
-  band: A*
-  question: Compare the mean and median as measures of centre, giving a situation
-    where one is preferable.
-  answer: The mean uses all data and is good for symmetric distributions. The median
-    is the middle value and is preferable when there are outliers or skewed data,
-    because it is not distorted by extreme values.
-- id: ex_statistics_mid
-  concept: statistics
-  band: B
-  question: A die is rolled. What is the probability of rolling an even number?
-  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
-    = 3/6 = 1/2.
+  - id: ex_stat_avg_D
+    concept: averages_and_spread
+    band: D
+    question: >-
+      The marks of 7 students are: 45, 52, 38, 67, 52, 49, 61. Find the
+      mean, median, mode, and range.
+    answer: >-
+      Mean = 364/7 = 52. Ordered: 38, 45, 49, 52, 52, 61, 67. Median = 52.
+      Mode = 52. Range = 67 - 38 = 29.
+  - id: ex_stat_avg_C
+    concept: averages_and_spread
+    band: C
+    question: >-
+      The masses of 80 students are grouped. Midpoints 45, 52.5, 57.5, 65,
+      75 with frequencies 8, 15, 24, 20, 13. Estimate the mean mass.
+    answer: >-
+      Sum of f*x = 360 + 787.5 + 1380 + 1300 + 975 = 4802.5.
+      Mean = 4802.5/80 = 60.0 kg (to 1 d.p.).
+  - id: ex_stat_avg_A
+    concept: averages_and_spread
+    band: A
+    question: >-
+      Two datasets have the same mean but one has IQR 5 and the other IQR 15.
+      Explain what this tells you about the two distributions.
+    answer: >-
+      Both distributions have the same central tendency (mean), but the
+      second dataset is much more spread out (IQR 15 vs 5). The first is
+      more consistent. The IQR tells us about the spread of the middle 50%
+      of the data.
+  - id: ex_stat_cf_C
+    concept: cumulative_frequency
+    band: C
+    question: >-
+      A cumulative frequency curve for 80 students reaches 80 at the top.
+      How do you estimate the median from the curve?
+    answer: >-
+      Locate CF = 40 on the y-axis (half of 80). Draw horizontally to the
+      curve, then vertically down to the x-axis. Read the value: median
+      is approximately 58 kg.
+  - id: ex_stat_cf_B
+    concept: cumulative_frequency
+    band: B
+    question: >-
+      From a cumulative frequency curve for 200 scores, estimate Q1, Q3,
+      and the IQR.
+    answer: >-
+      Q1 is at CF = 50 (1/4 of 200). Q3 is at CF = 150 (3/4 of 200). Read
+      across from these values to the curve, then down. If Q1 ≈ 45 and
+      Q3 ≈ 72, then IQR = 72 - 45 = 27.
+  - id: ex_stat_hist_B
+    concept: histograms
+    band: B
+    question: >-
+      A histogram bar from 20 to 25 has frequency density 4.2. A second bar
+      from 25 to 35 has frequency density 1.8. Find the frequency of each.
+    answer: >-
+      First bar: area = 4.2 * 5 = 21. Second bar: area = 1.8 * 10 = 18.
+      Frequencies are 21 and 18.
+  - id: ex_stat_hist_A
+    concept: histograms
+    band: A
+    question: >-
+      Why is frequency density used instead of frequency on the y-axis of a
+      histogram with unequal class widths?
+    answer: >-
+      Because the area of each bar must represent frequency, not the height.
+      If you plotted frequency directly, wider classes would appear to have
+      more data purely because of their width, which would be misleading.
+      Frequency density = frequency / class width ensures area = frequency.
+  - id: ex_stat_disp_C
+    concept: data_display_and_comparison
+    band: C
+    question: >-
+      Team X: median goals = 2, IQR = 2. Team Y: median goals = 1, IQR = 3.
+      Compare the two teams.
+    answer: >-
+      Team X scores more goals on average (median 2 vs 1) and is more
+      consistent (IQR 2 vs 3). Team Y is more variable.
+  - id: ex_stat_disp_E
+    concept: data_display_and_comparison
+    band: E
+    question: >-
+      A pie chart shows 120 students choosing subjects. The Maths sector
+      has an angle of 90 degrees. How many students chose Maths?
+    answer: >-
+      90/360 = 1/4 of the total. 1/4 of 120 = 30 students.
+  - id: ex_stat_ptree_C
+    concept: probability_trees
+    band: C
+    question: >-
+      A bag has 5 red and 3 blue counters. Two drawn without replacement.
+      Find P(both red).
+    answer: >-
+      (5/8) * (4/7) = 20/56 = 5/14.
+  - id: ex_stat_ptree_B
+    concept: probability_trees
+    band: B
+    question: >-
+      A bag has 4 green and 5 yellow sweets. Two drawn without replacement.
+      Find P(different colours).
+    answer: >-
+      P(G then Y) + P(Y then G) = (4/9)(5/8) + (5/9)(4/8) = 20/72 + 20/72 =
+      40/72 = 5/9.
+  - id: ex_stat_ptree_A
+    concept: probability_trees
+    band: A
+    question: >-
+      A bag has x red and 6 blue counters. Two drawn with replacement.
+      P(both red) = 1/4. Find x.
+    answer: >-
+      (x/(x+6))^2 = 1/4. So x/(x+6) = 1/2. 2x = x + 6, so x = 6. There are
+      6 red counters.
+  - id: ex_stat_ev_B
+    concept: expected_value_and_fairness
+    band: B
+    question: >-
+      A raffle has 200 tickets at $2 each. One wins $150, two win $25.
+      Find the expected winnings per ticket and determine if it is fair.
+    answer: >-
+      Expected = (1/200)(150) + (2/200)(25) = 200/200 = $1. Cost = $2.
+      Expected ($1) < cost ($2). Not fair — favours organiser by $1.
+  - id: ex_stat_ev_Astar
+    concept: expected_value_and_fairness
+    band: A*
+    question: >-
+      A game costs $5 to play. A spinner has 8 sectors: 1 wins $30, 3 win
+      $10, 4 win nothing. Calculate expected winnings and determine fairness.
+      If played 500 times, estimate the organiser's total profit or loss.
+    answer: >-
+      Expected = (1/8)(30) + (3/8)(10) = 60/8 = $7.50. Cost $5. Player
+      advantage $2.50/game. Over 500 games: organiser collects $2500, pays
+      out 500 * $7.50 = $3750. Organiser loss = $1250.

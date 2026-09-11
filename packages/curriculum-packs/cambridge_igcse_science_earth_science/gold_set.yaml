@@ -1,17 +1,128 @@
 gold_set:
-- id: g01
-  concept: earth_science
-  question: Name the three main types of rock and briefly describe how one type can
-    become another.
-  student_answer: Igneous, sedimentary, and metamorphic. For example, sedimentary
-    rock can be buried and subjected to heat and pressure to become metamorphic rock.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: earth_science
-  question: Describe how a convergent plate boundary can create mountains or volcanoes.
-  student_answer: At a convergent boundary two plates move towards each other. If
-    both are continental, crust is pushed upwards to form mountains. If one plate
-    is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-  expected_band: A
-  source: iKnow-generated
+  - id: earth_g01
+    concept: atmosphere_composition
+    question: >-
+      State the approximate percentage of nitrogen and oxygen in clean, dry air.
+    student_answer: >-
+      Nitrogen is about 78% and oxygen is about 21%.
+    expected_band: E
+    source: iKnow-generated (0620 Section 10.1 Core 1)
+  - id: earth_g02
+    concept: atmosphere_composition
+    question: >-
+      Describe how air is separated by fractional distillation and explain the
+      principle that makes this possible.
+    student_answer: >-
+      Air is cooled until it liquefies, then warmed gradually. Nitrogen boils
+      off first at -196 degrees C, then argon at -186 degrees C, then oxygen at
+      -183 degrees C. This works because the gases have different boiling
+      points, so they separate as the temperature rises.
+    expected_band: C
+    source: iKnow-generated (0620 Section 10.1 Supplement)
+  - id: earth_g03
+    concept: air_water_quality
+    question: >-
+      Name two gases produced by burning coal that contribute to acid rain and
+      describe how acid rain forms.
+    student_answer: >-
+      Sulfur dioxide (SO2) and nitrogen oxides (NOx). When these gases are
+      released into the atmosphere, they dissolve in water vapour and rain to
+      form sulfuric acid and nitric acid. This acidic rain falls as acid rain,
+      which has a pH below 5.6.
+    expected_band: B
+    source: iKnow-generated (0620 Section 10.3 Core 4, Supplement)
+  - id: earth_g04
+    concept: air_water_quality
+    question: >-
+      Describe the three main stages of water treatment and explain the purpose
+      of each stage.
+    student_answer: >-
+      (1) Filtration — passes water through beds of sand and gravel to remove
+      insoluble solid particles. (2) Sedimentation — water is allowed to stand
+      so that larger particles settle to the bottom. (3) Chlorination —
+      chlorine is added to kill bacteria and other microorganisms, making the
+      water safe to drink.
+    expected_band: C
+    source: iKnow-generated (0620 Section 10.4 Core)
+  - id: earth_g05
+    concept: carbon_cycle
+    question: >-
+      State three processes that remove carbon dioxide from the atmosphere and
+      one process that adds it.
+    student_answer: >-
+      Removal: photosynthesis by plants, absorption by oceans, and formation of
+      fossil fuels (locking carbon away). Addition: respiration by living
+      organisms.
+    expected_band: D
+    source: iKnow-generated (0610 Section 19.3 Core 1, 0620 Section 10.2)
+  - id: earth_g06
+    concept: carbon_cycle
+    question: >-
+      Explain how the combustion of fossil fuels disrupts the carbon cycle and
+      describe two consequences for the global climate.
+    student_answer: >-
+      Fossil fuels were formed over millions of years from the remains of
+      organisms, locking carbon away underground. Burning them rapidly releases
+      this stored carbon as CO2 into the atmosphere much faster than
+      photosynthesis and ocean absorption can remove it. This increases
+      atmospheric CO2, enhancing the greenhouse effect and raising global
+      temperatures. Two consequences: melting polar ice causing sea level rise,
+      and more frequent extreme weather events such as droughts and floods.
+    expected_band: A
+    source: iKnow-generated (0620 Section 10.2, 0610 Section 19.3)
+  - id: earth_g07
+    concept: energy_resources
+    question: >-
+      Classify the following as renewable or non-renewable: coal, wind, solar,
+      natural gas, nuclear, hydroelectric.
+    student_answer: >-
+      Renewable: wind, solar, hydroelectric. Non-renewable: coal, natural gas,
+      nuclear.
+    expected_band: E
+    source: iKnow-generated (0625 Section 2.3 Core)
+  - id: earth_g08
+    concept: energy_resources
+    question: >-
+      A solar panel has an energy input of 2000 J from sunlight and produces 340 J
+      of electrical energy. Calculate its efficiency and suggest two factors that
+      could reduce its efficiency in real-world conditions.
+    student_answer: >-
+      Efficiency = 340/2000 = 0.17 = 17%. Factors reducing efficiency: dust or
+      dirt on the panel surface blocking sunlight, and cloud cover reducing the
+      intensity of incoming radiation. Also, panels heat up in sunlight, which
+      reduces their conversion efficiency.
+    expected_band: B
+    source: iKnow-generated (0625 Section 2.3 Core, Supplement)
+  - id: earth_g09
+    concept: climate_greenhouse_effect
+    question: >-
+      Explain how greenhouse gases trap heat in the atmosphere, naming two
+      greenhouse gases and describing the molecular mechanism.
+    student_answer: >-
+      Greenhouse gases such as CO2 and methane absorb infrared radiation emitted
+      by the Earth's surface. The radiation is absorbed by the bonds in the gas
+      molecules, which vibrate and then re-emit the radiation in all directions.
+      Some radiation is sent back toward the surface, warming it further. This
+      trapping of heat maintains the Earth's temperature. Without the greenhouse
+      effect the Earth would be about 30 degrees C colder.
+    expected_band: A
+    source: iKnow-generated (0620 Section 10.2 Supplement, 0625 Section 2.3)
+  - id: earth_g10
+    concept: environmental_plastics
+    question: >-
+      Describe three environmental problems caused by plastic waste and evaluate
+      two strategies for reducing plastic pollution, giving one advantage and
+      one disadvantage of each strategy.
+    student_answer: >-
+      Environmental problems: (1) Plastics accumulate in landfill sites where
+      they persist for centuries because they are non-biodegradable. (2) Plastic
+      waste in oceans harms marine life through entanglement and ingestion
+      (animals mistake plastic for food). (3) Burning plastics releases toxic
+      gases such as dioxins and hydrogen chloride. Strategy 1 — Recycling:
+      advantage, reduces waste and conserves raw materials; disadvantage,
+      requires sorting and is limited by contamination and the variety of
+      polymer types. Strategy 2 — Biodegradable polymers: advantage, break down
+      naturally by microorganisms; disadvantage, may require specific composting
+      conditions and can be more expensive to produce.
+    expected_band: A
+    source: iKnow-generated (0620 Section 11.8 Core 4-5, Supplement 6-11)

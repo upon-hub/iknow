@@ -1,17 +1,112 @@
 gold_set:
-- id: g01
-  concept: chemistry
-  question: State the number of protons, neutrons, and electrons in an atom of carbon-14
-    (atomic number 6).
-  student_answer: Protons = 6 (same as atomic number), electrons = 6 (neutral atom),
-    neutrons = 14 - 6 = 8.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: chemistry
-  question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ +
-    H₂O.'
-  student_answer: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each
-    side.
-  expected_band: A
-  source: iKnow-generated
+  - id: chem_g01
+    concept: atomic_structure_periodic_table
+    question: >-
+      State the relative charge and relative mass of a neutron.
+    student_answer: >-
+      Neutron has charge 0 (neutral) and relative mass 1.
+    expected_band: E
+    source: iKnow-generated (0620 Section 2.1 Core 2)
+  - id: chem_g02
+    concept: atomic_structure_periodic_table
+    question: >-
+      An atom of sodium has proton number 11 and nucleon number 23. Calculate
+      the number of protons, neutrons, and electrons, and state the electronic
+      configuration.
+    student_answer: >-
+      Protons = 11, neutrons = 23 - 11 = 12, electrons = 11. Electronic
+      configuration: 2, 8, 1.
+    expected_band: C
+    source: iKnow-generated (0620 Section 2.1 Core 4-6)
+  - id: chem_g03
+    concept: atomic_structure_periodic_table
+    question: >-
+      Explain why Group 0 elements (noble gases) are unreactive.
+    student_answer: >-
+      Group 0 elements have full outer electron shells, so they do not need to
+      gain, lose, or share electrons. They are stable and therefore unreactive.
+    expected_band: B
+    source: iKnow-generated (0620 Section 8.1 Core 4)
+  - id: chem_g04
+    concept: bonding_structure
+    question: >-
+      Describe the bonding in magnesium oxide and explain why it has a high
+      melting point.
+    student_answer: >-
+      Magnesium oxide has ionic bonding. Magnesium (a metal) transfers two
+      electrons to oxygen (a non-metal), forming Mg2+ and O2- ions. These ions
+      are held together by strong electrostatic forces of attraction in a giant
+      ionic lattice. A lot of energy is needed to break these strong ionic bonds,
+      so it has a high melting point.
+    expected_band: B
+    source: iKnow-generated (0620 Section 3.1 Core and Supplement)
+  - id: chem_g05
+    concept: bonding_structure
+    question: >-
+      Explain why graphite conducts electricity but diamond does not, even
+      though both are allotropes of carbon.
+    student_answer: >-
+      In graphite, each carbon atom bonds to three others, leaving one
+      delocalised electron per carbon that can move freely and carry charge.
+      In diamond, each carbon bonds to four others, using all outer electrons
+      in bonding, so there are no free electrons to conduct.
+    expected_band: A
+    source: iKnow-generated (0620 Section 3.2 Supplement)
+  - id: chem_g06
+    concept: stoichiometry_mole_calculations
+    question: >-
+      Calculate the number of moles in 11 g of carbon dioxide, CO2.
+      (C = 12, O = 16)
+    student_answer: >-
+      Molar mass of CO2 = 12 + (2 x 16) = 44 g/mol. Moles = 11/44 = 0.25 mol.
+    expected_band: C
+    source: iKnow-generated (0620 Section 4.3 Core 1-2)
+  - id: chem_g07
+    concept: stoichiometry_mole_calculations
+    question: >-
+      In the reaction Zn + 2HCl -> ZnCl2 + H2, calculate the mass of zinc
+      chloride produced when 13 g of zinc reacts completely with excess
+      hydrochloric acid. (Zn = 65, Cl = 35.5)
+    student_answer: >-
+      Moles Zn = 13/65 = 0.2 mol. From equation, 1 mol Zn produces 1 mol ZnCl2.
+      Molar mass ZnCl2 = 65 + (2 x 35.5) = 136 g/mol. Mass ZnCl2 = 0.2 x 136 =
+      27.2 g.
+    expected_band: B
+    source: iKnow-generated (0620 Section 4.3 Supplement)
+  - id: chem_g08
+    concept: acids_bases_salts
+    question: >-
+      Write a balanced symbol equation for the reaction between sulfuric acid
+      and sodium hydroxide.
+    student_answer: >-
+      H2SO4 + 2NaOH -> Na2SO4 + 2H2O
+    expected_band: C
+    source: iKnow-generated (0620 Section 8.3 Core 4)
+  - id: chem_g09
+    concept: metals_electrochemistry
+    question: >-
+      During the electrolysis of molten aluminium oxide, what is produced at the
+      cathode and what is produced at the anode? Write half-equations for each
+      electrode.
+    student_answer: >-
+      Cathode (negative): Al3+ + 3e- -> Al (aluminium metal is produced).
+      Anode (positive): 2O2- -> O2 + 4e- (oxygen gas is produced). The Al3+ ions
+      gain electrons (reduction) at the cathode, and O2- ions lose electrons
+      (oxidation) at the anode.
+    expected_band: A
+    source: iKnow-generated (0620 Section 10.1 Supplement)
+  - id: chem_g10
+    concept: organic_chemistry
+    question: >-
+      Describe the addition reaction between ethene and bromine water, and
+      state the colour change observed. Explain why this reaction can be used
+      to distinguish between alkanes and alkenes.
+    student_answer: >-
+      Ethene reacts with bromine water in an addition reaction: the C=C double
+      bond breaks and a bromine atom adds to each carbon, forming
+      1,2-dibromoethane. The colour changes from orange-brown to colourless.
+      Alkanes are saturated and do not react with bromine water (no colour
+      change), while alkenes are unsaturated and decolorise bromine water due
+      to the addition reaction. This distinction allows identification.
+    expected_band: A
+    source: iKnow-generated (0620 Section 11.4 Core 4, Supplement 6)

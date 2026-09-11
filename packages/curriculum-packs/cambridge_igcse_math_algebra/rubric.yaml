@@ -1,21 +1,105 @@
 criteria:
-- id: algebra_conceptual_understanding
-  concept: algebra
-  description: Demonstrate understanding of algebra ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple algebra ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 0580-2.1
-  source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-2.1; iKnow generated
-    content pending official verification
-- id: algebra_problem_solving
-  concept: algebra
-  description: Apply algebra knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 0580-2.1
-  source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-2.1; iKnow generated
-    content pending official verification
+  - id: linear_equations
+    concept: linear_equations
+    description: >-
+      Derive and solve linear equations in one unknown, including equations
+      with brackets and fractional coefficients.
+    achieved: >-
+      Solves a simple linear equation (e.g. 3x + 7 = 22) with correct working.
+    merit: >-
+      Solves a linear equation with brackets or fractional coefficients
+      (e.g. 2(x - 5) = 3(x + 1) or (2x + 1)/3 = 5) and rearranges a simple
+      formula to change the subject.
+    excellence: >-
+      Rearranges a complex formula where the subject appears twice, or derives
+      and solves a linear equation from a word problem involving multiple
+      steps, with full justification.
+    standard_code: 0580-C2.5
+    source_ref: 0580 syllabus C2.5 (Core) and E2.5 (Extended) — derive and solve linear equations
+  - id: quadratic_factorisation
+    concept: quadratic_factorisation
+    description: >-
+      Factorise quadratic expressions of the form ax^2 + bx + c, including
+      difference of two squares and perfect squares, and solve quadratic
+      equations by factorisation.
+    achieved: >-
+      Factorises a simple quadratic x^2 + bx + c with positive coefficients
+      and solves x^2 = 9 or similar.
+    merit: >-
+      Factorises ax^2 + bx + c with a > 1, recognises difference of two
+      squares (a^2 - b^2), and solves a quadratic equation by factorisation.
+    excellence: >-
+      Factorises expressions in two variables (e.g. 4x^2 - 25y^2), solves
+      quadratic equations requiring rearrangement first, and uses
+      factorisation to simplify algebraic fractions.
+    standard_code: 0580-E2.2
+    source_ref: 0580 syllabus E2.2 — factorise ax^2 + bx + c, a^2 - b^2, a^2 + 2ab + b^2
+  - id: simultaneous_equations
+    concept: simultaneous_equations
+    description: >-
+      Derive and solve simultaneous linear equations in two unknowns, and
+      simultaneous equations involving one linear and one quadratic.
+    achieved: >-
+      Solves a pair of simultaneous linear equations by elimination or
+      substitution when the coefficients are already matched.
+    merit: >-
+      Solves simultaneous linear equations requiring multiplication of one or
+      both equations first, and interprets the solution graphically.
+    excellence: >-
+      Solves simultaneous equations with one linear and one quadratic,
+      finding both pairs of solutions, and derives the equations from a
+      contextual problem (e.g. intersection of a line and a parabola).
+    standard_code: 0580-E2.5
+    source_ref: 0580 syllabus E2.5 — simultaneous linear and linear-quadratic equations
+  - id: algebraic_fractions
+    concept: algebraic_fractions
+    description: >-
+      Manipulate algebraic fractions — simplify, add, subtract, multiply, and
+      divide rational expressions by factorising numerator and denominator.
+    achieved: >-
+      Simplifies a simple algebraic fraction by cancelling a common factor
+      (e.g. 6x^2/3x = 2x).
+    merit: >-
+      Adds or subtracts algebraic fractions with different denominators and
+      simplifies a rational expression by factorising numerator and
+      denominator.
+    excellence: >-
+      Fully simplifies a complex rational expression requiring factorisation
+      of both numerator and denominator (including quadratics) and cancels
+      common factors with clear working.
+    standard_code: 0580-E2.3
+    source_ref: 0580 syllabus E2.3 — manipulate algebraic fractions, factorise and simplify rational expressions
+  - id: indices_and_standard_form
+    concept: indices_and_standard_form
+    description: >-
+      Use and interpret positive, negative, zero, and fractional indices.
+      Apply the rules of indices to simplify expressions.
+    achieved: >-
+      Uses positive integer index laws to simplify expressions (e.g.
+      x^3 * x^4 = x^7) and evaluates x^0 = 1.
+    merit: >-
+      Uses negative indices (e.g. x^-2 = 1/x^2) and combines multiple index
+      laws in a single simplification problem.
+    excellence: >-
+      Uses fractional indices to relate powers and roots (e.g. x^(1/2) =
+      sqrt(x), x^(2/3) = cbrt(x^2)), and solves equations involving indices
+      (e.g. 2^(3x) = 16).
+    standard_code: 0580-E2.4
+    source_ref: 0580 syllabus E2.4 — positive, negative, zero, and fractional indices; rules of indices
+  - id: rearranging_formulae
+    concept: rearranging_formulae
+    description: >-
+      Construct and rearrange complicated formulae and equations, including
+      cases where the subject appears more than once.
+    achieved: >-
+      Rearranges a simple formula to change the subject (e.g. make x the
+      subject of y = 3x + 2).
+    merit: >-
+      Rearranges a formula requiring factorisation of the subject term
+      (e.g. make x the subject of y = ax + bx).
+    excellence: >-
+      Rearranges a formula where the subject appears twice and under a square
+      root or bracket, and constructs a formula from a word problem before
+      rearranging.
+    standard_code: 0580-E2.1
+    source_ref: 0580 syllabus E2.1 — construct and rearrange complicated formulae and equations

@@ -1,15 +1,137 @@
 exemplars:
-- id: ex_mechanics_high
-  concept: mechanics
-  band: A*
-  question: A ball is thrown vertically upward at 12 m/s. Calculate the maximum height
-    reached (take g = 10 m/s²) and explain the energy change.
-  answer: 'At max height final velocity is 0. Using v² = u² + 2as with v = 0, u =
-    12, a = -10: 0 = 144 - 20s, so s = 7.2 m. Kinetic energy decreases and gravitational
-    potential energy increases; total mechanical energy is conserved if air resistance
-    is ignored.'
-- id: ex_mechanics_mid
-  concept: mechanics
-  band: B
-  question: A bicycle travels 100 m at a steady speed of 5 m/s. How long does it take?
-  answer: time = distance / speed = 100 / 5 = 20 s.
+  - id: ex_mech_E_a
+    concept: motion_kinematics
+    band: E
+    question: >-
+      A car travels at a constant speed of 20 m/s for 30 s. Calculate the
+      distance travelled.
+    answer: >-
+      The answer should show the working: distance = speed x time = 20 x 30 =
+      600 m. However, an E-grade response may omit units or give a bare number
+      without any working shown.
+  - id: ex_mech_D_a
+    concept: motion_kinematics
+    band: D
+    question: >-
+      A cyclist accelerates from 0 to 10 m/s in 5 s. Calculate the acceleration.
+    answer: >-
+      a = Δv/Δt = 10/5 = 2 m/s^2. A D-grade response shows the correct method
+      but may write the unit as m/s instead of m/s^2, showing partial
+      understanding.
+  - id: ex_mech_C_a
+    concept: motion_kinematics
+    band: C
+    question: >-
+      A speed-time graph shows a vehicle accelerating from 0 to 30 m/s in 10 s,
+      then travelling at constant speed for 20 s, then decelerating to 0 in 5 s.
+      Calculate the total distance travelled.
+    answer: >-
+      Phase 1 (acceleration): area = 1/2 x 30 x 10 = 150 m.
+      Phase 2 (constant): area = 30 x 20 = 600 m.
+      Phase 3 (deceleration): area = 1/2 x 30 x 5 = 75 m.
+      Total = 150 + 600 + 75 = 825 m.
+  - id: ex_mech_B_a
+    concept: newtons_laws
+    band: B
+    question: >-
+      A 1500 kg car has a driving force of 6000 N. The total resistive force is
+      1500 N. Calculate the acceleration and the speed after 8.0 s from rest.
+    answer: >-
+      Resultant force = 6000 - 1500 = 4500 N.
+      a = F/m = 4500/1500 = 3.0 m/s^2.
+      v = u + at = 0 + 3.0 x 8.0 = 24 m/s.
+  - id: ex_mech_B_b
+    concept: momentum_conservation
+    band: B
+    question: >-
+      A 3.0 kg object moving at 4.0 m/s collides with and sticks to a stationary
+      1.0 kg object. Calculate the velocity of the combined mass after the
+      collision.
+    answer: >-
+      Momentum before = (3.0 x 4.0) + (1.0 x 0) = 12 kg m/s.
+      After collision: (3.0 + 1.0) x v = 12, so 4.0v = 12, v = 3.0 m/s.
+  - id: ex_mech_A_a
+    concept: momentum_conservation
+    band: A
+    question: >-
+      A 0.50 kg ball moving at 12 m/s rebounds from a wall at 8.0 m/s in the
+      opposite direction. The contact time is 0.020 s. Calculate the average
+      force on the wall and state its direction.
+    answer: >-
+      Take the initial direction as positive. Δp = m(v_after - v_before) =
+      0.50 x (-8.0 - 12) = 0.50 x (-20) = -10 kg m/s. The negative sign means
+      the force on the ball is opposite to the initial direction. F = Δp/Δt =
+      -10/0.020 = -500 N. So the force on the ball is 500 N opposite to the
+      initial direction, and by Newton's third law, the force on the wall is
+      500 N in the direction the ball was initially travelling.
+  - id: ex_mech_A_b
+    concept: energy_work_power
+    band: A
+    question: >-
+      A 1200 kg car accelerates from 10 m/s to 30 m/s. (a) Calculate the gain in
+      kinetic energy. (b) If the engine provides a constant driving force of
+      8000 N and friction averages 2000 N, calculate the distance over which the
+      acceleration occurs, assuming all work done by the net force becomes
+      kinetic energy.
+    answer: >-
+      (a) KE before = 1/2 x 1200 x 10^2 = 60 000 J. KE after = 1/2 x 1200 x
+      30^2 = 540 000 J. Gain = 480 000 J.
+      (b) Net force = 8000 - 2000 = 6000 N. W = Fd, so d = W/F = 480 000/6000
+      = 80 m.
+  - id: ex_mech_Astar_a
+    concept: momentum_conservation
+    band: A*
+    question: >-
+      A 1500 kg car travelling at 25 m/s collides with a stationary 900 kg
+      vehicle. They lock together and slide 12 m before stopping. (a) Find the
+      velocity just after collision. (b) Find the average frictional force.
+      (c) Determine whether kinetic energy is conserved and justify with a
+      calculation.
+    answer: >-
+      (a) Momentum: 1500 x 25 = 2400 x v, so v = 15.625 m/s.
+      (b) KE after = 1/2 x 2400 x (15.625)^2 = 292 969 J. F = KE/d =
+      292 969/12 = 24 414 N ≈ 24 000 N.
+      (c) KE before = 1/2 x 1500 x 25^2 = 468 750 J. KE after = 292 969 J.
+      Loss = 175 781 J (37.5%). KE is not conserved — the collision is
+      inelastic. Energy is converted to heat, sound, and deformation.
+  - id: ex_mech_C_b
+    concept: energy_work_power
+    band: C
+    question: >-
+      A student of mass 50 kg climbs a staircase of height 4.0 m. Calculate the
+      gain in gravitational potential energy. (g = 9.8 m/s^2)
+    answer: >-
+      ΔEp = mgΔh = 50 x 9.8 x 4.0 = 1960 J.
+  - id: ex_mech_D_b
+    concept: energy_work_power
+    band: D
+    question: >-
+      A motor does 3000 J of work in 10 s. Calculate the power.
+    answer: >-
+      P = W/t = 3000/10 = 300 W. A D-grade answer may omit the unit or write
+      300 J/s without converting to watts.
+  - id: ex_mech_B_c
+    concept: moments_equilibrium
+    band: B
+    question: >-
+      A uniform beam pivots at its centre. A 12 N weight hangs 0.50 m to the
+      left. A 20 N weight hangs on the right. Where must the 20 N weight be
+      placed for equilibrium?
+    answer: >-
+      Clockwise moment = anticlockwise moment: 20 x d = 12 x 0.50 = 6.0 Nm.
+      d = 6.0/20 = 0.30 m to the right of the pivot.
+  - id: ex_mech_Astar_b
+    concept: energy_work_power
+    band: A*
+    question: >-
+      A 500 W electric motor lifts a 15 kg load at constant speed. The motor is
+      75% efficient. (a) Calculate the output (useful) power. (b) Calculate the
+      speed at which the load is lifted. (c) Calculate the energy wasted in
+      60 s and state the form of the wasted energy.
+    answer: >-
+      (a) Useful output power = 0.75 x 500 = 375 W.
+      (b) At constant speed, driving force = weight = 15 x 9.8 = 147 N.
+      P = Fv, so v = P/F = 375/147 = 2.55 m/s.
+      (c) Wasted power = 500 - 375 = 125 W. Energy wasted in 60 s = 125 x 60
+      = 7500 J. The wasted energy is dissipated as thermal energy (heat) due to
+      friction and electrical resistance in the motor.

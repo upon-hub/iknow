@@ -1,21 +1,98 @@
 criteria:
-- id: waves_conceptual_understanding
-  concept: waves
-  description: Demonstrate understanding of waves ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple waves ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 0625-3.1
-  source_ref: Cambridge IGCSE Physics; syllabus section 0625-3.1; iKnow generated
-    content pending official verification
-- id: waves_problem_solving
-  concept: waves
-  description: Apply waves knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 0625-3.1
-  source_ref: Cambridge IGCSE Physics; syllabus section 0625-3.1; iKnow generated
-    content pending official verification
+  - id: wave_equation_properties
+    concept: wave_equation_properties
+    description: >-
+      Define amplitude, wavelength, frequency and period; use the wave equation
+      v = f x wavelength and f = 1/T; distinguish transverse and longitudinal
+      waves.
+    achieved: >-
+      Defines wavelength, frequency and amplitude and uses v = f x wavelength
+      in a single-step calculation with correct units.
+    merit: >-
+      Combines the wave equation with f = 1/T in multi-step calculations, and
+      correctly identifies transverse waves (e.g. light, water waves) and
+      longitudinal waves (e.g. sound) with the direction of particle motion
+      relative to wave direction.
+    excellence: >-
+      Solves an extended wave problem linking speed, frequency, wavelength and
+      period across different media, and explains how wave speed changes affect
+      wavelength and frequency when a wave enters a new medium.
+    standard_code: 0625-3.1
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.1 General wave properties
+  - id: reflection_refraction
+    concept: reflection_refraction
+    description: >-
+      Describe reflection using the law of reflection; describe refraction in
+      terms of change in speed; use refractive index n = c / v and
+      n = sin(i) / sin(r).
+    achieved: >-
+      States the law of reflection (angle of incidence = angle of reflection)
+      and describes refraction as the bending of light when it passes from one
+      medium to another.
+    merit: >-
+      Calculates refractive index using n = sin(i) / sin(r) or n = c / v in a
+      multi-step problem, and explains that refraction occurs because the wave
+      speed changes in the new medium.
+    excellence: >-
+      Combines refractive index calculations with Snell's law to find unknown
+      angles or speeds, and explains qualitatively why light bends toward the
+      normal when entering a denser (slower) medium.
+    standard_code: 0625-3.2.1
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.2 Light, reflection and refraction
+  - id: total_internal_reflection
+    concept: total_internal_reflection
+    description: >-
+      Describe total internal reflection and calculate the critical angle using
+      sin(c) = 1/n; describe applications including optical fibres.
+    achieved: >-
+      Defines total internal reflection and states that it occurs when light
+      travels from a denser to a less dense medium at an angle greater than the
+      critical angle.
+    merit: >-
+      Calculates the critical angle using sin(c) = 1/n for a given refractive
+      index, and describes how an optical fibre uses total internal reflection
+      to transmit light.
+    excellence: >-
+      Analyses the conditions for total internal reflection, determines whether
+      TIR occurs for given angles and media, and evaluates the design of an
+      optical fibre system including the role of the cladding.
+    standard_code: 0625-3.2.2
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.2 Light, total internal reflection
+  - id: lenses
+    concept: lenses
+    description: >-
+      Describe the action of converging and diverging lenses; draw ray diagrams;
+      use the lens equation 1/f = 1/u + 1/v and magnification = v/u.
+    achieved: >-
+      Identifies converging and diverging lenses and draws a simple ray diagram
+      for a converging lens with an object beyond 2F, identifying the image as
+      real, inverted and diminished.
+    merit: >-
+      Uses the lens equation 1/f = 1/u + 1/v to calculate the image position
+      for a given object distance and focal length, and determines
+      magnification.
+    excellence: >-
+      Analyses a range of object positions for a converging lens, determines
+      image nature (real/virtual, magnified/diminished, upright/inverted) for
+      each, and explains the operation of a magnifying glass (object within
+      focal length producing a virtual, upright, magnified image).
+    standard_code: 0625-3.2.3
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.2 Light, thin lenses
+  - id: sound_waves
+    concept: sound_waves
+    description: >-
+      Describe sound as a longitudinal wave; state the range of human hearing
+      (20 Hz to 20 kHz); describe echoes and ultrasound applications.
+    achieved: >-
+      Describes sound as a longitudinal wave requiring a medium and states that
+      the human hearing range is approximately 20 Hz to 20 000 Hz.
+    merit: >-
+      Calculates the distance to a reflecting surface using echo data
+      (distance = speed x time / 2) and describes an application of ultrasound
+      (e.g. medical scanning or sonar).
+    excellence: >-
+      Solves a multi-step problem involving echo timing, sound speed, and
+      distance, and compares ultrasound with audible sound in terms of
+      frequency and applications, with full justification.
+    standard_code: 0625-3.3
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.3 Sound

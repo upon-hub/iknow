@@ -1,21 +1,137 @@
 criteria:
-- id: earth_science_conceptual_understanding
-  concept: earth_science
-  description: Demonstrate understanding of earth science ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple earth science ideas to explain or predict in an
-    unfamiliar or extended context.
-  standard_code: 0680-1.1
-  source_ref: Cambridge IGCSE Science; syllabus section 0680-1.1; iKnow generated
-    content pending official verification
-- id: earth_science_problem_solving
-  concept: earth_science
-  description: Apply earth science knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 0680-1.1
-  source_ref: Cambridge IGCSE Science; syllabus section 0680-1.1; iKnow generated
-    content pending official verification
+  - id: atmosphere_composition
+    concept: atmosphere_composition
+    description: >-
+      State the composition of clean air as percentages; describe the separation
+      of air by fractional distillation; explain how atmospheric composition has
+      changed over geological time.
+    achieved: >-
+      Names the two main gases in air as nitrogen (approximately 78%) and oxygen
+      (approximately 21%), with small amounts of argon, carbon dioxide, and water
+      vapour.
+    merit: >-
+      States the approximate percentages of nitrogen, oxygen, argon, and carbon
+      dioxide in clean air, and describes how air can be separated by fractional
+      distillation (liquefy air, then separate by boiling point differences).
+    excellence: >-
+      Explains how the Earth's early atmosphere differed from today's (high CO2,
+      little or no oxygen, water vapour from volcanic activity), and describes
+      how photosynthesis by early organisms increased oxygen and reduced CO2
+      over geological time. Interprets data on atmospheric gas concentrations.
+    standard_code: '0620-10.1, 0620-10.2'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 10.1 Air (Core 1-3, Supplement) and Section 10.2 The atmosphere (Core and Supplement)'
+  - id: air_water_quality
+    concept: air_water_quality
+    description: >-
+      Describe the formation and effects of carbon monoxide, sulfur dioxide,
+      oxides of nitrogen, and particulates; describe water treatment and the
+      importance of clean water; describe the effects of pollution on the
+      environment.
+    achieved: >-
+      States that carbon monoxide is a toxic gas produced by incomplete combustion
+      and that sulfur dioxide causes acid rain. Identifies at least two sources
+      of water pollution.
+    merit: >-
+      Explains how sulfur dioxide and oxides of nitrogen form acid rain and
+      describe its effects on buildings, plants, and aquatic life. Describes the
+      process of water treatment (filtration, sedimentation, chlorination) and
+      explains why each step is necessary.
+    excellence: >-
+      Evaluates the relative impacts of different air pollutants (CO, SO2, NOx,
+      particulates) on human health and the environment, explains the catalytic
+      converter chemistry (conversion of CO to CO2 and NOx to N2), and analyses
+      water quality data to assess contamination levels and their sources.
+    standard_code: '0620-10.3, 0620-10.4'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 10.3 Air pollution (Core and Supplement) and Section 10.4 Water and water pollution (Core and Supplement)'
+  - id: carbon_cycle
+    concept: carbon_cycle
+    description: >-
+      Describe the carbon cycle including photosynthesis, respiration,
+      decomposition, combustion, and formation of fossil fuels; explain how
+      human activities affect the carbon cycle and contribute to climate change.
+    achieved: >-
+      States that photosynthesis removes CO2 from the atmosphere and respiration
+      and combustion add CO2 to the atmosphere. Identifies fossil fuels as
+      containing carbon from ancient organisms.
+    merit: >-
+      Describes the carbon cycle with at least four processes (photosynthesis,
+      respiration, decomposition, combustion, formation of fossil fuels) and
+      explains how burning fossil fuels increases atmospheric CO2.
+    excellence: >-
+      Constructs a detailed carbon cycle diagram integrating biological and
+      chemical processes, quantitatively analyses how deforestation and fossil
+      fuel burning disrupt the balance of the cycle, and links these changes to
+      the enhanced greenhouse effect and global climate change.
+    standard_code: '0610-19.3, 0620-10.2'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 19.3 Nutrient cycles (carbon cycle) and Cambridge IGCSE Chemistry 0620, Section 10.2 The atmosphere'
+  - id: energy_resources
+    concept: energy_resources
+    description: >-
+      Distinguish between renewable and non-renewable energy resources; describe
+      the advantages and disadvantages of fossil fuels, nuclear power, solar,
+      wind, hydroelectric, geothermal, and biomass; explain energy transfer and
+      efficiency.
+    achieved: >-
+      Classifies fossil fuels (coal, oil, natural gas) as non-renewable and at
+      least three resources (solar, wind, hydroelectric) as renewable. States
+      that non-renewable resources will run out.
+    merit: >-
+      Describes at least two advantages and two disadvantages of three different
+      energy resources, and explains why renewable resources are considered more
+      sustainable. States that energy is transferred from fuels by combustion.
+    excellence: >-
+      Evaluates the suitability of different energy resources for a specific
+      context (e.g. an island nation vs. a landlocked country), considering
+      energy output, reliability, environmental impact, and economic factors.
+      Calculates efficiency from energy input and useful output data.
+    standard_code: '0625-2.3, 0620-11.6'
+    source_ref: 'Cambridge IGCSE Physics 0625, Section 2.3 Energy resources (Core) and Cambridge IGCSE Chemistry 0620, Section 11.6 Alcohols (ethanol as a fuel)'
+  - id: climate_greenhouse_effect
+    concept: climate_greenhouse_effect
+    description: >-
+      Describe the greenhouse effect and the enhanced greenhouse effect;
+      explain how greenhouse gases (CO2, methane, water vapour) trap infrared
+      radiation; describe the consequences of global climate change.
+    achieved: >-
+      States that the greenhouse effect is the trapping of heat by gases in the
+      atmosphere and names CO2 and methane as greenhouse gases. Identifies that
+      the Earth would be colder without the greenhouse effect.
+    merit: >-
+      Explains the difference between the natural greenhouse effect (maintains
+      Earth's temperature) and the enhanced greenhouse effect (caused by human
+      activities increasing greenhouse gas concentrations). Describes at least
+      three consequences of climate change (rising sea levels, more extreme
+      weather, habitat loss).
+    excellence: >-
+      Explains the molecular mechanism of the greenhouse effect (greenhouse gas
+      molecules absorb outgoing infrared radiation and re-emit it in all
+      directions), analyses data showing the correlation between atmospheric
+      CO2 concentration and global temperature, and evaluates strategies for
+      mitigating climate change (renewable energy, carbon capture, reforestation)
+      with justification.
+    standard_code: '0620-10.2, 0625-2.3'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 10.2 The atmosphere (Supplement) and Cambridge IGCSE Physics 0625, Section 2.3 Energy resources'
+  - id: environmental_plastics
+    concept: environmental_plastics
+    description: >-
+      Describe the environmental challenges caused by plastics (landfill, ocean
+      accumulation, toxic gases from burning); describe the advantages of
+      biodegradable polymers and recycling; evaluate solutions to plastic
+      pollution.
+    achieved: >-
+      States that plastics are made from polymers and that they do not rot away
+      because they are non-biodegradable. Identifies landfill and ocean dumping
+      as disposal methods that cause environmental problems.
+    merit: >-
+      Describes three environmental challenges caused by plastics (landfill
+      accumulation, ocean pollution harming marine life, toxic gas formation from
+      burning) and explains why recycling is preferable to disposal. Names at
+      least two methods of reducing plastic waste.
+    excellence: >-
+      Evaluates the relative merits of different plastic waste management
+      strategies (recycling, biodegradable polymers, incineration with energy
+      recovery, source reduction), considers the full life cycle of plastics
+      from production to disposal, and explains how the structure of polymers
+      (addition vs condensation) affects their biodegradability and recyclability.
+    standard_code: '0620-11.8'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 11.8 Polymers (Core 4-5, Supplement 6-11)'

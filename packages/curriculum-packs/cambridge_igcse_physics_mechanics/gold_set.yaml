@@ -1,15 +1,94 @@
 gold_set:
-- id: g01
-  concept: mechanics
-  question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-    the acceleration.
-  student_answer: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: mechanics
-  question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
-  student_answer: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction
-    of the force.
-  expected_band: A
-  source: iKnow-generated
+  - id: m01
+    concept: motion_kinematics
+    question: >-
+      A car travels at a constant speed of 20 m/s for 30 s. Calculate the
+      distance travelled.
+    student_answer: >-
+      distance = speed x time = 20 x 30 = 600 m.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Core
+  - id: m02
+    concept: newtons_laws
+    question: >-
+      A 1500 kg car has a driving force of 6000 N and total resistive force of
+      1500 N. Calculate the acceleration and the speed after 8.0 s from rest.
+    student_answer: >-
+      Resultant = 4500 N. a = 4500/1500 = 3.0 m/s^2. v = 0 + 3.0 x 8.0 = 24 m/s.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 1.5.1 Extended
+  - id: m03
+    concept: momentum_conservation
+    question: >-
+      A 1500 kg car at 25 m/s collides with a stationary 900 kg vehicle. They
+      lock together. Find the velocity after collision, the frictional force
+      over 12 m slide, and state whether KE is conserved.
+    student_answer: >-
+      (a) v = 15.6 m/s. (b) F ≈ 24000 N. (c) KE before = 468750 J, KE after =
+      292969 J, not conserved (inelastic), 37.5% lost.
+    expected_band: A*
+    source: iKnow-generated, calibrated to 0625 Section 1.6 Extended
+  - id: m04
+    concept: energy_work_power
+    question: >-
+      A 500 W motor lifts a 15 kg load at constant speed with 75% efficiency.
+      Find useful power, lifting speed, and energy wasted in 60 s.
+    student_answer: >-
+      (a) 375 W. (b) v = 375/147 = 2.55 m/s. (c) 125 W wasted, 7500 J as heat
+      in 60 s.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 1.7 Extended
+  - id: m05
+    concept: motion_kinematics
+    question: >-
+      A speed-time graph shows acceleration from 0 to 30 m/s in 10 s, constant
+      speed for 20 s, then deceleration to 0 in 5 s. Calculate total distance.
+    student_answer: >-
+      150 + 600 + 75 = 825 m.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 1.2 Extended
+  - id: m06
+    concept: newtons_laws
+    question: >-
+      State what happens to an object when there is no resultant force acting
+      on it.
+    student_answer: >-
+      It stays at rest or keeps moving at constant velocity in a straight line.
+    expected_band: D
+    source: iKnow-generated, calibrated to 0625 Section 1.5.1 Core
+  - id: m07
+    concept: momentum_conservation
+    question: >-
+      A 0.50 kg ball at 12 m/s rebounds from a wall at 8.0 m/s opposite
+      direction, contact time 0.020 s. Find the average force on the wall.
+    student_answer: >-
+      Δp = 0.50 x (-8 - 12) = -10 kg m/s. F on ball = -500 N. By Newton's 3rd
+      law, force on wall = 500 N in the initial direction.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 1.6 Extended
+  - id: m08
+    concept: energy_work_power
+    question: >-
+      A 50 kg student climbs 4.0 m of stairs. Calculate the GPE gain.
+    student_answer: >-
+      1960 J.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 1.7 Core
+  - id: m09
+    concept: moments_equilibrium
+    question: >-
+      A uniform beam pivots at its centre. A 12 N weight hangs 0.50 m left.
+      Where must a 20 N weight hang on the right for equilibrium?
+    student_answer: >-
+      20 x d = 12 x 0.50 = 6.0, so d = 0.30 m right of pivot.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 1.5.2 Extended
+  - id: m10
+    concept: newtons_laws
+    question: >-
+      A 800 kg car has driving force 3200 N and total resistive force 800 N.
+      Calculate the acceleration.
+    student_answer: >-
+      3.0 m/s^2.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 1.5.1 Extended

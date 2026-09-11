@@ -1,39 +1,354 @@
 phases:
   anchor:
-    question: Name the three main types of rock and briefly describe how one type can become another.
+    question: >-
+      (a) State the approximate percentages of nitrogen, oxygen, and argon in
+      clean, dry air.
+      (b) Name two renewable and two non-renewable energy resources.
+      (c) State three processes that release carbon dioxide into the atmosphere.
     sample_answers:
-      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock can be buried and subjected to heat and pressure to become metamorphic rock.
-      weak: 'There are three types: igneous, sedimentary, metamorphic.'
+      strong: >-
+        (a) Nitrogen approximately 78%, oxygen approximately 21%, argon
+        approximately 0.9% (about 1%).
+        (b) Renewable: solar, wind. Non-renewable: coal, natural gas.
+        (c) Respiration in living organisms, combustion of fossil fuels, and
+        decomposition of dead organisms by decomposers.
+      weak: >-
+        (a) Nitrogen 78%, oxygen 21%, argon 1%.
+        (b) Renewable: solar and wind. Non-renewable: coal and oil.
+        (c) Breathing, burning fuels, and rotting.
   standard_practice:
-    question: Describe how a convergent plate boundary can create mountains or volcanoes.
+    question: >-
+      (a) Describe how sulfur dioxide and oxides of nitrogen cause acid rain,
+      and state two effects of acid rain on the environment.
+      (b) Describe the carbon cycle, including at least four processes, and
+      explain how deforestation disrupts the balance of the cycle.
+      (c) A coal power station has an energy input of 4000 MJ and a useful
+      electrical output of 1200 MJ. Calculate its efficiency.
     sample_answers:
-      strong: At a convergent boundary two plates move towards each other. If both are continental, crust is pushed upwards to form mountains. If one plate is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-      weak: Plates crash together and make mountains or volcanoes.
+      strong: >-
+        (a) Sulfur dioxide (SO2) is produced when fossil fuels containing sulfur
+        impurities are burned. Nitrogen oxides (NOx) form when nitrogen in the
+        air reacts with oxygen at high temperatures in engines and power
+        stations. These gases dissolve in water vapour and rain in the
+        atmosphere to form sulfuric acid and nitric acid, producing rain with a
+        pH below 5.6. Two effects: acid rain acidifies lakes and rivers, killing
+        fish and aquatic invertebrates; it also damages forests by leaching
+        nutrients from soil and damaging tree leaves.
+        (b) The carbon cycle includes: (1) photosynthesis — plants remove CO2
+        from the atmosphere to make glucose; (2) respiration — plants and
+        animals release CO2 back into the atmosphere; (3) decomposition —
+        bacteria and fungi break down dead organisms, releasing CO2; (4)
+        combustion — burning fossil fuels releases stored carbon as CO2.
+        Deforestation reduces the number of trees photosynthesising, so less CO2
+        is removed from the atmosphere. Burning or decomposing felled trees also
+        releases their stored carbon, further increasing atmospheric CO2.
+        (c) Efficiency = useful output / total input = 1200/4000 = 0.30 = 30%.
+      weak: >-
+        (a) SO2 and NOx make rain acidic. It kills fish and damages trees.
+        (b) Plants take in CO2 and animals breathe it out. Burning fuels adds
+        CO2. Cutting trees means less CO2 is absorbed.
+        (c) 1200/4000 = 30%.
   transfer_challenge:
-    question: Explain why earthquakes are common along the Pacific Ring of Fire.
+    question: >-
+      A river downstream of an agricultural area has the following water quality
+      data: pH 5.2, nitrate concentration 45 mg/dm3 (World Health Organization
+      limit 10 mg/dm3), dissolved oxygen 3 mg/dm3 (healthy level above 6 mg/dm3).
+      (a) Explain the likely cause of the high nitrate concentration and describe
+      the process of eutrophication that links it to the low dissolved oxygen.
+      (b) Suggest two possible causes of the low pH and describe one consequence
+      for the river ecosystem.
+      (c) Propose three measures to improve the water quality of this river,
+      explaining how each addresses a specific problem identified in the data.
     sample_answers:
-      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and interact. Subduction, collision, and transform boundaries release stored energy as earthquakes, and subduction also produces magma that forms volcanoes.
-      weak: There are lots of plate boundaries there.
+      strong: >-
+        (a) The high nitrate concentration is most likely caused by agricultural
+        runoff — excess fertiliser applied to fields is washed into the river by
+        rain. Eutrophication: the excess nitrates cause rapid growth of algae
+        and surface plants. This blocks sunlight from reaching submerged plants,
+        which die. Bacteria decompose the dead algae and plants, using up large
+        amounts of dissolved oxygen in respiration. This causes the dissolved
+        oxygen level to drop below the threshold needed to support fish and
+        other aquatic organisms, which suffocate.
+        (b) The low pH of 5.2 could be caused by acid rain resulting from SO2
+        and NOx emissions from nearby industry or vehicle exhausts, or by
+        acid mine drainage from abandoned mines upstream. One consequence: at
+        pH 5.2, many fish species (such as trout) cannot reproduce or survive,
+        and sensitive invertebrate species die, reducing biodiversity.
+        (c) Measure 1 — reduce fertiliser application: farmers should apply
+        fertiliser in smaller, more frequent doses and avoid applying before
+        heavy rain, reducing nitrate runoff and addressing the eutrophication
+        problem. Measure 2 — create buffer zones of vegetation along the river:
+        plants absorb nitrates before they reach the water, reducing nutrient
+        pollution. Measure 3 — regulate industrial emissions or treat mine
+        drainage: installing scrubbers to remove SO2 from factory emissions or
+        neutralising mine drainage with lime would raise the pH of the river.
+      weak: >-
+        (a) Fertiliser runs off into the river. Algae grow and use up oxygen.
+        (b) Acid rain from factories makes the water acidic. Fish die.
+        (c) Use less fertiliser, plant trees by the river, and stop factory
+        pollution.
 concepts:
-  earth_science:
-    explanation: Earth science studies the planet’s structure, processes, and place in space. The Earth has a solid inner core, a liquid outer core, a mantle, and a crust. Plate tectonics explains how the crust moves, causing earthquakes, volcanoes, and mountain building. Rocks are classified as igneous, sedimentary, or metamorphic according to how they form.
-    worked_example: 'Describe the journey of a sedimentary rock through the rock cycle.
-
-      Step 1: Weathering and erosion break existing rocks into sediments.
-
-      Step 2: Sediments are transported and deposited in layers.
-
-      Step 3: Over time, compaction and cementation turn them into sedimentary rock.
-
-      Step 4: Heat and pressure can later change it into metamorphic rock, and melting can form igneous rock.'
-    your_turn_question: Name the three main rock types and briefly describe how each forms.
-    verification_question: Which process turns sediments into sedimentary rock?
+  atmosphere_composition:
+    explanation: >-
+      Clean, dry air is approximately 78% nitrogen, 21% oxygen, 0.9% argon, and
+      0.04% carbon dioxide, with traces of other gases (neon, helium, water
+      vapour varies). Air can be separated by fractional distillation: air is
+      filtered, compressed, cooled to liquefy it (below -200 degrees C), then
+      allowed to warm gradually. Gases boil off at different temperatures
+      (nitrogen at -196 degrees C, argon at -186 degrees C, oxygen at -183
+      degrees C) and are collected separately. The Earth's early atmosphere was
+      very different: it contained large amounts of CO2 and water vapour from
+      volcanic activity, with little or no oxygen. Over billions of years,
+      photosynthetic organisms removed CO2 and released O2, while carbon was
+      locked away in fossil fuels and sedimentary rocks, producing today's
+      atmosphere.
+    worked_example: >-
+      Describe how the composition of the Earth's atmosphere has changed over
+      geological time and explain the main processes responsible.
+      Step 1: Early atmosphere — volcanic activity released CO2, water vapour,
+      and small amounts of methane and ammonia. Little or no oxygen.
+      Step 2: Cooling — water vapour condensed to form oceans, reducing water
+      vapour in the atmosphere.
+      Step 3: Photosynthesis — early photosynthetic bacteria (and later plants)
+      absorbed CO2 and released O2, gradually increasing oxygen and decreasing
+      CO2.
+      Step 4: Carbon storage — dead organisms were buried and over millions of
+      years formed fossil fuels (coal, oil, gas), locking carbon away.
+      Step 5: Result — today's atmosphere: 78% N2, 21% O2, 0.04% CO2.
+    your_turn_question: >-
+      Air is separated by fractional distillation. Explain why nitrogen boils
+      off before oxygen, and state the boiling point of each. Then describe one
+      industrial use for each gas that is separated in this way.
+    verification_question: >-
+      What two processes are primarily responsible for the increase in oxygen
+      and decrease in CO2 in the Earth's atmosphere over geological time?
     hint_ladder:
-    - Igneous rocks form from cooled magma or lava.
-    - Sedimentary rocks form from compressed and cemented sediments.
-    - Metamorphic rocks form when heat and pressure change existing rocks.
-    - Compaction and cementation lithify sediments into rock.
-    source_ref: Cambridge IGCSE Science; syllabus section 0680-1.1; iKnow generated content pending official verification
-    standard_code: 0680-1.1
+      - 'Nitrogen has a lower boiling point (-196 degrees C) than oxygen (-183 degrees C), so it boils off first when liquid air is warmed.'
+      - 'Nitrogen is used in food packaging (inert atmosphere to preserve freshness). Oxygen is used in steelmaking and medical applications.'
+      - 'The gases have different boiling points because they have different intermolecular forces — nitrogen molecules have weaker forces and need less energy to separate.'
+      - 'Answer: Nitrogen (boiling point -196 degrees C) boils off before oxygen (-183 degrees C) because it has a lower boiling point. Industrial uses: nitrogen — food packaging/inert atmosphere; oxygen — steelmaking/medical. The two processes responsible for atmospheric change over geological time are photosynthesis (removes CO2, adds O2) and the formation of fossil fuels (locks carbon away underground).'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 10.1 Air (Core 1-3, Supplement) and Section 10.2 The atmosphere (Core and Supplement)'
+    standard_code: '0620-10.1,0620-10.2'
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  air_water_quality:
+    explanation: >-
+      Air pollutants from burning fossil fuels include: carbon monoxide (CO) —
+      from incomplete combustion, toxic because it binds to haemoglobin reducing
+      oxygen transport in blood. Sulfur dioxide (SO2) — from burning coal
+      containing sulfur impurities, dissolves in rain to form sulfuric acid
+      (acid rain, pH below 5.6), damages lakes, forests, and buildings. Oxides
+      of nitrogen (NOx) — formed at high temperatures in engines, also cause
+      acid rain (nitric acid) and photochemical smog. Particulates (carbon
+      particles) — cause respiratory problems and reduce visibility. Catalytic
+      converters in cars reduce CO and NOx emissions using platinum/rhodium
+      catalysts. Water treatment: filtration (removes solid particles),
+      sedimentation (allows particles to settle), chlorination (kills
+      microorganisms). Water pollutants include nitrates from fertiliser runoff
+      (causes eutrophication), heavy metals from industry, and sewage.
+    worked_example: >-
+      Explain how oxides of nitrogen are formed in car engines and describe how
+      a catalytic converter reduces them.
+      Step 1: In the high temperature of the engine, nitrogen and oxygen from
+      the air react: N2 + O2 -> 2NO. Further reaction: 2NO + O2 -> 2NO2.
+      Step 2: NO and NO2 dissolve in rain to form nitric acid, contributing to
+      acid rain.
+      Step 3: In the catalytic converter, the catalyst (platinum/rhodium)
+      provides a surface where NOx is reduced: 2NO -> N2 + O2. Nitrogen gas
+      (harmless) and oxygen are released.
+      Step 4: CO is simultaneously oxidised: 2CO + O2 -> 2CO2.
+    your_turn_question: >-
+      A water sample from a lake has a pH of 4.5. Describe two likely causes of
+      this low pH and explain three effects on the lake ecosystem. Then suggest
+      one method to treat the lake water and raise its pH.
+    verification_question: >-
+      Why is carbon monoxide particularly dangerous to humans, and what is its
+      source in air pollution?
+    hint_ladder:
+      - 'Low pH could be caused by acid rain (SO2 and NOx dissolving in rainwater) or by acid mine drainage from nearby mining activity.'
+      - 'Effects: fish eggs fail to hatch at low pH, sensitive species (trout, mayflies) die, and aluminium leached from soil by acid water damages fish gills.'
+      - 'To raise pH: add powdered limestone (calcium carbonate) to the lake, which neutralises the acid: CaCO3 + 2H+ -> Ca2+ + H2O + CO2.'
+      - 'Answer: Causes — acid rain from SO2/NOx emissions or acid mine drainage. Effects — fish reproduction fails, sensitive species die, aluminium leaching damages gills. Treatment — add limestone (CaCO3) to neutralise acid. Carbon monoxide is dangerous because it binds to haemoglobin irreversibly, reducing the blood ability to carry oxygen, leading to suffocation. Its source is incomplete combustion of fossil fuels in engines and faulty heaters.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 10.3 Air pollution (Core and Supplement) and Section 10.4 Water and water pollution (Core and Supplement)'
+    standard_code: '0620-10.3,0620-10.4'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  carbon_cycle:
+    explanation: >-
+      The carbon cycle describes how carbon moves between the atmosphere,
+      biosphere, hydrosphere, and lithosphere. Key processes: (1) Photosynthesis
+      — plants remove CO2 from the atmosphere and convert it to glucose. (2)
+      Respiration — all living organisms break down glucose to release energy,
+      producing CO2. (3) Decomposition — bacteria and fungi break down dead
+      organisms, releasing CO2. (4) Combustion — burning fossil fuels releases
+      CO2 that was locked away millions of years ago. (5) Formation of fossil
+      fuels — dead organisms buried under pressure over millions of years form
+      coal, oil, and gas, removing carbon from the short-term cycle. (6) Ocean
+      absorption — oceans dissolve CO2, and marine organisms use it to make
+      shells (calcium carbonate). Human activities (burning fossil fuels,
+      deforestation) increase atmospheric CO2 faster than natural processes can
+      remove it, contributing to the enhanced greenhouse effect.
+    worked_example: >-
+      Explain how deforestation contributes to increased atmospheric CO2.
+      Step 1: Trees absorb CO2 by photosynthesis. Removing trees reduces the
+      rate of CO2 removal from the atmosphere.
+      Step 2: Felled trees are often burned or left to decompose, releasing
+      their stored carbon as CO2.
+      Step 3: Reduced forest area means less photosynthesis overall, so the
+      balance between CO2 removal (photosynthesis) and CO2 release (respiration,
+      combustion) is disrupted.
+      Step 4: The net effect is an increase in atmospheric CO2, contributing to
+      the enhanced greenhouse effect.
+    your_turn_question: >-
+      Describe five processes in the carbon cycle and for each state whether it
+      adds or removes CO2 from the atmosphere. Then explain why burning fossil
+      fuels has a greater impact on atmospheric CO2 than burning an equivalent
+      mass of recently living wood.
+    verification_question: >-
+      What is the difference between the short-term carbon cycle and the
+      long-term carbon cycle?
+    hint_ladder:
+      - 'Photosynthesis removes CO2. Respiration adds CO2. Decomposition adds CO2. Combustion adds CO2. Formation of fossil fuels removes CO2 (long-term).'
+      - 'Burning fossil fuels releases carbon that was locked away millions of years ago, adding new CO2 to the atmosphere. Burning recent wood releases CO2 that was recently absorbed by the tree during photosynthesis, so it is part of the short-term cycle and does not add extra carbon.'
+      - 'The short-term cycle involves years to centuries (photosynthesis, respiration, decomposition). The long-term cycle involves millions of years (fossil fuel formation, rock weathering).'
+      - 'Answer: Five processes — photosynthesis (removes CO2), respiration (adds CO2), decomposition (adds CO2), combustion (adds CO2), fossil fuel formation (removes CO2 long-term). Fossil fuel burning has a greater impact because it releases carbon that was removed from the atmosphere millions of years ago and locked underground, effectively adding new carbon to the active cycle. Burning recent wood only returns recently absorbed carbon, maintaining the existing balance. The short-term cycle operates over years (photosynthesis, respiration); the long-term cycle over millions of years (fossil fuel formation, geological processes).'
+    source_ref: 'Cambridge IGCSE Biology 0610, Section 19.3 Nutrient cycles (carbon cycle) and Cambridge IGCSE Chemistry 0620, Section 10.2 The atmosphere'
+    standard_code: '0610-19.3,0620-10.2'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  energy_resources:
+    explanation: >-
+      Non-renewable energy resources are finite and will run out: coal, oil,
+      natural gas (fossil fuels, produce CO2 when burned), and nuclear (uses
+      uranium, produces radioactive waste but no CO2). Renewable resources will
+      not run out: solar (photovoltaic cells convert sunlight to electricity,
+      intermittent, no emissions), wind (turbines generate electricity,
+      intermittent, no emissions), hydroelectric (dam stores water, released
+      through turbines, reliable but floods valleys), geothermal (heat from
+      Earth's interior, limited to volcanic regions), biomass (burning organic
+      matter, renewable if replanted, produces CO2 but balanced by
+      photosynthesis). Energy transfers: fuel -> thermal energy -> mechanical
+      energy (turbine) -> electrical energy (generator). Efficiency = useful
+      energy output / total energy input x 100%. No energy transfer is 100%
+      efficient — some energy is always lost as waste heat.
+    worked_example: >-
+      A wind turbine converts 1500 J of kinetic energy from wind into 450 J of
+      electrical energy. Calculate the efficiency and explain where the wasted
+      energy goes.
+      Step 1: Efficiency = useful output / total input = 450/1500 = 0.30 = 30%.
+      Step 2: Wasted energy = 1500 - 450 = 1050 J (70%).
+      Step 3: Wasted energy is lost as heat due to friction in the turbine
+      bearings and generator, and as kinetic energy of the air leaving the
+      turbine (not all wind energy can be captured — the Betz limit).
+    your_turn_question: >-
+      Compare fossil fuels and solar power as energy resources, giving two
+      advantages and two disadvantages of each. Then explain why a country might
+      choose to use a mix of energy resources rather than relying on a single
+      type.
+    verification_question: >-
+      How do you calculate the efficiency of an energy transfer, and why can it
+      never be 100%?
+    hint_ladder:
+      - 'Fossil fuels advantages: reliable (produce electricity on demand), high energy density. Disadvantages: non-renewable, produce CO2 and other pollutants.'
+      - 'Solar advantages: renewable, no emissions during operation. Disadvantages: intermittent (only works in daylight and depends on weather), requires large areas for significant output.'
+      - 'A country uses a mix because different resources complement each other — fossil fuels or nuclear provide baseload reliability, while renewables reduce emissions and dependence on imported fuel.'
+      - 'Answer: Fossil fuels — reliable and high energy density (advantages), non-renewable and polluting (disadvantages). Solar — renewable and clean (advantages), intermittent and area-intensive (disadvantages). A mix ensures reliability (baseload from non-renewables) while reducing emissions (renewables) and energy security (less dependence on imports). Efficiency = useful output / total input x 100%. It can never be 100% because some energy is always dissipated as waste heat due to friction, resistance, and other losses, consistent with the law of conservation of energy.'
+    source_ref: 'Cambridge IGCSE Physics 0625, Section 2.3 Energy resources (Core) and Cambridge IGCSE Chemistry 0620, Section 11.6 Alcohols (ethanol as a fuel)'
+    standard_code: '0625-2.3,0620-11.6'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  climate_greenhouse_effect:
+    explanation: >-
+      The natural greenhouse effect is essential for life: greenhouse gases (CO2,
+      water vapour, methane, nitrous oxide) in the atmosphere absorb infrared
+      radiation emitted by the Earth's surface and re-emit it in all directions,
+      including back toward the surface. This traps heat and keeps the Earth
+      about 30 degrees C warmer than it would be without an atmosphere. The
+      enhanced greenhouse effect is the additional warming caused by human
+      activities increasing greenhouse gas concentrations above natural levels —
+      burning fossil fuels (CO2), agriculture and deforestation (CO2, methane),
+      and industrial processes. Consequences of global climate change: rising
+      sea levels (thermal expansion of oceans + melting ice), more frequent and
+      severe extreme weather (storms, droughts, heatwaves), disruption of
+      ecosystems and loss of biodiversity, ocean acidification (CO2 dissolving in
+      seawater), and threats to food security. Mitigation strategies: transition
+      to renewable energy, carbon capture and storage, reforestation, energy
+      efficiency improvements.
+    worked_example: >-
+      Explain the molecular mechanism by which CO2 traps infrared radiation in
+      the atmosphere.
+      Step 1: The Earth's surface absorbs visible light from the Sun and warms
+      up.
+      Step 2: The warm surface emits infrared radiation (heat) outward.
+      Step 3: CO2 molecules in the atmosphere absorb this infrared radiation —
+      the energy causes the bonds in CO2 to vibrate.
+      Step 4: The vibrating CO2 molecules re-emit infrared radiation in all
+      directions, including back toward the Earth's surface.
+      Step 5: This re-emitted radiation warms the surface further, trapping heat
+      in the atmosphere.
+    your_turn_question: >-
+      Describe three consequences of the enhanced greenhouse effect and explain
+      how each is linked to increased atmospheric CO2. Then evaluate two
+      strategies for reducing atmospheric CO2, giving one advantage and one
+      limitation of each.
+    verification_question: >-
+      Why is the natural greenhouse effect described as essential for life, but
+      the enhanced greenhouse effect described as a problem?
+    hint_ladder:
+      - 'Three consequences: (1) Rising sea levels — melting ice caps and thermal expansion of warmer oceans. (2) More extreme weather — warmer atmosphere holds more water vapour, intensifying storms and rainfall. (3) Ocean acidification — excess CO2 dissolves in seawater forming carbonic acid, harming shell-forming organisms.'
+      - 'Strategy 1 — reforestation: advantage, trees absorb CO2 through photosynthesis and restore habitats; limitation, slow process and requires large land areas. Strategy 2 — carbon capture and storage (CCS): advantage, can remove CO2 from industrial emissions at source; limitation, expensive and storage sites must be carefully managed to prevent leakage.'
+      - 'Other strategies: renewable energy transition (reduces future CO2 but requires infrastructure investment), energy efficiency (reduces demand but may face behavioural barriers).'
+      - 'Answer: Three consequences — sea level rise (from melting ice and thermal expansion, caused by warming from increased CO2), extreme weather (warmer air holds more moisture, intensifying storms), ocean acidification (excess CO2 dissolves in oceans forming carbonic acid). Strategies — reforestation (absorbs CO2, but slow and land-intensive); CCS (captures CO2 at source, but expensive with leakage risk). The natural greenhouse effect is essential because without it the Earth would be about -18 degrees C, too cold for life. The enhanced greenhouse effect is a problem because it raises temperatures beyond natural levels, causing rapid climate change that ecosystems and human societies cannot adapt to quickly enough.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 10.2 The atmosphere (Supplement) and Cambridge IGCSE Physics 0625, Section 2.3 Energy resources'
+    standard_code: '0620-10.2,0625-2.3'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  environmental_plastics:
+    explanation: >-
+      Most plastics are made from addition polymers (e.g. polyethene, polypropene)
+      derived from crude oil. They are non-biodegradable because the strong C-C
+      bonds in polymer chains cannot be broken down by microorganisms.
+      Environmental problems: (1) Landfill — plastics persist for hundreds of
+      years, taking up space and potentially leaching chemicals into soil and
+      groundwater. (2) Ocean pollution — plastic waste accumulates in ocean
+      gyres, marine animals ingest or become entangled in plastic, and
+      microplastics enter food chains. (3) Burning — incineration of plastics
+      releases toxic gases (dioxins from PVC, HCl from chlorine-containing
+      plastics, CO2 contributing to climate change). Solutions: (1) Recycling —
+      sorting by polymer type, melting and remoulding, reduces waste and
+      conserves raw materials but requires energy and is limited by
+      contamination. (2) Biodegradable polymers — made from plant starch or
+      with hydrolysable bonds, broken down by microorganisms, but may require
+      specific composting conditions. (3) Source reduction — reducing packaging
+      and single-use plastics. (4) Incineration with energy recovery — burns
+      waste to generate electricity but still produces CO2 and may release
+      toxins.
+    worked_example: >-
+      Explain why polyethene is non-biodegradable and describe two environmental
+      problems caused by polyethene waste.
+      Step 1: Polyethene is an addition polymer with a backbone of strong C-C
+      single bonds.
+      Step 2: Microorganisms do not have enzymes capable of breaking these
+      strong, stable C-C bonds, so polyethene does not rot.
+      Step 3: Problem 1 — in landfill, polyethene persists for centuries,
+      taking up space.
+      Step 4: Problem 2 — in oceans, polyethene bags and fragments are
+      ingested by marine animals (turtles mistake bags for jellyfish), causing
+      injury or death, and microplastics accumulate in food chains.
+    your_turn_question: >-
+      Compare recycling and biodegradable polymers as solutions to plastic
+      pollution. Give two advantages and one disadvantage of each, and explain
+      which solution you think is more effective for reducing environmental
+      impact, with justification.
+    verification_question: >-
+      Why are addition polymers generally non-biodegradable while some
+      condensation polymers can be biodegradable?
+    hint_ladder:
+      - 'Recycling advantages: reduces waste sent to landfill, conserves crude oil (raw material for plastics). Disadvantage: requires sorting by polymer type and is limited by contamination and mixed plastic waste.'
+      - 'Biodegradable polymer advantages: break down naturally by microorganisms, made from renewable plant-based sources. Disadvantage: may require specific composting conditions (temperature, moisture) and can be more expensive to produce.'
+      - 'Both solutions have merits — recycling is more effective for existing plastic waste, while biodegradable polymers prevent future accumulation. The most effective approach is a combination: recycle existing plastics and replace single-use items with biodegradable alternatives.'
+      - 'Answer: Recycling — reduces landfill and conserves resources (advantages), but limited by sorting and contamination (disadvantage). Biodegradable polymers — decompose naturally and use renewable materials (advantages), but need specific conditions and cost more (disadvantage). Most effective: combine both — recycle existing waste and use biodegradable polymers for single-use items. Addition polymers have only strong C-C bonds in their backbone that microorganisms cannot break, so they are non-biodegradable. Some condensation polymers have hydrolysable bonds (e.g. ester or amide bonds) in their backbone that can be cleaved by water or enzymes, making them potentially biodegradable.'
+    source_ref: 'Cambridge IGCSE Chemistry 0620, Section 11.8 Polymers (Core 4-5, Supplement 6-11)'
+    standard_code: '0620-11.8'
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

@@ -1,21 +1,42 @@
 pack_id: cambridge_igcse_science_biology
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: science
+subject: biology
 level: igcse
 cluster: biology
-title: Cambridge IGCSE Science — Biology
-description: Cambridge IGCSE Science Biology topic covering cell structure and function,
-  characteristics of living things, genetics, ecology, and biological processes.
-source: Cambridge IGCSE Science; syllabus section 0610-1.1; iKnow generated content
-  pending official verification
+title: Cambridge IGCSE Biology (0610) — Core Science Cluster
+description: >-
+  Cambridge IGCSE Biology 0610 syllabus for 2023-2025. Covers cell structure,
+  biological molecules, enzymes, movement in and out of cells, plant nutrition
+  (photosynthesis), human nutrition, transport in plants and animals, respiration,
+  homeostasis, and inheritance. Calibrated to Core (grades C-G) and Extended
+  (grades A*-G) exam tiers, requiring recall of specific facts alongside
+  application, analysis, and data interpretation.
+source: "Cambridge IGCSE Biology 0610 syllabus for 2023, 2024 and 2025 — Cambridge Assessment International Education"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E (Core minimum): recalls basic biological facts and identifies
+    structures from diagrams. Can state definitions and simple word equations.
+    Limited explanation or application. Equivalent to Core Paper 1/3 threshold.'
+  D: 'Grade D (Core competent): recalls facts and can describe processes such as
+    diffusion and photosynthesis. Identifies structures and states functions.
+    Begins to link cause and effect in biological systems.'
+  C: 'Grade C (Core/Extended boundary): describes and explains biological processes
+    with correct terminology. Interprets simple data and graphs. Can compare
+    structures (e.g. plant vs animal cells) and explain adaptations. Core tier
+    maximum or Extended tier minimum.'
+  B: 'Grade B (Extended proficient): explains multi-step processes (e.g. enzyme
+    action, transpiration pull, double circulation) with correct terminology.
+    Interprets data, draws conclusions from experiments, and applies knowledge
+    to unfamiliar contexts. Uses balanced chemical equations where required.'
+  A: 'Grade A (Extended excellent): analyses complex biological scenarios, evaluates
+    experimental designs, and synthesises across topics (e.g. links osmosis to
+    transpiration to transport). Constructs detailed explanations of homeostatic
+    mechanisms, inheritance patterns, and enzyme kinetics with full justification.'
+  A*: 'Grade A* (Extended mastery): demonstrates extended abstract reasoning across
+    multiple syllabus sections. Evaluates and predicts outcomes of novel
+    experimental scenarios, applies principles of natural selection to new
+    contexts, and constructs coherent, evidence-based arguments integrating
+    biochemistry, physiology, and genetics. Full accuracy and precision.'
 status: ready

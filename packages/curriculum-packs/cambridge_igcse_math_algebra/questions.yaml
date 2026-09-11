@@ -1,50 +1,202 @@
 phases:
   anchor:
-    question: Solve 2x + 5 = 13. Show your steps.
+    question: >-
+      Solve the equation 5x - 7 = 2x + 14, and factorise x^2 + 7x + 12.
     sample_answers:
-      strong: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x = 4.'
-      weak: x is 4 because 8 divided by 2 is 4.
+      strong: >-
+        5x - 2x = 14 + 7, so 3x = 21, x = 7. For factorising: we need two
+        numbers that multiply to 12 and add to 7, which are 3 and 4. So
+        x^2 + 7x + 12 = (x + 3)(x + 4).
+      weak: >-
+        x = 7 and (x + 3)(x + 4).
   standard_practice:
-    question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
+    question: >-
+      (a) Solve the simultaneous equations 3x + 2y = 16 and 5x - 2y = 8.
+      (b) Simplify (x^2 - 9) / (x^2 + 2x - 15), showing all working.
     sample_answers:
-      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-      weak: It expands to x² + x - 6 and the answers are -3 and 2.
+      strong: >-
+        (a) Add the equations: 8x = 24, so x = 3. Substitute: 9 + 2y = 16,
+        2y = 7, y = 3.5. So x = 3, y = 3.5. (b) Factorise: x^2 - 9 =
+        (x + 3)(x - 3) and x^2 + 2x - 15 = (x + 5)(x - 3). Cancel (x - 3):
+        (x + 3)/(x + 5).
+      weak: >-
+        (a) x = 3, y = 3.5. (b) (x + 3)/(x + 5).
   transfer_challenge:
-    question: A rectangle has perimeter 28 cm and length 4 cm more than its width. Set up and solve equations to find the dimensions.
+    question: >-
+      A rectangular field has length (x + 5) metres and width (x - 2) metres.
+      The area of the field is 84 m^2. (a) Form and solve a quadratic equation
+      to find x. (b) Hence find the perimeter of the field. (c) A second field
+      has the same width but its length is 3 metres shorter. Find the area of
+      this second field.
     sample_answers:
-      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so 4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
-      weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
+      strong: >-
+        (a) Area = (x + 5)(x - 2) = x^2 + 3x - 10 = 84. So x^2 + 3x - 94 = 0.
+        Using the quadratic formula: x = (-3 + sqrt(9 + 376))/2 = (-3 + sqrt(385))/2
+        ≈ (-3 + 19.62)/2 ≈ 8.31 (taking positive root). (b) Length ≈ 13.31 m,
+        width ≈ 6.31 m. Perimeter ≈ 2(13.31 + 6.31) ≈ 39.24 m. (c) New length
+        ≈ 10.31 m, same width ≈ 6.31 m. Area ≈ 65.06 m^2.
+      weak: >-
+        (a) x = 8.31. (b) 39.24. (c) 65.
 concepts:
-  algebra:
-    explanation: 'Algebra lets us use letters to stand for unknown numbers so we can describe patterns and solve problems. A linear equation has the unknown to the first power, such as 2x + 5 = 13. The golden rule is to do the same operation to both sides until the unknown is isolated, then substitute your answer back to check it.
-
-
-      On a number-line, isolate the variable by reversing each operation in turn:
-
-      ```iknow-chart
-
-      kind: number-line
-
-      range: -5 10
-
-      mark: 4 label x
-
-      ```'
-    worked_example: 'Solve 3x + 4 = 16 and check the answer.
-
-      Step 1: Subtract 4 from both sides: 3x = 12.
-
-      Step 2: Divide both sides by 3: x = 4.
-
-      Step 3: Check: 3(4) + 4 = 12 + 4 = 16. ✓'
-    your_turn_question: Solve 5x − 7 = 18. Show each step and check your answer.
-    verification_question: After isolating x in 5x − 7 = 18, what value should you get when you substitute it back?
+  linear_equations:
+    explanation: >-
+      A linear equation in one unknown has variables with power 1 only. To
+      solve, collect like terms, move variable terms to one side and constants
+      to the other, then divide by the coefficient. When brackets are present,
+      expand them first. When the equation has fractional coefficients,
+      multiply through by the LCD to clear fractions before solving.
+    worked_example: >-
+      Solve 2(x - 5) = 3(x + 1).
+      Step 1: Expand both sides: 2x - 10 = 3x + 3.
+      Step 2: Collect x terms: -10 - 3 = 3x - 2x.
+      Step 3: -13 = x, so x = -13.
+      Check: 2(-13 - 5) = 2(-18) = -36. 3(-13 + 1) = 3(-12) = -36. Correct.
+    your_turn_question: >-
+      Solve the equation (3x + 1)/4 - (x - 2)/3 = 2, showing all working.
+    verification_question: >-
+      When solving an equation with fractional coefficients, what is the first
+      step and why?
     hint_ladder:
-    - 'Picture a number-line: start at 5x, move 7 left to reach 18. Reverse the move first.'
-    - Add 7 to both sides to undo the subtraction.
-    - Divide both sides by 5 to undo the multiplication.
-    - 'Answer: x = 5. Check: 5(5) − 7 = 25 − 7 = 18. ✓'
-    source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-2.1; iKnow generated content pending official verification
-    standard_code: 0580-2.1
+      - 'Multiply through by the LCD of 12 to clear fractions.'
+      - 'Expand: 3(3x + 1) - 4(x - 2) = 24.'
+      - 'Simplify: 9x + 3 - 4x + 8 = 24, so 5x + 11 = 24.'
+      - 'Answer: 5x = 13, x = 13/5 = 2.6.'
+    source_ref: 0580 syllabus C2.5 — derive and solve simple linear equations
+    standard_code: 0580-C2.5
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  quadratic_factorisation:
+    explanation: >-
+      To factorise a quadratic x^2 + bx + c, find two numbers that multiply to
+      c and add to b. For ax^2 + bx + c with a > 1, use the AC method: find two
+      numbers that multiply to ac and add to b, split the middle term, then
+      factorise in pairs. Difference of two squares: a^2 - b^2 = (a + b)(a - b).
+      Perfect square: a^2 + 2ab + b^2 = (a + b)^2.
+    worked_example: >-
+      Factorise 2x^2 + 7x + 3.
+      Step 1: AC = 2*3 = 6. Find two numbers multiplying to 6 and adding to 7: 6 and 1.
+      Step 2: Split middle term: 2x^2 + 6x + x + 3.
+      Step 3: Factorise in pairs: 2x(x + 3) + 1(x + 3).
+      Step 4: = (2x + 1)(x + 3).
+    your_turn_question: >-
+      Factorise 6x^2 - 11x - 10, and hence solve 6x^2 - 11x - 10 = 0.
+    verification_question: >-
+      How do you check that your factorisation of a quadratic is correct?
+    hint_ladder:
+      - 'Use the AC method: AC = 6*(-10) = -60. Find two numbers multiplying to -60 and adding to -11.'
+      - 'The numbers are -15 and 4. Split: 6x^2 - 15x + 4x - 10.'
+      - 'Factorise in pairs: 3x(2x - 5) + 2(2x - 5) = (3x + 2)(2x - 5).'
+      - 'Answer: (3x + 2)(2x - 5) = 0, so x = -2/3 or x = 5/2.'
+    source_ref: 0580 syllabus E2.2 — factorise ax^2 + bx + c, a^2 - b^2, a^2 + 2ab + b^2
+    standard_code: 0580-E2.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  simultaneous_equations:
+    explanation: >-
+      To solve simultaneous linear equations, use elimination (multiply to
+      match coefficients, then add or subtract) or substitution (rearrange one
+      equation and substitute into the other). For one linear and one
+      quadratic, always use substitution: rearrange the linear for one
+      variable, substitute into the quadratic, and solve the resulting
+      quadratic equation. You will get two pairs of solutions.
+    worked_example: >-
+      Solve y = x - 1 and y = x^2 - 4x + 3 simultaneously.
+      Step 1: Substitute y = x - 1 into the quadratic: x - 1 = x^2 - 4x + 3.
+      Step 2: Rearrange: x^2 - 5x + 4 = 0.
+      Step 3: Factorise: (x - 1)(x - 4) = 0, so x = 1 or x = 4.
+      Step 4: When x = 1, y = 0. When x = 4, y = 3.
+      Solutions: (1, 0) and (4, 3).
+    your_turn_question: >-
+      Solve simultaneously: y = 2x + 1 and x^2 + y^2 = 10. Give your answers
+      as coordinate pairs.
+    verification_question: >-
+      When solving a linear-quadratic simultaneous equation, why do you get
+      two solutions rather than one?
+    hint_ladder:
+      - 'Substitute y = 2x + 1 into x^2 + y^2 = 10.'
+      - 'Expand: x^2 + (2x + 1)^2 = 10, so x^2 + 4x^2 + 4x + 1 = 10.'
+      - 'Simplify: 5x^2 + 4x - 9 = 0. Factorise or use the formula.'
+      - 'Answer: (5x + 9)(x - 1) = 0, so x = -9/5 or x = 1. Points: (1, 3) and (-1.8, -2.6).'
+    source_ref: 0580 syllabus E2.5 — simultaneous equations including one linear and one quadratic
+    standard_code: 0580-E2.5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  algebraic_fractions:
+    explanation: >-
+      To simplify an algebraic fraction, factorise both the numerator and
+      denominator fully, then cancel common factors. To add or subtract
+      algebraic fractions, find a common denominator, rewrite each fraction,
+      combine the numerators, and simplify. To multiply, multiply numerators
+      and denominators separately, then cancel. To divide, multiply by the
+      reciprocal of the divisor.
+    worked_example: >-
+      Simplify (x^2 + 5x + 6) / (x^2 - 4).
+      Step 1: Factorise numerator: x^2 + 5x + 6 = (x + 2)(x + 3).
+      Step 2: Factorise denominator: x^2 - 4 = (x + 2)(x - 2).
+      Step 3: Cancel (x + 2): (x + 3)/(x - 2).
+    your_turn_question: >-
+      Simplify fully: (2x^2 + 5x - 3) / (4x^2 - 1).
+    verification_question: >-
+      What must you do before cancelling terms in an algebraic fraction?
+    hint_ladder:
+      - 'Factorise the numerator: 2x^2 + 5x - 3. AC = -6, numbers are 6 and -1.'
+      - 'Split: 2x^2 + 6x - x - 3 = 2x(x + 3) - 1(x + 3) = (2x - 1)(x + 3).'
+      - 'Factorise denominator: 4x^2 - 1 = (2x - 1)(2x + 1).'
+      - 'Answer: Cancel (2x - 1): (x + 3)/(2x + 1).'
+    source_ref: 0580 syllabus E2.3 — manipulate algebraic fractions, factorise and simplify rational expressions
+    standard_code: 0580-E2.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  indices_and_standard_form:
+    explanation: >-
+      The laws of indices: x^a * x^b = x^(a+b), x^a / x^b = x^(a-b),
+      (x^a)^b = x^(ab), x^0 = 1, x^(-n) = 1/x^n, x^(1/n) = nth root of x,
+      x^(m/n) = (nth root of x)^m. To solve an equation like 2^(3x) = 16,
+      write both sides with the same base: 16 = 2^4, so 3x = 4, x = 4/3.
+    worked_example: >-
+      Simplify (2x^3)^4 / (4x^2)^3, giving your answer with positive indices.
+      Step 1: Expand powers: (2x^3)^4 = 16x^12 and (4x^2)^3 = 64x^6.
+      Step 2: Divide: 16x^12 / 64x^6 = (16/64) * x^(12-6) = (1/4) * x^6.
+      Step 3: = x^6/4.
+    your_turn_question: >-
+      Simplify (3x^(-2))^3 / (x^4)^(-1), giving your answer with positive
+      indices.
+    verification_question: >-
+      What is the relationship between a fractional index and a root?
+    hint_ladder:
+      - 'Expand each bracket: (3x^(-2))^3 = 27x^(-6) and (x^4)^(-1) = x^(-4).'
+      - 'Divide: 27x^(-6) / x^(-4) = 27x^(-6-(-4)) = 27x^(-2).'
+      - 'Convert to positive index: 27/x^2.'
+      - 'Answer: 27/x^2.'
+    source_ref: 0580 syllabus E2.4 — positive, negative, zero, and fractional indices; rules of indices
+    standard_code: 0580-E2.4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  rearranging_formulae:
+    explanation: >-
+      To rearrange a formula, treat it like an equation. Isolate the new
+      subject by applying inverse operations. If the subject appears twice,
+      collect all subject terms on one side and factorise. If the subject is
+      inside brackets or under a square root, undo the outermost operation
+      first.
+    worked_example: >-
+      Make x the subject of y = (3x + 5)/(x - 2).
+      Step 1: Multiply both sides by (x - 2): y(x - 2) = 3x + 5.
+      Step 2: Expand: xy - 2y = 3x + 5.
+      Step 3: Collect x terms: xy - 3x = 2y + 5.
+      Step 4: Factorise: x(y - 3) = 2y + 5.
+      Step 5: x = (2y + 5)/(y - 3).
+    your_turn_question: >-
+      Make t the subject of the formula v = u + at.
+    verification_question: >-
+      When the subject of a formula appears in two terms, what technique do
+      you use to isolate it?
+    hint_ladder:
+      - 'Subtract u from both sides: v - u = at.'
+      - 'Divide both sides by a.'
+      - 't = (v - u)/a.'
+      - 'Answer: t = (v - u)/a.'
+    source_ref: 0580 syllabus E2.1 — construct and rearrange complicated formulae and equations
+    standard_code: 0580-E2.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

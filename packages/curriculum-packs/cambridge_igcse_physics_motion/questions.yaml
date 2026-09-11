@@ -1,85 +1,236 @@
-anchor:
-  question: A train travels 180 km in 3 hours. Calculate the average speed, then explain what the answer
-    means for the journey.
-  sample_answers:
-    strong: average speed = distance / time = 180 / 3 = 60 km/h. It means the train covers 60 kilometres
-      each hour on average over the whole trip.
-    weak: It is 60 because 180 divided by 3 is 60.
-standard_practice:
-  question: A 4 kg trolley has a resultant force of 14 N acting on it. Explain how to find the acceleration,
-    and describe what would happen if the mass doubled while the force stayed the same.
-  sample_answers:
-    strong: Use F = ma, so a = F / m = 14 / 4 = 3.5 m/s². If the mass doubled and the force stayed the
-      same, the acceleration would halve because acceleration is inversely proportional to mass for a
-      fixed force.
-    weak: You divide force by mass, and bigger mass means smaller acceleration.
-transfer_challenge:
-  question: A speed-time graph rises evenly from 0 m/s to 20 m/s in 8 s, stays flat for 6 s, then drops
-    back to 0 m/s in 4 s. Explain the meaning of the gradients and flat section, and describe how you
-    would find the distance travelled from the graph.
-  sample_answers:
-    strong: The gradient gives acceleration, so the rising section shows positive acceleration and the
-      falling section shows deceleration. The flat section means constant speed. The distance is the area
-      under the graph, so I would split it into shapes and add them together.
-    weak: The steep bits mean acceleration and the flat bit means it keeps going.
+phases:
+  anchor:
+    question: >-
+      A runner jogs 400 m in 80 s at constant speed. (a) Calculate the runner's
+      speed. (b) State whether the runner's velocity is constant during a
+      single lap of a 400 m circular track and explain your answer.
+    sample_answers:
+      strong: >-
+        (a) speed = distance / time = 400 / 80 = 5.0 m/s.
+        (b) The velocity is NOT constant. Even though the speed is constant at
+        5.0 m/s, the runner is continually changing direction around the circular
+        track. Since velocity is speed in a given direction, the changing
+        direction means the velocity is changing.
+      weak: >-
+        (a) 5 m/s. (b) Yes it is constant because the speed doesn't change.
+  standard_practice:
+    question: >-
+      A train accelerates uniformly from rest to 25 m/s in 50 s, then travels at
+      constant speed for 120 s, then decelerates uniformly to rest in 30 s.
+      (a) Calculate the acceleration during the first phase.
+      (b) Draw a sketch speed-time graph and label the three phases.
+      (c) Calculate the total distance travelled during all three phases.
+      (d) Calculate the average speed for the entire journey.
+    sample_answers:
+      strong: >-
+        (a) a = Δv/Δt = 25/50 = 0.50 m/s^2.
+        (b) Graph: straight line from (0,0) to (50,25), horizontal line from
+        (50,25) to (170,25), straight line from (170,25) to (200,0).
+        (c) Phase 1 distance = 1/2 x 25 x 50 = 625 m. Phase 2 distance =
+        25 x 120 = 3000 m. Phase 3 distance = 1/2 x 25 x 30 = 375 m.
+        Total = 625 + 3000 + 375 = 4000 m.
+        (d) Total time = 200 s. Average speed = 4000/200 = 20 m/s.
+      weak: >-
+        (a) 0.5 m/s^2. (c) About 4000 m. (d) 20 m/s.
+  transfer_challenge:
+    question: >-
+      A skydiver jumps from a helicopter and falls vertically. Initially air
+      resistance is negligible. After 5.0 s, air resistance becomes significant
+      and the skydiver eventually reaches terminal velocity. The skydiver then
+      opens a parachute and decelerates to a new, lower terminal velocity.
+      (a) Calculate the speed of the skydiver after 5.0 s of free fall
+      (g = 9.8 m/s^2, ignore air resistance for this part).
+      (b) Sketch a speed-time graph for the entire descent, labelling the three
+      key phases: initial acceleration, first terminal velocity, and parachute
+      descent. Explain the shape of each section.
+      (c) Explain, in terms of forces, why the skydiver reaches a terminal
+      velocity and why it is lower after the parachute opens.
+    sample_answers:
+      strong: >-
+        (a) v = u + at = 0 + 9.8 x 5.0 = 49 m/s.
+        (b) The graph starts as a straight line with gradient 9.8 m/s^2
+        (constant acceleration due to gravity, air resistance negligible). It
+        then curves with decreasing gradient as air resistance increases, until
+        it becomes horizontal at the first terminal velocity (around 50-55 m/s).
+        When the parachute opens, the speed drops steeply (deceleration) as drag
+        suddenly increases, then levels off at a new lower horizontal line (the
+        second, lower terminal velocity, around 5-8 m/s).
+        (c) At terminal velocity, the upward air resistance (drag) equals the
+        downward weight, so the resultant force is zero and acceleration is
+        zero. The parachute greatly increases surface area, which increases drag
+        at any given speed. Therefore the speed at which drag equals weight is
+        much lower, giving a lower terminal velocity.
+      weak: >-
+        (a) 49 m/s. (b) It goes up then flat. (c) The parachute slows you down
+        because it is bigger.
 concepts:
-  motion:
-    explanation: Motion is described by speed, velocity and acceleration. Average speed is total distance
-      ÷ total time. Acceleration is the rate of change of velocity.
-    worked_example: 'A car travels 90 m in 10 s.
-
-      Step 1: average speed = total distance ÷ total time.
-
-      Step 2: v = 90/10 = 9 m/s.'
-    your_turn_question: 'A cyclist travels 150 m in 30 s. Find the average speed (answer: 5 m/s).'
-    verification_question: Does v = d/t give 5 m/s?
+  speed_velocity_definition:
+    explanation: >-
+      Speed is a scalar quantity defined as distance travelled per unit time
+      (v = s/t), measured in m/s. Velocity is a vector quantity — speed in a
+      given direction. Average speed = total distance travelled / total time
+      taken. Two objects can have the same speed but different velocities if
+      they move in different directions. Distance, speed, time, mass, energy
+      and temperature are scalars. Force, weight, velocity, acceleration, and
+      momentum are vectors.
+    worked_example: >-
+      A car travels 120 m north in 8.0 s, then 80 m south in 4.0 s. Calculate
+      (a) the average speed and (b) the average velocity for the whole journey.
+      Step 1: Total distance = 120 + 80 = 200 m. Total time = 8.0 + 4.0 = 12 s.
+      Average speed = 200/12 = 16.7 m/s.
+      Step 2: Displacement = 120 - 80 = 40 m north. Average velocity =
+      displacement / time = 40/12 = 3.33 m/s north.
+    your_turn_question: >-
+      A cyclist rides 6.0 km east in 20 min, then 2.0 km west in 10 min.
+      Calculate (a) the average speed in m/s and (b) the average velocity in m/s.
+    verification_question: >-
+      Explain the difference between speed and velocity. Is it possible for an
+      object to have constant speed but changing velocity? Give an example.
     hint_ladder:
-    - What is average speed?
-    - Total distance ÷ total time.
-    - Divide 150 by 30.
-    - 'Answer: 5 m/s.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion); iKnow generated content
-      pending official verification
-    standard_code: 0625-1.1
-    verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  forces:
-    explanation: Forces change motion. Newton's second law F = ma relates net force to mass and acceleration.
-      A larger force gives a larger acceleration for the same mass.
-    worked_example: 'A 2 kg object accelerates at 3 m/s².
-
-      Step 1: F = ma.
-
-      Step 2: F = 2 × 3 = 6 N.'
-    your_turn_question: 'A 4 kg object accelerates at 2 m/s². Find the force (answer: 8 N).'
-    verification_question: Does F = ma give 8 N?
-    hint_ladder:
-    - What is Newton's second law?
-    - F = ma.
-    - Multiply 4 by 2.
-    - 'Answer: 8 N.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.2 (Forces); iKnow generated content
-      pending official verification
+      - 'Convert distances to metres and times to seconds first.'
+      - 'Average speed = total distance / total time (a scalar).'
+      - 'Average velocity = displacement / total time (a vector: include
+        direction).'
+      - 'Answer: (a) Total distance = 8000 m, total time = 1800 s, average
+        speed = 4.44 m/s. (b) Displacement = 4000 m east, average velocity =
+        2.22 m/s east.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core items 1-3
     standard_code: 0625-1.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  graphs:
-    explanation: Motion graphs show how distance or speed changes with time. On a distance-time graph,
-      the gradient is speed. On a speed-time graph, the gradient is acceleration and the area is distance.
-    worked_example: 'A distance-time graph rises 40 m over 8 s.
-
-      Step 1: speed = gradient.
-
-      Step 2: speed = 40/8 = 5 m/s.'
-    your_turn_question: 'A distance-time graph rises 60 m over 12 s. Find the speed (answer: 5 m/s).'
-    verification_question: Does gradient = rise/run give 5 m/s?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  distance_time_graphs:
+    explanation: >-
+      A distance-time graph shows how far an object has travelled from a starting
+      point as time passes. A horizontal line means the object is at rest
+      (zero speed). A straight line with a positive gradient means constant
+      speed — the gradient equals the speed. A curved line with increasing
+      gradient means accelerating; a curved line with decreasing gradient means
+      decelerating. For a curved section, the instantaneous speed at any point
+      is found by drawing a tangent to the curve at that point and finding its
+      gradient.
+    worked_example: >-
+      A distance-time graph shows a straight line from (0, 0) to (10, 200) for
+      an object. Calculate the speed.
+      Step 1: Gradient = rise / run = (200 - 0) / (10 - 0) = 200 / 10.
+      Step 2: Speed = gradient = 20 m/s.
+    your_turn_question: >-
+      A distance-time graph shows a straight line from (0, 0) to (5.0, 150).
+      Calculate the speed. Then state what a horizontal section after t = 5.0 s
+      would indicate.
+    verification_question: >-
+      On a distance-time graph, what does the gradient of the line represent,
+      and what does a horizontal line indicate?
     hint_ladder:
-    - What does the gradient of a distance-time graph give?
-    - Speed.
-    - Divide the rise by the run.
-    - 'Answer: 5 m/s.'
-    source_ref: Cambridge IGCSE Physics (0625), syllabus section 1.1 (Motion graphs); iKnow generated
-      content pending official verification
-    standard_code: 0625-1.1
+      - 'Speed = gradient = (change in distance) / (change in time).'
+      - Read the coordinates from the graph.
+      - 'A horizontal line means zero gradient, so the object is at rest.'
+      - 'Answer: Speed = 150/5.0 = 30 m/s. A horizontal section means the
+        object has stopped.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core items 4-6
+    standard_code: 0625-1.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  speed_time_graphs:
+    explanation: >-
+      A speed-time graph shows how an object's speed changes over time. The
+      gradient of the line gives the acceleration. A horizontal line means
+      constant speed (zero acceleration). A straight line with positive gradient
+      means constant acceleration. A straight line with negative gradient means
+      constant deceleration. A curved line means changing acceleration. The area
+      under the speed-time graph gives the distance travelled. For constant
+      acceleration, the area is a triangle or trapezium.
+    worked_example: >-
+      A speed-time graph shows a straight line from (0, 0) to (8.0, 24), then a
+      horizontal line from (8.0, 24) to (20, 24). Calculate (a) the acceleration
+      and (b) the total distance travelled.
+      Step 1: Acceleration = gradient = (24 - 0) / (8.0 - 0) = 24/8.0 = 3.0 m/s^2.
+      Step 2: Phase 1 distance = area of triangle = 1/2 x 8.0 x 24 = 96 m.
+      Phase 2 distance = area of rectangle = 12 x 24 = 288 m.
+      Total = 96 + 288 = 384 m.
+    your_turn_question: >-
+      A speed-time graph shows a straight line from (0, 30) to (10, 0).
+      Calculate (a) the deceleration and (b) the distance travelled during this
+      time.
+    verification_question: >-
+      On a speed-time graph, what two physical quantities can you determine
+      from the graph, and how do you calculate each?
+    hint_ladder:
+      - 'Deceleration = gradient = (0 - 30) / (10 - 0) = -3.0 m/s^2.'
+      - The negative sign indicates deceleration.
+      - 'Distance = area under the graph = area of triangle = 1/2 x base x
+        height.'
+      - 'Answer: (a) 3.0 m/s^2 (deceleration). (b) Distance = 1/2 x 10 x 30
+        = 150 m.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core items 4-5,7 and Supplement items 9-12
+    standard_code: 0625-1.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  acceleration_calculations:
+    explanation: >-
+      Acceleration is defined as the change in velocity per unit time:
+      a = Δv/Δt, measured in m/s^2. If an object speeds up, acceleration is
+      positive. If it slows down, acceleration is negative (deceleration). For
+      constant acceleration, v = u + at, and the distance travelled can be found
+      from the area under a speed-time graph or using average speed:
+      distance = ((u + v) / 2) x t. These equations apply to any motion with
+      constant acceleration, including free fall under gravity (g ≈ 9.8 m/s^2).
+    worked_example: >-
+      A car decelerates from 24 m/s to 6.0 m/s in 6.0 s. Calculate the
+      deceleration and the distance travelled.
+      Step 1: a = (v - u) / t = (6.0 - 24) / 6.0 = -18 / 6.0 = -3.0 m/s^2.
+      The deceleration is 3.0 m/s^2.
+      Step 2: Distance = average speed x time = ((24 + 6.0) / 2) x 6.0
+      = 15 x 6.0 = 90 m.
+    your_turn_question: >-
+      A motorcycle accelerates from 12 m/s to 28 m/s in 4.0 s. Calculate the
+      acceleration and the distance travelled.
+    verification_question: >-
+      What is the difference between acceleration and deceleration in terms of
+      the sign of a? How do you calculate distance travelled during constant
+      acceleration?
+    hint_ladder:
+      - 'Use a = (v - u) / t with the final and initial velocities.'
+      - 'Distance = average speed x time, where average speed = (u + v) / 2.'
+      - 'Check units: acceleration in m/s^2, distance in m.'
+      - 'Answer: a = (28 - 12) / 4.0 = 4.0 m/s^2. Distance = ((12 + 28) / 2) x
+        4.0 = 20 x 4.0 = 80 m.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Supplement items 9-12
+    standard_code: 0625-1.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  free_fall_terminal_velocity:
+    explanation: >-
+      Near the Earth's surface, the acceleration of free fall g is approximately
+      constant at 9.8 m/s^2. An object falling in a vacuum accelerates at g
+      continuously. In air, the object experiences air resistance (drag) which
+      increases with speed. Initially, drag is small and the net downward force
+      is nearly equal to the weight, so acceleration is nearly g. As speed
+      increases, drag increases until it equals the weight. At this point the
+      resultant force is zero, acceleration is zero, and the object falls at a
+      constant speed called terminal velocity. A larger surface area (e.g. a
+      parachute) increases drag at any given speed, so terminal velocity is
+      lower.
+    worked_example: >-
+      A ball is dropped from rest and falls freely (ignore air resistance).
+      Calculate (a) its speed after 3.0 s and (b) the distance fallen in 3.0 s.
+      (g = 9.8 m/s^2)
+      Step 1: v = u + at = 0 + 9.8 x 3.0 = 29.4 m/s ≈ 29 m/s.
+      Step 2: Distance = average speed x time = ((0 + 29.4) / 2) x 3.0
+      = 14.7 x 3.0 = 44.1 m ≈ 44 m.
+    your_turn_question: >-
+      A stone is dropped from a cliff and takes 2.5 s to reach the ground
+      (ignore air resistance, g = 9.8 m/s^2). Calculate (a) the speed just
+      before impact and (b) the height of the cliff.
+    verification_question: >-
+      Explain in terms of forces why a falling object reaches terminal velocity.
+      What is the resultant force at terminal velocity?
+    hint_ladder:
+      - 'Use v = u + at with u = 0, a = g = 9.8 m/s^2.'
+      - 'For distance, use average speed x time: (0 + v) / 2 x t.'
+      - Remember the stone starts from rest.
+      - 'Answer: (a) v = 9.8 x 2.5 = 24.5 m/s ≈ 25 m/s. (b) Distance = (0 +
+        24.5)/2 x 2.5 = 12.25 x 2.5 = 30.6 m ≈ 31 m.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 1.2 Motion, Core item 8 and Supplement item 13
+    standard_code: 0625-1.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

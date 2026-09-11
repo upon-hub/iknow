@@ -1,48 +1,251 @@
 phases:
   anchor:
-    question: Calculate the mean of 5, 6, 8, 9, 12.
+    question: >-
+      (a) The marks of 7 students are: 45, 52, 38, 67, 52, 49, 61. Find the
+      mean, median, mode, and range. (b) A fair six-sided die is rolled
+      once. Find the probability of rolling a number greater than 4.
     sample_answers:
-      strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
-      weak: Mean is 8 because 40 divided by 5 is 8.
+      strong: >-
+        (a) Mean = (45+52+38+67+52+49+61)/7 = 364/7 = 52. Median: ordered
+        data is 38, 45, 49, 52, 52, 61, 67. Median (4th value) = 52. Mode
+        = 52 (appears twice). Range = 67 - 38 = 29. (b) Numbers greater
+        than 4: 5 and 6, so 2 outcomes out of 6. P = 2/6 = 1/3.
+      weak: >-
+        (a) Mean 52, median 52, mode 52, range 29. (b) 1/3.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
+    question: >-
+      The table shows the masses (m kg) of 80 students:
+      40 <= m < 50: 8 students
+      50 <= m < 55: 15 students
+      55 <= m < 60: 24 students
+      60 <= m < 70: 20 students
+      70 <= m < 80: 13 students
+      (a) Draw a histogram to represent this data, showing frequency density
+      on the vertical axis. (b) Calculate an estimate for the mean mass.
+      (c) Construct a cumulative frequency table and draw a cumulative
+      frequency curve. Use your curve to estimate the median and the
+      interquartile range.
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-      weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
+      strong: >-
+        (a) Frequency densities: 8/10=0.8, 15/5=3.0, 24/5=4.8, 20/10=2.0,
+        13/10=1.3. Plot with class boundaries on x-axis and frequency
+        density on y-axis, bars touching. (b) Midpoints: 45, 52.5, 57.5,
+        65, 75. Sum of f*x = 8*45 + 15*52.5 + 24*57.5 + 20*65 + 13*75 =
+        360 + 787.5 + 1380 + 1300 + 975 = 4802.5. Mean = 4802.5/80 ≈ 60.0 kg.
+        (c) Cumulative frequencies: 8, 23, 47, 67, 80. Plot at upper class
+        boundaries: 50, 55, 60, 70, 80. Median ≈ 58 kg (at CF=40). Q1 ≈ 53
+        (at CF=20). Q3 ≈ 65 (at CF=60). IQR ≈ 65 - 53 = 12 kg.
+      weak: >-
+        (a) Bars with frequency densities. (b) 60 kg. (c) Median 58, IQR 12.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
+    question: >-
+      A game costs $3 to play. A fair six-sided die is rolled. If the result
+      is a 6, the player wins $20. If the result is a 1 or 2, the player
+      wins $5. Otherwise, the player wins nothing. (a) Calculate the
+      expected winnings per game. (b) Determine whether the game is fair,
+      explaining your reasoning. (c) If the game is played 500 times,
+      estimate the total profit or loss for the game organiser.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
-      weak: The mean is 69.8 which is lower than most marks.
+      strong: >-
+        (a) Expected winnings = (1/6)(20) + (2/6)(5) + (3/6)(0) = 20/6 +
+        10/6 + 0 = 30/6 = $5. (b) The game is not fair. The player pays $3
+        to play but expects to win $5, so the expected net gain per game is
+        $2 in the player's favour. For a fair game, the cost should equal
+        the expected winnings, i.e. $5. (c) Organiser collects 500 * $3 =
+        $1500. Expected payout = 500 * $5 = $2500. Expected loss for
+        organiser = $2500 - $1500 = $1000.
+      weak: >-
+        (a) $5. (b) Not fair, player gains. (c) Loss $1000.
 concepts:
-  statistics:
-    explanation: 'Statistics is the study of data: how to collect it, display it, summarise it, and interpret it fairly. Key summaries are the mean, median, and mode for centre, and the range for spread. Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain).
-
-
-      Summarise data in a table:
-
-      ```iknow-table
-
-      | Value | 5 | 8 | 9 | 12 | 16 |
-
-      |-------|---|---|---|---|---|
-
-      ```'
-    worked_example: 'Find the mean and range of 5, 8, 9, 12, 16.
-
-      Step 1: Sum = 5 + 8 + 9 + 12 + 16 = 50.
-
-      Step 2: Mean = 50 ÷ 5 = 10.
-
-      Step 3: Range = largest − smallest = 16 − 5 = 11.'
-    your_turn_question: Calculate the mean and range of 7, 11, 13, 18, 21.
-    verification_question: Does the mean always have to be one of the data values?
+  averages_and_spread:
+    explanation: >-
+      The three averages: mean (sum of values divided by count), median
+      (middle value when ordered), mode (most frequent value). For grouped
+      data, estimate the mean using midpoints: mean = sum(f * midpoint) /
+      sum(f). The range is the difference between the maximum and minimum.
+      Quartiles divide the data into four parts: Q1 (25th percentile),
+      Q2 (median, 50th percentile), Q3 (75th percentile). The interquartile
+      range (IQR) is Q3 - Q1 and is resistant to outliers.
+    worked_example: >-
+      Data: 12, 15, 18, 22, 22, 25, 30.
+      Ordered: 12, 15, 18, 22, 22, 25, 30.
+      Mean = (12+15+18+22+22+25+30)/7 = 144/7 ≈ 20.6.
+      Median = 22 (4th value). Mode = 22.
+      Range = 30 - 12 = 18. Q1 = 15, Q3 = 25. IQR = 25 - 15 = 10.
+    your_turn_question: >-
+      The number of goals scored in 8 matches: 0, 2, 1, 3, 2, 0, 1, 4.
+      Find the mean, median, mode, and range.
+    verification_question: >-
+      Why is the median sometimes preferred over the mean for skewed data?
     hint_ladder:
-    - Add all values to find the total.
-    - Divide the total by the number of values to get the mean.
-    - Subtract the smallest value from the largest to get the range.
-    - Mean = 14; range = 14.
-    source_ref: Cambridge IGCSE Mathematics; syllabus section 0580-4.1; iKnow generated content pending official verification
-    standard_code: 0580-4.1
+      - 'Order the data: 0, 0, 1, 1, 2, 2, 3, 4.'
+      - 'Mean = (0+0+1+1+2+2+3+4)/8 = 13/8 = 1.625. Median = mean of 4th and 5th values = (1+2)/2 = 1.5.'
+      - 'Mode = 0, 1, and 2 all appear twice — the data is bimodal/trimodal. Most commonly state 0, 1, 2.'
+      - 'Answer: Mean = 1.625, median = 1.5, modes = 0, 1, 2, range = 4 - 0 = 4.'
+    source_ref: 0580 syllabus C8 — mean, median, mode, range; E8 — quartiles, IQR
+    standard_code: 0580-C8
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  cumulative_frequency:
+    explanation: >-
+      A cumulative frequency table adds up frequencies as you go through the
+      classes. Plot cumulative frequency against the upper class boundary
+      with connected points to form a cumulative frequency curve (ogive).
+      From the ogive: the median is the value at cumulative frequency = n/2,
+      Q1 is at n/4, Q3 is at 3n/4. The IQR = Q3 - Q1. You can also estimate
+      how many values are above or below a given value by reading
+      horizontally from that value to the curve, then vertically to the
+      cumulative frequency axis.
+    worked_example: >-
+      A cumulative frequency curve reaches 80 at the top. To find the
+      median: locate cumulative frequency = 40 on the y-axis, draw
+      horizontally to the curve, then down to the x-axis. Reading: median
+      ≈ 58 kg. For Q1: locate CF = 20, read down: Q1 ≈ 53 kg. For Q3:
+      locate CF = 60, read down: Q3 ≈ 65 kg. IQR = 65 - 53 = 12 kg.
+    your_turn_question: >-
+      A cumulative frequency curve for 200 test scores reaches 200 at the
+      top. How would you use the curve to estimate the score achieved by the
+      top 25% of students?
+    verification_question: >-
+      On a cumulative frequency curve, what cumulative frequency value
+      corresponds to the median?
+    hint_ladder:
+      - 'The top 25% means the upper quartile boundary. That is at cumulative frequency 150 (200 - 50).'
+      - 'Locate CF = 150 on the y-axis.'
+      - 'Draw horizontally to the curve, then down to the x-axis.'
+      - 'Answer: The x-value at CF = 150 gives Q3. Scores above Q3 are the top 25%.'
+    source_ref: 0580 syllabus E8 — cumulative frequency, quartiles, percentiles
+    standard_code: 0580-E8
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  histograms:
+    explanation: >-
+      A histogram is used for continuous data with grouped frequencies. The
+      key difference from a bar chart is that in a histogram, the AREA of
+      each bar represents frequency, not the height. For equal class widths,
+      height is proportional to frequency. For unequal class widths, you must
+      calculate frequency density = frequency / class width, and plot
+      frequency density on the vertical axis. Bars in a histogram are
+      touching (no gaps) because the data is continuous.
+    worked_example: >-
+      A group of 50 students have heights with unequal class intervals:
+      140-150 cm (width 10): 8 students. FD = 8/10 = 0.8.
+      150-155 cm (width 5): 12 students. FD = 12/5 = 2.4.
+      155-160 cm (width 5): 15 students. FD = 15/5 = 3.0.
+      160-170 cm (width 10): 10 students. FD = 10/10 = 1.0.
+      170-190 cm (width 20): 5 students. FD = 5/20 = 0.25.
+      Plot class boundaries on x-axis, frequency density on y-axis.
+    your_turn_question: >-
+      A histogram has a bar from 20 to 25 on the x-axis with frequency
+      density 4.2, and another bar from 25 to 35 with frequency density 1.8.
+      Calculate the frequency represented by each bar.
+    verification_question: >-
+      Why do we use frequency density instead of frequency on the y-axis
+      of a histogram with unequal class widths?
+    hint_ladder:
+      - 'Frequency = frequency density * class width. This is the area of the bar.'
+      - 'First bar: width = 5, FD = 4.2. Frequency = 4.2 * 5 = 21.'
+      - 'Second bar: width = 10, FD = 1.8. Frequency = 1.8 * 10 = 18.'
+      - 'Answer: 21 and 18.'
+    source_ref: 0580 syllabus E8 — histograms with equal and unequal class intervals, frequency density
+    standard_code: 0580-E8
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  data_display_and_comparison:
+    explanation: >-
+      Different chart types suit different data: bar charts for categorical
+      data, pie charts for proportions of a whole, stem-and-leaf for small
+      numerical datasets (preserving original values), box-and-whisker plots
+      for comparing distributions using five-number summary (min, Q1,
+      median, Q3, max). When comparing distributions, comment on: a measure
+      of location (median or mean), a measure of spread (IQR or range), and
+      the shape (symmetric, skewed left, skewed right).
+    worked_example: >-
+      Compare two exam distributions using box plots:
+      Class A: min=35, Q1=48, median=62, Q3=72, max=88.
+      Class B: min=42, Q1=55, median=68, Q3=78, max=85.
+      Class B has a higher median (68 vs 62) so performed better on average.
+      Class A has a wider IQR (72-48=24 vs 78-55=23) so slightly more
+      variable. Class A has a wider range (53 vs 43) with a lower minimum.
+      Both distributions appear roughly symmetric.
+    your_turn_question: >-
+      Two football teams played 10 matches each. Team X scored goals with
+      a median of 2 and IQR of 2. Team Y scored with a median of 1 and IQR
+      of 3. Compare the performances of the two teams.
+    verification_question: >-
+      Which chart type preserves the original data values: a pie chart or
+      a stem-and-leaf plot?
+    hint_ladder:
+      - 'Compare medians: Team X median = 2, Team Y median = 1. Team X scores more goals on average.'
+      - 'Compare IQRs: Team X IQR = 2, Team Y IQR = 3. Team Y is more variable in goal scoring.'
+      - 'Combine: Team X is more consistent and scores more. Team Y is less consistent.'
+      - 'Answer: Team X is better on average (median 2 vs 1) and more consistent (IQR 2 vs 3).'
+    source_ref: 0580 syllabus C8 — display and interpret data; comparison of distributions
+    standard_code: 0580-C8
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  probability_trees:
+    explanation: >-
+      A tree diagram shows all possible outcomes of a multi-stage
+      experiment. Each branch represents one outcome, labelled with its
+      probability. To find the probability of a combined outcome, multiply
+      along the branches (AND rule). To find the probability of one outcome
+      OR another, add the results (OR rule). With replacement: second-stage
+      probabilities are the same as first-stage. Without replacement: the
+      totals change after each draw. All endpoint probabilities must sum
+      to 1.
+    worked_example: >-
+      A bag has 5 red and 3 blue counters. Two are drawn without replacement.
+      First stage: P(R) = 5/8, P(B) = 3/8.
+      Second stage after R: P(R) = 4/7, P(B) = 3/7.
+      Second stage after B: P(R) = 5/7, P(B) = 2/7.
+      P(both red) = (5/8)(4/7) = 20/56 = 5/14.
+      P(one of each) = (5/8)(3/7) + (3/8)(5/7) = 15/56 + 15/56 = 30/56 = 15/28.
+      P(both blue) = (3/8)(2/7) = 6/56 = 3/28.
+      Check: 5/14 + 15/28 + 3/28 = 10/28 + 15/28 + 3/28 = 28/28 = 1.
+    your_turn_question: >-
+      A bag contains 4 green and 5 yellow sweets. Two sweets are drawn at
+      random without replacement. Draw a tree diagram and find the
+      probability that the two sweets are different colours.
+    verification_question: >-
+      What changes on the second stage of a tree diagram when drawing is
+      without replacement compared to with replacement?
+    hint_ladder:
+      - 'First draw: P(G) = 4/9, P(Y) = 5/9. Second draw after G: P(G) = 3/8, P(Y) = 5/8. After Y: P(G) = 4/8, P(Y) = 4/8.'
+      - 'P(different) = P(G then Y) + P(Y then G).'
+      - 'P(G then Y) = (4/9)(5/8) = 20/72. P(Y then G) = (5/9)(4/8) = 20/72.'
+      - 'Answer: P(different) = 40/72 = 5/9.'
+    source_ref: 0580 syllabus C9/E9 — probability, tree diagrams, combined events
+    standard_code: 0580-C9
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  expected_value_and_fairness:
+    explanation: >-
+      Expected frequency = probability * number of trials. This tells you
+      how many times you expect an event to occur in the long run. Expected
+      value in a game context = sum of (prize * probability) for all
+      outcomes. If the expected value exceeds the cost to play, the game
+      favours the player. If it is less, it favours the house. A fair game
+      has expected value equal to the cost — neither side has an advantage
+      in the long run.
+    worked_example: >-
+      A raffle has 200 tickets at $2 each. One ticket wins $150, two tickets
+      win $25 each. Expected winnings per ticket = (1/200)(150) +
+      (2/200)(25) + (197/200)(0) = 150/200 + 50/200 = 200/200 = $1.
+      Cost = $2. Expected value ($1) < cost ($2), so the raffle favours the
+      organiser. Expected loss per ticket = $1.
+    your_turn_question: >-
+      A game costs $5 to play. A spinner has 8 equal sectors: 1 sector wins
+      $30, 3 sectors win $10, and 4 sectors win nothing. Calculate the
+      expected winnings and determine whether the game is fair.
+    verification_question: >-
+      What does it mean for a game to be 'fair' in terms of expected value?
+    hint_ladder:
+      - 'Expected winnings = (1/8)(30) + (3/8)(10) + (4/8)(0) = 30/8 + 30/8 = 60/8 = $7.50.'
+      - 'Cost = $5. Expected winnings ($7.50) > cost ($5).'
+      - 'The game is not fair — it favours the player by $2.50 per game.'
+      - 'Answer: Expected winnings = $7.50. Not fair — player has $2.50 advantage per game.'
+    source_ref: 0580 syllabus E9 — expected frequency, relative frequency, probability in context
+    standard_code: 0580-E9
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

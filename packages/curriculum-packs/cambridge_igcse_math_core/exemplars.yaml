@@ -1,22 +1,120 @@
-# PLACEHOLDER - replace with verified exemplars before trusting.
 exemplars:
-- id: ex_number_basics_band
-  concept: number_basics
-  band: C
-  question: Apply number basics.
-  answer: A clear, correct answer for number basics.
-- id: ex_algebra_basics_band
-  concept: algebra_basics
-  band: C
-  question: Apply algebra basics.
-  answer: A clear, correct answer for algebra basics.
-- id: ex_geometry_basics_band
-  concept: geometry_basics
-  band: C
-  question: Apply geometry basics.
-  answer: A clear, correct answer for geometry basics.
-- id: ex_statistics_basics_band
-  concept: statistics_basics
-  band: C
-  question: Apply statistics basics.
-  answer: A clear, correct answer for statistics basics.
+  - id: ex_core_num_D
+    concept: number_and_finance
+    band: D
+    question: >-
+      A pair of trainers cost $80. A 15% discount is applied. Find the sale
+      price.
+    answer: >-
+      Discount = 15% of 80 = $12. Sale price = $68.
+  - id: ex_core_num_C
+    concept: number_and_finance
+    band: C
+    question: >-
+      $2000 is invested at 3.5% compound interest for 4 years. Find the
+      final amount.
+    answer: >-
+      A = 2000 * (1.035)^4 = 2000 * 1.14752 = $2295.05.
+  - id: ex_core_num_B
+    concept: number_and_finance
+    band: B
+    question: >-
+      After a 20% discount, a TV costs $480. What was the original price?
+    answer: >-
+      80% of original = 480. Original = 480/0.80 = $600.
+  - id: ex_core_alg_D
+    concept: algebra_and_sequences
+    band: D
+    question: >-
+      Expand and simplify 3(x + 4) - 2(x - 1).
+    answer: >-
+      3x + 12 - 2x + 2 = x + 14.
+  - id: ex_core_alg_C
+    concept: algebra_and_sequences
+    band: C
+    question: >-
+      Find the nth term of the sequence 4, 7, 10, 13, 16, ...
+    answer: >-
+      Common difference 3. nth term = 3n + 1.
+  - id: ex_core_alg_A
+    concept: algebra_and_sequences
+    band: A
+    question: >-
+      The nth term of a sequence is n^2 + 3n. Find the 4th term and determine
+      whether 50 is a term.
+    answer: >-
+      4th term: 16 + 12 = 28. For 50: n^2 + 3n - 50 = 0, discriminant = 209,
+      not a perfect square, so 50 is not a term.
+  - id: ex_core_geo_C
+    concept: geometry_and_mensuration
+    band: C
+    question: >-
+      A sector of a circle has radius 8 cm and central angle 135 degrees.
+      Find the arc length and area.
+    answer: >-
+      Fraction = 135/360 = 3/8. Arc length = (3/8)(16pi) = 6pi cm.
+      Area = (3/8)(64pi) = 24pi cm^2.
+  - id: ex_core_geo_B
+    concept: geometry_and_mensuration
+    band: B
+    question: >-
+      A cylinder has radius 4 cm and height 10 cm. Find its volume and total
+      surface area in terms of pi.
+    answer: >-
+      Volume = pi * 16 * 10 = 160pi cm^3. Surface area = 2*pi*16 +
+      2*pi*4*10 = 32pi + 80pi = 112pi cm^2.
+  - id: ex_core_trig_C
+    concept: trigonometry
+    band: C
+    question: >-
+      A right-angled triangle has legs of 5 cm and 12 cm. Find the
+      hypotenuse.
+    answer: >-
+      h^2 = 25 + 144 = 169. h = 13 cm.
+  - id: ex_core_trig_B
+    concept: trigonometry
+    band: B
+    question: >-
+      A ladder of length 5 m leans against a wall at 72 degrees to the
+      ground. How far up the wall does it reach?
+    answer: >-
+      Height = 5 * sin(72) ≈ 4.76 m.
+  - id: ex_core_coord_C
+    concept: coordinate_geometry_and_graphs
+    band: C
+    question: >-
+      Find the equation of the line through (2, 5) and (6, 17).
+    answer: >-
+      Gradient = (17-5)/(6-2) = 3. y - 5 = 3(x - 2), so y = 3x - 1.
+  - id: ex_core_coord_B
+    concept: coordinate_geometry_and_graphs
+    band: B
+    question: >-
+      Find the equation of the line perpendicular to y = 2x + 3 through
+      (4, 1).
+    answer: >-
+      Perpendicular gradient = -1/2. y - 1 = -0.5(x - 4), so y = -0.5x + 3.
+  - id: ex_core_prob_C
+    concept: probability
+    band: C
+    question: >-
+      A bag has 5 red and 3 blue counters. Two are drawn without replacement.
+      Find P(both red).
+    answer: >-
+      (5/8) * (4/7) = 20/56 = 5/14.
+  - id: ex_core_prob_A
+    concept: probability
+    band: A
+    question: >-
+      A bag has 4 red and 6 blue counters. Two drawn without replacement.
+      Find P(both same colour).
+    answer: >-
+      P(both red) = (4/10)(3/9) = 12/90. P(both blue) = (6/10)(5/9) = 30/90.
+      P(same) = 42/90 = 7/15.
+  - id: ex_core_num_E
+    concept: number_and_finance
+    band: E
+    question: >-
+      Calculate 25% of 360.
+    answer: >-
+      25% = 1/4, so 360/4 = 90.

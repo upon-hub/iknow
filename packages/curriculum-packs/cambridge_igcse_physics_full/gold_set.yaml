@@ -1,32 +1,95 @@
-# PLACEHOLDER - replace with verified gold set before trusting.
 gold_set:
-- id: g01
-  concept: kinematics
-  question: Apply kinematics.
-  student_answer: A reasonable attempt at kinematics.
-  expected_band: C
-  source: placeholder
-- id: g02
-  concept: forces
-  question: Apply forces.
-  student_answer: A reasonable attempt at forces.
-  expected_band: C
-  source: placeholder
-- id: g03
-  concept: energy
-  question: Apply energy.
-  student_answer: A reasonable attempt at energy.
-  expected_band: C
-  source: placeholder
-- id: g04
-  concept: waves_intro
-  question: Apply waves intro.
-  student_answer: A reasonable attempt at waves intro.
-  expected_band: C
-  source: placeholder
-- id: g05
-  concept: electricity_intro
-  question: Apply electricity intro.
-  student_answer: A reasonable attempt at electricity intro.
-  expected_band: C
-  source: placeholder
+  - id: ful01
+    concept: specific_heat_capacity
+    question: >-
+      What is meant by the specific heat capacity of a substance?
+    student_answer: >-
+      The energy needed to raise 1 kg of the substance by 1 degree C.
+    expected_band: E
+    source: iKnow-generated, calibrated to 0625 Section 2.2 Core
+  - id: ful02
+    concept: specific_heat_capacity
+    question: >-
+      A 2.0 kg aluminium block (c = 900) is heated from 20 to 50 degrees C.
+      Calculate energy. If heater power is 150 W, find minimum time.
+    student_answer: >-
+      E = 2.0 x 900 x 30 = 54000 J. t = 54000/150 = 360 s = 6.0 min.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 2.2 Extended
+  - id: ful03
+    concept: specific_heat_capacity
+    question: >-
+      A 500 W heater raises 0.80 kg water from 20 to 45 degrees C in 70 s.
+      Calculate the implied specific heat capacity.
+    student_answer: >-
+      E = 500 x 70 = 35000 J. c = 35000/(0.80 x 25) = 1750 J/(kg C). Lower
+      than true value due to heat losses.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 2.2 Extended
+  - id: ful04
+    concept: latent_heat
+    question: >-
+      0.40 kg ice at 0 C is melted and heated to 30 C. L_f = 334000 J/kg,
+      c_water = 4200. Find total energy and time with a 200 W heater.
+    student_answer: >-
+      E_fusion = 133600 J, E_heating = 50400 J, total = 184000 J. t = 920 s.
+    expected_band: B
+    source: iKnow-generated, calibrated to 0625 Section 2.2 Extended
+  - id: ful05
+    concept: latent_heat
+    question: >-
+      A 2.0 kW kettle boils 0.50 kg water at 100 C into steam. L_v = 2260000
+      J/kg. Find energy and time (no heat loss).
+    student_answer: >-
+      E = 0.50 x 2260000 = 1130000 J. t = 1130000/2000 = 565 s = 9.4 min.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 2.2 Extended
+  - id: ful06
+    concept: radioactivity_half_life
+    question: >-
+      Isotope half-life 8.0 days, initial activity 640 counts/s. Find activity
+      after 32 days.
+    student_answer: >-
+      n = 4, activity = 640/16 = 40 counts/s.
+    expected_band: C
+    source: iKnow-generated, calibrated to 0625 Section 5.2 Extended
+  - id: ful07
+    concept: radioactivity_half_life
+    question: >-
+      Sample activity 200 counts/min, original 6400 counts/min, half-life 15
+      years. When was it prepared?
+    student_answer: >-
+      6400/2^n = 200, 2^n = 32, n = 5. Time = 75 years ago.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 5.2 Extended
+  - id: ful08
+    concept: radioactivity_half_life
+    question: >-
+      Isotope half-life 15 years, initial 3200 cpm. Find activity after 45 and
+      60 years. Second sample: 200 cpm, was 6400 cpm — when prepared? Explain
+      alpha vs gamma ionisation and shielding.
+    student_answer: >-
+      (a) 45 yr: 400 cpm, 60 yr: 200 cpm. (b) 75 years ago. (c) Alpha: heavy,
+      +2 charge, high ionisation, stopped by paper. Gamma: uncharged EM wave,
+      low ionisation, needs thick lead/concrete.
+    expected_band: A*
+    source: iKnow-generated, calibrated to 0625 Section 5.2 Extended
+  - id: ful09
+    concept: nuclear_space
+    question: >-
+      Describe the life cycle of a star similar in mass to the Sun, naming each
+      stage.
+    student_answer: >-
+      Protostar from gas collapse, main sequence (H fusion), red giant, 
+      planetary nebula, white dwarf.
+    expected_band: A
+    source: iKnow-generated, calibrated to 0625 Section 6 Space physics Extended
+  - id: ful10
+    concept: thermal_expansion_particle_model
+    question: >-
+      Describe the arrangement and motion of particles in a liquid.
+    student_answer: >-
+      Particles are close together but not in fixed positions. They move
+      freely and slide past one another.
+    expected_band: D
+    source: iKnow-generated, calibrated to 0625 Section 2.1 Core

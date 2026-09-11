@@ -1,13 +1,115 @@
 exemplars:
-- id: ex_calculus_high
-  concept: calculus
-  band: A*
-  question: Find and classify the stationary points of y = x³ - 3x².
-  answer: dy/dx = 3x² - 6x = 3x(x - 2). Stationary points at x = 0 and x = 2. d²y/dx²
-    = 6x - 6. At x = 0, second derivative is -6 (maximum). At x = 2, second derivative
-    is +6 (minimum).
-- id: ex_calculus_mid
-  concept: calculus
-  band: B
-  question: Integrate 4x dx.
-  answer: ∫4x dx = 2x² + C, where C is the constant of integration.
+  - id: ex_calc_grad_D
+    concept: gradient_estimation
+    band: D
+    question: >-
+      A tangent drawn to a curve at x = 3 passes through (1, 4) and (5, 12).
+      Estimate the gradient of the curve at x = 3.
+    answer: >-
+      Gradient = (12 - 4)/(5 - 1) = 8/4 = 2.
+  - id: ex_calc_grad_B
+    concept: gradient_estimation
+    band: B
+    question: >-
+      On a speed-time graph, a tangent at t = 3 passes through (1, 8) and
+      (5, 20). What is the acceleration at t = 3?
+    answer: >-
+      Gradient = (20 - 8)/(5 - 1) = 12/4 = 3 m/s^2. The gradient of a
+      speed-time graph gives acceleration.
+  - id: ex_calc_diff_C
+    concept: differentiation_rule
+    band: C
+    question: >-
+      Differentiate y = 4x^3 - 5x + 2.
+    answer: >-
+      dy/dx = 12x^2 - 5.
+  - id: ex_calc_diff_B
+    concept: differentiation_rule
+    band: B
+    question: >-
+      Differentiate y = (2x + 1)(x - 3) and find dy/dx when x = 4.
+    answer: >-
+      Expand: 2x^2 - 5x - 3. dy/dx = 4x - 5. At x = 4: 16 - 5 = 11.
+  - id: ex_calc_diff_A
+    concept: differentiation_rule
+    band: A
+    question: >-
+      Differentiate y = 3x^2 - 2sqrt(x) + 1, giving your answer in terms of
+      fractional indices.
+    answer: >-
+      Rewrite: y = 3x^2 - 2x^(1/2) + 1. dy/dx = 6x - x^(-1/2) = 6x - 1/sqrt(x).
+  - id: ex_calc_tp_C
+    concept: turning_points
+    band: C
+    question: >-
+      Find the x-coordinate of the stationary point of y = x^2 - 8x + 15.
+    answer: >-
+      dy/dx = 2x - 8 = 0, so x = 4.
+  - id: ex_calc_tp_B
+    concept: turning_points
+    band: B
+    question: >-
+      Find and classify the turning points of y = x^3 - 6x^2 + 9x + 1.
+    answer: >-
+      dy/dx = 3x^2 - 12x + 9 = 3(x-1)(x-3) = 0. x = 1, y = 5; x = 3, y = 1.
+      Check signs: at x = 0, dy/dx = 9 > 0; at x = 2, dy/dx = -3 < 0; at
+      x = 4, dy/dx = 9 > 0. So (1, 5) is a maximum and (3, 1) is a minimum.
+  - id: ex_calc_tan_B
+    concept: tangent_equation
+    band: B
+    question: >-
+      Find the equation of the tangent to y = x^2 + 3x at the point (1, 4).
+    answer: >-
+      dy/dx = 2x + 3. At x = 1: gradient = 5. y - 4 = 5(x - 1), so
+      y = 5x - 1.
+  - id: ex_calc_tan_A
+    concept: tangent_equation
+    band: A
+    question: >-
+      Find the equation of the tangent to y = x^3 - 2x at x = 2, and find
+      where this tangent meets the curve again.
+    answer: >-
+      dy/dx = 3x^2 - 2. At x = 2: gradient = 10. Point: (2, 4). Tangent:
+      y = 10x - 16. Substitute into curve: 10x - 16 = x^3 - 2x, so
+      x^3 - 12x + 16 = 0. We know x = 2 is a root (tangent point).
+      Factorise: (x - 2)^2(x + 4) = 0. So the tangent meets the curve again
+      at x = -4, y = -56. Point: (-4, -56).
+  - id: ex_calc_area_C
+    concept: area_under_speed_time
+    band: C
+    question: >-
+      A speed-time graph shows a constant speed of 15 m/s for 8 seconds.
+      Calculate the distance travelled.
+    answer: >-
+      Distance = area of rectangle = 15 * 8 = 120 m.
+  - id: ex_calc_area_B
+    concept: area_under_speed_time
+    band: B
+    question: >-
+      A car accelerates uniformly from 0 to 20 m/s in 5 s, maintains 20 m/s
+      for 10 s, then brakes to rest in 4 s. Find the total distance.
+    answer: >-
+      Phase 1 (triangle): 0.5 * 5 * 20 = 50 m. Phase 2 (rectangle):
+      10 * 20 = 200 m. Phase 3 (triangle): 0.5 * 4 * 20 = 40 m.
+      Total = 290 m.
+  - id: ex_calc_opt_A
+    concept: optimisation
+    band: A
+    question: >-
+      A rectangle has perimeter 24 cm. Find the dimensions that maximise the
+      area.
+    answer: >-
+      2x + 2y = 24, so y = 12 - x. Area = x(12 - x) = 12x - x^2.
+      dA/dx = 12 - 2x = 0, so x = 6. y = 6. Maximum area = 36 cm^2
+      (a square). Second derivative: -2 < 0, confirming maximum.
+  - id: ex_calc_opt_Astar
+    concept: optimisation
+    band: A*
+    question: >-
+      An open box is made from a 20 cm by 16 cm sheet by cutting squares of
+      side x from each corner and folding up. Find x for maximum volume and
+      calculate that volume.
+    answer: >-
+      V = x(20-2x)(16-2x) = 4x^3 - 72x^2 + 320x. dV/dx = 12x^2 - 144x + 320
+      = 0. x = (144 - sqrt(5376))/24 ≈ 2.945 cm (taking the feasible root).
+      V ≈ 421 cm^3.

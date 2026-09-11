@@ -1,48 +1,240 @@
 phases:
   anchor:
-    question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave speed.
+    question: >-
+      A water wave has a frequency of 5.0 Hz and a wavelength of 3.0 m.
+      (a) Calculate the wave speed. (b) Calculate the period of the wave.
+      (c) State whether this is a transverse or longitudinal wave and justify
+      your answer.
     sample_answers:
-      strong: Using v = f λ, v = 4 × 2 = 8 m/s.
-      weak: Speed is 8 because 4 times 2 is 8.
+      strong: >-
+        (a) v = f x wavelength = 5.0 x 3.0 = 15 m/s.
+        (b) T = 1/f = 1/5.0 = 0.20 s.
+        (c) A water wave is a transverse wave because the particles of water
+        oscillate at right angles (perpendicular) to the direction of wave
+        travel.
+      weak: >-
+        (a) 15 m/s. (b) 0.2 s. (c) Transverse because water moves up and down.
   standard_practice:
-    question: A wave travels from deep to shallow water and slows down. Explain what happens to its wavelength and direction.
+    question: >-
+      Light travels from air into glass. The refractive index of the glass is
+      1.50. The speed of light in air is 3.0 x 10^8 m/s. (a) Calculate the
+      speed of light in the glass. (b) A ray of light strikes the glass surface
+      at an angle of incidence of 35 degrees. Calculate the angle of refraction.
+      (c) Calculate the critical angle for this glass-air interface.
     sample_answers:
-      strong: Frequency is set by the source and does not change. Since v = f λ, a decrease in speed means a decrease in wavelength. The change in speed at the boundary causes the wave to bend (refract) towards the normal.
-      weak: The wavelength gets shorter and the wave bends.
+      strong: >-
+        (a) n = c / v, so v = c / n = (3.0 x 10^8) / 1.50 = 2.0 x 10^8 m/s.
+        (b) n = sin(i) / sin(r), so sin(r) = sin(i) / n = sin(35) / 1.50
+        = 0.574 / 1.50 = 0.383. r = sin^-1(0.383) = 22.5 degrees ≈ 23 degrees.
+        (c) sin(c) = 1/n = 1/1.50 = 0.667. c = sin^-1(0.667) = 41.8 degrees
+        ≈ 42 degrees.
+      weak: >-
+        (a) 2 x 10^8 m/s. (b) 22 degrees. (c) 42 degrees.
   transfer_challenge:
-    question: Explain why waves spread out more when passing through a narrow gap than through a wide gap.
+    question: >-
+      An optical fibre has a core with refractive index 1.52 and a cladding
+      with refractive index 1.40. (a) Calculate the critical angle for the
+      core-cladding interface. (b) Explain why total internal reflection can
+      occur at this interface but not at a core-air interface for angles below
+      the critical angle. (c) A pulse of light enters the fibre core and travels
+      4.0 km along it. The speed of light in the core is 1.97 x 10^8 m/s.
+      Calculate the time taken for the pulse to travel the length of the fibre.
+      (d) Explain why the cladding is necessary rather than just having the
+      core surrounded by air.
     sample_answers:
-      strong: Diffraction is greatest when the gap width is similar to the wavelength. A narrow gap is comparable to the wavelength, so significant spreading occurs. A wide gap is much larger than the wavelength, so the wave passes through with little spreading.
-      weak: Waves spread out more through a small gap.
+      strong: >-
+        (a) The critical angle is determined by the relative refractive index.
+        sin(c) = n_cladding / n_core = 1.40 / 1.52 = 0.921.
+        c = sin^-1(0.921) = 67.0 degrees.
+        (b) Total internal reflection occurs when light travels from a denser
+        medium (core, n = 1.52) to a less dense medium (cladding, n = 1.40)
+        at an angle of incidence greater than the critical angle (67 degrees).
+        For angles below the critical angle, some light refracts into the
+        cladding and is lost. The core-air interface would have a smaller
+        critical angle (sin(c) = 1/1.52, c = 41 degrees), so TIR would occur
+        over a wider range of angles with air. However, using cladding confines
+        the light more controllably.
+        (c) t = distance / speed = 4000 / (1.97 x 10^8) = 2.03 x 10^-5 s
+        = 20.3 microseconds.
+        (d) The cladding prevents light from escaping the core due to TIR at
+        the core-cladding boundary. Without cladding (or if the core touched
+        air directly), scratches or contamination on the surface would scatter
+        light out of the fibre. The cladding also ensures the critical angle is
+        well-defined and the signal is confined, preventing crosstalk between
+        adjacent fibres.
+      weak: >-
+        (a) 67 degrees. (b) TIR happens because the core is denser. (c) 20
+        microseconds. (d) It keeps the light inside.
 concepts:
-  waves:
-    explanation: 'A wave transfers energy without transferring matter. The wave speed v, frequency f, and wavelength λ are linked by v = fλ. Reflection bounces waves off a boundary; refraction bends them when they change speed; diffraction spreads them through gaps; superposition makes waves add where they meet.
-
-
-      Visualise with a wave diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: crest, trough, wavelength λ
-
-      ```'
-    worked_example: 'A sound wave has frequency 200 Hz and wavelength 1.7 m. Find its speed.
-
-      Step 1: Use v = fλ.
-
-      Step 2: v = 200 × 1.7 = 340 m/s.
-
-      Step 3: This is close to the speed of sound in air, so the answer is reasonable.'
-    your_turn_question: A water wave has frequency 3 Hz and wavelength 2 m. Calculate its speed and state the unit.
-    verification_question: If frequency doubles while wavelength stays the same, what happens to wave speed?
+  wave_equation_properties:
+    explanation: >-
+      A wave transfers energy without transferring matter. Amplitude is the
+      maximum displacement of a particle from its rest position (metres).
+      Wavelength is the distance between two consecutive points in phase
+      (metres). Frequency is the number of waves passing a point per second
+      (Hz). Period is the time for one complete wave: T = 1/f (seconds). The
+      wave equation: v = f x wavelength. In transverse waves (e.g. light,
+      water waves), particles oscillate perpendicular to the wave direction.
+      In longitudinal waves (e.g. sound), particles oscillate parallel to the
+      wave direction, creating compressions and rarefactions.
+    worked_example: >-
+      A wave has a frequency of 200 Hz and a wavelength of 1.7 m. Calculate the
+      wave speed and the period.
+      Step 1: v = f x wavelength = 200 x 1.7 = 340 m/s.
+      Step 2: T = 1/f = 1/200 = 0.0050 s = 5.0 ms.
+    your_turn_question: >-
+      A sound wave in air has a frequency of 680 Hz and travels at 340 m/s.
+      Calculate (a) the wavelength and (b) the period. (c) State whether this
+      is a transverse or longitudinal wave.
+    verification_question: >-
+      State the wave equation and define each term with its unit. What is the
+      relationship between frequency and period?
     hint_ladder:
-    - 'Write the wave equation: v = fλ.'
-    - Substitute f = 3 Hz and λ = 2 m.
-    - Calculate v = 6 m/s.
-    - The unit m/s means the wave front travels 6 metres each second.
-    source_ref: Cambridge IGCSE Physics; syllabus section 0625-3.1; iKnow generated content pending official verification
+      - 'Rearrange the wave equation: wavelength = v / f.'
+      - 'Period: T = 1 / f.'
+      - 'Sound is a longitudinal wave: particles oscillate parallel to wave
+        direction.'
+      - 'Answer: (a) wavelength = 340/680 = 0.50 m. (b) T = 1/680 = 0.00147 s
+        ≈ 1.5 ms. (c) Longitudinal.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.1 General wave properties
     standard_code: 0625-3.1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  reflection_refraction:
+    explanation: >-
+      Reflection: when a wave hits a surface, the angle of incidence equals the
+      angle of reflection (both measured from the normal). Refraction: when a
+      wave passes from one medium to another, its speed changes, causing it to
+      change direction (bend). When entering a denser medium (slower speed),
+      light bends toward the normal. When entering a less dense medium (faster
+      speed), light bends away from the normal. The refractive index
+      n = c / v = sin(i) / sin(r), where c is the speed of light in vacuum and
+      v is the speed in the medium.
+    worked_example: >-
+      Light travels from air into a transparent material at an angle of
+      incidence of 40 degrees. The angle of refraction is 25 degrees. Calculate
+      the refractive index of the material.
+      Step 1: n = sin(i) / sin(r) = sin(40) / sin(25) = 0.643 / 0.423.
+      Step 2: n = 1.52.
+    your_turn_question: >-
+      A material has a refractive index of 1.33 (water). The speed of light in
+      vacuum is 3.0 x 10^8 m/s. Calculate (a) the speed of light in water and
+      (b) the angle of refraction when light enters water at an angle of
+      incidence of 50 degrees.
+    verification_question: >-
+      State the law of reflection. Why does light bend when it enters a denser
+      medium? Does it bend toward or away from the normal?
+    hint_ladder:
+      - 'Speed in medium: v = c / n.'
+      - 'Angle of refraction: sin(r) = sin(i) / n.'
+      - 'Use sin(50) ≈ 0.766.'
+      - 'Answer: (a) v = 3.0 x 10^8 / 1.33 = 2.26 x 10^8 m/s. (b) sin(r) =
+        0.766/1.33 = 0.576, r = 35.1 degrees ≈ 35 degrees.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.2 Light, reflection and refraction
+    standard_code: 0625-3.2.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  total_internal_reflection:
+    explanation: >-
+      Total internal reflection (TIR) occurs when light travelling in a denser
+      medium meets the boundary with a less dense medium at an angle of
+      incidence greater than the critical angle. At the critical angle, the
+      angle of refraction is 90 degrees. The critical angle is given by:
+      sin(c) = 1/n (for a boundary with air). For angles greater than the
+      critical angle, all light is reflected back into the denser medium.
+      Applications include optical fibres (used in telecommunications and
+      medicine) and prismatic reflectors (e.g. in periscopes and bicycle
+      reflectors).
+    worked_example: >-
+      A glass has a refractive index of 1.50. Calculate the critical angle for
+      the glass-air boundary.
+      Step 1: sin(c) = 1/n = 1/1.50 = 0.667.
+      Step 2: c = sin^-1(0.667) = 41.8 degrees ≈ 42 degrees.
+    your_turn_question: >-
+      A transparent material has a refractive index of 1.60. (a) Calculate the
+      critical angle for this material when surrounded by air. (b) A ray inside
+      the material hits the surface at an angle of 35 degrees. Does total
+      internal reflection occur? Explain your answer.
+    verification_question: >-
+      State the two conditions required for total internal reflection to occur.
+      What is the angle of refraction at the critical angle?
+    hint_ladder:
+      - 'Critical angle: sin(c) = 1/n.'
+      - 'Compare the angle of incidence with the critical angle.'
+      - 'TIR occurs only if the angle of incidence is greater than the critical
+        angle.'
+      - 'Answer: (a) sin(c) = 1/1.60 = 0.625, c = 38.7 degrees. (b) No, TIR
+        does not occur because 35 degrees is less than 38.7 degrees. The light
+        refracts out into the air.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.2 Light, total internal reflection
+    standard_code: 0625-3.2.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  lenses:
+    explanation: >-
+      A converging (convex) lens is thicker in the middle and causes parallel
+      rays to converge to a focal point. A diverging (concave) lens is thinner
+      in the middle and causes parallel rays to diverge. The focal length f is
+      the distance from the lens to the focal point. For a converging lens, the
+      lens equation is 1/f = 1/u + 1/v, where u is the object distance and v is
+      the image distance. Magnification = image height / object height = v / u.
+      When the object is beyond 2F, the image is real, inverted and diminished.
+      When the object is between F and 2F, the image is real, inverted and
+      magnified. When the object is within F, the image is virtual, upright and
+      magnified (magnifying glass).
+    worked_example: >-
+      A converging lens has a focal length of 10 cm. An object is placed 30 cm
+      from the lens. Calculate (a) the image distance and (b) the magnification.
+      Step 1: 1/v = 1/f - 1/u = 1/10 - 1/30 = 3/30 - 1/30 = 2/30 = 1/15.
+      So v = 15 cm.
+      Step 2: Magnification = v / u = 15 / 30 = 0.50. The image is diminished.
+    your_turn_question: >-
+      A converging lens has a focal length of 8.0 cm. An object is placed
+      12 cm from the lens. Calculate (a) the image distance, (b) the
+      magnification, and (c) state whether the image is real or virtual.
+    verification_question: >-
+      What type of image is produced when an object is placed within the focal
+      length of a converging lens? What is this arrangement called?
+    hint_ladder:
+      - 'Use the lens equation: 1/v = 1/f - 1/u.'
+      - 'Find a common denominator for the fractions.'
+      - 'Magnification = v / u. If v is positive, the image is real.'
+      - 'Answer: (a) 1/v = 1/8 - 1/12 = 3/24 - 2/24 = 1/24. v = 24 cm.
+        (b) M = 24/12 = 2.0. (c) Real (v is positive), inverted, magnified.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.2 Light, thin lenses
+    standard_code: 0625-3.2.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  sound_waves:
+    explanation: >-
+      Sound is a longitudinal wave that requires a medium to travel through
+      (it cannot travel through a vacuum). The human hearing range is
+      approximately 20 Hz to 20 000 Hz. Sound travels at about 340 m/s in air
+      and faster in solids and liquids. An echo is a reflected sound wave. The
+      distance to a reflecting surface can be found using:
+      distance = (speed of sound x time) / 2 (the factor of 2 accounts for the
+      sound travelling there and back). Ultrasound has frequencies above
+      20 000 Hz and is used in medical imaging (scanning foetuses, breaking
+      kidney stones) and sonar (measuring ocean depth).
+    worked_example: >-
+      A person stands 255 m from a cliff and shouts. The speed of sound in air
+      is 340 m/s. Calculate the time before the echo is heard.
+      Step 1: Total distance travelled by sound = 2 x 255 = 510 m.
+      Step 2: t = distance / speed = 510 / 340 = 1.5 s.
+    your_turn_question: >-
+      A ship sends an ultrasound pulse to the seabed and receives the echo
+      2.0 s later. The speed of sound in seawater is 1500 m/s. Calculate the
+      depth of the seabed.
+    verification_question: >-
+      Why can sound not travel through a vacuum? Give one medical application of
+      ultrasound.
+    hint_ladder:
+      - 'The sound travels to the seabed and back, so total distance = 2 x
+        depth.'
+      - 'Use: depth = (speed x time) / 2.'
+      - 'Substitute the given values carefully.'
+      - 'Answer: depth = (1500 x 2.0) / 2 = 1500 m.'
+    source_ref: Cambridge IGCSE Physics 0625 syllabus, Section 3.3 Sound
+    standard_code: 0625-3.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

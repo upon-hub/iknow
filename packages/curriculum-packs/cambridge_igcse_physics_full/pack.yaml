@@ -1,50 +1,44 @@
 pack_id: cambridge_igcse_physics_full
 schema_version: 2
 credential_schema: cambridge_v2024
-subject: science
+subject: physics
 level: igcse
-cluster: igcse_physics
-title: Cambridge IGCSE Science — Physics Strand
-description: 'Complete IGCSE Physics coverage matching Khan Academy high-school physics breadth: motion,
-  forces, energy, waves, light, electricity, and magnetism.'
-source: Cambridge IGCSE Physics (0625); iKnow generated content pending official verification
+cluster: full
+title: "Cambridge IGCSE Physics — Thermal, Nuclear and Space Physics"
+description: >-
+  Cambridge IGCSE Physics 0625 full cluster covering sections 2 Thermal physics
+  (kinetic particle model, thermal expansion, specific heat capacity, latent
+  heat, gas laws), 5 Nuclear physics (atomic structure, radioactivity, alpha/
+  beta/gamma radiation, half-life, nuclear fission and fusion), and 6 Space
+  physics (Solar System, orbits, stars, cosmology). Calibrated to Extended exam
+  questions requiring multi-step numerical calculations with correct SI units.
+source: "Cambridge IGCSE Physics 0625 syllabus (2023/2024/2025), Sections 2, 5, 6"
 license: educational_use
-last_updated: '2026-08-17'
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: does not meet the Achieved criteria. Significant errors or missing reasoning.'
-  A: 'Achieved: demonstrates understanding by correctly applying a concept in a straightforward context.'
-  M: 'Merit: demonstrates in-depth understanding by explaining and linking ideas in a multi-step context.'
-  E: 'Excellence: demonstrates comprehensive understanding by justifying, evaluating, or applying concepts
-    in unfamiliar or integrated contexts.'
-criteria:
-- id: kinematics
-  concept: kinematics
-  description: Use speed, velocity, acceleration, and motion graphs.
-  achieved: Uses v=d/t or reads a distance-time graph.
-  merit: Calculates acceleration and interprets speed-time graphs.
-  excellence: Derives kinematic relationships and solves multi-stage problems.
-- id: forces
-  concept: forces
-  description: Apply Newton’s laws and resolve forces.
-  achieved: States Newton’s laws or calculates F=ma.
-  merit: Resolves forces and explains resultant force.
-  excellence: Solves equilibrium and dynamics problems with vectors.
-- id: energy
-  concept: energy
-  description: Use work, power, kinetic and potential energy.
-  achieved: Calculates one form of energy.
-  merit: Applies conservation of energy to simple systems.
-  excellence: Links work, energy, and power in multi-step contexts.
-- id: waves
-  concept: waves
-  description: Describe wave properties, sound, and light behaviour.
-  achieved: Uses v=fλ or labels wave features.
-  merit: Explains reflection, refraction, and diffraction.
-  excellence: Links wave behaviour to frequency, wavelength, and medium changes.
-- id: electricity
-  concept: electricity
-  description: Understand current, voltage, resistance, and simple circuits.
-  achieved: Uses V=IR in a simple circuit.
-  merit: Analyses series/parallel circuits and power.
-  excellence: Designs and justifies circuit solutions with energy reasoning.
+  E: "E: No response or isolated fragments. Cannot define temperature or
+    describe a change of state."
+  D: "D: Describes basic thermal concepts (heating, expansion, states of
+    matter). Can identify alpha, beta and gamma radiation by name. Core-level
+    recall only."
+  C: "C: Correctly uses E = mcΔT for specific heat capacity and E = mL for
+    latent heat in straightforward calculations. Describes the particle model
+    and changes of state. Identifies the nature and properties of alpha, beta
+    and gamma radiation. Describes the Solar System structure. Core-level
+    competence."
+  B: "B: Solves multi-step thermal problems combining heat capacity and latent
+    heat. Calculates half-life from data and uses it to find remaining
+    activity or mass. Describes radioactive decay equations and background
+    radiation. Applies orbital mechanics concepts. Extended-level relational
+    thinking."
+  A: "A: Analyses complex thermal systems (e.g. mixing substances at different
+    temperatures). Evaluates safety issues with different radiation types and
+    justifies shielding choices. Explains nuclear fission and fusion with
+    energy-mass equivalence. Describes stellar evolution and the Big Bang
+    model with evidence (CMB, redshift). Applies concepts to unfamiliar
+    contexts with justification."
+  A*: "A*: Extended abstract reasoning — evaluates experimental methods for
+    measuring specific heat capacity or half-life, derives relationships from
+    physical principles, and solves open-ended problems spanning multiple
+    topic areas with full justification and clear communication."
 status: ready

@@ -1,98 +1,231 @@
-questions:
-  phases:
-    anchor:
-      question: What would you like to work on?
-      sample_answers:
-        strong: A clear response.
-        weak: A partial response.
-    standard_practice:
-      question: Try a similar problem and show your working.
-      sample_answers:
-        strong: Correct working.
-        weak: Some working.
-    transfer_challenge:
-      question: Apply this idea to a new context.
-      sample_answers:
-        strong: Correct transfer.
-        weak: Partial transfer.
+phases:
+  anchor:
+    question: >-
+      (a) A pair of trainers cost $80. A 15% discount is applied. Find the
+      sale price. (b) Expand and simplify 3(x + 4) - 2(x - 1). (c) A
+      right-angled triangle has legs of 5 cm and 12 cm. Find the hypotenuse.
+    sample_answers:
+      strong: >-
+        (a) Discount = 15% of 80 = $12. Sale price = 80 - 12 = $68.
+        (b) 3x + 12 - 2x + 2 = x + 14. (c) By Pythagoras:
+        h^2 = 5^2 + 12^2 = 25 + 144 = 169. h = 13 cm.
+      weak: >-
+        (a) $68. (b) x + 14. (c) 13.
+  standard_practice:
+    question: >-
+      (a) A sum of $5000 is invested at 4% per year compound interest. Find
+      the value after 3 years, to the nearest cent. (b) The nth term of a
+      sequence is 3n^2 - 2n. Find the 5th term and determine whether 70 is a
+      term of this sequence. (c) A sector of a circle has radius 8 cm and
+      central angle 135 degrees. Calculate the arc length and the area of
+      the sector, giving answers in terms of pi where appropriate.
+    sample_answers:
+      strong: >-
+        (a) Value = 5000 * (1.04)^3 = 5000 * 1.124864 = $5624.32. (b) 5th
+        term: 3(25) - 2(5) = 75 - 10 = 65. To check 70: 3n^2 - 2n = 70,
+        3n^2 - 2n - 70 = 0. Discriminant = 4 + 840 = 844. sqrt(844) is not
+        an integer, so 70 is not a term. (c) Arc length = (135/360) * 2 * pi
+        * 8 = (3/8) * 16pi = 6pi cm. Area = (135/360) * pi * 64 = (3/8) *
+        64pi = 24pi cm^2.
+      weak: >-
+        (a) $5624.32. (b) 65, no. (c) 6pi and 24pi.
+  transfer_challenge:
+    question: >-
+      A water tank is a cylinder with radius 0.5 m and height 1.2 m. Water
+      flows in at a rate of 15 litres per minute. (a) Calculate the capacity
+      of the tank in litres. (b) How long will it take to fill the tank from
+      empty, to the nearest minute? (c) A hole develops when the tank is 60%
+      full, and water leaks out at 5 litres per minute while inflow continues.
+      Will the tank ever overflow? Justify your answer with calculations.
+    sample_answers:
+      strong: >-
+        (a) Volume = pi * 0.5^2 * 1.2 = 0.3pi m^3 = 0.3 * 1000 * pi litres
+        ≈ 942.48 litres. (b) Time = 942.48/15 ≈ 62.8, so 63 minutes.
+        (c) When 60% full: 565.49 litres. Net inflow = 15 - 5 = 10 L/min.
+        Time to fill remaining 40% (376.99 litres) = 376.99/10 ≈ 37.7 min.
+        The tank will fill (and overflow) because net inflow is positive.
+        Total fill time from 60% mark ≈ 38 minutes. Overflow occurs at
+        approximately 63 - 38 = 25 minutes after the hole develops (i.e.
+        at about 62.8 minutes total from start).
+      weak: >-
+        (a) 942 litres. (b) 63 min. (c) Yes, because 10 > 0.
 concepts:
-  number_operations:
-    explanation: Core number work covers fractions, decimals and percentages. Convert between forms and
-      perform calculations accurately, choosing exact or rounded answers as the context requires.
-    worked_example: 'Find 15% of 240.
-
-      Step 1: 15% = 0.15.
-
-      Step 2: 0.15 × 240 = 36.'
-    your_turn_question: 'Convert 3/4 to a percentage and find 25% of 160 (answers: 75%, 40).'
-    verification_question: Does 25% of 160 equal 40?
+  number_and_finance:
+    explanation: >-
+      Core number skills include working with integers, fractions, decimals,
+      percentages, ratio, and standard form. Financial applications involve
+      simple and compound interest, percentage change, and reverse
+      percentages. Compound interest formula: A = P(1 + r/100)^n where P is
+      the principal, r is the rate per period, and n is the number of
+      periods. Upper and lower bounds are used when measurements are given
+      to a stated accuracy.
+    worked_example: >-
+      $2000 is invested at 3.5% per year compound interest for 4 years.
+      A = 2000 * (1.035)^4 = 2000 * 1.14752... = $2295.05.
+      Interest earned = $295.05.
+    your_turn_question: >-
+      A car was bought for $12,000 and sold for $9,600. Calculate the
+      percentage decrease in the value of the car.
+    verification_question: >-
+      What is the difference between simple interest and compound interest
+      in terms of how interest is calculated?
     hint_ladder:
-    - How do you convert a fraction to a percentage?
-    - Multiply the fraction by 100.
-    - 25% = 0.25, so multiply 160 by 0.25.
-    - 'Answers: 75%, 40.'
-    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 1 (Number); iKnow generated
-      content pending official verification
-    standard_code: 0580-C1.1
+      - 'Decrease = 12000 - 9600 = 2400.'
+      - 'Percentage decrease = (decrease/original) * 100.'
+      - 'Calculate: (2400/12000) * 100 = 20%.'
+      - 'Answer: 20% decrease.'
+    source_ref: 0580 syllabus C1 — percentages, compound interest, percentage change
+    standard_code: 0580-C1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  ratio_and_proportion:
-    explanation: A ratio compares quantities in the same units. Proportion describes how one quantity
-      scales with another. Divide a total in a given ratio by finding the value of one part.
-    worked_example: 'Divide £60 in the ratio 2:3.
-
-      Step 1: total parts = 2 + 3 = 5.
-
-      Step 2: one part = 60/5 = 12.
-
-      Step 3: 2:3 gives £24 and £36.'
-    your_turn_question: 'Divide 90 in the ratio 1:2 (answers: 30 and 60).'
-    verification_question: Do 30 and 60 add to 90 and match the ratio 1:2?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  algebra_and_sequences:
+    explanation: >-
+      Algebra at Core level includes substituting values, simplifying
+      expressions by collecting like terms, expanding brackets, factorising
+      common factors, and solving linear equations (including with brackets
+      and fractional coefficients). Sequences: generate terms from a
+      position-to-term rule, find the nth term of a linear sequence
+      (an + b), and for Extended, find the nth term of a quadratic sequence
+      (an^2 + bn + c).
+    worked_example: >-
+      Find the nth term of the sequence 4, 7, 10, 13, 16, ...
+      Step 1: Common difference = 3, so the sequence is linear: 3n + b.
+      Step 2: When n = 1, 3(1) + b = 4, so b = 1.
+      Step 3: nth term = 3n + 1.
+    your_turn_question: >-
+      The nth term of a sequence is n^2 + 3n. Find the 4th term and determine
+      whether 50 is a term of this sequence.
+    verification_question: >-
+      How can you tell whether a sequence is linear, quadratic, or neither?
     hint_ladder:
-    - Add the ratio parts together.
-    - 1 + 2 = 3 parts.
-    - Divide the total by 3 to find one part.
-    - 'Answers: 30 and 60.'
-    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 1 (Ratio and proportion); iKnow
-      generated content pending official verification
-    standard_code: 0580-C1.2
+      - 'Substitute n = 4: 16 + 12 = 28.'
+      - 'To check if 50 is a term: solve n^2 + 3n = 50, so n^2 + 3n - 50 = 0.'
+      - 'Discriminant = 9 + 200 = 209. sqrt(209) is not an integer.'
+      - 'Answer: 4th term is 28. 50 is not a term (no integer solution).'
+    source_ref: 0580 syllabus C2 — algebra, sequences, nth term
+    standard_code: 0580-C2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  basic_algebra:
-    explanation: Basic algebra uses letters to stand for unknown numbers. Simplify expressions by collecting
-      like terms, and solve equations by doing the same operation to both sides.
-    worked_example: 'Solve 3x + 5 = 20.
-
-      Step 1: subtract 5 from both sides: 3x = 15.
-
-      Step 2: divide by 3: x = 5.'
-    your_turn_question: 'Solve 2x - 4 = 10 (answer: x = 7).'
-    verification_question: Does substituting x = 7 give 2(7) - 4 = 10?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  geometry_and_mensuration:
+    explanation: >-
+      Geometry covers angle properties (on a line, around a point, in
+      triangles, quadrilaterals, and polygons), circle theorems, and
+      transformations. Mensuration covers area of 2D shapes (triangles,
+      parallelograms, trapeziums, circles, sectors), and surface area and
+      volume of 3D shapes (prisms, cylinders, cones, spheres, pyramids).
+      Key formulas: area of trapezium = (a + b)/2 * h, volume of prism =
+      base area * height, volume of cylinder = pi*r^2*h, sector area =
+      (theta/360) * pi*r^2, arc length = (theta/360) * 2*pi*r.
+    worked_example: >-
+      A trapezium has parallel sides 7 cm and 13 cm, and height 5 cm.
+      Area = (7 + 13)/2 * 5 = 10 * 5 = 50 cm^2.
+      A cylinder has radius 4 cm and height 10 cm.
+      Volume = pi * 16 * 10 = 160pi cm^3.
+      Surface area = 2*pi*16 + 2*pi*4*10 = 32pi + 80pi = 112pi cm^2.
+    your_turn_question: >-
+      A sector of a circle has radius 8 cm and central angle 135 degrees.
+      Calculate the arc length and the area of the sector, giving answers
+      in terms of pi.
+    verification_question: >-
+      What fraction of a full circle is a sector with central angle 135
+      degrees?
     hint_ladder:
-    - Add 4 to both sides.
-    - 2x = 14.
-    - Divide both sides by 2.
-    - 'Answer: x = 7.'
-    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 2 (Algebra); iKnow generated
-      content pending official verification
-    standard_code: 0580-C2.1
+      - 'The fraction is 135/360 = 3/8.'
+      - 'Arc length = (3/8) * 2 * pi * 8 = 6pi cm.'
+      - 'Area = (3/8) * pi * 8^2 = (3/8) * 64pi = 24pi cm^2.'
+      - 'Answer: Arc length = 6pi cm, area = 24pi cm^2.'
+    source_ref: 0580 syllabus C4 (Geometry) and C5 (Mensuration)
+    standard_code: 0580-C4
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  linear_graphs:
-    explanation: A linear graph is a straight line with equation y = mx + c, where m is the gradient and
-      c is the y-intercept. The gradient is the change in y divided by the change in x.
-    worked_example: For y = 2x + 3, the gradient is 2 and the y-intercept is 3. The line crosses the y-axis
-      at (0, 3).
-    your_turn_question: 'Find the gradient and y-intercept of y = -3x + 5 (answers: gradient -3, intercept
-      5).'
-    verification_question: Does the coefficient of x give the gradient and the constant give the y-intercept?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  trigonometry:
+    explanation: >-
+      Pythagoras' theorem: a^2 + b^2 = c^2 for right-angled triangles, where
+      c is the hypotenuse. Trigonometric ratios: sin = opposite/hypotenuse,
+      cos = adjacent/hypotenuse, tan = opposite/adjacent. Use inverse ratios
+      to find angles. Bearings are measured clockwise from North, always
+      given as three digits. Angle of elevation is measured upward from
+      horizontal; angle of depression is measured downward from horizontal.
+    worked_example: >-
+      A right-angled triangle has hypotenuse 10 cm and an angle of 30
+      degrees. Find the two shorter sides.
+      Adjacent = 10 * cos(30) = 10 * 0.866 = 8.66 cm.
+      Opposite = 10 * sin(30) = 10 * 0.5 = 5 cm.
+      Check: 8.66^2 + 5^2 = 75 + 25 = 100 = 10^2. Correct.
+    your_turn_question: >-
+      A ladder of length 5 m leans against a vertical wall, making an angle
+      of 72 degrees with the ground. How far up the wall does the ladder
+      reach, and how far is the base of the ladder from the wall?
+    verification_question: >-
+      Which trigonometric ratio would you use to find the side opposite a
+      known angle if you know the hypotenuse?
     hint_ladder:
-    - What is the general form of a straight line?
-    - y = mx + c.
-    - m is the gradient, c is the y-intercept.
-    - 'Answers: m = -3, c = 5.'
-    source_ref: Cambridge IGCSE Mathematics (0580) Core, syllabus section 3 (Coordinate geometry); iKnow
-      generated content pending official verification
-    standard_code: 0580-C3.1
+      - 'The wall height is the opposite side, with hypotenuse 5 and angle 72 degrees. Use sin.'
+      - 'Wall height = 5 * sin(72) ≈ 5 * 0.951 ≈ 4.76 m.'
+      - 'Distance from wall = 5 * cos(72) ≈ 5 * 0.309 ≈ 1.55 m.'
+      - 'Answer: 4.76 m up the wall, 1.55 m from the wall.'
+    source_ref: 0580 syllabus C6 — Trigonometry, Pythagoras, SOHCAHTOA, bearings
+    standard_code: 0580-C6
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  coordinate_geometry_and_graphs:
+    explanation: >-
+      Coordinate geometry: plot points in all four quadrants, find the
+      midpoint of a line segment using ((x1+x2)/2, (y1+y2)/2), find the
+      gradient using (y2-y1)/(x2-x1), and find the equation of a line
+      y - y1 = m(x - x1). Parallel lines have the same gradient;
+      perpendicular lines have gradients that multiply to -1. Graphs:
+      plot linear functions from a table, recognise y = mx + c, sketch
+      quadratics identifying intercepts and turning points, and interpret
+      real-life graphs including distance-time and speed-time graphs.
+    worked_example: >-
+      Find the equation of the line through (2, 5) and (6, 17).
+      Step 1: Gradient m = (17 - 5)/(6 - 2) = 12/4 = 3.
+      Step 2: y - 5 = 3(x - 2), so y = 3x - 1.
+      Check with (6, 17): 3(6) - 1 = 17. Correct.
+    your_turn_question: >-
+      Find the equation of the line perpendicular to y = 2x + 3 that passes
+      through the point (4, 1).
+    verification_question: >-
+      What is the relationship between the gradients of two perpendicular
+      lines?
+    hint_ladder:
+      - 'Perpendicular gradient = -1/2 (negative reciprocal of 2).'
+      - 'Use y - y1 = m(x - x1): y - 1 = -1/2(x - 4).'
+      - 'Expand: y = -1/2 * x + 2 + 1.'
+      - 'Answer: y = -0.5x + 3.'
+    source_ref: 0580 syllabus C3 — Coordinate geometry, and C2 — graphs of functions
+    standard_code: 0580-C3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  probability:
+    explanation: >-
+      Probability of an event = (number of favourable outcomes) / (total
+      number of outcomes). P(not A) = 1 - P(A). For combined events, use tree
+      diagrams: multiply along branches for AND, add across branches for OR.
+      Mutually exclusive events cannot both occur, so P(A or B) = P(A) + P(B).
+      Independent events: P(A and B) = P(A) * P(B). Expected frequency =
+      probability * number of trials. Tree diagrams are essential for
+      two-stage problems with and without replacement.
+    worked_example: >-
+      A bag has 5 red and 3 blue counters. Two are drawn without replacement.
+      P(both red) = (5/8) * (4/7) = 20/56 = 5/14.
+      P(one of each) = (5/8)(3/7) + (3/8)(5/7) = 15/56 + 15/56 = 30/56 = 15/28.
+      P(both blue) = (3/8)(2/7) = 6/56 = 3/28.
+      Check: 5/14 + 15/28 + 3/28 = 10/28 + 15/28 + 3/28 = 28/28 = 1. Correct.
+    your_turn_question: >-
+      A bag contains 4 red and 6 blue counters. Two counters are drawn at
+      random without replacement. Draw a tree diagram and find the
+      probability that both counters are the same colour.
+    verification_question: >-
+      What is the difference between drawing with replacement and without
+      replacement in terms of the probabilities on a tree diagram?
+    hint_ladder:
+      - 'First draw: P(R) = 4/10, P(B) = 6/10. Second draw changes depending on first outcome.'
+      - 'P(both red) = (4/10)(3/9) = 12/90. P(both blue) = (6/10)(5/9) = 30/90.'
+      - 'P(same colour) = P(both red) + P(both blue) = 12/90 + 30/90 = 42/90.'
+      - 'Answer: 42/90 = 7/15.'
+    source_ref: 0580 syllabus C9 — Probability, tree diagrams, combined events
+    standard_code: 0580-C9
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

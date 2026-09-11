@@ -1,15 +1,115 @@
 gold_set:
-- id: g01
-  concept: biology
-  question: List three characteristics shared by all living organisms.
-  student_answer: Living organisms can respire, grow, reproduce, respond to stimuli,
-    excrete waste, move, and obtain nutrition. Any three of these are correct.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: biology
-  question: Describe the role of the cell membrane and the nucleus in an animal cell.
-  student_answer: The cell membrane controls what enters and leaves the cell. The
-    nucleus contains genetic material and controls the cell's activities.
-  expected_band: A
-  source: iKnow-generated
+  - id: bio_g01
+    concept: cell_structure
+    question: >-
+      Name two structures found in a plant cell that are not found in an animal
+      cell and state the function of each.
+    student_answer: >-
+      Cell wall — provides support. Chloroplasts — contain chlorophyll for
+      photosynthesis.
+    expected_band: C
+    source: iKnow-generated (0610 Section 2.1 Core 1)
+  - id: bio_g02
+    concept: cell_structure
+    question: >-
+      Explain how a red blood cell is adapted to its function of transporting
+      oxygen.
+    student_answer: >-
+      Red blood cells contain haemoglobin which binds to oxygen. They have no
+      nucleus so there is more room for haemoglobin. They are biconcave disc
+      shaped which gives a large surface area for oxygen uptake.
+    expected_band: A
+    source: iKnow-generated (0610 Section 2.1 Core 6e)
+  - id: bio_g03
+    concept: biological_molecules_enzymes
+    question: >-
+      Describe the biuret test for proteins and state the positive result.
+    student_answer: >-
+      Add biuret solution to the food sample. If protein is present, the colour
+      changes from blue to purple.
+    expected_band: D
+    source: iKnow-generated (0610 Section 4.1 Core 3d)
+  - id: bio_g04
+    concept: biological_molecules_enzymes
+    question: >-
+      Explain why increasing temperature increases the rate of an
+      enzyme-controlled reaction up to the optimum, but above the optimum the
+      rate decreases sharply.
+    student_answer: >-
+      As temperature increases, particles gain more kinetic energy and move
+      faster. Enzyme and substrate collide more frequently, so more
+      enzyme-substrate complexes form and the rate increases. Above the optimum
+      temperature, the active site changes shape due to the high kinetic energy
+      disrupting the bonds in the enzyme. The active site is no longer
+      complementary to the substrate, so the enzyme is denatured and the rate
+      decreases sharply.
+    expected_band: A
+    source: iKnow-generated (0610 Section 5.1 Supplement 8)
+  - id: bio_g05
+    concept: transport_in_out_cells
+    question: >-
+      Define osmosis.
+    student_answer: >-
+      Osmosis is the net movement of water molecules from a region of higher
+      water potential to a region of lower water potential through a partially
+      permeable membrane.
+    expected_band: B
+    source: iKnow-generated (0610 Section 3.2 Supplement 7)
+  - id: bio_g06
+    concept: transport_in_out_cells
+    question: >-
+      Explain why active transport is necessary for the uptake of mineral ions
+      by root hair cells, and state the source of energy for this process.
+    student_answer: >-
+      The concentration of mineral ions in the soil is usually lower than inside
+      the root hair cell, so ions cannot enter by diffusion (which only works
+      down a concentration gradient). Active transport uses energy from
+      respiration to move ions against the concentration gradient into the cell,
+      via protein carriers in the cell membrane.
+    expected_band: A
+    source: iKnow-generated (0610 Section 3.3 Core 1, Supplement 2-3)
+  - id: bio_g07
+    concept: photosynthesis_plant_nutrition
+    question: >-
+      State the word equation for photosynthesis.
+    student_answer: >-
+      Carbon dioxide + water -> glucose + oxygen, in the presence of light and
+      chlorophyll.
+    expected_band: E
+    source: iKnow-generated (0610 Section 6.1 Core 2)
+  - id: bio_g08
+    concept: respiration
+    question: >-
+      State the word equation for anaerobic respiration in yeast and the word
+      equation for anaerobic respiration in human muscle cells.
+    student_answer: >-
+      Yeast: glucose -> alcohol + carbon dioxide. Muscle: glucose -> lactic acid.
+    expected_band: D
+    source: iKnow-generated (0610 Section 12.3 Core 3-4)
+  - id: bio_g09
+    concept: inheritance
+    question: >-
+      A homozygous tall pea plant (TT) is crossed with a homozygous short pea
+      plant (tt). Tall is dominant. Use a Punnett square to show the genotypes
+      and phenotypes of the F1 generation.
+    student_answer: >-
+      Punnett square: all offspring are Tt. All are tall because T is dominant.
+      Genotypic ratio: 100% Tt. Phenotypic ratio: 100% tall.
+    expected_band: B
+    source: iKnow-generated (0610 Section 17.4 Core 11-12)
+  - id: bio_g10
+    concept: inheritance
+    question: >-
+      Explain the inheritance of ABO blood groups, including the concepts of
+      codominance and multiple alleles. A person with genotype IAIB has blood
+      group AB. Explain why both alleles are expressed.
+    student_answer: >-
+      ABO blood groups are controlled by three alleles: IA, IB, and IO. IA and
+      IB are codominant, meaning both are expressed when present together. IO is
+      recessive to both. In genotype IAIB, neither allele is dominant over the
+      other, so both are expressed in the phenotype, giving blood group AB. This
+      is codominance because both alleles contribute to the phenotype. It is
+      also an example of multiple alleles because there are three possible
+      alleles for the same gene, although any individual has only two.
+    expected_band: A
+    source: iKnow-generated (0610 Section 17.4 Supplement 14-15)
