@@ -1,15 +1,143 @@
 exemplars:
-- id: ex_statistics_high
-  concept: statistics
-  band: E
-  question: Compare the mean and median as measures of centre, giving a situation
-    where one is preferable.
-  answer: The mean uses all data and is good for symmetric distributions. The median
-    is the middle value and is preferable when there are outliers or skewed data,
-    because it is not distorted by extreme values.
-- id: ex_statistics_mid
-  concept: statistics
-  band: M
-  question: A die is rolled. What is the probability of rolling an even number?
-  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
-    = 3/6 = 1/2.
+  - id: ex_compare_A
+    concept: compare_distributions
+    band: A
+    question: >-
+      The median cost of Nike sports shoes is $234 and the median cost of
+      Adidas sports shoes is $131. What does this tell you about the cost of
+      Nike versus Adidas shoes?
+    answer: >-
+      The median cost of Nike shoes ($234) is higher than the median cost of
+      Adidas shoes ($131). This means that typically, Nike shoes cost more than
+      Adidas shoes.
+  - id: ex_compare_M
+    concept: compare_distributions
+    band: M
+    question: >-
+      Compare the distributions of the cost of Adidas and Nike sports shoes.
+      Discuss centre, shift, shape, and spread with numerical evidence, and
+      conclude which brand tends to be more expensive.
+    answer: >-
+      Centre: Nike median $234 vs Adidas median $131, so Nike shoes typically
+      cost more. Shift: Nike's middle 50% box is shifted to the right of
+      Adidas's, with no overlap (Adidas UQ = $171, Nike LQ = $183). Shape: both
+      distributions are right-skewed with most data bunched left and outliers
+      pulling the tail right. Spread: Nike range $810 (900-90) vs Adidas range
+      $639 (702-63), so Nike has more variation. Conclusion: Nike shoes tend to
+      be more expensive, supported by no overlap of the middle 50% boxes.
+  - id: ex_compare_E
+    concept: compare_distributions
+    band: E
+    question: >-
+      Using the DBM/OVS approach, justify whether you can claim Nike shoes tend
+      to be more expensive than Adidas shoes based on the sample.
+    answer: >-
+      DBM (difference between medians) = $234 - $131 = $103. OVS (overall
+      visual spread) = $900 - $63 = $837. One-fifth of OVS = 837/5 = $167.4.
+      Since DBM ($103) is less than one-fifth of OVS ($167.4), the shift is
+      moderate. However, the middle 50% boxes do not overlap (Adidas UQ = $171,
+      Nike LQ = $183), so we can support the claim that Nike tends to be more
+      expensive. DBM/OVS = 103/837 = 0.123, which is less than 0.2, giving
+      moderate but not overwhelming evidence.
+  - id: ex_timeseries_M
+    concept: time_series_interpretation
+    band: M
+    question: >-
+      Spending on clothing and footwear in NZ from 2010 to 2024 shows a steady
+      increase from about $790 million to $1100 million. There is a repeating
+      pattern of peaks in Q4 and a dip in 2021. Explain these features with
+      reasoning.
+    answer: >-
+      The long-term trend is steadily increasing from ~$790M (2010) to ~$1100M
+      (2024), likely because population is growing and prices rise (this is
+      total spending, not per-person). The repeating pattern of Q4 peaks is
+      likely due to Christmas and summer holiday shopping. The 2021 dip was
+      likely caused by Covid-19 lockdowns reducing spending.
+  - id: ex_timeseries_E
+    concept: time_series_interpretation
+    band: E
+    question: >-
+      Identify an unusual feature in the spending data and give a justified
+      explanation. Also note any pattern in the peak-trough difference over time.
+    answer: >-
+      An unusual peak appears in 2017 Q2, rising above $1400 million — this
+      could be a one-off event like a major sporting event or data anomaly.
+      Additionally, the peak-trough difference appears to be increasing over
+      time (the seasonal swings get larger), which may reflect growing overall
+      spending levels amplifying the seasonal effect.
+  - id: ex_prediction_M
+    concept: predictions_confidence
+    band: M
+    question: >-
+      Using the spending data from 2010-2024, make a prediction about future
+      spending on clothing and footwear in NZ and discuss your confidence.
+    answer: >-
+      I predict spending will continue to rise, following the long-term trend
+      that has been consistent since 2010. I am reasonably confident for the
+      next few years because the trend is steady, but less confident further
+      out because unpredictable events (like the 2021 Covid dip) can disrupt
+      the pattern.
+  - id: ex_bivariate_A
+    concept: bivariate_relationship
+    band: A
+    question: >-
+      A scatter plot shows the price of sports shoes against shoe size. Describe
+      one feature of the relationship.
+    answer: >-
+      There is a positive linear relationship: as the size of the shoe
+      increases, so does the price of the shoe.
+  - id: ex_bivariate_E
+    concept: bivariate_relationship
+    band: E
+    question: >-
+      The scatter plot of shoe price vs shoe size shows a positive trend with
+      moderate scatter. There appears to be two groups (sizes 1-6 and 7-10).
+      Interpret these features and discuss confidence in predicting a size 6
+      price.
+    answer: >-
+      The positive linear relationship shows price increases with size. The
+      two groups likely reflect children's (sizes 1-6) and adults' (sizes 7-10)
+      shoes. There is an unusual result at size 6 where one shoe costs $150,
+      much higher than others of that size. The trend line predicts about $65
+      for size 6, but I would be hesitant because the data point at size 6 lies
+      below the line of best fit and there is a lot of variation at each size.
+      The relationship is not strong, so predictions for any individual size
+      are unreliable.
+  - id: ex_survey_M
+    concept: survey_reliability
+    band: M
+    question: >-
+      A survey of 2571 people on a running shoe website found Asics is the most
+      preferred brand at 22%, followed by Nike at 20% and Adidas at 19%. How
+      confident are you that Asics is the most popular running shoe?
+    answer: >-
+      I would not be very confident. The percentages are very close (17%-22%),
+      so there is no clear winner. 14% said they had no favourite and 8%
+      preferred other brands. While the sample size of 2571 is good, the survey
+      was only from one website, so it may not represent all runners. The close
+      margins mean the ranking could easily change with a different sample.
+  - id: ex_multivariate_E
+    concept: multivariate_reasoning
+    band: E
+    question: >-
+      Axel is 45 years old and runs approximately 50 km per week. Using the
+      survey data, price distributions, and shoe-size relationship graph,
+      recommend which brand of shoe Axel should consider buying and estimate
+      the cost.
+    answer: >-
+      From the survey, for the 41-50 age group running 40-59 km/week, Asics is
+      the most popular at 24%, slightly ahead of Nike at 22%. So Axel should
+      consider Asics. From the price distribution (Resource 1A), Nike shoes
+      have a median of $234, but the survey says about half of runners pay
+      between $80 and $120. From the shoe-size vs price graph (Resource 2A),
+      size 9 shoes cost approximately $80. So Axel should expect to pay around
+      $80-$120 for a pair of Asics running shoes. This integrates age, running
+      distance, and price data from multiple resources.
+  - id: ex_survey_calc_A
+    concept: survey_reliability
+    band: A
+    question: >-
+      The survey was completed by 2571 people. Approximately 53% run in the
+      morning. How many people would be expected to run in the morning?
+    answer: >-
+      2571 × 0.53 = 1362.63, so approximately 1362 (or 1363) people.

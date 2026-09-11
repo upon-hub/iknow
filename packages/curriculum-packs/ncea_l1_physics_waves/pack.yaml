@@ -4,22 +4,33 @@ credential_schema: ncea_v2024
 subject: science
 level: l1
 cluster: waves
-title: NCEA Level 1 Science — Wave Behaviour
-description: 'New Zealand NCEA Level 1 Physics achievement standard covering wave
-  behaviour: wave equation, refraction, reflection, diffraction, and superposition.'
-source: "NZQA AS90938 — Wave Behaviour (expired 2024; content maps to new L1 Science 92047 energy concepts), 2024 assessment schedule and candidate evidence exemplars"
+title: NCEA Level 1 Physics, Earth and Space Science — Energy Concepts (Waves Cluster)
+description: >-
+  NCEA Level 1 Physics, Earth and Space Science achievement standard 92047
+  "Demonstrate understanding of a physical system using energy concepts".
+  This cluster frames waves as energy-transfer mechanisms. Covers wave energy
+  transport, sound as kinetic energy transfer through a medium, light as
+  electromagnetic energy transfer, and energy dissipation in wave contexts
+  (absorption, reflection). Calibrated to the 2024 and 2025 external exams
+  which assess energy concepts through integrated physical systems. Note: pure
+  wave behaviour (v=fλ, interference) is now L2 standard 91170; at L1 waves are
+  analysed as energy carriers.
+source: "NZQA AS92047 — Demonstrate understanding of a physical system using energy concepts, 2024 and 2025 exam papers and assessment schedules"
 license: crown_copyright_educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: does not meet the Achieved criteria. Significant physics errors,
-    or describes without correct use of wave ideas, or answer is largely irrelevant.'
-  A: 'Achieved: demonstrates understanding — correctly identifies/describes the relevant
-    wave behaviour and uses correct terminology and/or a correct straightforward calculation
-    (e.g. applies v = f λ).'
-  M: 'Merit: demonstrates in-depth understanding — explains why/how the behaviour
-    occurs using linked wave ideas (e.g. relates change in speed to change in wavelength
-    at constant frequency), with correct reasoning.'
-  E: 'Excellence: demonstrates comprehensive understanding — justifies or evaluates
-    using fully linked, correct physics reasoning applied to an unfamiliar or integrated
-    context, with no significant gaps.'
+  N: 'Not Achieved: no evidence, or isolated correct fragments with no coherent
+    energy reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: demonstrates understanding — correctly identifies a wave as an
+    energy transfer mechanism and carries out a straightforward energy
+    calculation in a wave context (e.g. energy carried by sound, energy of
+    absorbed light) with correct formula and working. Score 7-12.'
+  M: 'Merit: explains — links wave energy transfer to a second energy idea
+    (e.g. explains energy dissipation during absorption, relates amplitude to
+    energy carried, explains why sound needs a medium for energy transfer).
+    Score 13-17.'
+  E: 'Excellence: analyses — fully linked, correct physics reasoning applied to
+    an integrated wave-energy context, with correct units and no significant
+    gaps (e.g. complete energy analysis of a wave system including transfer,
+    dissipation, and assumptions). Score 18-24.'
 status: ready

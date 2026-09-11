@@ -1,69 +1,96 @@
-# Gold set — human-graded answers used to measure marking reliability.
-# SOURCE STATUS: PLACEHOLDER. Replace with real student answers and official NZQA bands.
 gold_set:
-  - id: g01
-    concept: linear_equations
-    question: Solve 3x + 5 = 20.
-    student_answer: 3x = 15 so x = 5.
-    expected_band: A
-    source: placeholder
-
-  - id: g02
-    concept: linear_equations
-    question: Solve 4(x - 3) = 2x + 10.
-    student_answer: 4x - 12 = 2x + 10; 2x = 22; x = 11.
-    expected_band: M
-    source: placeholder
-
-  - id: g03
-    concept: linear_equations
-    question: Solve (3x)/4 - 2 = 7 and explain the steps.
+  - id: l01
+    concept: gradient_line_equation
+    question: >-
+      The points A(5, 4) and B(9, -2) lie on line F. Find the equation of line F.
     student_answer: >-
-      Add 2 to both sides: (3x)/4 = 9. Multiply by 4: 3x = 36. Divide by 3: x = 12. Each step
-      keeps both sides equal.
-    expected_band: E
-    source: placeholder
-
-  - id: g04
-    concept: linear_modelling
-    question: A plumber charges $60 call-out plus $45 per hour. Write the cost equation.
-    student_answer: C = 45h + 60
-    expected_band: A
-    source: placeholder
-
-  - id: g05
-    concept: linear_modelling
-    question: A plumber bill is $255. How long did the job take?
-    student_answer: 45h + 60 = 255; 45h = 195; h = 4.33 hours.
+      m = (-2 - 4)/(9 - 5) = -6/4 = -1.5. Using A(5, 4): 4 = -1.5(5) + c,
+      c = 11.5. Equation: y = -1.5x + 11.5.
     expected_band: M
-    source: placeholder
-
-  - id: g06
-    concept: linear_modelling
-    question: Compare phone plans A and B for 90 minutes of calls.
+    source: NZQA AS91947 2024 exam Q3(c)(i)
+  - id: l02
+    concept: simultaneous_equations
+    question: >-
+      Line F is y = -1.5x + 11.5 and line G is x - 2y - 9 = 0. Find the
+      coordinates of the point where lines F and G intersect.
     student_answer: >-
-      Plan A: C = 0.15m + 25. Plan B: C = 0.10m + 40. Break-even at 300 minutes. At 90 minutes
-      Plan A costs $38.50 and Plan B costs $49.00, so Plan A is cheaper.
+      From G: y = (x-9)/2. Set equal: -1.5x + 11.5 = (x-9)/2. Multiply by 2:
+      -3x + 23 = x - 9, 32 = 4x, x = 8. y = (8-9)/2 = -0.5.
+      Intersection (8, -0.5). Check: F gives -1.5(8)+11.5 = -0.5.
+      G gives 8 - 2(-0.5) - 9 = 0. Verified.
     expected_band: E
-    source: placeholder
-
-  - id: g07
-    concept: gradient_and_rate
-    question: A line has gradient 5. What does this mean?
-    student_answer: For every 1 increase in x, y increases by 5.
+    source: NZQA AS91947 2024 exam Q3(c)(ii)
+  - id: l03
+    concept: y_intercept_identification
+    question: >-
+      Find the coordinates of the y-axis intercept for the graph y = 5^(3x + 2) + 4.
+    student_answer: >-
+      x = 0 gives y = 5^(0+2) + 4 = 25 + 4 = 29. The y-intercept is (0, 29).
     expected_band: A
-    source: placeholder
-
-  - id: g08
-    concept: gradient_and_rate
-    question: A tree grows by 25 cm each month and is 80 cm tall. Write and explain the rule.
-    student_answer: h = 25m + 80. 25 is the monthly growth and 80 is the starting height.
+    source: NZQA AS91947 2024 exam Q3(a)
+  - id: l04
+    concept: linear_context_problems
+    question: >-
+      The perimeter of a rectangle is 56 cm, length (3x - 5) cm, width (2x + 3) cm.
+      Form an equation and solve for x.
+    student_answer: >-
+      2(3x - 5 + 2x + 3) = 56, 2(5x - 2) = 56, 10x - 4 = 56, 10x = 60, x = 6.
+    expected_band: A
+    source: NZQA AS91947 2024 exam Q1(a)
+  - id: l05
+    concept: linear_context_problems
+    question: >-
+      In triangle ABC, AB = y, AC = y + k, BC = y + k - 4, perimeter = 5y.
+      Find the perimeter in terms of k.
+    student_answer: >-
+      y + (y + k) + (y + k - 4) = 5y, so 3y + 2k - 4 = 5y, 2y = 2k - 4,
+      y = k - 2, perimeter = 5k - 10.
     expected_band: M
-    source: placeholder
-
-  - id: g09
-    concept: gradient_and_rate
-    question: Compare y = 2x + 1 and y = 2x + 5.
-    student_answer: Same gradient so parallel; second line is 4 units higher.
+    source: NZQA AS91947 2024 exam Q1(b)
+  - id: l06
+    concept: simultaneous_equations
+    question: >-
+      Line P passes through (1, 2) and (3, 8). Line Q is y = 2x - 1. Find their
+      intersection.
+    student_answer: >-
+      P: m = (8-2)/(3-1) = 3. y = 3x + c; 2 = 3(1) + c, c = -1. So y = 3x - 1.
+      Set equal: 3x - 1 = 2x - 1, x = 0, y = -1. Intersection (0, -1).
     expected_band: E
-    source: placeholder
+    source: iKnow-generated (adapted from 91947 Q3(c) structure)
+  - id: l07
+    concept: linear_graphing
+    question: >-
+      Line F is y = -1.5x + 11.5 and line G is x - 2y - 9 = 0. Describe how to
+      graph both lines and find the intersection graphically.
+    student_answer: >-
+      Rearrange G to y = 0.5x - 4.5. For F, when x = 0, y = 11.5; when x = 7,
+      y = 1. For G, when x = 9, y = 0; when x = 0, y = -4.5. Plot both lines
+      and read the intersection at (8, -0.5).
+    expected_band: M
+    source: NZQA AS91947 2024 exam Q3(c)(ii) graphical method
+  - id: l08
+    concept: gradient_line_equation
+    question: >-
+      Find the gradient of the line through A(5, 4) and B(9, -2).
+    student_answer: >-
+      The line goes down so the gradient is negative.
+    expected_band: N
+    source: iKnow-generated (no calculation)
+  - id: l09
+    concept: simultaneous_equations
+    question: >-
+      Line F is y = -1.5x + 11.5 and line G is x - 2y - 9 = 0. Find the
+      intersection.
+    student_answer: >-
+      (8, -0.5)
+    expected_band: A
+    source: iKnow-generated (correct answer, no working)
+  - id: l10
+    concept: linear_context_problems
+    question: >-
+      A line passes through (2, 7) and (6, 19). Find its equation and state the
+      y-intercept.
+    student_answer: >-
+      m = 3, y = 3x + 1, y-intercept is (0, 1).
+    expected_band: M
+    source: iKnow-generated (adapted from 91947 Q3(c) structure)

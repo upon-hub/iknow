@@ -1,37 +1,230 @@
 phases:
   anchor:
-    question: List three characteristics shared by all living organisms.
+    question: >-
+      A local council is considering controlling feral cats in a biodiversity
+      reserve. Describe the science idea that informs a science perspective on
+      this issue, and outline another perspective held by a group in the
+      community.
     sample_answers:
-      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete waste, move, and obtain nutrition. Any three of these are correct.
-      weak: They are alive because they breathe and eat.
+      strong: >-
+        Feral cats are introduced predators in New Zealand. They hunt native
+        birds, lizards, and insects that have not evolved defences against
+        mammalian predators. The science idea is that removing feral cats from
+        the reserve will reduce predation pressure and allow native species
+        populations to recover. Another perspective is held by animal welfare
+        groups, who oppose killing feral cats on ethical grounds and advocate
+        trap-neuter-return as a humane alternative.
+      weak: >-
+        Cats are bad for the environment so we should kill them.
   standard_practice:
-    question: Describe the role of the cell membrane and the nucleus in an animal cell.
+    question: >-
+      For the issue of kauri dieback disease in the Waitākere Ranges:
+      (a) Describe the science idea that informs the science perspective.
+      (b) Outline another perspective relevant to the issue.
+      (c) Identify a science-informed response.
     sample_answers:
-      strong: The cell membrane controls what enters and leaves the cell. The nucleus contains genetic material and controls the cell's activities.
-      weak: The nucleus is the brain and the membrane is the skin of the cell.
+      strong: >-
+        (a) Kauri dieback is caused by a soil-borne pathogen
+        (Phytophthora agathidicida) that infects kauri roots, damaging the
+        tree's ability to absorb water and nutrients. The disease spreads
+        when soil is moved on boots, tyres, and animals. The science idea is
+        that limiting human movement through infected areas reduces spread.
+        (b) Local iwi hold a perspective of kaitiakitanga — they see
+        themselves as guardians of the forest and have cultural connections
+        to kauri as ancestors. Their perspective includes rāhui (temporary
+        ban) on entering infected areas. (c) A science-informed response is
+        to close infected tracks, install boot cleaning stations, and monitor
+        tree health and soil samples to track effectiveness.
+      weak: >-
+        (a) Kauri trees are dying from a disease. (b) Some people are sad
+        about it. (c) Don't walk on the tracks.
   transfer_challenge:
-    question: A plant cell and an animal cell both contain mitochondria and a nucleus. Explain why a plant cell can make its own food but an animal cell cannot.
+    question: >-
+      For the issue of waterway pollution from dairy farming in your local
+      catchment, discuss the importance of both the science perspective and
+      another perspective in developing an effective science-informed response.
+      Show understanding of tiakitanga in your response.
     sample_answers:
-      strong: Plant cells contain chloroplasts with chlorophyll, which trap light energy for photosynthesis. Animal cells lack chloroplasts, so they cannot photosynthesise and must obtain food from other organisms.
-      weak: Plants have chloroplasts and animals don't.
+      strong: >-
+        The science perspective is based on water quality data showing high
+        E. coli and nitrogen levels downstream of dairy farms, which affect
+        aquatic ecosystems and human health. This evidence drives the need
+        for intervention. The farming community perspective is that fencing
+        and planting are costly and may reduce productive land, so they need
+        support and realistic timeframes. Both perspectives are important:
+        science ensures the response targets the real causes, while the
+        farming perspective ensures the response is practical and adopted.
+        Tiakitanga is demonstrated when farmers take responsibility for
+        their impact, fencing waterways and planting riparian zones, guided
+        by monitoring data. An effective response combines science-informed
+        fencing and planting with community partnership and ongoing
+        monitoring — without both, it either fails scientifically or is not
+        implemented.
+      weak: >-
+        Farmers should stop polluting the rivers because science says it is
+        bad.
 concepts:
-  biology:
-    explanation: Biology is the study of living things. All organisms are made of cells, carry out life processes, respond to their environment, grow, reproduce, and maintain a stable internal environment. The cell is the basic unit of life, with structures such as the nucleus, cytoplasm, cell membrane, and mitochondria performing specialised roles.
-    worked_example: 'Describe the roles of three cell structures.
-
-      Step 1: Cell membrane — controls what enters and leaves the cell.
-
-      Step 2: Nucleus — contains genetic instructions and controls cell activities.
-
-      Step 3: Mitochondria — release energy from respiration for the cell’s use.'
-    your_turn_question: Name two structures found in plant cells but not in animal cells and explain their functions.
-    verification_question: What is the smallest unit that can carry out all life processes in most organisms?
+  identify_issue_science_idea:
+    explanation: >-
+      A local issue is a topic about which people hold varying perspectives,
+      where the issue is of interest or importance to the student. To address
+      it scientifically, first identify the relevant science idea — a concept
+      or relationship from biology (e.g. predation, disease transmission,
+      nutrient cycling, genetic diversity) that helps explain why the issue
+      matters and what could be done about it. The science idea must be
+      described accurately and linked to the issue.
+    worked_example: >-
+      Issue: Feral cats in a biodiversity reserve.
+      Science idea: Feral cats are introduced predators. New Zealand native
+      species evolved without mammalian predators, so they lack defences.
+      Cats hunt birds, lizards, and insects, reducing populations and
+      disrupting ecosystem functions like pollination and seed dispersal.
+      Removing cats reduces predation pressure, allowing native species to
+      recover.
+    your_turn_question: >-
+      For the issue of kauri dieback disease in the Waitākere Ranges, describe
+      the science idea that informs a science perspective on this issue.
+    verification_question: >-
+      What makes a science idea different from an opinion in the context of a
+      local issue?
     hint_ladder:
-    - 'Recall MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.'
-    - Plant cells have a cell wall for support and chloroplasts for photosynthesis.
-    - Chloroplasts contain chlorophyll to trap light energy.
-    - Animal cells lack these structures.
-    source_ref: NZQA AS90929 — Biology; iKnow generated content pending official verification
-    standard_code: '90929'
+      - Identify the cause of the issue using a biological concept.
+      - Describe how the cause affects native species or ecosystems.
+      - Explain why New Zealand species are particularly vulnerable.
+      - 'Answer: Phytophthora agathidicida infects kauri roots; it spreads via soil movement on boots and tyres, damaging trees ability to absorb water and nutrients.'
+    source_ref: NZQA AS91920 Explanatory Note 1 Achievement — "describing a science idea that informs a science perspective involved in the issue"
+    standard_code: AS91920-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  another_perspective:
+    explanation: >-
+      A perspective is a particular way of regarding an issue that is shared
+      by a group. Groups can include iwi or hapū, local councils, companies,
+      or community organisations. Another perspective (i.e. not the science
+      perspective) might be based on cultural values, economic interests,
+      ethical beliefs, or social concerns. Outlining means stating what the
+      perspective is and who holds it. Explaining means giving reasons for
+      why the group holds that view.
+    worked_example: >-
+      Issue: Feral cat control in a reserve.
+      Another perspective: Animal welfare groups oppose lethal cat control.
+      They believe all animals deserve humane treatment and that cats are not
+      morally responsible for being in the environment — humans introduced
+      them. They advocate trap-neuter-return as a humane alternative. This
+      perspective is based on ethical values about animal rights, which
+      differ from the science perspective that prioritises ecological outcomes.
+    your_turn_question: >-
+      For the issue of 1080 use to control possums, outline another
+      perspective held by a group in the community.
+    verification_question: >-
+      Why is it important to consider more than one perspective when
+      addressing a local issue?
+    hint_ladder:
+      - Identify a group that has a different view from the science perspective.
+      - State what that group believes about the issue.
+      - Give a reason why the group holds that view.
+      - 'Answer: Hunting groups oppose 1080 because they worry it kills game animals and working dogs, and that it contaminates water supplies.'
+    source_ref: NZQA AS91920 Explanatory Notes 1 and 4 — "outlining another perspective relevant to the issue" and "a perspective is a particular way of regarding an issue that is shared by a group"
+    standard_code: AS91920-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  science_informed_response:
+    explanation: >-
+      A science-informed response is an action or set of actions that
+      addresses the local issue, guided by the science idea and evidence.
+      It must use the science perspective to inform what is done. At
+      Achievement level, the response is identified. At Merit, it is
+      explained — how and why the response works, linked to the science.
+      At Excellence, the importance of the response is discussed in relation
+      to both the science and other perspectives.
+    worked_example: >-
+      Issue: Kauri dieback in the Waitākere Ranges.
+      Science-informed response: Close infected tracks, install boot cleaning
+      stations with Phytophthora-killing spray, and reroute tracks away from
+      kauri root zones. The science idea is that the pathogen moves in soil,
+      so reducing soil transfer limits spread. Boot cleaning directly breaks
+      the transmission pathway. Monitoring tree health and soil samples
+      tracks whether the response is working, making it adaptive and
+      evidence-based.
+    your_turn_question: >-
+      For the issue of waterway pollution from dairy farming, identify a
+      science-informed response that uses a biological science idea.
+    verification_question: >-
+      What makes a response "science-informed" rather than just "well-intentioned"?
+    hint_ladder:
+      - Think about what science evidence says causes the pollution.
+      - Identify an action that directly addresses the cause.
+      - Explain how the action links to the science idea.
+      - 'Answer: Fence waterways to exclude cattle, plant riparian buffers to filter nutrient runoff, and monitor E. coli levels to track improvement.'
+    source_ref: NZQA AS91920 Explanatory Note 1 — "identifying a science-informed response to the issue" and Excellence — "discussing the importance of the science-informed perspective and the other perspective"
+    standard_code: AS91920-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  tiakitanga:
+    explanation: >-
+      Tiakitanga is an approach that demonstrates taking care, ownership, or
+      responsibility in response to an issue. In AS91920, students must show
+      understanding of tiakitanga in the context of responsible science
+      practice. This means showing how the science-informed response involves
+      people taking responsibility for the environment or community, guided
+      by science evidence. It connects science to values of stewardship and
+      guardianship.
+    worked_example: >-
+      Issue: Waterway pollution from dairy farming.
+      Tiakitanga: Farmers take responsibility for their impact on waterways
+      by fencing off streams and planting riparian zones, guided by water
+      quality monitoring data showing E. coli and nitrogen levels. This is
+      responsible science practice because they use evidence to identify the
+      problem and take ownership of the solution. It shows care for the
+      ecosystem and for downstream water users.
+    your_turn_question: >-
+      For the issue of kauri dieback, explain how tiakitanga applies to a
+      science-informed response.
+    verification_question: >-
+      How does tiakitanga go beyond just doing what science says?
+    hint_ladder:
+      - Identify who is taking responsibility in the issue.
+      - Describe what action they take that shows care.
+      - Link the action to science evidence.
+      - 'Answer: Iwi and park managers show tiakitanga by placing rāhui on infected areas, installing cleaning stations, and monitoring tree health — taking guardianship of the forest guided by science.'
+    source_ref: NZQA AS91920 Explanatory Note 2 — "students must show understanding of tiakitanga in the context of responsible science practice in the local issue"
+    standard_code: AS91920-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  analyse_perspectives:
+    explanation: >-
+      At Excellence, the requirement is to analyse — discuss the importance
+      of the science-informed perspective and the other perspective in the
+      science-informed response. This means explaining why each perspective
+      matters, how they interact, and why both are needed for an effective
+      response. Discussion should include specific examples from the local
+      context and show integrated understanding.
+    worked_example: >-
+      Issue: 1080 use to control possums.
+      The science perspective is important because studies show 1080 is the
+      most effective large-scale method for reducing possum populations that
+      spread bovine TB and destroy native forest. Without this evidence, there
+      is no basis for action. The hunting and community perspective is
+      important because concerns about by-kill, dogs, and water supplies
+      affect social licence. If ignored, the response faces non-compliance
+      and opposition. An effective response uses science to time drops
+      carefully, avoid waterways, and warn hunters, while investing in
+      communication to address concerns. Both perspectives interact: the
+      community needs scientific assurance of safety, and science needs
+      community cooperation for access and compliance.
+    your_turn_question: >-
+      For the issue of feral cat control in a biodiversity reserve, discuss
+      how the science perspective and the animal welfare perspective interact
+      and why both are important to an effective response.
+    verification_question: >-
+      What happens if a science-informed response ignores a key community
+      perspective?
+    hint_ladder:
+      - State why the science perspective is important.
+      - State why the other perspective is important.
+      - Explain how they interact — do they conflict or complement?
+      - 'Answer: Science provides evidence that cats harm native species; welfare ensures the response is humane and socially accepted. An effective response uses target-specific traps and consults welfare groups, integrating both.'
+    source_ref: NZQA AS91920 Explanatory Note 1 Excellence — "discussing the importance of the science-informed perspective and the other perspective in the science-informed response to the issue"
+    standard_code: AS91920-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

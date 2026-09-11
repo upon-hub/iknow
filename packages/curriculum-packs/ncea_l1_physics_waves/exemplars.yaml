@@ -1,56 +1,145 @@
-# Calibration exemplars — anchor answers at each band.
-# SOURCE STATUS: PLACEHOLDER — replace with NZQA exemplar answers before trusting.
 exemplars:
-  - id: ex_speed_A
-    concept: wave_speed
+  - id: ex_wave_transfer_A
+    concept: wave_energy_transfer
     band: A
-    question: A water wave has frequency 2 Hz and wavelength 3 m. Find its speed.
-    answer: v = f λ = 2 × 3 = 6 m/s.
-
-  - id: ex_speed_E
-    concept: wave_speed
+    question: >-
+      A wave is produced when a stone is dropped in a pond. Describe how energy
+      is transferred from the stone to the edge of the pond.
+    answer: >-
+      The stone's kinetic energy is transferred to the water as a wave. The wave
+      carries energy outward across the pond surface without moving water
+      particles from the centre to the edge — each particle just oscillates up
+      and down.
+  - id: ex_wave_transfer_M
+    concept: wave_energy_transfer
+    band: M
+    question: >-
+      Explain how a water wave transfers energy through the medium, linking to
+      particle motion and kinetic energy.
+    answer: >-
+      As the stone hits the water, its kinetic energy is transferred to nearby
+      water particles, causing them to oscillate. Each oscillating particle
+      transfers some of its kinetic energy to the next particle, and so on. The
+      energy spreads outward, but the particles themselves stay roughly in place,
+      only moving up and down.
+  - id: ex_wave_transfer_E
+    concept: wave_energy_transfer
     band: E
     question: >-
-      A wave travels from deep to shallow water. Its frequency is 5 Hz. In deep water
-      its wavelength is 0.8 m; in shallow water its speed drops to 2 m/s. Find the
-      shallow-water wavelength and explain the change.
+      Analyse the energy transfer when a stone drops into a pond and creates
+      ripples, including what happens to the energy over time.
     answer: >-
-      In deep water v = f λ = 5 × 0.8 = 4 m/s. Frequency is set by the source so it stays
-      5 Hz across the boundary. In shallow water λ = v / f = 2 / 5 = 0.4 m. Because speed
-      falls while frequency is fixed, wavelength must fall in proportion (λ ∝ v), so the
-      wave bunches up — this is also why it refracts towards the normal.
-
-  - id: ex_refraction_M
-    concept: refraction
-    band: M
-    question: Explain why a wave bends when it passes from deep to shallow water.
-    answer: >-
-      The wave slows down in shallow water. Its frequency stays the same, so since v = f λ
-      the wavelength gets shorter. The change in speed across the boundary is what makes the
-      wave change direction (refract).
-
-  - id: ex_refraction_N
-    concept: refraction
-    band: N
-    question: Explain why a wave bends when it passes from deep to shallow water.
-    answer: It bends because the water pushes it and the wind changes its direction.
-
-  - id: ex_reflection_A
-    concept: reflection
+      The stone's gravitational potential energy converts to kinetic energy as
+      it falls. On impact, this kinetic energy is transferred to water particles
+      as a wave. The wave carries energy outward, each particle oscillating and
+      passing kinetic energy to the next. Over time the wave amplitude decreases
+      because energy is dissipated as thermal energy due to friction between
+      water particles and as some energy spreads over a larger area. Assuming no
+      energy is lost, the total energy is conserved, but in reality some is
+      converted to heat.
+  - id: ex_sound_energy_A
+    concept: sound_energy
     band: A
-    question: Describe what happens when a wave reflects off a barrier.
-    answer: The wave bounces back off the barrier. The angle it comes in at equals the angle it leaves at.
-
-  - id: ex_diffraction_M
-    concept: diffraction
-    band: M
-    question: Describe how the size of a gap affects diffraction.
+    question: >-
+      A speaker vibrates and produces sound. Explain how energy reaches a
+      listener's ear.
     answer: >-
-      Waves spread out through a gap. The spreading is greatest when the gap is about the same
-      size as the wavelength; if the gap is much bigger than the wavelength the wave barely spreads.
-
-  - id: ex_superposition_A
-    concept: superposition
+      The speaker cone vibrates, pushing air particles. The particles bump into
+      neighbouring particles, transferring kinetic energy through the air as a
+      sound wave. The energy reaches the ear and causes the eardrum to vibrate.
+  - id: ex_sound_energy_M
+    concept: sound_energy
+    band: M
+    question: >-
+      Explain why sound cannot travel through a vacuum, and relate the amplitude
+      of a sound wave to the energy it carries.
+    answer: >-
+      Sound is a mechanical wave that transfers kinetic energy through vibrating
+      particles. In a vacuum there are no particles, so there is nothing to
+      oscillate and transfer energy — sound cannot travel. A larger amplitude
+      means the particles oscillate with greater displacement, carrying more
+      kinetic energy, so the sound is louder.
+  - id: ex_sound_energy_E
+    concept: sound_energy
+    band: E
+    question: >-
+      Analyse the energy transfer from a speaker to a listener, including energy
+      dissipation.
+    answer: >-
+      The speaker converts electrical energy to kinetic energy of the vibrating
+      cone, which transfers energy to air particles as a sound wave. Each
+      particle passes kinetic energy to the next. As the wave travels, some
+      energy is dissipated as thermal energy due to friction between air
+      particles, so the amplitude decreases with distance. Assuming the energy
+      loss is small over a short distance, the sound reaches the ear with most
+      of its energy intact. The eardrum vibrates, converting the wave energy
+      back to kinetic energy.
+  - id: ex_light_energy_A
+    concept: light_energy
     band: A
-    question: What happens when two waves meet?
-    answer: They add together. If crests line up they make a bigger wave; if a crest meets a trough they cancel.
+    question: >-
+      Light from the Sun reaches Earth through space. Explain how energy is
+      transferred.
+    answer: >-
+      Light is electromagnetic radiation that carries energy from the Sun to
+      Earth. It does not need a medium — it can travel through the vacuum of
+      space.
+  - id: ex_light_energy_M
+    concept: light_energy
+    band: M
+    question: >-
+      Compare how light and sound transfer energy, explaining the key difference.
+    answer: >-
+      Both light and sound transfer energy from a source to a receiver. Sound
+      is a mechanical wave that transfers kinetic energy through vibrating
+      particles in a medium (air, water, solid). Light is an electromagnetic
+      wave that transfers energy without needing a medium — it can travel
+      through a vacuum. This is why we see the Sun but cannot hear it.
+  - id: ex_light_energy_E
+    concept: light_energy
+    band: E
+    question: >-
+      Analyse what happens to light energy when it strikes a dark surface,
+      including energy conversion and assumptions.
+    answer: >-
+      When light hits a dark surface, most of the electromagnetic energy is
+      absorbed rather than reflected. The absorbed energy is converted to
+      thermal energy, causing the surface to warm up. A small fraction may be
+      reflected. Assuming all incident energy is either absorbed or reflected
+      (conservation of energy), the surface temperature rises because the
+      absorbed energy increases the kinetic energy of particles in the surface.
+      The conversion from light (electromagnetic) to thermal energy is why dark
+      surfaces get hotter than reflective ones.
+  - id: ex_wave_dissipation_M
+    concept: wave_energy_dissipation
+    band: M
+    question: >-
+      A sound wave gets quieter as you move further from the source. Explain
+      why, in terms of energy.
+    answer: >-
+      The sound wave energy spreads out over a larger area as it travels, so
+      less energy reaches your ear per unit area. Also, some energy is lost as
+      thermal energy due to friction between air particles as they oscillate.
+      Both effects reduce the amplitude, so the sound is quieter.
+  - id: ex_wave_dissipation_E
+    concept: wave_energy_dissipation
+    band: E
+    question: >-
+      Analyse the energy changes in a wave as it travels from source to receiver,
+      including dissipation and conservation of energy.
+    answer: >-
+      The source converts stored energy (e.g. electrical or kinetic) to wave
+      energy. As the wave travels, energy is dissipated in two ways: (1) the
+      energy spreads over a larger area, reducing intensity; (2) friction
+      between particles converts some wave energy to thermal energy. By
+      conservation of energy, the total energy is unchanged — it is just spread
+      out and partially converted to heat. Assuming minimal energy loss over a
+      short distance, the wave arrives with most of its energy, but over long
+      distances the amplitude decreases significantly.
+  - id: ex_wave_power_A
+    concept: wave_power
+    band: A
+    question: >-
+      A wave carries 240 J of energy in 12 s. Calculate the power.
+    answer: >-
+      P = E/t = 240/12 = 20 W.

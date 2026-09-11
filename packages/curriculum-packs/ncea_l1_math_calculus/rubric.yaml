@@ -1,19 +1,41 @@
 criteria:
-- id: calculus_conceptual_understanding
-  concept: calculus
-  description: Demonstrate understanding of calculus ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple calculus ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91947'
-  source_ref: NZQA AS91947 — Calculus; iKnow generated content pending official verification
-- id: calculus_problem_solving
-  concept: calculus
-  description: Apply calculus knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91947'
-  source_ref: NZQA AS91947 — Calculus; iKnow generated content pending official verification
+  - id: quadratic_sequences
+    concept: quadratic_sequences
+    description: Find and justify the rule for a quadratic sequence, and identify graph features.
+    achieved: Identifies the second difference is constant OR states a correct rule.
+    merit: Finds the quadratic rule AND justifies it with working (second differences, comparison to x^2).
+    excellence: Finds the rule AND identifies at least three graph features from it (e.g. parabola, vertex, intercepts, symmetry).
+    standard_code: AS91947-4a
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)
+  - id: exponential_graphs
+    concept: exponential_graphs
+    description: Identify features of exponential graphs, including y-intercepts from equations.
+    achieved: Substitutes x = 0 correctly to find the y-intercept of an exponential graph.
+    merit: Identifies the y-intercept AND describes the general shape or behaviour of the exponential graph.
+    excellence: Identifies the y-intercept AND describes the shape, growth behaviour, and asymptotic features of the graph in context.
+    standard_code: AS91947-4b
+    source_ref: NZQA AS91947 2024 exam, Question Three (a)
+  - id: index_laws
+    concept: index_laws
+    description: Apply index laws to simplify and rearrange exponential expressions and equations.
+    achieved: Applies one index law correctly (e.g. 9^x = 3^(2x), or a^m × a^n = a^(m+n)).
+    merit: Combines index laws to reach an intermediate stage (e.g. writes all terms with the same base and combines).
+    excellence: Rearranges a multi-term exponential equation to express y in terms of x with full working and justification.
+    standard_code: AS91947-4c
+    source_ref: NZQA AS91947 2024 exam, Question Three (d)
+  - id: patterns_relationships
+    concept: patterns_relationships
+    description: Recognise, describe, and use patterns and relationships in algebraic contexts.
+    achieved: Identifies a pattern in a sequence or table of values.
+    merit: Describes the pattern with a rule or formula and justifies it with working.
+    excellence: Uses the pattern to make predictions or solve problems in an unfamiliar context with full justification.
+    standard_code: AS91947-4d
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)(ii)
+  - id: graph_features
+    concept: graph_features
+    description: Identify and describe features of graphs of functions from their equations.
+    achieved: Identifies one non-trivial feature of a graph from its equation.
+    merit: Identifies at least two non-trivial features (e.g. y-intercept, x-intercepts, shape).
+    excellence: Identifies at least three non-trivial features (e.g. y-intercept, x-intercepts, vertex, line of symmetry, range, shape) with justification.
+    standard_code: AS91947-4e
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)(ii)

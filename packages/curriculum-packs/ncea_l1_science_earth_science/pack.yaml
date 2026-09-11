@@ -4,16 +4,35 @@ credential_schema: ncea_v2024
 subject: science
 level: l1
 cluster: earth_science
-title: NCEA Level 1 Science — Earth Science
-description: NCEA Level 1 Science Earth Science topic covering Earth systems, rocks
-  and minerals, plate tectonics, atmosphere, oceans, and natural hazards.
-source: NZQA AS90949 — Earth Science; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 1 Science — Development of a Science Idea in a Local Context (Earth Science)
+description: >-
+  NCEA Level 1 Science achievement standard 91922 "Describe features of
+  science that have contributed to the development of a science idea in a
+  local context". Covers six features of science: (1) influence of social
+  and cultural factors, (2) responding to needs and opportunities, (3)
+  linking new evidence to existing models/theories/ideas, (4) influence of
+  development and use of technology, (5) interpreting patterns and
+  interactions, (6) using specific language, symbols, and conventions.
+  Earth science cluster focuses on ideas such as ocean acidification,
+  plate tectonics, and climate change — how these ideas developed over
+  time through science features. Calibrated to the 2023-2025 external
+  exam papers and assessment schedules, which use resource booklets with
+  two science ideas per exam and three parts each focusing on two features.
+source: "NZQA AS91922 — Describe features of science that have contributed to the development of a science idea in a local context, 2023-2025 exam papers and assessment schedules"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or the response lacks enough evidence to
+    show understanding of features of science contributing to the development
+    of the science idea. Score 0-2 on the 8-point scale.'
+  A: 'Achieved: describes features of science that have contributed to the
+    development of a science idea in a local context. Descriptions may be
+    partial or focus on one feature. Score 3-4.'
+  M: 'Merit: explains features of science that have contributed to the
+    development of a science idea, linking the feature to how the idea
+    progressed. Explanations show cause and effect. Score 5-6.'
+  E: 'Excellence: examines features of science, discussing how multiple
+    features work together or support each other to develop the science
+    idea. Discussion shows integrated understanding with specific examples.
+    Score 7-8.'
 status: ready

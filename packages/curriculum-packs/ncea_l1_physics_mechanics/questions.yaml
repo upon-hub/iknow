@@ -1,50 +1,192 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
+    question: >-
+      A tennis ball of mass 0.0585 kg falls through a height of 14.7 m.
+      (a) Describe the energy change that takes place as the ball falls.
+      (b) Show that the gravitational potential energy the ball loses is 8.6 J.
+      (c) Calculate the speed with which the ball hits the ground.
     sample_answers:
-      strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-      weak: Acceleration is 2 because 10 divided by 5 is 2.
+      strong: >-
+        (a) Gravitational potential energy is converted to kinetic energy.
+        (b) Ep = mgΔh = 0.0585 x 10 x 14.7 = 8.6 J.
+        (c) Ek = ½mv², so 8.6 = ½ x 0.0585 x v², v² = 294, v = 17.1 m/s.
+      weak: >-
+        The ball speeds up and hits the ground at about 17 m/s.
   standard_practice:
-    question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
+    question: >-
+      Maya (mass 48 kg) runs up two flights of stairs, a total height of 15 m,
+      in 34.2 s. Calculate the power. Begin by describing the meaning of power
+      and how it relates to Maya running up the stairs, and state any
+      assumptions you make. Include a unit with your answer.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
-      weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
+      strong: >-
+        Power is how quickly work is done or energy is transferred. As Maya
+        runs up, her kinetic energy is converted to gravitational potential
+        energy. Assuming no energy is lost to friction, Ep = mgh = 48 x 10 x 15
+        = 7200 J, so P = E/t = 7200/34.2 = 210 W.
+      weak: >-
+        Power is energy over time, so 7200 divided by 34.2 is 210.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
+    question: >-
+      A 250 W electric motor lifts a 40 kg paint pot 20 m in 35 s. The rope
+      then breaks and the pot falls.
+      (a) Compare the energy provided by the motor with the Ep gained by the
+      pot. Explain the difference.
+      (b) The pot falls from 20 m. Calculate the maximum speed at impact, state
+      your assumptions, and explain why the real speed is less.
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
-      weak: The passenger keeps moving forward because of momentum.
+      strong: >-
+        (a) Motor energy: E = Pt = 250 x 35 = 8750 J. Ep gained = mgΔh =
+        40 x 10 x 20 = 8000 J. The difference (750 J) is lost as heat and sound
+        due to friction in the motor. (b) Assuming all Ep converts to Ek:
+        8000 = ½ x 40 x v², v² = 400, v = 20 m/s. The real speed is less
+        because some gravitational potential energy is converted to thermal
+        energy due to air resistance — air particles hit the pot as it falls.
+      weak: >-
+        (a) The motor gives more energy than the pot gets. (b) The pot falls
+        fast but not as fast as calculated.
 concepts:
-  mechanics:
-    explanation: 'Mechanics describes how objects move and respond to forces. Distance and speed are scalars; displacement, velocity, and acceleration are vectors with direction. A net force causes acceleration in the direction of that force (F = ma). Forces can be drawn on a free-body diagram to keep track of directions and sizes.
-
-
-      Force diagram:
-
-      ```iknow-diagram
-
-      kind: fbd
-
-      objects: box
-
-      forces: push 8N right, weight down, normal up
-
-      ```'
-    worked_example: 'A 2 kg box is pushed by a net force of 8 N. Find its acceleration.
-
-      Step 1: Draw a free-body diagram showing the 8 N push and weight/normal forces.
-
-      Step 2: Use F = ma.
-
-      Step 3: a = F/m = 8/2 = 4 m/s² in the direction of the push.'
-    your_turn_question: A 5 kg trolley is pulled by a net force of 15 N. Calculate its acceleration and state the direction.
-    verification_question: On a free-body diagram, what does the length of an arrow represent?
+  gravitational_potential_energy:
+    explanation: >-
+      Gravitational potential energy (Ep) is the energy an object has because of
+      its position in a gravitational field. The formula is Ep = mgΔh, where m
+      is mass (kg), g is 10 N/kg (or 9.8), and Δh is the change in height (m).
+      When an object is lifted, it gains Ep. When it falls, it loses Ep.
+    worked_example: >-
+      A 0.0585 kg tennis ball falls through 14.7 m. Find the Ep lost.
+      Step 1: Ep = mgΔh.
+      Step 2: Ep = 0.0585 x 10 x 14.7 = 8.6 J.
+      Step 3: The unit is joules (J).
+    your_turn_question: >-
+      A 40 kg paint pot is lifted 20 m. Calculate the gravitational potential
+      energy gained.
+    verification_question: >-
+      What are the correct units for gravitational potential energy?
     hint_ladder:
-    - Draw a dot for the trolley and arrows for all forces.
-    - Identify the net force causing acceleration.
-    - 'Use Newton’s second law: a = F_net / m.'
-    - a = 15 N / 5 kg = 3 m/s² in the direction of the pull.
-    source_ref: NZQA AS90940 — Mechanics; iKnow generated content pending official verification
-    standard_code: '90940'
+      - Use the formula Ep = mgΔh.
+      - m = 40 kg, g = 10 N/kg, Δh = 20 m.
+      - Multiply the three values together.
+      - "Answer: Ep = 40 x 10 x 20 = 8000 J."
+    source_ref: NZQA AS92047 2024 exam, Question One (b) — Ep = mgΔh for falling tennis ball
+    standard_code: AS92047-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  kinetic_energy:
+    explanation: >-
+      Kinetic energy (Ek) is the energy an object has because it is moving. The
+      formula is Ek = ½mv², where m is mass (kg) and v is speed (m/s). When an
+      object falls, gravitational potential energy is converted to kinetic
+      energy. In an ideal system (no air resistance), Ep = Ek, so you can set
+      mgΔh = ½mv² and solve for v.
+    worked_example: >-
+      A 0.0585 kg ball falls 14.7 m. Find its impact speed.
+      Step 1: Ep = mgΔh = 0.0585 x 10 x 14.7 = 8.6 J.
+      Step 2: Set Ek = Ep: ½ x 0.0585 x v² = 8.6.
+      Step 3: v² = 2 x 8.6 / 0.0585 = 294.
+      Step 4: v = 17.1 m/s.
+    your_turn_question: >-
+      A 40 kg paint pot falls from 20 m. Assuming all Ep converts to Ek,
+      calculate the maximum speed at impact.
+    verification_question: >-
+      In the equation Ek = ½mv², what does v represent and what is its unit?
+    hint_ladder:
+      - First find Ep = mgΔh = 40 x 10 x 20 = 8000 J.
+      - 'Set Ek = Ep: ½ x 40 x v² = 8000.'
+      - 'Solve for v: v² = 2 x 8000 / 40 = 400.'
+      - "Answer: v = 20 m/s."
+    source_ref: NZQA AS92047 2024 exam, Question One (c) — Ek = ½mv² to find impact speed
+    standard_code: AS92047-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  energy_conservation:
+    explanation: >-
+      The law of conservation of energy states that energy cannot be created or
+      destroyed, only transformed from one form to another. When an object
+      falls, gravitational potential energy converts to kinetic energy. In an
+      ideal system, all Ep becomes Ek. In reality, some energy is converted to
+      thermal energy (heat) due to air resistance — air particles hit the
+      falling object, creating friction. This means the real speed is always
+      less than the calculated ideal speed.
+    worked_example: >-
+      A ball is calculated to hit the ground at 17.1 m/s (assuming Ep = Ek).
+      The real speed is less. Explain why.
+      Step 1: In the ideal calculation, all Ep converts to Ek.
+      Step 2: In reality, some Ep is converted to thermal energy due to air
+      resistance (friction between the ball and air particles).
+      Step 3: Less energy is available as Ek, so the speed is less than 17.1 m/s.
+      Step 4: The "lost" energy is not destroyed — it is converted to heat.
+    your_turn_question: >-
+      A 40 kg paint pot falls from 20 m. The calculated speed is 20 m/s. Explain
+      why the real speed is less, and state what happens to the "missing" energy.
+    verification_question: >-
+      Is energy destroyed when air resistance acts on a falling object?
+    hint_ladder:
+      - In the ideal case, all Ep becomes Ek. In reality, some is lost.
+      - Air resistance causes friction, converting some energy to thermal energy (heat).
+      - The "missing" energy is not destroyed — it is converted to heat.
+      - "Answer: The real speed is less because some gravitational potential energy is converted to thermal energy due to air resistance (air particles hitting the pot). The energy is not destroyed — it becomes heat."
+    source_ref: NZQA AS92047 2024 exam, Question One (d) — why real speed differs from calculated
+    standard_code: AS92047-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  mechanical_power:
+    explanation: >-
+      Power is the rate at which work is done or energy is transferred: P = E/t.
+      When a person climbs stairs, chemical energy in their muscles is converted
+      to gravitational potential energy (Ep = mgh). Power is found by dividing
+      the energy gained by the time taken. The unit of power is the watt (W),
+      where 1 W = 1 J/s. When calculating power, state any assumptions (e.g.
+      assume no energy is lost to friction).
+    worked_example: >-
+      A 48 kg person climbs 15 m in 34.2 s. Find the power.
+      Step 1: Power is the rate of energy transfer.
+      Step 2: As the person climbs, kinetic energy converts to gravitational
+      potential energy.
+      Step 3: Ep = mgh = 48 x 10 x 15 = 7200 J.
+      Step 4: P = E/t = 7200 / 34.2 = 210 W.
+      Step 5: Assumption: all energy goes to Ep, none lost to friction.
+    your_turn_question: >-
+      A 60 kg person climbs 10 m in 12 s. Calculate the power, stating your
+      assumption and the unit.
+    verification_question: >-
+      What are the correct units for power?
+    hint_ladder:
+      - Power is energy divided by time.
+      - First find Ep = mgh.
+      - Then divide by the time and include the unit (W).
+      - "Answer: Ep = 60 x 10 x 10 = 6000 J. P = 6000/12 = 500 W. Assumption: no energy lost to friction."
+    source_ref: NZQA AS92047 2024 exam, Question One (e) — power for person climbing stairs
+    standard_code: AS92047-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00+00:00'
+  work_energy:
+    explanation: >-
+      Work is done when a force transfers energy. When a motor lifts a load,
+      electrical energy is converted to gravitational potential energy. The
+      energy provided by the motor (E = Pt) is usually more than the Ep gained
+      by the load (Ep = mgΔh) because some energy is lost as heat and sound due
+      to friction in the motor. By conservation of energy, the total energy is
+      conserved — the "lost" energy is converted to other forms.
+    worked_example: >-
+      A 250 W motor lifts a 40 kg paint pot 20 m in 35 s. Compare the motor
+      energy with the Ep gained.
+      Step 1: Motor energy: E = Pt = 250 x 35 = 8750 J.
+      Step 2: Ep gained: Ep = mgΔh = 40 x 10 x 20 = 8000 J.
+      Step 3: Difference: 8750 - 8000 = 750 J.
+      Step 4: The 750 J is lost as heat and sound due to friction in the motor.
+      Step 5: Total energy is conserved: 8000 J (Ep) + 750 J (heat/sound) = 8750 J.
+    your_turn_question: >-
+      A 100 W motor lifts a 5 kg load 10 m in 6 s. Calculate the motor energy
+      and the Ep gained, and explain any difference.
+    verification_question: >-
+      When a motor lifts a load, why is the energy provided usually more than
+      the Ep gained?
+    hint_ladder:
+      - 'Motor energy: E = Pt. Ep gained: Ep = mgΔh.'
+      - Calculate both values.
+      - The difference is energy lost as heat/sound due to friction.
+      - "Answer: E = 100 x 6 = 600 J. Ep = 5 x 10 x 10 = 500 J. The difference of 100 J is lost as heat and sound due to friction in the motor."
+    source_ref: NZQA AS92047 2025 exam, Question One (a)-(d) — motor lifts paint pot, energy comparison
+    standard_code: AS92047-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

@@ -1,39 +1,290 @@
 phases:
   anchor:
-    question: Name the three main types of rock and briefly describe how one type can become another.
+    question: >-
+      For the science idea "Reducing methane production by adding seaweed to
+      cattle feed": (a) Describe how the influence of social and cultural
+      factors on science contributes to the development of this idea.
+      (b) Describe how responding to needs and opportunities contributes to
+      the development of this idea.
     sample_answers:
-      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock can be buried and subjected to heat and pressure to become metamorphic rock.
-      weak: 'There are three types: igneous, sedimentary, metamorphic.'
+      strong: >-
+        (a) Cattle are important to New Zealand's economy and support rural
+        communities. Many New Zealanders are employed by the dairy or beef
+        industry, so we cannot simply reduce cattle numbers. This social
+        factor means researchers need to find ways to reduce methane
+        emissions while keeping cattle farming viable, which led to
+        investigating seaweed additives. (b) Climate change is a major
+        issue, so there is a need to reduce methane emissions from cattle.
+        This need created an opportunity for researchers to explore new
+        solutions, and they found that adding Asparagopsis seaweed to
+        cattle feed can reduce methane emissions.
+      weak: >-
+        (a) People want to help the environment. (b) Scientists found
+        seaweed helps.
   standard_practice:
-    question: Describe how a convergent plate boundary can create mountains or volcanoes.
+    question: >-
+      For the seaweed feed science idea: (a) Explain how linking new evidence
+      to existing models contributed to the development of the idea.
+      (b) Explain how the development and use of technology contributed to
+      the development of the idea.
     sample_answers:
-      strong: At a convergent boundary two plates move towards each other. If both are continental, crust is pushed upwards to form mountains. If one plate is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-      weak: Plates crash together and make mountains or volcanoes.
+      strong: >-
+        (a) Researchers already knew that cattle produce methane through
+        enteric fermentation. New evidence showed how much methane a cow
+        produces per year — about 100 kg. Linking this to the existing model
+        of enteric fermentation meant researchers understood the scale of
+        the problem. When they found that bromoform in Asparagopsis
+        seaweed inhibits methane-producing enzymes in the rumen, they linked
+        this to the existing model of rumen chemistry, which explained why
+        the seaweed works and allowed them to optimise the feed additive.
+        (b) Researchers used huge, aerated vessels to grow Asparagopsis in
+        a controlled, consistent environment. Without this technology,
+        seaweed growth would be unreliable due to weather and nutrient
+        variability. The consistent supply enabled repeated experiments
+        testing different amounts and preparations, which directly
+        progressed the science idea from hypothesis to tested solution.
+      weak: >-
+        (a) They found out seaweed reduces methane. (b) They used tanks to
+        grow seaweed.
   transfer_challenge:
-    question: Explain why earthquakes are common along the Pacific Ring of Fire.
+    question: >-
+      For the science idea "How are the oceans affected by increasing carbon
+      dioxide in the atmosphere?", examine how two features of science work
+      together to develop the science idea. Choose from: (1) linking new
+      evidence to existing models, (2) the influence of development and use
+      of technology, (3) interpreting patterns and interactions, (4)
+      responding to needs and opportunities.
     sample_answers:
-      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and interact. Subduction, collision, and transform boundaries release stored energy as earthquakes, and subduction also produces magma that forms volcanoes.
-      weak: There are lots of plate boundaries there.
+      strong: >-
+        Linking new evidence to existing models and interpreting patterns
+        work together closely in the development of the ocean acidification
+        idea. Scientists had existing models of CO₂ dissolution and
+        acid-base chemistry predicting that increased atmospheric CO₂ would
+        lower ocean pH. When they collected new evidence — measurements of
+        ocean pH and aragonite saturation — they linked this to the existing
+        models to explain why the oceans were becoming more acidic. At the
+        same time, they interpreted patterns in the data: the correlation
+        between rising atmospheric CO₂ and falling ocean pH, and the
+        interaction between lower pH and reduced shell formation in marine
+        organisms. These two features support each other: the patterns
+        provide the evidence that is linked to the models, and the models
+        provide the theoretical framework for interpreting the patterns.
+        Without the models, the patterns would be numbers without meaning.
+        Without the patterns, the models would be untested predictions.
+        Together, they transformed ocean acidification from a theoretical
+        possibility into a well-supported science idea with both
+        explanatory mechanism and real-world evidence.
+      weak: >-
+        Scientists measured the ocean and found it was getting more acidic
+        because of CO₂. They used technology to do this.
 concepts:
-  earth_science:
-    explanation: Earth science studies the planet’s structure, processes, and place in space. The Earth has a solid inner core, a liquid outer core, a mantle, and a crust. Plate tectonics explains how the crust moves, causing earthquakes, volcanoes, and mountain building. Rocks are classified as igneous, sedimentary, or metamorphic according to how they form.
-    worked_example: 'Describe the journey of a sedimentary rock through the rock cycle.
-
-      Step 1: Weathering and erosion break existing rocks into sediments.
-
-      Step 2: Sediments are transported and deposited in layers.
-
-      Step 3: Over time, compaction and cementation turn them into sedimentary rock.
-
-      Step 4: Heat and pressure can later change it into metamorphic rock, and melting can form igneous rock.'
-    your_turn_question: Name the three main rock types and briefly describe how each forms.
-    verification_question: Which process turns sediments into sedimentary rock?
+  social_cultural_factors:
+    explanation: >-
+      The influence of social and cultural factors on science means that
+      the direction and focus of scientific research is shaped by what
+      society values, needs, or is concerned about. Social factors include
+      economic interests (e.g. farming is important to NZ's economy),
+      employment, and public concern about issues like climate change.
+      Cultural factors include Māori and Pacific knowledge systems,
+      diverse perspectives, and the involvement of different groups in
+      science. These factors influence which science ideas get researched,
+      how they develop, and what direction they take.
+    worked_example: >-
+      Science idea: Reducing methane production by adding seaweed to cattle
+      feed. Social factor: Cattle farming is a major part of New Zealand's
+      economy and many New Zealanders work in the dairy or beef industry.
+      If we reduced cattle numbers, people would lose jobs. This social
+      factor meant researchers looked for ways to reduce methane without
+      reducing cattle numbers, leading to the seaweed feed idea. Without
+      this social factor, the idea may not have been researched.
+    your_turn_question: >-
+      For the science idea "How are the oceans affected by increasing CO₂ in
+      the atmosphere?", describe how a social or cultural factor has
+      contributed to the development of this idea.
+    verification_question: >-
+      What is the difference between a social factor and a cultural factor
+      in the context of science?
     hint_ladder:
-    - Igneous rocks form from cooled magma or lava.
-    - Sedimentary rocks form from compressed and cemented sediments.
-    - Metamorphic rocks form when heat and pressure change existing rocks.
-    - Compaction and cementation lithify sediments into rock.
-    source_ref: NZQA AS90949 — Earth Science; iKnow generated content pending official verification
-    standard_code: '90949'
+      - Identify a social or cultural factor related to the issue.
+      - Describe how this factor influenced what scientists researched.
+      - Explain why the idea might not have developed without this factor.
+      - 'Answer: Public concern about climate change (social) and Māori knowledge of ocean health (cultural) have driven funding and research into ocean acidification impacts on shellfish and coastal ecosystems.'
+    source_ref: NZQA AS91922 2025 exam Part One (a) and 2025 assessment schedule pages 2-5
+    standard_code: AS91922-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  responding_to_needs:
+    explanation: >-
+      Responding to needs and opportunities means that science ideas
+      develop because there is a problem to solve (a need) or a chance to
+      discover something new (an opportunity). Needs can be environmental
+      (e.g. reduce emissions), practical (e.g. survive in space), or
+      social (e.g. protect jobs). Opportunities arise when new tools,
+      knowledge, or situations make it possible to investigate something
+      that was previously impossible. Science ideas develop in response to
+      these needs and opportunities — without the need, the research would
+      not happen.
+    worked_example: >-
+      Science idea: Reducing methane by adding seaweed to cattle feed.
+      Need: Climate change is a major issue and cattle are a significant
+      source of methane. This need created an opportunity for researchers
+      to investigate new ways to reduce cattle methane emissions. They
+      tested various feed additives and found Asparagopsis seaweed was
+      most effective. If the need had not existed, researchers would not
+      have investigated this, and the idea would not have developed.
+    your_turn_question: >-
+      For the ocean acidification science idea, describe how responding to
+      needs and opportunities has contributed to its development.
+    verification_question: >-
+      What is the difference between a need and an opportunity in the
+      context of science?
+    hint_ladder:
+      - Identify a problem or need related to the science idea.
+      - Describe how this need created an opportunity for research.
+      - Explain what would happen without the need.
+      - 'Answer: The need to understand and mitigate climate change impacts on oceans created an opportunity to research CO₂ absorption and its effects on marine ecosystems, especially shellfish important to NZ coastal communities.'
+    source_ref: NZQA AS91922 2025 exam Part One (b) and 2025 assessment schedule pages 2-5
+    standard_code: AS91922-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  linking_evidence_to_models:
+    explanation: >-
+      Linking new evidence to existing models, theories, and ideas means
+      that when scientists discover new data or observations, they connect
+      it to what is already known. Existing models provide a framework for
+      understanding new evidence, and new evidence can confirm, modify, or
+      challenge existing models. This process develops science ideas by
+      building on previous knowledge rather than starting from scratch —
+      each new piece of evidence is placed in the context of what is
+      already understood.
+    worked_example: >-
+      Science idea: Reducing methane by adding seaweed to cattle feed.
+      Existing model: Cattle produce methane through enteric fermentation
+      in the rumen. New evidence: Researchers found that bromoform in
+      Asparagopsis seaweed inhibits methane-producing enzymes. Linking this
+      to the existing model of rumen chemistry explained why the seaweed
+      works. Further evidence showed whole seaweed was better than isolated
+      bromoform, which modified the original idea and led to optimised
+      feed formulations.
+    your_turn_question: >-
+      For the ocean acidification science idea, explain how new evidence
+      was linked to existing models to develop the idea.
+    verification_question: >-
+      Why is it important to link new evidence to existing models rather
+      than treating it in isolation?
+    hint_ladder:
+      - Identify the existing model or theory (e.g. CO₂ dissolves in water to form carbonic acid).
+      - Describe the new evidence collected (e.g. ocean pH measurements showing decreasing pH).
+      - Explain how linking the evidence to the model progressed the idea.
+      - 'Answer: Existing acid-base models predicted CO₂ would lower ocean pH. New pH measurements confirmed this, linking evidence to models and turning a prediction into a documented trend, which drove further research into ecosystem impacts.'
+    source_ref: NZQA AS91922 2025 exam Part Two (a) and 2024 exam Part One (ii), assessment schedules
+    standard_code: AS91922-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  technology_development:
+    explanation: >-
+      The influence of the development and use of technology on science
+      means that new tools and instruments enable scientists to do things
+      that were previously impossible — measure more precisely, observe
+      new phenomena, collect more data, or create controlled environments.
+      Technology drives science ideas forward by enabling new experiments,
+      better measurements, and more reliable data. Without the necessary
+      technology, some science ideas cannot be tested or developed.
+    worked_example: >-
+      Science idea: Reducing methane by adding seaweed to cattle feed.
+      Technology: Researchers used huge, aerated vessels to grow
+      Asparagopsis seaweed in a controlled, consistent environment. Without
+      this technology, seaweed growth would be unreliable due to weather
+      and nutrient variability. The consistent supply enabled repeated
+      experiments testing different amounts and preparations, directly
+      progressing the idea from hypothesis to tested solution.
+    your_turn_question: >-
+      For the ocean acidification science idea, describe how the
+      development and use of technology has contributed to the development
+      of the idea.
+    verification_question: >-
+      Can a science idea develop without technology? Give a reason for
+      your answer.
+    hint_ladder:
+      - Identify a technology used in the research (e.g. pH sensors, satellites, sampling equipment).
+      - Describe what the technology enables scientists to do.
+      - Explain how this capability developed the science idea.
+      - 'Answer: Technologies like continuous pH monitoring buoys and satellite CO₂ mapping allow scientists to track ocean acidification in real time across large areas, enabling global patterns to be detected and the idea to develop from local observations to a global understanding.'
+    source_ref: NZQA AS91922 2025 exam Part Two (b) and 2024 exam Part Two (b), assessment schedules
+    standard_code: AS91922-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  interpreting_patterns:
+    explanation: >-
+      Interpreting patterns and interactions means identifying trends,
+      correlations, or cause-and-effect relationships in data. In earth
+      science, this could include patterns over time (e.g. CO₂ increasing
+      while pH decreases), spatial patterns (e.g. areas near volcanoes
+      having specific geological features), or interactions between systems
+      (e.g. ocean-atmosphere CO₂ exchange). Interpreting these patterns
+      adds to science ideas by revealing relationships that are not obvious
+      from individual measurements, and by confirming or challenging
+      theoretical predictions.
+    worked_example: >-
+      Science idea: Ocean acidification. Pattern: Scientists observed that
+      as atmospheric CO₂ levels increased over 200 years, ocean pH levels
+      decreased. They also observed that areas with higher CO₂ absorption
+      had lower aragonite saturation, affecting shell-forming organisms.
+      Interpreting these patterns established a direct relationship between
+      atmospheric CO₂ and ocean acidity, moving the idea from theoretical
+      prediction to observed reality.
+    your_turn_question: >-
+      For the ocean acidification science idea, explain how interpreting
+      patterns in data contributed to the development of the idea.
+    verification_question: >-
+      What is the difference between observing data and interpreting a
+      pattern?
+    hint_ladder:
+      - Identify a pattern in the data (e.g. CO₂ goes up, pH goes down).
+      - Describe what the pattern tells us about the relationship.
+      - Explain how interpreting this pattern developed the science idea.
+      - 'Answer: The pattern of decreasing ocean pH alongside increasing atmospheric CO₂ established a direct causal relationship, transforming ocean acidification from a theoretical prediction into a documented trend and motivating research into ecosystem impacts.'
+    source_ref: NZQA AS91922 2024 exam Part Two (a) and 2024 assessment schedule
+    standard_code: AS91922-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  features_working_together:
+    explanation: >-
+      At Excellence level, the requirement is to examine how two features
+      of science work together or support each other to develop a science
+      idea. This means explaining the interaction between the features —
+      how one enables, motivates, or supports the other. The key insight is
+      that features of science do not operate in isolation; they are
+      interconnected. For example, a need drives research, technology
+      enables the research, new evidence from the research links to
+      existing models, and interpreting patterns in the evidence further
+      develops the idea. Each feature supports and is supported by others.
+    worked_example: >-
+      Science idea: Reducing methane by adding seaweed to cattle feed.
+      Features: Responding to needs AND technology development. The need
+      to reduce methane emissions drove researchers to investigate seaweed.
+      To test the idea, they needed consistent seaweed supply, which
+      required aerated vessel technology. The technology enabled the
+      research that the need motivated. In return, the need gave direction
+      to the technology — the vessels were built specifically for
+      Asparagopsis. Without the need, the technology would not have been
+      developed. Without the technology, the need would remain unaddressed.
+      The two features work together: the need creates motivation and
+      direction, the technology provides the means, and each enables the
+      other to develop the science idea.
+    your_turn_question: >-
+      For the ocean acidification science idea, examine how linking new
+      evidence to existing models and interpreting patterns work together
+      to develop the idea.
+    verification_question: >-
+      Why is it more powerful to examine how features work together rather
+      than separately?
+    hint_ladder:
+      - Describe how each feature individually contributes to the idea.
+      - Identify a point where the two features interact or depend on each other.
+      - Explain how the interaction accelerates or deepens the development.
+      - 'Answer: Patterns provide the evidence that is linked to models, and models provide the framework for interpreting patterns. Without models, patterns are just numbers; without patterns, models are untested predictions. Together they transform ocean acidification from hypothesis to well-supported science idea.'
+    source_ref: NZQA AS91922 2025 exam Parts One (d), Two (d), Three and 2024 exam Parts One (c), Two (d), Three (c)
+    standard_code: AS91922-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

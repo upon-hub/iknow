@@ -1,17 +1,129 @@
 gold_set:
-- id: g01
-  concept: chemistry
-  question: State the number of protons, neutrons, and electrons in an atom of carbon-14
-    (atomic number 6).
-  student_answer: Protons = 6 (same as atomic number), electrons = 6 (neutral atom),
-    neutrons = 14 - 6 = 8.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: chemistry
-  question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ +
-    H₂O.'
-  student_answer: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each
-    side.
-  expected_band: M
-  source: iKnow-generated
+  - id: c01
+    concept: source_and_purpose
+    question: >-
+      A report titled "The Benefits of Organic Meat" was published by
+      researchers paid by The Organic Center and Applegate. Who published
+      this information and why?
+    student_answer: >-
+      The report was published by Dr Amber Sciligo and Dr Jessica Shade,
+      who were paid by The Organic Center (a non-profit that promotes
+      organic food research) and Applegate (a company that sells organic
+      meat products). The purpose was to communicate the environmental and
+      health benefits of organic meat and to promote organic farming.
+    expected_band: A
+    source: NZQA AS91923 2023 pilot exam, organic meat context (a)-(b)
+  - id: c02
+    concept: source_and_purpose
+    question: >-
+      Explain how the source and purpose of the organic meat report
+      influence the way science language is used.
+    student_answer: >-
+      Because the report was funded by organisations with a commercial
+      interest in organic meat, the science language is likely used to
+      present organic farming favourably. Terms like "artificial growth
+      hormones" and "pesticides" are used negatively for non-organic
+      farming, while organic farming is described as "evidence-based
+      science." The purpose — to promote organic meat — means the language
+      is selected to persuade rather than to give a balanced comparison.
+    expected_band: M
+    source: NZQA AS91923 2023 pilot exam, organic meat context
+  - id: c03
+    concept: identify_claims
+    question: >-
+      What is a science-related claim in the organic meat report?
+    student_answer: >-
+      Organic farming does not use artificial growth hormones so it is
+      better for the environment because these chemicals can end up in
+      wastewater.
+    expected_band: A
+    source: NZQA AS91923 2023 pilot exam, organic meat context (c)
+  - id: c04
+    concept: science_language_conventions
+    question: >-
+      What science language or conventions are used in the organic meat
+      report to support its claims?
+    student_answer: >-
+      The report uses technical chemical terms (organophosphates,
+      neonicotinoids, pyrethroids) and cites a scientific study with a
+      graph comparing organic and conventional agriculture.
+    expected_band: A
+    source: NZQA AS91923 2023 pilot exam, organic meat context (d)
+  - id: c05
+    concept: evaluate_claims
+    question: >-
+      How well do the science language and conventions used in the organic
+      meat report support its claims? Use evidence to support your response.
+    student_answer: >-
+      The report uses specific chemical names and cites a peer-reviewed
+      meta-analysis, which add credibility. However, the report is funded
+      by organisations selling organic meat, creating a conflict of
+      interest. The graph has no clear units on its axes, making it hard
+      to verify. The report omits the meta-analysis finding that organic
+      farms can have higher nitrogen emissions per kg of beef. The
+      conventions make it look scientific, but the bias and omitted
+      evidence mean the support is partial.
+    expected_band: E
+    source: NZQA AS91923 2023 pilot exam, organic meat context (e)
+  - id: c06
+    concept: compare_sources
+    question: >-
+      A Scientific American article uses "normally distributed" and a
+      sample size of 559. A Myers-Briggs website claims their test is "a
+      tool for individual development" and cites "test-retest correlations."
+      How do the two sources use science language differently?
+    student_answer: >-
+      The article uses "normally distributed" to show personality is on a
+      spectrum, undermining binary categories. The large sample size
+      strengthens credibility. The website uses "test-retest correlations"
+      to imply reliability but gives no actual values. The article uses
+      conventions to inform and critique; the website uses them to sell.
+    expected_band: M
+    source: NZQA AS91923 2025 exam, personality tests context Parts One and Two
+  - id: c07
+    concept: compare_sources
+    question: >-
+      Evaluate the relative credibility of the Scientific American article
+      and the Myers-Briggs website as sources of science-related claims
+      about personality testing.
+    student_answer: >-
+      The article is more credible — published in a reputable science
+      magazine, cites independent research with a large sample, uses
+      precise statistical language. The website is less credible — the
+      company sells the test, quotes itself, uses terms without data.
+      However, the article's researchers self-publish, so peer review
+      status is uncertain. Overall the article is more balanced and
+      evidence-based; the website's claims are commercially motivated.
+    expected_band: E
+    source: NZQA AS91923 2025 exam, personality tests context Parts One and Two
+  - id: c08
+    concept: identify_claims
+    question: >-
+      What is a science-related claim made on the BioPak website about
+      their bioplastic packaging?
+    student_answer: >-
+      It is biodegradable.
+    expected_band: N
+    source: iKnow-generated (below-standard, no science-related claim described)
+  - id: c09
+    concept: science_language_conventions
+    question: >-
+      What science language or conventions are used in the organic meat
+      report?
+    student_answer: >-
+      They use big words like organophosphates.
+    expected_band: N
+    source: iKnow-generated (below-standard, no real convention identified)
+  - id: c10
+    concept: evaluate_claims
+    question: >-
+      How well do the conventions on the BioPak website support the claim
+      that their packaging is environmentally friendly?
+    student_answer: >-
+      The website says "certified compostable" and "plant-based," which
+      sounds scientific. But it does not say what conditions are needed
+      for it to break down, and as a company selling the product they
+      have a reason to make it sound good. The support is incomplete
+      because there is no data on degradation time or conditions.
+    expected_band: M
+    source: NZQA AS91923 2025 exam, future of plastics context Part Two

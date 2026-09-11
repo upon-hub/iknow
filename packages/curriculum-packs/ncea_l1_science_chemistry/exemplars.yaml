@@ -1,16 +1,175 @@
 exemplars:
-- id: ex_chemistry_high
-  concept: chemistry
-  band: E
-  question: Compare ionic and covalent bonding, giving an example of each and explaining
-    how the bonding affects melting point.
-  answer: Ionic bonding involves transfer of electrons and strong electrostatic attraction
-    between ions (e.g. NaCl), giving high melting points. Covalent bonding involves
-    sharing electrons (e.g. H₂O), forming molecules with weaker intermolecular forces
-    and usually lower melting points than giant ionic structures.
-- id: ex_chemistry_mid
-  concept: chemistry
-  band: M
-  question: Name the particles found in the nucleus of an atom.
-  answer: Protons and neutrons are found in the nucleus. Electrons orbit outside the
-    nucleus.
+  - id: ex_chem_source_A
+    concept: source_and_purpose
+    band: A
+    question: >-
+      A report titled "The Benefits of Organic Meat" was published by
+      researchers paid by The Organic Center and Applegate, an organic meat
+      company. Who published this information and why?
+    answer: >-
+      The report was published by Dr Amber Sciligo and Dr Jessica Shade,
+      who were paid by The Organic Center (a non-profit that promotes
+      organic food research) and Applegate (a company that sells organic
+      meat products). The purpose was to communicate the environmental and
+      health benefits of organic meat to the public and to promote organic
+      farming.
+  - id: ex_chem_source_M
+    concept: source_and_purpose
+    band: M
+    question: >-
+      Explain how the source and purpose of the organic meat report
+      influence the way science language is used.
+    answer: >-
+      Because the report was funded by organisations with a commercial
+      interest in organic meat, the science language is likely used to
+      present organic farming favourably. Terms like "artificial growth
+      hormones" and "pesticides" are used negatively to describe non-organic
+      farming, while organic farming is described using positive terms like
+      "credible, evidence-based science." The purpose — to promote organic
+      meat — means the language is selected to persuade rather than to give
+      a balanced comparison, even though some scientific evidence is cited.
+  - id: ex_chem_claim_A
+    concept: identify_claims
+    band: A
+    question: >-
+      What is a science-related claim in the organic meat report?
+    answer: >-
+      One claim is that organic farming does not use artificial growth
+      hormones (e.g. ractopamine) and steroids, so it is better for the
+      environment because these chemicals can end up in wastewater and the
+      environment.
+  - id: ex_chem_claim_M
+    concept: identify_claims
+    band: M
+    question: >-
+      Explain what the claim about organic meat and pesticides means in
+      chemical terms.
+    answer: >-
+      The claim states that organic meat does not contain pesticides like
+      organophosphates, neonicotinoids, and pyrethroids, which can build up
+      in the human body. In chemical terms, organophosphates are compounds
+      containing phosphate groups that inhibit acetylcholinesterase, an
+      enzyme vital for nerve function. Neonicotinoids are nicotine-like
+      compounds that act on insect nervous systems. The claim implies that
+      these synthetic chemicals persist in food chains and bioaccumulate,
+      but it does not address whether natural pesticides used in organic
+      farming also have environmental effects.
+  - id: ex_chem_conventions_A
+    concept: science_language_conventions
+    band: A
+    question: >-
+      What science language or conventions are used in the organic meat
+      report to support its claims?
+    answer: >-
+      The report uses technical chemical terms (organophosphates,
+      neonicotinoids, pyrethroids, ractopamine, beta-antagonists) and cites
+      a scientific study comparing environmental impacts of organic versus
+      conventional agriculture, with a graph showing results for different
+      food types.
+  - id: ex_chem_conventions_E
+    concept: science_language_conventions
+    band: E
+    question: >-
+      How well do the science language and conventions used in the organic
+      meat report support its claims? Use evidence to support your response.
+    answer: >-
+      The report uses several conventions that strengthen its claims:
+      specific chemical names (organophosphates, neonicotinoids) show
+      technical knowledge, and citing a peer-reviewed meta-analysis
+      (Tuomisto et al. 2012) adds credibility. However, there are
+      limitations. The report is funded by organisations that sell organic
+      meat, creating a conflict of interest that may bias the selection of
+      evidence. The graph comparing organic and conventional agriculture
+      has no clear units on its axes, making it difficult to verify the
+      claims independently. The report also omits the meta-analysis finding
+      that organic farms can have higher nitrogen and ammonia emissions per
+      kilogram of beef — this selective use of evidence weakens the claim
+      that organic meat is universally "better for the environment." The
+      conventions make the report look scientific, but the bias and omitted
+      evidence mean the support is partial.
+  - id: ex_chem_plastics_A
+    concept: identify_claims
+    band: A
+    question: >-
+      A BioPak website claims their bioplastic packaging is "completely
+      biodegradable." What is the science-related claim being made?
+    answer: >-
+      The claim is that BioPak's bioplastic packaging will fully break down
+      into natural substances through biological processes, leaving no
+      harmful residues.
+  - id: ex_chem_plastics_M
+    concept: science_language_conventions
+    band: M
+    question: >-
+      Explain how science language is used on the BioPak website to support
+      the claim that their packaging is biodegradable.
+    answer: >-
+      The website uses the term "bioplastic" and refers to "plant-based
+      materials" and "compostable" to convey that the product is natural and
+      will break down. The language "certified compostable" implies an
+      independent standard has been met. However, the term "biodegradable"
+      is not precise — it does not specify the conditions (e.g. industrial
+      composting at 60°C vs. home composting) or the time frame required.
+      This selective use of science language makes the claim sound stronger
+      than it may be in practice.
+  - id: ex_chem_plastics_E
+    concept: evaluate_claims
+    band: E
+    question: >-
+      Evaluate how well the science conventions on the BioPak website
+      support the claim that their packaging is environmentally friendly.
+    answer: >-
+      The website uses several conventions effectively: the term "certified
+      compostable" suggests compliance with an external standard (e.g. EN
+      13432), and referencing "plant-based" materials correctly implies the
+      plastic is derived from renewable biomass rather than petroleum.
+      However, limitations weaken the support. "Biodegradable" is used
+      without specifying the required conditions — many bioplastics only
+      break down in industrial composting facilities, not in landfill or
+      marine environments. The website does not provide data on degradation
+      time or temperature requirements. As a company selling the product,
+      BioPak has a commercial interest in presenting the packaging as
+      environmentally friendly, which may explain why the limitations are
+      not mentioned. The conventions make the claim appear well-supported,
+      but the lack of specific conditions and independent verification means
+      the support is incomplete.
+  - id: ex_chem_compare_M
+    concept: compare_sources
+    band: M
+    question: >-
+      A Scientific American article about personality tests uses terms like
+      "normally distributed" and cites a sample size of 559 participants.
+      A Myers-Briggs website claims their test is "a tool for individual
+      development" and cites "test-retest correlations." How do the two
+      sources use science language differently?
+    answer: >-
+      The Scientific American article uses science language to question
+      personality tests — "normally distributed" implies that personality
+      traits exist on a spectrum, undermining the Myers-Briggs binary
+      categories. The large sample size (559) is a convention that
+      strengthens the article's credibility. The Myers-Briggs website uses
+      science language to validate its product — "test-retest correlations"
+      implies reliability, but without giving the actual correlation values
+      or comparison to other tests. The article uses conventions to inform
+      and critique, while the website uses them to sell and persuade.
+  - id: ex_chem_compare_E
+    concept: compare_sources
+    band: E
+    question: >-
+      Evaluate the relative credibility of the Scientific American article
+      and the Myers-Briggs website as sources of science-related claims
+      about personality testing.
+    answer: >-
+      The Scientific American article is more credible because it is
+      published in a reputable science magazine, cites independent research
+      with a large sample size, and uses precise statistical language
+      ("normally distributed"). Its purpose is to inform readers about the
+      limitations of personality tests. The Myers-Briggs website is less
+      credible because the company sells the test it is promoting, creating
+      a conflict of interest. It quotes itself rather than citing
+      independent studies, and terms like "test-retest correlations" are
+      used without data. However, the article also has limitations — the
+      researchers self-publish via ClearerThinking.org, so peer review
+      status is uncertain. Overall, the article provides more balanced and
+      evidence-based claims, while the website's claims are commercially
+      motivated and selectively supported.

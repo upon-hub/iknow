@@ -1,182 +1,210 @@
 phases:
   anchor:
-    question: A harbour swell has frequency 4.0 Hz and wavelength 2.5 m. Calculate the wave speed, then state what the unit tells you about the answer.
+    question: >-
+      A stone is dropped into a pond and ripples spread outward across the
+      surface.
+      (a) Describe the energy transfer that takes place as the ripples travel
+      outward.
+      (b) Explain why the ripples get smaller as they move further from where
+      the stone entered the water.
     sample_answers:
-      strong: v = fλ = 4.0 × 2.5 = 10 m/s. The unit m/s means the wave travels 10 metres each second.
-      weak: It is 10 because 4 times 2.5 equals 10.
+      strong: >-
+        (a) The stone's kinetic energy is transferred to water particles as a
+        wave. Each particle oscillates and passes kinetic energy to the next,
+        so energy spreads outward without transferring matter. (b) The ripples
+        get smaller because energy is spread over a larger area and some is
+        dissipated as thermal energy due to friction between water particles.
+      weak: >-
+        The water moves up and down and the ripples get smaller because they
+        run out of energy.
   standard_practice:
-    question: A water wave moves from deep water into a shallow sandbank. Explain what happens to speed, wavelength, and direction, and why the wave bends at the boundary.
+    question: >-
+      A speaker produces sound that travels through air to a listener 10 m away.
+      (a) Explain how energy is transferred from the speaker to the listener's
+      ear.
+      (b) Explain why sound cannot travel through a vacuum.
+      (c) The speaker transfers 360 J of energy in 18 s. Calculate the power.
     sample_answers:
-      strong: The wave slows down in the shallow water, the frequency stays the same, and the wavelength gets shorter. Because one side of the wave slows first, the wavefront turns toward the normal, which is refraction.
-      weak: It bends because the water is different and the wave gets slower.
+      strong: >-
+        (a) The speaker cone vibrates, transferring kinetic energy to air
+        particles. Each particle bumps into the next, passing energy along as a
+        sound wave. The energy causes the listener's eardrum to vibrate.
+        (b) Sound is a mechanical wave that needs particles to transfer kinetic
+        energy. A vacuum has no particles, so no energy can be transferred.
+        (c) P = E/t = 360/18 = 20 W.
+      weak: >-
+        (a) The sound goes through the air to your ear. (b) There's nothing in a
+        vacuum. (c) 360 divided by 18 is 20.
   transfer_challenge:
-    question: A narrow harbour entrance lets ocean waves through during a storm. Explain why the waves spread out more at a narrow gap than at a wide gap, and describe what happens when a crest and a trough overlap just after the entrance.
+    question: >-
+      Light from the Sun travels through the vacuum of space and strikes a dark
+      solar panel on Earth.
+      (a) Explain how light energy is transferred from the Sun to Earth without
+      a medium.
+      (b) Analyse what happens to the light energy when it strikes the dark
+      panel, including energy conversion and any assumptions you make.
     sample_answers:
-      strong: Diffraction is greatest when the gap is similar to the wavelength, so a narrow entrance makes the waves spread out more. If a crest meets a trough, they cancel partially or completely by destructive superposition; if two crests overlap, they add by constructive superposition.
-      weak: The waves spread out more in the narrow gap and they can cancel each other.
+      strong: >-
+        (a) Light is electromagnetic radiation that carries energy without
+        needing a medium. It can travel through the vacuum of space, unlike
+        sound which needs particles. (b) When light strikes the dark panel, most
+        of the electromagnetic energy is absorbed and converted to thermal
+        energy, heating the panel. A small fraction may be reflected. Assuming
+        conservation of energy, all incident energy is either absorbed or
+        reflected. The absorbed energy increases the kinetic energy of particles
+        in the panel, raising its temperature.
+      weak: >-
+        (a) Light comes from the Sun. (b) The panel gets hot because it's dark.
 concepts:
-  wave_speed:
-    explanation: 'Wave speed is the distance a wave front travels each second. For any wave, speed equals frequency multiplied by wavelength (v = fλ). The unit metres per second (m/s) tells you how many metres one complete wave pattern advances in one second.
-
-
-      Visualise with a wave diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: crest, trough, wavelength λ
-
-      ```'
-    worked_example: 'A harbour swell has frequency 4.0 Hz and wavelength 2.5 m. Find the wave speed.
-
-      Step 1: Write v = fλ.
-
-      Step 2: Substitute: v = 4.0 × 2.5 = 10.
-
-      Step 3: State the unit: 10 m/s.
-
-      Step 4: Interpret: the wave advances 10 metres every second.'
-    your_turn_question: A wave has frequency 6.0 Hz and wavelength 4.0 m. Calculate its speed and explain what the unit means.
-    verification_question: Does the answer v = 24 m/s have the correct unit for wave speed?
+  wave_energy_transfer:
+    explanation: >-
+      A wave is a mechanism for transferring energy from one place to another
+      without transferring matter. When a wave passes through a medium, each
+      particle oscillates about its rest position and passes kinetic energy to
+      neighbouring particles. The energy moves forward; the particles do not.
+      In an ideal system, energy is conserved, but in reality some is dissipated
+      as thermal energy due to friction between particles.
+    worked_example: >-
+      A stone is dropped into a pond, creating ripples.
+      Step 1: The stone's gravitational potential energy converts to kinetic
+      energy as it falls.
+      Step 2: On impact, kinetic energy is transferred to water particles as a
+      wave.
+      Step 3: Each oscillating particle passes kinetic energy to the next,
+      spreading energy outward.
+      Step 4: The ripples get smaller because energy spreads over a larger area
+      and some is dissipated as thermal energy (friction between particles).
+    your_turn_question: >-
+      A tuning fork is struck and then placed in water. Ripples spread outward
+      on the water surface. Describe the energy transfers that take place.
+    verification_question: >-
+      Does a wave transfer matter or energy from one place to another?
     hint_ladder:
-    - What formula links wave speed, frequency, and wavelength?
-    - Multiply the two given numbers and keep the unit as m/s.
-    - 'Say what the unit means: metres travelled each second.'
-    - 'Answer: v = 24 m/s.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 1
-    standard_code: AS90938-1
+      - Think about what the tuning fork does to the water particles.
+      - The vibrating fork transfers kinetic energy to water particles.
+      - Each particle oscillates and passes energy to the next — energy spreads, particles stay.
+      - "Answer: The fork's kinetic energy is transferred to water as a wave. Particles oscillate and pass energy outward. No matter is transferred, only energy."
+    source_ref: NZQA AS92047 2024 exam, Question One (a)-(d) — energy transfer framework applied to wave contexts
+    standard_code: AS92047-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
-  refraction:
-    explanation: 'Refraction is the bending of a wave when it moves from one medium into another and changes speed. Because frequency is fixed by the source, a change in speed produces a change in wavelength. If the wave slows down, it bends toward the normal; if it speeds up, it bends away.
-
-
-      Visualise with a wave diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: crest, trough, wavelength λ
-
-      ```'
-    worked_example: 'A water wave moves from deep water into a shallow sandbank. Explain what happens to speed, wavelength, and direction.
-
-      Step 1: The wave slows down in shallow water.
-
-      Step 2: Frequency stays the same, so wavelength becomes shorter (v = fλ).
-
-      Step 3: One side of the wavefront slows first, turning the wave toward the normal.
-
-      Step 4: This bending is refraction.'
-    your_turn_question: A light ray travels from air into glass. Explain why it bends toward the normal and what happens to its speed and wavelength.
-    verification_question: If a wave speeds up entering a new medium, does it bend toward or away from the normal?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  sound_energy:
+    explanation: >-
+      Sound is a mechanical wave that transfers kinetic energy through a medium
+      (air, water, solid). A vibrating source pushes particles, which bump into
+      neighbouring particles, passing energy along. Because it needs particles,
+      sound cannot travel through a vacuum. The amplitude of a sound wave is
+      related to the energy it carries — larger amplitude means more energy and
+      a louder sound.
+    worked_example: >-
+      A speaker cone vibrates and produces sound that reaches a listener.
+      Step 1: Electrical energy is converted to kinetic energy of the vibrating
+      cone.
+      Step 2: The cone pushes air particles, transferring kinetic energy.
+      Step 3: Each air particle bumps into the next, passing energy along as a
+      sound wave.
+      Step 4: The energy causes the listener's eardrum to vibrate.
+      Note: In a vacuum (no particles), this transfer cannot happen.
+    your_turn_question: >-
+      Explain why an astronaut on the Moon cannot hear another astronaut
+      shouting, even when they are close by. Relate your answer to energy
+      transfer.
+    verification_question: >-
+      Why can sound not travel through a vacuum?
     hint_ladder:
-    - 'Start with: does the wave speed up or slow down?'
-    - Remember frequency stays constant.
-    - Use v = fλ to decide what happens to wavelength.
-    - Bending toward the normal means slowing down.
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 2
-    standard_code: AS90938-2
+      - The Moon has no atmosphere — it is a vacuum.
+      - Sound needs particles to transfer kinetic energy.
+      - A vacuum has no particles, so no energy can be transferred.
+      - 'Answer: The Moon is a vacuum with no air particles. Sound transfers kinetic energy through vibrating particles, so without particles, no energy can be transferred and sound cannot travel.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Two (a)-(c) — thermal/particle energy framework applied to sound
+    standard_code: AS92047-2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
-  reflection:
-    explanation: 'Reflection is the bouncing back of a wave when it hits a boundary that it cannot pass through. The angle of incidence equals the angle of reflection, with both angles measured from the normal (the line at 90° to the surface). A ray diagram makes this rule clear.
-
-
-      Ray diagram:
-
-      ```iknow-diagram
-
-      kind: ray
-
-      labels: incident ray, reflected ray, normal, angle i, angle r
-
-      ```'
-    worked_example: 'A ray of light hits a mirror at 30° to the normal. Find the angle of reflection.
-
-      Step 1: Angle of incidence i = 30°.
-
-      Step 2: Law of reflection: angle of reflection r = angle of incidence i.
-
-      Step 3: Therefore r = 30° on the opposite side of the normal.
-
-      Step 4: Draw the reflected ray at 30° to the normal.'
-    your_turn_question: A light ray strikes a plane mirror at 40° to the normal. What is the angle of reflection, and how is it measured?
-    verification_question: Are the angles of incidence and reflection measured from the mirror surface or from the normal?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  light_energy:
+    explanation: >-
+      Light is electromagnetic radiation that carries energy from a source to a
+      receiver. Unlike sound, light does not need a medium — it can travel
+      through a vacuum. When light strikes a surface, it can be absorbed (energy
+      converted to thermal energy), reflected (energy bounces back), or
+      transmitted (energy passes through). A dark surface absorbs most light
+      energy, converting it to thermal energy.
+    worked_example: >-
+      Light from the Sun reaches Earth through the vacuum of space and strikes a
+      dark surface.
+      Step 1: Light carries electromagnetic energy from the Sun through space
+      (no medium needed).
+      Step 2: When light hits the dark surface, most energy is absorbed.
+      Step 3: The absorbed electromagnetic energy is converted to thermal
+      energy, raising the surface temperature.
+      Step 4: A small fraction may be reflected. By conservation of energy,
+      total incident energy = absorbed + reflected.
+    your_turn_question: >-
+      Compare how light and sound transfer energy from a source to a receiver.
+      Explain the key difference.
+    verification_question: >-
+      What happens to light energy when it is absorbed by a dark surface?
     hint_ladder:
-    - Draw the normal line at 90° to the mirror surface.
-    - Mark the angle of incidence.
-    - The angle of reflection equals the angle of incidence.
-    - 'Answer: 40°, measured from the normal.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 3
-    standard_code: AS90938-3
+      - Both light and sound carry energy from source to receiver.
+      - Sound needs particles (medium); light does not.
+      - Light is electromagnetic and can travel through a vacuum; sound is mechanical and cannot.
+      - 'Answer: Sound transfers kinetic energy through vibrating particles in a medium. Light transfers electromagnetic energy without a medium. This is why sunlight reaches Earth through space but sound from the Sun cannot.'
+    source_ref: NZQA AS92047 2025 exam, Question Two (a)-(d) — heat transfer and energy conversion framework applied to light
+    standard_code: AS92047-3
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
-  diffraction:
-    explanation: 'Diffraction is the spreading of waves as they pass through a gap or around an edge. It is strongest when the gap width is about the same size as the wavelength. A wide gap lets most of the wave travel straight through; a narrow gap of similar size to λ makes the wavefronts curve and spread out.
-
-
-      Visualise with a diffraction diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: barrier with narrow gap, curved wavefronts beyond
-
-      ```'
-    worked_example: 'Water waves of wavelength 2 cm pass through a 2 cm gap. Describe what happens.
-
-      Step 1: The gap size (2 cm) is about equal to the wavelength, so diffraction is strong.
-
-      Step 2: Beyond the gap the wavefronts spread out into curved arcs.
-
-      Step 3: A wider 20 cm gap would let straight wavefronts through with little spreading.
-
-      Step 4: Strong diffraction needs gap ≈ λ.'
-    your_turn_question: Explain why a narrow harbour entrance makes ocean waves spread out more than a wide entrance. State what the gap size must be compared with for diffraction to be noticeable.
-    verification_question: If the wavelength is much smaller than the gap, is diffraction strong or weak?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  wave_energy_dissipation:
+    explanation: >-
+      As a wave travels, its energy decreases due to two effects: (1) the energy
+      spreads over a larger area, reducing intensity; (2) friction between
+      oscillating particles converts some wave energy to thermal energy. By
+      conservation of energy, the total energy is not lost — it is spread out
+      and partially converted to heat. This is why ripples get smaller and sound
+      gets quieter with distance.
+    worked_example: >-
+      A sound wave travels from a speaker to a listener 20 m away. The sound is
+      quieter at 20 m than at 1 m.
+      Step 1: Energy spreads over a larger area as the wave travels outward.
+      Step 2: Friction between air particles converts some wave energy to
+      thermal energy.
+      Step 3: Both effects reduce the amplitude, so the sound is quieter.
+      Step 4: Total energy is conserved — it is just spread out and partially
+      converted to heat.
+    your_turn_question: >-
+      A ripple in a pond is large near where the stone entered but much smaller
+      2 m away. Explain the energy changes that cause this.
+    verification_question: >-
+      Is wave energy "lost" as it travels, or is it converted and spread out?
     hint_ladder:
-    - Compare the gap width to the wavelength.
-    - Identify the spreading effect as diffraction.
-    - Strong diffraction happens when gap ≈ wavelength.
-    - 'Answer: the narrow entrance has gap ≈ wavelength, so diffraction is strong.'
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 4
-    standard_code: AS90938-4
+      - Think about what happens to the energy as the ripple spreads.
+      - Energy spreads over a larger area, so less energy per unit area.
+      - Some energy is converted to thermal energy due to friction between particles.
+      - 'Answer: The energy spreads over a larger area (less per unit area) and some is converted to thermal energy by friction. Total energy is conserved — not lost, just spread out and partially converted to heat.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (d) — energy loss to air resistance framework applied to wave dissipation
+    standard_code: AS92047-4
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
-  superposition:
-    explanation: 'Superposition occurs when two or more waves meet at the same point in space: their displacements add algebraically. Crest meeting crest gives a larger crest (constructive); crest meeting trough cancels the displacement (destructive). After passing through each other, the waves continue unchanged.
-
-
-      Visualise with a superposition diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: pulse A, pulse B, meeting point, combined pulse
-
-      ```'
-    worked_example: 'Two water waves of equal amplitude meet at a point. Describe the superposition.
-
-      Step 1: If two crests arrive together, the water rises to twice the individual amplitude.
-
-      Step 2: If a crest meets a trough, the displacement is zero at that instant.
-
-      Step 3: These are called constructive and destructive superposition.
-
-      Step 4: After meeting, each wave continues as if nothing happened.'
-    your_turn_question: Describe what happens when a crest from one wave overlaps with a trough from another wave of the same amplitude.
-    verification_question: What is the name for the cancellation that occurs when a crest meets a trough?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  wave_power:
+    explanation: >-
+      Power is the rate at which energy is transferred: P = E/t. For a wave, this
+      measures how quickly the wave carries energy from source to receiver. The
+      unit of power is the watt (W), where 1 W = 1 J/s. A wave that carries more
+      energy per second has higher power.
+    worked_example: >-
+      A wave carries 240 J of energy in 12 s. Find the power.
+      Step 1: P = E/t.
+      Step 2: P = 240/12 = 20 W.
+      Step 3: The wave transfers 20 joules of energy per second.
+    your_turn_question: >-
+      A sound source transfers 450 J of energy in 15 s. Calculate the power and
+      state the unit.
+    verification_question: >-
+      What is the correct unit for power?
     hint_ladder:
-    - Think about the displacement at the meeting point.
-    - Crest is positive displacement; trough is negative displacement.
-    - Crest + trough = zero displacement — destructive superposition.
-    - After passing, each wave continues unchanged.
-    source_ref: NCEA Level 1 Science — Wave Behaviour (AS 90938), 2024 assessment schedule, section 5
-    standard_code: AS90938-5
+      - Power is energy divided by time.
+      - Divide the energy by the time.
+      - 'Include the unit: watts (W).'
+      - 'Answer: P = 450/15 = 30 W.'
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (e) — power framework applied to wave energy contexts
+    standard_code: AS92047-5
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'

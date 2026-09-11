@@ -1,14 +1,98 @@
 gold_set:
-- id: g01
-  concept: calculus
-  question: Find the derivative of f(x) = 2x².
-  student_answer: Using the power rule, f'(x) = 2·2x¹ = 4x.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: calculus
-  question: Find the gradient of the curve y = x² + 3x at x = 2.
-  student_answer: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is
-    7.
-  expected_band: M
-  source: iKnow-generated
+  - id: c01
+    concept: quadratic_sequences
+    question: >-
+      A sequence is shown: x = 1, 2, 3, 4, 5 gives y = 24, 35, 48, 63, 80.
+      Find an equation that represents y for any given x-value. Justify your
+      answer.
+    student_answer: >-
+      First differences 11, 13, 15, 17. Second differences 2, 2, 2, so
+      quadratic. Subtract x^2: 23, 31, 39, 47, 55 — linear with difference 8,
+      so y = x^2 + 8x + 15. Check x=1: 1+8+15 = 24. Check x=2: 4+16+15 = 35.
+    expected_band: M
+    source: NZQA AS91947 2024 exam Q3(b)(i)
+  - id: c02
+    concept: graph_features
+    question: >-
+      If the graph of y = x^2 + 8x + 15 is drawn, identify at least three
+      features of the graph using your equation.
+    student_answer: >-
+      (1) Positive parabola opening upward. (2) y-intercept at (0, 15).
+      (3) x-intercepts at (-3, 0) and (-5, 0) since (x+3)(x+5) = 0.
+      (4) Minimum vertex at (-4, -1). (5) Line of symmetry x = -4.
+      (6) Range y >= -1.
+    expected_band: E
+    source: NZQA AS91947 2024 exam Q3(b)(ii)
+  - id: c03
+    concept: index_laws
+    question: >-
+      Given that 3^(2x+3) × 9^x = 3^(4-3y), find an expression for y in terms
+      of x.
+    student_answer: >-
+      9^x = (3^2)^x = 3^(2x). So 3^(2x+3) × 3^(2x) = 3^(4x+3).
+      Equating: 4x + 3 = 4 - 3y, so 3y = 1 - 4x, y = (1 - 4x)/3.
+    expected_band: E
+    source: NZQA AS91947 2024 exam Q3(d)
+  - id: c04
+    concept: exponential_graphs
+    question: >-
+      Find the coordinates of the y-axis intercept for the graph
+      y = 5^(3x + 2) + 4.
+    student_answer: >-
+      x = 0 gives y = 5^(0+2) + 4 = 25 + 4 = 29. The y-intercept is (0, 29).
+    expected_band: A
+    source: NZQA AS91947 2024 exam Q3(a)
+  - id: c05
+    concept: index_laws
+    question: >-
+      Given 3^(2x+3) × 9^x = 3^(4-3y), find y in terms of x.
+    student_answer: >-
+      9^x = 3^(2x), so 3^(2x+3) × 3^(2x) = 3^(4x+3) = 3^(4-3y), so 4x+3 = 4-3y,
+      y = (1-4x)/3.
+    expected_band: E
+    source: iKnow-generated (correct, full working condensed)
+  - id: c06
+    concept: quadratic_sequences
+    question: >-
+      A sequence is 3, 8, 15, 24, 35 for x = 1..5. Find the rule for y in terms
+      of x.
+    student_answer: >-
+      Second differences are 2, so quadratic. y = x^2 + 2x.
+      Check x=1: 1+2 = 3, x=2: 4+4 = 8, x=3: 9+6 = 15.
+    expected_band: M
+    source: iKnow-generated (adapted from 91947 Q3(b) structure)
+  - id: c07
+    concept: patterns_relationships
+    question: >-
+      Using the rule y = x^2 + 2x, predict y when x = 10 and explain the
+      pattern in the gaps between consecutive terms.
+    student_answer: >-
+      y = 100 + 20 = 120. The gaps are 5, 7, 9, 11... which increase by 2 each
+      time, so the gap for x=10 to x=11 would be 2(10)+3 = 23.
+    expected_band: E
+    source: iKnow-generated (extension from 91947 Q3(b))
+  - id: c08
+    concept: quadratic_sequences
+    question: >-
+      A sequence gives y = 24, 35, 48, 63, 80. Find the rule.
+    student_answer: >-
+      The numbers go up by 11, 13, 15, 17 so it is a pattern.
+    expected_band: N
+    source: iKnow-generated (no rule found)
+  - id: c09
+    concept: index_laws
+    question: >-
+      Given 3^(2x+3) × 9^x = 3^(4-3y), find y in terms of x.
+    student_answer: >-
+      y = 1 - 4x over 3.
+    expected_band: A
+    source: iKnow-generated (correct answer, no working)
+  - id: c10
+    concept: exponential_graphs
+    question: >-
+      For the graph y = 5^(3x + 2) + 4, find the y-intercept and describe the
+      shape of the graph.
+    student_answer: >-
+      y-intercept is (0, 29). The graph curves upward.
+    expected_band: A
+    source: iKnow-generated (y-intercept correct, shape vague)

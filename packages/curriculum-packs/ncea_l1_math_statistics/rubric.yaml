@@ -1,21 +1,49 @@
 criteria:
-- id: statistics_conceptual_understanding
-  concept: statistics
-  description: Demonstrate understanding of statistics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91946'
-  source_ref: NZQA AS91946 — Statistics; iKnow generated content pending official
-    verification
-- id: statistics_problem_solving
-  concept: statistics
-  description: Apply statistics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91946'
-  source_ref: NZQA AS91946 — Statistics; iKnow generated content pending official
-    verification
+  - id: compare_distributions
+    concept: compare_distributions
+    description: Compare distributions of datasets using centre, shift, shape, and spread with numerical evidence.
+    achieved: Describes one feature (centre, shift, shape, or spread) of a distribution in context.
+    merit: Describes two features with numerical evidence AND draws a correct conclusion about which group tends to be higher.
+    excellence: Describes at least two features with numerical evidence AND draws a justified conclusion using overlap reasoning (DBM/OVS) or IQR comparison.
+    standard_code: AS91946-1
+    source_ref: NZQA AS91946 2025 exam, Question One (b)
+  - id: time_series_interpretation
+    concept: time_series_interpretation
+    description: Identify and explain trends, repeating patterns, and unusual features in time-series data.
+    achieved: Makes one valid statement about a feature of the time series.
+    merit: Makes two valid statements with numerical evidence AND explains why using contextual reasoning.
+    excellence: Makes two valid statements with numerical evidence, explains using contextual reasoning, AND identifies the unusual feature with a justified cause.
+    standard_code: AS91946-2
+    source_ref: NZQA AS91946 2025 exam, Question One (d)
+  - id: predictions_confidence
+    concept: predictions_confidence
+    description: Make predictions from data and discuss confidence in those predictions.
+    achieved: Makes a valid comment about a future prediction.
+    merit: Makes a valid prediction AND justifies how confident they would be for the next few years.
+    excellence: Makes a valid prediction, discusses confidence with reference to trend consistency AND identifies factors that could invalidate the prediction.
+    standard_code: AS91946-3
+    source_ref: NZQA AS91946 2025 exam, Question One (e)
+  - id: bivariate_relationship
+    concept: bivariate_relationship
+    description: Describe and interpret features of a bivariate relationship shown on a scatter plot.
+    achieved: Describes one feature of the relationship in context.
+    merit: Describes two features of the relationship in context with evidence.
+    excellence: Describes two features AND discusses the strength of the relationship or identifies an unusual result with reasoning.
+    standard_code: AS91946-4
+    source_ref: NZQA AS91946 2025 exam, Question Two (a)
+  - id: survey_reliability
+    concept: survey_reliability
+    description: Evaluate the reliability of survey data and justify confidence in conclusions drawn from it.
+    achieved: Identifies one reason why data may not be reliable.
+    merit: Identifies one reason AND provides justification for why it could mislead.
+    excellence: Identifies multiple reasons, justifies each, AND discusses how sample composition or survey method affects generalisability.
+    standard_code: AS91946-5
+    source_ref: NZQA AS91946 2025 exam, Question One (c) and Question Three (e)
+  - id: multivariate_reasoning
+    concept: multivariate_reasoning
+    description: Integrate multiple data sources to make a justified recommendation in context.
+    achieved: Makes a basic comment referencing two pieces of evidence from a resource.
+    merit: Links two variables (e.g. distance and age) to recommend an option with justification.
+    excellence: Links multiple variables to recommend an option AND uses a price guide or additional resource with full justification and personal world views.
+    standard_code: AS91946-6
+    source_ref: NZQA AS91946 2025 exam, Question Two (c)-(d) and Question Three (d)

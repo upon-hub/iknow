@@ -4,16 +4,32 @@ credential_schema: ncea_v2024
 subject: math
 level: l1
 cluster: statistics
-title: NCEA Level 1 Mathematics — Statistics
-description: NCEA Level 1 Mathematics Statistics topic covering data collection, representation,
-  measures of centre and spread, probability, and interpretation.
-source: NZQA AS91035 — Statistics (multivariate data / statistical enquiry cycle); iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 1 Mathematics — Interpret and Apply Statistical Information (Statistics)
+description: >-
+  NCEA Level 1 Mathematics and Statistics achievement standard 91946
+  "Interpret and apply mathematical and statistical information in context".
+  Covers comparing distributions (centre, shift, shape, spread), interpreting
+  time-series data (trends, repeating patterns, unusual features), making
+  predictions with confidence statements, evaluating survey reliability, and
+  multivariate reasoning with bivariate relationships. Calibrated to the 2025
+  external exam, which demands relational and extended-abstract statistical
+  reasoning with numerical evidence, not single-feature descriptions.
+source: "NZQA AS91946 — Interpret and apply mathematical and statistical information in context, 2025 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no statistical
+    reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: describes one feature of a distribution or graph in context,
+    or makes a correct basic calculation (e.g. percentage from a graph, expected
+    count from a survey). Score 7-12.'
+  M: 'Merit: demonstrates relational thinking — describes two features with
+    numerical evidence AND links them to a justified conclusion (e.g. compares
+    centre and spread to decide which brand is more expensive, explains a trend
+    with contextual reasoning). Score 13-18.'
+  E: 'Excellence: demonstrates extended abstract thinking — integrates multiple
+    features, numerical evidence, and contextual knowledge to make a sustained
+    justified recommendation or prediction (e.g. recommends a shoe brand using
+    price data, survey preferences, and personal world views; predicts future
+    spending with confidence discussion). Score 19-24.'
 status: ready

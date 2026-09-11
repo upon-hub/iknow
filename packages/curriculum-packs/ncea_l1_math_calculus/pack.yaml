@@ -4,16 +4,33 @@ credential_schema: ncea_v2024
 subject: math
 level: l1
 cluster: calculus
-title: NCEA Level 1 Mathematics — Calculus
-description: NCEA Level 1 Mathematics Calculus topic covering differentiation, gradients,
-  rates of change, basic integration, and applying calculus to solve problems.
-source: NZQA AS91947 — Calculus; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 1 Mathematics — Mathematical Reasoning (Patterns, Sequences, and Indices)
+description: >-
+  NCEA Level 1 Mathematics and Statistics achievement standard 91947
+  "Demonstrate mathematical reasoning". Covers quadratic sequences (finding
+  rules from second differences, identifying graph features), exponential
+  growth and y-intercepts, index laws (combining powers with the same base,
+  rearranging exponential equations), and patterns and relationships in
+  algebraic contexts. L1 has no standalone calculus standard — these topics
+  fall under the "reasoning" standard 91947. Calibrated to the 2024 external
+  exam Question Three (a), (b), and (d), which demands finding a quadratic
+  rule with justification, identifying multiple graph features, and rearranging
+  a multi-term exponential equation to express y in terms of x.
+source: "NZQA AS91947 — Demonstrate mathematical reasoning, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    mathematical reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: demonstrates mathematical reasoning — identifies a constant
+    second difference, states a correct quadratic rule, applies one index law
+    correctly, or finds a y-intercept by substituting x = 0. Score 7-13.'
+  M: 'Merit: demonstrates relational thinking — finds a quadratic rule AND
+    justifies it with working (second differences, comparison to x^2), or
+    combines index laws to reach an intermediate stage in an exponential
+    equation. Score 14-20.'
+  E: 'Excellence: demonstrates extended abstract thinking — finds a quadratic
+    rule AND identifies at least three graph features from it, or rearranges a
+    multi-term exponential equation to express y in terms of x with full
+    working and justification. Score 21-24.'
 status: ready

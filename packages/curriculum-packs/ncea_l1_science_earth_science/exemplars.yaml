@@ -1,17 +1,202 @@
 exemplars:
-- id: ex_earth_science_high
-  concept: earth_science
-  band: E
-  question: Discuss how human activity and natural processes both contribute to changes
-    in atmospheric carbon dioxide levels.
-  answer: Natural processes such as respiration, decomposition, and volcanic activity
-    release CO₂, while photosynthesis removes it. Human activities, especially burning
-    fossil fuels and deforestation, have increased CO₂ levels rapidly since the industrial
-    revolution, enhancing the greenhouse effect.
-- id: ex_earth_science_mid
-  concept: earth_science
-  band: M
-  question: What is the greenhouse effect?
-  answer: Greenhouse gases in the atmosphere trap heat radiated from Earth's surface,
-    warming the planet. Without it Earth would be much colder, but increasing these
-    gases can cause extra warming.
+  - id: ex_earth_social_A
+    concept: social_cultural_factors
+    band: A
+    question: >-
+      For the science idea "How are the oceans affected by increasing carbon
+      dioxide in the atmosphere?", describe how the influence of social and
+      cultural factors has contributed to the development of this science
+      idea.
+    answer: >-
+      Climate change is a major social and cultural concern in New Zealand
+      and globally. Because society is worried about the effects of
+      increasing CO₂, governments and organisations have funded research into
+      how CO₂ affects the oceans. Māori and Pacific knowledge systems about
+      ocean health and shellfish have also contributed perspectives on why
+      ocean acidification matters to coastal communities.
+  - id: ex_earth_social_M
+    concept: social_cultural_factors
+    band: M
+    question: >-
+      Explain how the social factor of cattle farming being important to
+      New Zealand's economy contributed to the development of the science
+      idea "Reducing methane production by adding seaweed to cattle feed."
+    answer: >-
+      Cattle farming is a major part of New Zealand's economy and many
+      New Zealanders work in the dairy or beef industry. Because of this
+      social factor, researchers cannot simply suggest reducing cattle
+      numbers to cut methane emissions — that would cause job losses and
+      economic harm. Instead, this social pressure pushed researchers to
+      find alternative ways to reduce methane, leading them to investigate
+      adding seaweed (Asparagopsis) to cattle feed. If the social factor of
+      economic dependence on cattle was not there, researchers might have
+      just recommended fewer cattle, and the seaweed idea would never have
+      been researched. The social factor directly caused the science idea
+      to develop in this particular direction.
+  - id: ex_earth_needs_A
+    concept: responding_to_needs
+    band: A
+    question: >-
+      For the science idea about reducing methane emissions from cattle,
+      describe how responding to needs and opportunities contributed to
+      the development of the idea.
+    answer: >-
+      Climate change is a big issue, so there is a need to reduce methane
+      emissions from cattle. This need created an opportunity for
+      researchers to investigate new solutions. They found that adding
+      seaweed (Asparagopsis) to cattle feed could reduce methane emissions.
+  - id: ex_earth_needs_M
+    concept: responding_to_needs
+    band: M
+    question: >-
+      Explain how the need to reduce greenhouse gas emissions drove the
+      development of the seaweed-in-cattle-feed science idea.
+    answer: >-
+      There is an urgent need to reduce greenhouse gas emissions to slow
+      climate change. In New Zealand, cattle are a major source of methane,
+      a potent greenhouse gas. This need created an opportunity for
+      researchers to investigate methods to reduce cattle methane emissions.
+      They tested various feed additives and found that Asparagopsis seaweed
+      was the most effective at reducing emissions. If this need had not
+      existed, researchers would not have been looking into ways to reduce
+      cattle methane, and the seaweed idea would never have been
+      investigated. The need directly drove the research that developed
+      the idea.
+  - id: ex_earth_evidence_A
+    concept: linking_evidence_to_models
+    band: A
+    question: >-
+      For the science idea about ocean acidification, describe how linking
+      new evidence to existing models contributed to the development of
+      the idea.
+    answer: >-
+      Scientists already had a model of how CO₂ dissolves in water to form
+      carbonic acid. When new evidence showed that ocean pH was decreasing
+      in proportion to atmospheric CO₂ levels, this was linked to the
+      existing acid-base chemistry model. The new evidence confirmed that
+      the oceans were absorbing CO₂ and becoming more acidic, adding to
+      the science idea of ocean acidification.
+  - id: ex_earth_evidence_M
+    concept: linking_evidence_to_models
+    band: M
+    question: >-
+      Explain how new evidence about cattle methane production was linked
+      to existing models to develop the seaweed feed idea.
+    answer: >-
+      Researchers already knew that cattle produce methane through
+      enteric fermentation in their digestive system. New evidence showed
+      that cattle produce significant quantities of methane per year —
+      about 100 kg per cow. Linking this new evidence to the existing model
+      of enteric fermentation meant researchers knew how big the problem
+      was and could target their research. When they discovered that
+      bromoform in Asparagopsis seaweed inhibits methane-producing enzymes
+      in the rumen, they linked this to the existing model of rumen
+      chemistry. This linking of new evidence to existing models drove the
+      development of the seaweed feed idea, as researchers could explain
+      why and how it worked.
+  - id: ex_earth_tech_A
+    concept: technology_development
+    band: A
+    question: >-
+      For the seaweed feed science idea, describe how the development and
+      use of technology contributed to the idea.
+    answer: >-
+      Researchers used huge, aerated vessels to grow the seaweed
+      Asparagopsis in a controlled environment. This technology allowed
+      them to produce a consistent supply of seaweed for their research.
+  - id: ex_earth_tech_M
+    concept: technology_development
+    band: M
+    question: >-
+      Explain how the development and use of aerated vessel technology
+      influenced the development of the seaweed feed science idea.
+    answer: >-
+      Without aerated vessel technology, researchers could not grow
+      Asparagopsis seaweed in a controlled and consistent environment.
+      Outdoor cultivation would be unreliable due to weather, temperature,
+      and nutrient variability. The aerated vessels provided a consistent
+      supply of seaweed, which meant researchers could run repeated
+      experiments to test how different amounts and preparations of
+      seaweed affected methane emissions. If this technology was not
+      available, they could not harvest enough seaweed for proper
+      research, and the idea would not have progressed beyond the
+      hypothesis stage. The technology directly enabled the research that
+      developed the idea.
+  - id: ex_earth_patterns_A
+    concept: interpreting_patterns
+    band: A
+    question: >-
+      For the ocean acidification science idea, describe a pattern that
+      scientists interpreted.
+    answer: >-
+      Scientists observed a pattern: as atmospheric CO₂ levels increased
+      over the past 200 years, ocean pH levels decreased. They also
+      observed that areas with higher CO₂ absorption had lower aragonite
+      saturation, which affects shell-forming organisms.
+  - id: ex_earth_patterns_M
+    concept: interpreting_patterns
+    band: M
+    question: >-
+      Explain how interpreting patterns in ocean CO₂ data contributed to
+      the development of the ocean acidification science idea.
+    answer: >-
+      By interpreting the pattern of decreasing ocean pH alongside
+      increasing atmospheric CO₂, scientists could establish a direct
+      relationship between the two. This pattern interpretation added to
+      the science idea because it moved the idea from a theoretical
+      prediction (CO₂ should make oceans more acidic) to an observed
+      reality. The pattern also showed that the rate of acidification was
+      accelerating, which motivated further research into impacts on
+      marine organisms, especially shellfish and coral. Without
+      interpreting these patterns, the idea would have remained a
+      hypothesis without evidence that it was actually happening.
+  - id: ex_earth_together_E
+    concept: features_working_together
+    band: E
+    question: >-
+      For the seaweed feed science idea, examine how the development and
+      use of technology and responding to needs and opportunities work
+      together to develop the science idea.
+    answer: >-
+      The need to reduce methane emissions from cattle (responding to
+      needs) drove researchers to investigate seaweed as a feed additive.
+      However, to test this idea properly, they needed a consistent supply
+      of seaweed, which required the development of aerated vessel
+      technology. The technology enabled the research that the need had
+      motivated. In return, the need gave direction to the technology
+      development — researchers built the vessels specifically to grow
+      Asparagopsis, not for general purposes. Without the need, the
+      technology would not have been developed for this purpose. Without
+      the technology, the need would remain unaddressed because the
+      research could not be done. The two features work together: the need
+      creates the motivation and direction, and the technology provides
+      the means to carry out the research, each enabling the other to
+      develop the science idea. This is shown by the progression from
+      hypothesis to controlled experiments to findings that Asparagopsis
+      reduces methane emissions by up to 80%.
+  - id: ex_earth_together_E2
+    concept: features_working_together
+    band: E
+    question: >-
+      For the ocean acidification science idea, examine how linking new
+      evidence to existing models and interpreting patterns and
+      interactions work together to develop the science idea.
+    answer: >-
+      Linking new evidence to existing models and interpreting patterns
+      work together closely in the development of the ocean acidification
+      idea. Scientists had existing models of CO₂ dissolution and
+      acid-base chemistry. When they collected new evidence — measurements
+      of ocean pH and aragonite saturation — they linked this to the
+      existing models to explain why the oceans were becoming more acidic.
+      At the same time, they interpreted patterns in the data: the
+      correlation between rising atmospheric CO₂ and falling ocean pH,
+      and the interaction between lower pH and reduced shell formation in
+      marine organisms. These two features support each other: the
+      patterns provide the evidence that is linked to the models, and the
+      models provide the theoretical framework for interpreting the
+      patterns. Without the models, the patterns would just be numbers
+      without meaning. Without the patterns, the models would be
+      untested predictions. Together, they transformed ocean acidification
+      from a theoretical possibility into a well-supported science idea
+      with both explanatory mechanism (from the models) and real-world
+      evidence (from the patterns).

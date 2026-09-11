@@ -1,13 +1,133 @@
 exemplars:
-- id: ex_electricity_high
-  concept: electricity
-  band: E
-  question: Calculate the effective resistance of two 6 Ω resistors in parallel and
-    the current drawn from a 12 V battery.
-  answer: 1/R_total = 1/6 + 1/6 = 2/6 = 1/3, so R_total = 3 Ω. Current I = V / R =
-    12 / 3 = 4 A.
-- id: ex_electricity_mid
-  concept: electricity
-  band: M
-  question: State the rule for the current in a series circuit.
-  answer: The current is the same at all points in a series circuit.
+  - id: ex_ohms_A
+    concept: ohms_law
+    band: A
+    question: >-
+      A coil has V = 4.0 V and I = 0.50 A. Calculate its resistance.
+    answer: >-
+      R = V/I = 4.0/0.50 = 8.0 ohms.
+  - id: ex_ohms_M
+    concept: ohms_law
+    band: M
+    question: >-
+      A graph shows voltage vs current for a coil. The gradient gives the
+      resistance. Use the graph to find R and explain what it means.
+    answer: >-
+      The gradient of the V-I graph is the resistance. From the graph,
+      V = 4.0 V at I = 0.50 A, so R = V/I = 4.0/0.50 = 8.0 ohms. This means
+      the coil resists the flow of current, converting some electrical energy
+      to thermal energy.
+  - id: ex_ohms_E
+    concept: ohms_law
+    band: E
+    question: >-
+      A circuit has a power supply, a coil, and an ammeter reading 0.50 A. The
+      voltmeter across the coil reads 4.0 V. Analyse the resistance and explain
+      the energy transfer in the coil.
+    answer: >-
+      R = V/I = 4.0/0.50 = 8.0 ohms. The coil has a resistance of 8.0 ohms,
+      meaning it resists current flow and converts electrical energy to thermal
+      energy. The power dissipated is P = VI = 4.0 x 0.50 = 2.0 W, so 2.0 J of
+      electrical energy is converted to thermal energy per second.
+  - id: ex_power_A
+    concept: electrical_power
+    band: A
+    question: >-
+      A coil has V = 5.6 V and I = 0.7 A. Calculate the power.
+    answer: >-
+      P = VI = 5.6 x 0.7 = 3.92 W.
+  - id: ex_power_M
+    concept: electrical_power
+    band: M
+    question: >-
+      Using data from a V-I graph, the maximum voltage is 5.6 V and maximum
+      current is 0.7 A. Calculate the maximum power and the energy used in
+      600 s.
+    answer: >-
+      P = VI = 5.6 x 0.7 = 3.92 W (approximately 4.0 W). The energy used in
+      600 s is E = Pt = 3.92 x 600 = 2352 J. This is the maximum rate at which
+      electrical potential energy is being used.
+  - id: ex_power_E
+    concept: electrical_power
+    band: E
+    question: >-
+      Analyse the maximum rate of electrical potential energy being used by the
+      coil, using data from the V-I graph.
+    answer: >-
+      From the graph, the maximum voltage is V = 5.6 V and maximum current is
+      I = 0.7 A. The maximum power is P = VI = 5.6 x 0.7 = 3.92 W (accept
+      4.0 W). This means the maximum rate of electrical potential energy being
+      used is 3.92 J per second. The unit is watts (W) or J/s.
+  - id: ex_energy_transfer_A
+    concept: electrical_energy_transfer
+    band: A
+    question: >-
+      A heater has a power rating of 1000 W at 240 V. Calculate the current.
+    answer: >-
+      I = P/V = 1000/240 = 4.17 A (accept 4.2 A).
+  - id: ex_energy_transfer_M
+    concept: electrical_energy_transfer
+    band: M
+    question: >-
+      The dial on a 2000 W heater is set to 50%, so P = 1000 W at V = 240 V.
+      Explain how increasing the current affects the thermal energy released.
+    answer: >-
+      Increasing the current increases the power because P = VI (voltage stays
+      constant at 240 V). More power means more energy per second, so
+      E = Pt increases. The increased electrical energy is transformed into
+      thermal energy, so the heater releases more heat.
+  - id: ex_energy_transfer_E
+    concept: electrical_energy_transfer
+    band: E
+    question: >-
+      Analyse how an increase in current in the heater circuit affects the
+      amount of thermal energy released, using relevant formulae.
+    answer: >-
+      When the current increases, the power increases because P = VI, where V
+      stays constant at 240 V. So if I increases, P increases proportionally.
+      The electrical energy used is E = Pt, so with higher power and the same
+      time, more energy is transferred. This increased electrical energy is
+      transformed into thermal energy, so the heater releases more heat. The
+      relationship is: higher I -> higher P -> higher E -> more thermal energy.
+  - id: ex_variable_A
+    concept: variable_resistor
+    band: A
+    question: >-
+      What does a variable resistor do in a circuit?
+    answer: >-
+      A variable resistor adjusts the total resistance of the circuit, which
+      changes the current.
+  - id: ex_variable_M
+    concept: variable_resistor
+    band: M
+    question: >-
+      Explain the effect of increasing a variable resistor's resistance on the
+      current and the voltage across the coil.
+    answer: >-
+      As the resistance of the variable resistor increases, the total current
+      decreases. The voltage across the coil also decreases because the total
+      voltage of the circuit stays the same.
+  - id: ex_variable_E
+    concept: variable_resistor
+    band: E
+    question: >-
+      Analyse the effect of increasing a variable resistor's resistance on the
+      circuit, including current, voltage, and energy.
+    answer: >-
+      The variable resistor adjusts the total resistance of the circuit. As its
+      resistance increases, the total current decreases (V=IR, V constant).
+      Because the total voltage of the circuit remains constant, the voltage
+      across the coil decreases in proportion to the current. With less current
+      and less voltage across the coil, the power P=VI decreases, so less
+      electrical energy is converted to thermal energy in the coil.
+  - id: ex_dissipation_M
+    concept: circuit_energy_dissipation
+    band: M
+    question: >-
+      Give a reason why the resistance wire is submerged in water during the
+      experiment.
+    answer: >-
+      The wire is submerged in water to keep the temperature constant. As
+      electrical energy is converted to thermal energy in the wire, the water
+      absorbs the heat, preventing the wire's temperature from rising. This
+      keeps the resistance constant, since resistance changes with temperature.

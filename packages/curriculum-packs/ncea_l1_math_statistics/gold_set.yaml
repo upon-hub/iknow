@@ -1,15 +1,116 @@
 gold_set:
-- id: g01
-  concept: statistics
-  question: Calculate the mean of 5, 6, 8, 9, 12.
-  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: statistics
-  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-    one red and one blue marble in two draws without replacement.
-  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
-    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-  expected_band: M
-  source: iKnow-generated
+  - id: s01
+    concept: compare_distributions
+    question: >-
+      Compare the distributions of the cost of Adidas and Nike sports shoes.
+      Discuss centre, shift, shape, and spread with numerical evidence, and
+      conclude which brand tends to be more expensive.
+    student_answer: >-
+      Centre: Nike median $234 vs Adidas median $131, so Nike typically costs
+      more. Shift: Nike's middle 50% box is shifted right of Adidas's, with no
+      overlap (Adidas UQ = $171, Nike LQ = $183). Shape: both are right-skewed.
+      Spread: Nike range $810 vs Adidas range $639, so Nike has more variation.
+      Conclusion: Nike shoes tend to be more expensive, supported by no overlap
+      of the IQR boxes.
+    expected_band: M
+    source: NZQA AS91946 2025 exam Q1(b)
+  - id: s02
+    concept: compare_distributions
+    question: >-
+      Using the DBM/OVS approach, justify whether you can claim Nike shoes tend
+      to be more expensive than Adidas shoes.
+    student_answer: >-
+      DBM = $234 - $131 = $103. OVS = $900 - $63 = $837. One-fifth OVS = $167.4.
+      DBM < one-fifth OVS so moderate shift. But IQR boxes don't overlap
+      (Adidas UQ = $171, Nike LQ = $183), so we can support the claim that Nike
+      tends to be more expensive. DBM/OVS = 0.123 < 0.2.
+    expected_band: E
+    source: NZQA AS91946 2025 exam Q1(b)
+  - id: s03
+    concept: time_series_interpretation
+    question: >-
+      What trends, repeating patterns, and unusual features do you notice in
+      the spending on clothing and footwear in NZ from 2010 to 2024? Support
+      with evidence and give at least two reasons.
+    student_answer: >-
+      The long-term trend is steadily increasing from ~$790M to ~$1100M, likely
+      due to population growth and rising prices. There is a repeating pattern
+      of Q4 peaks, probably Christmas shopping. In 2021 there is a dip, likely
+      Covid lockdowns. There is an unusual peak in 2017 Q2 above $1400M.
+    expected_band: E
+    source: NZQA AS91946 2025 exam Q1(d)
+  - id: s04
+    concept: predictions_confidence
+    question: >-
+      Using the spending data, make a prediction about future spending on
+      clothing and footwear in NZ. Explain your prediction and discuss how
+      confident you are.
+    student_answer: >-
+      I predict spending will continue to rise following the long-term trend.
+      I am reasonably confident for the next few years because the trend has
+      been consistent since 2010, but there was a dip in 2024 which may
+      forecast a future fall.
+    expected_band: M
+    source: NZQA AS91946 2025 exam Q1(e)
+  - id: s05
+    concept: bivariate_relationship
+    question: >-
+      Describe and interpret two different features of the relationship shown
+      in the scatter plot of shoe price vs shoe size.
+    student_answer: >-
+      There is a positive linear relationship — as shoe size increases, price
+      increases. The relationship is moderate/weak strength because there is
+      scatter around the trend line. There appear to be two groups: sizes 1-6
+      and sizes 7-10, possibly children's vs adults' shoes.
+    expected_band: M
+    source: NZQA AS91946 2025 exam Q2(a)
+  - id: s06
+    concept: bivariate_relationship
+    question: >-
+      Adina needs size 6 sports shoes. Using the trend line, what price should
+      she expect to pay? How confident can you be?
+    student_answer: >-
+      The trend line gives about $65. I would be hesitant because the data
+      point at size 6 lies below the line of best fit, so the estimate may be
+      too high. There is a lot of variation in price at each size and the
+      relationship is not strong.
+    expected_band: E
+    source: NZQA AS91946 2025 exam Q2(b)
+  - id: s07
+    concept: survey_reliability
+    question: >-
+      How confident would you be using information from a survey of 2571 people
+      on a running shoe website to make recommendations about running shoes?
+    student_answer: >-
+      2571 is a reasonable sample size, but we don't know the age distribution
+      of respondents. If some age groups are underrepresented, the results
+      could be biased. The survey is from one website, so it may not represent
+      all runners. Some people may have completed it multiple times.
+    expected_band: E
+    source: NZQA AS91946 2025 exam Q3(e)
+  - id: s08
+    concept: compare_distributions
+    question: >-
+      What percentage of Nike sports shoes cost more than $500?
+    student_answer: >-
+      6 out of 126, so 6/126 = 0.0476 = 4.76%.
+    expected_band: A
+    source: NZQA AS91946 2025 exam Q1(a)
+  - id: s09
+    concept: compare_distributions
+    question: >-
+      Compare the distributions of Adidas and Nike shoe costs. Discuss centre,
+      shift, shape, and spread.
+    student_answer: >-
+      Nike shoes are more expensive than Adidas shoes.
+    expected_band: N
+    source: iKnow-generated (no numerical evidence, single statement)
+  - id: s10
+    concept: survey_reliability
+    question: >-
+      Give a reason why the shoe price data from one website may not be reliable
+      for comparing Adidas and Nike shoes.
+    student_answer: >-
+      The data only comes from one website and might not show sale prices.
+    expected_band: A
+    source: iKnow-generated (one reason, no justification)

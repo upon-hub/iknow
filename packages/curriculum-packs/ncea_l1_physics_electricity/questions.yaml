@@ -1,52 +1,190 @@
 phases:
   anchor:
-    question: A resistor has 6 V across it and 2 A flowing through it. Calculate its resistance.
+    question: >-
+      A coil of resistance wire is connected to a power supply. A graph shows
+      the relationship between voltage across the coil and circuit current.
+      (a) Using the graph, the voltage is 4.0 V when the current is 0.50 A.
+      Calculate the resistance of the coil.
+      (b) Include the appropriate unit.
     sample_answers:
-      strong: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is 3 ohms.
-      weak: It is 3 because you divide 6 by 2.
+      strong: >-
+        (a) R = V/I = 4.0/0.50 = 8.0 ohms. (b) The unit is ohms (Ω).
+      weak: >-
+        The resistance is 8.
   standard_practice:
-    question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit.
+    question: >-
+      A circuit has a power supply, a variable resistor, and a coil of
+      resistance wire submerged in water. The V-I graph shows the coil's
+      behaviour.
+      (a) Give a reason why the wire is submerged in water.
+      (b) Using data from the graph (maximum V = 5.6 V, maximum I = 0.7 A),
+      what is the maximum rate of electrical potential energy being used?
+      Include units.
     sample_answers:
-      strong: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R = 12 V / 8 Ω = 1.5 A.
-      weak: Add the resistances to get 8, then the current is 12 divided by 8 which is 1.5.
+      strong: >-
+        (a) The wire is submerged in water to keep the temperature constant. As
+        electrical energy converts to thermal energy in the wire, the water
+        absorbs the heat, keeping the resistance constant. (b) P = VI = 5.6 x
+        0.7 = 3.92 W (accept 4.0 W). The unit is watts (W) or J/s.
+      weak: >-
+        (a) To cool it down. (b) 5.6 times 0.7 is about 4.
   transfer_challenge:
-    question: Explain why the total resistance of resistors in parallel is less than the smallest individual resistance.
+    question: >-
+      One of the components in the circuit is a variable resistor.
+      (a) Explain how the variable resistor is used.
+      (b) Analyse the effect it has on both the current and the voltage for
+      components in the circuit, as the resistance is increased.
     sample_answers:
-      strong: In parallel, each resistor provides a separate current path, so the total current from the battery is greater than the current through any single resistor. Since R = V / I and the voltage is the same across each branch, a larger total current means a smaller effective total resistance.
-      weak: There are more paths for the current so the resistance is less.
+      strong: >-
+        (a) The variable resistor adjusts the total resistance of the circuit
+        to change the current. (b) As its resistance increases, the total
+        current decreases. The total voltage of the circuit stays constant, so
+        the voltage across the coil decreases in proportion to the current.
+      weak: >-
+        The variable resistor changes the resistance and makes the current smaller.
 concepts:
-  electricity:
-    explanation: 'Electricity in circuits is described by voltage, current, and resistance. Voltage is the push that drives charge around the circuit; current is the rate of flow of charge; resistance opposes that flow. Ohm’s law links them: V = IR. In a series circuit the current is the same everywhere; in a parallel circuit the voltage across each branch is the same.
-
-
-      Reference circuit diagram:
-
-      ```iknow-diagram
-
-      kind: circuit
-
-      nodes: battery 12V, resistor R
-
-      edges: battery → resistor
-
-      ```'
-    worked_example: 'A 12 V battery is connected to a 4 Ω resistor. Find the current.
-
-      Step 1: Write Ohm’s law: V = IR.
-
-      Step 2: Rearrange: I = V/R.
-
-      Step 3: Substitute: I = 12/4 = 3 A.
-
-      Step 4: The current is 3 coulombs per second through the resistor.'
-    your_turn_question: A 9 V battery drives a current of 0.5 A through a resistor. Calculate the resistance.
-    verification_question: In Ohm’s law V = IR, which quantity represents the “push” on the charges?
+  ohms_law:
+    explanation: >-
+      Ohm's law states that V = IR, where V is voltage (volts), I is current
+      (amps), and R is resistance (ohms). The resistance of a component can be
+      found from the gradient of a voltage-vs-current graph. Resistance measures
+      how much a component opposes the flow of electric current, converting
+      electrical energy to thermal energy.
+    worked_example: >-
+      A coil has V = 4.0 V and I = 0.50 A. Find its resistance.
+      Step 1: R = V/I.
+      Step 2: R = 4.0 / 0.50 = 8.0 ohms.
+      Step 3: The unit is ohms (Ω).
+    your_turn_question: >-
+      A voltmeter across a coil reads 6.0 V and an ammeter reads 0.30 A.
+      Calculate the resistance and state the unit.
+    verification_question: >-
+      What does the gradient of a voltage-vs-current graph represent?
     hint_ladder:
-    - Draw a simple circuit with a battery and one resistor.
-    - 'Write Ohm’s law: V = IR.'
-    - Rearrange to R = V/I.
-    - 'Substitute V = 9 V and I = 0.5 A: R = 18 Ω.'
-    source_ref: NZQA AS90937 — Electricity and Magnetism; iKnow generated content pending official verification
-    standard_code: '90937'
+      - Use the formula R = V/I.
+      - Divide the voltage by the current.
+      - 'Include the unit: ohms (Ω).'
+      - "Answer: R = 6.0/0.30 = 20 ohms."
+    source_ref: NZQA AS92047 2024 exam, Question Three (a)-(b) — V=IR from graph gradient
+    standard_code: AS92047-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  electrical_power:
+    explanation: >-
+      Electrical power is the rate at which electrical energy is transferred:
+      P = VI, where P is power (watts), V is voltage (volts), and I is current
+      (amps). The total energy transferred is E = Pt. From a V-I graph, the
+      maximum power occurs at the maximum voltage and maximum current values.
+    worked_example: >-
+      From a V-I graph, the maximum voltage is 5.6 V and maximum current is
+      0.7 A. Find the maximum power.
+      Step 1: P = VI.
+      Step 2: P = 5.6 x 0.7 = 3.92 W (accept 4.0 W).
+      Step 3: The unit is watts (W) or J/s.
+      Step 4: Energy in 600 s: E = Pt = 3.92 x 600 = 2352 J.
+    your_turn_question: >-
+      A heater operates at V = 240 V with I = 4.17 A. Calculate the power and
+      the energy used in 10 minutes (600 s).
+    verification_question: >-
+      What is the correct unit for electrical power?
+    hint_ladder:
+      - Use P = VI.
+      - Multiply voltage by current.
+      - For energy, use E = Pt (remember to convert minutes to seconds).
+      - "Answer: P = 240 x 4.17 = 1000 W. E = 1000 x 600 = 600000 J."
+    source_ref: NZQA AS92047 2024 exam, Question Three (d) — maximum electrical energy rate (P=VI)
+    standard_code: AS92047-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  electrical_energy_transfer:
+    explanation: >-
+      In a circuit, electrical energy is transferred from the power supply to
+      components. In a heater, electrical energy is converted to thermal energy.
+      Power (P = VI) determines the rate of energy transfer. If the current
+      increases while voltage stays constant, power increases, and more energy
+      is transferred per second (E = Pt). This means more thermal energy is
+      released by the heater.
+    worked_example: >-
+      A 2000 W heater at 240 V is set to 50% (P = 1000 W). The current is
+      I = P/V = 1000/240 = 4.17 A. If the dial is turned to increase the
+      current, the power increases because P = VI (V constant). More power
+      means more energy per second (E = Pt), so more thermal energy is released.
+    your_turn_question: >-
+      A heater at 240 V draws 2 A. Calculate the power. If the current doubles
+      to 4 A, what happens to the thermal energy output? Explain using formulae.
+    verification_question: >-
+      If current increases while voltage stays constant, what happens to the
+      power and the thermal energy released?
+    hint_ladder:
+      - Use P = VI to find the power.
+      - When current doubles with V constant, P doubles.
+      - More power means more energy per second (E = Pt), so more thermal energy.
+      - "Answer: P1 = 240 x 2 = 480 W. P2 = 240 x 4 = 960 W. Power doubles, so thermal energy output doubles."
+    source_ref: NZQA AS92047 2025 exam, Question Two (b)-(c) — current increase and thermal energy
+    standard_code: AS92047-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  variable_resistor:
+    explanation: >-
+      A variable resistor adjusts the total resistance of a circuit, which
+      changes the current. In a series circuit, the total voltage is fixed by
+      the power supply. As the variable resistor's resistance increases, the
+      total current decreases (V = IR, V constant). Because the total voltage
+      is shared among components, the voltage across the coil decreases as less
+      current flows through it.
+    worked_example: >-
+      A circuit has a power supply, a variable resistor, and a coil. The
+      variable resistor's resistance is increased.
+      Step 1: Total resistance increases.
+      Step 2: Current decreases (I = V/R, V constant).
+      Step 3: Total voltage stays the same.
+      Step 4: Voltage across the coil decreases because less current flows
+      through it (V_coil = I x R_coil, I decreased, R_coil constant).
+      Step 5: Power to the coil decreases (P = VI, both V and I decreased).
+    your_turn_question: >-
+      In a series circuit with a 6 V supply, a variable resistor, and a coil,
+      the variable resistor's resistance is decreased. Explain the effect on
+      the current and the voltage across the coil.
+    verification_question: >-
+      If the variable resistor's resistance increases, does the current in the
+      circuit increase or decrease?
+    hint_ladder:
+      - Lower resistance means more current (I = V/R).
+      - Total voltage stays constant in a series circuit.
+      - More current means more voltage across the coil (V = IR).
+      - "Answer: Current increases. Voltage across the coil increases because more current flows through it (V = IR, R coil constant, I increased)."
+    source_ref: NZQA AS92047 2024 exam, Question Three (e) — variable resistor analysis
+    standard_code: AS92047-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  circuit_energy_dissipation:
+    explanation: >-
+      When current flows through a resistor, electrical energy is converted to
+      thermal energy. This heats the resistor. If the temperature changes, the
+      resistance may change, affecting measurements. Submerging a resistance
+      wire in water keeps the temperature constant — the water absorbs the
+      thermal energy, preventing the wire from heating up. This maintains a
+      constant resistance for accurate V-I measurements.
+    worked_example: >-
+      A resistance wire is submerged in a beaker of water during an experiment.
+      Step 1: Current through the wire converts electrical energy to thermal
+      energy.
+      Step 2: The water absorbs the thermal energy, preventing the wire from
+      heating up.
+      Step 3: This keeps the wire's temperature constant, so its resistance
+      stays constant.
+      Step 4: Constant resistance ensures the V-I graph is linear and accurate.
+    your_turn_question: >-
+      Explain why not submerging the wire in water would affect the accuracy of
+      the resistance measurement.
+    verification_question: >-
+      What happens to the resistance of a wire when its temperature increases?
+    hint_ladder:
+      - Without water, the wire would heat up.
+      - Heating changes the resistance of the wire.
+      - Changed resistance means the V-I graph would not be accurate.
+      - "Answer: Without water cooling, the wire heats up, changing its resistance. This means the measured resistance would not be constant, making the V-I graph non-linear and the results inaccurate."
+    source_ref: NZQA AS92047 2024 exam, Question Three (c) — wire submerged in water
+    standard_code: AS92047-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

@@ -1,15 +1,93 @@
 gold_set:
-- id: g01
-  concept: mechanics
-  question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-    the acceleration.
-  student_answer: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: mechanics
-  question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
-  student_answer: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction
-    of the force.
-  expected_band: M
-  source: iKnow-generated
+  - id: me01
+    concept: gravitational_potential_energy
+    question: >-
+      A tennis ball of mass 0.0585 kg falls through 14.7 m. Show that the
+      gravitational potential energy lost is 8.6 J.
+    student_answer: >-
+      Ep = mgΔh = 0.0585 x 10 x 14.7 = 8.6 J.
+    expected_band: A
+    source: NZQA AS92047 2024 exam Q1(b)
+  - id: me02
+    concept: kinetic_energy
+    question: >-
+      A 0.0585 kg ball has 8.6 J of kinetic energy. Calculate its speed.
+    student_answer: >-
+      Ek = ½mv², so 8.6 = ½ x 0.0585 x v², v² = 294, v = 17.1 m/s.
+    expected_band: A
+    source: NZQA AS92047 2024 exam Q1(c)
+  - id: me03
+    concept: energy_conservation
+    question: >-
+      Explain why the real impact speed of the ball is less than the calculated
+      value.
+    student_answer: >-
+      The speed is less because some of the energy is converted to heat energy
+      due to friction with the air particles hitting the surface of the ball.
+    expected_band: M
+    source: NZQA AS92047 2024 exam Q1(d)
+  - id: me04
+    concept: energy_conservation
+    question: >-
+      Explain why the real impact speed is less than the calculated value.
+    student_answer: >-
+      The speed will be less. Some energy is lost.
+    expected_band: A
+    source: NZQA AS92047 2024 assessment schedule Q1(d)
+  - id: me05
+    concept: mechanical_power
+    question: >-
+      A 48 kg person climbs 15 m in 34.2 s. Calculate the power. Begin by
+      describing the meaning of power, state assumptions, and include a unit.
+    student_answer: >-
+      Power is the rate of energy transfer. As the person climbs, kinetic energy
+      is converted to gravitational potential energy. Assuming no friction loss,
+      Ep = 7200 J and P = 210 W.
+    expected_band: E
+    source: NZQA AS92047 2024 exam Q1(e)
+  - id: me06
+    concept: mechanical_power
+    question: >-
+      A 48 kg person climbs 15 m in 34.2 s. Calculate the power.
+    student_answer: >-
+      Ep = 7200 J. P = 7200/34.2 = 210 W.
+    expected_band: A
+    source: NZQA AS92047 2024 exam Q1(e)
+  - id: me07
+    concept: work_energy
+    question: >-
+      A 250 W motor lifts a 40 kg paint pot 20 m in 35 s. Compare the energy
+      provided by the motor with the Ep gained and explain the difference.
+    student_answer: >-
+      Motor: E = Pt = 250 x 35 = 8750 J. Ep = mgΔh = 40 x 10 x 20 = 8000 J.
+      The difference is 750 J lost as heat and sound due to friction in the
+      motor.
+    expected_band: E
+    source: NZQA AS92047 2025 exam Q1(a)-(b)
+  - id: me08
+    concept: kinetic_energy
+    question: >-
+      A 40 kg paint pot falls from 20 m. Calculate the maximum speed at which it
+      hits the ground, state assumptions, and explain why the real speed is less.
+    student_answer: >-
+      Ep = 8000 J. Assuming all Ep = Ek: 8000 = ½ x 40 x v², v = 20 m/s. The real
+      speed is less because some energy is lost to air resistance as thermal
+      energy.
+    expected_band: E
+    source: NZQA AS92047 2025 exam Q1(d)
+  - id: me09
+    concept: gravitational_potential_energy
+    question: >-
+      A 0.0585 kg ball falls 14.7 m. Show that Ep = 8.6 J.
+    student_answer: >-
+      Ep = 0.0585 x 10 x 14.7 = 8.6.
+    expected_band: N
+    source: iKnow-generated (no formula shown, no unit)
+  - id: me10
+    concept: energy_conservation
+    question: >-
+      Explain why the real impact speed is less than the calculated value.
+    student_answer: >-
+      The ball slows down because of gravity.
+    expected_band: N
+    source: iKnow-generated (below-standard, incorrect reasoning)

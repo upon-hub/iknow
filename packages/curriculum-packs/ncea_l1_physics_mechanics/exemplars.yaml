@@ -1,15 +1,135 @@
 exemplars:
-- id: ex_mechanics_high
-  concept: mechanics
-  band: E
-  question: A ball is thrown vertically upward at 12 m/s. Calculate the maximum height
-    reached (take g = 10 m/s²) and explain the energy change.
-  answer: 'At max height final velocity is 0. Using v² = u² + 2as with v = 0, u =
-    12, a = -10: 0 = 144 - 20s, so s = 7.2 m. Kinetic energy decreases and gravitational
-    potential energy increases; total mechanical energy is conserved if air resistance
-    is ignored.'
-- id: ex_mechanics_mid
-  concept: mechanics
-  band: M
-  question: A bicycle travels 100 m at a steady speed of 5 m/s. How long does it take?
-  answer: time = distance / speed = 100 / 5 = 20 s.
+  - id: ex_gpe_A
+    concept: gravitational_potential_energy
+    band: A
+    question: >-
+      A tennis ball of mass 0.0585 kg falls through 14.7 m. Show that the
+      gravitational potential energy lost is 8.6 J.
+    answer: >-
+      Ep = mgΔh = 0.0585 x 10 x 14.7 = 8.6 J.
+  - id: ex_gpe_M
+    concept: gravitational_potential_energy
+    band: M
+    question: >-
+      A 40 kg paint pot is lifted 20 m by a motor. Calculate the gravitational
+      potential energy gained and compare it to the 8750 J of energy provided
+      by the motor.
+    answer: >-
+      Ep = mgΔh = 40 x 10 x 20 = 8000 J. The motor provides 8750 J but the pot
+      only gains 8000 J. The difference (750 J) is energy lost as heat and sound
+      due to friction in the motor.
+  - id: ex_gpe_E
+    concept: gravitational_potential_energy
+    band: E
+    question: >-
+      A 250 W motor lifts a 40 kg paint pot 20 m in 35 s. Analyse the energy
+      provided by the motor and the Ep gained by the pot, explaining the
+      difference.
+    answer: >-
+      Energy from motor: E = Pt = 250 x 35 = 8750 J. Ep gained by pot:
+      Ep = mgΔh = 40 x 10 x 20 = 8000 J. The difference of 750 J is energy lost
+      to heat and sound due to friction in the motor mechanism. Assuming all
+      lost energy goes to thermal and sound, the motor is about 91% efficient.
+  - id: ex_ke_A
+    concept: kinetic_energy
+    band: A
+    question: >-
+      A 0.0585 kg ball has 8.6 J of kinetic energy. Calculate its speed.
+    answer: >-
+      Ek = ½mv², so 8.6 = ½ x 0.0585 x v², v² = 294, v = 17.1 m/s.
+  - id: ex_ke_M
+    concept: kinetic_energy
+    band: M
+    question: >-
+      A 0.0585 kg ball falls 14.7 m. Set Ep = Ek and calculate the impact speed.
+    answer: >-
+      Ep = mgΔh = 0.0585 x 10 x 14.7 = 8.6 J. Set Ek = Ep: ½ x 0.0585 x v² = 8.6,
+      so v² = 2 x 8.6 / 0.0585 = 294, v = 17.1 m/s. This assumes all potential
+      energy converts to kinetic energy.
+  - id: ex_ke_E
+    concept: kinetic_energy
+    band: E
+    question: >-
+      A 40 kg paint pot falls from 20 m. Calculate the maximum speed at which it
+      hits the ground, state your assumptions, and explain why the real speed
+      is less.
+    answer: >-
+      Ep = mgΔh = 40 x 10 x 20 = 8000 J. Assuming all Ep converts to Ek
+      (no energy loss): 8000 = ½ x 40 x v², v² = 400, v = 20 m/s. The real
+      speed is less because some gravitational potential energy is converted to
+      thermal energy due to air resistance — air particles hit the surface of
+      the falling pot, converting some kinetic energy to heat. Therefore the
+      pot does not reach 20 m/s.
+  - id: ex_conservation_A
+    concept: energy_conservation
+    band: A
+    question: >-
+      A ball falls and hits the ground. The calculated speed is 17.1 m/s but the
+      real speed is less. Is the real speed more or less, and why?
+    answer: >-
+      The real speed is less. Some energy is lost due to air resistance.
+  - id: ex_conservation_M
+    concept: energy_conservation
+    band: M
+    question: >-
+      Explain why the real impact speed of a falling ball is less than the
+      calculated value.
+    answer: >-
+      The speed is less because some of the energy is converted to heat energy
+      due to friction with the air particles hitting the surface of the ball.
+      Not all gravitational potential energy becomes kinetic energy — some
+      becomes thermal energy.
+  - id: ex_conservation_E
+    concept: energy_conservation
+    band: E
+    question: >-
+      Analyse the energy changes as a 40 kg paint pot falls from 20 m to halfway
+      down, and then to the ground.
+    answer: >-
+      At the top: all energy is gravitational potential energy, Ep = 8000 J.
+      At halfway (10 m): some Ep has converted to Ek and some to thermal energy
+      due to air resistance. Ep remaining = 40 x 10 x 10 = 4000 J. Assuming no
+      air resistance, Ek = 4000 J. At the ground: Ep = 0, and assuming all
+      Ep converts to Ek, Ek = 8000 J giving v = 20 m/s. In reality, some energy
+      is lost to thermal energy due to air particles hitting the pot, so the
+      real speed is less than 20 m/s.
+  - id: ex_power_A
+    concept: mechanical_power
+    band: A
+    question: >-
+      A 48 kg person climbs 15 m in 34.2 s. Calculate the power.
+    answer: >-
+      Ep = mgh = 48 x 10 x 15 = 7200 J. P = E/t = 7200/34.2 = 210 W.
+  - id: ex_power_M
+    concept: mechanical_power
+    band: M
+    question: >-
+      Define power and calculate it for the climbing person.
+    answer: >-
+      Power is how quickly work is done or energy is transferred. As the person
+      climbs, kinetic energy is converted to gravitational potential energy.
+      Ep = 7200 J and P = 7200/34.2 = 210 W.
+  - id: ex_power_E
+    concept: mechanical_power
+    band: E
+    question: >-
+      Analyse the power output of a 48 kg person climbing 15 m in 34.2 s,
+      stating assumptions.
+    answer: >-
+      Power is the rate of energy transfer. As the person climbs, chemical
+      energy in their muscles is converted to gravitational potential energy.
+      Assuming all energy goes to Ep (no loss through friction), Ep = mgh =
+      48 x 10 x 15 = 7200 J, and P = E/t = 7200/34.2 = 210 W. The unit is watts
+      (W).
+  - id: ex_work_E
+    concept: work_energy
+    band: E
+    question: >-
+      A 250 W motor lifts a 40 kg paint pot 20 m in 35 s. Compare the energy
+      provided by the motor with the Ep gained, and explain the difference.
+    answer: >-
+      Motor energy: E = Pt = 250 x 35 = 8750 J. Ep gained: Ep = mgΔh =
+      40 x 10 x 20 = 8000 J. The difference of 750 J is energy lost as heat
+      and sound due to friction in the motor. Not all electrical energy is
+      converted to gravitational potential energy — some is converted to thermal
+      energy and sound energy.

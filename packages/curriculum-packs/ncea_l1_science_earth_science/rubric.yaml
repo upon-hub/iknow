@@ -1,21 +1,49 @@
 criteria:
-- id: earth_science_conceptual_understanding
-  concept: earth_science
-  description: Demonstrate understanding of earth science ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple earth science ideas to explain or predict in an
-    unfamiliar or extended context.
-  standard_code: '90949'
-  source_ref: NZQA AS90949 — Earth Science; iKnow generated content pending official
-    verification
-- id: earth_science_problem_solving
-  concept: earth_science
-  description: Apply earth science knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '90949'
-  source_ref: NZQA AS90949 — Earth Science; iKnow generated content pending official
-    verification
+  - id: social_cultural_factors
+    concept: social_cultural_factors
+    description: Describe or explain how the influence of social and cultural factors on science contributes to the development of a science idea.
+    achieved: Describes a social or cultural factor (e.g. economic importance of farming, diverse perspectives, Māori and Pacific knowledge systems) and links it to the science idea.
+    merit: Explains how the social or cultural factor caused the science idea to progress (cause and effect).
+    excellence: Examines how the social/cultural factor interacts with other features (e.g. responding to needs) to develop the idea.
+    standard_code: AS91922-1
+    source_ref: NZQA AS91922 2025 exam Part One (a) and 2025 assessment schedule pages 2-5
+  - id: responding_to_needs
+    concept: responding_to_needs
+    description: Describe or explain how responding to needs and opportunities contributes to the development of a science idea.
+    achieved: Identifies a need or opportunity (e.g. need to reduce methane, need to survive in space) and links it to the science idea.
+    merit: Explains how the need or opportunity drove research and development of the idea.
+    excellence: Examines how responding to needs interacts with other features (e.g. technology development) to develop the idea.
+    standard_code: AS91922-2
+    source_ref: NZQA AS91922 2025 exam Part One (b) and 2025 assessment schedule pages 2-5
+  - id: linking_evidence_to_models
+    concept: linking_evidence_to_models
+    description: Describe or explain how linking new evidence to existing models, theories, and ideas contributes to the development of a science idea.
+    achieved: Describes a piece of new evidence and the existing model or theory it links to.
+    merit: Explains how the new evidence changed or added to the existing model, progressing the science idea.
+    excellence: Examines how linking evidence interacts with other features (e.g. technology) to develop the idea.
+    standard_code: AS91922-3
+    source_ref: NZQA AS91922 2025 exam Part Two (a) and 2024 exam Part One (ii), assessment schedules
+  - id: technology_development
+    concept: technology_development
+    description: Describe or explain how the development and use of technology influences the development of a science idea.
+    achieved: Describes a technology used in the science idea (e.g. aerated vessels, satellites, sampling equipment).
+    merit: Explains how the technology enabled new research or data collection that progressed the idea.
+    excellence: Examines how technology interacts with other features (e.g. linking evidence, responding to needs) to develop the idea.
+    standard_code: AS91922-4
+    source_ref: NZQA AS91922 2025 exam Part Two (b) and 2024 exam Part Two (b), assessment schedules
+  - id: interpreting_patterns
+    concept: interpreting_patterns
+    description: Describe or explain how interpreting patterns and interactions contributes to the development of a science idea.
+    achieved: Describes a pattern or interaction observed in data related to the science idea.
+    merit: Explains how interpreting the pattern or interaction added to the science idea.
+    excellence: Examines how interpreting patterns interacts with other features to develop the idea.
+    standard_code: AS91922-5
+    source_ref: NZQA AS91922 2024 exam Part Two (a) and 2024 assessment schedule
+  - id: features_working_together
+    concept: features_working_together
+    description: Examine how two features of science work together or support each other to develop a science idea.
+    achieved: Identifies two features of science relevant to the science idea.
+    merit: Explains how each feature individually contributes to the development of the idea.
+    excellence: Examines in detail how the two features interact — how one enables or supports the other — to develop the idea, with specific examples.
+    standard_code: AS91922-6
+    source_ref: NZQA AS91922 2025 exam Parts One (d), Two (d), Three and 2024 exam Parts One (c), Two (d), Three (c)

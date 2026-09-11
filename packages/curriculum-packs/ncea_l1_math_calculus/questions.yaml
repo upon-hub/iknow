@@ -1,50 +1,189 @@
 phases:
   anchor:
-    question: Find the derivative of f(x) = 2x².
+    question: >-
+      Find the coordinates of the y-axis intercept for the exponential graph
+      y = 5^(3x + 2) + 4.
     sample_answers:
-      strong: Using the power rule, f'(x) = 2·2x¹ = 4x.
-      weak: The derivative is 4x because you bring the power down.
+      strong: >-
+        At the y-intercept, x = 0. Substituting: y = 5^(3(0) + 2) + 4 = 5^2 + 4
+        = 25 + 4 = 29. The y-intercept is (0, 29).
+      weak: >-
+        The y-intercept is 29.
   standard_practice:
-    question: Find the gradient of the curve y = x² + 3x at x = 2.
+    question: >-
+      A sequence is shown in the table: x = 1, 2, 3, 4, 5 gives y = 24, 35, 48,
+      63, 80.
+      (a) Find an equation for y in terms of x, justifying your working.
+      (b) If the graph of y is drawn, identify at least three features of the
+      graph.
     sample_answers:
-      strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
-      weak: Gradient is 7 because 4 plus 3 is 7.
+      strong: >-
+        (a) First differences: 11, 13, 15, 17. Second differences: 2, 2, 2, so
+        it is quadratic. Subtract x^2: 23, 31, 39, 47, 55, which is linear with
+        difference 8, so y = x^2 + 8x + 15 (check x=1: 1+8+15=24; x=2:
+        4+16+15=35). (b) It is a parabola opening upward, has a minimum vertex
+        at (-4, -1), y-intercept at (0, 15), x-intercepts at (-3, 0) and
+        (-5, 0), and line of symmetry x = -4.
+      weak: >-
+        The numbers go up by 11, 13, 15, 17 so it is a pattern.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
+    question: >-
+      Given that 3^(2x+3) × 9^x = 3^(4-3y), find an expression for y in terms
+      of x. Show all working and justify each step.
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
-      weak: t = 2.5 seconds because that is when it stops going up.
+      strong: >-
+        Step 1: Write 9^x with base 3: 9^x = (3^2)^x = 3^(2x).
+        Step 2: Combine the left side: 3^(2x+3) × 3^(2x) = 3^(2x+3+2x) =
+        3^(4x+3).
+        Step 3: Since 3^(4x+3) = 3^(4-3y) and the bases are the same, equate
+        the indices: 4x + 3 = 4 - 3y.
+        Step 4: Solve for y: 3y = 4 - 4x - 3 = 1 - 4x, so y = (1 - 4x)/3.
+      weak: >-
+        y = 1 - 4x over 3.
 concepts:
-  calculus:
-    explanation: 'Calculus is the mathematics of change. Differentiation tells us the gradient, or steepness, of a curve at any point. For a power term xⁿ, the derivative is n·xⁿ⁻¹. Integration goes the other way: it builds the original function back from its gradient, and can find areas under curves.
-
-
-      Sketch the curve and mark the gradient at a point:
-
-      ```iknow-chart
-
-      kind: line
-
-      x: 0 1 2 3
-
-      y: 0 1 4 9
-
-      ```'
-    worked_example: 'Differentiate f(x) = 4x³.
-
-      Step 1: Identify n = 3 and coefficient 4.
-
-      Step 2: Apply the power rule: f′(x) = 3·4·x³⁻¹ = 12x².
-
-      Step 3: Interpret: when x = 2, the gradient is 12·2² = 48.'
-    your_turn_question: Find the derivative of f(x) = 5x² and evaluate it at x = 3.
-    verification_question: What does the derivative f′(x) represent on the graph of y = f(x)?
+  quadratic_sequences:
+    explanation: >-
+      A quadratic sequence has a constant second difference. To find the rule,
+      first check the second differences — if they are constant, the rule is
+      quadratic: y = ax^2 + bx + c. The coefficient a = (second difference)/2.
+      Then subtract ax^2 from each term; the result is a linear sequence that
+      gives b (the difference) and c (the first adjusted term). Always check by
+      substituting at least two x-values into your final rule. The graph of a
+      quadratic is a parabola.
+    worked_example: >-
+      Sequence y = 24, 35, 48, 63, 80 for x = 1..5.
+      Step 1: First differences 11, 13, 15, 17; second differences 2, 2, 2.
+      Step 2: So y = x^2 + bx + c (a = 2/2 = 1). Subtract x^2: 23, 31, 39, 47, 55.
+      Step 3: This is linear with difference 8, so b = 8, and c = 15 (first term
+      minus b × 1 = 23 - 8 = 15).
+      Step 4: y = x^2 + 8x + 15. Check x=1: 1+8+15 = 24. Check x=3: 9+24+15 = 48.
+    your_turn_question: >-
+      A sequence is 3, 8, 15, 24, 35 for x = 1..5. Find the rule for y in terms
+      of x, showing your working.
+    verification_question: >-
+      How do you know a sequence is quadratic rather than linear?
     hint_ladder:
-    - Sketch y = 5x²; the gradient is positive and increases as x moves away from 0.
-    - 'Use the power rule: bring the exponent down and reduce it by 1.'
-    - f′(x) = 10x.
-    - At x = 3 the gradient is 30.
-    source_ref: NZQA AS91947 — Calculus; iKnow generated content pending official verification
-    standard_code: '91947'
+      - Find the first differences, then the second differences.
+      - A constant second difference means the rule is quadratic. The x^2 coefficient is (second difference)/2.
+      - Compare the sequence to x^2 to find the extra linear and constant terms.
+      - 'Answer: Second differences = 2, so a = 1. Subtract x^2: 2, 4, 6, 8, 10 — linear with difference 2. y = x^2 + 2x. Check x=1: 1+2=3, x=2: 4+4=8.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)
+    standard_code: AS91947-4a
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  exponential_graphs:
+    explanation: >-
+      An exponential graph has the form y = a^(bx + c) + d. To find the
+      y-intercept, substitute x = 0 and evaluate. The graph has a horizontal
+      asymptote at y = d (as x becomes very negative, a^(bx+c) approaches 0,
+      so y approaches d). For a > 1, the graph shows exponential growth: y
+      increases rapidly as x increases. The graph is always positive (above the
+      asymptote) and has a smooth curve shape.
+    worked_example: >-
+      Find the y-intercept of y = 5^(3x + 2) + 4.
+      Step 1: At the y-intercept, x = 0.
+      Step 2: y = 5^(3(0) + 2) + 4 = 5^2 + 4 = 25 + 4 = 29.
+      Step 3: The y-intercept is (0, 29).
+      Shape: The graph is an exponential growth curve. As x increases, y grows
+      rapidly. As x decreases, y approaches 4 (horizontal asymptote y = 4).
+    your_turn_question: >-
+      Find the coordinates of the y-intercept for the graph y = 2^(x + 3) - 5
+      and describe the shape of the graph.
+    verification_question: >-
+      Why do we substitute x = 0 to find the y-intercept of any graph?
+    hint_ladder:
+      - The y-intercept is where the graph crosses the y-axis, so x = 0.
+      - Substitute x = 0 into the equation and evaluate the exponent first.
+      - For the shape, consider what happens as x gets very large and very negative.
+      - 'Answer: y = 2^(0+3) - 5 = 8 - 5 = 3, so (0, 3). The graph is an exponential growth curve with a horizontal asymptote at y = -5.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (a)
+    standard_code: AS91947-4b
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  index_laws:
+    explanation: >-
+      Index laws: a^m × a^n = a^(m+n) (same base, multiply powers by adding
+      indices), (a^m)^n = a^(mn) (power of a power, multiply indices), and
+      a^m = a^n implies m = n (if bases are equal, indices are equal). To solve
+      exponential equations: (1) Write every term with the same base. (2)
+      Combine using index laws. (3) Equate the indices. (4) Solve for the
+      unknown. Always show each transformation clearly.
+    worked_example: >-
+      Given 3^(2x+3) × 9^x = 3^(4-3y), find y in terms of x.
+      Step 1: 9^x = (3^2)^x = 3^(2x). [power of a power]
+      Step 2: 3^(2x+3) × 3^(2x) = 3^(2x+3+2x) = 3^(4x+3). [same base, add indices]
+      Step 3: 3^(4x+3) = 3^(4-3y), so equate indices: 4x + 3 = 4 - 3y.
+      Step 4: 3y = 4 - 4x - 3 = 1 - 4x, y = (1 - 4x)/3.
+    your_turn_question: >-
+      Given 2^(x+1) × 4^x = 2^7, find x.
+    verification_question: >-
+      Why must the bases be the same before you can equate the indices?
+    hint_ladder:
+      - Write 4^x as (2^2)^x = 2^(2x) using the power-of-a-power law.
+      - Combine the left side into a single power of 2 by adding the indices.
+      - Equate the indices and solve for x.
+      - 'Answer: 2^(x+1+2x) = 2^(3x+1) = 2^7, so 3x+1 = 7, 3x = 6, x = 2.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (d)
+    standard_code: AS91947-4c
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  patterns_relationships:
+    explanation: >-
+      Patterns in sequences can be linear (constant first difference), quadratic
+      (constant second difference), or exponential (constant ratio between
+      terms). Once you identify the type and find the rule, you can use it to
+      predict future terms. For a quadratic sequence y = ax^2 + bx + c, the gap
+      between consecutive terms grows linearly: the difference from x to x+1 is
+      2ax + a + b. This is why the first differences form a linear sequence.
+    worked_example: >-
+      Using y = x^2 + 8x + 15, predict y when x = 10.
+      y = 100 + 80 + 15 = 195.
+      The gap between consecutive terms: for x to x+1, the difference is
+      ((x+1)^2 + 8(x+1) + 15) - (x^2 + 8x + 15) = 2x + 9. So the gaps grow
+      by 2 each time, forming the linear sequence 11, 13, 15, 17...
+    your_turn_question: >-
+      Using the rule y = x^2 + 2x, predict y when x = 10 and explain what
+      happens to the gap between consecutive terms as x increases.
+    verification_question: >-
+      For a quadratic sequence, what pattern do the first differences form, and
+      why?
+    hint_ladder:
+      - Substitute x = 10 into the rule to find y.
+      - To understand the gaps, calculate the difference between consecutive terms.
+      - The difference from x to x+1 is 2x + a + b where a and b are the coefficients.
+      - 'Answer: y = 100 + 20 = 120. The gap from x to x+1 is 2x + 3, so gaps are 5, 7, 9, 11... growing by 2 each time (a linear sequence).'
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)(ii)
+    standard_code: AS91947-4d
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  graph_features:
+    explanation: >-
+      From a quadratic equation y = ax^2 + bx + c, you can identify multiple
+      graph features: (1) Shape: parabola opening upward if a > 0, downward if
+      a < 0. (2) y-intercept: set x = 0, gives (0, c). (3) x-intercepts
+      (roots): factorise or use the quadratic formula; set y = 0. (4) Vertex:
+      x = -b/(2a), then substitute to find y. (5) Line of symmetry: vertical
+      line x = -b/(2a). (6) Range: minimum (or maximum) y-value at the vertex.
+      Always show how you determined each feature from the equation.
+    worked_example: >-
+      For y = x^2 + 8x + 15:
+      (1) Shape: positive parabola (a = 1 > 0).
+      (2) y-intercept: x = 0, y = 15, so (0, 15).
+      (3) x-intercepts: x^2 + 8x + 15 = (x+3)(x+5) = 0, so x = -3 and x = -5.
+      (4) Vertex: x = -8/2 = -4, y = 16 - 32 + 15 = -1, so (-4, -1).
+      (5) Line of symmetry: x = -4.
+      (6) Range: y >= -1.
+    your_turn_question: >-
+      For the graph of y = x^2 + 2x, identify at least three features and
+      explain how you found each.
+    verification_question: >-
+      How do you find the vertex of a parabola from its equation y = ax^2 + bx + c?
+    hint_ladder:
+      - Identify the shape from the sign of the x^2 coefficient.
+      - Find the y-intercept by setting x = 0.
+      - Find the x-intercepts by factorising (or using the quadratic formula) and setting y = 0.
+      - 'Answer: (1) Positive parabola. (2) y-intercept (0, 0). (3) x-intercepts: x^2 + 2x = x(x+2) = 0, so x = 0 and x = -2. (4) Vertex: x = -2/2 = -1, y = 1 - 2 = -1, so (-1, -1).'
+    source_ref: NZQA AS91947 2024 exam, Question Three (b)(ii)
+    standard_code: AS91947-4e
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

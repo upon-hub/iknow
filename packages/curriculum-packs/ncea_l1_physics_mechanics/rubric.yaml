@@ -1,19 +1,41 @@
 criteria:
-- id: mechanics_conceptual_understanding
-  concept: mechanics
-  description: Demonstrate understanding of mechanics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple mechanics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '90940'
-  source_ref: NZQA AS90940 — Mechanics; iKnow generated content pending official verification
-- id: mechanics_problem_solving
-  concept: mechanics
-  description: Apply mechanics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '90940'
-  source_ref: NZQA AS90940 — Mechanics; iKnow generated content pending official verification
+  - id: gravitational_potential_energy
+    concept: gravitational_potential_energy
+    description: Calculate gravitational potential energy using Ep = mgΔh.
+    achieved: Correctly applies Ep = mgΔh with correct formula and working.
+    merit: Links Ep calculation to a second energy idea (e.g. Ep converts to Ek, or energy loss).
+    excellence: Full Ep analysis in an integrated context with units and stated assumptions.
+    standard_code: AS92047-1
+    source_ref: NZQA AS92047 2024 exam, Question One (b) — Ep = mgΔh for falling tennis ball
+  - id: kinetic_energy
+    concept: kinetic_energy
+    description: Calculate kinetic energy using Ek = ½mv² and relate it to speed.
+    achieved: Correctly applies Ek = ½mv² to calculate Ek or v with working.
+    merit: Sets Ep = Ek and solves for v, linking the two energy forms.
+    excellence: Full Ep → Ek → v analysis with correct units, assumptions, and explanation of energy loss.
+    standard_code: AS92047-2
+    source_ref: NZQA AS92047 2024 exam, Question One (c) — Ek = ½mv² to find impact speed
+  - id: energy_conservation
+    concept: energy_conservation
+    description: Apply conservation of energy to motion problems and explain energy loss.
+    achieved: Identifies that energy is conserved (Ep converts to Ek) OR that real speed is less due to air resistance.
+    merit: Explains that real speed is less because some energy is converted to thermal energy due to air resistance/friction.
+    excellence: Full analysis of energy changes including Ep → Ek + thermal, with stated assumptions and explanation of why the real speed differs from calculated.
+    standard_code: AS92047-3
+    source_ref: NZQA AS92047 2024 exam, Question One (d) — why real speed differs from calculated
+  - id: mechanical_power
+    concept: mechanical_power
+    description: Define power and calculate it from energy and time (P = E/t).
+    achieved: Defines power OR calculates Ep correctly OR calculates P with working.
+    merit: Defines power AND calculates power correctly, linking to the energy transfer mechanism.
+    excellence: Definition + energy connection + assumption + both equations correct with units.
+    standard_code: AS92047-4
+    source_ref: NZQA AS92047 2024 exam, Question One (e) — power for person climbing stairs
+  - id: work_energy
+    concept: work_energy
+    description: Relate work done to energy transferred and analyse energy in lifting/falling contexts.
+    achieved: Identifies that work is done when energy is transferred (e.g. motor lifts a load).
+    merit: Compares energy input to energy gained and explains the difference (e.g. energy lost to heat/sound).
+    excellence: Full analysis comparing motor energy to Ep gained, with calculations, units, and explanation of energy loss.
+    standard_code: AS92047-5
+    source_ref: NZQA AS92047 2025 exam, Question One (a)-(d) — motor lifts paint pot, energy comparison

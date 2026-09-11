@@ -1,17 +1,95 @@
 gold_set:
-- id: g01
-  concept: electricity
-  question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
-    resistance.
-  student_answer: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is
-    3 ohms.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: electricity
-  question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
-    the current in the circuit.
-  student_answer: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R
-    = 12 V / 8 Ω = 1.5 A.
-  expected_band: M
-  source: iKnow-generated
+  - id: el01
+    concept: ohms_law
+    question: >-
+      A coil has V = 4.0 V and I = 0.50 A. Calculate its resistance, including
+      the unit.
+    student_answer: >-
+      R = V/I = 4.0/0.50 = 8.0 ohms.
+    expected_band: A
+    source: NZQA AS92047 2024 exam Q3(b)
+  - id: el02
+    concept: electrical_power
+    question: >-
+      Using data from the V-I graph, what is the maximum rate of electrical
+      potential energy being used? Include units.
+    student_answer: >-
+      P = VI = 5.6 x 0.7 = 3.92 W (4.0 W). The unit is watts or J/s.
+    expected_band: E
+    source: NZQA AS92047 2024 exam Q3(d)
+  - id: el03
+    concept: variable_resistor
+    question: >-
+      Explain how the variable resistor is used, and analyse the effect it has
+      on both the current and the voltage for components in the circuit as the
+      resistance is increased.
+    student_answer: >-
+      The variable resistor adjusts the total resistance. As resistance
+      increases, the current decreases. The total voltage stays constant, so the
+      voltage across the coil decreases in proportion to the current.
+    expected_band: E
+    source: NZQA AS92047 2024 exam Q3(e)
+  - id: el04
+    concept: electrical_energy_transfer
+    question: >-
+      A 2000 W heater at 240 V is set to 50%. Calculate the current.
+    student_answer: >-
+      I = P/V = 1000/240 = 4.17 A (accept 4.2 A).
+    expected_band: A
+    source: NZQA AS92047 2025 exam Q2(b)
+  - id: el05
+    concept: electrical_energy_transfer
+    question: >-
+      Discuss how an increase in current in the heater circuit affects the
+      amount of thermal energy released. Use relevant formulae.
+    student_answer: >-
+      Increasing current increases power because P = VI (V constant). More power
+      means more energy per second (E = Pt), so more electrical energy is
+      transformed into thermal energy.
+    expected_band: M
+    source: NZQA AS92047 2025 exam Q2(c)
+  - id: el06
+    concept: electrical_energy_transfer
+    question: >-
+      Analyse how an increase in current affects thermal energy released, using
+      formulae.
+    student_answer: >-
+      When I increases, P increases due to P = VI (V stays constant at 240 V).
+      E = Pt, so with higher P and same t, more energy is transferred. Higher
+      I -> higher P -> higher E -> more thermal energy.
+    expected_band: E
+    source: NZQA AS92047 2025 exam Q2(c)
+  - id: el07
+    concept: circuit_energy_dissipation
+    question: >-
+      Give a reason why the wire is submerged in water during the experiment.
+    student_answer: >-
+      To keep the temperature constant and keep the resistance constant.
+    expected_band: M
+    source: NZQA AS92047 2024 exam Q3(c)
+  - id: el08
+    concept: ohms_law
+    question: >-
+      A coil has V = 4.0 V and I = 0.50 A. Calculate its resistance.
+    student_answer: >-
+      R = 8.
+    expected_band: N
+    source: iKnow-generated (below-standard, no working or unit)
+  - id: el09
+    concept: variable_resistor
+    question: >-
+      Explain the effect of increasing the variable resistor's resistance on
+      the circuit.
+    student_answer: >-
+      The variable resistor changes the resistance and makes the current smaller.
+    expected_band: A
+    source: NZQA AS92047 2024 assessment schedule Q3(e)
+  - id: el10
+    concept: electrical_power
+    question: >-
+      Using data from the V-I graph (max V = 5.6 V, max I = 0.7 A), what is the
+      maximum rate of electrical potential energy being used?
+    student_answer: >-
+      P = 5.6 x 0.7 = 3.92.
+    expected_band: A
+    source: iKnow-generated (correct answer, no unit)

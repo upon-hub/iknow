@@ -1,15 +1,130 @@
 gold_set:
-- id: g01
-  concept: biology
-  question: List three characteristics shared by all living organisms.
-  student_answer: Living organisms can respire, grow, reproduce, respond to stimuli,
-    excrete waste, move, and obtain nutrition. Any three of these are correct.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: biology
-  question: Describe the role of the cell membrane and the nucleus in an animal cell.
-  student_answer: The cell membrane controls what enters and leaves the cell. The
-    nucleus contains genetic material and controls the cell's activities.
-  expected_band: M
-  source: iKnow-generated
+  - id: b01
+    concept: identify_issue_science_idea
+    question: >-
+      A local council is considering allowing feral cats to be controlled in a
+      biodiversity reserve. Describe the science idea that informs a science
+      perspective on this issue.
+    student_answer: >-
+      Feral cats are introduced predators in New Zealand. They hunt native
+      birds, lizards, and insects that have not evolved defences against
+      mammalian predators. The science idea is that removing feral cats from
+      the reserve will reduce predation pressure and allow native species
+      populations to recover.
+    expected_band: A
+    source: NZQA AS91920 EN1 Achievement criterion — describing a science idea
+  - id: b02
+    concept: identify_issue_science_idea
+    question: >-
+      Explain how the science idea of ecosystem resilience informs the science
+      perspective on whether to control feral cats in the reserve.
+    student_answer: >-
+      Ecosystem resilience is the ability of an ecosystem to recover from
+      disturbance. In New Zealand, native ecosystems evolved without mammalian
+      predators, so they have low resilience to predation by feral cats. Cats
+      reduce native bird and reptile populations, which also affects pollination
+      and seed dispersal, weakening the whole ecosystem. Removing cats reduces
+      this pressure, allowing populations to rebuild and ecosystem functions
+      like pollination to be restored. This is why the science perspective
+      supports control measures.
+    expected_band: M
+    source: NZQA AS91920 EN1 Merit criterion — explaining the science idea
+  - id: b03
+    concept: another_perspective
+    question: >-
+      Outline another perspective held by a group in the community regarding
+      feral cat control.
+    student_answer: >-
+      Some community members and animal welfare groups oppose killing feral
+      cats. They believe cats have a right to life and that trap-neuter-return
+      programmes are a more humane alternative.
+    expected_band: A
+    source: NZQA AS91920 EN1 Achievement criterion — outlining another perspective
+  - id: b04
+    concept: another_perspective
+    question: >-
+      Explain the animal welfare perspective on feral cat control and why this
+      group holds that view.
+    student_answer: >-
+      Animal welfare groups hold that all animals, including feral cats,
+      deserve humane treatment. They oppose lethal control because they believe
+      it causes unnecessary suffering and that cats are not morally responsible
+      for being in the environment — humans introduced them. They advocate
+      trap-neuter-return as an alternative that reduces cat populations over
+      time without killing. This perspective is based on ethical values about
+      animal rights, which differ from the science perspective that prioritises
+      ecological outcomes.
+    expected_band: M
+    source: NZQA AS91920 EN1 Merit criterion — explaining another perspective
+  - id: b05
+    concept: science_informed_response
+    question: >-
+      Discuss the importance of both the science perspective and the animal
+      welfare perspective in developing an effective science-informed response
+      to the feral cat issue.
+    student_answer: >-
+      The science perspective is important because it provides evidence that
+      feral cats are causing measurable harm to native species. The animal
+      welfare perspective is equally important because it ensures the response
+      is socially acceptable and ethical. A combined response — using humane,
+      target-specific traps, consulting with welfare groups, and monitoring
+      outcomes — satisfies both perspectives. Tiakitanga is shown by taking
+      responsibility for both the native ecosystem and the welfare of all
+      animals involved. This integrated approach is more likely to succeed
+      because it is scientifically sound and socially supported.
+    expected_band: E
+    source: NZQA AS91920 EN1 Excellence criterion — discussing importance of both perspectives
+  - id: b06
+    concept: tiakitanga
+    question: >-
+      Explain how tiakitanga applies to a science-informed response to
+      waterway pollution from dairy farming.
+    student_answer: >-
+      Tiakitanga means taking care and responsibility for the environment. A
+      science-informed response showing tiakitanga would involve fencing off
+      waterways, planting riparian buffers, and monitoring water quality.
+      Farmers take ownership of their impact and act responsibly, guided by
+      science evidence about E. coli and nutrient levels.
+    expected_band: M
+    source: NZQA AS91920 EN2 — tiakitanga in responsible science practice
+  - id: b07
+    concept: analyse_perspectives
+    question: >-
+      For the issue of 1080 poison use to control possums, discuss how the
+      science perspective and the hunting/community perspective interact.
+    student_answer: >-
+      The science perspective supports 1080 because studies show it is
+      effective at reducing possum populations that spread bovine TB and
+      destroy native forest. The hunting and community perspective raises
+      concerns about 1080 affecting game animals, dogs, and water supplies.
+      Both perspectives are important: science ensures biological
+      effectiveness, while the community perspective ensures social licence.
+      An effective response uses science to time drops carefully and warn
+      hunters, while investing in communication to address concerns.
+    expected_band: E
+    source: NZQA AS91920 EN1 Excellence — discussing importance and interaction of perspectives
+  - id: b08
+    concept: identify_issue_science_idea
+    question: >-
+      Describe the science idea behind the issue of kauri dieback disease in
+      the Waitākere Ranges.
+    student_answer: >-
+      Kauri dieback is a disease.
+    expected_band: N
+    source: iKnow-generated (below-standard, no science idea described)
+  - id: b09
+    concept: another_perspective
+    question: >-
+      Outline another perspective on the feral cat issue.
+    student_answer: >-
+      Some people like cats.
+    expected_band: N
+    source: iKnow-generated (no group identified, no perspective outlined)
+  - id: b10
+    concept: science_informed_response
+    question: >-
+      Identify a science-informed response to kauri dieback.
+    student_answer: >-
+      Close some tracks and clean your boots.
+    expected_band: A
+    source: iKnow-generated (basic identification of a response, no explanation)

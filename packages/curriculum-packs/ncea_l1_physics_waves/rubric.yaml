@@ -1,48 +1,41 @@
-# Marking-schedule criteria for the NCEA Level 1 Science Wave Behaviour pack.
-# Derived from NZQA AS90935 (Physics) 2024 assessment schedule and verified against
-# the 2024 candidate evidence exemplars for the Wave Behaviour achievement standard.
 criteria:
-  - id: wave_speed_calc
-    concept: wave_speed
-    description: Use the wave equation v = f λ correctly, including rearrangement and units.
-    achieved: Substitutes correctly into v = f λ and gives an answer with correct units.
-    merit: Rearranges v = f λ correctly for an unknown and explains the substitution.
-    excellence: Applies v = f λ within a multi-step problem and justifies each step.
-    standard_code: AS90935-1
-    source_ref: "NZQA AS90935 — Wave Behaviour, 2024 assessment schedule, section 1; 2024 candidate evidence exemplar A (wave speed calculation)"
-
-  - id: refraction_mechanism
-    concept: refraction
-    description: Explain refraction in terms of change of speed at a boundary.
-    achieved: States that the wave changes speed (and bends) when entering a new medium.
-    merit: Explains that speed changes, frequency stays constant, so wavelength changes.
-    excellence: Links speed/wavelength change to the direction change and applies to a new context.
-    standard_code: AS90935-2
-    source_ref: "NZQA AS90935 — Wave Behaviour, 2024 assessment schedule, section 2; 2024 candidate evidence exemplar M (refraction explanation)"
-
-  - id: reflection_behaviour
-    concept: reflection
-    description: Describe reflection and the law of reflection.
-    achieved: States that the wave bounces back; angle of incidence relates to angle of reflection.
-    merit: Explains angle of incidence equals angle of reflection measured from the normal.
-    excellence: Applies the law of reflection to predict an outcome in an unfamiliar arrangement.
-    standard_code: AS90935-3
-    source_ref: "NZQA AS90935 — Wave Behaviour, 2024 assessment schedule, section 3; 2024 candidate evidence exemplar A (reflection question)"
-
-  - id: diffraction_behaviour
-    concept: diffraction
-    description: Describe diffraction and the effect of gap size relative to wavelength.
-    achieved: States that waves spread out when passing through a gap or around an edge.
-    merit: Explains that diffraction is greatest when the gap is similar in size to the wavelength.
-    excellence: Justifies the degree of diffraction for a given gap/wavelength in a new scenario.
-    standard_code: AS90935-4
-    source_ref: "NZQA AS90935 — Wave Behaviour, 2024 assessment schedule, section 4; 2024 candidate evidence exemplar M (diffraction explanation)"
-
-  - id: superposition
-    concept: superposition
-    description: Describe superposition / interference of two waves.
-    achieved: States that waves add (constructive) or cancel (destructive) when they overlap.
-    merit: Explains constructive vs destructive interference in terms of crests and troughs aligning.
-    excellence: Applies superposition to explain an interference pattern in an unfamiliar context.
-    standard_code: AS90935-5
-    source_ref: "NZQA AS90935 — Wave Behaviour, 2024 assessment schedule, section 5; 2024 candidate evidence exemplar E (superposition/interference pattern)"
+  - id: wave_energy_transfer
+    concept: wave_energy_transfer
+    description: Describe waves as a mechanism for transferring energy without transferring matter.
+    achieved: Correctly identifies that a wave transfers energy (not matter) from one place to another.
+    merit: Explains how energy is transferred through a medium via particle oscillation, linking to kinetic energy.
+    excellence: Fully linked analysis of energy transfer in a wave system, including energy dissipation and assumptions.
+    standard_code: AS92047-1
+    source_ref: NZQA AS92047 2024 exam, Question One (a)-(d) — energy transfer framework applied to wave contexts
+  - id: sound_energy
+    concept: sound_energy
+    description: Explain sound as kinetic energy transfer through a medium and calculate energy involved.
+    achieved: Identifies sound as energy transferred through a medium via vibrating particles.
+    merit: Explains why sound cannot travel through a vacuum (no particles to transfer kinetic energy) and links amplitude to energy carried.
+    excellence: Analyses sound energy transfer in an integrated context, including energy dissipation and conversion to thermal energy.
+    standard_code: AS92047-2
+    source_ref: NZQA AS92047 2024 assessment schedule, Question Two (a)-(d) — thermal/particle energy framework applied to sound
+  - id: light_energy
+    concept: light_energy
+    description: Explain light as electromagnetic energy transfer that does not require a medium.
+    achieved: Identifies light as energy that can travel through a vacuum (no medium needed).
+    merit: Explains the difference between light and sound energy transfer (light = electromagnetic, no medium; sound = mechanical, needs medium).
+    excellence: Analyses light energy in an integrated context including absorption, reflection, and energy conversion (e.g. light to thermal).
+    standard_code: AS92047-3
+    source_ref: NZQA AS92047 2025 exam, Question Two (a)-(d) — heat transfer and energy conversion framework applied to light
+  - id: wave_energy_dissipation
+    concept: wave_energy_dissipation
+    description: Explain energy dissipation and absorption in wave contexts.
+    achieved: Identifies that wave energy decreases as it spreads out or is absorbed.
+    merit: Explains energy dissipation linking to thermal energy (e.g. friction, absorption converting wave energy to heat).
+    excellence: Complete analysis of energy loss in a wave system with stated assumptions and correct units, linking to conservation of energy.
+    standard_code: AS92047-4
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (d) — energy loss to air resistance framework applied to wave dissipation
+  - id: wave_power
+    concept: wave_power
+    description: Calculate power as the rate of wave energy transfer.
+    achieved: Defines power as energy per unit time OR calculates energy transferred by a wave.
+    merit: Calculates power for a wave system AND links it to the energy transfer mechanism.
+    excellence: Full power analysis with stated assumptions, correct units, and explanation of energy source.
+    standard_code: AS92047-5
+    source_ref: NZQA AS92047 2024 assessment schedule, Question One (e) — power framework applied to wave energy contexts

@@ -1,19 +1,41 @@
 criteria:
-- id: chemistry_conceptual_understanding
-  concept: chemistry
-  description: Demonstrate understanding of chemistry ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple chemistry ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '90932'
-  source_ref: NZQA AS90932 — Chemistry; iKnow generated content pending official verification
-- id: chemistry_problem_solving
-  concept: chemistry
-  description: Apply chemistry knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '90932'
-  source_ref: NZQA AS90932 — Chemistry; iKnow generated content pending official verification
+  - id: source_and_purpose
+    concept: source_and_purpose
+    description: Describe the source and intended purpose of communicated information containing a science-related claim.
+    achieved: Identifies who published the information and states a purpose (e.g. to inform, to sell, to persuade).
+    merit: Explains how the source and purpose influence the way science language is used in the communication.
+    excellence: Evaluates how the source and purpose affect the credibility and balance of the science-related claim.
+    standard_code: AS91923-1
+    source_ref: NZQA AS91923 2025 exam Part One (a)-(b) and 2025 assessment schedule page 2
+  - id: identify_claims
+    concept: identify_claims
+    description: Describe science-related claims in communicated information.
+    achieved: States at least one science-related claim from the resource.
+    merit: Explains what the claim means in scientific terms, using chemistry concepts where relevant.
+    excellence: Evaluates whether the claim is accurately stated, identifying any misrepresentations or oversimplifications.
+    standard_code: AS91923-2
+    source_ref: NZQA AS91923 2025 exam Part One (c) and 2025 assessment schedule page 2
+  - id: science_language_conventions
+    concept: science_language_conventions
+    description: Describe science language or conventions used in the communicated information.
+    achieved: Identifies science language (e.g. technical terms, units) or conventions (e.g. graphs, sample size, peer review status).
+    merit: Explains how specific science language or conventions are used to support the claim.
+    excellence: Evaluates how well the conventions support the claim, discussing both strengths and limitations with evidence.
+    standard_code: AS91923-3
+    source_ref: NZQA AS91923 2025 exam Part One (d) and 2025 assessment schedule pages 2-3
+  - id: evaluate_claims
+    concept: evaluate_claims
+    description: Evaluate how well science language or conventions support science-related claims.
+    achieved: States whether the conventions support the claim or not.
+    merit: Explains with evidence how specific conventions make the claim more or less believable.
+    excellence: Discusses in detail the strengths and limitations of the conventions, weighing both sides with evidence from the resource.
+    standard_code: AS91923-4
+    source_ref: NZQA AS91923 2025 exam Part One (e) and 2025 assessment schedule page 3
+  - id: compare_sources
+    concept: compare_sources
+    description: Compare and contrast science-related claims across two different sources on the same topic.
+    achieved: Identifies a claim from each source.
+    merit: Explains how the two sources use science language differently to support their respective claims.
+    excellence: Evaluates the relative credibility of the two sources, discussing how source, purpose, and conventions affect the claims.
+    standard_code: AS91923-5
+    source_ref: NZQA AS91923 2025 exam Parts One and Two (two resources per context), 2025 assessment schedule pages 2-5

@@ -4,16 +4,34 @@ credential_schema: ncea_v2024
 subject: science
 level: l1
 cluster: chemistry
-title: NCEA Level 1 Science — Chemistry
-description: NCEA Level 1 Science Chemistry topic covering atomic structure, the periodic
-  table, bonding, chemical reactions, and quantitative chemistry.
-source: NZQA AS90932 — Chemistry; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 1 Science — Science-Related Claims in Communicated Information (Chemistry)
+description: >-
+  NCEA Level 1 Science achievement standard 91923 "Demonstrate understanding
+  of science-related claims in communicated information". Covers identifying
+  the source and purpose of communicated information, describing
+  science-related claims, describing science language and conventions used
+  in the communication, explaining how those conventions support the claims,
+  and evaluating how well the conventions support the claims. Chemistry
+  cluster focuses on claims about products, health, and materials where
+  chemical reasoning (molecular structure, reactions, concentrations,
+  bonding) is needed to assess the claim. Calibrated to the 2024 and 2025
+  external exam papers and assessment schedules, which use resource
+  booklets with two contrasting sources per context.
+source: "NZQA AS91923 — Demonstrate understanding of science-related claims in communicated information, 2024 and 2025 exam papers and assessment schedules"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or the response lacks enough evidence to
+    show understanding, or is substantially reproduced with little mediation
+    by the candidate. Score 0-2 on the 8-point scale.'
+  A: 'Achieved: describes the source and intended purpose of the communicated
+    information, describes science-related claims, and describes science
+    language or conventions used. Some descriptions may be partial or weak.
+    Score 3-4.'
+  M: 'Merit: explains how science language or conventions are used to support
+    science-related claims in the communicated information. Explanations
+    link the convention to its persuasive effect. Score 5-6.'
+  E: 'Excellence: evaluates how well science language or conventions support
+    science-related claims, discussing strengths and limitations of the
+    communication with evidence from the resource. Score 7-8.'
 status: ready

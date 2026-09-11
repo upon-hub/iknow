@@ -1,16 +1,149 @@
 exemplars:
-- id: ex_biology_high
-  concept: biology
-  band: E
-  question: Explain the importance of surface area to volume ratio for single-celled
-    organisms.
-  answer: A high surface area to volume ratio allows efficient exchange of substances
-    with the environment. As a cell grows, its volume increases faster than its surface
-    area, limiting diffusion; this is why large organisms need specialised exchange
-    surfaces.
-- id: ex_biology_mid
-  concept: biology
-  band: M
-  question: State the function of mitochondria in a cell.
-  answer: Mitochondria carry out aerobic respiration, releasing energy from glucose
-    for the cell's activities.
+  - id: ex_bio_A
+    concept: identify_issue_science_idea
+    band: A
+    question: >-
+      A local council is considering allowing feral cats to be controlled in a
+      biodiversity reserve. Describe the science idea that informs a science
+      perspective on this issue.
+    answer: >-
+      Feral cats are introduced predators in New Zealand. They hunt native
+      birds, lizards, and insects that have not evolved defences against
+      mammalian predators. The science idea is that removing feral cats from
+      the reserve will reduce predation pressure and allow native species
+      populations to recover.
+  - id: ex_bio_M
+    concept: identify_issue_science_idea
+    band: M
+    question: >-
+      Explain how the science idea of ecosystem resilience informs the science
+      perspective on whether to control feral cats in the reserve.
+    answer: >-
+      Ecosystem resilience is the ability of an ecosystem to recover from
+      disturbance. In New Zealand, native ecosystems evolved without mammalian
+      predators, so they have low resilience to predation by feral cats. Cats
+      reduce native bird and reptile populations, which also affects pollination
+      and seed dispersal, weakening the whole ecosystem. Removing cats reduces
+      this pressure, allowing populations to rebuild and ecosystem functions
+      like pollination to be restored. This is why the science perspective
+      supports control measures.
+  - id: ex_bio_perspective_A
+    concept: another_perspective
+    band: A
+    question: >-
+      Outline another perspective held by a group in the community regarding
+      feral cat control.
+    answer: >-
+      Some community members and animal welfare groups oppose killing feral
+      cats. They believe cats have a right to life and that trap-neuter-return
+      programmes are a more humane alternative. This is a different perspective
+      from the science perspective, which prioritises native biodiversity.
+  - id: ex_bio_perspective_M
+    concept: another_perspective
+    band: M
+    question: >-
+      Explain the animal welfare perspective on feral cat control and why this
+      group holds that view.
+    answer: >-
+      Animal welfare groups hold that all animals, including feral cats,
+      deserve humane treatment. They oppose lethal control because they believe
+      it causes unnecessary suffering and that cats are not morally responsible
+      for being in the environment — humans introduced them. They advocate
+      trap-neuter-return as an alternative that reduces cat populations over
+      time without killing. This perspective is based on ethical values about
+      animal rights, which differ from the science perspective that prioritises
+      ecological outcomes.
+  - id: ex_bio_response_A
+    concept: science_informed_response
+    band: A
+    question: >-
+      Identify a science-informed response to the feral cat issue that
+      considers the science perspective.
+    answer: >-
+      A science-informed response is to use humane kill traps in the reserve
+      that are designed to catch cats but not native species, combined with
+      monitoring of native bird populations before and after control to
+      measure the response's effectiveness.
+  - id: ex_bio_response_E
+    concept: science_informed_response
+    band: E
+    question: >-
+      Discuss the importance of both the science perspective and the animal
+      welfare perspective in developing an effective science-informed response
+      to the feral cat issue.
+    answer: >-
+      The science perspective is important because it provides evidence that
+      feral cats are causing measurable harm to native species — monitoring
+      data shows declining bird populations in areas with cats. Without this
+      evidence, there would be no basis for action. The animal welfare
+      perspective is equally important because it ensures the response is
+      socially acceptable and ethical. If the response ignored welfare
+      concerns, it would face community opposition and non-compliance,
+      reducing its effectiveness. A combined response — using humane,
+      target-specific traps, consulting with welfare groups, and monitoring
+      outcomes — satisfies both perspectives. Tiakitanga is shown here by
+      taking responsibility for both the native ecosystem and the welfare of
+      all animals involved. This integrated approach is more likely to succeed
+      because it is scientifically sound and socially supported.
+  - id: ex_bio_tiakitanga_M
+    concept: tiakitanga
+    band: M
+    question: >-
+      Explain how tiakitanga applies to a science-informed response to
+      waterway pollution from dairy farming.
+    answer: >-
+      Tiakitanga means taking care and responsibility for the environment. In
+      the context of waterway pollution, a science-informed response that shows
+      tiakitanga would involve fencing off waterways to prevent cattle access,
+      planting riparian buffers to filter runoff, and monitoring water quality
+      to track improvement. Farmers are taking ownership of their impact on the
+      waterway and acting responsibly by changing their practices, guided by
+      science evidence about E. coli and nutrient levels.
+  - id: ex_bio_analyse_E
+    concept: analyse_perspectives
+    band: E
+    question: >-
+      For the issue of 1080 poison use to control possums, discuss how the
+      science perspective and the hunting/community perspective interact and
+      why both are important to the response.
+    answer: >-
+      The science perspective supports 1080 because studies show it is the
+      most effective large-scale method for reducing possum populations that
+      spread bovine tuberculosis and destroy native forest. The science
+      evidence includes monitored drops showing rapid possum kill rates and
+      forest recovery. The hunting and community perspective raises concerns
+      about 1080 affecting game animals, dogs, and water supplies. Both
+      perspectives are important: the science perspective ensures the response
+      is biologically effective, while the community perspective ensures
+      social licence and practical feasibility. An effective response uses
+      science to time drops carefully, avoid waterways, and warn hunters,
+      while also investing in communication and monitoring to address
+      community concerns. Without both, the response either fails
+      ecologically or loses public support.
+  - id: ex_bio_kauri_A
+    concept: identify_issue_science_idea
+    band: A
+    question: >-
+      Describe the science idea behind the issue of kauri dieback disease in
+      the Waitākere Ranges.
+    answer: >-
+      Kauri dieback is caused by a soil-borne pathogen (Phytophthora agathidicida)
+      that infects kauri tree roots, damaging the tree's ability to absorb
+      water and nutrients. The disease spreads when soil is moved on boots,
+      tyres, and animals. The science idea is that limiting human movement
+      through infected areas reduces the spread of the pathogen.
+  - id: ex_bio_kauri_M
+    concept: science_informed_response
+    band: M
+    question: >-
+      Explain a science-informed response to kauri dieback that uses the
+      science idea of pathogen spread.
+    answer: >-
+      A science-informed response is to close infected tracks, install boot
+      cleaning stations at track entrances, and reroute tracks away from
+      kauri root zones. The science idea is that the pathogen moves in soil,
+      so reducing soil transfer between areas limits spread. Boot cleaning
+      stations use a chemical spray that kills Phytophthora spores, directly
+      applying the science to break the transmission pathway. Monitoring
+      tree health and soil samples helps track whether the response is
+      working, making it an adaptive, evidence-based approach.

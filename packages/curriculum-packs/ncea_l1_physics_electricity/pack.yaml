@@ -4,17 +4,30 @@ credential_schema: ncea_v2024
 subject: science
 level: l1
 cluster: electricity
-title: NCEA Level 1 Physics — Electricity and Magnetism
-description: NCEA Level 1 Physics Electricity and Magnetism topic covering electric
-  current, voltage, resistance, Ohm's law, series and parallel circuits, and simple
-  circuit analysis.
-source: NZQA AS90937 — Electricity and Magnetism (expired 2024); iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 1 Physics, Earth and Space Science — Energy Concepts (Electricity Cluster)
+description: >-
+  NCEA Level 1 Physics, Earth and Space Science achievement standard 92047
+  "Demonstrate understanding of a physical system using energy concepts".
+  This cluster covers electrical energy in circuits: Ohm's law (V=IR),
+  electrical power (P=VI), energy transfer in series circuits, and
+  variable-resistor analysis. Calibrated to the 2024 and 2025 external exams
+  which assess V=IR, P=VI, variable resistor effects on current and voltage,
+  and electrical energy converted to thermal energy.
+source: "NZQA AS92047 — Demonstrate understanding of a physical system using energy concepts, 2024 and 2025 exam papers and assessment schedules"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no evidence, or isolated correct fragments with no coherent
+    electrical energy reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: demonstrates understanding — correctly applies V=IR or P=VI to
+    calculate resistance, current, voltage, or power with correct formula and
+    working. Score 7-12.'
+  M: 'Merit: explains — links two or more electrical energy ideas with correct
+    reasoning (e.g. links resistance increase to current decrease and coil
+    voltage change, explains how increased current increases thermal energy
+    via P=VI and E=Pt). Score 13-17.'
+  E: 'Excellence: analyses — fully linked, correct physics reasoning applied to
+    an integrated circuit context, with correct units and no significant gaps
+    (e.g. complete variable-resistor analysis, full power and energy analysis
+    with assumptions). Score 18-24.'
 status: ready

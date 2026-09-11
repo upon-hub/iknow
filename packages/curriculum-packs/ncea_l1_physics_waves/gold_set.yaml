@@ -1,31 +1,106 @@
 gold_set:
-  - id: g01
-    concept: wave_speed
-    question: A surf wave has frequency 2 Hz and wavelength 6 m. Find the speed.
-    student_answer: v = fλ = 2 × 6 = 12 m/s.
+  - id: w01
+    concept: wave_energy_transfer
+    question: >-
+      A stone is dropped in a pond and ripples spread outward. Describe how
+      energy is transferred from the stone to the edge of the pond.
+    student_answer: >-
+      The stone's kinetic energy is transferred to the water as a wave. The wave
+      carries energy outward without moving water from the centre to the edge —
+      particles just oscillate up and down.
     expected_band: A
-    source: rewritten-from-rubric
-  - id: g02
-    concept: refraction
-    question: A wave enters shallow water and slows down. What happens to wavelength and direction?
-    student_answer: The wavelength gets shorter and the wave bends toward the normal because the speed decreases.
+    source: NZQA AS92047 2024 exam Q1(a) — energy transfer framework
+  - id: w02
+    concept: wave_energy_transfer
+    question: >-
+      Explain how a water wave transfers energy through the medium, linking to
+      particle motion and kinetic energy.
+    student_answer: >-
+      The stone's kinetic energy makes nearby particles oscillate. Each
+      oscillating particle transfers kinetic energy to the next particle. The
+      energy spreads outward but particles stay roughly in place.
     expected_band: M
-    source: rewritten-from-rubric
-  - id: g03
-    concept: reflection
-    question: A wave hits a straight barrier at 30°. What is the angle of reflection?
-    student_answer: The angle of reflection is 30° because the angle of incidence equals the angle of reflection.
-    expected_band: A
-    source: rewritten-from-rubric
-  - id: g04
-    concept: diffraction
-    question: Why do waves spread out more through a narrow gap than a wide gap?
-    student_answer: Diffraction is greater when the gap is similar in size to the wavelength, so a narrow gap makes the spreading more obvious.
+    source: NZQA AS92047 2024 assessment schedule Q1(c)-(d) — linked energy reasoning
+  - id: w03
+    concept: wave_energy_transfer
+    question: >-
+      Analyse the energy transfer when a stone drops into a pond and creates
+      ripples, including what happens to the energy over time.
+    student_answer: >-
+      Gravitational potential energy converts to kinetic energy as the stone
+      falls. On impact, kinetic energy is transferred to water particles as a
+      wave. Over time the amplitude decreases because energy is dissipated as
+      thermal energy due to friction between particles. Assuming no energy is
+      lost, total energy is conserved, but in reality some converts to heat.
+    expected_band: E
+    source: NZQA AS92047 2024 exam Q1(a)-(d) — full energy analysis
+  - id: w04
+    concept: sound_energy
+    question: >-
+      Explain why sound cannot travel through a vacuum, and relate amplitude to
+      energy carried.
+    student_answer: >-
+      Sound needs particles to transfer kinetic energy. In a vacuum there are no
+      particles, so no energy transfer. Larger amplitude means more energy
+      carried, so louder sound.
     expected_band: M
-    source: rewritten-from-rubric
-  - id: g05
-    concept: superposition
-    question: What happens when two crests meet, and what happens when a crest meets a trough?
-    student_answer: Two crests add together by constructive interference; a crest and a trough cancel partly or completely by destructive interference.
+    source: NZQA AS92047 2024 assessment schedule Q2(a)-(c) — particle energy framework
+  - id: w05
+    concept: light_energy
+    question: >-
+      Compare how light and sound transfer energy, explaining the key difference.
+    student_answer: >-
+      Both transfer energy from source to receiver. Sound transfers kinetic
+      energy through vibrating particles in a medium. Light is electromagnetic
+      and does not need a medium — it travels through a vacuum. This is why we
+      see the Sun but cannot hear it.
+    expected_band: M
+    source: NZQA AS92047 2025 exam Q2(a)-(d) — energy transfer mechanisms
+  - id: w06
+    concept: light_energy
+    question: >-
+      Analyse what happens to light energy when it strikes a dark surface,
+      including energy conversion and assumptions.
+    student_answer: >-
+      When light hits a dark surface, most electromagnetic energy is absorbed
+      and converted to thermal energy, warming the surface. A small fraction may
+      be reflected. Assuming all energy is absorbed or reflected (conservation
+      of energy), the surface warms because absorbed energy increases particle
+      kinetic energy.
+    expected_band: E
+    source: NZQA AS92047 2025 exam Q2(a) — temperature and heat energy framework
+  - id: w07
+    concept: wave_energy_dissipation
+    question: >-
+      A sound wave gets quieter as you move further from the source. Explain
+      why, in terms of energy.
+    student_answer: >-
+      The wave energy spreads over a larger area and some is lost as thermal
+      energy due to friction. Both reduce amplitude so the sound is quieter.
+    expected_band: M
+    source: NZQA AS92047 2024 assessment schedule Q1(d) — energy loss framework
+  - id: w08
+    concept: wave_energy_transfer
+    question: >-
+      A stone is dropped in a pond. Describe how energy is transferred.
+    student_answer: >-
+      The water moves.
+    expected_band: N
+    source: iKnow-generated (below-standard, no energy reasoning)
+  - id: w09
+    concept: sound_energy
+    question: >-
+      A speaker vibrates and produces sound. Explain how energy reaches a
+      listener's ear.
+    student_answer: >-
+      The speaker makes sound and it goes to your ear.
+    expected_band: N
+    source: iKnow-generated (below-standard, no energy concept)
+  - id: w10
+    concept: wave_power
+    question: >-
+      A wave carries 240 J of energy in 12 s. Calculate the power.
+    student_answer: >-
+      P = E/t = 240/12 = 20 W.
     expected_band: A
-    source: rewritten-from-rubric
+    source: NZQA AS92047 2024 assessment schedule Q1(e) — power calculation framework

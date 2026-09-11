@@ -1,48 +1,268 @@
 phases:
   anchor:
-    question: Calculate the mean of 5, 6, 8, 9, 12.
+    question: >-
+      The median cost of Nike sports shoes is $234 and the median cost of
+      Adidas sports shoes is $131. 6 out of 126 Nike shoes cost more than $500.
+      (a) What percentage of Nike shoes cost more than $500?
+      (b) What can you say about the typical cost of Nike versus Adidas shoes?
     sample_answers:
-      strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
-      weak: Mean is 8 because 40 divided by 5 is 8.
+      strong: >-
+        (a) 6/126 = 0.0476 = 4.76%. (b) The median of Nike ($234) is higher than
+        the median of Adidas ($131), so typically Nike shoes cost more than
+        Adidas shoes.
+      weak: >-
+        Nike is more expensive.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
+    question: >-
+      Compare the distributions of the cost of Adidas and Nike sports shoes.
+      (a) Discuss centre, shift, shape, and spread with numerical evidence.
+      (b) What conclusion can you make about which brand tends to be more
+      expensive? Use evidence from the graph to support your answer.
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-      weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
+      strong: >-
+        (a) Centre: Nike median $234 vs Adidas median $131. Shift: Nike's IQR
+        box is shifted right with no overlap (Adidas UQ = $171, Nike LQ = $183).
+        Shape: both right-skewed. Spread: Nike range $810 vs Adidas range $639;
+        Nike IQR $115 vs Adidas IQR $77. (b) Nike shoes tend to be more
+        expensive — the middle 50% boxes do not overlap, supporting this claim.
+      weak: >-
+        Nike shoes cost more than Adidas shoes.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
+    question: >-
+      A survey of 2571 people on a running shoe website found Asics is the most
+      preferred brand at 22%, Nike at 20%, and Adidas at 19%. Axel is 45 years
+      old and runs 50 km per week. Using the survey data, price distributions,
+      and shoe-size vs price graph, recommend which brand Axel should consider
+      and estimate the cost. Discuss how confident you are in your
+      recommendation.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
-      weak: The mean is 69.8 which is lower than most marks.
+      strong: >-
+        For the 41-50 age group running 40-59 km/week, Asics is most popular at
+        24%, slightly ahead of Nike at 22%. Axel should consider Asics. From
+        the price distribution, the median Nike price is $234, but about half
+        of runners pay $80-$120. From the size vs price graph, size 9 shoes
+        cost approximately $80. So Axel should expect to pay around $80-$120.
+        Confidence is moderate — the survey is from one website and brand
+        preferences are close (22% vs 20%), but the sample size of 2571 is
+        reasonable.
+      weak: >-
+        Axel should buy Asics because it is the most popular.
 concepts:
-  statistics:
-    explanation: 'Statistics is the study of data: how to collect it, display it, summarise it, and interpret it fairly. Key summaries are the mean, median, and mode for centre, and the range for spread. Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain).
-
-
-      Summarise data in a table:
-
-      ```iknow-table
-
-      | Value | 5 | 8 | 9 | 12 | 16 |
-
-      |-------|---|---|---|---|---|
-
-      ```'
-    worked_example: 'Find the mean and range of 5, 8, 9, 12, 16.
-
-      Step 1: Sum = 5 + 8 + 9 + 12 + 16 = 50.
-
-      Step 2: Mean = 50 ÷ 5 = 10.
-
-      Step 3: Range = largest − smallest = 16 − 5 = 11.'
-    your_turn_question: Calculate the mean and range of 7, 11, 13, 18, 21.
-    verification_question: Does the mean always have to be one of the data values?
+  compare_distributions:
+    explanation: >-
+      To compare two distributions, examine four features: centre (median or
+      mean — which group is typically higher), shift (how much one distribution
+      is offset from the other, checked by whether the IQR boxes overlap),
+      shape (symmetric, left-skewed, or right-skewed), and spread (range or
+      IQR — how much variation exists). Always provide numerical evidence and
+      link features to a conclusion. For stronger reasoning, use DBM/OVS:
+      difference between medians divided by overall visual spread. If DBM/OVS
+      > 0.2, the shift is substantial.
+    worked_example: >-
+      Comparing Adidas and Nike shoe prices.
+      Centre: Nike median $234 vs Adidas median $131 — Nike typically costs more.
+      Shift: Nike's IQR box is shifted right. No overlap: Adidas UQ = $171,
+      Nike LQ = $183.
+      Shape: both right-skewed (most data bunched left, outliers pulling right).
+      Spread: Nike range $810 (900-90) vs Adidas range $639 (702-63). Nike IQR
+      $115 (298-183) vs Adidas IQR $77 (171-94).
+      Conclusion: No overlap of middle 50% boxes supports that Nike tends to be
+      more expensive. DBM = $103, OVS = $837, DBM/OVS = 0.123.
+    your_turn_question: >-
+      Two brands of running shoes have the following summary statistics: Brand A
+      median $180, IQR $140-$220, range $80-$350; Brand B median $240, IQR
+      $200-$280, range $120-$500. Compare the distributions using centre, shift,
+      shape (assume both right-skewed), and spread, and conclude which brand
+      tends to be more expensive.
+    verification_question: >-
+      What does it mean when the IQR boxes of two distributions do not overlap,
+      and what conclusion can you draw?
     hint_ladder:
-    - Add all values to find the total.
-    - Divide the total by the number of values to get the mean.
-    - Subtract the smallest value from the largest to get the range.
-    - Mean = 14; range = 14.
-    source_ref: NZQA AS91035 — Statistics; iKnow generated content pending official verification
-    standard_code: '91035'
+      - Start by comparing the medians to see which group is typically higher.
+      - Check whether the IQR boxes overlap — if they don't, the groups are well separated.
+      - Compare the ranges or IQRs to discuss spread, and note the shape (skew).
+      - 'Answer: Brand B tends to be more expensive (median $240 vs $180). IQR boxes do not overlap (A UQ = $220, B LQ = $200), supporting this claim. Brand B has more spread (range $380 vs $270).'
+    source_ref: NZQA AS91946 2025 exam, Question One (b)
+    standard_code: AS91946-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  time_series_interpretation:
+    explanation: >-
+      A time-series graph shows how a variable changes over time. Three key
+      features to identify: (1) Long-term trend — is the data generally
+      increasing, decreasing, or flat? Give the start and end values. (2)
+      Repeating patterns (seasonality) — do values peak at regular intervals
+      (e.g. Q4 each year)? Explain why in context. (3) Unusual features —
+      spikes or dips that don't fit the pattern; suggest a cause. Always
+      support statements with numerical evidence from the graph.
+    worked_example: >-
+      NZ clothing and footwear spending, 2010-2024.
+      Trend: Steadily increasing from ~$790M (2010) to ~$1100M (2024). This
+      could be because the population is growing and prices rise (total
+      spending, not per-person).
+      Repeating pattern: Spending peaks in Q4 each year, likely due to
+      Christmas and summer holiday shopping.
+      Unusual feature: A dip in 2021, likely caused by Covid-19 lockdowns.
+      Another: A spike in 2017 Q2 above $1400M.
+    your_turn_question: >-
+      A time-series graph shows ice cream sales from 2018-2024. Sales rise from
+      $2M to $3.5M overall, peak every Q1 (summer), and show a sharp drop in
+      Q2 2020. Identify the trend, repeating pattern, and unusual feature with
+      explanations.
+    verification_question: >-
+      What is the difference between a long-term trend and a repeating pattern
+      in a time series?
+    hint_ladder:
+      - 'Look at the overall direction: is it going up, down, or staying flat?'
+      - Check for regular peaks or troughs at the same time each year — that is seasonality.
+      - Look for any spikes or dips that break the pattern and suggest a real-world cause.
+      - 'Answer: Trend: increasing $2M to $3.5M. Seasonality: Q1 peaks (summer). Unusual: Q2 2020 drop (Covid lockdown).'
+    source_ref: NZQA AS91946 2025 exam, Question One (d)
+    standard_code: AS91946-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  predictions_confidence:
+    explanation: >-
+      To make a prediction from time-series data, extend the long-term trend
+      into the future. State the prediction clearly, then discuss confidence:
+      (1) How consistent has the trend been? (2) Are there recent changes that
+      might signal a shift? (3) What unpredictable events could disrupt it?
+      Confidence is higher for near-term predictions and lower for distant
+      ones. Always reference the data when justifying your confidence level.
+    worked_example: >-
+      Predicting NZ clothing and footwear spending.
+      Prediction: Spending will continue to rise, following the steady trend
+      from $790M (2010) to $1100M (2024).
+      Confidence: Reasonably confident for the next few years because the trend
+      has been consistent. However, the 2021 Covid dip shows that unexpected
+      events can disrupt the pattern. The 2024 dip may forecast a future fall.
+      So confidence is moderate, not high.
+    your_turn_question: >-
+      A time series shows quarterly electricity consumption rising steadily
+      from 2019-2024 with consistent Q3 (winter) peaks. Predict consumption for
+      2025 and discuss your confidence.
+    verification_question: >-
+      What two factors would make you less confident in a prediction from a
+      time series?
+    hint_ladder:
+      - Look at the overall trend direction and extend it forward.
+      - Consider how consistent the trend has been — more consistency means more confidence.
+      - Think about recent changes or dips that might signal a shift.
+      - 'Answer: Consumption will likely continue rising with Q3 peaks. Fairly confident because the trend is consistent, but events like economic downturns or mild winters could affect it.'
+    source_ref: NZQA AS91946 2025 exam, Question One (e)
+    standard_code: AS91946-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  bivariate_relationship:
+    explanation: >-
+      A scatter plot shows the relationship between two variables. Key features
+      to describe: (1) Direction — positive (both increase), negative (one
+      increases, other decreases), or no relationship. (2) Strength — how
+      closely the points follow a trend line (strong, moderate, weak). (3)
+      Unusual results — outliers that don't fit the pattern. (4) Groups —
+      clusters that might represent sub-categories. When predicting from a
+      trend line, check whether nearby data points lie above or below the line
+      and discuss how confident you are given the scatter.
+    worked_example: >-
+      Scatter plot of shoe price vs shoe size.
+      Feature 1: Positive linear relationship — as shoe size increases, price
+      increases. The relationship is moderate/weak because there is scatter
+      around the trend line.
+      Feature 2: Two groups visible — sizes 1-6 and sizes 7-10, likely
+      children's vs adults' shoes. There is an unusual result at size 6 where
+      one shoe costs $150, much higher than others of that size.
+      Prediction for size 6: Trend line gives ~$65. Hesitant because the data
+      point lies below the line and there is high variation at each size.
+    your_turn_question: >-
+      A scatter plot shows house prices against floor area. The relationship is
+      positive and moderate. There is one unusually expensive small house.
+      Describe two features and predict the price of a 120 m² house if the
+      trend line gives $450,000, discussing your confidence.
+    verification_question: >-
+      What does it mean when a scatter plot shows a "moderate" relationship
+      rather than a "strong" one?
+    hint_ladder:
+      - 'Describe the direction: does y increase as x increases?'
+      - 'Comment on strength: how much scatter is there around the trend line?'
+      - Look for any outliers or groups of points that don't fit the overall pattern.
+      - 'Answer: Positive moderate relationship — price increases with floor area. One outlier: a small house that is very expensive. Prediction $450,000 for 120 m², but only moderately confident because of the scatter.'
+    source_ref: NZQA AS91946 2025 exam, Question Two (a)-(b)
+    standard_code: AS91946-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  survey_reliability:
+    explanation: >-
+      When evaluating survey data, consider: (1) Sample size — is it large
+      enough to be meaningful? (2) Representativeness — does the sample reflect
+      the target population, or is it biased (e.g. only one website, only one
+      demographic)? (3) Survey method — could people respond multiple times?
+      Were questions leading? (4) Margin between results — if percentages are
+      close (e.g. 22% vs 20% vs 19%), there is no clear winner. Always justify
+      why a factor matters, not just list it.
+    worked_example: >-
+      Survey of 2571 people on Running Shoes Guru website.
+      Sample size: 2571 is a reasonable size, but we don't know the age
+      distribution of respondents. If some age groups are underrepresented,
+      results could be biased.
+      Representativeness: Only one website — may not represent all runners.
+      People who visit running shoe websites may be more knowledgeable or have
+      different preferences than casual runners.
+      Close margins: Asics 22%, Nike 20%, Adidas 19% — only 3 percentage points
+      separate the top brand from the third. No clear winner.
+      Conclusion: Moderately confident in the data for general trends, but not
+      confident in claiming any single brand is most popular.
+    your_turn_question: >-
+      A survey of 500 people at a shopping mall found 60% prefer Brand X
+      running shoes. Give two reasons why this survey might not be reliable for
+      concluding that Brand X is the most popular shoe in NZ, and justify each.
+    verification_question: >-
+      Why does a large sample size alone not guarantee that survey results are
+      reliable?
+    hint_ladder:
+      - Think about where the survey was conducted — is a shopping mall representative of all shoe buyers?
+      - Consider the sample size — is 500 enough, and do you know who responded?
+      - Think about whether people at a mall might have different preferences than the general population.
+      - 'Answer: (1) A mall survey may over-represent shoppers who have time during the day (not workers). (2) 500 is moderate but we do not know the demographic breakdown — some groups may be underrepresented.'
+    source_ref: NZQA AS91946 2025 exam, Question One (c) and Question Three (b)-(e)
+    standard_code: AS91946-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  multivariate_reasoning:
+    explanation: >-
+      Multi-source reasoning means integrating data from multiple resources to
+      make a justified recommendation. Steps: (1) Identify what you know from
+      each source (e.g. survey preferences by age, price distributions,
+      shoe-size vs price graph). (2) Link variables together — e.g. the
+      person's age links to survey preferences, their shoe size links to the
+      price graph. (3) Make a recommendation that uses at least two sources.
+      (4) Estimate cost using the relevant price data. (5) Include personal
+      world views (e.g. is a trendy brand worth it? is quality comparable
+      online?).
+    worked_example: >-
+      Axel is 45, runs 50 km/week. Recommend a shoe brand and estimate cost.
+      Source 1 (survey by age): For ages 41-50 running 40-59 km/week, Asics is
+      most popular at 24%, Nike 22%.
+      Source 2 (price distribution): Nike median $234, but ~half of runners
+      pay $80-$120.
+      Source 3 (size vs price graph): Size 9 shoes ≈ $80.
+      Recommendation: Asics, because it is the most popular for his age and
+      running distance. Expected cost: ~$80-$120. However, only 7% of runners
+      consider brand when buying, so Axel may want to prioritise comfort and
+      durability over brand popularity.
+    your_turn_question: >-
+      Quinn is 31 years old and runs 20 km per week. Using the survey data (by
+      age and by distance), recommend which brand Quinn might buy and justify
+      your answer. Consider whether Quinn's age being at a bracket boundary
+      affects your recommendation.
+    verification_question: >-
+      When making a recommendation from multiple data sources, why is it
+      important to use evidence from at least two sources rather than one?
+    hint_ladder:
+      - Look at what the survey says about Quinn's age group (31-40) and distance group (10-29 km/week).
+      - Check which brand is most popular for both of those categories.
+      - Consider that Quinn is 31 — right at the start of the 31-40 bracket. Might he think more like the 21-30 group?
+      - 'Answer: For ages 31-40, Nike and Asics are both 24%. For 10-29 km/week, Nike is most popular. Quinn might choose Nike or Asics. Being at the bracket boundary, he might also consider the 21-30 group where Nike is dominant.'
+    source_ref: NZQA AS91946 2025 exam, Question Two (c)-(d) and Question Three (c)-(d)
+    standard_code: AS91946-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

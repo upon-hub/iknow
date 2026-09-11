@@ -1,13 +1,116 @@
 exemplars:
-- id: ex_calculus_high
-  concept: calculus
-  band: E
-  question: Find and classify the stationary points of y = x³ - 3x².
-  answer: dy/dx = 3x² - 6x = 3x(x - 2). Stationary points at x = 0 and x = 2. d²y/dx²
-    = 6x - 6. At x = 0, second derivative is -6 (maximum). At x = 2, second derivative
-    is +6 (minimum).
-- id: ex_calculus_mid
-  concept: calculus
-  band: M
-  question: Integrate 4x dx.
-  answer: ∫4x dx = 2x² + C, where C is the constant of integration.
+  - id: ex_quadratic_A
+    concept: quadratic_sequences
+    band: A
+    question: >-
+      A sequence gives y = 24, 35, 48, 63, 80 for x = 1..5. The first differences
+      are 11, 13, 15, 17. What are the second differences and what do they tell
+      you?
+    answer: >-
+      Second differences: 13-11 = 2, 15-13 = 2, 17-15 = 2. The second differences
+      are constant (all 2), so the sequence is quadratic.
+  - id: ex_quadratic_M
+    concept: quadratic_sequences
+    band: M
+    question: >-
+      A sequence gives y = 24, 35, 48, 63, 80 for x = 1..5. Find the rule for y
+      in terms of x, justifying your working.
+    answer: >-
+      First differences 11, 13, 15, 17; second differences 2, 2, 2, so quadratic.
+      Since second difference = 2, the x^2 coefficient is 1 (2/2 = 1).
+      Subtract x^2 from each term: 23, 31, 39, 47, 55. This is linear with
+      difference 8, so y = x^2 + 8x + 15. Check x=1: 1+8+15 = 24.
+  - id: ex_quadratic_E
+    concept: quadratic_sequences
+    band: E
+    question: >-
+      For the sequence with rule y = x^2 + 8x + 15, identify at least three
+      features of its graph.
+    answer: >-
+      It is a parabola opening upward (positive x^2 coefficient). It has a
+      minimum at the vertex x = -b/(2a) = -8/2 = -4, y = (-4)^2 + 8(-4) + 15 =
+      16 - 32 + 15 = -1, so vertex at (-4, -1). It crosses the y-axis at (0, 15).
+      It crosses the x-axis at x = -3 and x = -5 (since x^2 + 8x + 15 =
+      (x+3)(x+5) = 0). It has a line of symmetry x = -4. The range is y >= -1.
+  - id: ex_exp_graph_A
+    concept: exponential_graphs
+    band: A
+    question: >-
+      Find the coordinates of the y-axis intercept for the graph y = 5^(3x + 2) + 4.
+    answer: >-
+      At the y-intercept, x = 0. y = 5^(0 + 2) + 4 = 5^2 + 4 = 25 + 4 = 29.
+      The y-intercept is (0, 29).
+  - id: ex_exp_graph_M
+    concept: exponential_graphs
+    band: M
+    question: >-
+      For the graph y = 5^(3x + 2) + 4, find the y-intercept and describe the
+      general shape of the graph.
+    answer: >-
+      y-intercept: x = 0 gives y = 5^2 + 4 = 29, so (0, 29). The graph is an
+      exponential growth curve. As x increases, 5^(3x+2) grows rapidly, so y
+      increases without bound. As x decreases (becomes very negative),
+      5^(3x+2) approaches 0, so y approaches 4 (the horizontal asymptote is
+      y = 4).
+  - id: ex_index_A
+    concept: index_laws
+    band: A
+    question: >-
+      Simplify 9^x as a power of 3.
+    answer: >-
+      9 = 3^2, so 9^x = (3^2)^x = 3^(2x).
+  - id: ex_index_M
+    concept: index_laws
+    band: M
+    question: >-
+      Given 3^(2x+3) × 9^x, write everything as powers of 3 and combine into a
+      single power.
+    answer: >-
+      9^x = (3^2)^x = 3^(2x). So 3^(2x+3) × 3^(2x) = 3^(2x+3+2x) = 3^(4x+3).
+      The expression simplifies to 3^(4x+3).
+  - id: ex_index_E
+    concept: index_laws
+    band: E
+    question: >-
+      Given 3^(2x+3) × 9^x = 3^(4-3y), find y in terms of x.
+    answer: >-
+      Step 1: 9^x = (3^2)^x = 3^(2x).
+      Step 2: 3^(2x+3) × 3^(2x) = 3^(4x+3).
+      Step 3: Since 3^(4x+3) = 3^(4-3y), equate indices: 4x + 3 = 4 - 3y.
+      Step 4: 3y = 4 - 4x - 3 = 1 - 4x, so y = (1 - 4x)/3.
+  - id: ex_patterns_M
+    concept: patterns_relationships
+    band: M
+    question: >-
+      A sequence is 3, 8, 15, 24, 35 for x = 1..5. Find the rule for y in terms
+      of x and justify it.
+    answer: >-
+      First differences: 5, 7, 9, 11. Second differences: 2, 2, 2 — constant, so
+      quadratic. Subtract x^2: 2, 4, 6, 8, 10 — linear with difference 2, so
+      y = x^2 + 2x. Check x=1: 1+2 = 3. Check x=3: 9+6 = 15. Verified.
+  - id: ex_patterns_E
+    concept: patterns_relationships
+    band: E
+    question: >-
+      Using the rule y = x^2 + 2x, predict the value of y when x = 10 and
+      explain what happens to the gap between consecutive terms as x increases.
+    answer: >-
+      When x = 10: y = 100 + 20 = 120. The gap between consecutive terms is the
+      first difference: for x and x+1, the difference is ((x+1)^2 + 2(x+1)) -
+      (x^2 + 2x) = 2x + 3. As x increases, the gap grows linearly — each term
+      is 2 more apart than the previous gap. This is characteristic of quadratic
+      sequences: the differences form a linear sequence.
+  - id: ex_graph_features_E
+    concept: graph_features
+    band: E
+    question: >-
+      For the graph of y = x^2 + 8x + 15, identify at least three features and
+      explain how you determined each from the equation.
+    answer: >-
+      (1) Shape: positive parabola (coefficient of x^2 is +1, so opens upward).
+      (2) y-intercept: set x = 0, y = 15, so (0, 15).
+      (3) x-intercepts: factorise x^2 + 8x + 15 = (x+3)(x+5) = 0, so x = -3
+      and x = -5, giving (-3, 0) and (-5, 0).
+      (4) Vertex: x = -b/(2a) = -8/2 = -4, y = 16-32+15 = -1, so (-4, -1).
+      (5) Line of symmetry: x = -4 (through the vertex).
+      (6) Range: y >= -1 (minimum value at vertex).

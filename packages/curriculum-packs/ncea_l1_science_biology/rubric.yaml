@@ -1,19 +1,41 @@
 criteria:
-- id: biology_conceptual_understanding
-  concept: biology
-  description: Demonstrate understanding of biology ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple biology ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '90929'
-  source_ref: NZQA AS90929 — Biology; iKnow generated content pending official verification
-- id: biology_problem_solving
-  concept: biology
-  description: Apply biology knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '90929'
-  source_ref: NZQA AS90929 — Biology; iKnow generated content pending official verification
+  - id: identify_issue_science_idea
+    concept: identify_issue_science_idea
+    description: Describe a local issue and the science idea that informs a science perspective on it.
+    achieved: Identifies a local issue and describes a relevant science idea using biological concepts.
+    merit: Explains the science idea in detail, linking it to the biology of the issue with reasons.
+    excellence: Analyses how the science idea underpins the science perspective, discussing its importance with specific examples.
+    standard_code: AS91920-1
+    source_ref: NZQA AS91920 Explanatory Note 1 — "describing a science idea that informs a science perspective involved in the issue"
+  - id: another_perspective
+    concept: another_perspective
+    description: Outline or explain another (non-science) perspective relevant to the issue.
+    achieved: Outlines another perspective held by a group (e.g. iwi, council, business) relevant to the issue.
+    merit: Explains the other perspective, giving reasons for why the group holds that view.
+    excellence: Discusses the importance of the other perspective in relation to the science perspective, with examples.
+    standard_code: AS91920-2
+    source_ref: NZQA AS91920 Explanatory Notes 1 and 4 — "outlining another perspective relevant to the issue" and "a perspective is a particular way of regarding an issue that is shared by a group"
+  - id: science_informed_response
+    concept: science_informed_response
+    description: Identify or explain a science-informed response to the local issue.
+    achieved: Identifies a science-informed response to the issue that uses the science idea.
+    merit: Explains how the science-informed response addresses the issue, linking it to the science perspective.
+    excellence: Discusses the importance of the science-informed response, considering both the science and other perspectives.
+    standard_code: AS91920-3
+    source_ref: NZQA AS91920 Explanatory Note 1 — "identifying a science-informed response to the issue" and EN1 Excellence — "discussing the importance of the science-informed perspective and the other perspective in the science-informed response"
+  - id: tiakitanga
+    concept: tiakitanga
+    description: Show understanding of tiakitanga in the context of responsible science practice in the local issue.
+    achieved: Identifies an aspect of tiakitanga (taking care, ownership, or responsibility) in the local issue context.
+    merit: Explains how tiakitanga applies to the science-informed response with reasons.
+    excellence: Discusses how tiakitanga integrates with both the science and other perspectives to strengthen the response.
+    standard_code: AS91920-4
+    source_ref: NZQA AS91920 Explanatory Note 2 — "students must show understanding of tiakitanga in the context of responsible science practice in the local issue"
+  - id: analyse_perspectives
+    concept: analyse_perspectives
+    description: Analyse the importance of both the science-informed perspective and the other perspective in the response.
+    achieved: States that both perspectives are important to the issue.
+    merit: Explains why each perspective is important, with some examples from the local context.
+    excellence: Discusses in detail how the two perspectives interact and why both are essential to an effective science-informed response.
+    standard_code: AS91920-5
+    source_ref: NZQA AS91920 Explanatory Note 1 Excellence criterion — "discussing the importance of the science-informed perspective and the other perspective in the science-informed response to the issue"

@@ -1,116 +1,193 @@
-# Phase questions + structured micro-lesson content for NCEA L1 Linear Equations & Relationships.
 phases:
   anchor:
     question: >-
-      Solve 4(x - 3) = 2x + 10. Show every step and check your answer.
+      The points A(5, 4) and B(9, -2) lie on a line labelled F.
+      (a) Find the gradient of line F.
+      (b) Write the equation of line F in the form y = mx + c.
     sample_answers:
       strong: >-
-        Expand the bracket: 4x - 12 = 2x + 10. Subtract 2x from both sides: 2x - 12 = 10.
-        Add 12 to both sides: 2x = 22. Divide by 2: x = 11. Check: LHS = 4(11 - 3) = 32;
-        RHS = 2(11) + 10 = 32. It balances, so x = 11 is correct.
-      weak: "x = 11."
+        (a) m = (y2 - y1)/(x2 - x1) = (-2 - 4)/(9 - 5) = -6/4 = -1.5.
+        (b) Using A(5, 4): 4 = -1.5(5) + c, so c = 4 + 7.5 = 11.5.
+        Equation: y = -1.5x + 11.5.
+      weak: >-
+        The gradient is negative because the line goes down.
   standard_practice:
     question: >-
-      A plumber charges a $60 call-out fee plus $45 per hour.
-      (a) Write an equation for the total cost C dollars for h hours.
-      (b) A job costs $255. How long did it take?
-      (c) Explain what the gradient means in this situation.
+      Line F has equation y = -1.5x + 11.5. A second line G has equation
+      x - 2y - 9 = 0.
+      (a) Rearrange line G into the form y = mx + c.
+      (b) Find the coordinates of the point where lines F and G intersect,
+      showing algebraic working.
     sample_answers:
       strong: >-
-        (a) C = 45h + 60. (b) 45h + 60 = 255, so 45h = 195 and h = 195/45 = 4.33 hours,
-        or 4 hours 20 minutes. (c) The gradient 45 is the rate of change: each extra hour
-        adds $45 to the bill.
-      weak: "C = 45h + 60, h = 4.33, gradient is 45."
+        (a) x - 2y - 9 = 0, so 2y = x - 9, y = (x - 9)/2 = 0.5x - 4.5.
+        (b) Set equal: -1.5x + 11.5 = 0.5x - 4.5. So -2x = -16, x = 8.
+        y = 0.5(8) - 4.5 = 4 - 4.5 = -0.5. Intersection (8, -0.5).
+        Check in F: -1.5(8) + 11.5 = -0.5. Check in G: 8 - 2(-0.5) - 9 = 0.
+      weak: >-
+        The intersection is where they cross.
   transfer_challenge:
     question: >-
-      Two phone plans are compared. Plan A costs $25 per month plus $0.15 per minute.
-      Plan B costs $40 per month plus $0.10 per minute. After how many minutes does Plan B
-      become cheaper? Justify your answer and explain which plan is better for a user who
-      expects to call about 90 minutes each month.
+      A line passes through the points P(1, 2) and Q(3, 8). A second line has
+      equation 2x + y = 5. Find the equation of line PQ and determine the
+      coordinates of the intersection of the two lines. Verify your answer by
+      substituting into both equations.
     sample_answers:
       strong: >-
-        Plan A: C = 0.15m + 25. Plan B: C = 0.10m + 40. Solve 0.15m + 25 = 0.10m + 40 to
-        get 0.05m = 15, so m = 300 minutes. Plan B is cheaper only after 300 minutes. At
-        90 minutes Plan A costs 0.15(90) + 25 = $38.50, while Plan B costs 0.10(90) + 40 =
-        $49.00, so Plan A is the better choice for this user.
-      weak: "Plan B is cheaper after 300 minutes. Plan A is better for 90 minutes."
-
+        Line PQ: m = (8-2)/(3-1) = 6/2 = 3. y = 3x + c; 2 = 3(1) + c, c = -1.
+        So y = 3x - 1. Second line: y = 5 - 2x. Set equal: 3x - 1 = 5 - 2x,
+        5x = 6, x = 6/5 = 1.2. y = 3(1.2) - 1 = 3.6 - 1 = 2.6.
+        Intersection (1.2, 2.6). Check PQ: 3(1.2) - 1 = 2.6. Check second:
+        2(1.2) + 2.6 = 2.4 + 2.6 = 5. Both verified.
+      weak: >-
+        x = 1.2, y = 2.6.
 concepts:
-  linear_equations:
-    standard_code: "AS91946-4"
-    source_ref: "NZQA AS91946 Patterns and Relationships in Measurement, 2023 assessment schedule"
-    verified_by: null
-    verified_at: null
+  gradient_line_equation:
     explanation: >-
-      A linear equation has the variable in a single power and no products of variables.
-      The goal is to isolate the variable by undoing operations in reverse order: first
-      undo addition/subtraction, then multiplication/division, then brackets.
+      The gradient (slope) of a line measures how steep it is. For two points
+      (x1, y1) and (x2, y2), the gradient is m = (y2 - y1)/(x2 - x1). A positive
+      gradient means the line slopes up from left to right; a negative gradient
+      means it slopes down. Once you have the gradient, use y = mx + c and
+      substitute one point to find c (the y-intercept). Always check by
+      substituting the other point into your final equation.
     worked_example: >-
-      Solve (3x)/4 - 2 = 7.
-
-      Step 1: Add 2 to both sides: (3x)/4 = 9.
-      Step 2: Multiply both sides by 4: 3x = 36.
-      Step 3: Divide both sides by 3: x = 12.
-      Step 4: Check by substituting back: (3·12)/4 - 2 = 9 - 2 = 7. ✓
+      Points A(5, 4) and B(9, -2) on line F.
+      Step 1: m = (-2 - 4)/(9 - 5) = -6/4 = -1.5.
+      Step 2: y = -1.5x + c. Using A(5, 4): 4 = -1.5(5) + c, c = 4 + 7.5 = 11.5.
+      Step 3: Equation: y = -1.5x + 11.5.
+      Step 4: Check B: -1.5(9) + 11.5 = -13.5 + 11.5 = -2. Matches B(9, -2).
     your_turn_question: >-
-      Solve (2x)/3 + 5 = 13. Show every step and check your answer.
+      A line passes through M(2, 7) and N(6, 19). Find the gradient and the
+      equation of the line in the form y = mx + c.
     verification_question: >-
-      What do you get if you substitute x = 12 into (2x)/3 + 5? Why does that check your answer?
+      After finding the equation y = mx + c, how do you check that both given
+      points lie on the line?
     hint_ladder:
-      - "Undo the +5 first. What equation do you get after subtracting 5 from both sides?"
-      - "The left side is (2x)/3. How do you clear the denominator 3?"
-      - "Now you have 2x = 24. What is the last inverse operation?"
-      - "Substitute your answer back into the original equation to verify both sides match."
-
-  linear_modelling:
-    standard_code: "AS91946-5"
-    source_ref: "NZQA AS91946 Patterns and Relationships in Measurement, 2023 assessment schedule"
-    verified_by: null
-    verified_at: null
+      - Use the gradient formula m = (y2 - y1)/(x2 - x1) with the two points.
+      - Substitute the gradient and one point into y = mx + c to find c.
+      - Write the full equation and check by substituting the other point.
+      - 'Answer: m = 3, y = 3x + 1. Check M: 3(2)+1 = 7. Check N: 3(6)+1 = 19. Both correct.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)(i)
+    standard_code: AS91947-3a
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  y_intercept_identification:
     explanation: >-
-      Many real rules have a fixed starting amount and a constant rate of change. We write
-      this as y = mx + c (or y = a + bx), where m is the rate per unit and c is the starting
-      value.
+      The y-intercept is the point where a graph crosses the y-axis. On the
+      y-axis, the x-coordinate is 0, so substitute x = 0 into the equation to
+      find the y-intercept. For a line y = mx + c, the y-intercept is simply
+      (0, c). For exponential graphs like y = a^(bx + c) + d, substitute x = 0
+      and evaluate.
     worked_example: >-
-      A car rental costs $80 to start plus $0.25 per kilometre. Find the cost for 250 km.
-
-      Equation: C = 0.25k + 80.
-      Substitute k = 250: C = 0.25(250) + 80 = 62.50 + 80 = $142.50.
-      Interpretation: the $80 is the fixed cost even if you drive 0 km; the $62.50 is the
-      variable part from driving 250 km at $0.25 each.
+      Find the y-intercept of y = 5^(3x + 2) + 4.
+      Step 1: At the y-intercept, x = 0.
+      Step 2: y = 5^(3(0) + 2) + 4 = 5^2 + 4 = 25 + 4 = 29.
+      Step 3: The y-intercept is (0, 29).
     your_turn_question: >-
-      A gym charges a $50 joining fee and $12 per visit. Write an equation for the total cost
-      C after v visits, then find the cost of 15 visits.
+      Find the coordinates of the y-intercept for the graph y = 2^(x + 3) - 5.
     verification_question: >-
-      If the total cost was $146, how many visits occurred? Show the equation you solved.
+      Why do we substitute x = 0 to find the y-intercept?
     hint_ladder:
-      - "What is the fixed amount that is paid even if you visit 0 times?"
-      - "What is the rate per visit? Write C = rate × visits + fixed amount."
-      - "Replace the number of visits with 15 and calculate carefully."
-      - "For the reverse problem, set C = 146 and undo the operations to isolate v."
-
-  gradient_and_rate:
-    standard_code: "AS91946-6"
-    source_ref: "NZQA AS91946 Patterns and Relationships in Measurement, 2023 assessment schedule"
-    verified_by: null
-    verified_at: null
+      - The y-intercept is where the graph crosses the y-axis, so x = 0.
+      - Substitute x = 0 into the equation and evaluate.
+      - Remember any number to the power of 0 is 1, but here the exponent is not zero.
+      - 'Answer: y = 2^(0+3) - 5 = 2^3 - 5 = 8 - 5 = 3. y-intercept is (0, 3).'
+    source_ref: NZQA AS91947 2024 exam, Question Three (a)
+    standard_code: AS91947-3b
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  simultaneous_equations:
     explanation: >-
-      In a linear rule, the gradient (slope) tells you how much the output changes for a
-      one-unit increase in the input. The y-intercept tells you the starting value when the
-      input is zero.
+      Two lines intersect at one point (unless they are parallel). To find the
+      intersection algebraically: (1) Rearrange both equations into y = mx + c
+      form. (2) Set the two y-expressions equal to each other. (3) Solve for x.
+      (4) Substitute x back into either equation to find y. (5) Verify by
+      substituting (x, y) into the other equation. Alternatively, use
+      elimination: multiply equations to align coefficients, then add or subtract
+      to eliminate one variable.
     worked_example: >-
-      A straight line has equation y = 2x + 5. What do the 2 and the 5 mean?
-
-      The gradient 2 means: for every 1 unit you move to the right, the line rises 2 units.
-      The y-intercept 5 means: when x = 0, y = 5, so the line crosses the y-axis at (0, 5).
-      Prediction: when x = 4, y = 2(4) + 5 = 13.
+      Line F: y = -1.5x + 11.5. Line G: x - 2y - 9 = 0.
+      Step 1: Rearrange G: 2y = x - 9, y = (x - 9)/2.
+      Step 2: Set equal: -1.5x + 11.5 = (x - 9)/2.
+      Step 3: Multiply by 2: -3x + 23 = x - 9.
+      Step 4: 32 = 4x, x = 8.
+      Step 5: y = (8 - 9)/2 = -0.5. Intersection (8, -0.5).
+      Step 6: Check in F: -1.5(8) + 11.5 = -0.5. Check in G: 8 - 2(-0.5) - 9 = 0.
     your_turn_question: >-
-      A tree grows by 25 cm each month and is already 80 cm tall. Write its height h after
-      m months, then predict the height after 6 months.
+      Line P has equation y = 3x - 1 and line Q has equation y = 2x - 1. Find
+      the coordinates of their intersection and verify your answer.
     verification_question: >-
-      How many months until the tree reaches 2 metres? Show the equation and the answer.
+      What does the intersection point of two lines represent geometrically?
     hint_ladder:
-      - "Identify the rate of change and the starting height."
-      - "Write h = rate × months + starting height."
-      - "Replace m with 6 and calculate the height."
-      - "For 2 metres (200 cm), set h = 200 and solve for m."
+      - Rearrange both equations into y = mx + c form (they may already be there).
+      - Set the two y-expressions equal and solve for x.
+      - Substitute x back into either equation to find y.
+      - 'Answer: 3x - 1 = 2x - 1 gives x = 0, y = -1. Intersection (0, -1). Check: 3(0)-1 = -1 and 2(0)-1 = -1.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)(ii)
+    standard_code: AS91947-3c
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  linear_graphing:
+    explanation: >-
+      To graph a linear equation, rearrange it into y = mx + c form. Plot at
+      least two points: the y-intercept (set x = 0) and one other point (choose
+      a convenient x value). Draw a straight line through the points. To find
+      the intersection of two lines graphically, plot both on the same axes and
+      read the coordinates of the crossing point. Always verify graphical
+      answers algebraically if possible.
+    worked_example: >-
+      Graph line G: x - 2y - 9 = 0 (with line F: y = -1.5x + 11.5).
+      Step 1: Rearrange G: y = (x - 9)/2 = 0.5x - 4.5.
+      Step 2: When x = 0, y = -4.5 (point (0, -4.5)). When x = 9, y = 0
+      (point (9, 0)).
+      Step 3: Plot these points and draw the line.
+      Step 4: Line F passes through (0, 11.5) and (7, 1).
+      Step 5: The lines cross at (8, -0.5) — read from the graph.
+      Step 6: Verify algebraically: substituting (8, -0.5) into both equations
+      confirms the intersection.
+    your_turn_question: >-
+      Line A has equation y = 2x + 3 and line B has equation y = -x + 9.
+      Describe how to graph both lines and find their intersection. What are the
+      intersection coordinates?
+    verification_question: >-
+      After finding an intersection graphically, why is it important to verify
+      algebraically?
+    hint_ladder:
+      - Rearrange both equations to y = mx + c form if needed.
+      - For each line, find two points (e.g. the y-intercept and one other) and plot them.
+      - Draw both lines and read the coordinates where they cross.
+      - 'Answer: Line A through (0, 3) and (1, 5). Line B through (0, 9) and (9, 0). Intersection at (2, 7). Verify: 2(2)+3 = 7 and -(2)+9 = 7.'
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)(ii)
+    standard_code: AS91947-3d
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  linear_context_problems:
+    explanation: >-
+      Many reasoning problems require forming a linear equation from a geometric
+      or word context, then solving it. Key steps: (1) Identify the relationship
+      (e.g. perimeter = sum of sides, total cost = fixed + variable × amount).
+      (2) Write the equation with the unknown. (3) Solve by isolating the
+      unknown. (4) Interpret the answer in context. (5) Check by substituting
+      back. For multi-step problems, express intermediate quantities in terms of
+      the unknown first, then combine.
+    worked_example: >-
+      Perimeter of a rectangle is 56 cm, length (3x-5), width (2x+3).
+      Step 1: Perimeter = 2(length + width) = 2((3x-5) + (2x+3)).
+      Step 2: 2(5x - 2) = 56, 10x - 4 = 56.
+      Step 3: 10x = 60, x = 6.
+      Step 4: Check: length = 13, width = 15, perimeter = 2(28) = 56.
+    your_turn_question: >-
+      A triangle has sides y, (y + k), and (y + k - 4). The perimeter is 5y.
+      Find the perimeter in terms of k.
+    verification_question: >-
+      After forming an equation from a geometric context, what is the first step
+      in solving for the unknown?
+    hint_ladder:
+      - Write the perimeter as the sum of all sides and set it equal to 5y.
+      - Combine like terms to simplify the equation.
+      - Solve for y in terms of k, then find the perimeter.
+      - 'Answer: 3y + 2k - 4 = 5y, so 2y = 2k - 4, y = k - 2. Perimeter = 5(k-2) = 5k - 10.'
+    source_ref: NZQA AS91947 2024 exam, Question One (a)-(b)
+    standard_code: AS91947-3e
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

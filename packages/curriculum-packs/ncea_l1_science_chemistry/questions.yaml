@@ -1,39 +1,239 @@
 phases:
   anchor:
-    question: State the number of protons, neutrons, and electrons in an atom of carbon-14 (atomic number 6).
+    question: >-
+      A report titled "The Benefits of Organic Meat" was published by
+      researchers funded by The Organic Center and Applegate. (a) Who
+      published this information? (b) Why was this information published?
+      (c) What is a science-related claim in this resource?
     sample_answers:
-      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons = 14 - 6 = 8.
-      weak: Carbon has 6 protons and 6 electrons.
+      strong: >-
+        (a) Dr Amber Sciligo and Dr Jessica Shade, funded by The Organic
+        Center and Applegate (an organic meat company). (b) To communicate
+        the environmental and health benefits of organic meat to the public
+        and to promote organic farming. (c) A claim is that organic farming
+        does not use artificial growth hormones (e.g. ractopamine) so it is
+        better for the environment because these chemicals can end up in
+        wastewater.
+      weak: >-
+        (a) Some scientists. (b) To tell people about meat. (c) Organic meat
+        is good.
   standard_practice:
-    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ + H₂O.'
+    question: >-
+      For the organic meat report: (a) What science language or conventions
+      are used to support the claim? (b) How well do these conventions
+      support the claim? Use evidence.
     sample_answers:
-      strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
-      weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
+      strong: >-
+        (a) The report uses technical chemical terms (organophosphates,
+        neonicotinoids, pyrethroids, ractopamine, beta-antagonists) and
+        cites a peer-reviewed meta-analysis (Tuomisto et al. 2012) with a
+        graph comparing environmental impacts of organic vs. conventional
+        agriculture. (b) The specific chemical names show technical
+        knowledge and the meta-analysis adds credibility. However, the
+        report is funded by organisations selling organic meat, creating a
+        conflict of interest. The graph lacks clear axis units, making it
+        hard to verify. The report omits the meta-analysis finding that
+        organic farms can have higher nitrogen emissions per kg of beef.
+        The conventions make it look scientific, but bias and selective
+        evidence mean the support is partial.
+      weak: >-
+        (a) They use scientific words. (b) It seems convincing.
   transfer_challenge:
-    question: A student says all atoms of an element have the same mass. Explain why this is not always true.
+    question: >-
+      A BioPak website claims their bioplastic packaging is "completely
+      biodegradable" and "certified compostable." A Good News Network
+      article reports on a new bioplastic that "dissolves in seawater
+      within hours." Evaluate how well the science language and conventions
+      in each source support their claims, and compare the credibility of
+      the two sources.
     sample_answers:
-      strong: Atoms of the same element have the same number of protons, but they can have different numbers of neutrons. These are isotopes, so they have different masses but the same chemical properties.
-      weak: Isotopes have different numbers of neutrons.
+      strong: >-
+        The BioPak website uses "certified compostable" and "plant-based"
+        to convey natural origins and compliance with standards. However,
+        "biodegradable" is imprecise — it does not specify conditions
+        (industrial composting at 60°C vs. home composting) or timeframes.
+        As a company selling the product, BioPak has a commercial interest
+        in presenting it favourably, which may explain the lack of specific
+        degradation data. The Good News Network article uses language like
+        "dissolves in seawater within hours," which is more specific about
+        conditions and timeframe. However, as a news site that publishes
+        positive stories, it may select favourable research and omit
+        limitations. Neither source provides peer-reviewed data or cites
+        independent testing. BioPak's "certified" claim implies some
+        external standard, which is stronger than the article's anecdotal
+        reporting, but both sources lack the full scientific evidence
+        needed to fully evaluate the claims.
+      weak: >-
+        BioPak says it is biodegradable so it must be good for the
+        environment. The article says it dissolves in seawater which is
+        also good.
 concepts:
-  chemistry:
-    explanation: Chemistry studies matter, its composition, and the changes it undergoes. Atoms are made of protons, neutrons, and electrons; elements contain only one type of atom, while compounds contain atoms of different elements chemically bonded. Chemical equations must be balanced to show atoms are conserved in a reaction.
-    worked_example: 'Balance the equation H₂ + O₂ → H₂O.
-
-      Step 1: Count atoms on each side: left has 2 H and 2 O; right has 2 H and 1 O.
-
-      Step 2: Place a 2 in front of H₂O: H₂ + O₂ → 2H₂O.
-
-      Step 3: Now right has 4 H, so place 2 in front of H₂: 2H₂ + O₂ → 2H₂O.
-
-      Step 4: Check: 4 H and 2 O on each side. ✓'
-    your_turn_question: Balance the equation Mg + O₂ → MgO.
-    verification_question: In a balanced chemical equation, what is conserved on both sides?
+  source_and_purpose:
+    explanation: >-
+      Every piece of communicated information has a source (who published
+      it) and a purpose (why it was published). The source affects
+      credibility — a peer-reviewed journal is more credible than a
+      company website selling the product. The purpose affects how science
+      language is used — information intended to sell a product may select
+      favourable evidence, while information intended to inform may present
+      a more balanced view. Identifying source and purpose is the first
+      step in evaluating science-related claims.
+    worked_example: >-
+      The organic meat report was published by researchers funded by The
+      Organic Center and Applegate. The Organic Center promotes organic
+      food research, and Applegate sells organic meat. The purpose was to
+      communicate benefits of organic meat to the public and promote
+      organic farming. This funding source creates a potential conflict of
+      interest, meaning the science language may be selected to present
+      organic farming favourably.
+    your_turn_question: >-
+      A BioPak website claims their packaging is "completely biodegradable."
+      Who published this information and what is their purpose?
+    verification_question: >-
+      Why does knowing who funded a study matter when evaluating its claims?
     hint_ladder:
-    - Count atoms of each element on both sides.
-    - Add coefficients to balance the oxygen first.
-    - Then adjust magnesium to match.
-    - 'Answer: 2Mg + O₂ → 2MgO.'
-    source_ref: NZQA AS90932 — Chemistry; iKnow generated content pending official verification
-    standard_code: '90932'
+      - Identify who published the information.
+      - Consider whether the publisher has a commercial or advocacy interest.
+      - State the purpose — to inform, persuade, or sell?
+      - 'Answer: BioPak, a company selling bioplastic packaging, published it to promote their product as environmentally friendly.'
+    source_ref: NZQA AS91923 2025 exam Part One (a)-(b) and 2023 pilot exam organic meat context
+    standard_code: AS91923-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  identify_claims:
+    explanation: >-
+      A science-related claim is a statement that uses or refers to science
+      to make a point. In chemistry contexts, claims often involve chemical
+      properties (e.g. "free of artificial preservatives"), chemical
+      processes (e.g. "breaks down naturally"), or chemical comparisons
+      (e.g. "organic is better than conventional"). To describe a claim,
+      state it accurately and identify the science idea it relies on.
+    worked_example: >-
+      Claim from the organic meat report: "Organic farming does not use
+      artificial growth hormones (e.g. ractopamine) and steroids (e.g.
+      beta-antagonists) so it is better for the environment because these
+      chemicals can end up in wastewater." The science idea is that
+      synthetic chemicals used in non-organic farming persist in the
+      environment, while organic farming avoids them.
+    your_turn_question: >-
+      A website claims their water filter "removes 99% of dissolved lead
+      using advanced ion-exchange technology." What is the science-related
+      claim?
+    verification_question: >-
+      What makes a claim "science-related" rather than just an opinion?
+    hint_ladder:
+      - Look for a statement that refers to a chemical or physical property.
+      - State the claim in your own words.
+      - Identify the science idea the claim relies on.
+      - 'Answer: The claim is that the filter removes dissolved lead ions through ion exchange, reducing lead content by 99%.'
+    source_ref: NZQA AS91923 2025 exam Part One (c) and 2023 pilot exam organic meat context (c)
+    standard_code: AS91923-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  science_language_conventions:
+    explanation: >-
+      Science language includes technical terms (e.g. "organophosphates,"
+      "normally distributed"), units, and chemical names. Science
+      conventions include graphs with labelled axes, sample sizes,
+      peer-review status, citations of studies, experimental design
+      features (e.g. double-blind, control groups), and use of data. These
+      features make communicated information look and sound scientific,
+      which can make claims more believable — but they can also be used
+      selectively or misleadingly.
+    worked_example: >-
+      The organic meat report uses technical chemical terms
+      (organophosphates, neonicotinoids, pyrethroids, ractopamine) and
+      cites a scientific study (Tuomisto et al. 2012) with a graph
+      comparing organic and conventional agriculture. These conventions
+      show technical knowledge and reference peer-reviewed research, which
+      makes the report appear credible. However, the graph lacks clear
+      axis units, and the report does not mention the meta-analysis finding
+      that organic farms can have higher per-kg nitrogen emissions.
+    your_turn_question: >-
+      A Myers-Briggs website says their test has been "reviewed thousands
+      of times" and uses "test-retest correlations." What science language
+      and conventions are being used?
+    verification_question: >-
+      What is the difference between using a scientific term and using it
+      correctly?
+    hint_ladder:
+      - List any technical terms or chemical names used.
+      - Note any graphs, data, sample sizes, or study citations.
+      - Consider whether the conventions are used accurately or vaguely.
+      - 'Answer: "Test-retest correlations" is a statistical term implying reliability; "reviewed thousands of times" is a vague convention with no source given.'
+    source_ref: NZQA AS91923 2025 exam Part One (d) and 2025 assessment schedule pages 2-3
+    standard_code: AS91923-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  evaluate_claims:
+    explanation: >-
+      Evaluating a claim means weighing how well the science language and
+      conventions support it — not just whether they are present, but
+      whether they are accurate, sufficient, and unbiased. Consider: Is
+      the source credible and independent? Are the terms used precisely or
+      vaguely? Is data provided with units and context? Is counter-evidence
+      acknowledged? Is the sample size adequate? Is the study peer-reviewed?
+      Strong evaluation discusses both strengths and limitations with
+      specific evidence from the resource.
+    worked_example: >-
+      The organic meat report cites a peer-reviewed meta-analysis
+      (strength) but is funded by organic meat companies (limitation). The
+      graph has no axis units (limitation). The report omits evidence that
+      organic farms have higher per-kg nitrogen emissions (limitation).
+      Technical chemical terms show knowledge (strength) but are used
+      selectively to present non-organic farming negatively (limitation).
+      Overall, the conventions partially support the claims but the bias
+      and selective evidence weaken them.
+    your_turn_question: >-
+      A BioPak website says their packaging is "certified compostable" and
+      "plant-based." Evaluate how well these conventions support the claim
+      that the packaging is environmentally friendly.
+    verification_question: >-
+      What questions should you ask to determine if a science convention
+      genuinely supports a claim?
+    hint_ladder:
+      - Identify the conventions used (terms, certifications, data).
+      - For each convention, state whether it strengthens the claim.
+      - Note any limitations — missing data, vague terms, bias.
+      - 'Answer: "Certified compostable" implies an external standard (strength) but does not specify conditions or timeframe (limitation). "Plant-based" is accurate but does not mean all plant-based materials are environmentally friendly. As a seller, BioPak has a commercial bias.'
+    source_ref: NZQA AS91923 2025 exam Part One (e) and 2025 assessment schedule page 3
+    standard_code: AS91923-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  compare_sources:
+    explanation: >-
+      The 91923 exam provides two resources per context (e.g. a magazine
+      article and a company website). Comparing sources means identifying
+      claims from each, then analysing how the source, purpose, and
+      conventions differ. A credible source is typically independent,
+      peer-reviewed, and presents balanced evidence. A less credible source
+      may be commercially motivated, self-referencing, or selective.
+      Comparing sources reveals how the same topic can be communicated very
+      differently depending on the source's goals.
+    worked_example: >-
+      Scientific American article vs. Myers-Briggs website: The article
+      uses "normally distributed" (precise statistical language) and cites
+      a sample of 559 participants. Its purpose is to inform readers about
+      limitations of personality tests. The website uses "test-retest
+      correlations" without data and quotes itself rather than independent
+      studies. Its purpose is to sell the test. The article is more
+      credible because it is independent, uses precise language, and cites
+      research. The website is less credible because of its commercial
+      interest and self-referencing.
+    your_turn_question: >-
+      A Good News Network article reports a bioplastic "dissolves in
+      seawater within hours." A BioPak website says their packaging is
+      "certified compostable." Compare how the two sources use science
+      language to support their claims.
+    verification_question: >-
+      Why might two sources on the same topic present very different
+      science-related claims?
+    hint_ladder:
+      - Identify the claim and source for each resource.
+      - Note the purpose of each source (inform vs. sell).
+      - Compare the conventions — which is more specific and independent?
+      - 'Answer: The article gives a specific condition (seawater) and timeframe (hours), but is a positive-news site. BioPak uses "certified compostable" (implies a standard) but is a seller. Neither cites peer-reviewed data.'
+    source_ref: NZQA AS91923 2025 exam Parts One and Two (two resources per context), 2025 assessment schedule pages 2-5
+    standard_code: AS91923-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

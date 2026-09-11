@@ -1,17 +1,147 @@
 gold_set:
-- id: g01
-  concept: earth_science
-  question: Name the three main types of rock and briefly describe how one type can
-    become another.
-  student_answer: Igneous, sedimentary, and metamorphic. For example, sedimentary
-    rock can be buried and subjected to heat and pressure to become metamorphic rock.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: earth_science
-  question: Describe how a convergent plate boundary can create mountains or volcanoes.
-  student_answer: At a convergent boundary two plates move towards each other. If
-    both are continental, crust is pushed upwards to form mountains. If one plate
-    is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-  expected_band: M
-  source: iKnow-generated
+  - id: e01
+    concept: social_cultural_factors
+    question: >-
+      For the science idea "Reducing methane production by adding seaweed to
+      cattle feed," describe how the influence of social and cultural factors
+      on science contributes to the development of this science idea.
+    student_answer: >-
+      Cattle are important to New Zealand's economy and support rural
+      communities, so we need to find ways to keep cattle but lower their
+      methane emissions.
+    expected_band: A
+    source: NZQA AS91922 2025 exam Part One (a), Science Idea Two
+  - id: e02
+    concept: social_cultural_factors
+    question: >-
+      Explain how the social factor of cattle farming being important to
+      New Zealand's economy contributed to the development of the seaweed
+      feed science idea.
+    student_answer: >-
+      Many New Zealanders are employed by the dairy or beef industry. If
+      we reduced the number of cattle, some of these people would lose
+      their jobs. To make sure this does not happen, researchers are
+      looking into ways to reduce the methane emissions of cattle. If this
+      social factor was not there, they would not be looking at ways to
+      reduce methane emissions, so the idea would not have progressed.
+    expected_band: M
+    source: NZQA AS91922 2025 assessment schedule page 5, Science Idea Two
+  - id: e03
+    concept: responding_to_needs
+    question: >-
+      For the seaweed feed science idea, describe how responding to needs
+      and opportunities contributes to the development of the idea.
+    student_answer: >-
+      As climate change is a big issue, we need to reduce methane emissions
+      from cattle. This creates opportunities for researchers to explore
+      new ways to solve this problem. They found they could add seaweed to
+      cattle feed to address this.
+    expected_band: A
+    source: NZQA AS91922 2025 exam Part One (b), Science Idea Two
+  - id: e04
+    concept: linking_evidence_to_models
+    question: >-
+      For the seaweed feed science idea, explain how linking new evidence
+      to existing models contributed to the development of the idea.
+    student_answer: >-
+      When researchers investigated adding things to cattle feed, they
+      found that bromoform helped reduce emissions. This idea allowed them
+      to investigate and build on the knowledge in this area, discovering
+      that it was better to use whole seaweed and not just bromoform in
+      the cattle feed. Researchers also found out how much methane a cow
+      produces each year. If this was not known, then researchers would
+      not know how much of an impact they had on climate change and may
+      work in the wrong areas. Knowing that cattle are a big source of
+      methane means more research is put into reducing methane emissions
+      from them.
+    expected_band: M
+    source: NZQA AS91922 2025 assessment schedule page 5, Part Two
+  - id: e05
+    concept: technology_development
+    question: >-
+      For the seaweed feed science idea, explain how the development and use
+      of technology influenced the development of the science idea.
+    student_answer: >-
+      Technology such as aerated vessels is needed to grow seaweed in an
+      environment that is controlled and consistent. If technology was not
+      used, then the seaweed might not grow very well, and this would mean
+      that they could not harvest as much of it and then they could not do
+      as much research on it to see which way of harvesting it and
+      preparing it works best to reduce methane emissions from cattle.
+      Therefore, using technology is important to further develop this
+      science idea.
+    expected_band: M
+    source: NZQA AS91922 2025 assessment schedule page 5, Part Two
+  - id: e06
+    concept: features_working_together
+    question: >-
+      For the seaweed feed science idea, examine how the development and
+      use of technology and responding to needs and opportunities work
+      together to develop the science idea.
+    student_answer: >-
+      Climate change is an issue impacting New Zealand and the world. There
+      is a need to reduce our greenhouse gas emissions to slow this problem
+      down. This creates opportunities for researchers to investigate new
+      ways to slow the problem. Researchers can use technology to
+      investigate this issue. In this situation, they have used aerated
+      vessels to help the seaweed grow well and then be used for research.
+      Without the need and opportunities that this problem created,
+      researchers may never have developed knowledge in this area, and the
+      use of technology has allowed them to improve their methods and work
+      in a more efficient way.
+    expected_band: E
+    source: NZQA AS91922 2025 assessment schedule page 6, Part Three
+  - id: e07
+    concept: features_working_together
+    question: >-
+      For the ocean acidification science idea, examine how linking new
+      evidence to existing models and the influence of the development and
+      use of technology work together to develop the science idea.
+    student_answer: >-
+      Technology is important to develop ideas. Without the use of
+      technology, some ideas would not be able to be investigated.
+      Researchers used huge, aerated vessels to grow the seaweed in — if
+      they did not have this technology, they would not be able to grow
+      the seaweed effectively. Having a more reliable source for the
+      seaweed means they can do more research on it to see how it can be
+      best used to reduce methane emissions from cattle. This research
+      means that they can find new evidence to support or disprove their
+      ideas around using seaweed in cattle feed. These features interact
+      with each other to help researchers carry out their experiments so
+      they can find out more about this science idea.
+    expected_band: E
+    source: NZQA AS91922 2025 assessment schedule page 5, Part Two (adapted)
+  - id: e08
+    concept: social_cultural_factors
+    question: >-
+      For the ocean acidification science idea, describe how social and
+      cultural factors contributed to its development.
+    student_answer: >-
+      People are worried about climate change.
+    expected_band: N
+    source: iKnow-generated (below-standard, no specific social or cultural factor described)
+  - id: e09
+    concept: technology_development
+    question: >-
+      For the ocean acidification science idea, describe how technology
+      contributed to the development of the idea.
+    student_answer: >-
+      Scientists used boats to measure the ocean.
+    expected_band: A
+    source: iKnow-generated (basic identification of a technology, no explanation of how it developed the idea)
+  - id: e10
+    concept: interpreting_patterns
+    question: >-
+      For the ocean acidification science idea, explain how interpreting
+      patterns contributed to the development of the idea.
+    student_answer: >-
+      Scientists observed that as atmospheric CO₂ increased over the past
+      200 years, ocean pH decreased. They also observed that areas with
+      higher CO₂ absorption had lower aragonite saturation, which affects
+      shell-forming organisms. By interpreting this pattern, scientists
+      established a direct relationship between atmospheric CO₂ and ocean
+      acidity, moving the idea from a theoretical prediction to an
+      observed reality. The accelerating rate of acidification motivated
+      further research into impacts on marine organisms.
+    expected_band: M
+    source: iKnow-generated from NZQA 91922 2024 exam Science Idea Two context

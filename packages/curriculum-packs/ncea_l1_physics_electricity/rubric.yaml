@@ -1,21 +1,41 @@
 criteria:
-- id: electricity_conceptual_understanding
-  concept: electricity
-  description: Demonstrate understanding of electricity and magnetism ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple electricity and magnetism ideas to explain or predict
-    in an unfamiliar or extended context.
-  standard_code: '90939'
-  source_ref: NZQA AS90939 — Electricity and Magnetism; iKnow generated content pending
-    official verification
-- id: electricity_problem_solving
-  concept: electricity
-  description: Apply electricity and magnetism knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '90939'
-  source_ref: NZQA AS90939 — Electricity and Magnetism; iKnow generated content pending
-    official verification
+  - id: ohms_law
+    concept: ohms_law
+    description: Apply Ohm's law (V=IR) to calculate voltage, current, or resistance in a circuit.
+    achieved: Correctly applies V=IR to find one unknown (e.g. R = V/I) with working.
+    merit: Uses V=IR in a multi-step calculation AND links the result to energy transfer.
+    excellence: Full analysis using V=IR in an integrated circuit context with correct units and justification.
+    standard_code: AS92047-1
+    source_ref: NZQA AS92047 2024 exam, Question Three (a)-(b) — V=IR from graph gradient
+  - id: electrical_power
+    concept: electrical_power
+    description: Apply P=VI to calculate electrical power and energy in a circuit.
+    achieved: Correctly calculates power using P=VI with working.
+    merit: Links P=VI to energy transfer (E=Pt) and explains the relationship.
+    excellence: Full power and energy analysis with correct units, including maximum power from data.
+    standard_code: AS92047-2
+    source_ref: NZQA AS92047 2024 exam, Question Three (d) — maximum electrical energy rate (P=VI)
+  - id: electrical_energy_transfer
+    concept: electrical_energy_transfer
+    description: Explain electrical energy transfer in a circuit and conversion to other forms.
+    achieved: Identifies that electrical energy is converted to another form (e.g. thermal/light).
+    merit: Explains how increasing current increases power (P=VI) and therefore thermal energy (E=Pt).
+    excellence: Full analysis linking current, power, and energy conversion with formulae and units.
+    standard_code: AS92047-3
+    source_ref: NZQA AS92047 2025 exam, Question Two (b)-(c) — current increase and thermal energy
+  - id: variable_resistor
+    concept: variable_resistor
+    description: Explain how a variable resistor controls current and analyse its effect on circuit components.
+    achieved: States that a variable resistor changes the total resistance OR changes the current.
+    merit: Explains that as resistance increases, current decreases AND the voltage across the coil decreases.
+    excellence: 'Full analysis: resistance up -> current down -> coil voltage down because total voltage constant, with correct reasoning.'
+    standard_code: AS92047-4
+    source_ref: NZQA AS92047 2024 exam, Question Three (e) — variable resistor analysis
+  - id: circuit_energy_dissipation
+    concept: circuit_energy_dissipation
+    description: Explain energy dissipation in circuits and why components are cooled (e.g. wire in water).
+    achieved: Identifies that electrical energy is converted to thermal energy in a resistor.
+    merit: Explains that submerging wire in water keeps temperature constant to maintain constant resistance.
+    excellence: Links energy dissipation, temperature control, and resistance stability with correct reasoning.
+    standard_code: AS92047-5
+    source_ref: NZQA AS92047 2024 exam, Question Three (c) — wire submerged in water

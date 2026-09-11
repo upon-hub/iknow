@@ -1,25 +1,41 @@
-# Marking-schedule criteria for NCEA L1 Linear Equations & Relationships.
-# SOURCE STATUS: Reconstruction from NZQA AS91946 (Patterns and Relationships in Measurement) and
-# common Year 11 teaching sequences. Verify against the current NZQA assessment schedule
-# before high-stakes use.
 criteria:
-  - id: solve_linear_equation
-    concept: linear_equations
-    description: Solve multi-step linear equations using inverse operations.
-    achieved: Solves a two-step equation such as 3x + 5 = 20 correctly.
-    merit: Solves equations involving brackets, fractions, or variables on both sides and explains the rearrangement.
-    excellence: Solves complex linear equations, justifies why each step preserves equality, and checks the answer in context.
-
-  - id: form_equation_from_context
-    concept: linear_modelling
-    description: Form a linear equation from a word problem or practical rule.
-    achieved: Identifies the starting value and rate of change in a real rule.
-    merit: Writes a correct equation for a rule or word problem and solves it.
-    excellence: Forms, solves, and interprets the equation in the original context, including units and reasonableness.
-
-  - id: interpret_gradient
-    concept: gradient_and_rate
-    description: Interpret gradient and intercept of a linear relationship.
-    achieved: Identifies the gradient or y-intercept from an equation, table, or graph.
-    merit: Explains what the gradient and intercept mean in the context of the problem.
-    excellence: Links the algebraic form, graph, and context to make predictions and compare models.
+  - id: gradient_line_equation
+    concept: gradient_line_equation
+    description: Find the gradient and equation of a straight line from two points.
+    achieved: Calculates the gradient from two points OR states a correct line equation.
+    merit: Finds the gradient AND writes the full equation y = mx + c from two points with working.
+    excellence: Finds the equation from two points AND uses it in a further context (e.g. simultaneous equations) with justification.
+    standard_code: AS91947-3a
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)(i)
+  - id: y_intercept_identification
+    concept: y_intercept_identification
+    description: Identify the y-intercept of a linear or exponential graph from its equation.
+    achieved: Substitutes x = 0 correctly to find the y-intercept.
+    merit: Identifies the y-intercept AND explains why x = 0 is used.
+    excellence: Identifies the y-intercept AND relates it to the graph's features in context.
+    standard_code: AS91947-3b
+    source_ref: NZQA AS91947 2024 exam, Question Three (a)
+  - id: simultaneous_equations
+    concept: simultaneous_equations
+    description: Solve simultaneous linear equations algebraically or graphically.
+    achieved: Rearranges one equation into y = mx + c form OR draws one line accurately.
+    merit: Sets up the simultaneous system and eliminates one variable, or draws both lines and identifies the intersection.
+    excellence: Solves the system with a clear, justified algebraic method and verifies the solution by substitution.
+    standard_code: AS91947-3c
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)(ii)
+  - id: linear_graphing
+    concept: linear_graphing
+    description: Plot and interpret linear graphs, including identifying intersection points.
+    achieved: Plots one line correctly on a set of axes.
+    merit: Plots two lines and identifies the intersection point from the graph.
+    excellence: Plots two lines, identifies the intersection, AND verifies it algebraically.
+    standard_code: AS91947-3d
+    source_ref: NZQA AS91947 2024 exam, Question Three (c)(ii)
+  - id: linear_context_problems
+    concept: linear_context_problems
+    description: Apply linear equations to solve problems in geometric and real-world contexts.
+    achieved: Sets up one correct linear relationship from a context.
+    merit: Sets up and solves a linear equation from a word or geometric context.
+    excellence: Sets up, solves, and interprets a linear equation in an unfamiliar context with full justification.
+    standard_code: AS91947-3e
+    source_ref: NZQA AS91947 2024 exam, Question One (a)-(b)

@@ -4,16 +4,36 @@ credential_schema: ncea_v2024
 subject: science
 level: l1
 cluster: biology
-title: NCEA Level 1 Science — Biology
-description: NCEA Level 1 Science Biology topic covering cell structure and function,
-  characteristics of living things, genetics, ecology, and biological processes.
-source: NZQA AS90929 — Biology; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 1 Science — Science-Informed Response to a Local Issue (Biology)
+description: >-
+  NCEA Level 1 Science achievement standard 91920 "Demonstrate understanding
+  of a science-informed response to a local issue". Covers identifying a
+  local issue, describing and explaining the science ideas that inform a
+  science perspective, outlining another perspective, and identifying or
+  explaining a science-informed response. Biology cluster focuses on
+  environmental and health issues using biological evidence such as
+  ecosystem impacts, disease transmission, and genetic diversity. Calibrated
+  to the 2024 AS91920 standard document and NCEA education assessment
+  guidance, which requires demonstrating tiakitanga (responsible science
+  practice) in the local context.
+source: "NZQA AS91920 — Demonstrate understanding of a science-informed response to a local issue, 2024 achievement standard document"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    description of a science idea or perspective. No science-informed response
+    identified.'
+  A: 'Achieved: describes a science idea that informs a science perspective
+    involved in the issue, outlines another perspective relevant to the issue,
+    and identifies a science-informed response. Shows understanding of
+    tiakitanga in the context of responsible science practice.'
+  M: 'Merit: explains the science idea that informs the science perspective
+    relevant to the issue, explains another perspective relevant to the issue,
+    and explains the science-informed response to the issue. Explanations
+    include reasons and link the science to the response.'
+  E: 'Excellence: analyses a science-informed response to a local issue by
+    discussing the importance of the science-informed perspective and the
+    other perspective in the science-informed response. Discussion is
+    detailed, uses specific examples from the local context, and shows
+    integrated understanding of tiakitanga.'
 status: ready

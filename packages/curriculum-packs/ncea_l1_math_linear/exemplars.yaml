@@ -1,70 +1,115 @@
-# Calibration exemplars — anchor answers at each band.
-# SOURCE STATUS: Reconstruction from common Year 11 linear-equation tasks. Replace with
-# official NZQA annotated exemplars before high-stakes use.
 exemplars:
-  - id: ex_equation_A
-    concept: linear_equations
-    band: A
-    question: Solve 3x + 5 = 20.
-    answer: 3x = 15, so x = 5.
-
-  - id: ex_equation_M
-    concept: linear_equations
-    band: M
-    question: Solve 4(x - 3) = 2x + 10.
-    answer: >-
-      Expand the bracket: 4x - 12 = 2x + 10. Subtract 2x: 2x - 12 = 10. Add 12: 2x = 22.
-      Divide by 2: x = 11. Check: 4(11 - 3) = 32 and 2(11) + 10 = 32, so it balances.
-
-  - id: ex_equation_E
-    concept: linear_equations
-    band: E
-    question: Solve (3x)/4 - 2 = 7 and explain why each step is valid.
-    answer: >-
-      Add 2 to both sides to undo subtraction: (3x)/4 = 9. Multiply both sides by 4 to undo
-      division: 3x = 36. Divide by 3: x = 12. Each step preserves equality because the same
-      operation is applied to both sides. Check: (3·12)/4 - 2 = 9 - 2 = 7. ✓
-
-  - id: ex_modelling_A
-    concept: linear_modelling
-    band: A
-    question: A plumber charges $60 call-out plus $45 per hour. Write the cost equation.
-    answer: C = 45h + 60.
-
-  - id: ex_modelling_M
-    concept: linear_modelling
-    band: M
-    question: The plumber bill is $255. How long did the job take?
-    answer: >-
-      45h + 60 = 255, so 45h = 195 and h = 195/45 = 4.33 hours (about 4 hours 20 minutes).
-
-  - id: ex_modelling_E
-    concept: linear_modelling
-    band: E
-    question: Compare two phone plans and recommend the cheaper option for 90 minutes of calls.
-    answer: >-
-      Plan A: C = 0.15m + 25. Plan B: C = 0.10m + 40. Break-even at 0.15m + 25 = 0.10m + 40,
-      so 0.05m = 15 and m = 300. Plan B is cheaper only after 300 minutes. At 90 minutes,
-      Plan A costs $38.50 and Plan B costs $49.00, so Plan A is better for this user.
-
   - id: ex_gradient_A
-    concept: gradient_and_rate
+    concept: gradient_line_equation
     band: A
-    question: A line has gradient 5. What does this mean?
-    answer: The output increases by 5 for every 1 increase in x.
-
+    question: >-
+      The points A(5, 4) and B(9, -2) lie on line F. Find the gradient of line F.
+    answer: >-
+      m = (y2 - y1)/(x2 - x1) = (-2 - 4)/(9 - 5) = -6/4 = -1.5.
   - id: ex_gradient_M
-    concept: gradient_and_rate
+    concept: gradient_line_equation
     band: M
-    question: A tree grows by 25 cm each month and is already 80 cm tall. Explain the rule.
+    question: >-
+      The points A(5, 4) and B(9, -2) lie on line F. Find the equation of line F
+      in the form y = mx + c.
     answer: >-
-      The gradient 25 cm/month is the growth rate. The intercept 80 cm is the starting height.
-      The rule is h = 25m + 80.
-
-  - id: ex_gradient_E
-    concept: gradient_and_rate
+      Gradient m = (-2 - 4)/(9 - 5) = -6/4 = -1.5. Using A(5, 4):
+      4 = -1.5(5) + c, so c = 4 + 7.5 = 11.5. Equation: y = -1.5x + 11.5.
+  - id: ex_yintercept_A
+    concept: y_intercept_identification
+    band: A
+    question: >-
+      Find the coordinates of the y-axis intercept for the graph y = 5^(3x + 2) + 4.
+    answer: >-
+      At the y-intercept, x = 0. So y = 5^(0+2) + 4 = 5^2 + 4 = 25 + 4 = 29.
+      The y-intercept is (0, 29).
+  - id: ex_yintercept_M
+    concept: y_intercept_identification
+    band: M
+    question: >-
+      For the graph y = 5^(3x + 2) + 4, explain why substituting x = 0 gives the
+      y-intercept and state its coordinates.
+    answer: >-
+      The y-intercept occurs where the graph crosses the y-axis, which is where
+      x = 0 (the x-coordinate is zero on the y-axis). Substituting x = 0:
+      y = 5^(3×0 + 2) + 4 = 5^2 + 4 = 25 + 4 = 29. So the y-intercept is (0, 29).
+  - id: ex_simultaneous_M
+    concept: simultaneous_equations
+    band: M
+    question: >-
+      Line F is y = -1.5x + 11.5 and line G is x - 2y - 9 = 0. Rearrange line G
+      and set up the simultaneous equation to find their intersection.
+    answer: >-
+      From G: x - 2y - 9 = 0, so 2y = x - 9, y = (x - 9)/2. Setting equal:
+      -1.5x + 11.5 = (x - 9)/2. This is the equation to solve for x.
+  - id: ex_simultaneous_E
+    concept: simultaneous_equations
     band: E
-    question: Compare y = 2x + 1 and y = 2x + 5 and explain the practical meaning.
+    question: >-
+      Line F is y = -1.5x + 11.5 and line G is x - 2y - 9 = 0. Find the
+      coordinates of their intersection, showing clear algebraic working and
+      verifying your answer.
     answer: >-
-      Both have the same gradient (2) so they are parallel. The second line is shifted up by
-      4 units, which changes the starting value but not the rate of change.
+      From G: y = (x - 9)/2. Set equal: -1.5x + 11.5 = (x - 9)/2.
+      Multiply by 2: -3x + 23 = x - 9, so 32 = 4x, x = 8.
+      Then y = (8 - 9)/2 = -0.5. Intersection is (8, -0.5).
+      Check in F: -1.5(8) + 11.5 = -12 + 11.5 = -0.5. Check in G:
+      8 - 2(-0.5) - 9 = 8 + 1 - 9 = 0. Both verified.
+  - id: ex_graphing_M
+    concept: linear_graphing
+    band: M
+    question: >-
+      Line F has equation y = -1.5x + 11.5 and line G has equation x - 2y - 9 = 0.
+      Describe how you would graph line G and find the intersection.
+    answer: >-
+      Rearrange G: y = (x - 9)/2 = 0.5x - 4.5. Plot two points: when x = 9,
+      y = 0 (point (9, 0)); when x = 0, y = -4.5 (point (0, -4.5)). Draw the
+      line through these points. The intersection with F is at (8, -0.5),
+      which can be read from the graph.
+  - id: ex_context_A
+    concept: linear_context_problems
+    band: A
+    question: >-
+      The perimeter of a rectangle is 56 cm. Its length is (3x - 5) cm and its
+      width is (2x + 3) cm. Form an equation and solve for x.
+    answer: >-
+      2((3x - 5) + (2x + 3)) = 56, 2(5x - 2) = 56, 10x - 4 = 56, 10x = 60,
+      x = 6.
+  - id: ex_context_M
+    concept: linear_context_problems
+    band: M
+    question: >-
+      In triangle ABC, AB = y cm, AC is k cm longer than AB, and BC is 4 cm
+      shorter than AC. The perimeter is five times AB. Form an equation and find
+      the perimeter in terms of k.
+    answer: >-
+      AC = y + k, BC = (y + k) - 4 = y + k - 4. Perimeter = y + (y + k) +
+      (y + k - 4) = 3y + 2k - 4. This equals 5y, so 3y + 2k - 4 = 5y,
+      2y = 2k - 4, y = k - 2. Perimeter = 5y = 5(k - 2) = 5k - 10.
+  - id: ex_context_E
+    concept: linear_context_problems
+    band: E
+    question: >-
+      A line passes through (2, 7) and (6, 19). A second line has equation
+      3x + 2y = 26. Find the intersection of the two lines and verify your
+      answer by substituting into both equations.
+    answer: >-
+      Line 1: m = (19-7)/(6-2) = 12/4 = 3. y = 3x + c; 7 = 3(2) + c, c = 1.
+      So y = 3x + 1. Line 2: 3x + 2y = 26, so y = (26 - 3x)/2 = 13 - 1.5x.
+      Set equal: 3x + 1 = 13 - 1.5x, 4.5x = 12, x = 12/4.5 = 8/3.
+      y = 3(8/3) + 1 = 8 + 1 = 9. Intersection (8/3, 9).
+      Check line 1: 3(8/3) + 1 = 9. Check line 2: 3(8/3) + 2(9) = 8 + 18 = 26.
+      Both verified.
+  - id: ex_gradient_E
+    concept: gradient_line_equation
+    band: E
+    question: >-
+      Line F passes through A(5, 4) and B(9, -2). Without using the gradient
+      formula, explain how the gradient relates to the direction of the line on
+      the graph, and verify that point B satisfies the equation y = -1.5x + 11.5.
+    answer: >-
+      The gradient is -1.5, which is negative. This means the line slopes
+      downward from left to right — as x increases, y decreases. This is
+      consistent with A(5, 4) being higher and to the left of B(9, -2).
+      Verify B: y = -1.5(9) + 11.5 = -13.5 + 11.5 = -2. This matches the
+      y-coordinate of B, so B lies on the line.
