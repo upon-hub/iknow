@@ -1,15 +1,145 @@
 gold_set:
-- id: g01
-  concept: biology
-  question: List three characteristics shared by all living organisms.
-  student_answer: Living organisms can respire, grow, reproduce, respond to stimuli,
-    excrete waste, move, and obtain nutrition. Any three of these are correct.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: biology
-  question: Describe the role of the cell membrane and the nucleus in an animal cell.
-  student_answer: The cell membrane controls what enters and leaves the cell. The
-    nucleus contains genetic material and controls the cell's activities.
-  expected_band: M
-  source: iKnow-generated
+  - id: b01
+    concept: cellular_respiration
+    question: >-
+      Write the word equation or the chemical equation for aerobic respiration.
+    student_answer: >-
+      Glucose + oxygen → carbon dioxide + water + energy (ATP).
+      C6H12O6 + 6O2 → 6CO2 + 6H2O + energy (ATP).
+    expected_band: A
+    source: NZQA AS91156 2024 exam Q1(a)
+  - id: b02
+    concept: cellular_respiration
+    question: >-
+      Discuss the processes of anaerobic and aerobic respiration, linking them
+      to the activities of the Brazilian wandering spider.
+    student_answer: >-
+      Anaerobic respiration occurs in the cytoplasm and produces ATP quickly
+      without oxygen, which is useful for the spider's high-speed attacks and
+      escapes. However, it produces only 2 ATP per glucose and lactic acid
+      builds up, so it cannot be sustained. Aerobic respiration occurs in the
+      mitochondria, produces 36 ATP, and sustains prolonged activity but is
+      slower. The spider uses anaerobic for bursts of speed and aerobic for
+      recovery and sustained movement. Both are necessary and complementary.
+    expected_band: E
+    source: NZQA AS91156 2024 exam Q1(b)
+  - id: b03
+    concept: photosynthesis
+    question: >-
+      Label the key parts of the chloroplast.
+    student_answer: >-
+      1. Thylakoid membrane, 2. Stroma, 3. Chlorophyll.
+    expected_band: A
+    source: NZQA AS91156 2024 exam Q2(a)
+  - id: b04
+    concept: photosynthesis
+    question: >-
+      Evaluate how leaf structure and the size and number of chloroplasts
+      within plant cells can be influenced by the availability of light.
+    student_answer: >-
+      Shade leaves have more and larger chloroplasts to trap as much light as
+      possible in low-light conditions. Sun leaves have fewer and smaller
+      chloroplasts because light is abundant. Shade leaves are larger but
+      thinner with thinner cuticles and larger stomata, so they lose water
+      more quickly. Sun leaves are smaller with thicker cuticles and denser
+      stomata to conserve water. The light-dependent phase occurs in the
+      thylakoid membranes where chlorophyll absorbs light and splits water.
+      The light-independent phase occurs in the stroma where CO2 is fixed to
+      produce glucose. These structural adaptations optimise photosynthesis
+      while balancing water conservation.
+    expected_band: E
+    source: NZQA AS91156 2024 exam Q2(b)
+  - id: b05
+    concept: cell_transport
+    question: >-
+      Evaluate the impact of changes in the surface area to volume ratio on the
+      diffusion process, and why changes in this ratio may trigger cell
+      division.
+    student_answer: >-
+      As a cell grows, volume increases faster than surface area, so SA:V
+      ratio decreases. This means diffusion becomes less efficient at moving
+      materials in and out. When the ratio is too small, the cell divides to
+      make two smaller cells with higher SA:V ratio. Cell division is high in
+      foetuses, adolescent growth, and wound healing.
+    expected_band: M
+    source: NZQA AS91156 2024 exam Q3
+  - id: b06
+    concept: inheritance_patterns
+    question: >-
+      A cat homozygous for black fur and long tail is crossed with a cat
+      homozygous for brown fur and short tail. Give the F1 genotype.
+    student_answer: >-
+      BbLl.
+    expected_band: A
+    source: NZQA AS91157 2024 exam Q1(a)
+  - id: b07
+    concept: inheritance_patterns
+    question: >-
+      Evaluate the inheritance patterns of cats to include complete dominance,
+      co-dominance, and sex-linkage. Discuss why only female cats can have
+      tortoiseshell fur and why males are more susceptible to recessive
+      sex-linked diseases.
+    student_answer: >-
+      Complete dominance: B masks b in heterozygotes. Co-dominance: F and f
+      are both expressed in Ff females, giving tortoiseshell. Males have one X
+      so cannot be tortoiseshell. For sex-linked diseases, males have one X so
+      a recessive allele always shows, while females need two copies. Females
+      can be carriers. This makes males more susceptible to recessive
+      sex-linked diseases.
+    expected_band: E
+    source: NZQA AS91157 2024 exam Q1(d)
+  - id: b08
+    concept: genetic_variation
+    question: >-
+      Discuss the decline in genetic diversity in the takahē, including
+      population bottleneck, founder effect, and genetic drift.
+    student_answer: >-
+      The takahē experienced a bottleneck from hunting and habitat loss,
+      reducing the gene pool. Island translocations caused founder effects
+      with small populations. Genetic drift randomly removed alleles in these
+      small populations. Reduced diversity means less adaptability and
+      inbreeding problems. Conservation could involve crossbreeding between
+      populations and genetic analysis to guide breeding.
+    expected_band: M
+    source: NZQA AS91157 2024 exam Q2
+  - id: b09
+    concept: lethal_alleles
+    question: >-
+      Describe what is meant by the term lethal allele.
+    student_answer: >-
+      A lethal allele is a gene that causes death.
+    expected_band: A
+    source: NZQA AS91157 2024 exam Q3(a)
+  - id: b10
+    concept: lethal_alleles
+    question: >-
+      Discuss why the snapdragon allele must be recessive for lethality even
+      though the colour phenotype is dominant, and why dominant lethal alleles
+      are rare but can exist in adult populations.
+    student_answer: >-
+      The golden allele is dominant for colour (Gg = golden) but recessive for
+      lethality because only GG dies. The test cross Gg × gg gives 1:1
+      golden:green, showing surviving golden plants are heterozygous. Aurea ×
+      aurea gives 2:1 not 3:1 because GG dies. If lethality were dominant, Gg
+      would die too. Dominant lethal alleles are rare because they kill before
+      reproduction and get eliminated. They can exist in adults if lethality
+      is delayed past reproductive age, like Huntington's disease, so the
+      allele can be passed on before symptoms appear.
+    expected_band: E
+    source: NZQA AS91157 2024 exam Q3(c)
+  - id: b11
+    concept: cellular_respiration
+    question: >-
+      Write the word equation for aerobic respiration.
+    student_answer: >-
+      Respiration is when you breathe in oxygen and breathe out carbon dioxide.
+    expected_band: N
+    source: iKnow-generated (incorrect — describes breathing, not respiration equation)
+  - id: b12
+    concept: inheritance_patterns
+    question: >-
+      Give the expected phenotype ratio from the F2 cross of BbLl × BbLl.
+    student_answer: >-
+      9:3:3:1.
+    expected_band: A
+    source: NZQA AS91157 2024 exam Q1(c)

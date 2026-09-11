@@ -4,16 +4,41 @@ credential_schema: ncea_v2024
 subject: science
 level: l2
 cluster: biology
-title: NCEA Level 2 Science — Biology
-description: NCEA Level 2 Science Biology topic covering cell structure and function,
-  characteristics of living things, genetics, ecology, and biological processes.
-source: NZQA AS91153 — Biology; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Biology — Life Processes at the Cellular Level & Genetic Variation and Change
+description: >-
+  NCEA Level 2 Biology external achievement standards 91156 "Demonstrate
+  understanding of life processes at the cellular level" and 91157 "Demonstrate
+  understanding of genetic variation and change". Covers cellular respiration
+  (aerobic and anaerobic), photosynthesis (light-dependent and
+  light-independent phases), cell transport (diffusion and surface-area-to-volume
+  ratio), inheritance patterns (complete dominance, co-dominance, sex-linkage),
+  genetic variation (bottleneck, founder effect, genetic drift), and lethal
+  alleles (dominant and recessive lethality). Calibrated to the 2024 external
+  exams, which demand relational and extended-abstract biological reasoning:
+  linking respiration processes to organism behaviour, evaluating leaf
+  adaptations to light availability, discussing SA:V ratio and cell division,
+  and analysing inheritance patterns, genetic diversity loss, and lethal allele
+  mechanisms.
+source: "NZQA AS91156 — Demonstrate understanding of life processes at the cellular level, 2024 exam paper and assessment schedule; NZQA AS91157 — Demonstrate understanding of genetic variation and change, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent biological
+    reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: describes life processes at the cellular level or genetic variation
+    concepts — defines aerobic/anaerobic respiration, identifies photosynthesis
+    stages, describes diffusion, states genotype ratios, defines key genetic terms.
+    Score 7-12.'
+  M: 'Merit: explains how or why life processes occur or genetic variation arises —
+    links respiration type to organism activity, explains photosynthesis phases
+    and chloroplast adaptations, explains SA:V ratio effects on diffusion, explains
+    why males are more susceptible to sex-linked diseases, explains how bottleneck
+    and founder effect reduce genetic diversity. Score 13-18.'
+  E: 'Excellence: discusses and links biological ideas with justification — evaluates
+    advantages/disadvantages of anaerobic vs aerobic respiration for an organism,
+    compares sun vs shade leaf adaptations linking structure to photosynthesis,
+    discusses the relationship between SA:V ratio, diffusion, and cell division,
+    discusses complete dominance vs co-dominance vs sex-linkage, discusses genetic
+    diversity decline and conservation solutions, discusses why lethality is
+    recessive despite dominant phenotype. Score 19-24.'
 status: ready

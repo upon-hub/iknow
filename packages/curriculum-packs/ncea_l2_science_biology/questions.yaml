@@ -1,37 +1,325 @@
 phases:
   anchor:
-    question: List three characteristics shared by all living organisms.
+    question: >-
+      Write the word equation or the chemical equation for aerobic respiration.
     sample_answers:
-      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete waste, move, and obtain nutrition. Any three of these are correct.
-      weak: They are alive because they breathe and eat.
+      strong: >-
+        Glucose + oxygen → carbon dioxide + water + energy (ATP).
+        C6H12O6 + 6O2 → 6CO2 + 6H2O + energy (ATP).
+      weak: >-
+        Respiration is breathing.
   standard_practice:
-    question: Describe the role of the cell membrane and the nucleus in an animal cell.
+    question: >-
+      A cat that is homozygous for black fur (BB) and long tail (LL) is crossed
+      with a cat that is homozygous for brown fur (bb) and short tail (ll).
+      (a) Give the genotype of the F1 generation.
+      (b) Two F1 individuals are crossed. Complete a Punnett square for the F2
+      generation and give the expected phenotype ratio.
     sample_answers:
-      strong: The cell membrane controls what enters and leaves the cell. The nucleus contains genetic material and controls the cell's activities.
-      weak: The nucleus is the brain and the membrane is the skin of the cell.
+      strong: >-
+        (a) All F1 offspring are BbLl (black fur, long tail — both dominant).
+        (b) F1 gametes: BL, Bl, bL, bl. The 4×4 Punnett square produces
+        genotypes BBLL, BBLl, BbLL, BbLl, BBll, Bbll, bbLL, bbLl, bbll in a
+        9:3:3:1 ratio. Phenotype ratio: 9 black long : 3 black short :
+        3 brown long : 1 brown short.
+      weak: >-
+        (a) BbLl. (b) 9:3:3:1.
   transfer_challenge:
-    question: A plant cell and an animal cell both contain mitochondria and a nucleus. Explain why a plant cell can make its own food but an animal cell cannot.
+    question: >-
+      The golden-leaf allele (G) in snapdragons is dominant to the green-leaf
+      allele (g) for colour, but homozygous dominant (GG) plants die because
+      they lack normal chlorophyll development. When two surviving golden-leafed
+      (aurea) plants are crossed, a 2:1 ratio of golden:green is observed instead
+      of the expected 3:1.
+      Discuss why this snapdragon allele must be recessive for lethality even
+      though the colour phenotype is dominant, and explain why dominant lethal
+      alleles are rarer than recessive ones but can sometimes exist in adult
+      populations including humans.
     sample_answers:
-      strong: Plant cells contain chloroplasts with chlorophyll, which trap light energy for photosynthesis. Animal cells lack chloroplasts, so they cannot photosynthesise and must obtain food from other organisms.
-      weak: Plants have chloroplasts and animals don't.
+      strong: >-
+        The golden-leaf allele (G) is dominant for colour because heterozygous
+        (Gg) plants show the golden phenotype. However, lethality is recessive
+        because only homozygous dominant (GG) plants die — heterozygous (Gg)
+        plants survive. If lethality were dominant, heterozygotes would also
+        die, and no golden plants would survive at all. The test cross
+        (Gg × gg) produces a 1:1 golden:green ratio, confirming that surviving
+        golden plants are all heterozygous. When aurea × aurea (Gg × Gg) is
+        crossed, the expected 3:1 ratio becomes 2:1 because the GG class dies.
+        Dominant lethal alleles are rarer because if lethality is expressed
+        before reproductive age, the allele cannot be passed on and is
+        eliminated from the gene pool. However, a dominant lethal allele can
+        persist in adults if the lethality is delayed beyond reproductive age
+        (e.g. Huntington's disease in humans), allowing the allele to be
+        transmitted before symptoms appear.
+      weak: >-
+        The allele is dominant for colour but recessive for lethality because
+        only GG plants die. Dominant lethal alleles are rare because they kill
+        the organism.
 concepts:
-  biology:
-    explanation: Biology at this level connects structures with functions across cells, tissues, organs, and systems. Enzymes are proteins that speed up specific reactions by lowering activation energy; they have an active site shaped for their substrate. Photosynthesis converts light energy into chemical energy, while respiration releases stored energy in cells.
-    worked_example: 'Explain why enzymes are described as specific.
-
-      Step 1: Enzymes have a unique active site shaped for one substrate or a small group of similar substrates.
-
-      Step 2: Only the correct substrate fits and forms an enzyme-substrate complex.
-
-      Step 3: This is often modelled as a lock-and-key fit; a changed shape or temperature can denature the enzyme.'
-    your_turn_question: Describe how temperature affects enzyme activity and explain what happens at very high temperatures.
-    verification_question: What part of an enzyme binds to the substrate?
+  cellular_respiration:
+    explanation: >-
+      Aerobic respiration takes place in the mitochondria and requires oxygen.
+      Glucose is completely broken down to produce carbon dioxide, water, and
+      36 ATP per glucose molecule. Anaerobic respiration takes place in the
+      cytoplasm without oxygen, producing lactic acid and only 2 ATP per
+      glucose. Anaerobic respiration is faster but less efficient and cannot
+      be sustained due to lactic acid build-up. Both processes produce ATP
+      (energy) but differ in efficiency, speed, location, and waste products.
+    worked_example: >-
+      Discuss aerobic and anaerobic respiration in the Brazilian wandering
+      spider, linking each type to its activities.
+      Step 1: Aerobic respiration occurs in the mitochondria, producing 36 ATP
+      per glucose. It is used during normal, sustained activity like searching
+      for prey.
+      Step 2: Anaerobic respiration occurs in the cytoplasm, producing only 2
+      ATP per glucose but very quickly. It is used during high-speed attack or
+      escape (up to 50 cm/s) when oxygen cannot be delivered to muscles fast
+      enough.
+      Step 3: Anaerobic respiration cannot be sustained because lactic acid
+      builds up in the muscles. After escaping, the spider returns to aerobic
+      respiration to clear the lactic acid.
+      Step 4: The advantage of anaerobic is speed; the advantage of aerobic is
+      efficiency and sustainability. The spider needs both systems.
+    your_turn_question: >-
+      A sprint cheetah uses anaerobic respiration during a 60-second chase and
+      aerobic respiration during recovery. Explain why the cheetah cannot
+      sustain anaerobic respiration for longer than about a minute, and why
+      aerobic respiration is essential for recovery.
+    verification_question: >-
+      Why can anaerobic respiration only be carried out for short periods of
+      time, and what must the organism do afterwards?
     hint_ladder:
-    - Enzymes are proteins with a specific 3D shape.
-    - The active site is the region where the substrate fits.
-    - Higher temperature increases collisions up to an optimum.
-    - Above the optimum, bonds break and the enzyme denatures, so activity falls.
-    source_ref: NZQA AS91153 — Biology; iKnow generated content pending official verification
-    standard_code: '91153'
+      - 'State where each type of respiration occurs: cytoplasm (anaerobic) vs mitochondria (aerobic).'
+      - 'Compare ATP yield: 2 ATP (anaerobic) vs 36 ATP (aerobic) per glucose.'
+      - 'Explain why lactic acid build-up limits anaerobic respiration duration.'
+      - 'Discuss why both systems are needed: speed for escape, efficiency for sustained activity.'
+    source_ref: NZQA AS91156 2024 exam, Question One (a) and (b)
+    standard_code: AS91156-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  photosynthesis:
+    explanation: >-
+      Photosynthesis is the process by which plants use light energy, water,
+      and carbon dioxide to produce glucose and oxygen. The light-dependent
+      phase occurs in the thylakoid membranes of the chloroplast, where
+      chlorophyll absorbs light energy and splits water into oxygen and
+      hydrogen, producing ATP and NADPH. The light-independent phase (Calvin
+      cycle) occurs in the stroma, where carbon dioxide is fixed and combined
+      with hydrogen to produce glucose using the energy stored from the
+      light-dependent phase. Shade leaves have more and larger chloroplasts to
+      maximise light capture in low-light conditions; sun leaves have fewer and
+      smaller chloroplasts because light is abundant.
+    worked_example: >-
+      Evaluate how leaf structure and chloroplast number and size are
+      influenced by light availability.
+      Step 1: Photosynthesis has two phases — light-dependent (thylakoid
+      membranes, chlorophyll splits water) and light-independent (stroma, CO2
+      fixed to glucose).
+      Step 2: Shade leaves receive less light, so they have more and larger
+      chloroplasts to trap as much light as possible, maximising
+      photosynthesis.
+      Step 3: Sun leaves receive abundant light, so fewer and smaller
+      chloroplasts suffice. They are smaller with a reduced surface area to
+      protect against water loss.
+      Step 4: Shade leaves have thinner cuticles and larger stomata, so they
+      lose water more quickly than sun leaves under the same conditions, but
+      their sheltered habitat reduces this risk.
+    your_turn_question: >-
+      A plant grown in deep shade is moved to full sunlight. Explain how its
+      leaf structure (chloroplast number, leaf size, stomata) might be
+      disadvantaged compared to a plant already growing in full sun.
+    verification_question: >-
+      Where do the light-dependent and light-independent phases of
+      photosynthesis occur, and what does each phase produce?
+    hint_ladder:
+      - 'Identify the two phases and their locations in the chloroplast.'
+      - 'Describe what happens in each phase: light splits water (dependent), CO2 fixed to glucose (independent).'
+      - 'Explain why shade leaves need more chloroplasts: less light available, more chlorophyll needed.'
+      - 'Discuss water loss differences: shade leaves have thinner cuticles and larger stomata.'
+    source_ref: NZQA AS91156 2024 exam, Question Two (a) and (b)
+    standard_code: AS91156-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  cell_transport:
+    explanation: >-
+      Diffusion is the passive movement of molecules from a region of higher
+      concentration to a region of lower concentration down the concentration
+      gradient. It requires no energy input. As a cell grows, its volume
+      increases faster than its surface area, so the surface area to volume
+      (SA:V) ratio decreases. A smaller SA:V ratio means diffusion cannot
+      efficiently transport materials in and out of the cell. When the SA:V
+      ratio becomes too small, the cell must divide to produce two smaller
+      cells with larger SA:V ratios, restoring effective diffusion. Cell
+      division rates are high during growth (foetus development, adolescent
+      growth spurts, spring budding) and repair (injury recovery).
+    worked_example: >-
+      Evaluate the impact of changes in SA:V ratio on diffusion and why this
+      triggers cell division.
+      Step 1: Diffusion moves substances (O2, CO2, nutrients, waste) in and
+      out of cells passively, down the concentration gradient.
+      Step 2: As a cell grows, volume increases faster than surface area, so
+      SA:V ratio decreases. A cube with side 1 has SA:V = 6:1; with side 2,
+      SA:V = 3:1; with side 3, SA:V = 2:1.
+      Step 3: A low SA:V ratio means not enough surface area for diffusion to
+      meet the cell's metabolic needs. CO2 cannot diffuse out fast enough;
+      O2 and nutrients cannot diffuse in fast enough.
+      Step 4: The cell divides (mitosis) to produce two smaller cells, each
+      with a higher SA:V ratio, restoring efficient diffusion. Examples:
+      foetal growth, adolescent growth spurts, plant bud formation in spring,
+      wound healing.
+    your_turn_question: >-
+      Calculate the SA:V ratio for a cube-shaped cell with side length 4 units
+      and one with side length 1 unit. Use these to explain why cells remain
+      small.
+    verification_question: >-
+      What happens to the surface area to volume ratio as a cell grows, and
+      why does this matter for diffusion?
+    hint_ladder:
+      - 'Define diffusion: movement from high to low concentration, passive, no energy.'
+      - 'Calculate SA and V for a cube: SA = 6s^2, V = s^3, ratio = 6/s.'
+      - 'Explain that as s increases, the ratio 6/s decreases, so diffusion becomes less efficient.'
+      - 'Link to cell division: dividing restores high SA:V ratio; give growth and repair examples.'
+    source_ref: NZQA AS91156 2024 exam, Question Three
+    standard_code: AS91156-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  inheritance_patterns:
+    explanation: >-
+      Complete dominance occurs when the dominant allele completely masks the
+      recessive allele in heterozygotes. Co-dominance occurs when both alleles
+      are expressed equally in the heterozygote (e.g. tortoiseshell cats: Ff
+      produces both orange and non-orange patches). Sex-linked genes are
+      located on the X chromosome. Females (XX) have two alleles and can be
+      homozygous or heterozygous; males (XY) have only one X chromosome and
+      therefore only one allele. This means males cannot be carriers of
+      X-linked recessive conditions — a single recessive allele always results
+      in the phenotype, making males more susceptible to recessive sex-linked
+      diseases. Females can be carriers (heterozygous) without showing symptoms.
+    worked_example: >-
+      Evaluate the inheritance patterns in cats, including complete dominance,
+      co-dominance, and sex-linkage.
+      Step 1: Black fur (B) is completely dominant over brown fur (b). A cross
+      of BBLL × bbll produces F1 all BbLl (black, long-tailed).
+      Step 2: F1 × F1 gives a 9:3:3:1 phenotype ratio in the F2 generation
+      (9 black long : 3 black short : 3 brown long : 1 brown short).
+      Step 3: Orange fur (F) is co-dominant with non-orange (f) and is
+      X-linked. Females (XX) can be FF (orange), ff (non-orange), or Ff
+      (tortoiseshell — both colours expressed). Males (XY) can only be
+      X(F)Y (orange) or X(f)Y (non-orange) — they have one X, so cannot
+      be tortoiseshell.
+      Step 4: Males are more susceptible to recessive sex-linked diseases
+      because they have only one X chromosome. A female heterozygous for a
+      recessive disease allele is a carrier (protected by her second X), but
+      a male with the same allele always expresses the disease.
+    your_turn_question: >-
+      A female cat that is tortoiseshell (X(F)X(f)) is crossed with a
+      non-orange male (X(f)Y). Give the expected genotype and phenotype ratios
+      for their offspring, and explain why no male offspring can be
+      tortoiseshell.
+    verification_question: >-
+      Why can female cats be tortoiseshell but male cats cannot?
+    hint_ladder:
+      - 'State the difference between complete dominance and co-dominance.'
+      - 'Explain that the orange fur gene is on the X chromosome: females have two Xs, males have one.'
+      - 'Females can be Ff (both alleles expressed = tortoiseshell); males have only one allele.'
+      - 'Discuss why males are more susceptible to recessive sex-linked diseases: no second X to mask.'
+    source_ref: NZQA AS91157 2024 exam, Question One (a), (b), (c), and (d)
+    standard_code: AS91157-1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  genetic_variation:
+    explanation: >-
+      A population bottleneck is an event that drastically reduces population
+      size, reducing the gene pool and genetic variation. The founder effect
+      occurs when a new population is established by a small number of
+      individuals from a larger population, leading to reduced genetic
+      diversity and different allele frequencies. Genetic drift is the random
+      change in allele frequencies due to chance events, which can cause
+      alleles to disappear completely. In small populations, the loss of even
+      a few individuals has a large impact. Reduced genetic diversity limits
+      adaptability to environmental changes and new diseases, increases
+      inbreeding, and raises extinction risk. Genetic diversity can be improved
+      through crossbreeding between isolated populations and human-assisted
+      translocation to facilitate gene flow.
+    worked_example: >-
+      Discuss the decline in genetic diversity in the takahē.
+      Step 1: The takahē population experienced an extreme bottleneck during
+      the last ice age and from hunting, predators, and habitat destruction.
+      This drastically reduced the gene pool and led to allele loss and
+      fixation.
+      Step 2: Island translocations created founder populations from very few
+      individuals, further reducing genetic diversity. These small populations
+      experienced genetic drift — random loss of alleles — causing some alleles
+      to become fixed.
+      Step 3: Reduced diversity means individuals have similar genotypes,
+      reducing the ability to adapt to environmental changes or new diseases.
+      Inbreeding reduces fitness and fertility, increasing extinction risk.
+      Step 4: Genetic diversity can be improved by bringing individuals from
+      isolated populations together to breed (gene flow), and by using genetic
+      analysis to identify individuals with rare or favourable alleles for
+      breeding programmes.
+    your_turn_question: >-
+      A population of 50 birds is reduced to 5 individuals by a disease.
+      Explain how this bottleneck and subsequent genetic drift would affect
+      the population's genetic diversity, and propose two realistic
+      conservation strategies to improve it.
+    verification_question: >-
+      What is the difference between a population bottleneck and the founder
+      effect, and how does genetic drift affect small populations?
+    hint_ladder:
+      - 'Define bottleneck, founder effect, and genetic drift with key terms.'
+      - 'Explain how each process reduces genetic diversity: fewer alleles, random loss, fixation.'
+      - 'Explain why reduced diversity is a problem: less adaptability, inbreeding, extinction risk.'
+      - 'Discuss solutions: crossbreeding, translocation, genetic analysis to guide breeding programmes.'
+    source_ref: NZQA AS91157 2024 exam, Question Two
+    standard_code: AS91157-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  lethal_alleles:
+    explanation: >-
+      A lethal allele is a version of a gene that prevents development or
+      causes the death of an organism under certain conditions. In snapdragons,
+      the golden-leaf allele (G) is dominant for colour but recessive for
+      lethality: heterozygous (Gg) plants survive and are golden, but
+      homozygous dominant (GG) plants die because they lack normal chlorophyll
+      development. A cross of Gg × Gg produces a 2:1 golden:green ratio
+      instead of the expected 3:1, because the GG class does not survive.
+      Dominant lethal alleles are rarer than recessive ones because if the
+      allele kills before reproductive age, it cannot be passed on and is
+      eliminated from the gene pool. However, a dominant lethal allele can
+      persist in adults if lethality is delayed beyond reproductive age (e.g.
+      Huntington's disease), allowing transmission before symptoms appear.
+    worked_example: >-
+      Show the test cross between a green-leaf plant (gg) and a surviving
+      golden-leaf plant (Gg), and discuss why lethality is recessive.
+      Step 1: Punnett square for gg × Gg:
+      Gametes: G, g from the golden parent; g, g from the green parent.
+      Offspring: Gg, Gg, gg, gg → genotype ratio 1:1 Gg:gg, phenotype ratio
+      1:1 golden:green.
+      Step 2: The golden parent must be heterozygous (Gg) because all surviving
+      golden plants are heterozygous — homozygous dominant (GG) plants die.
+      Step 3: Lethality is recessive because only GG (two copies) causes death.
+      If lethality were dominant, Gg heterozygotes would also die, and no
+      golden plants would survive.
+      Step 4: In an aurea × aurea cross (Gg × Gg), expected 3:1 becomes 2:1
+      because GG (1/4) dies. Dominant lethal alleles are rare because they
+      eliminate themselves from the gene pool if expressed before
+      reproduction, but can persist if lethality is delayed (e.g. Huntington's
+      disease in humans).
+    your_turn_question: >-
+      In a cross between two surviving golden-leaf snapdragons (Gg × Gg),
+      explain why the observed phenotype ratio is 2:1 golden:green instead of
+      the expected 3:1, and draw the Punnett square showing which genotype
+      does not survive.
+    verification_question: >-
+      Why do we say that lethality in the snapdragon is recessive even though
+      the golden-leaf phenotype is dominant?
+    hint_ladder:
+      - 'Define lethal allele: a gene version that causes death or prevents development.'
+      - 'Draw the Punnett square for Gg × gg: 1:1 Gg:gg, 1:1 golden:green.'
+      - 'Explain why lethality is recessive: only GG dies, Gg survives. If dominant, Gg would die too.'
+      - 'Discuss why dominant lethal alleles are rare but can exist in adults if delayed past reproduction.'
+    source_ref: NZQA AS91157 2024 exam, Question Three (a), (b), and (c)
+    standard_code: AS91157-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

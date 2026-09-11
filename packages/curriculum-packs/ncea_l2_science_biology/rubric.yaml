@@ -1,19 +1,49 @@
 criteria:
-- id: biology_conceptual_understanding
-  concept: biology
-  description: Demonstrate understanding of biology ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple biology ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91153'
-  source_ref: NZQA AS91153 — Biology; iKnow generated content pending official verification
-- id: biology_problem_solving
-  concept: biology
-  description: Apply biology knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91153'
-  source_ref: NZQA AS91153 — Biology; iKnow generated content pending official verification
+  - id: cellular_respiration
+    concept: cellular_respiration
+    description: Describe and compare aerobic and anaerobic respiration, linking each to organism activity.
+    achieved: States the word or chemical equation for aerobic respiration, identifies where anaerobic and aerobic respiration occur in the cell.
+    merit: Explains the advantages and disadvantages of anaerobic and aerobic respiration, linking oxygen availability and ATP yield to organism activity.
+    excellence: Discusses why an organism uses both anaerobic and aerobic respiration, linking each type to specific behaviours (e.g. high-speed escape vs sustained movement) with full justification.
+    standard_code: AS91156-1
+    source_ref: NZQA AS91156 2024 exam, Question One (a) and (b)
+  - id: photosynthesis
+    concept: photosynthesis
+    description: Describe the key stages of photosynthesis and evaluate leaf adaptations to light availability.
+    achieved: States the word or chemical equation for photosynthesis, labels chloroplast parts, identifies light-dependent and light-independent phases.
+    merit: Explains the light-dependent and light-independent phases with their locations in the chloroplast, and explains why shade leaves have more and larger chloroplasts.
+    excellence: Discusses how leaf structure, chloroplast size and number, and stomata distribution are influenced by light availability, comparing and contrasting sun and shade leaves.
+    standard_code: AS91156-2
+    source_ref: NZQA AS91156 2024 exam, Question Two (a) and (b)
+  - id: cell_transport
+    concept: cell_transport
+    description: Explain diffusion and the relationship between surface area to volume ratio and cell division.
+    achieved: Defines diffusion as movement from high to low concentration, states that diffusion is passive, identifies that smaller cells have higher SA:V ratio.
+    merit: Explains how SA:V ratio changes as a cell grows and why this affects the movement of substances into and out of the cell, and why cells must divide.
+    excellence: Discusses the linked relationship between SA:V ratio, diffusion efficiency, and the initiation of cell division, with examples of high cell division rates in plants and animals.
+    standard_code: AS91156-3
+    source_ref: NZQA AS91156 2024 exam, Question Three
+  - id: inheritance_patterns
+    concept: inheritance_patterns
+    description: Evaluate complete dominance, co-dominance, and sex-linked inheritance patterns.
+    achieved: States the F1 genotype from a dihybrid cross, completes a Punnett square for the F2 generation, gives the expected phenotype ratio.
+    merit: Explains why female cats can have tortoiseshell fur but males cannot, and explains the difference between dominant and recessive sex-linked genes.
+    excellence: Discusses complete dominance and co-dominance inheritance patterns, and compares dominant and recessive sex-linked genes with reference to why males inherit recessive sex-linked diseases more frequently.
+    standard_code: AS91157-1
+    source_ref: NZQA AS91157 2024 exam, Question One (a), (b), (c), and (d)
+  - id: genetic_variation
+    concept: genetic_variation
+    description: Discuss how population bottleneck, founder effect, and genetic drift reduce genetic diversity.
+    achieved: Defines population bottleneck, founder effect, genetic drift, gene pool, and genetic diversity.
+    merit: Explains how each process (bottleneck, founder effect, genetic drift) impacts the genetic diversity of a population, and explains why reduced diversity is a problem.
+    excellence: Discusses the impacts of at least two of the three processes on genetic diversity with reference to a specific species, and discusses a realistic way to improve genetic diversity in the future.
+    standard_code: AS91157-2
+    source_ref: NZQA AS91157 2024 exam, Question Two
+  - id: lethal_alleles
+    concept: lethal_alleles
+    description: Explain lethal alleles and discuss why lethality can be recessive despite a dominant phenotype.
+    achieved: Describes what a lethal allele is, completes a Punnett square for a test cross, gives genotype and phenotype ratios.
+    merit: Explains how the test cross shows that the snapdragon allele must be recessive for lethality even though the colour phenotype is dominant, and explains how a dominant lethal allele can exist in an adult.
+    excellence: Discusses the inheritance of leaf colour in snapdragons using Punnett squares and ratios to support the discussion, and compares the rarity of dominant vs recessive lethal alleles and their existence in adult organisms.
+    standard_code: AS91157-3
+    source_ref: NZQA AS91157 2024 exam, Question Three (a), (b), and (c)

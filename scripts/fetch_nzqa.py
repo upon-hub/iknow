@@ -47,6 +47,8 @@ SUBJECTS = {
     "91173": ("Physics", "02"),
     # Level 2 — Science (Biology / Chemistry / Earth & Space)
     "91153": ("Biology", "02"),
+    "91156": ("Biology", "02"),
+    "91157": ("Biology", "02"),
     "91164": ("Chemistry", "02"),
     "91191": ("Earth and Space Science", "02"),
     "91192": ("Earth and Space Science", "02"),

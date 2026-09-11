@@ -1,16 +1,217 @@
 exemplars:
-- id: ex_biology_high
-  concept: biology
-  band: E
-  question: Explain the importance of surface area to volume ratio for single-celled
-    organisms.
-  answer: A high surface area to volume ratio allows efficient exchange of substances
-    with the environment. As a cell grows, its volume increases faster than its surface
-    area, limiting diffusion; this is why large organisms need specialised exchange
-    surfaces.
-- id: ex_biology_mid
-  concept: biology
-  band: M
-  question: State the function of mitochondria in a cell.
-  answer: Mitochondria carry out aerobic respiration, releasing energy from glucose
-    for the cell's activities.
+  - id: ex_resp_A
+    concept: cellular_respiration
+    band: A
+    question: >-
+      Write the word equation or the chemical equation for aerobic respiration.
+    answer: >-
+      Glucose + oxygen → carbon dioxide + water + energy (ATP).
+      C6H12O6 + 6O2 → 6CO2 + 6H2O + energy (ATP).
+  - id: ex_resp_M
+    concept: cellular_respiration
+    band: M
+    question: >-
+      Explain the advantages and disadvantages of anaerobic and aerobic
+      respiration for the Brazilian wandering spider during prey capture and
+      escape.
+    answer: >-
+      Anaerobic respiration occurs in the cytoplasm and produces ATP very
+      quickly without needing oxygen, which is an advantage during high-speed
+      attack or escape. However, it produces only 2 ATP per glucose and lactic
+      acid builds up, so it cannot be sustained. Aerobic respiration occurs in
+      the mitochondria, produces 36 ATP per glucose, and can be sustained for
+      prolonged activity, but it is slower because oxygen must be delivered to
+      cells. The spider needs both: anaerobic for bursts of speed, aerobic for
+      sustained movement and recovery.
+  - id: ex_resp_E
+    concept: cellular_respiration
+    band: E
+    question: >-
+      Discuss why the Brazilian wandering spider can only carry out anaerobic
+      respiration for short periods when attacking or escaping, and evaluate
+      the advantages and disadvantages of using both respiration types.
+    answer: >-
+      During high-speed movement (up to 50 cm/s), the spider's muscles need
+      ATP faster than aerobic respiration can supply it, because oxygen cannot
+      be transported to muscle cells quickly enough. Anaerobic respiration in
+      the cytoplasm provides rapid ATP without oxygen, enabling explosive
+      speed. However, it produces only 2 ATP per glucose and generates lactic
+      acid, which accumulates and becomes toxic, preventing muscles from
+      working efficiently — hence it can only be sustained briefly. After
+      escape or attack, the spider switches to aerobic respiration in the
+      mitochondria, which produces 36 ATP per glucose, clears lactic acid, and
+      sustains slower-paced metabolism. The advantage of anaerobic is speed;
+      its disadvantage is inefficiency and toxicity. The advantage of aerobic
+      is efficiency and sustainability; its disadvantage is slower ATP
+      delivery. Both systems are necessary and complementary.
+  - id: ex_photo_A
+    concept: photosynthesis
+    band: A
+    question: >-
+      Label the key parts of the chloroplast and state the equation for
+      photosynthesis.
+    answer: >-
+      6CO2 + 6H2O → C6H12O6 + 6O2. Key parts: thylakoid membranes (site of
+      light-dependent phase), stroma (site of light-independent phase),
+      chlorophyll (pigment that absorbs light).
+  - id: ex_photo_M
+    concept: photosynthesis
+    band: M
+    question: >-
+      Explain why shade leaves have more and larger chloroplasts than sun
+      leaves, linking this to photosynthesis.
+    answer: >-
+      Shade leaves receive less sunlight, so there is less energy available
+      for photosynthesis. To maximise light capture, shade leaves have more
+      and larger chloroplasts with more chlorophyll, increasing the surface
+      area for light absorption. Sun leaves receive abundant high-intensity
+      light, so fewer and smaller chloroplasts are sufficient to capture the
+      energy needed for photosynthesis.
+  - id: ex_photo_E
+    concept: photosynthesis
+    band: E
+    question: >-
+      Evaluate how leaf structure, chloroplast size and number, and stomata
+      distribution are influenced by light availability, comparing sun and
+      shade leaves.
+    answer: >-
+      Photosynthesis occurs in two phases: the light-dependent phase in the
+      thylakoid membranes (chlorophyll absorbs light, splits water into oxygen
+      and hydrogen, produces ATP and NADPH) and the light-independent phase in
+      the stroma (CO2 is fixed and combined with hydrogen to produce glucose).
+      Shade leaves have larger and more numerous chloroplasts to trap maximum
+      light in low-light conditions, compensating for reduced light intensity.
+      Sun leaves have fewer, smaller chloroplasts since light is abundant;
+      their smaller leaf size reduces surface area and water loss. Shade leaves
+      have thinner cuticles and larger, fewer stomata, causing greater water
+      loss under the same conditions, but their sheltered habitat mitigates
+      this. Sun leaves have thicker cuticles and smaller, denser stomata to
+      conserve water in exposed, windy conditions. These structural differences
+      represent adaptations that optimise photosynthesis while balancing water
+      conservation in each environment.
+  - id: ex_cell_A
+    concept: cell_transport
+    band: A
+    question: >-
+      Define diffusion and state whether it requires energy.
+    answer: >-
+      Diffusion is the movement of molecules from a region of higher
+      concentration to a region of lower concentration down the concentration
+      gradient. It is a passive process and requires no energy input from the
+      organism.
+  - id: ex_cell_E
+    concept: cell_transport
+    band: E
+    question: >-
+      Discuss the relationship between surface area to volume ratio, diffusion,
+      and the initiation of cell division, with examples.
+    answer: >-
+      As a cell grows, volume increases faster than surface area, so the SA:V
+      ratio decreases. A lower SA:V ratio means there is insufficient surface
+      area for diffusion to meet the cell's metabolic needs — oxygen and
+      nutrients cannot diffuse in fast enough, and waste (e.g. CO2) cannot
+      diffuse out fast enough. When the SA:V ratio becomes too small, the cell
+      divides by mitosis to produce two smaller cells, each with a higher SA:V
+      ratio, restoring efficient diffusion. For example, CO2 must diffuse into
+      leaf cells fast enough for photosynthesis; O2 must diffuse into muscle
+      cells for respiration. Cell division rates are high during foetal
+      development, adolescent growth spurts, spring budding in plants, and
+      wound healing — all situations where rapid cell production is needed to
+      sustain growth or repair while maintaining effective diffusion.
+  - id: ex_inherit_A
+    concept: inheritance_patterns
+    band: A
+    question: >-
+      A cat homozygous for black fur and long tail (BBLL) is crossed with a cat
+      homozygous for brown fur and short tail (bbll). Give the F1 genotype and
+      the F2 phenotype ratio.
+    answer: >-
+      F1 genotype: BbLl (all black, long-tailed). F2 phenotype ratio: 9 black
+      long : 3 black short : 3 brown long : 1 brown short (9:3:3:1).
+  - id: ex_inherit_M
+    concept: inheritance_patterns
+    band: M
+    question: >-
+      Explain why female cats can have tortoiseshell fur but male cats cannot.
+    answer: >-
+      The orange fur gene is located on the X chromosome and shows
+      co-dominance. Females have two X chromosomes, so they can be FF (orange),
+      ff (non-orange), or Ff (tortoiseshell — both orange and non-orange
+      patches expressed). Males have only one X chromosome (XY), so they can
+      only carry one allele — either F (orange) or f (non-orange). With only
+      one allele, males cannot display the co-dominant tortoiseshell phenotype.
+  - id: ex_inherit_E
+    concept: inheritance_patterns
+    band: E
+    question: >-
+      Discuss complete dominance, co-dominance, and sex-linkage in cats, and
+      explain why males are more susceptible to recessive sex-linked diseases.
+    answer: >-
+      Complete dominance: black fur (B) completely masks brown fur (b) in
+      heterozygotes. Co-dominance: the orange fur allele (F) and non-orange
+      allele (f) are both expressed in heterozygous females (Ff), producing
+      tortoiseshell fur. Sex-linkage: the orange gene is on the X chromosome.
+      Females (XX) have two alleles and can be FF, ff, or Ff; males (XY) have
+      one allele and can only be orange or non-orange. For recessive sex-linked
+      diseases, males are more susceptible because they have only one X
+      chromosome — a single recessive disease allele always results in the
+      disease phenotype. Females have two X chromosomes, so a heterozygous
+      female is a carrier protected by her second normal allele. This means
+      recessive sex-linked diseases are more common in males.
+  - id: ex_genvar_A
+    concept: genetic_variation
+    band: A
+    question: >-
+      Define population bottleneck, founder effect, and genetic drift.
+    answer: >-
+      Population bottleneck: an event that drastically reduces population size,
+      reducing the gene pool. Founder effect: loss of genetic variation when a
+      new population is established by a small number of individuals from a
+      larger population. Genetic drift: random change in allele frequencies in
+      a population due to chance events.
+  - id: ex_genvar_M
+    concept: genetic_variation
+    band: M
+    question: >-
+      Explain how population bottleneck, founder effect, and genetic drift have
+      impacted the genetic diversity of the takahē.
+    answer: >-
+      The takahē population was reduced to near extinction by hunting,
+      predators, and habitat destruction, creating an extreme bottleneck that
+      reduced the gene pool and caused allele loss and fixation. Island
+      translocations created founder populations from very few individuals,
+      further reducing genetic diversity. In these small island populations,
+      genetic drift caused random loss of alleles, and some became fixed. The
+      combined effect is that island populations have significantly lower
+      genetic variation and different gene frequencies compared to the main
+      Fiordland population.
+  - id: ex_lethal_A
+    concept: lethal_alleles
+    band: A
+    question: >-
+      Describe what is meant by the term lethal allele.
+    answer: >-
+      A lethal allele is a version of a gene that, in some conditions, may
+      prevent development or cause the death of an organism.
+  - id: ex_lethal_E
+    concept: lethal_alleles
+    band: E
+    question: >-
+      Discuss why the snapdragon's golden-leaf allele must be recessive for
+      lethality even though the colour phenotype is dominant, and explain why
+      dominant lethal alleles are rare but can exist in adult populations.
+    answer: >-
+      The golden-leaf allele (G) is dominant for colour because heterozygous
+      (Gg) plants show golden leaves. However, lethality is recessive because
+      only homozygous dominant (GG) plants die — they lack normal chlorophyll
+      development. The test cross (Gg × gg) produces a 1:1 golden:green ratio,
+      confirming that all surviving golden plants are heterozygous. When aurea
+      × aurea (Gg × Gg) is crossed, the expected 3:1 ratio becomes 2:1 because
+      the GG class (1/4 of offspring) does not survive. If lethality were
+      dominant, heterozygotes would also die, and no golden plants would
+      survive at all. Dominant lethal alleles are rarer than recessive ones
+      because if the allele kills before reproductive age, it cannot be passed
+      on and is eliminated from the gene pool. However, a dominant lethal
+      allele can persist in adults if the lethality is delayed beyond
+      reproductive age (e.g. Huntington's disease in humans), allowing the
+      allele to be transmitted to offspring before symptoms appear.
