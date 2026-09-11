@@ -1,13 +1,116 @@
 exemplars:
-- id: ex_algebra_high
-  concept: algebra
-  band: E
-  question: Solve 3(x - 2) = 2x + 5 and explain each step.
-  answer: 'Expand: 3x - 6 = 2x + 5. Subtract 2x: x - 6 = 5. Add 6: x = 11. Check:
-    3(11 - 2) = 27 and 2(11) + 5 = 27, so the solution is correct.'
-- id: ex_algebra_mid
-  concept: algebra
-  band: M
-  question: Factorise x² + 5x + 6.
-  answer: 'Find two numbers that multiply to 6 and add to 5: 2 and 3. Therefore x²
-    + 5x + 6 = (x + 2)(x + 3).'
+  - id: ex_rect_A
+    concept: rectangular_form
+    band: A
+    question: >-
+      Write i / (2k + i) in the form a + bi, where a, b, and k are real
+      numbers, giving your answer in terms of k.
+    answer: >-
+      Multiply by (2k - i)/(2k - i): i(2k - i) / (4k^2 + 1) = (2ki + 1) / (4k^2 + 1)
+      = 1/(4k^2 + 1) + (2k)/(4k^2 + 1) i.
+  - id: ex_rect_M
+    concept: rectangular_form
+    band: M
+    question: >-
+      Given that w / (w + i) = 2 - i, find w. Then find |w|.
+    answer: >-
+      w = (w + i)(2 - i) = 2w - wi + 2i + 1. So w - 2w + wi = 1 + 2i,
+      giving w(-1 + i) = 1 + 2i, so w = (1 + 2i)/(-1 + i) = (1 + 2i)(-1 - i)/2
+      = (-1 - i - 2i + 2)/2 = (1 - 3i)/2 = 1/2 - 3/2 i. Then
+      |w| = sqrt(1/4 + 9/4) = sqrt(10/4) = sqrt(10)/2.
+  - id: ex_polar_A
+    concept: polar_form_demoivre
+    band: A
+    question: >-
+      If z = m cis(n pi / 5), find z^15 in polar form in terms of m and n.
+    answer: >-
+      By De Moivre's theorem: z^15 = m^15 cis(15 * n pi / 5) = m^15 cis(3n pi).
+  - id: ex_polar_E
+    concept: polar_form_demoivre
+    band: E
+    question: >-
+      Solve the equation z^4 + 81k^8 = 0, where k is a real constant. Give
+      your solutions in polar form in terms of k.
+    answer: >-
+      z^4 = -81k^8 = 81k^8 cis(pi). The four roots are z_j = 3k^2 cis((pi + 2j pi)/4)
+      for j = 0, 1, 2, 3. So z1 = 3k^2 cis(pi/4), z2 = 3k^2 cis(3pi/4),
+      z3 = 3k^2 cis(5pi/4) = 3k^2 cis(-3pi/4), z4 = 3k^2 cis(7pi/4) = 3k^2 cis(-pi/4).
+  - id: ex_poly_A
+    concept: polynomial_complex_roots
+    band: A
+    question: >-
+      Given that x + 3 is a factor of x^3 + px^2 + 5x - 12, find the value
+      of p.
+    answer: >-
+      f(-3) = 0: -27 + 9p - 15 - 12 = 0, so 9p = 54, giving p = 6.
+  - id: ex_poly_M
+    concept: polynomial_complex_roots
+    band: M
+    question: >-
+      One solution of 2z^3 + dz^2 + 140z - 200 = 0 is z = 6 - 2i. If d is
+      real, find d and the other two solutions.
+    answer: >-
+      Conjugate root: z2 = 6 + 2i. Quadratic factor: z^2 - 12z + 40.
+      f(z) = (2z - 5)(z^2 - 12z + 40), so d = -29 and z3 = 5/2.
+  - id: ex_loci_A
+    concept: argand_loci
+    band: A
+    question: >-
+      The locus |z - i| = |z + 1| is a straight line. Find the gradient of
+      that line.
+    answer: >-
+      Let z = x + yi. Then x^2 + (y-1)^2 = (x+1)^2 + y^2. Expanding:
+      x^2 + y^2 - 2y + 1 = x^2 + 2x + 1 + y^2. So -2y = 2x, y = -x.
+      Gradient is -1.
+  - id: ex_loci_E
+    concept: argand_loci
+    band: E
+    question: >-
+      The locus of z is |z - 1 - 7i| = 2|z - 4 - 4i|. The complex number
+      u = 3 + di lies on this locus. Find the Cartesian equation in the form
+      (x - a)^2 + (y - b)^2 = k, and find the complex number(s) u.
+    answer: >-
+      Let z = x + yi. (x-1)^2 + (y-7)^2 = 4((x-4)^2 + (y-4)^2). Expanding and
+      simplifying: x^2 - 10x + y^2 - 6y + 26 = 0, so (x-5)^2 + (y-3)^2 = 8.
+      With x = 3: 4 + (y-3)^2 = 8, so (y-3)^2 = 4, y = 5 or y = 1.
+      So u = 3 + 5i or u = 3 + i.
+  - id: ex_proof_M
+    concept: modulus_quotient_proofs
+    band: M
+    question: >-
+      Let u = 2 + 3ki and v = 4 + 5ki. Compute w = u/v and write it in
+      rectangular form.
+    answer: >-
+      w = (2 + 3ki)(4 - 5ki) / (16 + 25k^2) = ((8 + 15k^2) + 2ki) / (16 + 25k^2)
+      = (8 + 15k^2)/(16 + 25k^2) + (2k)/(16 + 25k^2) i.
+  - id: ex_proof_E
+    concept: modulus_quotient_proofs
+    band: E
+    question: >-
+      Show that w = u/v where u = 2 + 3ki and v = 4 + 5ki will not lie on
+      the line y = x for any value of k.
+    answer: >-
+      Setting real part = imaginary part: 15k^2 - 2k + 8 = 0. Discriminant
+      = 4 - 480 = -476 < 0, so no real k satisfies this. Therefore w cannot
+      lie on y = x for any value of k.
+  - id: ex_identity_M
+    concept: algebraic_identities_complex
+    band: M
+    question: >-
+      Given that x + 1/x = p, find x^3 + 1/x^3 in terms of p. Show your
+      working.
+    answer: >-
+      (x + 1/x)^3 = p^3. Expanding: x^3 + 3x + 3/x + 1/x^3 = p^3.
+      Since 3x + 3/x = 3p, we get x^3 + 1/x^3 = p^3 - 3p.
+  - id: ex_identity_E
+    concept: algebraic_identities_complex
+    band: E
+    question: >-
+      Given that x + 1/x = p, find x^3 + 1/x^3 in terms of p, with clear
+      communication of each algebraic step.
+    answer: >-
+      Cube both sides: (x + 1/x)^3 = p^3. Expand using the binomial theorem:
+      x^3 + 3x^2(1/x) + 3x(1/x)^2 + 1/x^3 = p^3, which simplifies to
+      x^3 + 3x + 3/x + 1/x^3 = p^3. Group the middle terms: 3(x + 1/x) = 3p.
+      Therefore x^3 + 1/x^3 = p^3 - 3p. This holds for all p where x + 1/x = p
+      has solutions (i.e. |p| >= 2).

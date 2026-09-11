@@ -4,16 +4,33 @@ credential_schema: ncea_v2024
 subject: math
 level: l3
 cluster: calculus
-title: NCEA Level 3 Mathematics — Calculus
-description: NCEA Level 3 Mathematics Calculus topic covering differentiation, gradients,
-  rates of change, basic integration, and applying calculus to solve problems.
-source: NZQA AS91578 — Calculus; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 3 Mathematics — Apply Differentiation Methods in Solving Problems
+description: >-
+  NCEA Level 3 Mathematics and Statistics achievement standard 91578 "Apply
+  differentiation methods in solving problems". Covers chain, product, and
+  quotient rules; parametric differentiation; stationary points and their
+  nature; points of inflection; related rates; and optimisation. Calibrated
+  to the 2024 external exam, which demands relational and extended-abstract
+  reasoning: differentiating complex composite functions, finding and
+  classifying stationary points using second derivatives, proving points of
+  inflection, solving related rates problems, and proving optimisation
+  results with full calculus justification.
+source: "NZQA AS91578 — Apply differentiation methods in solving problems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    calculus reasoning. Score 0-7 on the 24-point scale.'
+  A: 'Achieved: applies differentiation methods — correctly differentiates
+    using chain, product, or quotient rules, finds a derivative at a point,
+    or identifies stationary points with correct working. Score 8-12.'
+  M: 'Merit: applies differentiation methods using relational thinking —
+    links derivatives to function behaviour (decreasing intervals,
+    classifying stationary points via second derivative, related rates
+    with chained derivatives), with evidence of correct calculus methods.
+    Score 13-18.'
+  E: 'Excellence: applies differentiation methods using extended abstract
+    thinking — proves a point of inflection, solves a full optimisation
+    problem with proof, or derives a parametric result with clear and full
+    calculus justification. Score 19-24.'
 status: ready

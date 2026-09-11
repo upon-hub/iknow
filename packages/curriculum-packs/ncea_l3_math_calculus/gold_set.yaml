@@ -1,14 +1,130 @@
 gold_set:
-- id: g01
-  concept: calculus
-  question: Find the derivative of f(x) = 2x².
-  student_answer: Using the power rule, f'(x) = 2·2x¹ = 4x.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: calculus
-  question: Find the gradient of the curve y = x² + 3x at x = 2.
-  student_answer: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is
-    7.
-  expected_band: M
-  source: iKnow-generated
+  - id: c01
+    concept: chain_quotient_diff
+    question: >-
+      Differentiate f(x) = (4 - 9x^4)^(1/2). You do not need to simplify your
+      answer.
+    student_answer: >-
+      f'(x) = (1/2)(4 - 9x^4)^(-1/2) * (-36x^3) = -18x^3 / (4 - 9x^4)^(1/2).
+    expected_band: A
+    source: NZQA AS91578 2024 exam Q1(a)
+  - id: c02
+    concept: chain_quotient_diff
+    question: >-
+      Differentiate y = x * sec(6x). You do not need to simplify your answer.
+    student_answer: >-
+      dy/dx = sec(6x) + x * 6*sec(6x)*tan(6x).
+    expected_band: M
+    source: NZQA AS91578 2024 exam Q3(a)
+  - id: c03
+    concept: tangent_gradient
+    question: >-
+      Find the gradient of the tangent to y = (x^2 + 3x + 2) * sin(x) at x = 0.
+    student_answer: >-
+      Product rule: dy/dx = (2x + 3)sin(x) + (x^2 + 3x + 2)cos(x). At x = 0:
+      3*0 + 2*1 = 2. Gradient is 2.
+    expected_band: A
+    source: NZQA AS91578 2024 exam Q1(b)
+  - id: c04
+    concept: tangent_gradient
+    question: >-
+      s(t) = ln(3t^2 + 5t + 2), t > 0. Find the velocity when t = 1.
+    student_answer: >-
+      v = ds/dt = (6t + 5)/(3t^2 + 5t + 2). At t = 1: v = 11/10 = 1.1 m/s.
+    expected_band: M
+    source: NZQA AS91578 2024 exam Q2(b)
+  - id: c05
+    concept: decreasing_functions
+    question: >-
+      For y = 3(2x - 7)^2 + 60*ln(x) + 12, x > 0, find the range of x for which
+      the function is decreasing.
+    student_answer: >-
+      dy/dx = 12(2x - 7) + 60/x. Multiply by x: 24x^2 - 84x + 60 < 0.
+      2x^2 - 7x + 5 < 0. (2x - 5)(x - 1) < 0. So 1 < x < 2.5.
+    expected_band: M
+    source: NZQA AS91578 2024 exam Q1(c)
+  - id: c06
+    concept: decreasing_functions
+    question: >-
+      For y = 3(2x - 7)^2 + 60*ln(x) + 12, x > 0, find where the function is
+      decreasing.
+    student_answer: >-
+      dy/dx = 12(2x - 7) + 60/x. Set to 0: 24x^2 - 84x + 60 = 0.
+      Critical values x = 1 and x = 2.5.
+    expected_band: A
+    source: NZQA AS91578 2024 exam Q1(c) (partial — critical values only)
+  - id: c07
+    concept: stationary_points
+    question: >-
+      Find the stationary point(s) of y = (2x - 1)*e^(-2x) and determine their
+      nature.
+    student_answer: >-
+      dy/dx = e^(-2x)(4 - 4x). Stationary at x = 1. d2y/dx2 = e^(-2x)(8x - 12).
+      At x = 1: d2y/dx2 = -4e^(-2) < 0. Maximum at x = 1.
+    expected_band: M
+    source: NZQA AS91578 2024 exam Q1(d)
+  - id: c08
+    concept: stationary_points
+    question: >-
+      Find the x-value(s) of stationary points on f(x) = (x^2 - 5x + 4)/(x^2 + 5x + 4).
+    student_answer: >-
+      f'(x) = (10x^2 - 40)/(x^2 + 5x + 4)^2. Set numerator to 0: x = 2 or x = -2.
+    expected_band: M
+    source: NZQA AS91578 2024 exam Q3(c)
+  - id: c09
+    concept: points_of_inflection
+    question: >-
+      For f(x) = ln(x)/x, x > 0, find the coordinates of the point of
+      inflection.
+    student_answer: >-
+      f'(x) = (1 - ln(x))/x^2. f''(x) = (2*ln(x) - 3)/x^3. Set f''(x) = 0:
+      ln(x) = 3/2, x = e^1.5 = 4.4817. y = 0.3347. Inflection at (4.4817, 0.3347).
+    expected_band: M
+    source: NZQA AS91578 2024 exam Q2(d)
+  - id: c10
+    concept: points_of_inflection
+    question: >-
+      The curve y = 2x^2 - 1 - 2x*ln(x), x > 0, has a point of inflection at P.
+      Find the equation of the tangent to the curve at P.
+    student_answer: >-
+      dy/dx = 2x - 2*ln(x) - 2. d2y/dx2 = 2 - 2/x. Set d2y/dx2 = 0: x = 1.
+      P = (1, 1). Gradient = 2 - 0 - 2 = 0. Tangent: y = 1.
+    expected_band: E
+    source: NZQA AS91578 2024 exam Q1(e)
+  - id: c11
+    concept: related_rates_optimisation
+    question: >-
+      Flour forms a conical pile where h = diameter. Flour added at 3 cm^3/s.
+      Find dh/dt when h = 4 cm.
+    student_answer: >-
+      r = h/2. V = (1/12)*pi*h^3. dV/dh = (1/4)*pi*h^2.
+      dh/dt = (4/(pi*h^2))*3 = 12/(pi*16) = 3/(4*pi) = 0.2387 cm/s.
+    expected_band: M
+    source: NZQA AS91578 2024 exam Q3(d)
+  - id: c12
+    concept: related_rates_optimisation
+    question: >-
+      For f(x) = e^(-x^2), x >= 0, P on curve, Q on x-axis, OP = PQ. Prove the
+      largest area of triangle OPQ is 1/(2*sqrt(e)).
+    student_answer: >-
+      A = x*e^(-x^2). dA/dx = e^(-x^2)(1 - 2x^2) = 0 gives x = 1/sqrt(2).
+      A = (1/sqrt(2))*e^(-1/2) = 1/(2*sqrt(e)). QED.
+    expected_band: E
+    source: NZQA AS91578 2024 exam Q3(e)
+  - id: c13
+    concept: chain_quotient_diff
+    question: >-
+      Differentiate f(x) = (4 - 9x^4)^(1/2).
+    student_answer: >-
+      f'(x) = -36x^3.
+    expected_band: N
+    source: iKnow-generated (omits chain rule — inner derivative only)
+  - id: c14
+    concept: stationary_points
+    question: >-
+      Find the stationary point(s) of y = (2x - 1)*e^(-2x) and determine their
+      nature.
+    student_answer: >-
+      dy/dx = e^(-2x)(4 - 4x) = 0 gives x = 1. It is a maximum.
+    expected_band: A
+    source: iKnow-generated (stationary point found, no second-derivative justification)

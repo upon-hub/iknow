@@ -1,19 +1,41 @@
 criteria:
-- id: calculus_conceptual_understanding
-  concept: calculus
-  description: Demonstrate understanding of calculus ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple calculus ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91262'
-  source_ref: NZQA AS91262 — Calculus; iKnow generated content pending official verification
-- id: calculus_problem_solving
-  concept: calculus
-  description: Apply calculus knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91262'
-  source_ref: NZQA AS91262 — Calculus; iKnow generated content pending official verification
+  - id: differentiation
+    concept: differentiation
+    description: Differentiate polynomials to find gradients, tangent equations, and points with a given gradient.
+    achieved: Differentiates a polynomial correctly and evaluates the gradient at a given point.
+    merit: Differentiates AND uses the result to find the equation of a tangent or solve for a specific x-value where the gradient equals a given value.
+    excellence: Differentiates AND interprets the result in a further context (e.g. finds coordinates of a point, links gradient to function behaviour) with full justification.
+    standard_code: AS91262-1
+    source_ref: NZQA AS91262 2024 exam, Question One (a), Question Two (b), Question Three (a)
+  - id: anti_differentiation
+    concept: anti_differentiation
+    description: Anti-differentiate to recover f(x) from f'(x) and determine the constant of integration.
+    achieved: Correctly anti-differentiates with +c.
+    merit: Anti-differentiates AND uses a boundary condition to find the unique f(x).
+    excellence: Anti-differentiates AND uses the result in a further context (e.g. integrates a gradient function and graphs f(x) with labelled intercepts and stationary points) with full working.
+    standard_code: AS91262-2
+    source_ref: NZQA AS91262 2024 exam, Question One (b), Question Three (c)
+  - id: optimisation
+    concept: optimisation
+    description: Use calculus to find minima and maxima, including setting up expressions in one variable and justifying the nature of stationary points.
+    achieved: Differentiates a function, sets the derivative to zero, and finds stationary points.
+    merit: Sets up an optimisation problem in one variable (e.g. substitutes a constraint), differentiates, and solves for the optimal value.
+    excellence: Sets up AND solves a full optimisation problem (e.g. minimising surface area of a cylinder, maximising area of a trapezium, or proving a minimum value algebraically) with justification of the nature of the stationary point.
+    standard_code: AS91262-3
+    source_ref: NZQA AS91262 2024 exam, Question One (c) and (d), Question Two (d), Question Three (d)
+  - id: gradient_functions
+    concept: gradient_functions
+    description: Sketch the gradient function f'(x) from the graph of f(x), and recover f(x) from a given gradient function.
+    achieved: Sketches a gradient function with correct shape or identifies intercepts.
+    merit: Sketches a gradient function with correct intercepts AND shape, or finds the equation of f(x) from a linear gradient function with the constant left as +c.
+    excellence: Finds the correct equation for f(x) from a gradient function AND graphs it with all intercepts and stationary points correctly labelled.
+    standard_code: AS91262-4
+    source_ref: NZQA AS91262 2024 exam, Question Two (a), Question Three (c)
+  - id: kinematics
+    concept: kinematics
+    description: Apply calculus to motion problems — acceleration, velocity, and distance using anti-differentiation with boundary conditions.
+    achieved: Finds a rate of change by differentiating and evaluating at a specific time.
+    merit: Anti-differentiates acceleration to find velocity AND uses a boundary condition to find the constant, then finds distance or time.
+    excellence: Solves a full kinematics problem (e.g. integrating acceleration twice with correct constants, or determining population change between stationary points) with full justification.
+    standard_code: AS91262-5
+    source_ref: NZQA AS91262 2024 exam, Question Two (c), Question Three (b)

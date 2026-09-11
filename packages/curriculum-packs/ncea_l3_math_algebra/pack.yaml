@@ -4,16 +4,34 @@ credential_schema: ncea_v2024
 subject: math
 level: l3
 cluster: algebra
-title: NCEA Level 3 Mathematics — Algebra
-description: NCEA Level 3 Mathematics Algebra topic covering algebraic expressions,
-  equations, expansion, factorisation, and forming/solving equations from word problems.
-source: NZQA AS91577 — Algebra; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 3 Calculus — Apply the Algebra of Complex Numbers in Solving Problems
+description: >-
+  NCEA Level 3 Calculus achievement standard 91577 "Apply the algebra of
+  complex numbers in solving problems". Covers rectangular and polar form,
+  De Moivre's theorem, roots of complex numbers, Argand diagram loci, the
+  conjugate root theorem for polynomials with complex roots, and algebraic
+  manipulation of complex expressions. Calibrated to the 2024 external exam,
+  which demands relational and extended-abstract reasoning: solving equations
+  with surds and complex coefficients, finding loci as Cartesian equations,
+  using De Moivre's theorem to find all roots, proving that a quotient cannot
+  lie on a given line, and deriving expressions in terms of parameters.
+source: "NZQA AS91577 — Apply the algebra of complex numbers in solving problems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    complex-number reasoning. Score 0-6 on the 24-point scale.'
+  A: 'Achieved: applies the algebra of complex numbers — converts between
+    rectangular and polar form, uses De Moivre''s theorem for a single power,
+    finds a factor from a given root, or simplifies a basic complex fraction
+    with correct working. Score 7-13.'
+  M: 'Merit: applies the algebra of complex numbers using relational thinking
+    — links two or more ideas (e.g. finds d AND all three roots of a cubic,
+    derives a Cartesian locus equation from a modulus condition, or solves a
+    complex equation and finds the modulus). Score 14-18.'
+  E: 'Excellence: applies the algebra of complex numbers using extended
+    abstract thinking — proves a general result (e.g. a quotient cannot lie
+    on a line for any k), finds all roots of z^n + c = 0 in polar form in
+    terms of a parameter, or derives an expression in terms of p with clear
+    communication and justification. Score 19-24.'
 status: ready

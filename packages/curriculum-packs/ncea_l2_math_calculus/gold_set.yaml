@@ -1,14 +1,134 @@
 gold_set:
-- id: g01
-  concept: calculus
-  question: Find the derivative of f(x) = 2x².
-  student_answer: Using the power rule, f'(x) = 2·2x¹ = 4x.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: calculus
-  question: Find the gradient of the curve y = x² + 3x at x = 2.
-  student_answer: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is
-    7.
-  expected_band: M
-  source: iKnow-generated
+  - id: c01
+    concept: differentiation
+    question: >-
+      A function f is given by f(x) = 4x^3 - 6x^2 + 5x + 2. Use calculus to
+      find the gradient of the graph at the point where x = 2.
+    student_answer: >-
+      f'(x) = 12x^2 - 12x + 5. f'(2) = 48 - 24 + 5 = 29.
+    expected_band: A
+    source: NZQA AS91262 2024 exam Q1(a)
+  - id: c02
+    concept: differentiation
+    question: >-
+      Find the equation of the tangent to f(x) = 3 - 12x + 3x^3 at (-2, 3).
+    student_answer: >-
+      f'(x) = -12 + 9x^2. f'(-2) = 24. y - 3 = 24(x + 2), so y = 24x + 51.
+    expected_band: M
+    source: NZQA AS91262 2024 exam Q2(b)
+  - id: c03
+    concept: differentiation
+    question: >-
+      A function is given by h(x) = 0.25x^2 - 2x + 4. Find the coordinates
+      of the point on the graph where the gradient is equal to 3.
+    student_answer: >-
+      h'(x) = 0.5x - 2 = 3, so x = 10. y = 0.25(100) - 20 + 4 = 9.
+      The point is (10, 9).
+    expected_band: E
+    source: NZQA AS91262 2024 exam Q3(a)
+  - id: c04
+    concept: anti_differentiation
+    question: >-
+      f'(x) = 12 - 4x + 6x^2 and f passes through (2, 36). Find f(x).
+    student_answer: >-
+      f(x) = 12x - 2x^2 + 2x^3 + c. 36 = 24 - 8 + 16 + c, c = 4.
+      f(x) = 12x - 2x^2 + 2x^3 + 4.
+    expected_band: M
+    source: NZQA AS91262 2024 exam Q1(b)
+  - id: c05
+    concept: anti_differentiation
+    question: >-
+      A gradient function f'(x) = 0.5x + 1 is shown. f(x) passes through
+      (1, 0). Find f(x) and graph it with intercepts and stationary points.
+    student_answer: >-
+      f(x) = 0.25x^2 + x + c. 0 = 0.25 + 1 + c, c = -1.25.
+      f(x) = 0.25x^2 + x - 1.25. Positive quadratic, vertex at (-2, -2.25),
+      x-intercepts at -5 and 1, y-intercept at -1.25.
+    expected_band: E
+    source: NZQA AS91262 2024 exam Q3(c)
+  - id: c06
+    concept: optimisation
+    question: >-
+      y = 3x^3 - 9x^2 - 27x + 4. Find the x-coordinate of the local minimum
+      and explain how you know it is a minimum.
+    student_answer: >-
+      dy/dx = 9x^2 - 18x - 27 = 0. x = 3 or x = -1.
+      d^2y/dx^2 = 18x - 18. At x = 3: 36 > 0, so minimum.
+    expected_band: M
+    source: NZQA AS91262 2024 exam Q1(c)
+  - id: c07
+    concept: optimisation
+    question: >-
+      A cylindrical cup with lid holds 500 ml. V = pi r^2 h,
+      SA = 2 pi r^2 + 2 pi r h. Find dimensions minimising surface area.
+    student_answer: >-
+      h = 500/(pi r^2). SA = 2 pi r^2 + 1000/r. d(SA)/dr = 4 pi r - 1000/r^2 = 0.
+      r^3 = 250/pi, r = 4.30 cm, h = 8.60 cm.
+    expected_band: E
+    source: NZQA AS91262 2024 exam Q1(d)
+  - id: c08
+    concept: optimisation
+    question: >-
+      A trapezium is within y = 8x - x^2 and the x-axis with parallel sides
+      at x and 2x. Use calculus to find the maximum area.
+    student_answer: >-
+      a = 8x - x^2, b = 16x - 4x^2, h = x. A = 0.5(24x - 5x^2)(x) = 12x^2 - 2.5x^3.
+      dA/dx = 24x - 7.5x^2 = 0, x = 3.2. A = 40.96.
+    expected_band: E
+    source: NZQA AS91262 2024 exam Q2(d)
+  - id: c09
+    concept: gradient_functions
+    question: >-
+      The graph of y = f(x) is shown. Sketch the gradient function f'(x).
+    student_answer: >-
+      f'(x) crosses the x-axis at each stationary point of f. It is
+      negative where f is decreasing and positive where f is increasing.
+    expected_band: A
+    source: NZQA AS91262 2024 exam Q2(a)
+  - id: c10
+    concept: kinematics
+    question: >-
+      A truck accelerates at 0.64 m/s^2 from rest to 25 m/s. Use calculus
+      to find the distance travelled.
+    student_answer: >-
+      v(t) = 0.64t. 25 = 0.64t, t = 39.0625 s. d(t) = 0.32t^2.
+      d(39.0625) = 488.3 m.
+    expected_band: M
+    source: NZQA AS91262 2024 exam Q3(b)
+  - id: c11
+    concept: kinematics
+    question: >-
+      P(t) = t^3 - 60t^2 + 768t + 40960. Find the rate at which the
+      population is changing on day 10.
+    student_answer: >-
+      P'(t) = 3t^2 - 120t + 768. P'(10) = 300 - 1200 + 768 = -132.
+      The population is decreasing at 132 per day.
+    expected_band: A
+    source: NZQA AS91262 2024 exam Q2(c)(i)
+  - id: c12
+    concept: kinematics
+    question: >-
+      P(t) = t^3 - 60t^2 + 768t + 40960. Determine the difference in
+      population from when nutrients were used up to when more were added.
+    student_answer: >-
+      P'(t) = 3t^2 - 120t + 768 = 0. t = 8 and t = 32.
+      P(8) = 43776, P(32) = 36864. Difference = 6912.
+    expected_band: E
+    source: NZQA AS91262 2024 exam Q2(c)(ii)
+  - id: c13
+    concept: differentiation
+    question: >-
+      f(x) = 4x^3 - 6x^2 + 5x + 2. Find the gradient at x = 2.
+    student_answer: >-
+      The gradient is 29.
+    expected_band: N
+    source: iKnow-generated (no working shown)
+  - id: c14
+    concept: optimisation
+    question: >-
+      If y = k - x, use calculus to show the minimum of x^2 + 2y^2 is 2k^2/3.
+    student_answer: >-
+      V = x^2 + 2(k - x)^2 = 3x^2 - 4kx + 2k^2. V' = 6x - 4k = 0, x = 2k/3.
+      V = 4k^2/9 + 2k^2/9 = 6k^2/9 = 2k^2/3.
+    expected_band: E
+    source: NZQA AS91262 2024 exam Q3(d)

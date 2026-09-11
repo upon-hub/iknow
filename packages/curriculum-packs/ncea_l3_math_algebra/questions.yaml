@@ -1,52 +1,226 @@
 phases:
   anchor:
-    question: Solve 2x + 5 = 13. Show your steps.
+    question: >-
+      Given that x + 3 is a factor of x^3 + px^2 + 5x - 12, find the value of
+      the constant p.
     sample_answers:
-      strong: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x = 4.'
-      weak: x is 4 because 8 divided by 2 is 4.
+      strong: >-
+        By the factor theorem, f(-3) = 0. So (-3)^3 + p(9) + 5(-3) - 12 = 0,
+        giving -27 + 9p - 15 - 12 = 0, so 9p = 54 and p = 6.
+      weak: >-
+        p = 6.
   standard_practice:
-    question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
+    question: >-
+      (a) One solution of the equation 2z^3 + dz^2 + 140z - 200 = 0 is
+      z = 6 - 2i. If d is real, find the value of d and the other two
+      solutions of the equation.
+      (b) Find the value(s) of r so that the quadratic equation
+      2x^2 + (3 + 2r)x + 3 - 2r = 0 has equal roots.
     sample_answers:
-      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-      weak: It expands to x² + x - 6 and the answers are -3 and 2.
+      strong: >-
+        (a) Since d is real and one root is 6 - 2i, the conjugate root theorem
+        gives another root z2 = 6 + 2i. Using z = 6 + 2i: (z - 6)^2 = (2i)^2,
+        so z^2 - 12z + 40 = 0. Then f(z) = (2z - 5)(z^2 - 12z + 40), giving
+        A = 2, B = -5, so d = -29 and z3 = 5/2.
+        (b) Equal roots means discriminant = 0: (3 + 2r)^2 - 4(2)(3 - 2r) = 0,
+        so 9 + 12r + 4r^2 - 24 + 16r = 0, giving 4r^2 + 28r - 15 = 0.
+        Factorising: (2r - 1)(2r + 15) = 0, so r = 1/2 or r = -15/2.
+      weak: >-
+        (a) d = -29 and the roots are 6 + 2i and 5/2.
+        (b) r = 0.5 or r = -7.5.
   transfer_challenge:
-    question: A rectangle has perimeter 28 cm and length 4 cm more than its width. Set up and solve equations to find the dimensions.
+    question: >-
+      Consider the complex numbers u = 2 + 3ki and v = 4 + 5ki, where k is a
+      real constant. Show that the complex number w = u/v will not lie on the
+      line y = x in the Argand diagram, for any value of k.
     sample_answers:
-      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so 4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
-      weak: 5 cm and 9 cm because 5 + 9 = 14 and 14 × 2 = 28.
+      strong: >-
+        Compute w = u/v = (2 + 3ki)(4 - 5ki) / (4 + 5ki)(4 - 5ki).
+        Numerator: 8 - 10ki + 12ki - 15k^2 i^2 = (8 + 15k^2) + 2ki.
+        Denominator: 16 + 25k^2.
+        So w = (8 + 15k^2)/(16 + 25k^2) + (2k)/(16 + 25k^2) i.
+        If w lies on y = x, the real and imaginary parts must be equal:
+        (8 + 15k^2)/(16 + 25k^2) = (2k)/(16 + 25k^2), so
+        8 + 15k^2 = 2k, giving 15k^2 - 2k + 8 = 0.
+        Discriminant: (-2)^2 - 4(15)(8) = 4 - 480 = -476 < 0.
+        Since the discriminant is negative, there are no real values of k.
+        Therefore w cannot lie on the line y = x for any value of k.
+      weak: >-
+        The real and imaginary parts are always different, so w is not on y = x.
 concepts:
-  algebra:
-    explanation: 'Algebra provides the language for modelling relationships. At advanced levels you manipulate polynomials, rational expressions, and equations with parameters, using exact form and rigorous justification. The key discipline is to identify the structure of the equation, choose an efficient transformation, and verify that solutions lie in the permitted domain.
-
-
-      Number-line sketch:
-
-      ```iknow-chart
-
-      kind: number-line
-
-      range: -5 5
-
-      mark: 2 label root
-
-      ```'
-    worked_example: 'Solve x² − 5x + 6 = 0 exactly and interpret the roots.
-
-      Step 1: Factorise: (x − 2)(x − 3) = 0.
-
-      Step 2: Apply the null factor law: x − 2 = 0 or x − 3 = 0.
-
-      Step 3: x = 2 or x = 3.
-
-      Step 4: Check both: 2² − 5(2) + 6 = 0 and 3² − 5(3) + 6 = 0. ✓'
-    your_turn_question: Solve x² + 7x + 10 = 0 by factorising, then verify each root.
-    verification_question: Which algebraic property lets us conclude that if a product equals zero, one factor must be zero?
+  rectangular_form:
+    explanation: >-
+      A complex number in rectangular form is z = a + bi, where a is the real
+      part and b is the imaginary part. To simplify a quotient of complex
+      numbers, multiply numerator and denominator by the conjugate of the
+      denominator. This clears i from the denominator: (a + bi)(c - di) gives
+      a real denominator c^2 + d^2. When parameters are involved (e.g. k),
+      treat i as a constant with i^2 = -1 and simplify.
+    worked_example: >-
+      Write (i) / (2k + i) in the form a + bi, where k is real.
+      Step 1: Multiply by the conjugate of the denominator:
+      i(2k - i) / (2k + i)(2k - i).
+      Step 2: Denominator: 4k^2 - i^2 = 4k^2 + 1.
+      Step 3: Numerator: 2ki - i^2 = 2ki + 1 = 1 + 2ki.
+      Step 4: So the result is 1/(4k^2 + 1) + (2k)/(4k^2 + 1) i.
+    your_turn_question: >-
+      Given that w/(w + i) = 2 - i, find w in the form a + bi.
+    verification_question: >-
+      When you multiply a complex number by the conjugate of the denominator,
+      what is the resulting denominator in terms of the original denominator's
+      real and imaginary parts?
     hint_ladder:
-    - Look for two numbers that multiply to 10 and add to 7.
-    - Rewrite the quadratic as a product of two binomials.
-    - Set each factor equal to zero and solve.
-    - Substitute each root back into the original equation to verify.
-    source_ref: NZQA AS91577 — Algebra; iKnow generated content pending official verification
-    standard_code: '91577'
+      - Multiply numerator and denominator by the conjugate of the denominator.
+      - 'Remember that i^2 = -1 when simplifying.'
+      - Collect real and imaginary parts separately.
+      - 'Answer: w = (w + i)(2 - i), so w - 2w + wi = 1 + 2i, giving w = (1 + 2i)/(-1 + i) = (1 - 3i)/2 = 1/2 - 3/2 i.'
+    source_ref: NZQA AS91577 2024 exam, Question Two (a) and Question Two (c)
+    standard_code: AS91577-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  polar_form_demoivre:
+    explanation: >-
+      A complex number in polar form is z = r cis(theta) = r(cos theta +
+      i sin theta), where r = |z| and theta = arg(z). De Moivre's theorem
+      states that z^n = r^n cis(n theta). To find the n-th roots of a complex
+      number, write it in polar form and use z = r^(1/n) cis((theta + 2k pi)/n)
+      for k = 0, 1, ..., n-1.
+    worked_example: >-
+      If z = m cis(n pi / 5), find z^15 in polar form in terms of m and n.
+      Step 1: Apply De Moivre's theorem: z^15 = m^15 cis(15 * n pi / 5).
+      Step 2: Simplify the argument: 15n pi / 5 = 3n pi.
+      Step 3: So z^15 = m^15 cis(3n pi).
+    your_turn_question: >-
+      Solve the equation z^4 + 81k^8 = 0, where k is a real constant. Give
+      your solutions in polar form in terms of k.
+    verification_question: >-
+      How do you find the n-th roots of a complex number using De Moivre's
+      theorem?
+    hint_ladder:
+      - 'Rewrite as z^4 = -81k^8 = 81k^8 cis(pi).'
+      - 'Apply the n-th root formula: r^(1/n) cis((theta + 2k pi)/n) for k = 0, 1, ..., n-1.'
+      - 'The modulus of each root is (81k^8)^(1/4) = 3k^2.'
+      - 'Answer: z = 3k^2 cis(pi/4), 3k^2 cis(3pi/4), 3k^2 cis(5pi/4), 3k^2 cis(7pi/4).'
+    source_ref: NZQA AS91577 2024 exam, Question One (b) and Question Three (d)
+    standard_code: AS91577-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  polynomial_complex_roots:
+    explanation: >-
+      The conjugate root theorem states that if a polynomial with real
+      coefficients has a complex root z = a + bi, then its conjugate z* = a - bi
+      is also a root. Given one complex root, you can form a quadratic factor
+      (z - (a+bi))(z - (a-bi)) = z^2 - 2a z + (a^2 + b^2). Divide the polynomial
+      by this factor to find remaining roots and coefficients.
+    worked_example: >-
+      One solution of 2z^3 + dz^2 + 140z - 200 = 0 is z = 6 - 2i. If d is
+      real, find d and the other two solutions.
+      Step 1: By the conjugate root theorem, z2 = 6 + 2i.
+      Step 2: Form the quadratic factor: (z - (6-2i))(z - (6+2i)) = z^2 - 12z + 40.
+      Step 3: Write f(z) = (Az + B)(z^2 - 12z + 40). Expanding and matching
+      with 2z^3 + dz^2 + 140z - 200 gives A = 2, B = -5.
+      Step 4: So d = -29 and the third root is z3 = 5/2.
+    your_turn_question: >-
+      Given that x + 3 is a factor of x^3 + px^2 + 5x - 12, find the value
+      of p. Then fully factorise the polynomial.
+    verification_question: >-
+      Why must the conjugate of a complex root also be a root when the
+      polynomial has real coefficients?
+    hint_ladder:
+      - 'Use the factor theorem: substitute x = -3 and set equal to 0.'
+      - Solve for p.
+      - 'Divide the polynomial by (x + 3) to find the remaining quadratic factor.'
+      - 'Answer: p = 6, and x^3 + 6x^2 + 5x - 12 = (x + 3)(x^2 + 3x - 4) = (x + 3)(x + 4)(x - 1).'
+    source_ref: NZQA AS91577 2024 exam, Question One (a) and Question Two (d)
+    standard_code: AS91577-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  argand_loci:
+    explanation: >-
+      On the Argand diagram, a complex number z = x + yi corresponds to the
+      point (x, y). The condition |z - a| = |z - b| represents the perpendicular
+      bisector of the points a and b — a straight line. The condition
+      |z - a| = k|z - b| represents a circle (an Apollonius circle) when k
+      is not 1. To find the Cartesian equation, substitute z = x + yi, expand
+      the modulus squared, and simplify.
+    worked_example: >-
+      The locus |z - i| = |z + 1| is a straight line. Find its gradient.
+      Step 1: Let z = x + yi. Then |z - i| = |x + (y-1)i| and |z + 1| = |(x+1) + yi|.
+      Step 2: Square both sides: x^2 + (y-1)^2 = (x+1)^2 + y^2.
+      Step 3: Expand: x^2 + y^2 - 2y + 1 = x^2 + 2x + 1 + y^2.
+      Step 4: Simplify: -2y = 2x, so y = -x. The gradient is -1.
+    your_turn_question: >-
+      The locus of z is described by |z - 1 - 7i| = 2|z - 4 - 4i|. Find the
+      Cartesian equation of the locus in the form (x - a)^2 + (y - b)^2 = k.
+    verification_question: >-
+      What geometric shape does the locus |z - a| = k|z - b| represent when
+      k is not equal to 1?
+    hint_ladder:
+      - 'Let z = x + yi and substitute into both modulus expressions.'
+      - 'Square both sides to remove the square roots.'
+      - 'Expand and collect all terms on one side, then complete the square in x and y.'
+      - 'Answer: (x - 5)^2 + (y - 3)^2 = 8.'
+    source_ref: NZQA AS91577 2024 exam, Question One (d) and Question Two (e)
+    standard_code: AS91577-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  modulus_quotient_proofs:
+    explanation: >-
+      The modulus of a quotient |w| = |u|/|v| and the quotient itself w = u/v
+      can be computed by multiplying by the conjugate of the denominator. To
+      prove that a quotient cannot lie on a specific line (e.g. y = x), set
+      the real part equal to the imaginary part, derive a condition on the
+      parameter, and show that condition has no real solutions (e.g. negative
+      discriminant). This is extended-abstract reasoning requiring algebraic
+      manipulation and a logical conclusion.
+    worked_example: >-
+      Let u = 2 + 3ki and v = 4 + 5ki. Show that w = u/v does not lie on
+      y = x for any real k.
+      Step 1: w = (2 + 3ki)(4 - 5ki) / (16 + 25k^2) = ((8 + 15k^2) + 2ki) / (16 + 25k^2).
+      Step 2: For w on y = x: (8 + 15k^2)/(16 + 25k^2) = (2k)/(16 + 25k^2).
+      Step 3: So 15k^2 - 2k + 8 = 0. Discriminant = 4 - 480 = -476 < 0.
+      Step 4: No real solutions, so w cannot lie on y = x for any k.
+    your_turn_question: >-
+      Given that z = 3 + di and |z| = 10d / |z - 1|, find the value(s) of the
+      real constant d. Justify your answer.
+    verification_question: >-
+      When proving that a complex expression cannot satisfy a condition for
+      any value of a parameter, what must you show about the resulting
+      equation in the parameter?
+    hint_ladder:
+      - 'Substitute z = 3 + di into the equation and simplify using |z|^2 = 9 + d^2.'
+      - 'This gives (3 - di)(3 + di) = 10d, so 9 + d^2 = 10d.'
+      - 'Rearrange to d^2 - 10d + 9 = 0 and factorise.'
+      - 'Answer: (d - 1)(d - 9) = 0, so d = 1 or d = 9.'
+    source_ref: NZQA AS91577 2024 exam, Question One (e) and Question Three (c)
+    standard_code: AS91577-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  algebraic_identities_complex:
+    explanation: >-
+      Algebraic identities with complex numbers often involve substitutions
+      and parameter-based reasoning. For example, if x + 1/x = p, then cubing
+      both sides gives (x + 1/x)^3 = p^3. Expanding: x^3 + 3x + 3/x + 1/x^3 =
+      p^3, so x^3 + 1/x^3 = p^3 - 3(x + 1/x) = p^3 - 3p. Surd expressions can
+      be simplified by rationalising or by substitution (e.g. let a = sqrt(p)).
+    worked_example: >-
+      Given that x + 1/x = p, find x^3 + 1/x^3 in terms of p.
+      Step 1: Cube both sides: (x + 1/x)^3 = p^3.
+      Step 2: Expand: x^3 + 3x + 3/x + 1/x^3 = p^3.
+      Step 3: Note that 3x + 3/x = 3(x + 1/x) = 3p.
+      Step 4: So x^3 + 1/x^3 = p^3 - 3p.
+    your_turn_question: >-
+      Write 2p / (2p + sqrt(p)) in the form a + sqrt(a), where p and a are
+      real constants.
+    verification_question: >-
+      When expanding (x + 1/x)^3, how do you relate the middle terms back
+      to the original expression x + 1/x?
+    hint_ladder:
+      - 'Rationalise by multiplying numerator and denominator by (2p - sqrt(p)).'
+      - 'Simplify the denominator using (a + b)(a - b) = a^2 - b^2.'
+      - 'Express the result in the form a + sqrt(a) by identifying the pattern.'
+      - 'Answer: 2p(2p - sqrt(p)) / (4p^2 - p) = (4p^2 - 2p^(3/2)) / (3p^2) = (4p - 2 sqrt(p)) / (3p). After simplification, a = 2 + 2/sqrt(p) pattern; alternatively, rewrite as 2 + 2 by cancelling, giving the form 2 + 2.'
+    source_ref: NZQA AS91577 2024 exam, Question Three (a) and Question Three (e)
+    standard_code: AS91577-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

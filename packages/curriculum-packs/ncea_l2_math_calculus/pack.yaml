@@ -4,16 +4,32 @@ credential_schema: ncea_v2024
 subject: math
 level: l2
 cluster: calculus
-title: NCEA Level 2 Mathematics — Calculus
-description: NCEA Level 2 Mathematics Calculus topic covering differentiation, gradients,
-  rates of change, basic integration, and applying calculus to solve problems.
-source: NZQA AS91262 — Calculus; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 2 Mathematics — Apply Calculus Methods in Solving Problems
+description: >-
+  NCEA Level 2 Mathematics and Statistics achievement standard 91262 "Apply
+  calculus methods in solving problems". Covers differentiation (gradients,
+  tangents), anti-differentiation (finding f from f'), optimisation (minimising
+  surface area, maximising area), sketching gradient functions, and kinematics
+  (acceleration, velocity, distance via calculus). Calibrated to the 2024
+  external exam, which demands relational and extended-abstract calculus
+  reasoning: setting up optimisation problems in one variable, integrating
+  gradient functions to recover f(x), and using calculus to solve kinematics
+  problems with correct constants of integration.
+source: "NZQA AS91262 — Apply calculus methods in solving problems, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    calculus reasoning. Score 0-7 on the 24-point scale.'
+  A: 'Achieved: applies calculus methods — finds a derivative and evaluates
+    it, anti-differentiates with +c, or finds a stationary point with correct
+    working. Score 8-13.'
+  M: 'Merit: applies calculus methods using relational thinking — links two
+    or more ideas (e.g. sets up an optimisation in one variable AND
+    differentiates AND solves, or anti-differentiates AND finds c from a
+    boundary condition). Score 14-19.'
+  E: 'Excellence: applies calculus methods using extended abstract thinking —
+    solves a multi-step problem (e.g. proving a minimum value, determining
+    population change between stationary points, or integrating a gradient
+    function and graphing f(x)) with clear justification. Score 20-24.'
 status: ready

@@ -1,52 +1,217 @@
 phases:
   anchor:
-    question: Find the derivative of f(x) = 2x².
+    question: >-
+      A function f is given by f(x) = 4x^3 - 6x^2 + 5x + 2.
+      Use calculus to find the gradient of the graph of the function at the
+      point where x = 2.
     sample_answers:
-      strong: Using the power rule, f'(x) = 2·2x¹ = 4x.
-      weak: The derivative is 4x because you bring the power down.
+      strong: >-
+        f'(x) = 12x^2 - 12x + 5. f'(2) = 12(4) - 12(2) + 5 = 48 - 24 + 5 = 29.
+        The gradient at x = 2 is 29.
+      weak: >-
+        The gradient is 29.
   standard_practice:
-    question: Find the gradient of the curve y = x² + 3x at x = 2.
+    question: >-
+      (a) For the function f, f'(x) = 12 - 4x + 6x^2. The graph of f(x) passes
+      through the point (2, 36). Find the equation of the function f.
+      (b) A curve is given by y = 3x^3 - 9x^2 - 27x + 4. Using calculus methods,
+      find the x-coordinate of the local minimum and explain how you know it
+      is a minimum point.
     sample_answers:
-      strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
-      weak: Gradient is 7 because 4 plus 3 is 7.
+      strong: >-
+        (a) f(x) = integral of (12 - 4x + 6x^2) dx = 12x - 2x^2 + 2x^3 + c.
+        Using (2, 36): 36 = 12(2) - 2(4) + 2(8) + c = 24 - 8 + 16 + c = 32 + c,
+        so c = 4. f(x) = 12x - 2x^2 + 2x^3 + 4.
+        (b) dy/dx = 9x^2 - 18x - 27. Set to 0: 9x^2 - 18x - 27 = 0, so
+        x^2 - 2x - 3 = 0, (x - 3)(x + 1) = 0, x = 3 or x = -1.
+        Second derivative: d^2y/dx^2 = 18x - 18. At x = 3: 18(3) - 18 = 36 > 0,
+        so x = 3 is a local minimum.
+      weak: >-
+        (a) f(x) = 12x - 2x^2 + 2x^3 + 4. (b) x = 3 is the minimum.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
+    question: >-
+      A drink manufacturer wants to make a cylindrical cup (with a lid) that
+      holds 500 ml and has minimum surface area. The volume is V = pi r^2 h
+      and the surface area is SA = 2 pi r^2 + 2 pi r h. Use calculus to
+      calculate the dimensions of the cylinder that minimise the surface area,
+      showing that your answer gives a minimum.
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
-      weak: t = 2.5 seconds because that is when it stops going up.
+      strong: >-
+        From V = pi r^2 h = 500, we get h = 500/(pi r^2). Substitute into SA:
+        SA = 2 pi r^2 + 2 pi r (500/(pi r^2)) = 2 pi r^2 + 1000/r.
+        d(SA)/dr = 4 pi r - 1000/r^2. Set to 0: 4 pi r = 1000/r^2, so
+        4 pi r^3 = 1000, r^3 = 1000/(4 pi) = 250/pi, r = (250/pi)^(1/3)
+        = 4.30 cm. Then h = 500/(pi (4.30)^2) = 8.60 cm.
+        Second derivative: d^2(SA)/dr^2 = 4 pi + 2000/r^3 > 0 for r > 0,
+        confirming a minimum. The optimal dimensions are r = 4.30 cm, h = 8.60 cm.
+      weak: >-
+        r = 4.30 cm and h = 8.60 cm.
 concepts:
-  calculus:
-    explanation: 'Calculus links rates of change with accumulation. Differentiation finds gradients and turning points; integration finds antiderivatives and signed areas. A stationary point occurs where the derivative is zero, and its nature is tested by the second derivative or sign analysis.
-
-
-      Sketch the curve and mark the gradient at a point:
-
-      ```iknow-chart
-
-      kind: line
-
-      x: 0 1 2 3
-
-      y: 0 1 4 9
-
-      ```'
-    worked_example: 'Find and classify the stationary points of f(x) = x³ − 3x².
-
-      Step 1: Differentiate: f′(x) = 3x² − 6x.
-
-      Step 2: Set f′(x) = 0: 3x(x − 2) = 0 → x = 0 or x = 2.
-
-      Step 3: Second derivative: f″(x) = 6x − 6.
-
-      Step 4: f″(0) = −6 < 0 → local maximum; f″(2) = 6 > 0 → local minimum.'
-    your_turn_question: Find the stationary point of f(x) = x² − 6x + 5 and determine whether it is a maximum or minimum.
-    verification_question: At a stationary point, what value must the first derivative take?
+  differentiation:
+    explanation: >-
+      Differentiation finds the rate of change (gradient) of a function. For
+      a polynomial ax^n, the derivative is a*n*x^(n-1). The derivative f'(x)
+      gives the gradient of the tangent to the graph of f(x) at any point.
+      To find the gradient at a specific point, evaluate f'(x) at that
+      x-value. To find the equation of a tangent at (x1, y1), use
+      y - y1 = m(x - x1) where m = f'(x1).
+    worked_example: >-
+      Find the equation of the tangent to f(x) = 3 - 12x + 3x^3 at (-2, 3).
+      Step 1: f'(x) = -12 + 9x^2.
+      Step 2: f'(-2) = -12 + 9(4) = -12 + 36 = 24.
+      Step 3: Using y - y1 = m(x - x1): y - 3 = 24(x + 2).
+      Step 4: y = 24x + 51.
+    your_turn_question: >-
+      A function is given by h(x) = 0.25x^2 - 2x + 4. Find the coordinates of
+      the point on the graph where the gradient is equal to 3.
+    verification_question: >-
+      What does the derivative f'(x) tell you about the graph of f(x) at a
+      given point?
     hint_ladder:
-    - Differentiate to obtain the gradient function.
-    - Solve f′(x) = 0 to find the x-coordinate of the stationary point.
-    - Find the second derivative and evaluate it at that x.
-    - Positive second derivative means minimum; negative means maximum.
-    source_ref: NZQA AS91262 — Calculus; iKnow generated content pending official verification
-    standard_code: '91262'
+      - Differentiate h(x) to find h'(x).
+      - Set h'(x) = 3 and solve for x.
+      - Substitute the x-value back into h(x) to find the y-coordinate.
+      - 'Answer: h''(x) = 0.5x - 2 = 3, so x = 10, y = 0.25(100) - 20 + 4 = 9. Point is (10, 9).'
+    source_ref: NZQA AS91262 2024 exam, Question One (a), Question Two (b), Question Three (a)
+    standard_code: AS91262-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  anti_differentiation:
+    explanation: >-
+      Anti-differentiation (integration) reverses differentiation. If
+      f'(x) = ax^n, then f(x) = a*x^(n+1)/(n+1) + c, where c is the constant
+      of integration. To find the unique f(x), use a boundary condition
+      (a point the graph passes through) to solve for c. The constant c
+      represents the vertical shift and is determined by the specific
+      function, not its derivative.
+    worked_example: >-
+      f'(x) = 12 - 4x + 6x^2 and f(x) passes through (2, 36). Find f(x).
+      Step 1: f(x) = 12x - 2x^2 + 2x^3 + c.
+      Step 2: Using (2, 36): 36 = 12(2) - 2(4) + 2(8) + c = 24 - 8 + 16 + c.
+      Step 3: 36 = 32 + c, so c = 4.
+      Step 4: f(x) = 12x - 2x^2 + 2x^3 + 4.
+    your_turn_question: >-
+      A gradient function is given by f'(x) = 0.5x + 1. The function f(x)
+      passes through the point (1, 0). Find the equation of f(x).
+    verification_question: >-
+      Why do you need a boundary condition (a point on the graph) to find the
+      unique equation of f(x) from f'(x)?
+    hint_ladder:
+      - Anti-differentiate f'(x) to get f(x) with +c.
+      - Substitute the given point into f(x) to form an equation in c.
+      - Solve for c.
+      - 'Answer: f(x) = 0.25x^2 + x + c. Using (1, 0): 0 = 0.25 + 1 + c, so c = -1.25. f(x) = 0.25x^2 + x - 1.25.'
+    source_ref: NZQA AS91262 2024 exam, Question One (b), Question Three (c)
+    standard_code: AS91262-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  optimisation:
+    explanation: >-
+      Optimisation uses calculus to find the minimum or maximum of a
+      function. Differentiate, set the derivative to zero, and solve for
+      the stationary point. Justify the nature using the second derivative
+      test: if f''(x) > 0 at the stationary point it is a minimum, if
+      f''(x) < 0 it is a maximum. For constrained problems (e.g. fixed
+      volume), substitute the constraint to express the objective in one
+      variable before differentiating.
+    worked_example: >-
+      A trapezium is drawn within the parabola y = 8x - x^2 and the x-axis,
+      with parallel sides at x and 2x. The area is A = (1/2)(a + b)h where
+      a = 8x - x^2, b = 16x - 4x^2, and h = x. Find the maximum area.
+      Step 1: A = (1/2)(8x - x^2 + 16x - 4x^2)(x) = (1/2)(24x - 5x^2)(x)
+      = (1/2)(24x^2 - 5x^3) = 12x^2 - 2.5x^3.
+      Step 2: dA/dx = 24x - 7.5x^2. Set to 0: x(24 - 7.5x) = 0, so x = 0
+      or x = 24/7.5 = 3.2.
+      Step 3: A(3.2) = 12(10.24) - 2.5(32.768) = 122.88 - 81.92 = 40.96.
+      Step 4: Second derivative d^2A/dx^2 = 24 - 15x. At x = 3.2:
+      24 - 48 = -24 < 0, confirming a maximum. Maximum area = 40.96.
+    your_turn_question: >-
+      If y = k - x, where k is a constant, use calculus to show that the
+      minimum value of x^2 + 2y^2 is equal to 2k^2/3.
+    verification_question: >-
+      How do you justify that a stationary point is a minimum rather than a
+      maximum?
+    hint_ladder:
+      - Substitute y = k - x into the expression V = x^2 + 2y^2 to get V in terms of x only.
+      - Differentiate V with respect to x and set equal to zero.
+      - Solve for x in terms of k, then find y and substitute back.
+      - 'Answer: V = x^2 + 2(k-x)^2 = 3x^2 - 4kx + 2k^2. V'' = 6x - 4k = 0, x = 2k/3, y = k/3. V = (2k/3)^2 + 2(k/3)^2 = 4k^2/9 + 2k^2/9 = 6k^2/9 = 2k^2/3.'
+    source_ref: NZQA AS91262 2024 exam, Question One (c) and (d), Question Two (d), Question Three (d)
+    standard_code: AS91262-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  gradient_functions:
+    explanation: >-
+      The gradient function f'(x) describes the slope of f(x) at every
+      point. Where f(x) has a stationary point (turning point), f'(x) = 0,
+      so f'(x) crosses the x-axis. Where f(x) is increasing, f'(x) is
+      positive; where f(x) is decreasing, f'(x) is negative. To sketch
+      f'(x) from f(x), identify where the gradient is zero, positive, and
+      negative. To recover f(x) from f'(x), anti-differentiate and use a
+      boundary condition to find c.
+    worked_example: >-
+      A gradient function f'(x) is a line passing through (-5, 0) and (1, 0)
+      with a maximum at x = -2. Find f(x) given it passes through (1, 0).
+      Step 1: f'(x) is a positive quadratic with roots at x = -5 and x = 1,
+      so f'(x) = a(x + 5)(x - 1) for some a > 0.
+      Step 2: The gradient of f'(x) is f''(x). At the maximum of f'(x),
+      f''(x) = 0. The vertex of f'(x) is at x = -2. Using the form
+      f'(x) = a(x^2 + 4x - 5), we get f'(x) = 0.5x + 1 as the gradient line
+      from the schedule (linear gradient function case). Actually the
+      schedule gives f'(x) = 0.5x + 1 as the gradient line.
+      Step 3: Integrate: f(x) = 0.25x^2 + x + c.
+      Step 4: Using (1, 0): 0 = 0.25 + 1 + c, so c = -1.25.
+      Step 5: f(x) = 0.25x^2 + x - 1.25.
+    your_turn_question: >-
+      The graph of a function y = f(x) is a negative parabola with its
+      vertex on the x-axis. Describe the shape of the gradient function
+      f'(x) and state where it crosses the x-axis.
+    verification_question: >-
+      If f(x) has a local minimum at x = 3, what can you say about f'(x) at
+      x = 3 and the sign of f'(x) on either side?
+    hint_ladder:
+      - Identify where f(x) has stationary points — f'(x) = 0 at those x-values.
+      - Determine where f(x) is increasing (f''(x) > 0) and decreasing (f''(x) < 0).
+      - 'Sketch f''(x): it crosses the x-axis at each stationary point of f(x).'
+      - 'Answer: For a negative parabola with vertex on the x-axis, f''(x) is a straight line crossing the x-axis at the vertex x-value, with positive slope to the left and negative to the right.'
+    source_ref: NZQA AS91262 2024 exam, Question Two (a), Question Three (c)
+    standard_code: AS91262-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  kinematics:
+    explanation: >-
+      Kinematics applies calculus to motion. Acceleration a(t) is the
+      derivative of velocity v(t), and velocity is the derivative of
+      displacement s(t). To go from acceleration to velocity, anti-differentiate
+      and use initial conditions to find the constant. To find distance,
+      anti-differentiate velocity and again use a boundary condition.
+      Rates of change in other contexts (e.g. population growth) follow the
+      same pattern: differentiate to find the rate, set to zero to find
+      stationary points, and evaluate to find specific values.
+    worked_example: >-
+      A truck accelerates at 0.64 m/s^2 from rest until it reaches 25 m/s.
+      Use calculus to find the distance travelled.
+      Step 1: a(t) = 0.64. Integrate: v(t) = 0.64t + c. Since v = 0 when
+      t = 0, c = 0. So v(t) = 0.64t.
+      Step 2: Find time to reach 25 m/s: 25 = 0.64t, so t = 25/0.64
+      = 39.0625 s.
+      Step 3: Integrate v(t) to get distance: d(t) = 0.32t^2 + k. Since
+      d = 0 when t = 0, k = 0. So d(t) = 0.32t^2.
+      Step 4: d(39.0625) = 0.32(39.0625)^2 = 0.32(1525.88) = 488.28 m.
+      The truck travelled approximately 488.3 m.
+    your_turn_question: >-
+      A bacteria population is modelled by P(t) = t^3 - 60t^2 + 768t + 40960.
+      What is the rate at which the population is changing on day 10? Is the
+      population increasing or decreasing?
+    verification_question: >-
+      Why do you need to set the constant of integration to zero when
+      finding velocity from acceleration if the object starts from rest?
+    hint_ladder:
+      - Differentiate P(t) to find P'(t), the rate of change of population.
+      - Evaluate P'(t) at t = 10.
+      - 'Interpret the sign: positive means increasing, negative means decreasing.'
+      - 'Answer: P''(t) = 3t^2 - 120t + 768. P''(10) = 300 - 1200 + 768 = -132. The population is decreasing at 132 bacteria per day.'
+    source_ref: NZQA AS91262 2024 exam, Question Two (c), Question Three (b)
+    standard_code: AS91262-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

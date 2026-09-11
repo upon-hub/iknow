@@ -1,19 +1,49 @@
 criteria:
-- id: algebra_conceptual_understanding
-  concept: algebra
-  description: Demonstrate understanding of algebra ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple algebra ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91577'
-  source_ref: NZQA AS91577 — Algebra; iKnow generated content pending official verification
-- id: algebra_problem_solving
-  concept: algebra
-  description: Apply algebra knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91577'
-  source_ref: NZQA AS91577 — Algebra; iKnow generated content pending official verification
+  - id: rectangular_form
+    concept: rectangular_form
+    description: Simplify complex expressions and convert to rectangular form a + bi.
+    achieved: Simplifies a basic complex fraction or expression to the form a + bi with correct working.
+    merit: Simplifies a complex expression involving parameters AND solves a related equation or finds a modulus.
+    excellence: Simplifies a complex expression with parameters AND uses it in a proof or further context (e.g. showing a condition cannot hold) with full justification.
+    standard_code: AS91577-1
+    source_ref: NZQA AS91577 2024 exam, Question Two (a) and Question Two (c)
+  - id: polar_form_demoivre
+    concept: polar_form_demoivre
+    description: Use polar form and De Moivre's theorem to find powers and roots of complex numbers.
+    achieved: Applies De Moivre's theorem to find a single power of a complex number in polar form.
+    merit: Uses De Moivre's theorem to find a power in terms of parameters AND simplifies the argument correctly.
+    excellence: Finds all n roots of a complex number equation in polar form in terms of a parameter, with correct arguments and full working.
+    standard_code: AS91577-2
+    source_ref: NZQA AS91577 2024 exam, Question One (b) and Question Three (d)
+  - id: polynomial_complex_roots
+    concept: polynomial_complex_roots
+    description: Use the conjugate root theorem to find unknown coefficients and all roots of a polynomial.
+    achieved: Uses the factor theorem to find an unknown coefficient, or identifies the conjugate root.
+    merit: Finds the value of d AND the other two solutions of a cubic given one complex root, with evidence of algebraic methods.
+    excellence: Finds all roots AND the coefficient AND uses them in a further context (e.g. verifying or sketching) with full justification.
+    standard_code: AS91577-3
+    source_ref: NZQA AS91577 2024 exam, Question One (a) and Question Two (d)
+  - id: argand_loci
+    concept: argand_loci
+    description: Find Cartesian equations of loci on the Argand diagram from modulus conditions.
+    achieved: Finds the gradient of a simple locus |z - a| = |z - b| with correct working.
+    merit: Derives the Cartesian equation of a circle locus from a condition |z - a| = k|z - b| AND completes the square to reach (x-a)^2 + (y-b)^2 = r^2.
+    excellence: Derives the locus equation AND finds specific complex numbers on the locus, connecting multiple values with full justification.
+    standard_code: AS91577-4
+    source_ref: NZQA AS91577 2024 exam, Question One (d) and Question Two (e)
+  - id: modulus_quotient_proofs
+    concept: modulus_quotient_proofs
+    description: Use properties of complex quotients and the Argand diagram to prove general results.
+    achieved: Computes a quotient of two complex numbers and writes it in rectangular form.
+    merit: Computes a quotient with parameters AND sets up the condition for lying on a given line, reaching a key intermediate stage.
+    excellence: Proves that a quotient cannot lie on a given line for any value of the parameter, with clear and valid justification (e.g. negative discriminant argument).
+    standard_code: AS91577-5
+    source_ref: NZQA AS91577 2024 exam, Question One (e) and Question Three (c)
+  - id: algebraic_identities_complex
+    concept: algebraic_identities_complex
+    description: Derive algebraic expressions involving complex numbers and parameters using identities.
+    achieved: Simplifies a surd expression or writes a simple expression in the form a + sqrt(a).
+    merit: Uses a substitution to derive an expression in terms of a parameter, reaching a key intermediate stage.
+    excellence: Derives a complete expression in terms of a parameter (e.g. x^3 + 1/x^3 in terms of p) with clear communication and full working.
+    standard_code: AS91577-6
+    source_ref: NZQA AS91577 2024 exam, Question Three (a) and Question Three (e)

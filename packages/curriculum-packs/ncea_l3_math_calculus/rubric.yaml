@@ -1,19 +1,49 @@
 criteria:
-- id: calculus_conceptual_understanding
-  concept: calculus
-  description: Demonstrate understanding of calculus ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple calculus ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: '91578'
-  source_ref: NZQA AS91578 — Calculus; iKnow generated content pending official verification
-- id: calculus_problem_solving
-  concept: calculus
-  description: Apply calculus knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91578'
-  source_ref: NZQA AS91578 — Calculus; iKnow generated content pending official verification
+  - id: chain_quotient_diff
+    concept: chain_quotient_diff
+    description: Differentiate functions using the chain rule, quotient rule, and product rule in combination.
+    achieved: Correctly differentiates a function using the chain rule or quotient rule (e.g. f(x) = (4 - 9x^4)^(1/2) or y = x * sec(6x)).
+    merit: Combines two or more differentiation rules (product + chain, or quotient + chain) correctly for a multi-term function.
+    excellence: Differentiates a complex composite function and uses the result in a further context (e.g. parametric dy/dx, or substituting into a differential equation) with full justification.
+    standard_code: AS91578-1
+    source_ref: NZQA AS91578 2024 exam, Question One (a) and Question Three (a)
+  - id: tangent_gradient
+    concept: tangent_gradient
+    description: Find the gradient of a tangent to a curve at a given point using calculus.
+    achieved: Finds the correct derivative of a function and evaluates it at a specified point to give the gradient.
+    merit: Uses the product rule to differentiate a function of the form u(x)*v(x) and evaluates the gradient at a given point with correct working.
+    excellence: Uses the product rule in combination with the chain rule to find a tangent gradient, and interprets the result in context (e.g. velocity from displacement).
+    standard_code: AS91578-2
+    source_ref: NZQA AS91578 2024 exam, Question One (b) and Question Two (b)
+  - id: decreasing_functions
+    concept: decreasing_functions
+    description: Determine the range of x-values for which a function is increasing or decreasing.
+    achieved: Finds the first derivative of a function and sets it to zero to find critical values.
+    merit: Solves the derivative inequality correctly to find the interval where the function is decreasing, with evidence of the derivative.
+    excellence: Analyses a function with multiple terms (polynomial + logarithmic) to determine monotonicity intervals with full justification, handling domain constraints.
+    standard_code: AS91578-3
+    source_ref: NZQA AS91578 2024 exam, Question One (c)
+  - id: stationary_points
+    concept: stationary_points
+    description: Find stationary points and determine their nature using calculus methods.
+    achieved: Finds the correct first derivative and solves f'(x) = 0 to locate stationary points.
+    merit: Uses the second derivative (or sign test) to classify a stationary point as a maximum or minimum with correct calculus justification.
+    excellence: Finds and classifies stationary points for a function involving exponentials or rational functions, handling quotient rule differentiation and justifying the nature fully.
+    standard_code: AS91578-4
+    source_ref: NZQA AS91578 2024 exam, Question One (d) and Question Three (c)
+  - id: points_of_inflection
+    concept: points_of_inflection
+    description: Find points of inflection using the second derivative and use them to find tangent equations.
+    achieved: Finds the correct first and second derivatives of a function.
+    merit: Solves f''(x) = 0 to find the x-coordinate of a point of inflection and determines the corresponding y-coordinate.
+    excellence: Finds a point of inflection and uses it to determine the equation of the tangent at that point, with full calculus working and correct substitution.
+    standard_code: AS91578-5
+    source_ref: NZQA AS91578 2024 exam, Question One (e) and Question Two (d)
+  - id: related_rates_optimisation
+    concept: related_rates_optimisation
+    description: Solve related rates problems and optimisation problems using calculus.
+    achieved: Sets up the correct relationship between variables (e.g. V = (1/3)*pi*r^2*h with h = 2r) and finds a relevant derivative.
+    merit: Chains derivatives correctly (dh/dt = dh/dV * dV/dt or equivalent) to find a rate of change with correct calculus working.
+    excellence: Sets up and solves a complete optimisation problem (e.g. maximising the area of a triangle) by finding the area function, differentiating, solving for critical points, and proving the maximum value with full justification.
+    standard_code: AS91578-6
+    source_ref: NZQA AS91578 2024 exam, Question Three (d) and Question Three (e)

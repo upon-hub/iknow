@@ -1,15 +1,112 @@
 gold_set:
-- id: g01
-  concept: algebra
-  question: Solve 2x + 5 = 13. Show your steps.
-  student_answer: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x =
-    4.'
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: algebra
-  question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
-  student_answer: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x -
-    6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-  expected_band: M
-  source: iKnow-generated
+  - id: b01
+    concept: rectangular_form
+    question: >-
+      Write i / (2k + i) in the form a + bi, giving your answer in terms of k.
+    student_answer: >-
+      i(2k - i) / (4k^2 + 1) = (1 + 2ki) / (4k^2 + 1) = 1/(4k^2 + 1) + 2k/(4k^2 + 1) i.
+    expected_band: A
+    source: NZQA AS91577 2024 exam Q2(a)
+  - id: b02
+    concept: rectangular_form
+    question: >-
+      Given that w / (w + i) = 2 - i, find w.
+    student_answer: >-
+      w = (w + i)(2 - i) = 2w - wi + 2i + 1. So -w + wi = 1 + 2i,
+      w(-1 + i) = 1 + 2i, w = (1 + 2i)/(-1 + i) = (1 + 2i)(-1 - i) / ((-1)^2 + 1^2)
+      = (-1 - i - 2i + 2) / 2 = (1 - 3i)/2 = 1/2 - 3/2 i.
+    expected_band: M
+    source: NZQA AS91577 2024 exam Q2(c)
+  - id: b03
+    concept: polar_form_demoivre
+    question: >-
+      If z = m cis(n pi / 5), find z^15 in polar form in terms of m and n.
+    student_answer: >-
+      z^15 = m^15 cis(15n pi / 5) = m^15 cis(3n pi).
+    expected_band: A
+    source: NZQA AS91577 2024 exam Q1(b)
+  - id: b04
+    concept: polar_form_demoivre
+    question: >-
+      Solve z^4 + 81k^8 = 0, giving solutions in polar form in terms of k.
+    student_answer: >-
+      z^4 = 81k^8 cis(pi). Roots: 3k^2 cis(pi/4), 3k^2 cis(3pi/4),
+      3k^2 cis(5pi/4), 3k^2 cis(7pi/4).
+    expected_band: E
+    source: NZQA AS91577 2024 exam Q3(d)
+  - id: b05
+    concept: polynomial_complex_roots
+    question: >-
+      Given that x + 3 is a factor of x^3 + px^2 + 5x - 12, find p.
+    student_answer: >-
+      f(-3) = -27 + 9p - 15 - 12 = 0, so 9p = 54, p = 6.
+    expected_band: A
+    source: NZQA AS91577 2024 exam Q1(a)
+  - id: b06
+    concept: polynomial_complex_roots
+    question: >-
+      One solution of 2z^3 + dz^2 + 140z - 200 = 0 is z = 6 - 2i. If d is
+      real, find d and the other two solutions.
+    student_answer: >-
+      z2 = 6 + 2i by conjugate root theorem. Quadratic factor: z^2 - 12z + 40.
+      f(z) = (2z - 5)(z^2 - 12z + 40), so d = -29 and z3 = 5/2.
+    expected_band: M
+    source: NZQA AS91577 2024 exam Q2(d)
+  - id: b07
+    concept: argand_loci
+    question: >-
+      The locus |z - i| = |z + 1| is a straight line. Find its gradient and
+      justify your answer.
+    student_answer: >-
+      Let z = x + yi. x^2 + (y-1)^2 = (x+1)^2 + y^2. Expanding:
+      -2y = 2x, so y = -x. Gradient is -1.
+    expected_band: A
+    source: NZQA AS91577 2024 exam Q1(d)
+  - id: b08
+    concept: argand_loci
+    question: >-
+      The locus |z - 1 - 7i| = 2|z - 4 - 4i| and u = 3 + di lies on this
+      locus. Find the Cartesian equation as (x-a)^2 + (y-b)^2 = k and find u.
+    student_answer: >-
+      (x-1)^2 + (y-7)^2 = 4((x-4)^2 + (y-4)^2). Simplifying:
+      (x-5)^2 + (y-3)^2 = 8. With x = 3: (y-3)^2 = 4, y = 5 or y = 1.
+      So u = 3 + 5i or u = 3 + i.
+    expected_band: E
+    source: NZQA AS91577 2024 exam Q2(e)
+  - id: b09
+    concept: modulus_quotient_proofs
+    question: >-
+      Show that w = u/v where u = 2 + 3ki and v = 4 + 5ki will not lie on
+      y = x for any value of k.
+    student_answer: >-
+      w = ((8 + 15k^2) + 2ki) / (16 + 25k^2). Setting Re(w) = Im(w) gives
+      15k^2 - 2k + 8 = 0. Discriminant = 4 - 480 = -476 < 0. No real k,
+      so w cannot lie on y = x for any k.
+    expected_band: E
+    source: NZQA AS91577 2024 exam Q1(e)
+  - id: b10
+    concept: modulus_quotient_proofs
+    question: >-
+      Given that z = 3 + di and z = 10d / (z - 1), find the value(s) of d.
+    student_answer: >-
+      (3 - di)(3 + di) = 10d, so 9 + d^2 = 10d. Then d^2 - 10d + 9 = 0,
+      (d - 1)(d - 9) = 0, so d = 1 or d = 9.
+    expected_band: M
+    source: NZQA AS91577 2024 exam Q3(c)
+  - id: b11
+    concept: algebraic_identities_complex
+    question: >-
+      Given that x + 1/x = p, find x^3 + 1/x^3 in terms of p.
+    student_answer: >-
+      (x + 1/x)^3 = p^3. Expanding: x^3 + 3(x + 1/x) + 1/x^3 = p^3.
+      So x^3 + 1/x^3 = p^3 - 3p.
+    expected_band: E
+    source: NZQA AS91577 2024 exam Q3(e)
+  - id: b12
+    concept: polynomial_complex_roots
+    question: >-
+      Given that x + 3 is a factor of x^3 + px^2 + 5x - 12, find p.
+    student_answer: >-
+      p = 6.
+    expected_band: N
+    source: iKnow-generated (correct answer, no working shown)
