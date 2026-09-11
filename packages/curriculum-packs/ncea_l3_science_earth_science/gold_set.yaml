@@ -1,17 +1,177 @@
 gold_set:
-- id: g01
-  concept: earth_science
-  question: Name the three main types of rock and briefly describe how one type can
-    become another.
-  student_answer: Igneous, sedimentary, and metamorphic. For example, sedimentary
-    rock can be buried and subjected to heat and pressure to become metamorphic rock.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: earth_science
-  question: Describe how a convergent plate boundary can create mountains or volcanoes.
-  student_answer: At a convergent boundary two plates move towards each other. If
-    both are continental, crust is pushed upwards to form mountains. If one plate
-    is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-  expected_band: M
-  source: iKnow-generated
+  - id: b01
+    concept: hadley_circulation
+    question: >-
+      Explain how temperature and pressure differences form Hadley
+      circulation cells and produce surface trade winds.
+    student_answer: >-
+      The Equator gets more direct sunlight so air heats up and rises,
+      leaving low pressure. The air goes up and moves to 30 degrees where
+      it cools and sinks, making high pressure. Then wind blows from 30
+      degrees back to the Equator. This is the Hadley cell.
+    expected_band: A
+    source: NZQA AS91414 2024 exam Q1
+  - id: b02
+    concept: hadley_circulation
+    question: >-
+      Explain in detail how solar insolation, temperature, and pressure
+      gradients drive the complete Hadley cell circulation.
+    student_answer: >-
+      Differential heating from more direct insolation at the Equator causes
+      surface air to expand and become less dense, rising in the troposphere
+      and leaving a low-pressure zone. The rising air reaches the tropopause
+      and diverts poleward. As it travels it cools and density increases,
+      sinking at 30 degrees to create a high-pressure band. The cold dense
+      surface air flows from high to low pressure back toward the Equator,
+      where it is reheated, completing the convection cycle. The Coriolis
+      effect deflects these surface winds to produce the trade winds.
+    expected_band: M
+    source: NZQA AS91414 2024 exam Q1
+  - id: b03
+    concept: itcz_cloud_formation
+    question: >-
+      Explain the processes that lead to formation of constant clouds at
+      the ITCZ.
+    student_answer: >-
+      Warm air rises at the ITCZ and holds water vapour. As it rises it
+      cools and the vapour condenses into clouds. Winds are weak there.
+    expected_band: A
+    source: NZQA AS91414 2024 exam Q1
+  - id: b04
+    concept: itcz_cloud_formation
+    question: >-
+      Discuss comprehensively why the ITCZ maintains a permanent band of
+      cloud, integrating Hadley circulation and water cycle processes.
+    student_answer: >-
+      Solar radiation heats the ocean at the Equator, driving evaporation
+      and adding water vapour to the air. Trade winds converge at the ITCZ,
+      feeding humid air into the Hadley cell updraught. As the air rises it
+      cools adiabatically through expansion until reaching dew point, at
+      which condensation forms cloud droplets. Because Hadley circulation is
+      continuous, the updraught and condensation are permanent, producing a
+      persistent cloud band. Surface winds are weak (doldrums) because air
+      converges and rises rather than flowing horizontally.
+    expected_band: E
+    source: NZQA AS91414 2024 exam Q1
+  - id: b05
+    concept: itcz_seasonal_shift
+    question: >-
+      Why does the position of the ITCZ change during different seasons?
+    student_answer: >-
+      The ITCZ moves with the Sun. When it is summer in the Southern
+      Hemisphere the Sun is more in the south so the ITCZ moves south. In
+      winter it moves north.
+    expected_band: A
+    source: NZQA AS91414 2024 exam Q1
+  - id: b06
+    concept: itcz_seasonal_shift
+    question: >-
+      Discuss comprehensively how seasonal changes in insolation shift the
+      ITCZ, linking to specific seasons.
+    student_answer: >-
+      Earth's axial tilt causes the apparent position of the Sun to shift
+      north and south over the year. During SH summer the Southern Hemisphere
+      is tilted toward the Sun, concentrating solar radiation south of the
+      Equator. This shifts the zone of maximum heating south, moving Hadley
+      cell formation and the ITCZ southward. During SH winter the Northern
+      Hemisphere is tilted toward the Sun, shifting the ITCZ north. During
+      autumn and spring equinoxes the Sun is over the Equator, so the ITCZ
+      is closest to the Equator.
+    expected_band: E
+    source: NZQA AS91414 2024 exam Q1
+  - id: b07
+    concept: greenhouse_effect
+    question: >-
+      Explain the greenhouse effect and how increasing greenhouse gases
+      affect atmospheric temperature.
+    student_answer: >-
+      The Sun heats the Earth and the Earth gives off heat. Greenhouse gases
+      trap the heat and warm the atmosphere. More greenhouse gases means
+      more warming.
+    expected_band: A
+    source: NZQA AS91414 2024 exam Q2
+  - id: b08
+    concept: greenhouse_effect
+    question: >-
+      Explain in detail how greenhouse gases interact with radiation to
+      warm the atmosphere.
+    student_answer: >-
+      Short-wave solar radiation passes through the atmosphere and is
+      absorbed by the surface. The surface re-emits long-wave IR radiation.
+      GHGs absorb this IR and re-emit it in all directions, including back
+      toward the surface, trapping heat. Increasing GHG concentration means
+      more IR is absorbed and re-emitted, raising atmospheric temperature.
+    expected_band: M
+    source: NZQA AS91414 2024 exam Q2
+  - id: b09
+    concept: ghg_emissions_comparison
+    question: >-
+      Compare the impact of carbon dioxide and agricultural methane on
+      atmospheric temperature.
+    student_answer: >-
+      CO2 comes from burning fossil fuels and lasts 300-1000 years. Methane
+      comes from farming and lasts 12 years but is 28 times more warming.
+      Methane breaks down into CO2 so it keeps warming long term. About half
+      of NZ emissions are methane from agriculture, so farming causes more
+      short-term warming than burning fuels.
+    expected_band: M
+    source: NZQA AS91414 2024 exam Q2
+  - id: b10
+    concept: ghg_emissions_comparison
+    question: >-
+      Discuss comprehensively the comparative impact of CO2 and methane on
+      climate, linking to NZ emission sources.
+    student_answer: >-
+      NZ emits about 40% CO2 from energy and transport and 49% methane from
+      agriculture. Methane has 28 times the warming potential of CO2 per kg,
+      giving it a much greater short-term warming effect. However methane
+      lasts only 12 years before breaking down into CO2, which then persists
+      for centuries. So methane drives short-term warming strongly while also
+      adding to long-term CO2 accumulation. Because nearly half of NZ
+      emissions are agricultural methane, farming is the dominant short-term
+      warming source. Reducing methane addresses near-term climate impact
+      while CO2 reduction is essential for long-term climate stability.
+    expected_band: E
+    source: NZQA AS91414 2024 exam Q2
+  - id: b11
+    concept: pressure_systems_weather
+    question: >-
+      Describe the weather conditions associated with high and low pressure
+      systems and explain how fronts cause changes in local weather.
+    student_answer: >-
+      High pressure gives clear skies and big temperature changes between
+      day and night. Low pressure gives clouds and rain. A cold front is
+      where cold air pushes warm air up and causes rain and a temperature
+      drop.
+    expected_band: A
+    source: NZQA AS91414 2024 exam Q3
+  - id: b12
+    concept: pressure_systems_weather
+    question: >-
+      Explain why a high-pressure system produces a large daily temperature
+      range while a low-pressure system produces a small range.
+    student_answer: >-
+      In a high, sinking air stops condensation so there are no clouds.
+      During the day the Sun heats the surface fully, but at night heat
+      escapes with no clouds to trap it, so temperatures are very different
+      between day and night. In a low, clouds reflect sunlight during the
+      day keeping it cooler, and at night clouds trap heat keeping it warmer,
+      so the range is smaller.
+    expected_band: M
+    source: NZQA AS91414 2024 exam Q3
+  - id: b13
+    concept: pressure_systems_weather
+    question: >-
+      Describe the weather conditions at the ITCZ.
+    student_answer: >-
+      It is cloudy and rainy.
+    expected_band: N
+    source: iKnow-generated (minimal, no process understanding)
+  - id: b14
+    concept: hadley_circulation
+    question: >-
+      Explain how Hadley cells form.
+    student_answer: >-
+      Hot air rises at the Equator and cold air sinks at 30 degrees.
+    expected_band: N
+    source: iKnow-generated (one fragment, no pressure or wind linkage)

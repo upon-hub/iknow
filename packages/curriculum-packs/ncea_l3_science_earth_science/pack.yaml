@@ -4,16 +4,33 @@ credential_schema: ncea_v2024
 subject: science
 level: l3
 cluster: earth_science
-title: NCEA Level 3 Science — Earth Science
-description: NCEA Level 3 Science Earth Science topic covering Earth systems, rocks
-  and minerals, plate tectonics, atmosphere, oceans, and natural hazards.
-source: NZQA AS91414 — Earth Science; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 3 Earth and Space Science — Processes in the Atmosphere System
+description: >-
+  NCEA Level 3 Earth and Space Science achievement standard 91414 "Demonstrate
+  understanding of processes in the atmosphere system". Covers Hadley cell
+  circulation and the ITCZ, cloud formation via adiabatic cooling and
+  condensation, seasonal migration of the ITCZ, the greenhouse effect and
+  radiation balance, comparative analysis of CO2 and methane emissions, and
+  New Zealand weather systems including high/low pressure circulation, Coriolis
+  effect, cloud albedo, and frontal weather. Calibrated to the 2024 external
+  exam, which demands relational and extended-abstract reasoning linking
+  atmospheric processes across multiple scales.
+source: "NZQA AS91414 — Demonstrate understanding of processes in the atmosphere system, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    understanding of atmospheric processes. Score 0-7 on the 24-point scale.'
+  A: 'Achieved: describes atmospheric processes with understanding — identifies
+    Hadley cell components, states greenhouse effect basics, or describes
+    high/low pressure weather conditions. Score 8-13.'
+  M: 'Merit: explains in detail — links temperature and pressure gradients to
+    Hadley circulation, explains cloud formation via evaporation and adiabatic
+    cooling, or relates Coriolis effect and pressure gradient to wind direction
+    and strength. Score 14-18.'
+  E: 'Excellence: discusses comprehensively — integrates solar insolation,
+    Hadley circulation, and water cycle to explain permanent ITCZ cloud bank;
+    compares CO2 and methane with lifetime and warming potential linked to NZ
+    sources; or relates pressure systems, cloud albedo, and fronts to
+    temperature variation. Score 19-24.'
 status: ready

@@ -1,17 +1,204 @@
 exemplars:
-- id: ex_earth_science_high
-  concept: earth_science
-  band: E
-  question: Discuss how human activity and natural processes both contribute to changes
-    in atmospheric carbon dioxide levels.
-  answer: Natural processes such as respiration, decomposition, and volcanic activity
-    release CO₂, while photosynthesis removes it. Human activities, especially burning
-    fossil fuels and deforestation, have increased CO₂ levels rapidly since the industrial
-    revolution, enhancing the greenhouse effect.
-- id: ex_earth_science_mid
-  concept: earth_science
-  band: M
-  question: What is the greenhouse effect?
-  answer: Greenhouse gases in the atmosphere trap heat radiated from Earth's surface,
-    warming the planet. Without it Earth would be much colder, but increasing these
-    gases can cause extra warming.
+  - id: ex_hadley_A
+    concept: hadley_circulation
+    band: A
+    question: >-
+      Describe how Hadley circulation cells form between the Equator and
+      30 degrees latitude.
+    answer: >-
+      Warm air at the Equator is heated by the Sun, becomes less dense, and
+      rises, leaving low pressure at the surface. The air moves poleward at
+      the top of the troposphere, cools, and sinks at 30 degrees latitude,
+      creating high pressure. This is a convection cell. Surface winds flow
+      from the high pressure at 30 degrees back to the low pressure at the
+      Equator.
+  - id: ex_hadley_M
+    concept: hadley_circulation
+    band: M
+    question: >-
+      Explain in detail how temperature and pressure differences drive the
+      Hadley cell circulation and produce surface trade winds.
+    answer: >-
+      Differential heating occurs because the Equator receives more direct
+      solar insolation than 30 degrees latitude. Warm surface air expands,
+      becomes buoyant, and rises in the troposphere, leaving a low-pressure
+      zone at the surface. The large volume of rising air reaches the
+      tropopause and diverts north and south. As it moves poleward it cools
+      and density increases, causing it to sink at 30 degrees latitude,
+      creating a high-pressure band at the surface. The cold sinking air
+      then flows from high to low pressure along the surface back toward the
+      Equator, producing the trade winds. This air is reheated by the surface
+      as it returns, completing the convection cycle.
+  - id: ex_itcz_cloud_A
+    concept: itcz_cloud_formation
+    band: A
+    question: >-
+      Describe the conditions at the ITCZ that lead to cloud formation.
+    answer: >-
+      At the ITCZ, warm air rises and holds large volumes of water vapour
+      from evaporation in the tropics. The rising air cools and water vapour
+      condenses into droplets, forming clouds. Winds are very weak at the
+      ITCZ because air converges and rises, known as the doldrums.
+  - id: ex_itcz_cloud_E
+    concept: itcz_cloud_formation
+    band: E
+    question: >-
+      Discuss comprehensively why the ITCZ maintains a permanent band of
+      cloud, integrating Hadley cell circulation and water cycle processes.
+    answer: >-
+      The ITCZ sits at the rising branch of the Hadley cell near the Equator.
+      Intense solar radiation heats the ocean surface, driving evaporation
+      and adding water vapour to the air. Trade winds from both hemispheres
+      converge at the ITCZ, feeding warm humid air into the rising column.
+      As this air rises in the Hadley cell, it cools adiabatically through
+      expansion at decreasing pressure until it reaches dew point. At dew
+      point, water vapour condenses into liquid droplets, forming the cloud
+      bank. Because Hadley cell circulation is driven continuously by solar
+      heating, the updraught and condensation are permanent, producing a
+      persistent band of cloud and high rainfall. The weak surface winds
+      (doldrums) occur because air converges and rises rather than flowing
+      horizontally.
+  - id: ex_itcz_shift_A
+    concept: itcz_seasonal_shift
+    band: A
+    question: >-
+      Why does the position of the ITCZ change during different seasons?
+    answer: >-
+      The ITCZ moves north and south as the angle of insolation changes over
+      the course of a year. The apparent position of the Sun shifts, so the
+      zone of maximum heating moves, and the ITCZ follows it.
+  - id: ex_itcz_shift_E
+    concept: itcz_seasonal_shift
+    band: E
+    question: >-
+      Discuss comprehensively how the seasonal shift in insolation affects
+      the ITCZ position, linking to specific seasons.
+    answer: >-
+      The ITCZ shifts seasonally because Earth's axial tilt causes the
+      apparent position of the Sun to move between the Tropics during the
+      year. During Southern Hemisphere summer, the Southern Hemisphere is
+      tilted toward the Sun, so solar radiation is more concentrated south
+      of the Equator. This shifts the zone of maximum heating south, moving
+      Hadley cell formation and the ITCZ southward. During SH winter, the
+      Northern Hemisphere is tilted toward the Sun, so the ITCZ shifts north.
+      During autumn and spring equinoxes, the Sun is directly over the
+      Equator, so the ITCZ is closest to the Equator.
+  - id: ex_greenhouse_A
+    concept: greenhouse_effect
+    band: A
+    question: >-
+      Describe the greenhouse effect and how it warms the atmosphere.
+    answer: >-
+      The greenhouse effect warms the atmosphere when greenhouse gases trap
+      heat. Earth's surface absorbs short-wave solar radiation and emits
+      long-wave (IR) radiation. Greenhouse gases absorb this heat and
+      re-emit it back into the atmosphere, warming it. Increasing greenhouse
+      gases causes an increase in atmospheric temperature.
+  - id: ex_greenhouse_M
+    concept: greenhouse_effect
+    band: M
+    question: >-
+      Explain in detail how greenhouse gases interact with radiation to
+      warm the atmosphere, and how increasing GHG concentrations affect
+      temperature.
+    answer: >-
+      Short-wave solar radiation passes through the atmosphere and is
+      absorbed by Earth's surface. The surface re-emits this energy as
+      long-wave (IR) radiation. Greenhouse gases such as CO2 and methane
+      absorb the IR radiation and re-emit it in all directions, including
+      back toward the surface and out to space. This traps heat in the
+      atmosphere, warming it. When GHG concentrations increase, more IR
+      radiation is absorbed and re-emitted, trapping additional heat and
+      raising the global average atmospheric temperature. Some areas may
+      experience more extreme temperatures as the global average rises.
+  - id: ex_ghg_compare_M
+    concept: ghg_emissions_comparison
+    band: M
+    question: >-
+      Compare the impact of carbon dioxide and methane on atmospheric
+      temperature, considering lifetime and warming potential.
+    answer: >-
+      CO2 remains in the atmosphere for 300-1000 years with a relative
+      heating effect of 1. Methane remains for only 12 years but has a
+      relative heating effect of 28, meaning 1 kg of methane warms the
+      atmosphere as much as 28 kg of CO2. Methane has a greater short-term
+      impact on atmospheric temperature. However, methane breaks down into
+      CO2, so it also contributes to long-term warming. Nearly half of NZ
+      emissions are agricultural methane, so farming practices cause more
+      short-term warming than fuel combustion.
+  - id: ex_ghg_compare_E
+    concept: ghg_emissions_comparison
+    band: E
+    question: >-
+      Discuss comprehensively the comparative impact of CO2 and agricultural
+      methane on atmospheric temperature and climate, linking to NZ
+      emission sources.
+    answer: >-
+      In New Zealand, fossil fuel combustion for energy and transport
+      produces CO2 (about 40% of annual emissions), while agriculture
+      (livestock farming) produces methane (about 49% of annual emissions).
+      Methane has 28 times the warming potential of CO2, so per kilogram it
+      has a far greater short-term warming effect. However, methane persists
+      for only 12 years before breaking down into CO2, which then persists
+      for 300-1000 years. This means methane has a large short-term impact
+      but also contributes to long-term CO2 accumulation. Because nearly
+      half of NZ emissions are methane from agriculture, NZ's farming
+      practices are responsible for more short-term atmospheric warming than
+      fuel combustion. The long-term climate effect depends on both the
+      potency and lifetime of each gas, making methane reduction a key
+      short-term climate strategy while CO2 reduction addresses cumulative
+      long-term warming.
+  - id: ex_pressure_A
+    concept: pressure_systems_weather
+    band: A
+    question: >-
+      Describe the weather conditions associated with high and low pressure
+      systems over New Zealand.
+    answer: >-
+      High pressure systems bring sunny, clear skies with light breezes and
+      large temperature variation between day and night. Low pressure
+      systems bring cloudy conditions with rain and stronger winds, with
+      mild temperatures and smaller temperature variation.
+  - id: ex_pressure_M
+    concept: pressure_systems_weather
+    band: M
+    question: >-
+      Explain in detail how sinking and rising air in high and low pressure
+      systems produces different weather, and how the Coriolis effect
+      determines wind circulation.
+    answer: >-
+      In a high-pressure system, air sinks, which prevents condensation and
+      cloud formation, producing clear skies. Without clouds, solar radiation
+      reaches the surface during the day (high temperatures) but heat escapes
+      at night (low temperatures), giving a large temperature range. In the
+      Southern Hemisphere, the Coriolis effect deflects wind to the left,
+      producing anticlockwise circulation around the high. Isobars are widely
+      spaced, so winds are weak. In a low-pressure system, warm moist air
+      rises, cools, and condenses, forming clouds and precipitation. Clouds
+      reflect solar radiation during the day and trap heat at night, reducing
+      the temperature range. Circulation is clockwise around a low in the SH,
+      and closely spaced isobars mean stronger winds.
+  - id: ex_pressure_E
+    concept: pressure_systems_weather
+    band: E
+    question: >-
+      Discuss comprehensively how pressure systems, cloud albedo, and fronts
+      combine to produce different weather conditions over New Zealand.
+    answer: >-
+      High-pressure systems bring clear skies because sinking air prevents
+      condensation. With no clouds, daytime temperatures are high (full solar
+      insolation) and nighttime temperatures are low (no cloud to trap heat),
+      giving a large daily range. Anticlockwise surface circulation (Coriolis,
+      SH) and widely spaced isobars produce light winds. Low-pressure systems
+      bring cloud and rain because rising warm moist air cools and condenses.
+      Clouds have high albedo, reflecting incoming solar radiation and
+      reducing daytime temperatures, while at night clouds absorb and re-emit
+      outgoing heat, keeping temperatures milder. This gives a small daily
+      range. Clockwise circulation and closely spaced isobars produce strong
+      winds, typically from the west in NZ. Cold fronts, where a dense cold
+      air mass forces warm air to rise, bring heavy precipitation, a
+      temperature drop, and strong gusts, but are short-lived as cold fronts
+      move fast. Warm fronts, where warm air rises over retreating cold air,
+      bring lighter rain and gradually increasing temperatures. Together,
+      these factors determine the specific weather experienced at any
+      location.

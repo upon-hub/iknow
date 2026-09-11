@@ -1,39 +1,320 @@
 phases:
   anchor:
-    question: Name the three main types of rock and briefly describe how one type can become another.
+    question: >-
+      Describe the basic conditions found at the Intertropical Convergence
+      Zone (ITCZ). In your answer, mention atmospheric pressure, wind strength,
+      and cloud cover.
     sample_answers:
-      strong: Igneous, sedimentary, and metamorphic. For example, sedimentary rock can be buried and subjected to heat and pressure to become metamorphic rock.
-      weak: 'There are three types: igneous, sedimentary, metamorphic.'
+      strong: >-
+        The ITCZ is found at or near the Equator. It is a zone of low
+        atmospheric pressure where trade winds from the north and south
+        converge. Surface winds are very weak (the doldrums) because air
+        converges and rises rather than flowing horizontally. The rising warm
+        humid air cools and condenses, producing a persistent band of cloud
+        and high rainfall.
+      weak: >-
+        The ITCZ is near the Equator and has lots of clouds and rain.
   standard_practice:
-    question: Describe how a convergent plate boundary can create mountains or volcanoes.
+    question: >-
+      Explain how Hadley circulation cells form and how they produce the
+      surface wind pattern between the Equator and 30 degrees latitude. In
+      your answer, link solar insolation, temperature, and pressure
+      differences to the convection cycle.
     sample_answers:
-      strong: At a convergent boundary two plates move towards each other. If both are continental, crust is pushed upwards to form mountains. If one plate is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-      weak: Plates crash together and make mountains or volcanoes.
+      strong: >-
+        Differential heating occurs because the Equator receives more direct
+        solar insolation than higher latitudes, causing intense surface
+        heating. Warm air expands, becomes less dense, and rises in the
+        troposphere, leaving a low-pressure zone at the surface. The rising
+        air reaches the tropopause and diverts north and south. As it moves
+        poleward it cools and becomes denser, sinking back to the surface at
+        around 30 degrees latitude, creating a high-pressure band. This cold
+        dense air then flows along the surface from high pressure back toward
+        the low-pressure Equator, completing the convection cell. These
+        surface winds are the trade winds. The Coriolis effect deflects them
+        to the left in the Southern Hemisphere and to the right in the
+        Northern Hemisphere.
+      weak: >-
+        Hot air rises at the Equator and cold air sinks at 30 degrees. This
+        makes winds blow from 30 degrees to the Equator.
   transfer_challenge:
-    question: Explain why earthquakes are common along the Pacific Ring of Fire.
+    question: >-
+      Discuss comprehensively why the ITCZ maintains a permanent band of cloud
+      and why its position shifts seasonally. In your answer, integrate the
+      processes of solar insolation, Hadley cell circulation, evaporation,
+      adiabatic cooling, condensation, and the seasonal change in the angle
+      of insolation. Link the seasonal shift to specific times of year.
     sample_answers:
-      strong: The Pacific Ring of Fire is a zone where many tectonic plates meet and interact. Subduction, collision, and transform boundaries release stored energy as earthquakes, and subduction also produces magma that forms volcanoes.
-      weak: There are lots of plate boundaries there.
+      strong: >-
+        The ITCZ forms at or near the Equator where the Hadley cell's rising
+        branch is located. Intense solar insolation heats the ocean surface,
+        causing evaporation and adding water vapour to the air. Trade winds
+        from both hemispheres converge at the ITCZ, feeding more warm humid
+        air into the rising column. As this air rises in the Hadley cell, it
+        cools adiabatically (due to decreasing pressure and expansion) until
+        it reaches dew point temperature. At dew point, water vapour
+        condenses into droplets, forming the persistent cloud band. Because
+        Hadley cell circulation is driven continuously by solar heating, the
+        updraught and cloud formation are permanent features. The ITCZ shifts
+        seasonally because Earth's axial tilt causes the apparent position of
+        the Sun to move north and south over the year. During Southern
+        Hemisphere summer (December-February), the Sun is more directly over
+        the Southern Hemisphere, so maximum heating shifts south, moving the
+        Hadley cell and ITCZ southward. During SH winter (June-August), the
+        Northern Hemisphere is tilted toward the Sun, so the ITCZ shifts
+        north. During autumn and spring equinoxes, the Sun is directly over
+        the Equator, so the ITCZ sits close to the Equator.
+      weak: >-
+        The ITCZ has clouds because warm air rises and cools. It moves with
+        the seasons because the Sun moves.
 concepts:
-  earth_science:
-    explanation: Advanced Earth science integrates geology, oceanography, meteorology, and astronomy. Plate boundaries are classified by relative motion, and their geology, seismicity, and volcanism reflect mantle processes. Climate models combine radiative forcing, feedbacks, and ocean-atmosphere coupling, and geological evidence records past changes in Earth’s systems.
-    worked_example: 'Describe the evidence for continental drift and how it supports plate tectonics.
-
-      Step 1: Matching coastlines and fossils on opposite sides of oceans suggest continents were once joined.
-
-      Step 2: Similar rock sequences and mountain belts line up when continents are reconstructed.
-
-      Step 3: Palaeomagnetic data show apparent polar wander and sea-floor spreading.
-
-      Step 4: These lines of evidence are explained by rigid plates moving on a convecting mantle.'
-    your_turn_question: Explain how sea-floor spreading provides evidence for plate tectonics and why the ocean floor is youngest near mid-ocean ridges.
-    verification_question: What process in the mantle is thought to drive plate motion?
+  hadley_circulation:
+    explanation: >-
+      Hadley cells form between the Equator and 30 degrees latitude due to
+      differential solar heating. The Equator receives more direct insolation,
+      causing intense surface heating. Warm air expands, becomes buoyant and
+      less dense, and rises in the troposphere, leaving a low-pressure zone at
+      the surface. The rising air reaches the tropopause and diverts poleward.
+      As it travels, it cools and becomes denser, sinking back to the surface
+      at around 30 degrees latitude, creating a high-pressure band. The cold
+      dense surface air then flows from high pressure toward the low-pressure
+      Equator, completing the convection cell. These surface winds are the
+      trade winds, deflected by the Coriolis effect.
+    worked_example: >-
+      Explain how temperature and pressure differences form the Hadley cell.
+      Step 1: The Equator receives direct solar insolation, causing intense
+      heating of the surface and lower atmosphere.
+      Step 2: Warm air expands, becomes less dense, and rises, leaving a
+      low-pressure zone at the surface.
+      Step 3: The rising air reaches the tropopause and diverts north and
+      south. It cools as it travels poleward and becomes denser.
+      Step 4: The cooled air sinks at 30 degrees latitude, creating a
+      high-pressure band at the surface.
+      Step 5: Surface wind flows from high pressure (30 degrees) back to low
+      pressure (Equator), completing the convection cell.
+    your_turn_question: >-
+      Explain why surface winds flow from 30 degrees latitude toward the
+      Equator rather than in the opposite direction, referencing pressure
+      gradients.
+    verification_question: >-
+      What causes air to rise at the Equator and sink at 30 degrees latitude
+      in a Hadley cell?
     hint_ladder:
-    - New crust forms at mid-ocean ridges where magma rises and solidifies.
-    - Magnetic minerals record the Earth’s field direction at the time of cooling.
-    - Striped magnetic patterns symmetric about the ridge show spreading.
-    - Mantle convection provides the driving force for plate movement.
-    source_ref: NZQA AS91414 — Earth Science; iKnow generated content pending official verification
-    standard_code: '91414'
+      - Start with where solar heating is most intense.
+      - 'Relate heating to air density: warm air becomes less dense and rises.'
+      - 'Remember: rising air leaves low pressure, sinking air creates high pressure.'
+      - 'Answer: Air flows from high pressure (30 degrees) to low pressure (Equator) along the surface.'
+    source_ref: NZQA AS91414 2024 exam, Question One
+    standard_code: AS91414-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  itcz_cloud_formation:
+    explanation: >-
+      The ITCZ is a zone near the Equator where trade winds from both
+      hemispheres converge. Intense solar heating causes evaporation from the
+      warm ocean surface, adding water vapour to the air. The warm humid air
+      rises in the Hadley cell updraught. As it rises, it cools adiabatically
+      (through expansion at lower pressure) until it reaches dew point
+      temperature. At dew point, water vapour condenses into liquid droplets,
+      forming clouds. Because Hadley cell circulation is continuous, the
+      cloud band at the ITCZ is permanent. Surface winds at the ITCZ are very
+      weak because air converges and rises rather than flowing horizontally,
+      known as the doldrums.
+    worked_example: >-
+      Explain how constant clouds form at the ITCZ.
+      Step 1: Solar radiation heats the ocean surface at the Equator, causing
+      evaporation and adding water vapour to the air.
+      Step 2: Trade winds from both hemispheres converge at the ITCZ,
+      feeding warm humid air into the rising column.
+      Step 3: The air rises in the Hadley cell and cools adiabatically as
+      pressure decreases with altitude.
+      Step 4: When the air cools to dew point temperature, water vapour
+      condenses into droplets, forming clouds.
+      Step 5: Because Hadley circulation is continuous, the cloud band is
+      permanent. Weak surface winds (doldrums) occur because air rises rather
+      than flows horizontally.
+    your_turn_question: >-
+      Explain why the cloud band at the ITCZ is permanent rather than
+      temporary, linking Hadley cell circulation to the water cycle.
+    verification_question: >-
+      What happens to rising air that causes water vapour to condense and
+      form clouds at the ITCZ?
+    hint_ladder:
+      - 'Start with evaporation: solar heating of the ocean adds water vapour to the air.'
+      - 'The humid air rises in the Hadley cell updraught.'
+      - 'Rising air cools adiabatically until it reaches dew point.'
+      - 'Answer: At dew point, condensation occurs, forming clouds. Hadley circulation is continuous, so the cloud band is permanent.'
+    source_ref: NZQA AS91414 2024 exam, Question One
+    standard_code: AS91414-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  itcz_seasonal_shift:
+    explanation: >-
+      The ITCZ moves north and south over the course of a year because the
+      angle of insolation changes as Earth orbits the Sun. Earth's axial tilt
+      means the apparent position of the Sun shifts between the Tropics of
+      Cancer and Capricorn. When the Sun is more directly over the Southern
+      Hemisphere (SH summer), solar radiation is more concentrated there,
+      causing the zone of maximum heating to shift south. This shifts Hadley
+      cell formation and the ITCZ southward. During SH winter, the Northern
+      Hemisphere is tilted toward the Sun, so the ITCZ shifts north. During
+      autumn and spring (equinoxes), the Sun is directly over the Equator, so
+      the ITCZ is close to the Equator.
+    worked_example: >-
+      Explain why the ITCZ shifts south during Southern Hemisphere summer.
+      Step 1: During SH summer, the Southern Hemisphere is tilted toward the
+      Sun.
+      Step 2: Solar radiation is more concentrated over a smaller surface
+      area in the Southern Hemisphere.
+      Step 3: This causes the zone of maximum heating to shift south of the
+      Equator.
+      Step 4: The Hadley cell formation shifts south in response, and the
+      ITCZ (located at the rising branch of the Hadley cell) also shifts
+      south.
+      Step 5: The reverse occurs in SH winter, and during equinoxes the ITCZ
+      is near the Equator.
+    your_turn_question: >-
+      Describe where the ITCZ would be positioned during Southern Hemisphere
+      winter and explain why.
+    verification_question: >-
+      What causes the angle of insolation to change over the course of a year?
+    hint_ladder:
+      - 'Consider Earth''s axial tilt and its orbit around the Sun.'
+      - 'The apparent position of the Sun shifts north and south over the year.'
+      - 'Maximum heating follows the Sun, shifting Hadley cell formation.'
+      - 'Answer: In SH winter, the Northern Hemisphere is tilted toward the Sun, so the ITCZ shifts north.'
+    source_ref: NZQA AS91414 2024 exam, Question One
+    standard_code: AS91414-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  greenhouse_effect:
+    explanation: >-
+      The greenhouse effect occurs because greenhouse gases (GHGs) in the
+      atmosphere trap heat. Earth's surface absorbs incoming short-wave solar
+      radiation and re-emits it as long-wave (infrared/IR) radiation. GHGs
+      such as CO2 and methane absorb this IR radiation and re-emit it in all
+      directions, including back toward the surface and out to space. This
+      traps heat in the atmosphere, warming it and maintaining a temperature
+      suitable for life. Increasing the concentration of GHGs causes more heat
+      to be trapped, raising the global average atmospheric temperature and
+      leading to climate change effects.
+    worked_example: >-
+      Explain the greenhouse effect and how increasing CO2 affects
+      atmospheric temperature.
+      Step 1: Short-wave solar radiation passes through the atmosphere and is
+      absorbed by Earth's surface.
+      Step 2: The surface re-emits energy as long-wave (IR) radiation.
+      Step 3: GHGs in the atmosphere absorb the IR radiation and re-emit it
+      in all directions, including back toward the surface.
+      Step 4: This traps heat in the atmosphere, warming it.
+      Step 5: Increasing CO2 concentration means more IR radiation is
+      absorbed and re-emitted, trapping more heat and increasing atmospheric
+      temperature.
+    your_turn_question: >-
+      Explain why the greenhouse effect depends on the difference between
+      short-wave solar radiation and long-wave terrestrial radiation.
+    verification_question: >-
+      Why do greenhouse gases absorb long-wave IR radiation but not
+      short-wave solar radiation?
+    hint_ladder:
+      - 'Start with incoming solar radiation: it is short-wave.'
+      - 'Earth absorbs it and re-emits long-wave (IR) radiation.'
+      - 'GHGs absorb and re-emit the IR radiation, trapping heat.'
+      - 'Answer: GHGs are transparent to short-wave solar radiation but absorb long-wave IR emitted by the surface, so the radiation type matters.'
+    source_ref: NZQA AS91414 2024 exam, Question Two
+    standard_code: AS91414-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  ghg_emissions_comparison:
+    explanation: >-
+      Carbon dioxide and methane are the main greenhouse gases New Zealand
+      releases. Fossil fuel combustion for energy (transport, electricity)
+      produces CO2, contributing about 40% of NZ annual emissions. Agriculture
+      (livestock farming) produces methane, accounting for about 49% of NZ
+      emissions. Methane has a warming potential 28 times that of CO2, meaning
+      1 kg of methane warms the atmosphere as much as 28 kg of CO2. However,
+      methane remains in the atmosphere for only about 12 years, while CO2
+      persists for 300-1000 years. Methane eventually breaks down into CO2,
+      extending its long-term warming effect. In the short term, methane has
+      a greater impact on atmospheric temperature, but CO2 has a longer-term
+      cumulative effect.
+    worked_example: >-
+      Compare the impact of CO2 and agricultural methane on atmospheric
+      temperature.
+      Step 1: CO2 from fossil fuel combustion persists for 300-1000 years
+      with a relative heating effect of 1.
+      Step 2: Methane from agriculture persists for 12 years but has a
+      relative heating effect of 28.
+      Step 3: In the short term, 1 kg of methane warms the atmosphere as
+      much as 28 kg of CO2.
+      Step 4: Nearly half of NZ emissions are agricultural methane, meaning
+      farming practices cause more short-term atmospheric warming than fuel
+      combustion.
+      Step 5: However, methane breaks down into CO2 after 12 years, so it
+      contributes to long-term CO2 warming as well. CO2 from direct
+      emissions accumulates over centuries.
+    your_turn_question: >-
+      If New Zealand reduced agricultural methane emissions by half but
+      increased fossil fuel CO2 emissions by half, would the short-term
+      warming effect increase or decrease? Explain using the relative heating
+      potentials.
+    verification_question: >-
+      Why does methane have a greater short-term warming impact than CO2 even
+      though it has a shorter atmospheric lifetime?
+    hint_ladder:
+      - 'Compare the relative heating effects: CO2 is 1, methane is 28.'
+      - 'Consider the atmospheric lifetimes: CO2 lasts 300-1000 years, methane 12 years.'
+      - 'Note that methane breaks down into CO2, extending its effect.'
+      - 'Answer: Methane has 28 times the warming potential per kg, so despite its shorter lifetime, it has a much greater short-term impact. Reducing methane by half and increasing CO2 by half would likely decrease short-term warming because methane is 28 times more potent.'
+    source_ref: NZQA AS91414 2024 exam, Question Two
+    standard_code: AS91414-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  pressure_systems_weather:
+    explanation: >-
+      High-pressure systems bring clear, sunny skies with large daily
+      temperature variation. Air sinks in a high, preventing condensation and
+      cloud formation, so no clouds block solar radiation during the day
+      (high temperatures) or trap heat at night (low temperatures). In the
+      Southern Hemisphere, surface air circulates anticlockwise around a high
+      due to the Coriolis effect deflecting wind to the left. Isobars are
+      widely spaced, so winds are weak. Low-pressure systems bring cloud and
+      rain with small temperature variation. Warm moist air rises, cools, and
+      condenses, forming clouds and precipitation. Surface air circulates
+      clockwise around a low in the SH. Isobars are closely spaced, so winds
+      are strong. Clouds have high albedo, reflecting incoming solar radiation
+      (cooler days) but trapping outgoing heat at night (warmer nights),
+      reducing the temperature range. Cold fronts occur where a cold dense air
+      mass forces a warm air mass to rise, causing precipitation, a temperature
+      drop, and strong gusts. Warm fronts involve warm air rising over
+      retreating cold air, bringing lighter rain and increasing temperatures.
+    worked_example: >-
+      Explain why a high-pressure system produces a large daily temperature
+      range while a low-pressure system produces a small range.
+      Step 1: In a high, sinking air prevents condensation, so skies are
+      clear with no clouds.
+      Step 2: During the day, no clouds block solar radiation, so the surface
+      heats up to high temperatures.
+      Step 3: At night, no clouds trap outgoing heat, so the surface cools
+      rapidly to low temperatures.
+      Step 4: This produces a large day-to-night temperature range.
+      Step 5: In a low, clouds reflect incoming solar radiation (high albedo)
+      during the day, keeping temperatures cooler.
+      Step 6: At night, clouds absorb and re-emit outgoing heat, keeping
+      temperatures warmer.
+      Step 7: This produces a smaller temperature range.
+    your_turn_question: >-
+      Explain how the Coriolis effect determines the direction of surface wind
+      circulation around high and low pressure systems in the Southern
+      Hemisphere, and why wind strength depends on isobar spacing.
+    verification_question: >-
+      Why does sinking air in a high-pressure system prevent cloud formation?
+    hint_ladder:
+      - 'Consider what sinking air does to humidity and condensation.'
+      - 'Coriolis deflects wind to the left in the Southern Hemisphere.'
+      - 'Wind follows isobars; closer isobars mean a steeper pressure gradient and stronger wind.'
+      - 'Answer: Sinking air warms and prevents condensation, so no clouds form. Coriolis deflects wind left, giving anticlockwise flow around highs and clockwise around lows. Closely spaced isobars indicate a strong pressure gradient and strong winds.'
+    source_ref: NZQA AS91414 2024 exam, Question Three
+    standard_code: AS91414-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

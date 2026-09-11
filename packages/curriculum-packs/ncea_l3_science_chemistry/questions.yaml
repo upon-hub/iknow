@@ -1,37 +1,286 @@
 phases:
   anchor:
-    question: State the number of protons, neutrons, and electrons in an atom of carbon-14 (atomic number 6).
+    question: >-
+      Identify all the types of attractive forces between particles of the
+      following substances in their liquid state: ammonia (NH3, bp -33 deg C),
+      sulfur dioxide (SO2, bp -10 deg C), and pentane (C5H12, bp 36 deg C).
     sample_answers:
-      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons = 14 - 6 = 8.
-      weak: Carbon has 6 protons and 6 electrons.
+      strong: >-
+        NH3: hydrogen bonding, permanent dipole-dipole, temporary dipole
+        (London dispersion) forces. SO2: permanent dipole-dipole, temporary
+        dipole forces. C5H12 (pentane): temporary dipole (London dispersion)
+        forces only.
+      weak: >-
+        NH3 has hydrogen bonding. SO2 has dipole forces. Pentane has dispersion
+        forces.
   standard_practice:
-    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ + H₂O.'
+    question: >-
+      Explain the difference in the boiling points of ammonia (NH3, bp -33 deg
+      C) and sulfur dioxide (SO2, bp -10 deg C). Despite NH3 having stronger
+      hydrogen bonding, SO2 has a higher boiling point. Justify why.
     sample_answers:
-      strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
-      weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
+      strong: >-
+        NH3 has strong hydrogen bonding between molecules due to the large
+        electronegativity difference between H and N. This is stronger than the
+        permanent dipole attractions between polar SO2 molecules. However, SO2
+        is a larger molecule than NH3, with a larger electron cloud. This means
+        SO2 has stronger temporary dipole (London dispersion) attractions
+        between molecules. The stronger temporary dipole attractions in SO2
+        more than compensate for the weaker permanent dipole attractions
+        compared to NH3's hydrogen bonding, so SO2 has a higher boiling point.
+      weak: >-
+        SO2 is bigger so it has a higher boiling point.
   transfer_challenge:
-    question: A student says all atoms of an element have the same mass. Explain why this is not always true.
+    question: >-
+      The reaction between chlorine trifluoride and hydrazine is explosive and
+      spontaneous: 4ClF3(g) + 3N2H4(l) gives 12HF(g) + 3N2(g) + 2Cl2(g), with
+      delta-r-H = -2750 kJ per mol. Justify, in terms of the entropy changes of
+      the system and the surroundings, why this reaction is spontaneous.
     sample_answers:
-      strong: Atoms of the same element have the same number of protons, but they can have different numbers of neutrons. These are isotopes, so they have different masses but the same chemical properties.
-      weak: Isotopes have different numbers of neutrons.
+      strong: >-
+        The entropy of the system increases because 4 gaseous molecules and 3
+        liquid molecules (7 total, including more ordered liquids) produce 17
+        gaseous molecules. There is greater dispersal of matter and energy in
+        the system. Since the reaction is highly exothermic (explosive,
+        delta-r-H = -2750 kJ per mol), heat energy is released into the
+        surroundings, so particles in the surroundings gain kinetic energy.
+        This means greater dispersal of energy in the surroundings, so the
+        entropy of the surroundings increases. The increase in entropy of both
+        the system and the surroundings makes the overall entropy change
+        positive, so the reaction is spontaneous.
+      weak: >-
+        The reaction is spontaneous because it is exothermic.
 concepts:
-  chemistry:
-    explanation: Advanced chemistry uses equilibria, thermodynamics, electrochemistry, and reaction kinetics to explain and predict chemical behaviour. Le Chatelier’s principle predicts how systems at equilibrium respond to changes in concentration, pressure, or temperature. Rate laws and rate-determining steps connect mechanism to observed kinetics.
-    worked_example: 'For the equilibrium N₂O₄(g) ⇌ 2NO₂(g), predict the colour change when the pressure is increased.
-
-      Step 1: Increased pressure favours the side with fewer gas molecules.
-
-      Step 2: Left side has 1 mole of gas; right side has 2.
-
-      Step 3: Equilibrium shifts left, so more colourless N₂O₄ forms and the brown NO₂ colour fades.'
-    your_turn_question: For H₂(g) + I₂(g) ⇌ 2HI(g), explain what happens to the equilibrium position when the temperature is increased, given the forward reaction is exothermic.
-    verification_question: According to Le Chatelier’s principle, how does a system at equilibrium respond to an increase in temperature?
+  lewis_shapes:
+    explanation: >-
+      Lewis structures show all valence electrons as bonding pairs (lines) and
+      lone pairs (dots). VSEPR theory predicts molecular shape from the number
+      of electron domains (bond pairs and lone pairs) around the central atom.
+      Five bond pairs with no lone pairs gives trigonal bipyramidal. Four bond
+      pairs with two lone pairs gives an octahedral electron-domain arrangement
+      with a square planar molecular shape. The shape determines whether bond
+      dipoles cancel or reinforce.
+    worked_example: >-
+      Determine the shape of SeCl4^2-.
+      Step 1: Count valence electrons: Se(6) + 4 x Cl(7) + 2(charge) = 36.
+      Step 2: Four Se-Cl bonds use 8 electrons. Four Cl lone pairs use 24.
+      Remaining: 36 - 8 - 24 = 4, so 2 lone pairs on Se.
+      Step 3: 4 bond pairs + 2 lone pairs = 6 electron domains.
+      Step 4: Octahedral electron-domain geometry, square planar molecular shape.
+    your_turn_question: >-
+      Determine the electron-domain geometry and molecular shape of PF5, and
+      state how many lone pairs are on the central atom.
+    verification_question: >-
+      How does the presence of lone pairs on the central atom change the
+      molecular shape compared to the electron-domain geometry?
     hint_ladder:
-    - Identify whether the forward reaction is exothermic or endothermic.
-    - Increasing temperature adds heat, so equilibrium shifts to absorb it.
-    - For an exothermic forward reaction, the reverse (endothermic) reaction is favoured.
-    - Therefore the equilibrium shifts left, decreasing the amount of HI.
-    source_ref: NZQA AS91390 — Chemistry; iKnow generated content pending official verification
-    standard_code: '91390'
+      - Count total valence electrons including any charge.
+      - Distribute electrons into bonds first, then lone pairs on terminal atoms, then lone pairs on the central atom.
+      - Count bond pairs and lone pairs on the central atom to get the electron-domain geometry.
+      - 'Answer: PF5 has 5 bond pairs and 0 lone pairs, giving trigonal bipyramidal electron geometry and molecular shape.'
+    source_ref: NZQA AS91390 2024 exam, Question One (a)
+    standard_code: AS91390-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  hess_law_enthalpy:
+    explanation: >-
+      Hess's law states that the enthalpy change of a reaction is the same
+      regardless of the pathway taken. To calculate delta-r-H for a target
+      reaction, manipulate given thermochemical equations so they sum to the
+      target: multiply equations (and their delta-H values) to match
+      coefficients, reverse equations (and reverse the sign of delta-H) to get
+      reactants/products on the correct side, and add all enthalpy values.
+      Always check that all intermediate species cancel out.
+    worked_example: >-
+      Calculate delta-r-H for 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g),
+      given:
+      (1) N2H4(l) + O2(g) -> N2(g) + 2H2O(l), delta-H = -623 kJ/mol
+      (2) 2ClF3(g) + 2NH3(g) -> 6HF(g) + N2(g) + Cl2(g), delta-H = -1200 kJ/mol
+      (3) 4NH3(g) + 3O2(g) -> 2N2(g) + 6H2O(g), delta-H = -1270 kJ/mol
+      (4) H2O(l) -> H2O(g), delta-vap-H = +40.7 kJ/mol
+      Step 1: x3 equation (1): 3N2H4 + 3O2 -> 3N2 + 6H2O(l), delta-H = -1869
+      Step 2: x2 equation (2): 4ClF3 + 4NH3 -> 12HF + 2N2 + 2Cl2, delta-H = -2400
+      Step 3: Reverse equation (3): 2N2 + 6H2O(g) -> 4NH3 + 3O2, delta-H = +1270
+      Step 4: x6 equation (4): 6H2O(l) -> 6H2O(g), delta-H = +244.2
+      Step 5: Sum: -1869 + (-2400) + 1270 + 244.2 = -2754.8 ~ -2750 kJ/mol
+    your_turn_question: >-
+      Given the same four equations above, what would delta-r-H be if the
+      target reaction required only 2ClF3 instead of 4ClF3 (i.e. half the
+      target reaction)? Explain what you would change.
+    verification_question: >-
+      When you reverse a thermochemical equation, what must you do to its
+      delta-H value, and why?
+    hint_ladder:
+      - Identify which given equations contain the target reactants and products.
+      - Multiply or reverse equations to match the target coefficients, adjusting delta-H accordingly.
+      - Check that all intermediate species (NH3, O2, H2O) cancel when you add the equations.
+      - 'Answer: Halve all coefficients and all delta-H values; delta-r-H would be approximately -1375 kJ/mol.'
+    source_ref: NZQA AS91390 2024 exam, Question One (b)(i)
+    standard_code: AS91390-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  entropy_spontaneity:
+    explanation: >-
+      A reaction is spontaneous when the total entropy change (system +
+      surroundings) is positive. The entropy of the system (delta-S-system)
+      increases when there is greater dispersal of matter and energy, e.g. more
+      moles of gas produced, or a state change from liquid to gas. The entropy
+      of the surroundings (delta-S-surr) increases when the reaction is
+      exothermic, because heat released into the surroundings increases the
+      kinetic energy and dispersal of energy of the surrounding particles. Both
+      contributions must be considered to justify spontaneity.
+    worked_example: >-
+      Justify why 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g) is
+      spontaneous, given delta-r-H = -2750 kJ/mol.
+      Step 1 (system): 4 gaseous + 3 liquid reactants -> 17 gaseous products.
+      More moles of gas means greater dispersal of matter, so delta-S-system
+      is positive.
+      Step 2 (surroundings): The reaction is highly exothermic
+      (delta-r-H = -2750 kJ/mol), so heat is released into the surroundings.
+      The surrounding particles gain kinetic energy, increasing dispersal of
+      energy, so delta-S-surr is positive.
+      Step 3: Both delta-S-system and delta-S-surr are positive, so the total
+      entropy change is positive, and the reaction is spontaneous.
+    your_turn_question: >-
+      A reaction produces 2 moles of gas from 5 moles of gas and is
+      endothermic. Is this reaction spontaneous at room temperature? Justify
+      your answer in terms of entropy of the system and surroundings.
+    verification_question: >-
+      Why must you consider both the entropy of the system AND the entropy of
+      the surroundings to determine spontaneity?
+    hint_ladder:
+      - Count the moles of gas on each side to determine the sign of delta-S-system.
+      - Determine whether the reaction is exothermic or endothermic to find the sign of delta-S-surr.
+      - 'If both are positive, the reaction is spontaneous; if both are negative, it is not.'
+      - 'Answer: delta-S-system is negative (fewer gas moles) and delta-S-surr is negative (endothermic), so the reaction is not spontaneous.'
+    source_ref: NZQA AS91390 2024 exam, Question One (b)(ii)
+    standard_code: AS91390-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  ionisation_energy_trends:
+    explanation: >-
+      First ionisation energy is the energy required to remove one electron
+      from a gaseous atom. It increases across a period because the number of
+      protons increases, strengthening the electrostatic attraction between the
+      nucleus and valence electrons, while shielding stays roughly constant. It
+      decreases down a group because the valence electron is in a higher energy
+      level, further from the nucleus, with greater shielding from inner
+      electrons. Although there are more protons down a group, the increased
+      distance and shielding reduce the net electrostatic attraction.
+    worked_example: >-
+      Arrange Ar, Ne, and P in order of decreasing first ionisation energy and
+      justify.
+      Step 1: Order is Ne > Ar > P.
+      Step 2 (across a period): Ar and P are in the same period (Period 3).
+      Ionisation energy increases across a period because the number of protons
+      increases while the valence electrons are in the same energy level with
+      the same shielding. The stronger electrostatic attraction means Ar has a
+      higher first ionisation energy than P.
+      Step 3 (down a group): Ne and Ar are in the same group (Group 18).
+      Ionisation energy decreases down a group because the valence electron in
+      Ar is in a higher energy level (n=3 vs n=2), further from the nucleus with
+      greater shielding. Despite more protons in Ar, the increased distance and
+      shielding reduce the electrostatic attraction, so Ne has a higher first
+      ionisation energy than Ar.
+    your_turn_question: >-
+      Arrange Mg, Na, and Cl in order of decreasing first ionisation energy and
+      justify your order using periodic trends.
+    verification_question: >-
+      Why does ionisation energy decrease down a group even though the number
+      of protons increases?
+    hint_ladder:
+      - Identify which elements are in the same period and which are in the same group.
+      - For same-period elements, compare proton numbers and shielding.
+      - For same-group elements, compare energy level distance and shielding from inner electrons.
+      - 'Answer: Cl > Mg > Na. Cl and Mg are in Period 3; Cl has more protons so higher IE. Mg and Na are in Period 3; Mg has more protons so higher IE than Na.'
+    source_ref: NZQA AS91390 2024 exam, Question Two (a)(ii)
+    standard_code: AS91390-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  molecular_polarity:
+    explanation: >-
+      A molecule is polar if it has polar bonds (electronegativity difference
+      between atoms) AND an asymmetric arrangement of bond dipoles so they do
+      not cancel. Lone pairs on the central atom occupy specific positions in
+      the electron-domain geometry and affect whether the molecular shape is
+      symmetric or asymmetric. In a trigonal bipyramidal electron-domain
+      arrangement, lone pairs preferentially occupy equatorial positions. If
+      two lone pairs occupy equatorial positions, the three bond pairs form a
+      T-shaped molecular geometry, which is asymmetric. If lone pairs occupy
+      axial positions, the bond pairs form a trigonal planar arrangement, which
+      is symmetric.
+    worked_example: >-
+      BrCl3 has 5 electron domains around Br (3 bond pairs, 2 lone pairs) based
+      on a trigonal bipyramidal arrangement. The two possible shapes are
+      T-shaped and trigonal planar. Research shows BrCl3 is polar. Which shape
+      is correct?
+      Step 1: There is an electronegativity difference between Br and Cl, so
+      each Br-Cl bond is polar covalent.
+      Step 2: In the trigonal planar shape, lone pairs occupy axial positions,
+      so the three Br-Cl bond dipoles are arranged symmetrically in the
+      equatorial plane. They cancel out, making the molecule non-polar.
+      Step 3: In the T-shaped geometry, lone pairs occupy equatorial positions,
+      so the three Br-Cl bond dipoles are arranged asymmetrically. They do not
+      cancel and reinforce each other, making the molecule polar.
+      Step 4: Since BrCl3 is observed to be polar, the T-shaped geometry is
+      correct.
+    your_turn_question: >-
+      A molecule XCl3 has 4 electron domains around X (3 bond pairs, 1 lone
+      pair) based on a tetrahedral arrangement, giving a trigonal pyramidal
+      shape. Explain whether XCl3 is polar or non-polar, referring to bond
+      dipoles and molecular geometry.
+    verification_question: >-
+      Why do lone pairs preferentially occupy equatorial positions in a
+      trigonal bipyramidal electron-domain arrangement?
+    hint_ladder:
+      - Determine whether the bonds are polar (check electronegativity difference).
+      - Identify where the lone pairs sit in each candidate shape.
+      - Determine whether the bond dipoles are symmetric (cancel) or asymmetric (reinforce).
+      - 'Answer: XCl3 is polar. The three X-Cl bond dipoles are arranged asymmetrically in a trigonal pyramidal shape because the lone pair pushes them down, so the dipoles do not cancel.'
+    source_ref: NZQA AS91390 2024 exam, Question Two (b)
+    standard_code: AS91390-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  intermolecular_forces_bp:
+    explanation: >-
+      The boiling point of a substance depends on the strength of the
+      intermolecular forces between its molecules. Hydrogen bonding is the
+      strongest type and occurs when H is bonded to N, O, or F. Permanent
+      dipole-dipole attractions occur between polar molecules. Temporary dipole
+      (London dispersion) forces occur between all molecules and increase with
+      the size of the electron cloud. A larger electron cloud (higher molar
+      mass) means stronger temporary dipole attractions. Chain length and
+      surface area also affect temporary dipole strength — longer, more linear
+      molecules have greater surface area for interaction and thus stronger
+      temporary dipole attractions.
+    worked_example: >-
+      Explain why the boiling point of pentane (C5H12, bp 36 deg C) is higher
+      than that of sulfur dioxide (SO2, bp -10 deg C), despite their similar
+      molar masses.
+      Step 1: C5H12 has only temporary dipole forces (non-polar). SO2 has
+      permanent dipole and temporary dipole forces (polar).
+      Step 2: Despite similar molar masses (similar electron cloud sizes),
+      pentane has stronger intermolecular attractions.
+      Step 3: Pentane is a longer, more linear molecule compared to the more
+      compact, spherical shape of SO2. This gives pentane a greater surface area
+      for interaction between molecules.
+      Step 4: The greater surface area means stronger temporary dipole
+      attractions in pentane. Even though SO2 has additional permanent dipole
+      attractions, more energy is needed to overcome the stronger temporary
+      dipole attractions in pentane, so pentane has a higher boiling point.
+    your_turn_question: >-
+      Explain why the boiling point of ammonia (NH3, bp -33 deg C) is lower
+      than that of sulfur dioxide (SO2, bp -10 deg C), even though NH3 has
+      hydrogen bonding.
+    verification_question: >-
+      What two molecular properties (besides polarity) affect the strength of
+      temporary dipole forces?
+    hint_ladder:
+      - Identify the types of intermolecular forces in each substance.
+      - Compare the strength of the strongest force in each (hydrogen bonding vs permanent dipole vs temporary dipole).
+      - Consider whether the stronger force is offset by a weaker force being much stronger due to molecular size or shape.
+      - 'Answer: NH3 has stronger hydrogen bonding, but SO2 has a much larger electron cloud, giving stronger temporary dipole forces that more than compensate, so SO2 has a higher boiling point.'
+    source_ref: NZQA AS91390 2024 exam, Question Three (a)(i), (ii), (iii)
+    standard_code: AS91390-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

@@ -1,17 +1,145 @@
 gold_set:
-- id: g01
-  concept: chemistry
-  question: State the number of protons, neutrons, and electrons in an atom of carbon-14
-    (atomic number 6).
-  student_answer: Protons = 6 (same as atomic number), electrons = 6 (neutral atom),
-    neutrons = 14 - 6 = 8.
-  expected_band: M
-  source: iKnow-generated
-- id: g02
-  concept: chemistry
-  question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ +
-    H₂O.'
-  student_answer: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each
-    side.
-  expected_band: M
-  source: iKnow-generated
+  - id: c01
+    concept: lewis_shapes
+    question: >-
+      Determine the shape of PF5 from its Lewis structure.
+    student_answer: >-
+      PF5 has 5 bond pairs and 0 lone pairs on P, so the shape is trigonal
+      bipyramidal.
+    expected_band: A
+    source: NZQA AS91390 2024 exam Q1(a)
+  - id: c02
+    concept: lewis_shapes
+    question: >-
+      Determine the shape of SeCl4^2- and explain how the lone pairs affect the
+      molecular shape.
+    student_answer: >-
+      SeCl4^2- has 4 bond pairs and 2 lone pairs on Se, giving 6 electron
+      domains. The electron-domain geometry is octahedral and the molecular
+      shape is square planar because the two lone pairs occupy opposite
+      positions to minimise repulsion.
+    expected_band: E
+    source: NZQA AS91390 2024 exam Q1(a)
+  - id: c03
+    concept: hess_law_enthalpy
+    question: >-
+      Calculate delta-r-H for 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g)
+      using the given thermochemical equations.
+    student_answer: >-
+      x3 eq1 gives -1869, x2 eq2 gives -2400, reverse eq3 gives +1270, x6 eq4
+      gives +244.2. Sum = -2754.8 ~ -2750 kJ/mol.
+    expected_band: E
+    source: NZQA AS91390 2024 exam Q1(b)(i)
+  - id: c04
+    concept: hess_law_enthalpy
+    question: >-
+      Given N2H4(l) + O2(g) -> N2(g) + 2H2O(l) with delta-H = -623 kJ/mol, what
+      is delta-H for 3N2H4(l) + 3O2(g) -> 3N2(g) + 6H2O(l)?
+    student_answer: >-
+      -623 x 3 = -1869 kJ/mol.
+    expected_band: A
+    source: NZQA AS91390 2024 exam Q1(b)(i)
+  - id: c05
+    concept: entropy_spontaneity
+    question: >-
+      Justify why the reaction 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g)
+      is spontaneous, in terms of entropy of the system and surroundings.
+    student_answer: >-
+      The entropy of the system increases because 7 molecules produce 17 gas
+      molecules. The entropy of the surroundings increases because the reaction
+      is exothermic, releasing heat into the surroundings. Both entropy changes
+      are positive, so the total entropy change is positive and the reaction is
+      spontaneous.
+    expected_band: E
+    source: NZQA AS91390 2024 exam Q1(b)(ii)
+  - id: c06
+    concept: entropy_spontaneity
+    question: >-
+      For the reaction 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g), does
+      the entropy of the system increase or decrease?
+    student_answer: >-
+      The entropy increases because more gas molecules are produced.
+    expected_band: A
+    source: NZQA AS91390 2024 exam Q1(b)(ii)
+  - id: c07
+    concept: ionisation_energy_trends
+    question: >-
+      Arrange Ar, Ne, and P in order of decreasing first ionisation energy and
+      justify your order.
+    student_answer: >-
+      Ne > Ar > P. Ar and P are in the same period; IE increases across a
+      period because more protons means stronger electrostatic attraction with
+      the same shielding. Ne and Ar are in the same group; IE decreases down a
+      group because the valence electron is further from the nucleus with more
+      shielding, so the electrostatic attraction is weaker despite more
+      protons.
+    expected_band: E
+    source: NZQA AS91390 2024 exam Q2(a)(ii)
+  - id: c08
+    concept: ionisation_energy_trends
+    question: >-
+      Arrange Ar, Ne, and P in order of decreasing first ionisation energy.
+    student_answer: >-
+      Ne > Ar > P.
+    expected_band: A
+    source: NZQA AS91390 2024 exam Q2(a)(ii)
+  - id: c09
+    concept: molecular_polarity
+    question: >-
+      Compare the T-shaped and trigonal planar shapes of BrCl3 to determine
+      which results in a polar molecule.
+    student_answer: >-
+      The Br-Cl bonds are polar. In the trigonal planar shape the dipoles are
+      symmetric and cancel, so it is non-polar. In the T-shaped geometry the
+      lone pairs are in equatorial positions and the dipoles are asymmetric, so
+      they do not cancel and the molecule is polar. Since BrCl3 is polar, it is
+      T-shaped.
+    expected_band: E
+    source: NZQA AS91390 2024 exam Q2(b)
+  - id: c10
+    concept: molecular_polarity
+    question: >-
+      Which shape of BrCl3, T-shaped or trigonal planar, would result in a
+      polar molecule?
+    student_answer: >-
+      The T-shaped one because the dipoles do not cancel.
+    expected_band: A
+    source: NZQA AS91390 2024 exam Q2(b)
+  - id: c11
+    concept: intermolecular_forces_bp
+    question: >-
+      Explain why the boiling point of pentane (36 deg C) is higher than that
+      of sulfur dioxide (-10 deg C).
+    student_answer: >-
+      Pentane and SO2 have similar electron cloud sizes. Pentane is longer and
+      more linear than the compact SO2, so it has greater surface area for
+      temporary dipole interactions. The stronger temporary dipole forces in
+      pentane more than compensate for the permanent dipole forces in SO2, so
+      pentane has a higher boiling point.
+    expected_band: E
+    source: NZQA AS91390 2024 exam Q3(a)(iii)
+  - id: c12
+    concept: intermolecular_forces_bp
+    question: >-
+      Identify the attractive forces in liquid NH3 and SO2.
+    student_answer: >-
+      NH3 has hydrogen bonding and SO2 has permanent dipole.
+    expected_band: A
+    source: NZQA AS91390 2024 exam Q3(a)(i)
+  - id: c13
+    concept: entropy_spontaneity
+    question: >-
+      Justify why the reaction 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g)
+      is spontaneous.
+    student_answer: >-
+      The reaction is spontaneous because it is exothermic.
+    expected_band: N
+    source: iKnow-generated (incomplete, no entropy reasoning)
+  - id: c14
+    concept: hess_law_enthalpy
+    question: >-
+      Calculate delta-r-H for 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g).
+    student_answer: >-
+      -2750 kJ/mol.
+    expected_band: A
+    source: iKnow-generated (correct answer, no working shown)

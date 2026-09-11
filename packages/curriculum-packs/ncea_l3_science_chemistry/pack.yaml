@@ -4,16 +4,37 @@ credential_schema: ncea_v2024
 subject: science
 level: l3
 cluster: chemistry
-title: NCEA Level 3 Science — Chemistry
-description: NCEA Level 3 Science Chemistry topic covering atomic structure, the periodic
-  table, bonding, chemical reactions, and quantitative chemistry.
-source: NZQA AS91390 — Chemistry; iKnow generated content pending official verification
-license: educational_use
-last_updated: '2026-08-01'
+title: NCEA Level 3 Chemistry — Demonstrate Understanding of Thermochemical Principles and the Properties of Particles and Substances
+description: >-
+  NCEA Level 3 Chemistry achievement standard 91390 "Demonstrate understanding
+  of thermochemical principles and the properties of particles and substances".
+  Covers Lewis structures and molecular shapes, Hess's law enthalpy
+  calculations, entropy and spontaneity, periodic trends in ionisation energy,
+  molecular polarity from bond dipoles and shape, and intermolecular forces and
+  boiling point comparisons. Calibrated to the 2024 external exam, which
+  demands relational and extended-abstract reasoning: multi-equation Hess's
+  law calculations, full justification of spontaneity via entropy of system
+  and surroundings, comparative ionisation energy analysis across periods and
+  groups, dipole cancellation analysis for molecular polarity, and
+  multi-factor boiling point comparisons.
+source: "NZQA AS91390 — Demonstrate understanding of thermochemical principles and the properties of particles and substances, 2024 exam paper and assessment schedule"
+license: crown_copyright_educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  N: 'Not Achieved: insufficient evidence of understanding.'
-  A: 'Achieved: demonstrates understanding of basic concepts and procedures.'
-  M: 'Merit: demonstrates in-depth understanding and application.'
-  E: 'Excellence: comprehensive understanding with insightful synthesis and extended
-    reasoning.'
+  N: 'Not Achieved: no response, or isolated fragments with no coherent
+    thermochemical or particle-property reasoning. Score 0-6 on the 24-point
+    scale.'
+  A: 'Achieved: demonstrates understanding — draws a Lewis structure, identifies
+    a molecular shape, performs one step of a Hess''s law calculation, identifies
+    attractive forces, or states a periodic trend with correct working. Score
+    7-13.'
+  M: 'Merit: demonstrates in-depth understanding — completes a multi-step Hess''s
+    law calculation, explains entropy change for system OR surroundings, links
+    ionisation energy to at least two factors, or explains boiling point
+    differences linking electron cloud to attractive force strength. Score
+    14-18.'
+  E: 'Excellence: demonstrates comprehensive understanding — fully justifies
+    spontaneity via entropy of both system and surroundings, compares molecular
+    polarity across shapes with bond dipole reasoning, or justifies boiling
+    point differences for all substances with full reasoning. Score 19-24.'
 status: ready

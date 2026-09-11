@@ -1,16 +1,156 @@
 exemplars:
-- id: ex_chemistry_high
-  concept: chemistry
-  band: E
-  question: Compare ionic and covalent bonding, giving an example of each and explaining
-    how the bonding affects melting point.
-  answer: Ionic bonding involves transfer of electrons and strong electrostatic attraction
-    between ions (e.g. NaCl), giving high melting points. Covalent bonding involves
-    sharing electrons (e.g. H₂O), forming molecules with weaker intermolecular forces
-    and usually lower melting points than giant ionic structures.
-- id: ex_chemistry_mid
-  concept: chemistry
-  band: M
-  question: Name the particles found in the nucleus of an atom.
-  answer: Protons and neutrons are found in the nucleus. Electrons orbit outside the
-    nucleus.
+  - id: ex_lewis_A
+    concept: lewis_shapes
+    band: A
+    question: >-
+      Determine the shape of PF5 from its Lewis structure.
+    answer: >-
+      PF5 has 5 bond pairs and 0 lone pairs on the central P atom. With 5
+      electron domains and no lone pairs, the molecular shape is trigonal
+      bipyramidal.
+  - id: ex_lewis_E
+    concept: lewis_shapes
+    band: E
+    question: >-
+      Determine the shape of SeCl4^2- and explain how the lone pairs on the
+      central atom affect the molecular shape compared to the electron-domain
+      geometry.
+    answer: >-
+      SeCl4^2- has 36 valence electrons. Four Se-Cl bonds use 8 electrons,
+      four Cl lone pairs use 24, leaving 4 electrons (2 lone pairs) on Se.
+      With 4 bond pairs and 2 lone pairs (6 electron domains), the
+      electron-domain geometry is octahedral. The two lone pairs occupy
+      opposite positions to minimise repulsion, giving a square planar
+      molecular shape. The lone pairs are not visible in the molecular shape
+      but determine it by occupying positions that minimise lone pair-lone pair
+      repulsion.
+  - id: ex_hess_A
+    concept: hess_law_enthalpy
+    band: A
+    question: >-
+      Given N2H4(l) + O2(g) -> N2(g) + 2H2O(l) with delta-H = -623 kJ/mol, what
+      is delta-H for 3N2H4(l) + 3O2(g) -> 3N2(g) + 6H2O(l)?
+    answer: >-
+      Multiply the equation by 3, so delta-H = -623 x 3 = -1869 kJ/mol.
+  - id: ex_hess_E
+    concept: hess_law_enthalpy
+    band: E
+    question: >-
+      Calculate delta-r-H for 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g)
+      given four thermochemical equations.
+    answer: >-
+      x3 eq1: 3N2H4 + 3O2 -> 3N2 + 6H2O(l), delta-H = -1869.
+      x2 eq2: 4ClF3 + 4NH3 -> 12HF + 2N2 + 2Cl2, delta-H = -2400.
+      Reverse eq3: 2N2 + 6H2O(g) -> 4NH3 + 3O2, delta-H = +1270.
+      x6 eq4: 6H2O(l) -> 6H2O(g), delta-H = +244.2.
+      Sum: -1869 + (-2400) + 1270 + 244.2 = -2754.8 ~ -2750 kJ/mol.
+  - id: ex_entropy_A
+    concept: entropy_spontaneity
+    band: A
+    question: >-
+      For the reaction 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g), does
+      the entropy of the system increase or decrease? Give one reason.
+    answer: >-
+      The entropy of the system increases because 7 molecules (4 gas + 3
+      liquid) produce 17 gaseous molecules, meaning greater dispersal of
+      matter.
+  - id: ex_entropy_E
+    concept: entropy_spontaneity
+    band: E
+    question: >-
+      Justify why the reaction 4ClF3(g) + 3N2H4(l) -> 12HF(g) + 3N2(g) + 2Cl2(g)
+      is spontaneous, in terms of entropy of the system and surroundings.
+    answer: >-
+      The entropy of the system increases because 4 gaseous and 3 liquid
+      reactant molecules produce 17 gaseous product molecules, giving greater
+      dispersal of matter and energy. Since the reaction is highly exothermic
+      (delta-r-H = -2750 kJ/mol), heat is released into the surroundings,
+      increasing the kinetic energy and dispersal of energy of surrounding
+      particles, so the entropy of the surroundings increases. Both entropy
+      changes are positive, so the total entropy change is positive and the
+      reaction is spontaneous.
+  - id: ex_ie_A
+    concept: ionisation_energy_trends
+    band: A
+    question: >-
+      Arrange Ar, Ne, and P in order of decreasing first ionisation energy.
+    answer: >-
+      Ne > Ar > P.
+  - id: ex_ie_M
+    concept: ionisation_energy_trends
+    band: M
+    question: >-
+      Explain why Ar has a higher first ionisation energy than P.
+    answer: >-
+      Ar and P are in the same period. Across a period, the number of protons
+      increases while the valence electrons are in the same energy level with
+      the same shielding. The increased nuclear charge in Ar creates a stronger
+      electrostatic attraction between the nucleus and the valence electrons,
+      so more energy is required to remove an electron from Ar than from P.
+  - id: ex_ie_E
+    concept: ionisation_energy_trends
+    band: E
+    question: >-
+      Justify the order Ne > Ar > P for first ionisation energy using periodic
+      trends.
+    answer: >-
+      Ar and P are in the same period (Period 3). Ionisation energy increases
+      across a period because the number of protons increases while the valence
+      electrons are in the same energy level with the same shielding, so the
+      stronger electrostatic attraction means Ar has a higher IE than P. Ne and
+      Ar are in the same group (Group 18). Ionisation energy decreases down a
+      group because the valence electron in Ar is in a higher energy level
+      (n=3 vs n=2), further from the nucleus with greater shielding. Despite
+      more protons in Ar, the increased distance and shielding reduce the net
+      electrostatic attraction, so Ne has a higher IE than Ar. Therefore
+      Ne > Ar > P.
+  - id: ex_polarity_M
+    concept: molecular_polarity
+    band: M
+    question: >-
+      In the T-shaped geometry of BrCl3, why do the bond dipoles not cancel?
+    answer: >-
+      In the T-shaped geometry, the two lone pairs occupy equatorial positions
+      in the trigonal bipyramidal arrangement. The three Br-Cl bonds are
+      arranged asymmetrically, so the bond dipoles do not cancel out. They
+      reinforce each other, making the molecule polar.
+  - id: ex_polarity_E
+    concept: molecular_polarity
+    band: E
+    question: >-
+      Compare the T-shaped and trigonal planar shapes of BrCl3 to determine
+      which results in a polar molecule, with reference to bond polarity and
+      bond dipole arrangement.
+    answer: >-
+      There is an electronegativity difference between Br and Cl, so the Br-Cl
+      bonds are polar covalent. In the trigonal planar shape, the lone pairs
+      occupy axial positions and the three bond dipoles are arranged
+      symmetrically in the equatorial plane, so they cancel out, making the
+      molecule non-polar. In the T-shaped geometry, the lone pairs occupy
+      equatorial positions, so the three bond dipoles are arranged
+      asymmetrically and do not cancel, making the molecule polar. Since BrCl3
+      is observed to be polar, the T-shaped geometry is correct.
+  - id: ex_imf_A
+    concept: intermolecular_forces_bp
+    band: A
+    question: >-
+      Identify the types of attractive forces in liquid NH3, SO2, and C5H12.
+    answer: >-
+      NH3: hydrogen bonding, permanent dipole, temporary dipole. SO2: permanent
+      dipole, temporary dipole. C5H12: temporary dipole only.
+  - id: ex_imf_E
+    concept: intermolecular_forces_bp
+    band: E
+    question: >-
+      Explain why the boiling point of pentane (36 deg C) is higher than that
+      of sulfur dioxide (-10 deg C), despite SO2 being polar and pentane being
+      non-polar.
+    answer: >-
+      Although SO2 has permanent dipole attractions that pentane lacks, pentane
+      and SO2 have similar-sized electron clouds (similar molar mass). Pentane
+      is a longer, more linear molecule compared to the more compact shape of
+      SO2, giving pentane a greater surface area for intermolecular contact.
+      This means stronger temporary dipole (London dispersion) attractions in
+      pentane. Despite SO2 having additional permanent dipole attractions, the
+      stronger temporary dipole forces in pentane require more energy to
+      overcome, so pentane has a higher boiling point.

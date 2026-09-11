@@ -1,21 +1,115 @@
 criteria:
-- id: earth_science_conceptual_understanding
-  concept: earth_science
-  description: Demonstrate understanding of earth science ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple earth science ideas to explain or predict in an
-    unfamiliar or extended context.
-  standard_code: '91414'
-  source_ref: NZQA AS91414 — Earth Science; iKnow generated content pending official
-    verification
-- id: earth_science_problem_solving
-  concept: earth_science
-  description: Apply earth science knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: '91414'
-  source_ref: NZQA AS91414 — Earth Science; iKnow generated content pending official
-    verification
+  - id: hadley_circulation
+    concept: hadley_circulation
+    description: Explain how temperature and pressure differences form Hadley circulation cells.
+    achieved: >-
+      Describes that warm air rises at the Equator leaving low pressure, and
+      cold air sinks at 30 degrees latitude creating high pressure, forming a
+      convection cell.
+    merit: >-
+      Explains in detail how differential solar heating causes air to expand
+      and rise at the Equator (low pressure), divert at the tropopause, cool
+      and sink at 30 degrees (high pressure), with surface winds flowing from
+      high to low pressure back toward the Equator.
+    excellence: >-
+      Discusses comprehensively how solar insolation, temperature gradients,
+      and pressure gradients together drive the complete Hadley cell
+      circulation, linking the convection cycle to surface wind patterns and
+      the formation of pressure bands.
+    standard_code: AS91414-1
+    source_ref: NZQA AS91414 2024 exam, Question One
+  - id: itcz_cloud_formation
+    concept: itcz_cloud_formation
+    description: Explain the processes that lead to formation of constant clouds at the ITCZ.
+    achieved: >-
+      Describes that warm rising air at the ITCZ holds water vapour, and that
+      vapour condenses to form clouds. Notes weak winds (doldrums) at the ITCZ.
+    merit: >-
+      Explains in detail that trade winds converge at the ITCZ, warm humid air
+      rises and cools adiabatically until reaching dew point, causing
+      condensation and cloud formation, and that Hadley cell circulation is
+      continuous so the cloud band is permanent.
+    excellence: >-
+      Discusses comprehensively how continuous Hadley cell updraught drives
+      evaporation, adiabatic cooling, condensation, and persistent cloud
+      formation at the ITCZ, integrating the full water cycle with atmospheric
+      circulation.
+    standard_code: AS91414-2
+    source_ref: NZQA AS91414 2024 exam, Question One
+  - id: itcz_seasonal_shift
+    concept: itcz_seasonal_shift
+    description: Explain why the position of the ITCZ changes during different seasons.
+    achieved: >-
+      States that the ITCZ moves north and south with the Sun over the course
+      of a year.
+    merit: >-
+      Explains in detail that the angle of insolation changes as Earth orbits
+      the Sun, causing the zone of maximum heating to shift, which moves the
+      Hadley cell and ITCZ position accordingly.
+    excellence: >-
+      Discusses comprehensively how the seasonal shift in the angle of
+      insolation (apparent position of the Sun) causes Hadley cell formation
+      to migrate, accurately linking ITCZ position to specific seasons (south
+      in SH summer, north in SH winter, near Equator in autumn and spring).
+    standard_code: AS91414-3
+    source_ref: NZQA AS91414 2024 exam, Question One
+  - id: greenhouse_effect
+    concept: greenhouse_effect
+    description: Explain the greenhouse effect and how increasing GHGs affect atmospheric temperature.
+    achieved: >-
+      Describes that the greenhouse effect warms the atmosphere, that Earth's
+      surface absorbs short-wave solar radiation and emits long-wave (IR)
+      radiation, and that GHGs absorb and re-emit heat.
+    merit: >-
+      Explains in detail that GHGs absorb long-wave IR radiation emitted by
+      Earth's surface and re-emit it in all directions including back toward
+      the surface, trapping heat and increasing atmospheric temperature, and
+      that increasing GHG concentrations trap more heat.
+    excellence: >-
+      Discusses comprehensively the interaction between incoming short-wave
+      solar radiation, surface absorption and re-emission as long-wave IR, and
+      GHG absorption and re-emission, linking the full radiation balance to
+      atmospheric warming and climate effects.
+    standard_code: AS91414-4
+    source_ref: NZQA AS91414 2024 exam, Question Two
+  - id: ghg_emissions_comparison
+    concept: ghg_emissions_comparison
+    description: Compare the impact of carbon dioxide and agricultural methane on atmospheric temperature.
+    achieved: >-
+      Describes that combustion of fossil fuels releases CO2 and livestock
+      farming releases methane, that methane has a greater warming effect, and
+      that CO2 lasts longer in the atmosphere.
+    merit: >-
+      Explains in detail that methane has 28 times the warming potential of
+      CO2 but a shorter atmospheric lifetime (12 years vs 300-1000 years),
+      that methane breaks down into CO2 extending its long-term effect, and
+      that nearly half of NZ emissions are agricultural methane.
+    excellence: >-
+      Discusses comprehensively the comparative impact of CO2 and methane on
+      atmospheric temperature and climate, linking lifetime, warming
+      potential, and NZ emission sources (energy/combustion vs agriculture)
+      to short-term and long-term climate effects.
+    standard_code: AS91414-5
+    source_ref: NZQA AS91414 2024 exam, Question Two
+  - id: pressure_systems_weather
+    concept: pressure_systems_weather
+    description: Explain reasons for different weather conditions in high and low pressure systems, including fronts.
+    achieved: >-
+      Describes that high pressure brings clear skies and low pressure brings
+      cloud and rain, identifies anticlockwise flow around highs and
+      clockwise around lows in the Southern Hemisphere, and notes that closer
+      isobars mean stronger winds.
+    merit: >-
+      Explains in detail that sinking air in highs prevents condensation
+      (clear skies, large temperature range) while rising warm moist air in
+      lows cools and condenses (cloud, rain, small temperature range), that
+      Coriolis deflects wind left in the SH determining circulation direction,
+      and that cold fronts force warm air to rise causing precipitation.
+    excellence: >-
+      Discusses comprehensively the variation in clouds, insolation, and
+      temperature between both systems, relates circulation directions and
+      wind strengths to Coriolis effect and isobar spacing, and explains how
+      cold and warm fronts modify weather through air mass interactions,
+      cloud, precipitation, temperature, and wind changes.
+    standard_code: AS91414-6
+    source_ref: NZQA AS91414 2024 exam, Question Three
