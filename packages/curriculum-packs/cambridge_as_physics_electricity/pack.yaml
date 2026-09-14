@@ -4,19 +4,19 @@ credential_schema: cambridge_v2024
 subject: physics
 level: as
 cluster: electricity
-title: Cambridge AS Physics — Electricity and Magnetism
-description: Cambridge AS Physics Electricity and Magnetism topic covering electric
-  current, voltage, resistance, Ohm's law, series and parallel circuits, and simple
-  circuit analysis.
-source: Cambridge AS Physics; syllabus section 9702-10.1; iKnow generated content
-  pending official verification
+title: 'Cambridge AS Level Physics: Electricity (Current, Circuits, Resistance)'
+description: >-
+  Cambridge International AS & A Level Physics 9702, AS Level. Covers current
+  electricity, DC circuits and resistance, including Ohm's law, series/parallel
+  circuits and power considerations.
+source: "9702 AS Topic 9-11 overview"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: "Recall Ohm's law and simple circuit rules; basic circuit analysis; single-loop circuits."
+  D: "Apply Ohm's law to simple networks and compute voltages/currents; interpret I-V graphs."
+  C: "Solve multi-loop circuits using Kirchhoff's rules; analyse power in circuits."
+  B: "Combine circuit elements in series/parallel; compute equivalent resistance and energy."
+  A: "Tackle non-standard circuits with multiple loops; justify choices and show full circuit analysis."
+  A*: "Solve novel circuit problems synthesising Kirchhoff's laws, power and energy transfer with full rigour and edge-case awareness."
 status: ready

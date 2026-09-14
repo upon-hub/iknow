@@ -1,21 +1,127 @@
 criteria:
-- id: calculus_conceptual_understanding
-  concept: calculus
-  description: Demonstrate understanding of calculus ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple calculus ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 9709-A8.1
-  source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A8.1; iKnow generated
-    content pending official verification
-- id: calculus_problem_solving
-  concept: calculus
-  description: Apply calculus knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 9709-A8.1
-  source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A8.1; iKnow generated
-    content pending official verification
+  - id: differentiation_rules
+    concept: 'Differentiation: power, chain, product, and quotient rules'
+    description: >-
+      Differentiating polynomials, trigonometric functions, exponentials, and
+      logarithms. Applying the chain rule for composite functions, the product
+      rule for products of functions, and the quotient rule for ratios.
+    achieved: >-
+      Differentiates y = ax^n by the power rule. Recognises that d/dx(sin x) = cos x
+      and d/dx(e^x) = e^x. Finds the gradient of a curve at a given point.
+    merit: >-
+      Applies the chain rule to composite functions like sin(3x²), e^(2x+1),
+      ln(x²+1). Uses the product and quotient rules fluently. Differentiates
+      functions combining multiple rules in a single problem.
+    excellence: >-
+      Differentiates highly composite functions requiring nested chain rules,
+      product rules within quotient rules, etc. Identifies optimal strategies
+      (e.g. logarithmic differentiation for products of powers). Constructs
+      rigorous arguments about differentiability and stationary points.
+    standard_code: '9709-1.7'
+    source_ref: '9709 Syllabus §1.7 Differentiation (P1) and §3.4 Differentiation (P3)'
+  - id: stationary_points
+    concept: Stationary points, maxima, minima, and curve sketching
+    description: >-
+      Finding stationary points by setting f'(x)=0, classifying them using the
+      second derivative test or first derivative test, and using this information
+      to sketch curves.
+    achieved: >-
+      Finds stationary points by solving f'(x) = 0. Identifies whether a
+      stationary point is a maximum or minimum by inspection of the curve.
+    merit: >-
+      Classifies stationary points using the second derivative f''(x). Determines
+      the nature of points where f''(x) = 0 using the first derivative test.
+      Uses stationary points and intercepts to sketch curves accurately.
+    excellence: >-
+      Analyses curves with multiple stationary points and inflection points.
+      Determines the range of a function using calculus. Solves optimisation
+      problems where the function must be constructed from a word problem before
+      differentiating. Links second derivative to concavity and points of
+      inflection.
+    standard_code: '9709-1.7'
+    source_ref: '9709 Syllabus §1.7 Differentiation'
+  - id: integration
+    concept: 'Integration: indefinite, definite, substitution, and by parts'
+    description: >-
+      Integrating polynomials, trigonometric functions, and exponentials.
+      Using substitution method and integration by parts. Evaluating definite
+      integrals and finding areas and volumes.
+    achieved: >-
+      Integrates simple polynomials using the power rule. Evaluates definite
+      integrals with polynomial integrands. Finds the area between a curve and
+      the x-axis for simple cases.
+    merit: >-
+      Integrates using substitution (given or identified). Uses integration by
+      parts for products of polynomial and trigonometric/exponential functions.
+      Finds areas between two curves and volumes of revolution about the x-axis.
+      Handles integrals requiring partial fractions.
+    excellence: >-
+      Integrates by parts repeatedly or uses reduction formulae. Evaluates
+      improper integrals. Combines integration with partial fractions for
+      complex rational functions. Sets up integrals for volumes of revolution
+      about the y-axis and for parametric curves. Identifies when an integral
+      has no elementary form.
+    standard_code: '9709-1.8'
+    source_ref: '9709 Syllabus §1.8 Integration (P1) and §3.5 Integration (P3)'
+  - id: implicit_parametric
+    concept: Implicit and parametric differentiation
+    description: >-
+      Differentiating functions defined implicitly by an equation in x and y,
+      and differentiating parametric curves x=f(t), y=g(t). Finding gradients,
+      tangents, and normals.
+    achieved: >-
+      Understands that for implicit functions, dy/dx can be found by
+      differentiating both sides with respect to x. Can find dy/dx for a simple
+      parametric curve using the chain rule.
+    merit: >-
+      Finds dy/dx and d²y/dx² for implicitly defined curves. Finds the equations
+      of tangents and normals to implicit curves. Differentiates parametric
+      curves and finds stationary points on parametric curves. Converts between
+      parametric and Cartesian forms.
+    excellence: >-
+      Solves related rates problems linking parametric/implicit differentiation
+      to physical scenarios (e.g. rate of change of area, volume). Analyses the
+      geometry of implicit curves including finding points where the tangent is
+      parallel to an axis. Uses implicit differentiation in proofs.
+    standard_code: '9709-3.4'
+    source_ref: '9709 Syllabus §3.4 Differentiation (P3: implicit, parametric)'
+  - id: differential_equations
+    concept: 'First-order differential equations: separation of variables'
+    description: >-
+      Solving first-order differential equations by separating variables,
+      finding general and particular solutions, and interpreting them in context.
+    achieved: >-
+      Recognises a separable differential equation and separates variables.
+      Integrates both sides to find the general solution (for simple cases).
+    merit: >-
+      Solves differential equations of the form dy/dx = f(x)g(y) by separation
+      of variables, including cases requiring partial fractions or trigonometric
+      identities. Finds particular solutions using initial conditions. Interprets
+      the solution in a modelling context (e.g. population growth, cooling).
+    excellence: >-
+      Sets up differential equations from word problems describing physical
+      situations (exponential growth/decay, Newton's law of cooling). Solves and
+      interprets the solution, discussing long-term behaviour. Identifies and
+      handles cases where the integrating factor or homogeneous methods would
+      be needed (beyond separation). Analyses the validity of the model.
+    standard_code: '9709-3.5'
+    source_ref: '9709 Syllabus §3.5 Integration (differential equations)'
+  - id: areas_volumes
+    concept: Areas between curves and volumes of revolution
+    description: >-
+      Using definite integrals to find the area between curves and the volumes
+      of solids of revolution, including setting up correct limits and integrands.
+    achieved: >-
+      Evaluates a definite integral and finds the area between a simple curve and
+      the x-axis. Understands that area below the x-axis requires care with signs.
+    merit: >-
+      Finds the area between two curves by integrating the difference. Finds
+      volumes of revolution about the x-axis using V = π∫y²dx. Handles cases
+      where curves cross, splitting the integral accordingly.
+    excellence: >-
+      Sets up and evaluates volumes of revolution about the y-axis (V = π∫x²dy).
+      Combines parametric equations with volume calculations. Solves problems
+      involving areas bounded by curves defined implicitly or parametrically.
+      Verifies results using multiple methods.
+    standard_code: '9709-1.8'
+    source_ref: '9709 Syllabus §1.8 Integration (areas, volumes)'

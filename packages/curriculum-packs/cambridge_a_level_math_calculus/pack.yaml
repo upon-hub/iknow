@@ -4,18 +4,41 @@ credential_schema: cambridge_v2024
 subject: math
 level: a_level
 cluster: calculus
-title: Cambridge A-Level Mathematics — Calculus
-description: Cambridge A-Level Mathematics Calculus topic covering differentiation,
-  gradients, rates of change, basic integration, and applying calculus to solve problems.
-source: Cambridge A-Level Mathematics; syllabus section 9709-A8.1; iKnow generated
-  content pending official verification
+title: 'Cambridge A-Level Mathematics: Calculus'
+description: >-
+  Cambridge 9709 Pure Mathematics 1 & 2/3 calculus content: differentiation,
+  integration, and differential equations. This pack aligns to syllabus
+  sections 1.7, 1.8, 2.4, 2.5, 3.4, 3.5.
+source: >-
+  Cambridge International AS & A Level Mathematics 9709 syllabus (v4)
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: >-
+    Minimal recall of differentiation/integration notation. Can differentiate
+    simple powers with guidance. Unable to apply the chain/product/quotient
+    rules reliably.
+  D: >-
+    Differentiates polynomials and basic functions. Performs simple indefinite
+    integration. Identifies stationary points with prompting. Partial errors in
+    multi-step working.
+  C: >-
+    Applies the chain, product and quotient rules. Finds stationary points and
+    classifies them using the second derivative. Integrates standard functions
+    and evaluates definite integrals. Solves basic differential equations by
+    separation of variables.
+  B: >-
+    Combines techniques fluidly: implicit and parametric differentiation,
+    related rates, maxima/minima optimisation, and area under a curve. Uses
+    integration by substitution and by parts. Solves first-order differential
+    equations and interprets general/particular solutions.
+  A: >-
+    Tackles multi-step problems synthesising calculus with other topics (e.g.
+    linking stationary points to the discriminant, optimisation in geometry).
+    Constructs rigorous solutions with full justification and checks results.
+  A*: >-
+    Demonstrates mastery across all calculus topics. Solves novel, multi-concept
+    problems that combine differentiation, integration, and differential
+    equations in non-routine settings. Justifies every step and identifies edge
+    cases.
 status: ready
