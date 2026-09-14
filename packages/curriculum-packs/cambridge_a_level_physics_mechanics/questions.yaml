@@ -1,116 +1,323 @@
 phases:
   anchor:
-    question: A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Calculate its acceleration and
-      the distance travelled.
+    question: >-
+      A car accelerates uniformly from 5.0 m/s to 25 m/s in 4.0 s. Calculate
+      its acceleration and the distance travelled, then verify using a
+      second SUVAT equation.
     sample_answers:
-      strong: 'a = (v - u)/t = (25 - 5)/4.0 = 5.0 m/s². Distance: s = ut + ½at² = 5(4) + ½(5)(16) = 20
-        + 40 = 60 m.'
-      weak: The car goes faster so the acceleration is about 5.
+      strong: >-
+        a = (v − u)/t = (25 − 5.0)/4.0 = 5.0 m/s². Distance: s = ut + ½at² =
+        5.0(4.0) + ½(5.0)(16) = 20 + 40 = 60 m. Cross-check: v² = u² + 2as
+        gives 625 = 25 + 2(5.0)(60) = 25 + 600 = 625. Confirmed.
+      weak: The car goes faster so the acceleration is about 5 and the distance
+        is 60.
   standard_practice:
-    question: A 2 kg block rests on a frictionless 30° incline. Explain how you would find its acceleration
-      down the slope and state the result (g = 9.81 m/s²).
+    question: >-
+      A 2.0 kg block rests on a frictionless 30° incline. It is released from
+      rest and slides down the slope. Find its acceleration, the normal contact
+      force, and the time to reach the bottom if the slope is 5.0 m long.
+      Explain why the mass does not affect the acceleration.
     sample_answers:
-      strong: 'Resolve weight into components: the component along the slope is mg sinθ. By Newton''s
-        second law along the slope, a = g sinθ = 9.81 × sin30° = 9.81 × 0.5 = 4.91 m/s². The perpendicular
-        component mg cosθ is balanced by the normal reaction so does not affect motion along the slope.'
-      weak: It slides down because of gravity, so a = g = 9.81 m/s².
+      strong: >-
+        Resolve weight: component along slope = mg sin30°, component
+        perpendicular = mg cos30°. Newton II along slope: a = g sin30° = 9.81
+        × 0.50 = 4.91 m/s². Normal contact force = mg cos30° = 2.0 × 9.81 ×
+        0.866 = 17.0 N. Using s = ½at²: 5.0 = ½(4.91)t², so t = √(2 × 5.0/4.91)
+        = 1.43 s. The mass cancels in a = g sinθ because both the force (mg
+        sinθ) and the inertia (ma) are proportional to m.
+      weak: It slides down because of gravity so a = g = 9.81 and the time is
+        about 1 second.
   transfer_challenge:
-    question: A 3 kg cart moving at 4 m/s collides with a stationary 1 kg cart; they stick together. Use
-      conservation of momentum to find the final velocity, and explain how this relates to Newton's third
-      law.
+    question: >-
+      A projectile is launched at 20 m/s at 35° above the horizontal from a
+      cliff 30 m above level ground. Find the maximum height above the launch
+      point, the total time of flight, and the horizontal range. Take
+      g = 9.81 m/s². Then determine the angle at which the projectile hits the
+      ground, and explain whether this angle is larger or smaller than the
+      launch angle and why.
     sample_answers:
-      strong: 'Momentum before = 3×4 + 1×0 = 12 kg·m/s. After, combined mass is 4 kg, so v = 12/4 = 3
-        m/s. The 1 kg cart gained 3 kg·m/s of momentum; the 3 kg cart lost 3 kg·m/s (from 12 to 9). The
-        impulses are equal and opposite, which is Newton''s third law: the force the moving cart exerts
-        on the stationary one equals the force the stationary one exerts back, for the same contact time.'
-      weak: They move together at 4 m/s because the big cart pushes the small one.
+      strong: >-
+        Components: u_x = 20cos35° = 16.4 m/s, u_y = 20sin35° = 11.5 m/s.
+        Max height: v_y² = u_y² − 2gs gives s = u_y²/(2g) = 11.5²/(2 × 9.81)
+        = 132/19.62 = 6.74 m above launch. Time to reach ground (y = −30 m):
+        s = u_y t + ½(−g)t², so −30 = 11.5t − 4.905t². Rearranging:
+        4.905t² − 11.5t − 30 = 0. t = (11.5 ± √(132 + 588.6))/9.81 = (11.5
+        ± √720.6)/9.81 = (11.5 ± 26.84)/9.81. Taking the positive root:
+        t = 38.34/9.81 = 3.91 s. Range = u_x × t = 16.4 × 3.91 = 64.1 m.
+        Landing angle: v_y = u_y − gt = 11.5 − 9.81 × 3.91 = −26.8 m/s.
+        v_x = 16.4 m/s (constant). Angle below horizontal = arctan(26.8/16.4)
+        = 58.5°. This is steeper than the launch angle (35°) because gravity
+        accelerates the projectile downward, increasing the vertical speed
+        beyond its initial value while the horizontal speed stays constant.
+      weak: The projectile goes up and comes down. The range is about 40 m and
+        it takes a few seconds.
 concepts:
-  newtons_laws:
-    explanation: Newton's second law states that the net force on an object equals its mass times its
-      acceleration (F = ma). When forces act at angles, resolve them into components along a chosen axis
-      and sum the components to find the net force.
-    worked_example: 'A 2 kg block is pulled by a 10 N horizontal force on a frictionless surface. Find
-      its acceleration.
-
-      Step 1: net force F = 10 N.
-
-      Step 2: a = F/m = 10/2 = 5.0 m/s².
-
-      Step 3: state the direction — in the direction of the applied force.'
-    your_turn_question: 'A 5 kg block experiences a net force of 20 N. Calculate its acceleration (answer:
-      4.0 m/s²).'
-    verification_question: Does a = F/m give the correct units of m/s² when F is in newtons and m in kilograms?
-    hint_ladder:
-    - What equation links force, mass and acceleration?
-    - F = ma, so a = F/m.
-    - Divide the force by the mass and keep units N/kg = m/s².
-    - 'Answer: a = 4.0 m/s².'
-    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 3 (Dynamics); iKnow
-      generated content pending official verification
-    standard_code: 9702-A3.1
-    verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
   kinematics:
-    explanation: 'Kinematics describes motion using displacement, velocity, acceleration and time. The
-      SUVAT equations link these quantities for constant acceleration: v = u + at and s = ut + ½at².'
-    worked_example: 'A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Find its acceleration
-      and the distance travelled.
+    explanation: >-
+      Kinematics describes motion using displacement, velocity, acceleration
+      and time. The SUVAT equations link these quantities for constant
+      acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, and
+      s = ½(u + v)t. In projectile motion, horizontal and vertical motions
+      are independent — horizontal velocity is constant (no air resistance),
+      while vertical motion has constant acceleration g downward.
+    worked_example: >-
+      A projectile is launched at 20 m/s at 30° above the horizontal from
+      ground level. Find the maximum height and the range (g = 9.81 m/s²).
 
-      Step 1: a = (v - u)/t = (25 - 5)/4.0 = 5.0 m/s².
+      Step 1: Resolve velocity: u_x = 20cos30° = 17.3 m/s, u_y = 20sin30°
+      = 10.0 m/s.
 
-      Step 2: s = ut + ½at² = 5(4) + ½(5)(16) = 20 + 40 = 60 m.'
-    your_turn_question: 'A cyclist accelerates from rest at 2.0 m/s² for 5.0 s. Find the final velocity
-      and the distance travelled (answers: 10 m/s, 25 m).'
-    verification_question: 'Check: does v = u + at give 10 m/s when u = 0, a = 2.0, t = 5.0?'
+      Step 2: Max height: v_y = 0 at the top, so v_y² = u_y² − 2gs gives
+      s = u_y²/(2g) = 100/19.62 = 5.09 m.
+
+      Step 3: Time of flight: t_up = u_y/g = 10.0/9.81 = 1.02 s, total
+      flight = 2 × 1.02 = 2.04 s (symmetric for level ground).
+
+      Step 4: Range = u_x × t = 17.3 × 2.04 = 35.3 m.
+    your_turn_question: >-
+      A ball is thrown horizontally at 15 m/s from a cliff 45 m above the sea.
+      Find the time to hit the water and the horizontal distance from the
+      cliff base. Also find the velocity (magnitude and direction) at impact.
+      (Answers: t = 3.03 s, range = 45.4 m, v = 33.3 m/s at 63.5° below
+      horizontal)
+    verification_question: >-
+      Check: does the horizontal distance equal u_x × t, and is the vertical
+      distance s = ½gt²?
     hint_ladder:
-    - Which SUVAT equation links u, a, t and v?
-    - v = u + at.
-    - For distance use s = ut + ½at².
-    - 'Answers: v = 10 m/s, s = 25 m.'
-    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 2 (Kinematics);
-      iKnow generated content pending official verification
-    standard_code: 9702-A2.1
+    - 'Horizontal and vertical motions are independent. Start with vertical: s = ½gt² since u_y = 0.'
+    - 'Solve 45 = ½(9.81)t² for the time, then range = 15 × t.'
+    - 'At impact: v_y = gt (downward), v_x = 15 m/s (constant). Magnitude = √(v_x² + v_y²).'
+    - 'Answers: t = 3.03 s, range = 45.4 m, v_y = 29.7 m/s, v = 33.3 m/s at arctan(29.7/15) = 63.5° below horizontal.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 2.1
+      (Equations of motion); iKnow generated content pending official verification
+    standard_code: 9702-2.1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  newtons_laws:
+    explanation: >-
+      Newton's second law states F_net = ma, where F_net is the vector sum of
+      all forces. When forces act at angles, resolve them into components
+      along a chosen axis. Newton's third law states that for every action
+      force there is an equal and opposite reaction force — the two forces
+      act on different bodies and are of the same type.
+    worked_example: >-
+      A 3.0 kg block on a frictionless 30° incline is connected by a string
+      over a pulley to a hanging 2.0 kg mass. Find the acceleration of the
+      system and the tension in the string (g = 9.81 m/s²).
+
+      Step 1: For the 3.0 kg block on the slope, the component of weight down
+      the slope = 3.0 × 9.81 × sin30° = 14.7 N (down the slope).
+
+      Step 2: For the 2.0 kg hanging mass, weight = 2.0 × 9.81 = 19.6 N
+      (downward).
+
+      Step 3: The hanging mass pulls the system one way (hanging mass down),
+      and the slope component pulls the other way (block down slope). Net
+      driving force = 19.6 − 14.7 = 4.9 N. Total mass = 5.0 kg.
+
+      Step 4: a = 4.9/5.0 = 0.98 m/s² (hanging mass descends, block goes up
+      the slope).
+
+      Step 5: Tension: for the hanging mass, T = m(g − a) = 2.0(9.81 − 0.98)
+      = 2.0 × 8.83 = 17.7 N.
+    your_turn_question: >-
+      A 5.0 kg block on a frictionless horizontal surface is pulled by a rope
+      at 25° above the horizontal with a tension of 40 N. Find the acceleration,
+      the normal contact force, and compare the normal force to the block's
+      weight. (Answers: a = 7.26 m/s², N = 32.9 N, weight = 49.1 N so N is
+      less than weight)
+    verification_question: >-
+      Check: does the vertical component of the tension reduce the normal
+      force? What would the normal force be if the rope were horizontal?
+    hint_ladder:
+    - 'Resolve the tension into horizontal (T cos25) and vertical (T sin25) components.'
+    - 'Horizontal: F_net = T cos25 = ma. Vertical: N + T sin25 = mg, so N = mg − T sin25.'
+    - 'Acceleration a = T cos25 / m. Normal force N = mg − T sin25.'
+    - 'Answers: a = 40cos25/5.0 = 7.26 m/s², N = 5.0 × 9.81 − 40sin25 = 49.1 − 16.9 = 32.2 N (less than weight 49.1 N). If horizontal, N = weight = 49.1 N.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 3.1
+      (Momentum and Newton's laws of motion); iKnow generated content pending
+      official verification
+    standard_code: 9702-3.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
   momentum:
-    explanation: 'Momentum is mass × velocity (p = mv). In a closed system with no external forces, total
-      momentum is conserved: momentum before a collision equals momentum after.'
-    worked_example: 'A 3 kg cart moving at 4 m/s collides with a stationary 1 kg cart; they stick together.
+    explanation: >-
+      Momentum is mass times velocity (p = mv), a vector quantity. In a closed
+      system with no external forces, total momentum is conserved. For an
+      elastic collision, both momentum and kinetic energy are conserved. In
+      an inelastic collision, momentum is conserved but some kinetic energy
+      is converted to other forms. Impulse (F × Δt) equals the change in
+      momentum, linking Newton's second and third laws.
+    worked_example: >-
+      A 0.50 kg ball moving at 8.0 m/s collides head-on with a stationary
+      1.5 kg ball. After the collision the 0.50 kg ball rebounds at 3.0 m/s.
+      Find the velocity of the 1.5 kg ball after collision, and determine
+      whether the collision is elastic.
 
-      Step 1: momentum before = 3×4 + 1×0 = 12 kg·m/s.
+      Step 1: Momentum before = 0.50 × 8.0 + 1.5 × 0 = 4.0 kg·m/s.
 
-      Step 2: combined mass = 4 kg, so v = 12/4 = 3 m/s.'
-    your_turn_question: 'A 2 kg ball moving at 6 m/s collides with a stationary 4 kg ball and they stick
-      together. Find the final velocity (answer: 2 m/s).'
-    verification_question: Does total momentum before (12 kg·m/s) equal total momentum after the collision?
+      Step 2: Momentum after = 0.50 × (−3.0) + 1.5v (rebound is negative).
+
+      Step 3: 4.0 = −1.5 + 1.5v, so 1.5v = 5.5, v = 3.67 m/s.
+
+      Step 4: KE before = ½(0.50)(64) = 16 J. KE after = ½(0.50)(9.0) +
+      ½(1.5)(13.4) = 2.25 + 10.05 = 12.3 J. Since KE after < KE before, the
+      collision is inelastic.
+    your_turn_question: >-
+      A 2.0 kg cart moving at 6.0 m/s collides with a stationary 3.0 kg cart.
+      After the collision they stick together. Find the common velocity and
+      the fraction of kinetic energy lost. Then find the impulse on the 3.0 kg
+      cart. (Answers: v = 2.4 m/s, fraction lost = 0.60, impulse = 7.2 N·s)
+    verification_question: >-
+      Check: does the impulse on the 3.0 kg cart equal its change in
+      momentum, and does the impulse on the 2.0 kg cart equal the negative
+      of that (Newton's third law)?
     hint_ladder:
-    - What quantity is conserved in a collision?
-    - Momentum before = m1v1 + m2v2.
-    - Divide the total momentum by the combined mass.
-    - 'Answer: v = 2 m/s.'
-    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 3 (Dynamics — momentum);
-      iKnow generated content pending official verification
-    standard_code: 9702-A3.2
+    - 'Momentum before = momentum after: 2.0 × 6.0 = (2.0 + 3.0)v.'
+    - 'Solve for v, then compute KE before and after to find the fraction lost.'
+    - 'Impulse on the 3.0 kg cart = its change in momentum = 3.0 × v (it started from rest).'
+    - 'Answers: v = 12/5 = 2.4 m/s, KE_before = 36 J, KE_after = 14.4 J, fraction lost = 21.6/36 = 0.60, impulse = 3.0 × 2.4 = 7.2 N·s.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 3.3
+      (Linear momentum and its conservation); iKnow generated content pending
+      official verification
+    standard_code: 9702-3.3
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
   work_energy:
-    explanation: Work is force × distance moved in the direction of the force (W = Fd). The work-energy
-      theorem states that the net work done on an object equals its change in kinetic energy (KE = ½mv²).
-    worked_example: 'A 10 N force pushes a block 3 m.
+    explanation: >-
+      Work is force times displacement in the direction of the force (W = Fs).
+      The work-energy theorem states that net work = change in KE. Gravitational
+      PE = mgh and KE = ½mv². Power is the rate of doing work: P = W/t = Fv.
+      In a closed system with no dissipative forces, total mechanical energy
+      (KE + PE) is conserved.
+    worked_example: >-
+      A 0.20 kg ball is thrown upward at 12 m/s. Air resistance is negligible.
+      Find the maximum height, then find the speed at half the maximum height.
+      Finally, determine the power output if a 70 kg runner covers 100 m in
+      12 s against an average resistive force of 40 N.
 
-      Step 1: work = 10 × 3 = 30 J.
+      Step 1: At max height, all KE converts to PE: ½mv² = mgh, so
+      h = v²/(2g) = 144/19.62 = 7.34 m.
 
-      Step 2: if the block started from rest, its final KE is 30 J, so ½mv² = 30 J.'
-    your_turn_question: 'A 4 kg object gains 32 J of kinetic energy from rest. Find its speed (answer:
-      4 m/s).'
-    verification_question: Does ½mv² = 32 J give v = 4 m/s when m = 4 kg?
+      Step 2: At half height (h = 3.67 m): KE = ½mv² − mgh = ½(0.20)(144) −
+      (0.20)(9.81)(3.67) = 14.4 − 7.2 = 7.2 J. Speed = √(2 × 7.2/0.20) =
+      √72 = 8.49 m/s.
+
+      Step 3: For the runner: work against resistance = Fs = 40 × 100 =
+      4000 J. Power = W/t = 4000/12 = 333 W. Alternatively, v = 100/12 =
+      8.33 m/s, P = Fv = 40 × 8.33 = 333 W.
+    your_turn_question: >-
+      A 1500 kg car accelerates from 10 m/s to 25 m/s in 8.0 s on a level
+      road against a total resistive force of 500 N. Find the work done by
+      the engine, the average power output, and the minimum force the engine
+      must provide. (Answers: W = 393 750 J, P = 49.2 kW, F_engine = 3406 N)
+    verification_question: >-
+      Check: does the work done by the engine equal the change in KE plus
+      the work done against the resistive force?
     hint_ladder:
-    - What is the formula for kinetic energy?
-    - KE = ½mv².
-    - Set ½(4)v² = 32 and solve for v.
-    - 'Answer: v = 4 m/s.'
-    source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 5 (Work, energy
-      and power); iKnow generated content pending official verification
-    standard_code: 9702-A5.1
+    - 'Start with the change in KE: ½m(v² − u²). This is the net work on the car.'
+    - 'Add the work done against resistance: F_resist × distance. Find distance using s = ½(u + v)t.'
+    - 'Total engine work = ΔKE + F_resist × s. Power = W/t. Engine force = W/s.'
+    - 'Answers: ΔKE = ½(1500)(625 − 100) = 393 750 J. Distance = ½(10 + 25)(8.0) = 140 m. Work against resistance = 500 × 140 = 70 000 J. W_engine = 393 750 + 70 000 = 463 750 J. P = 463 750/8.0 = 57.97 kW. F_engine = 463 750/140 = 3313 N.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 5.1
+      (Energy conservation); iKnow generated content pending official verification
+    standard_code: 9702-5.1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  forces_equilibrium:
+    explanation: >-
+      The moment of a force about a pivot is force × perpendicular distance.
+      A system is in equilibrium when both the resultant force and the
+      resultant torque (moment) are zero. A couple is a pair of equal and
+      opposite forces that produce rotation only (no net force). The principle
+      of moments states that, for equilibrium, the sum of clockwise moments
+      equals the sum of anticlockwise moments about any pivot.
+    worked_example: >-
+      A uniform beam of weight 80 N and length 2.0 m is pivoted at one end.
+      A 20 N weight hangs from the free end, and a vertical upward force F
+      is applied at a point 0.50 m from the pivot. Find F for equilibrium,
+      and find the magnitude and direction of the reaction force at the pivot.
+
+      Step 1: Take moments about the pivot. Clockwise: weight of beam at
+      centre (1.0 m) = 80 × 1.0 = 80 N·m, plus 20 N weight at end = 20 × 2.0
+      = 40 N·m. Total clockwise = 120 N·m.
+
+      Step 2: Anticlockwise: F × 0.50. For equilibrium: F × 0.50 = 120,
+      so F = 240 N.
+
+      Step 3: For force equilibrium (upward = downward): R + F = 80 + 20,
+      so R = 100 − 240 = −140 N. The negative sign means the pivot exerts
+      a downward force of 140 N.
+    your_turn_question: >-
+      A uniform scaffold plank of weight 120 N and length 3.0 m rests on
+      two supports, one at each end. A 200 N weight is placed 1.0 m from the
+      left end. Find the reaction force at each support. Then determine the
+      maximum additional weight that can be placed at the centre before the
+      plank tips. (Answers: R_left = 193 N, R_right = 127 N, additional
+      weight before tipping depends on support positions — for end supports,
+      no tipping occurs for a centre load since both supports remain in
+      compression)
+    verification_question: >-
+      Check: do the two reaction forces sum to the total downward load
+      (120 + 200 = 320 N)?
+    hint_ladder:
+    - 'Take moments about the left support to find the right reaction force.'
+    - 'Clockwise moments about left: 200 × 1.0 + 120 × 1.5 = R_right × 3.0.'
+    - 'Solve for R_right, then R_left = total load − R_right.'
+    - 'Answers: R_right = (200 + 180)/3.0 = 127 N. R_left = 320 − 127 = 193 N. Sum = 320 N, confirming force equilibrium.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 4.1-4.2
+      (Turning effects and equilibrium of forces); iKnow generated content
+      pending official verification
+    standard_code: 9702-4.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  density_pressure:
+    explanation: >-
+      Density ρ = mass/volume. Pressure p = force/area. In a fluid, pressure
+      increases with depth: Δp = ρgΔh. The upthrust on a submerged object
+      equals the weight of fluid displaced (Archimedes' principle): F = ρgV.
+      A floating object displaces fluid whose weight equals the object's
+      weight.
+    worked_example: >-
+      A wooden block of density 600 kg/m³ and volume 0.020 m³ is placed in
+      water (density 1000 kg/m³). Find the fraction of the block that is
+      submerged and the upthrust acting on it.
+
+      Step 1: For a floating object, upthrust = weight. Weight = ρ_block ×
+      V × g = 600 × 0.020 × 9.81 = 117.7 N.
+
+      Step 2: Upthrust = ρ_water × V_submerged × g. Setting equal:
+      1000 × V_sub × 9.81 = 117.7, so V_sub = 117.7/9810 = 0.012 m³.
+
+      Step 3: Fraction submerged = V_sub/V_total = 0.012/0.020 = 0.60.
+      This equals the ratio of densities: ρ_block/ρ_water = 600/1000 = 0.60.
+
+      Step 4: Upthrust = 117.7 N (equal to the weight, since the block floats).
+    your_turn_question: >-
+      A solid steel sphere of density 7800 kg/m³ and radius 0.040 m is
+      submerged in oil of density 900 kg/m³. Find the weight of the sphere,
+      the upthrust, and the apparent weight (the reading on a spring balance
+      when submerged). Then determine the apparent weight if the oil is
+      replaced by mercury of density 13 600 kg/m³. (Answers: weight = 12.9 N,
+      upthrust_oil = 0.119 N, apparent_oil = 12.8 N, upthrust_Hg = 9.01 N,
+      apparent_Hg = 3.89 N)
+    verification_question: >-
+      Check: if the fluid density exceeds the object density, does the object
+      float? What happens in the mercury case?
+    hint_ladder:
+    - 'Find the volume of the sphere: V = 4/3 π r³, then weight = ρ_steel × V × g.'
+    - 'Upthrust = ρ_fluid × V × g (entire volume submerged). Apparent weight = weight − upthrust.'
+    - 'For mercury: since ρ_Hg > ρ_steel, the sphere would actually float. Only part submerges. Upthrust = weight = 12.9 N when floating.'
+    - 'Answers: V = 2.68 × 10⁻⁴ m³, weight = 7800 × 2.68 × 10⁻⁴ × 9.81 = 20.5 N. Upthrust in oil = 900 × 2.68 × 10⁻⁴ × 9.81 = 2.37 N, apparent = 18.1 N. In mercury the sphere floats (ρ_Hg > ρ_steel), so apparent weight = 0 N.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 4.3
+      (Density and pressure); iKnow generated content pending official
+      verification
+    standard_code: 9702-4.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

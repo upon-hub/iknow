@@ -1,16 +1,243 @@
 exemplars:
-- id: ex_chemistry_high
-  concept: chemistry
-  band: A*
-  question: Compare ionic and covalent bonding, giving an example of each and explaining
-    how the bonding affects melting point.
-  answer: Ionic bonding involves transfer of electrons and strong electrostatic attraction
-    between ions (e.g. NaCl), giving high melting points. Covalent bonding involves
-    sharing electrons (e.g. H₂O), forming molecules with weaker intermolecular forces
-    and usually lower melting points than giant ionic structures.
-- id: ex_chemistry_mid
-  concept: chemistry
-  band: B
-  question: Name the particles found in the nucleus of an atom.
-  answer: Protons and neutrons are found in the nucleus. Electrons orbit outside the
-    nucleus.
+  - id: ex_atomic_E
+    concept: atomic_structure_and_periodicity
+    band: E
+    question: >-
+      State the relative charge and relative mass of a proton, neutron,
+      and electron.
+    answer: >-
+      Proton: relative charge +1, relative mass 1. Neutron: relative charge
+      0, relative mass 1. Electron: relative charge -1, relative mass
+      approximately 1/1836 (negligible compared to proton and neutron).
+  - id: ex_atomic_C
+    concept: atomic_structure_and_periodicity
+    band: C
+    question: >-
+      Write the electronic configuration of sulfur (Z = 16) using s, p
+      notation, and explain the trend in first ionisation energy from
+      sodium (Z = 11) to argon (Z = 18).
+    answer: >-
+      Sulfur: 1s2 2s2 2p6 3s2 3p4. First ionisation energy generally increases
+      from Na to Ar because nuclear charge increases while the electron is
+      removed from the same shell (n=3). The increasing nuclear charge pulls
+      electrons closer, making them harder to remove. There are two dips:
+      between Mg (3s2) and Al (3p1) because the 3p electron is higher in
+      energy and better shielded by the 3s electrons; and between P (3p3)
+      and S (3p4) due to spin-pair repulsion in the paired 3p orbital.
+  - id: ex_atomic_A
+    concept: atomic_structure_and_periodicity
+    band: A
+    question: >-
+      The successive ionisation energies of an element X are: 786, 1577,
+      3232, 4356, 16010, 19960, ... kJ/mol. (a) Deduce the group number
+      and identity of X. (b) Explain the large jump between the 4th and 5th
+      ionisation energies.
+    answer: >-
+      (a) The large jump occurs between the 4th and 5th ionisation energies
+      (4356 to 16010 kJ/mol), indicating 4 electrons in the outer shell.
+      This places X in Group 14. The ionisation energy values are consistent
+      with silicon (Si, Z = 14, configuration [Ne] 3s2 3p2).
+      (b) The first four electrons are removed from the n=3 shell
+      (3p2, then 3s2). The 5th electron must be removed from the inner
+      n=2 shell, which is much closer to the nucleus and experiences the
+      full nuclear charge with less shielding. The dramatic increase in
+      ionisation energy reflects the abrupt decrease in distance from the
+      nucleus and the loss of shielding from the now-empty n=3 shell.
+  - id: ex_bonding_E
+    concept: chemical_bonding_and_molecular_shape
+    band: E
+    question: >-
+      Define ionic bonding and give one example of an ionic compound.
+    answer: >-
+      Ionic bonding is the electrostatic attraction between oppositely
+      charged ions (cations and anions). Sodium chloride (NaCl) is an ionic
+      compound, consisting of Na+ cations and Cl- anions arranged in a
+      lattice.
+  - id: ex_bonding_C
+    concept: chemical_bonding_and_molecular_shape
+    band: C
+    question: >-
+      Predict the shape and bond angle of NH3 (ammonia) and explain why
+      it differs from the tetrahedral angle of 109.5 degrees.
+    answer: >-
+      NH3 has 3 bonding pairs and 1 lone pair around the nitrogen atom (4
+      electron pairs total). The electron pairs arrange tetrahedrally, but
+      the lone pair repels more strongly than bonding pairs, compressing
+      the H-N-H bond angle from 109.5 degrees to approximately 107 degrees.
+      The molecular shape is pyramidal (trigonal pyramidal).
+  - id: ex_bonding_A
+    concept: chemical_bonding_and_molecular_shape
+    band: A
+    question: >-
+      Explain why ice is less dense than liquid water, and why this is
+      biologically important, with reference to hydrogen bonding.
+    answer: >-
+      In ice, water molecules form a regular hexagonal lattice held by
+      hydrogen bonds (each O-H interacts with the lone pair on an adjacent
+      oxygen). This arrangement is open and spacious, with each molecule
+      hydrogen-bonded to four others in a tetrahedral arrangement, creating
+      large empty spaces. When ice melts, some hydrogen bonds break and the
+      lattice collapses, allowing molecules to pack more closely — so liquid
+      water is denser than ice. This is why ice floats. Biological importance:
+      if ice were denser than water, lakes and oceans would freeze from the
+      bottom up, trapping organisms and preventing survival. Instead, the
+      surface ice layer insulates the liquid below, allowing aquatic life
+      to survive winter.
+  - id: ex_energetics_D
+    concept: chemical_energetics
+    band: D
+    question: >-
+      Define exothermic and endothermic reactions and give one example of
+      each.
+    answer: >-
+      An exothermic reaction releases heat to the surroundings (delta H is
+      negative), e.g. combustion of methane. An endothermic reaction absorbs
+      heat from the surroundings (delta H is positive), e.g. thermal
+      decomposition of calcium carbonate.
+  - id: ex_energetics_B
+    concept: chemical_energetics
+    band: B
+    question: >-
+      Calculate the enthalpy change for the reaction:
+      C(s) + 2H2(g) -> CH4(g)
+      using the following standard enthalpies of formation:
+      delta Hf CH4(g) = -74.8 kJ/mol, delta Hf C(s) = 0, delta Hf H2(g) = 0.
+      Show your working and state the name of the law you applied.
+    answer: >-
+      Using Hess's law: delta Hr = sum of delta Hf(products) - sum of
+      delta Hf(reactants).
+      delta Hr = delta Hf(CH4) - [delta Hf(C) + 2 x delta Hf(H2)]
+      = (-74.8) - [0 + 2(0)] = -74.8 - 0 = -74.8 kJ/mol.
+      The reaction is exothermic. Note that this equals delta Hf of CH4
+      directly, because the reactants are elements in their standard states
+      — this is the definition of standard enthalpy of formation.
+  - id: ex_energetics_Astar
+    concept: chemical_energetics
+    band: A*
+    question: >-
+      50.0 cm3 of 1.0 mol/dm3 HCl is added to 50.0 cm3 of 1.0 mol/dm3 NaOH
+      in a polystyrene cup. The temperature rises from 21.0 to 27.5 degrees C.
+      (a) Calculate the enthalpy change of neutralisation. Assume the solution
+      has density 1.0 g/cm3 and specific heat capacity 4.18 J/g/K.
+      (b) Explain why the experimental value may be less exothermic than the
+      standard value of -57.1 kJ/mol.
+    answer: >-
+      (a) Total volume = 100 cm3, mass = 100 g. q = mc delta T = 100 x 4.18 x
+      6.5 = 2717 J = 2.717 kJ. Moles of HCl = 0.050 x 1.0 = 0.050 mol. This
+      is the limiting reagent (1:1 ratio with NaOH). delta H = -q/n =
+      -2.717/0.050 = -54.3 kJ/mol.
+      (b) The experimental value (-54.3) is less exothermic than the standard
+      value (-57.1) because: (1) heat is lost to the surroundings (air,
+      polystyrene cup, thermometer) rather than being fully absorbed by the
+      solution; (2) the polystyrene cup is not a perfect insulator; (3) some
+      heat is used to warm the cup and thermometer, which are not included
+      in the mass m; (4) the reaction may not go to completion; (5)
+      solutions are not at infinite dilution, so the standard value (which
+      assumes infinite dilution) is slightly different.
+  - id: ex_equilibria_D
+    concept: chemical_equilibria
+    band: D
+    question: >-
+      State Le Chatelier's principle.
+    answer: >-
+      Le Chatelier's principle states that if a change is made to a system at
+      dynamic equilibrium, the position of equilibrium shifts to minimise the
+      effect of that change.
+  - id: ex_equilibria_B
+    concept: chemical_equilibria
+    band: B
+    question: >-
+      For the equilibrium 2SO2(g) + O2(g) <=> 2SO3(g), delta H = -197 kJ/mol,
+      predict and explain the effect of (a) increasing pressure, (b) decreasing
+      temperature, and (c) adding a catalyst, on the position of equilibrium
+      and the value of Kc.
+    answer: >-
+      (a) Increasing pressure shifts equilibrium to the right (toward 2 mol
+      SO3, which is fewer moles of gas than 3 mol on the left). Kc is
+      unchanged (temperature unchanged).
+      (b) Decreasing temperature shifts equilibrium to the right (exothermic
+      forward direction releases heat, opposing the decrease). Kc increases
+      because more product forms at equilibrium.
+      (c) A catalyst has no effect on the position of equilibrium or on Kc.
+      It increases the rate of both forward and reverse reactions equally,
+      so equilibrium is reached faster but the position is unchanged.
+  - id: ex_equilibria_Astar
+    concept: chemical_equilibria
+    band: A*
+    question: >-
+      The Contact process uses 2SO2(g) + O2(g) => 2SO3(g), delta H = -197
+      kJ/mol, with a V2O5 catalyst at approximately 2 atm and 450 degrees C.
+      (a) Explain why these conditions are chosen as a compromise between
+      yield, rate, and cost. (b) Calculate Kc at a given temperature where
+      [SO2] = 0.40, [O2] = 0.20, [SO3] = 0.60 mol/dm3. (c) If the temperature
+      is lowered to 300 degrees C, predict what happens to Kc and explain
+      the trade-off for industrial operation.
+    answer: >-
+      (a) Low temperature favours the exothermic forward reaction (high yield
+      of SO3) but gives a slow rate. 450 degrees C is a compromise: high
+      enough for a viable rate with the V2O5 catalyst, but not so high that
+      yield is too low. Pressure: 3 mol gas -> 2 mol, so high pressure
+      increases yield, but 2 atm is used because the yield is already
+      adequate at low pressure (Kc is large at 450 C), and higher pressures
+      are expensive. The catalyst lowers Ea, allowing a lower temperature
+      for a viable rate.
+      (b) Kc = [SO3]^2/([SO2]^2 x [O2]) = (0.60)^2/((0.40)^2 x 0.20) =
+      0.36/(0.16 x 0.20) = 0.36/0.032 = 11.25 mol^-1 dm^3.
+      (c) Lowering temperature to 300 C shifts equilibrium right (exothermic),
+      so Kc increases and yield improves. However, the rate drops
+      significantly at lower temperature, so the SO2 passes through the
+      converter too slowly for economical production. The 450 C compromise
+      balances yield and rate.
+  - id: ex_kinetics_E
+    concept: reaction_kinetics
+    band: E
+    question: >-
+      Define activation energy.
+    answer: >-
+      Activation energy (Ea) is the minimum energy that colliding particles
+      must have for a collision to result in a reaction (i.e. for the
+      collision to be effective).
+  - id: ex_kinetics_B
+    concept: reaction_kinetics
+    band: B
+    question: >-
+      Use the Boltzmann distribution to explain why a 10-degree increase in
+      temperature can approximately double the rate of a reaction, even though
+      the average kinetic energy of the molecules increases by only about 3%.
+    answer: >-
+      The Boltzmann distribution shows the spread of molecular energies in a
+      sample. The area under the curve beyond Ea represents the fraction of
+      molecules with sufficient energy to react. When temperature increases
+      by 10 degrees, the peak of the distribution shifts slightly to the
+      right and the curve broadens. The average kinetic energy increases by
+      only about 3%, but the tail of the distribution beyond Ea is very
+      sensitive to temperature. Because the tail drops off exponentially, a
+      small rightward shift dramatically increases the area beyond Ea —
+      roughly doubling the fraction of molecules that can react. This
+      disproportionate increase in effective collisions explains why the
+      rate approximately doubles.
+  - id: ex_redox_E
+    concept: stoichiometry_and_redox
+    band: E
+    question: >-
+      Calculate the number of moles in 34 g of NH3 (Mr = 17).
+    answer: >-
+      Moles = mass / Mr = 34 / 17 = 2.0 mol.
+  - id: ex_redox_A
+    concept: stoichiometry_and_redox
+    band: A
+    question: >-
+      (a) In the reaction: Cl2(g) + 2NaOH(aq) -> NaCl(aq) + NaClO(aq) + H2O(l),
+      assign oxidation numbers to chlorine in all species and identify the
+      type of reaction.
+      (b) 142 g of Cl2 is reacted with excess NaOH. Calculate the theoretical
+      mass of NaClO produced (Mr Cl2 = 71, Mr NaClO = 74.5).
+      (c) If the actual yield is 120 g, calculate the percentage yield.
+    answer: >-
+      (a) Cl2: Cl = 0 (element). NaCl: Cl = -1 (Na = +1). NaClO: Cl = +1
+      (Na = +1, O = -2, so +1 + Cl + (-2) = 0, Cl = +1). Chlorine is both
+      oxidised (0 to +1) and reduced (0 to -1) in the same reaction — this
+      is disproportionation.
+      (b) Moles Cl2 = 142/71 = 2.0 mol. Mole ratio Cl2:NaClO = 1:1, so 2.0
+      mol NaClO produced. Mass = 2.0 x 74.5 = 149 g.
+      (c) Percentage yield = (120/149) x 100 = 80.5%.

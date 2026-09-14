@@ -4,18 +4,48 @@ credential_schema: cambridge_v2024
 subject: math
 level: a_level
 cluster: algebra
-title: Cambridge A-Level Mathematics — Algebra
-description: Cambridge A-Level Mathematics Algebra topic covering algebraic expressions,
-  equations, expansion, factorisation, and forming/solving equations from word problems.
-source: Cambridge A-Level Mathematics; syllabus section 9709-A1.1; iKnow generated
-  content pending official verification
+title: 'Cambridge A-Level Mathematics: Algebra'
+description: >-
+  Cambridge International AS & A Level Mathematics 9709 — Pure Mathematics 1 (Paper 1)
+  and Pure Mathematics 2/3 (Papers 2 & 3). Covers quadratics, functions, polynomials,
+  partial fractions, and binomial expansion as specified in the official 9709 syllabus.
+  Aligned to syllabus sections 1.1, 1.2, 2.1, 2.3, 3.1, and 3.2.
+source: >-
+  Cambridge International AS & A Level Mathematics 9709 syllabus (Version 4, December 2025)
+  for examination in 2026 and 2027. Subject content: Pure Mathematics 1 §1.1–1.2,
+  Pure Mathematics 2 §2.1, §2.3, Pure Mathematics 3 §3.1–3.2.
+  https://www.cambridgeinternational.org/alevel
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: >-
+    Demonstrates minimal recall of algebraic notation. Can substitute values into
+    simple expressions with guidance. Unable to complete the square or use the
+    discriminant reliably.
+  D: >-
+    Can solve simple quadratic equations by factorisation. Identifies functions and
+    their domains. Performs basic polynomial division. Partial errors in multi-step
+    manipulations.
+  C: >-
+    Completes the square for ax²+bx+c and uses the discriminant to classify roots.
+    Finds inverse of one-to-one functions and composes functions. Applies the
+    factor and remainder theorems. Decomposes proper rational fractions into
+    partial fractions. Expands (a+bx)^n for positive integer n.
+  B: >-
+    Combines techniques fluidly: uses completing the square to find maxima/minima
+    and sketch quadratics. Analyses composite and inverse functions including
+    domain/range restrictions. Decomposes improper fractions via long division then
+    partial fractions. Uses the general binomial expansion for any rational n and
+    determines validity range |x|<1/|b|.
+  A: >-
+    Tackles multi-step problems synthesising algebraic techniques: e.g. finds the
+    set of values for which a function is increasing by linking the discriminant
+    with calculus, or decomposes complex rational functions and uses them in
+    integration. Constructs rigorous algebraic proofs involving the factor theorem.
+  A*: >-
+    Demonstrates mastery across all algebra topics. Solves novel, multi-concept
+    problems that combine functions, binomial expansion validity, partial fractions,
+    and polynomial theory in non-routine settings. Justifies every step with
+    mathematical reasoning and identifies edge cases (e.g. values of n for which
+    binomial series terminates).
 status: ready

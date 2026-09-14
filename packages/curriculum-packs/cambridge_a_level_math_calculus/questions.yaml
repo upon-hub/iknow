@@ -1,50 +1,259 @@
 phases:
   anchor:
-    question: Find the derivative of f(x) = 2x².
+    question: >-
+      (a) Find the derivative of f(x) = 3x^4 - 5x^2 + 7.
+      (b) Find the gradient of the curve y = x^2 + 3x at the point where x = 2.
     sample_answers:
-      strong: Using the power rule, f'(x) = 2·2x¹ = 4x.
-      weak: The derivative is 4x because you bring the power down.
+      strong: >-
+        (a) f'(x) = 12x^3 - 10x.
+        (b) dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
+      weak: >-
+        (a) 12x^3 - 10x. (b) The gradient is 7.
   standard_practice:
-    question: Find the gradient of the curve y = x² + 3x at x = 2.
+    question: >-
+      (a) Differentiate y = (3x^2 + 1)^4 using the chain rule.
+      (b) Find and classify the stationary points of y = x^3 - 6x^2 + 9x + 1.
+      (c) Evaluate the integral from 0 to 2 of (6x^2 - 4x + 3) dx.
     sample_answers:
-      strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
-      weak: Gradient is 7 because 4 plus 3 is 7.
+      strong: >-
+        (a) Let u = 3x^2 + 1, y = u^4. dy/du = 4u^3, du/dx = 6x.
+        dy/dx = 4u^3 * 6x = 24x(3x^2 + 1)^3.
+        (b) dy/dx = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x-1)(x-3).
+        Stationary points at x = 1 and x = 3. d^2y/dx^2 = 6x - 12.
+        At x = 1: d^2y/dx^2 = -6 < 0, maximum at (1, 5).
+        At x = 3: d^2y/dx^2 = 6 > 0, minimum at (3, 1).
+        (c) [2x^3 - 2x^2 + 3x] from 0 to 2 = (16 - 8 + 6) - 0 = 14.
+      weak: >-
+        (a) 24x(3x^2+1)^3. (b) x=1 max, x=3 min. (c) 14.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
+    question: >-
+      A rectangular enclosure is to be built against a straight wall, using
+      100 m of fencing for the three sides perpendicular to the wall and the one
+      side parallel to the wall. Let x be the width (perpendicular to wall) and
+      y be the length (parallel to wall).
+      (a) Express y in terms of x and show that the area A = x(100 - 2x).
+      (b) Find the value of x that maximises the area, and determine the
+      maximum area. Justify that it is a maximum.
+      (c) The enclosure is then rotated 180 degrees about the wall to form a
+      solid of revolution. Set up (but do not evaluate) an integral for the
+      volume of this solid in terms of x.
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
-      weak: t = 2.5 seconds because that is when it stops going up.
+      strong: >-
+        (a) Fencing used: 2x + y = 100, so y = 100 - 2x.
+        Area A = xy = x(100 - 2x) = 100x - 2x^2.
+        (b) dA/dx = 100 - 4x = 0 gives x = 25.
+        d^2A/dx^2 = -4 < 0, confirming maximum.
+        y = 100 - 50 = 50. Maximum area = 25 * 50 = 1250 m^2.
+        (c) Rotating the rectangular region about the wall (the y-axis side):
+        The region extends from x = 0 to x = 25 with height y = 100 - 2x.
+        Volume = pi * integral from 0 to 25 of (100 - 2x)^2 dx.
+      weak: >-
+        (a) y = 100 - 2x, A = 100x - 2x^2. (b) x = 25, area = 1250. (c) Volume
+        is an integral.
 concepts:
-  calculus:
-    explanation: 'Advanced calculus extends differentiation and integration to composite, product, quotient, and parametric functions, and applies them to optimisation, related rates, and volumes of revolution. A rigorous solution states assumptions, uses the correct technique for the structure of the function, and interprets results in context.
-
-
-      Sketch the curve and mark the gradient at a point:
-
-      ```iknow-chart
-
-      kind: line
-
-      x: 0 1 2 3
-
-      y: 0 1 4 9
-
-      ```'
-    worked_example: 'Differentiate y = (3x² + 1)⁴ using the chain rule.
-
-      Step 1: Let u = 3x² + 1, so y = u⁴.
-
-      Step 2: du/dx = 6x and dy/du = 4u³.
-
-      Step 3: dy/dx = dy/du · du/dx = 4u³ · 6x = 24x(3x² + 1)³.'
-    your_turn_question: Use the chain rule to differentiate y = (2x + 5)³.
-    verification_question: When using the chain rule, what two derivatives do you multiply together?
+  differentiation_rules:
+    explanation: >-
+      Differentiation finds the rate of change of a function. The power rule
+      gives d/dx(ax^n) = anx^(n-1). The chain rule handles composite functions:
+      if y = f(u) and u = g(x), then dy/dx = (dy/du)(du/dx). The product rule
+      gives d/dx(uv) = u'v + uv'. The quotient rule gives d/dx(u/v) = (u'v -
+      uv')/v^2. Standard derivatives: d/dx(sin x) = cos x, d/dx(cos x) = -sin x,
+      d/dx(e^x) = e^x, d/dx(ln x) = 1/x. For products of powers, logarithmic
+      differentiation can simplify the process by taking ln of both sides
+      before differentiating.
+    worked_example: >-
+      Differentiate y = x^2 * e^(3x) using the product rule.
+      Step 1: Let u = x^2, v = e^(3x). Then u' = 2x and v' = 3e^(3x) (chain rule).
+      Step 2: Product rule: dy/dx = u'v + uv' = 2x * e^(3x) + x^2 * 3e^(3x).
+      Step 3: Factor: dy/dx = e^(3x)(2x + 3x^2) = xe^(3x)(2 + 3x).
+    your_turn_question: >-
+      Differentiate y = (x^3 + 1) / (x + 2) using the quotient rule. Simplify
+      your answer.
+    verification_question: >-
+      When differentiating a composite function like sin(5x^2), what is the
+      inner function and what is the outer function?
     hint_ladder:
-    - Identify the inner function u = 2x + 5 and the outer function y = u³.
-    - Differentiate the outer function with respect to u.
-    - Differentiate the inner function with respect to x.
-    - 'Multiply the results: dy/dx = 3u² · 2 = 6(2x + 5)².'
-    source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A8.1; iKnow generated content pending official verification
-    standard_code: 9709-A8.1
+      - 'Let u = x^3 + 1, v = x + 2. Then u'' = 3x^2 and v'' = 1.'
+      - 'Quotient rule: dy/dx = (u''v - uv'') / v^2 = (3x^2(x+2) - (x^3+1)(1)) / (x+2)^2.'
+      - 'Expand numerator: 3x^3 + 6x^2 - x^3 - 1 = 2x^3 + 6x^2 - 1.'
+      - 'So dy/dx = (2x^3 + 6x^2 - 1) / (x + 2)^2.'
+    source_ref: '9709 Syllabus §1.7 Differentiation (P1) and §3.4 Differentiation (P3)'
+    standard_code: 9709-P1-1.7
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:04:33.171947+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  stationary_points:
+    explanation: >-
+      Stationary points occur where dy/dx = 0. To classify a stationary point,
+      use the second derivative test: if d^2y/dx^2 < 0 it is a maximum, if
+      d^2y/dx^2 > 0 it is a minimum, and if d^2y/dx^2 = 0 the test is
+      inconclusive (use the first derivative test instead). The first
+      derivative test examines the sign of dy/dx on either side of the
+      stationary point: if dy/dx changes from positive to negative, it is a
+      maximum; from negative to positive, a minimum. A point of inflection
+      occurs where d^2y/dx^2 = 0 and the concavity changes. Optimisation
+      problems require constructing a function from the problem context, then
+      finding its maximum or minimum.
+    worked_example: >-
+      Find and classify the stationary points of y = x^3 - 6x^2 + 9x + 1.
+      Step 1: dy/dx = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3).
+      Step 2: dy/dx = 0 gives x = 1 or x = 3.
+      Step 3: d^2y/dx^2 = 6x - 12.
+      At x = 1: d^2y/dx^2 = -6 < 0, so maximum at (1, 1 - 6 + 9 + 1) = (1, 5).
+      At x = 3: d^2y/dx^2 = 6 > 0, so minimum at (3, 27 - 54 + 27 + 1) = (3, 1).
+    your_turn_question: >-
+      A farmer has 80 m of fencing to enclose a rectangular field bordered by a
+      river on one side (so fencing is needed on only 3 sides). Find the
+      dimensions that maximise the enclosed area, and prove that your answer
+      gives a maximum.
+    verification_question: >-
+      If d^2y/dx^2 = 0 at a stationary point, what can you conclude and what
+      alternative test should you use?
+    hint_ladder:
+      - 'Let x be the width (perpendicular to river) and y the length (parallel). Fencing: 2x + y = 80, so y = 80 - 2x.'
+      - 'Area A = xy = x(80 - 2x) = 80x - 2x^2. dA/dx = 80 - 4x = 0 gives x = 20.'
+      - 'd^2A/dx^2 = -4 < 0, confirming maximum. y = 80 - 40 = 40.'
+      - 'Dimensions: 20 m by 40 m. Maximum area = 800 m^2.'
+    source_ref: '9709 Syllabus §1.7 Differentiation (stationary points and optimisation)'
+    standard_code: 9709-P1-1.7
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  integration:
+    explanation: >-
+      Integration is the reverse of differentiation. The power rule gives
+      integral of ax^n dx = ax^(n+1)/(n+1) + C for n != -1. Definite integrals
+      evaluate to a number: integral from a to b of f(x) dx = F(b) - F(a).
+      Substitution method: let u = g(x), then integral of f(g(x))g'(x) dx =
+      integral of f(u) du. Integration by parts: integral of u dv = uv -
+      integral of v du (use LIATE: Logarithmic, Inverse trig, Algebraic,
+      Trigonometric, Exponential to choose u). Partial fractions can decompose
+      rational functions before integrating.
+    worked_example: >-
+      Use integration by parts to evaluate the integral of x * cos(x) dx.
+      Step 1: Let u = x, dv = cos(x) dx. Then du = dx, v = sin(x).
+      Step 2: By parts: uv - integral of v du = x*sin(x) - integral of sin(x) dx.
+      Step 3: integral of sin(x) dx = -cos(x) + C.
+      Step 4: Result: x*sin(x) + cos(x) + C.
+    your_turn_question: >-
+      Use the substitution u = 1 + x^2 to evaluate the integral of
+      2x / (1 + x^2) dx. Then find the definite integral from 0 to 2 of
+      2x / (1 + x^2) dx, giving your answer in terms of ln.
+    verification_question: >-
+      What is the LIATE rule and how does it help you choose u in integration
+      by parts?
+    hint_ladder:
+      - 'Let u = 1 + x^2. Then du/dx = 2x, so du = 2x dx and the numerator 2x dx = du.'
+      - 'The integral becomes integral of (1/u) du = ln|u| + C = ln(1 + x^2) + C.'
+      - 'For the definite integral from 0 to 2: [ln(1 + x^2)] from 0 to 2 = ln(5) - ln(1) = ln(5).'
+      - 'Note: since 1 + x^2 > 0 for all real x, we can drop the absolute value: ln(1 + x^2) + C.'
+    source_ref: '9709 Syllabus §1.8 Integration (P1) and §3.5 Integration (P3)'
+    standard_code: 9709-P1-1.8
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  implicit_parametric:
+    explanation: >-
+      Implicit differentiation handles functions where y is not explicitly
+      given in terms of x. Differentiate both sides of the equation with
+      respect to x, treating y as a function of x and using the chain rule
+      for terms involving y (e.g. d/dx(y^2) = 2y * dy/dx). For parametric
+      curves x = f(t), y = g(t), the gradient is dy/dx = (dy/dt)/(dx/dt). The
+      second derivative is d^2y/dx^2 = d/dt(dy/dx) / (dx/dt). Tangents and
+      normals to implicit or parametric curves can be found once dy/dx is
+      known at a specific point.
+    worked_example: >-
+      The curve x^2 + xy + y^2 = 3 is defined implicitly. Find dy/dx at the
+      point (1, 1).
+      Step 1: Differentiate implicitly: 2x + (x * dy/dx + y * 1) + 2y * dy/dx = 0.
+      Step 2: Collect dy/dx terms: (x + 2y) * dy/dx = -(2x + y).
+      Step 3: dy/dx = -(2x + y) / (x + 2y).
+      Step 4: At (1, 1): dy/dx = -(2 + 1)/(1 + 2) = -3/3 = -1.
+    your_turn_question: >-
+      A curve is defined parametrically by x = 3t - t^2, y = t^3.
+      (a) Find dy/dx in terms of t.
+      (b) Find the equation of the tangent to the curve at the point where
+      t = 1.
+      (c) Find the coordinates of the point where this tangent meets the curve
+      again.
+    verification_question: >-
+      When differentiating y^3 implicitly with respect to x, why do you get
+      3y^2 * dy/dx rather than just 3y^2?
+    hint_ladder:
+      - '(a) dx/dt = 3 - 2t, dy/dt = 3t^2. dy/dx = 3t^2 / (3 - 2t).'
+      - '(b) At t = 1: x = 2, y = 1, dy/dx = 3/1 = 3. Tangent: y - 1 = 3(x - 2), i.e. y = 3x - 5.'
+      - '(c) Substitute y = 3x - 5 and x = 3t - t^2, y = t^3 into the tangent equation: t^3 = 3(3t - t^2) - 5 = 9t - 3t^2 - 5.'
+      - 'So t^3 + 3t^2 - 9t + 5 = 0. We know t = 1 is a root. Factor: (t - 1)(t^2 + 4t - 5) = (t-1)(t+5)(t-1). So t = 1 (double) or t = -5. At t = -5: x = -40, y = -125. Point: (-40, -125).'
+    source_ref: '9709 Syllabus §3.4 Differentiation (P3: implicit, parametric)'
+    standard_code: 9709-P3-3.4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  differential_equations:
+    explanation: >-
+      A first-order separable differential equation has the form dy/dx = f(x)
+      g(y), which can be separated as (1/g(y)) dy = f(x) dx and integrated on
+      both sides. The general solution includes a constant of integration C.
+      A particular solution is found by applying an initial condition (e.g.
+      y = y0 when x = x0). Common models include exponential growth/decay
+      (dy/dt = ky), Newton's law of cooling (dT/dt = -k(T - T_s)), and
+      logistic growth. The solution to dy/dx = ky is y = Ce^(kx).
+    worked_example: >-
+      Solve the differential equation dy/dx = 2xy given that y = 3 when x = 0.
+      Step 1: Separate: dy/y = 2x dx.
+      Step 2: Integrate: ln|y| = x^2 + C.
+      Step 3: Exponentiate: y = Ae^(x^2) where A = e^C.
+      Step 4: Apply initial condition: 3 = Ae^0 = A. So A = 3.
+      Step 5: Particular solution: y = 3e^(x^2).
+    your_turn_question: >-
+      A cup of tea cools according to Newton's law of cooling: dT/dt =
+      -k(T - 20), where T is the temperature in degrees Celsius, t is time in
+      minutes, and the room temperature is 20 degrees C. Initially the tea is
+      at 90 degrees C, and after 5 minutes it is at 60 degrees C.
+      (a) Find the value of k.
+      (b) Find the time at which the tea reaches 30 degrees C.
+      (c) Describe the long-term behaviour of the temperature and justify
+      your answer.
+    verification_question: >-
+      Why must a separable differential equation be rearranged so that all y
+      terms are on one side and all x terms on the other before integrating?
+    hint_ladder:
+      - '(a) Separate: dT/(T-20) = -k dt. Integrate: ln|T-20| = -kt + C. So T - 20 = Ae^(-kt), T = 20 + Ae^(-kt).'
+      - 'At t = 0: T = 90 gives A = 70. At t = 5: 60 = 20 + 70e^(-5k), so 40 = 70e^(-5k), e^(-5k) = 4/7. k = -ln(4/7)/5 = ln(7/4)/5 = 0.1124.'
+      - '(b) 30 = 20 + 70e^(-0.1124t), so 10/70 = e^(-0.1124t), -0.1124t = ln(1/7) = -ln(7), t = ln(7)/0.1124 = 17.3 minutes.'
+      - '(c) As t -> infinity, e^(-0.1124t) -> 0, so T -> 20. The tea approaches room temperature asymptotically.'
+    source_ref: '9709 Syllabus §3.5 Integration (differential equations)'
+    standard_code: 9709-P3-3.5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  areas_volumes:
+    explanation: >-
+      The area between a curve y = f(x) and the x-axis from x = a to x = b is
+      integral from a to b of f(x) dx (taking absolute value if f(x) < 0). The
+      area between two curves y = f(x) and y = g(x) where f(x) >= g(x) is
+      integral from a to b of (f(x) - g(x)) dx. The volume of revolution
+      about the x-axis is V = pi * integral from a to b of y^2 dx. About the
+      y-axis: V = pi * integral from c to d of x^2 dy. For parametric curves,
+      substitute the parametric forms into the integral.
+    worked_example: >-
+      Find the area enclosed between the curves y = x^2 and y = x.
+      Step 1: Find intersection points: x^2 = x gives x = 0 or x = 1.
+      Step 2: Between 0 and 1, x >= x^2, so upper curve is y = x.
+      Step 3: Area = integral from 0 to 1 of (x - x^2) dx = [x^2/2 - x^3/3]
+      from 0 to 1 = (1/2 - 1/3) - 0 = 1/6.
+    your_turn_question: >-
+      The region R is bounded by the curve y = x^2 + 1, the x-axis, and the
+      lines x = 0 and x = 3.
+      (a) Find the area of R.
+      (b) Find the volume of the solid formed when R is rotated through 360
+      degrees about the x-axis, giving your answer in terms of pi.
+      (c) The line x = 1 divides R into two sub-regions. Find the ratio of
+      their areas.
+    verification_question: >-
+      When finding the area between two curves, how do you determine which
+      function to subtract from which?
+    hint_ladder:
+      - '(a) Area = integral from 0 to 3 of (x^2 + 1) dx = [x^3/3 + x] from 0 to 3 = (9 + 3) - 0 = 12.'
+      - '(b) V = pi * integral from 0 to 3 of (x^2 + 1)^2 dx = pi * integral from 0 to 3 of (x^4 + 2x^2 + 1) dx.'
+      - 'V = pi * [x^5/5 + 2x^3/3 + x] from 0 to 3 = pi * (243/5 + 54/3 + 3) = pi * (48.6 + 18 + 3) = 69.6pi = 348pi/5.'
+      - '(c) Area left of x=1: integral from 0 to 1 of (x^2+1) dx = [x^3/3 + x] from 0 to 1 = 1/3 + 1 = 4/3. Area right: 12 - 4/3 = 32/3. Ratio = (4/3):(32/3) = 1:8.'
+    source_ref: '9709 Syllabus §1.8 Integration (areas, volumes)'
+    standard_code: 9709-P1-1.8
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

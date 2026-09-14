@@ -1,21 +1,122 @@
 criteria:
-- id: biology_conceptual_understanding
-  concept: biology
-  description: Demonstrate understanding of biology ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple biology ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 9700-A1.1
-  source_ref: Cambridge A-Level Science; syllabus section 9700-A1.1; iKnow generated
-    content pending official verification
-- id: biology_problem_solving
-  concept: biology
-  description: Apply biology knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 9700-A1.1
-  source_ref: Cambridge A-Level Science; syllabus section 9700-A1.1; iKnow generated
-    content pending official verification
+  - id: cell_structure_and_organelles
+    concept: cell_structure_and_organelles
+    description: >-
+      Compare eukaryotic and prokaryotic cell structures, identify organelles
+      from photomicrographs and electron micrographs, and explain how
+      compartmentalisation enables specialised cellular processes (9700 Topic 1).
+    achieved: >-
+      Labels key organelles on a diagram and states one function for each of
+      nucleus, mitochondrion, ribosome, and cell membrane.
+    merit: >-
+      Compares eukaryotic and prokaryotic cells in terms of organelle presence,
+      cell size, and DNA organisation, and explains how a specific organelle's
+      structure relates to its function.
+    excellence: >-
+      Analyses how the surface-area-to-volume ratio limits cell size, predicts
+      the consequences of organelle dysfunction in a given scenario, or
+      interprets electron micrograph data to deduce cell type and function.
+    standard_code: 9700-1
+    source_ref: '9700 syllabus Topic 1 Cell structure, Sections 1.1-1.2: "recognise organelles and other cell structures found in eukaryotic cells" and "outline key structural features of a prokaryotic cell"'
+  - id: biological_molecules
+    concept: biological_molecules
+    description: >-
+      Relate the molecular structures of carbohydrates, lipids, and proteins
+      to their biological functions, and apply biochemical tests to identify
+      unknown biological molecules (9700 Topic 2).
+    achieved: >-
+      States the monomer units of carbohydrates, proteins, and lipids, and
+      describes one biochemical test (e.g. Benedict's, Biuret, iodine).
+    merit: >-
+      Explains how the structure of a specific molecule (e.g. cellulose,
+      triglyceride, globular protein) relates to its function, and interprets
+      biochemical test results to identify an unknown.
+    excellence: >-
+      Predicts how a change in molecular structure (e.g. a mutation altering
+      primary protein sequence, or saturation of fatty acid chains) would
+      affect function, with detailed structural reasoning.
+    standard_code: 9700-2
+    source_ref: '9700 syllabus Topic 2 Biological molecules: "carbohydrates, lipids and proteins: organic molecules that are important in cells"'
+  - id: enzyme_kinetics
+    concept: enzyme_kinetics
+    description: >-
+      Explain the mode of action of enzymes (active site, induced fit,
+      enzyme-substrate complexes) and analyse how factors such as temperature,
+      pH, substrate concentration, and inhibitors affect enzyme activity
+      (9700 Topic 3).
+    achieved: >-
+      Defines enzyme and active site, and describes the effect of one factor
+      (temperature or pH) on enzyme activity.
+    merit: >-
+      Explains the induced-fit model and uses it to predict how competitive and
+      non-competitive inhibitors affect Vmax and Km, with reference to
+      enzyme-substrate complex formation.
+    excellence: >-
+      Interprets Lineweaver-Burk or Michaelis-Menten data to determine Km and
+      Vmax, distinguishes inhibitor types from kinetic data, and explains the
+      molecular basis for enzyme denaturation under specific conditions.
+    standard_code: 9700-3
+    source_ref: '9700 syllabus Topic 3 Enzymes: "the mode of action of enzymes and the factors that affect their activity"'
+  - id: membrane_transport
+    concept: membrane_transport
+    description: >-
+      Apply the fluid mosaic model to explain how substances cross cell
+      membranes by diffusion, facilitated diffusion, osmosis, and active
+      transport, and predict the effects of changing external conditions on
+      cells (9700 Topic 4).
+    achieved: >-
+      Describes the fluid mosaic model and distinguishes diffusion from
+      osmosis with a simple example.
+    merit: >-
+      Compares passive and active transport in terms of energy requirement
+      and concentration gradient, and explains how osmosis affects plant and
+      animal cells in solutions of different water potential.
+    excellence: >-
+      Designs an experiment to investigate the effect of solute concentration
+      on membrane permeability, interprets data on water potential to predict
+      cell behaviour, or explains how membrane proteins enable facilitated
+      diffusion with reference to specificity and saturation kinetics.
+    standard_code: 9700-4
+    source_ref: '9700 syllabus Topic 4 Cell membranes and transport: "the fluid mosaic model" and "passive and active movement of molecules and ions"'
+  - id: nucleic_acids_and_protein_synthesis
+    concept: nucleic_acids_and_protein_synthesis
+    description: >-
+      Explain the structure and replication of DNA and RNA, the processes of
+      transcription and translation, and how the genetic code directs
+      polypeptide synthesis; predict the effects of mutations on protein
+      products (9700 Topic 6).
+    achieved: >-
+      States the complementary base-pairing rules and describes the difference
+      between DNA and RNA in terms of sugar and base composition.
+    merit: >-
+      Given a DNA template strand, correctly derives the mRNA sequence and
+      explains the roles of RNA polymerase, ribosomes, and tRNA in
+      transcription and translation.
+    excellence: >-
+      Predicts the consequences of specific mutations (substitution,
+      insertion, deletion) on the polypeptide product, explains why some
+      mutations are silent while others are not, and analyses the genetic
+      code to determine the effect of a frameshift.
+    standard_code: 9700-6
+    source_ref: '9700 syllabus Topic 6 Nucleic acids and protein synthesis: "DNA is the molecule of heredity and is an extremely stable molecule that cells replicate with great accuracy"'
+  - id: selection_and_evolution
+    concept: selection_and_evolution
+    description: >-
+      Explain natural selection as the mechanism of evolution, analyse
+      frequency data for directional, stabilising, and disruptive selection,
+      and apply the Hardy-Weinberg principle to population genetics problems
+      (9700 Topic 17).
+    achieved: >-
+      Defines natural selection and gives one example of how an environmental
+      factor selects for a particular phenotypic trait.
+    merit: >-
+      Distinguishes directional, stabilising, and disruptive selection with
+      examples, and explains how variation arises through mutation and
+      recombination.
+    excellence: >-
+      Applies the Hardy-Weinberg equation to calculate allele and genotype
+      frequencies from population data, tests whether a population is in
+      equilibrium, and explains how selection pressure changes allele
+      frequencies over generations.
+    standard_code: 9700-17
+    source_ref: '9700 syllabus Topic 17 Selection and evolution: "natural selection to account for the evolution of species"'

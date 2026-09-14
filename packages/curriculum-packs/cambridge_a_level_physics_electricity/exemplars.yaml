@@ -1,13 +1,221 @@
 exemplars:
-- id: ex_electricity_high
-  concept: electricity
-  band: A*
-  question: Calculate the effective resistance of two 6 Ω resistors in parallel and
-    the current drawn from a 12 V battery.
-  answer: 1/R_total = 1/6 + 1/6 = 2/6 = 1/3, so R_total = 3 Ω. Current I = V / R =
-    12 / 3 = 4 A.
-- id: ex_electricity_mid
-  concept: electricity
-  band: B
-  question: State the rule for the current in a series circuit.
-  answer: The current is the same at all points in a series circuit.
+  - id: ex_current_E
+    concept: electric_current
+    band: E
+    question: >-
+      A current of 2.0 A flows through a wire. How much charge passes a point
+      in 5.0 s?
+    answer: >-
+      Q = It = 2.0 × 5.0 = 10 C. Ten coulombs of charge passes the point.
+  - id: ex_current_C
+    concept: electric_current
+    band: C
+    question: >-
+      A copper wire of cross-sectional area 1.0 × 10⁻⁶ m² carries a current
+      of 4.0 A. The free electron number density in copper is 1.0 × 10²⁹ m⁻³.
+      Find the drift velocity of the electrons.
+    answer: >-
+      Using I = Anvq: v = I/(Anq) = 4.0 / (1.0 × 10⁻⁶ × 1.0 × 10²⁹ × 1.6 × 10⁻¹⁹)
+      = 4.0 / (1.6 × 10⁴) = 2.5 × 10⁻⁴ m/s. The drift velocity is very small
+      because the number density of charge carriers is enormous.
+  - id: ex_pd_D
+    concept: potential_difference
+    band: D
+    question: >-
+      A component has 6.0 V across it and 0.50 A flowing through it. Find the
+      power dissipated and the energy transferred in 30 s.
+    answer: >-
+      P = VI = 6.0 × 0.50 = 3.0 W. Energy = Pt = 3.0 × 30 = 90 J.
+  - id: ex_pd_B
+    concept: potential_difference
+    band: B
+    question: >-
+      A 12 V heater and a 6.0 V lamp are connected in series across a 24 V
+      supply. The heater draws 2.0 A when operating normally. If the lamp
+      has a resistance of 2.0 Ω, find the power dissipated in each component
+      and determine whether the lamp is operating at its rated voltage.
+    answer: >-
+      Current in series is the same: I = 2.0 A. Lamp p.d. = IR = 2.0 × 2.0 =
+      4.0 V. Heater p.d. = 24 − 4.0 = 20 V. Heater power = VI = 20 × 2.0 =
+      40 W. Lamp power = 4.0 × 2.0 = 8.0 W. The lamp has 4.0 V across it but
+      is rated for 6.0 V, so it is operating below its rated voltage and will
+      be dimmer than designed.
+  - id: ex_pd_A
+    concept: potential_difference
+    band: A
+    question: >-
+      A battery of e.m.f. E and internal resistance r is connected to a
+      variable load R. Show that the power delivered to the load is maximised
+      when R = r, and express this maximum power in terms of E and r.
+    answer: >-
+      Power in load: P = I²R = (E/(R + r))² × R = E²R/(R + r)². Differentiate
+      with respect to R: dP/dR = E²[(R + r)² − R × 2(R + r)] / (R + r)⁴ =
+      E²(r − R)/(R + r)³. Setting dP/dR = 0 gives R = r. Maximum power =
+      E²r/(2r)² = E²/(4r). This is the maximum power transfer theorem: the
+      load receives the most power when its resistance matches the source
+      internal resistance, but at only 50% efficiency.
+  - id: ex_resist_D
+    concept: resistance_resistivity
+    band: D
+    question: >-
+      A wire of length 1.0 m has resistance 5.0 Ω. What is the resistance of
+      a 3.0 m wire of the same material and cross-section?
+    answer: >-
+      Since R is proportional to L (R = ρL/A), tripling the length triples
+      the resistance: R = 3.0 × 5.0 = 15 Ω.
+  - id: ex_resist_B
+    concept: resistance_resistivity
+    band: B
+    question: >-
+      A wire of resistivity 1.7 × 10⁻⁸ Ω·m, length 2.0 m, and diameter
+      0.50 mm carries a current of 3.0 A. Find the p.d. across the wire and
+      explain whether it obeys Ohm's law at constant temperature.
+    answer: >-
+      Cross-sectional area A = π(0.25 × 10⁻³)² = 1.96 × 10⁻⁷ m². Resistance
+      R = ρL/A = 1.7 × 10⁻⁸ × 2.0 / 1.96 × 10⁻⁷ = 0.173 Ω. p.d. V = IR =
+      3.0 × 0.173 = 0.52 V. At constant temperature, a metallic conductor
+      is ohmic — its resistance is constant and V is proportional to I,
+      so Ohm's law is obeyed.
+  - id: ex_resist_A_star
+    concept: resistance_resistivity
+    band: A*
+    question: >-
+      A filament lamp and a metallic conductor at constant temperature are
+      each connected to a variable p.d. supply. Sketch and explain the
+      I-V characteristics for each, and explain why the filament lamp's
+      graph curves even though its material is metallic.
+    answer: >-
+      Metallic conductor at constant temperature: a straight line through
+      the origin, V = IR, with constant R (ohmic). The gradient dI/dV = 1/R
+      is constant. Filament lamp: the I-V graph is a curve that is less
+      steep at higher voltages — the current increases but at a decreasing
+      rate. This is because as current increases, the filament heats up
+      (Joule heating), raising its temperature and thus its resistance
+      (increased lattice vibration scatters charge carriers more). The
+      lamp is non-ohmic because the temperature is not held constant —
+      the material itself obeys Ohm's law at any fixed temperature, but
+      the self-heating makes R a function of I. At low currents (small
+      p.d.) the filament is cooler and the graph is approximately linear;
+      at higher currents the curvature is pronounced.
+  - id: ex_circuit_C
+    concept: dc_circuits
+    band: C
+    question: >-
+      Two resistors of 4.0 Ω and 12 Ω are connected in parallel. Find the
+      total resistance and the current drawn from a 6.0 V battery of
+      negligible internal resistance.
+    answer: >-
+      1/R = 1/4 + 1/12 = 3/12 + 1/12 = 4/12 = 1/3, so R = 3.0 Ω. Current
+      I = V/R = 6.0/3.0 = 2.0 A.
+  - id: ex_circuit_B
+    concept: dc_circuits
+    band: B
+    question: >-
+      In the circuit below, a 12 V battery (negligible internal resistance)
+      feeds two parallel branches. Branch 1 has a 6.0 Ω resistor. Branch 2
+      has a 4.0 Ω and 8.0 Ω resistor in series. Find the total resistance,
+      the battery current, and the current through the 8.0 Ω resistor.
+    answer: >-
+      Branch 2 resistance = 4.0 + 8.0 = 12 Ω. Parallel: 1/R = 1/6 + 1/12 =
+      3/12 = 1/4, so R = 4.0 Ω. Battery current I = 12/4.0 = 3.0 A. Voltage
+      across the parallel section = 12 V. Current through branch 2 = 12/12 =
+      1.0 A, which is the current through the 8.0 Ω resistor. Check: branch
+      1 current = 12/6.0 = 2.0 A, and 2.0 + 1.0 = 3.0 A, confirming
+      Kirchhoff's first law.
+  - id: ex_circuit_A
+    concept: dc_circuits
+    band: A
+    question: >-
+      A 10 V battery with internal resistance 1.0 Ω is connected to two
+      resistors in parallel: R₁ = 3.0 Ω and R₂ = 6.0 Ω. Find the current
+      through each resistor, the terminal p.d., and the power dissipated in
+      the internal resistance. Verify that your results satisfy both of
+      Kirchhoff's laws.
+    answer: >-
+      Parallel resistance: 1/R_p = 1/3 + 1/6 = 1/2, so R_p = 2.0 Ω.
+      Total resistance = 2.0 + 1.0 = 3.0 Ω. Main current I = 10/3.0 =
+      3.33 A. Terminal p.d. = 10 − 3.33 × 1.0 = 6.67 V. Current through
+      R₁ = 6.67/3.0 = 2.22 A. Current through R₂ = 6.67/6.0 = 1.11 A.
+      Check KCL: 2.22 + 1.11 = 3.33 A = main current. Power in internal
+      resistance = I²r = 3.33² × 1.0 = 11.1 W. Check KVL: sum of p.d.s
+      around loop = 6.67 (load) + 3.33 (internal) = 10 V = e.m.f.
+  - id: ex_emf_E
+    concept: emf_internal_resistance
+    band: E
+    question: >-
+      What is the difference between e.m.f. and terminal potential
+      difference?
+    answer: >-
+      E.m.f. is the total energy supplied per unit charge by the source.
+      Terminal p.d. is the energy delivered to the external circuit. The
+      difference is the energy lost in the internal resistance.
+  - id: ex_emf_C
+    concept: emf_internal_resistance
+    band: C
+    question: >-
+      A battery of e.m.f. 9.0 V and internal resistance 0.50 Ω is connected
+      to a 4.0 Ω resistor. Find the terminal p.d. and the current.
+    answer: >-
+      Total resistance = 4.0 + 0.50 = 4.5 Ω. Current I = 9.0/4.5 = 2.0 A.
+      Terminal p.d. = E − Ir = 9.0 − 2.0 × 0.50 = 8.0 V.
+  - id: ex_emf_A_star
+    concept: emf_internal_resistance
+    band: A*
+    question: >-
+      A student measures the terminal p.d. of a battery under various load
+      currents and obtains: I = 0.5 A, V = 5.7 V; I = 1.5 A, V = 4.1 V;
+      I = 2.5 A, V = 2.5 V. Determine the e.m.f. and internal resistance from
+      a graphical analysis, and predict the short-circuit current.
+    answer: >-
+      Plotting V against I gives a straight line V = E − Ir. Using two
+      points: 5.7 = E − 0.5r and 4.1 = E − 1.5r. Subtracting: 1.6 = r,
+      so r = 1.6 Ω. Then E = 5.7 + 0.5 × 1.6 = 6.5 V. Check with third
+      point: V = 6.5 − 2.5 × 1.6 = 6.5 − 4.0 = 2.5 V — consistent.
+      Short-circuit current (R = 0): I_sc = E/r = 6.5/1.6 = 4.1 A. The
+      gradient of the V-I graph is −r = −1.6, y-intercept = E = 6.5 V.
+  - id: ex_divider_D
+    concept: potential_dividers
+    band: D
+    question: >-
+      A potential divider has two equal 10 kΩ resistors in series across a
+      6.0 V supply. What is the output voltage across one resistor?
+    answer: >-
+      V_out = V_in × R/(R + R) = 6.0 × 10/(10 + 10) = 6.0 × 1/2 = 3.0 V.
+      Equal resistors give half the supply voltage.
+  - id: ex_divider_B
+    concept: potential_dividers
+    band: B
+    question: >-
+      A potential divider consists of a 12 kΩ resistor and a thermistor
+      (resistance 2.0 kΩ at 20°C, 0.50 kΩ at 60°C) in series across a 9.0 V
+      supply. The output is taken across the thermistor. Calculate V_out at
+      each temperature and determine whether the circuit can distinguish
+      the two temperatures with a voltmeter of resolution 0.05 V.
+    answer: >-
+      At 20°C: V_out = 9.0 × 2.0/(12 + 2.0) = 9.0 × 2/14 = 1.29 V. At 60°C:
+      V_out = 9.0 × 0.50/(12 + 0.50) = 9.0 × 0.5/12.5 = 0.36 V. The change
+      is 1.29 − 0.36 = 0.93 V, far exceeding 0.05 V resolution, so the
+      circuit can reliably distinguish the two temperatures. The output
+      decreases with temperature because the thermistor's share of total
+      resistance decreases as it heats up.
+  - id: ex_divider_A
+    concept: potential_dividers
+    band: A
+    question: >-
+      Design a light-sensing circuit using a 9.0 V supply and an LDR
+      (resistance 200 kΩ in darkness, 2.0 kΩ in bright light). The output
+      across the LDR must be at least 8.0 V in darkness and at most 1.0 V
+      in bright light. Find a suitable fixed resistor value and verify
+      both conditions. Explain what would happen if the fixed resistor
+      were replaced with one of 200 kΩ.
+    answer: >-
+      Use V_out = 9.0 × R_LDR/(R_fixed + R_LDR). For darkness:
+      9.0 × 200/(R + 200) ≥ 8.0 gives R ≤ 25 kΩ. For bright light:
+      9.0 × 2.0/(R + 2.0) ≤ 1.0 gives R ≥ 16 kΩ. A value of R = 20 kΩ
+      satisfies both. Check: V_dark = 9.0 × 200/(20 + 200) = 8.18 V ≥ 8.0
+      (pass). V_light = 9.0 × 2.0/(20 + 2.0) = 0.82 V ≤ 1.0 (pass). If
+      R_fixed = 200 kΩ: V_dark = 9.0 × 200/(200 + 200) = 4.5 V (fails the
+      8.0 V requirement), and V_light = 9.0 × 2.0/(200 + 2.0) = 0.089 V
+      (passes but with very little dynamic range). The 200 kΩ resistor
+      makes the LDR's resistance change produce a much smaller fraction
+      of the supply, so the circuit becomes insensitive.

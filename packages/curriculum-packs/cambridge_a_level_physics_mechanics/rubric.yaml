@@ -1,39 +1,130 @@
 criteria:
-- id: newtons_second_law
-  concept: newtons_laws
-  description: Apply F = ma correctly, including resolving forces along an axis.
-  achieved: States F = ma and substitutes values for a single force along one axis.
-  merit: Resolves forces into components and applies F_net = ma to find acceleration.
-  excellence: Solves a multi-body or inclined-plane problem, justifying force resolution and sign conventions.
-  standard_code: 9702-A3.1
-  source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 3 (Dynamics); iKnow
-    generated content pending official verification
 - id: kinematics_equations
   concept: kinematics
-  description: Use the suvat equations for constant acceleration motion.
-  achieved: Selects and substitutes into one suvat equation correctly.
-  merit: Chooses the appropriate suvat equation for a two-step problem and solves for the unknown.
-  excellence: Applies suvat in a projectile or multi-stage problem with correct vector treatment.
-  standard_code: 9702-A2.1
-  source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 2 (Kinematics); iKnow
-    generated content pending official verification
+  description: >-
+    Use the SUVAT equations for uniformly accelerated motion in a straight
+    line, including graphical methods (velocity-time graphs) and projectile
+    motion with independent horizontal and vertical components.
+  achieved: >-
+    Selects and substitutes into a single SUVAT equation for a straightforward
+    straight-line motion problem.
+  merit: >-
+    Chooses the appropriate SUVAT equation for a two-step problem and solves
+    for the unknown, or analyses a velocity-time graph to determine
+    displacement and acceleration.
+  excellence: >-
+    Applies SUVAT equations in a projectile or multi-stage problem with
+    correct vector treatment of horizontal and vertical components, and
+    interprets the physical meaning of graphical representations.
+  standard_code: 9702-2.1
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 2.1
+    (Equations of motion); iKnow generated content pending official verification
+- id: newtons_laws_dynamics
+  concept: newtons_laws
+  description: >-
+    Apply Newton's laws of motion, including F = ma and force as rate of
+    change of momentum, to single-body and multi-body problems with
+    correct free-body reasoning and force resolution.
+  achieved: >-
+    States F = ma and substitutes values for a single force along one axis
+    to find an unknown quantity.
+  merit: >-
+    Resolves forces into components and applies F_net = ma to find
+    acceleration or an unknown force on an inclined plane or connected-body
+    problem.
+  excellence: >-
+    Solves a multi-body or accelerating system problem (e.g. connected
+    masses over a pulley), justifying force resolution, free-body diagrams,
+    and sign conventions, and links Newton's second and third laws to the
+    analysis.
+  standard_code: 9702-3.1
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 3.1
+    (Momentum and Newton's laws of motion); iKnow generated content pending
+    official verification
 - id: momentum_conservation
   concept: momentum
-  description: Apply conservation of momentum to collisions and explosions.
-  achieved: States that total momentum is conserved and substitutes into p = mv.
-  merit: Solves a one-dimensional collision for an unknown velocity, accounting for direction.
-  excellence: Analyses a two-object interaction (collision or explosion) with correct sign handling and
-    relates to Newton's third law.
-  standard_code: 9702-A3.2
-  source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 3 (Dynamics — momentum);
-    iKnow generated content pending official verification
-- id: work_energy
+  description: >-
+    Apply the principle of conservation of momentum to one- and two-dimensional
+    collisions and explosions, distinguishing elastic and inelastic
+    interactions, and relate momentum conservation to Newton's third law.
+  achieved: >-
+    States that total momentum is conserved and substitutes into p = mv for
+    a one-dimensional collision.
+  merit: >-
+    Solves a one-dimensional collision for an unknown velocity, correctly
+    handling direction and sign conventions, and determines whether the
+    collision is elastic or inelastic.
+  excellence: >-
+    Analyses a two-object interaction in two dimensions with vector
+    decomposition, or evaluates energy loss in an inelastic collision,
+    and relates impulse and momentum change to Newton's third law.
+  standard_code: 9702-3.3
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 3.3
+    (Linear momentum and its conservation); iKnow generated content pending
+    official verification
+- id: work_energy_power
   concept: work_energy
-  description: Apply the work-energy theorem and conservation of energy.
-  achieved: Calculates work done (W = Fs) or kinetic energy (KE = ½mv²) for a straightforward case.
-  merit: Equates loss of gravitational PE to gain in KE for a body descending, solving for speed.
-  excellence: Applies energy conservation including work done against friction, with correct energy accounting
-    and interpretation.
-  standard_code: 9702-A5.1
-  source_ref: Cambridge International AS & A Level Physics (9702), syllabus section 5 (Work, energy and
-    power); iKnow generated content pending official verification
+  description: >-
+    Apply the work-energy theorem, conservation of energy, and power
+    relations (P = W/t, P = Fv) to solve problems involving gravitational
+    potential energy, kinetic energy, and work done against resistive
+    forces.
+  achieved: >-
+    Calculates work done (W = Fs) or kinetic energy (KE = ½mv²) for a
+    straightforward case with correct units.
+  merit: >-
+    Equates loss of gravitational PE to gain in KE for a body descending,
+    or includes work done against friction to solve for an unknown speed
+    or distance.
+  excellence: >-
+    Applies energy conservation including multiple energy transfers and
+    resistive forces, derives P = Fv from first principles, and evaluates
+    the efficiency of a mechanical system with correct energy accounting.
+  standard_code: 9702-5.1
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 5.1
+    (Energy conservation); iKnow generated content pending official verification
+- id: forces_equilibrium_moments
+  concept: forces_equilibrium
+  description: >-
+    Apply the principle of moments and conditions for equilibrium (zero
+    resultant force and zero resultant torque) to solve problems involving
+    beams, levers, and coplanar force systems.
+  achieved: >-
+    States the principle of moments and calculates the moment of a single
+    force about a pivot.
+  merit: >-
+    Applies the principle of moments to solve a beam or lever problem with
+    two or three forces, correctly using perpendicular distances.
+  excellence: >-
+    Analyses a system in equilibrium with multiple forces at angles, resolves
+    forces into components, and verifies both the force and torque
+    equilibrium conditions simultaneously.
+  standard_code: 9702-4.2
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 4.1-4.2
+    (Turning effects and equilibrium of forces); iKnow generated content
+    pending official verification
+- id: density_pressure_upthrust
+  concept: density_pressure
+  description: >-
+    Apply the definitions of density and pressure, the hydrostatic pressure
+    equation Δp = ρgΔh, and Archimedes' principle (F = ρgV) to solve
+    problems involving fluids and buoyancy.
+  achieved: >-
+    Defines density and pressure and calculates pressure using p = F/A for
+    a straightforward case.
+  merit: >-
+    Applies Δp = ρgΔh to find the pressure difference in a fluid column,
+    and determines the upthrust on a submerged object.
+  excellence: >-
+    Analyses a floating or partially submerged object by equating upthrust
+    to weight, derives the conditions for floating and sinking from
+    density considerations, and solves multi-step buoyancy problems.
+  standard_code: 9702-4.3
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 4.3
+    (Density and pressure); iKnow generated content pending official verification

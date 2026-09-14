@@ -1,17 +1,230 @@
 gold_set:
-- id: g01
-  concept: earth_science
-  question: Name the three main types of rock and briefly describe how one type can
-    become another.
-  student_answer: Igneous, sedimentary, and metamorphic. For example, sedimentary
-    rock can be buried and subjected to heat and pressure to become metamorphic rock.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: earth_science
-  question: Describe how a convergent plate boundary can create mountains or volcanoes.
-  student_answer: At a convergent boundary two plates move towards each other. If
-    both are continental, crust is pushed upwards to form mountains. If one plate
-    is oceanic, it may subduct, melt, and produce magma that rises to form volcanoes.
-  expected_band: A
-  source: iKnow-generated
+  - id: gold_plate_01
+    concept: plate_tectonics
+    question: >-
+      Explain how palaeomagnetic evidence from the ocean floor supports the
+      theory of sea-floor spreading.
+    student_answer: >-
+      As magma rises at mid-ocean ridges and cools, iron-rich minerals in
+      the basalt align with Earth's magnetic field at the time. This
+      remnant magnetism is preserved as the rock solidifies. Surveys of
+      the ocean floor reveal symmetrical stripes of normal and reversed
+      magnetic polarity, parallel to the ridge axis. These stripes match
+      the known geomagnetic polarity timescale. The symmetry proves that
+      new crust forms at the ridge and spreads outward on both sides.
+      The age of the oceanic crust also increases with distance from the
+      ridge, confirming sea-floor spreading.
+    expected_band: A
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correctly describes remnant magnetism, symmetrical stripes, polarity
+      timescale, and the age-distance relationship. Excellence-level.
+  - id: gold_plate_02
+    concept: plate_tectonics
+    question: >-
+      Name the three types of plate boundary and give one feature associated
+      with each.
+    student_answer: >-
+      Divergent — mid-ocean ridge. Convergent — volcanic arc. Transform —
+      San Andreas Fault.
+    expected_band: E
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct but minimal. Achieved-level only. No explanation of
+      mechanisms.
+  - id: gold_plate_03
+    concept: plate_tectonics
+    question: >-
+      The Himalayas formed where the Indian Plate collided with the
+      Eurasian Plate. Both are continental plates. Explain why there is no
+      subduction at this boundary and describe how the crust has been
+      modified.
+    student_answer: >-
+      Both plates are continental crust which has low density, about 2.7
+      g/cm3, compared to the mantle at about 3.3 g/cm3. Continental crust
+      is too buoyant to subduct into the denser mantle. Before the
+      collision, the Tethys Ocean floor (oceanic crust) was subducting under
+      Eurasia. Once the continental part of the Indian Plate arrived at the
+      trench, subduction stopped. The collision crumpled and thickened the
+      crust to about 70 km under Tibet, which is double the normal
+      thickness. This produced the high Himalayas and Tibetan Plateau.
+      India is still moving north at about 5 cm per year, so the mountains
+      are still getting taller.
+    expected_band: A
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct densities, explains buoyancy, describes pre-collision
+      subduction of oceanic crust, crustal thickening to 70 km, and
+      ongoing convergence. Excellence-level.
+  - id: gold_rock_01
+    concept: rock_cycle_and_rock_types
+    question: >-
+      Explain the difference in crystal size between granite and basalt and
+      link this to their cooling rates.
+    student_answer: >-
+      Granite has large crystals because it cools slowly underground. Basalt
+      has small crystals because it cools fast at the surface. Slow cooling
+      gives crystals more time to grow.
+    expected_band: C
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct relationship between cooling rate and crystal size. Merit-level.
+      Could be more specific about intrusive vs extrusive and name mineral
+      types in granite.
+  - id: gold_rock_02
+    concept: rock_cycle_and_rock_types
+    question: >-
+      Name the three main types of rock and describe how each forms.
+    student_answer: >-
+      Igneous: from cooling magma. Sedimentary: from compaction of sediments.
+      Metamorphic: from heat and pressure on existing rocks.
+    expected_band: E
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct but minimal. Achieved-level only. No examples given.
+  - id: gold_rock_03
+    concept: rock_cycle_and_rock_types
+    question: >-
+      A geological cross-section shows horizontal sandstone layers cut by a
+      granite intrusion with a contact metamorphic aureole. A basalt dike
+      cuts through both the sandstone and the granite. Describe the sequence
+      of geological events and the principles used.
+    student_answer: >-
+      First the sandstone was deposited (superposition: horizontal layers
+      at bottom are oldest). Then the granite intruded, cutting through
+      the sandstone (cross-cutting: intrusion is younger than what it cuts).
+      The heat from the intrusion caused contact metamorphism, baking the
+      sandstone into hornfels, forming the aureole. Finally, the basalt
+      dike intruded, cutting through both the sandstone and the granite
+      (cross-cutting: youngest because it cuts everything). So the order
+      is sandstone, granite intrusion, basalt dike.
+    expected_band: A
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct sequence with proper principles cited. Mentions
+      superposition and cross-cutting relationships. Identifies contact
+      metamorphism. Excellence-level.
+  - id: gold_atmos_01
+    concept: atmospheric_circulation
+    question: >-
+      Name the four main layers of the atmosphere and state one
+      characteristic of each.
+    student_answer: >-
+      Troposphere: where weather happens, temperature goes down with height.
+      Stratosphere: has the ozone layer, temperature goes up with height.
+      Mesosphere: coldest layer, meteors burn up here. Thermosphere: hottest
+      layer, auroras happen here.
+    expected_band: D
+    source: iKnow generated content pending official verification
+    notes: >-
+      All four layers correct with characteristics. Low merit-level. Could
+      be more precise about temperature gradients and altitude ranges.
+  - id: gold_atmos_02
+    concept: atmospheric_circulation
+    question: >-
+      Explain why the UK has a mild, wet climate despite being at the same
+      latitude as cold regions of Canada.
+    student_answer: >-
+      The UK is at about 50-55 degrees north, in the zone of prevailing
+      westerly winds. These winds bring warm, moist air from the Atlantic
+      Ocean, which is heated by the Gulf Stream and North Atlantic Drift.
+      This warm ocean current carries heat from the Caribbean to the North
+      Atlantic, making the UK much warmer than it would otherwise be.
+      The westerlies bring frequent rain-bearing depressions from the
+      Atlantic. Canada at the same latitude gets cold, dry air from the
+      continent and has no warm ocean current, so it is much colder. The
+      UK has a maritime climate; Canada has a continental climate.
+    expected_band: A
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correctly identifies Gulf Stream/North Atlantic Drift, prevailing
+      westerlies, maritime vs continental climate, and Atlantic
+      depressions. Excellence-level.
+  - id: gold_hydro_01
+    concept: hydrological_cycle_and_oceanography
+    question: >-
+      Explain what thermohaline circulation is, what drives it, and why it is
+      important for global climate.
+    student_answer: >-
+      Thermohaline circulation is the deep ocean circulation driven by
+      density differences. Cold water is denser than warm water, and salty
+      water is denser than fresh water. In the North Atlantic, warm surface
+      water flows north, cools down, and gets saltier due to evaporation.
+      When it gets dense enough it sinks as North Atlantic Deep Water. This
+      deep water flows south and circulates through the Indian and Pacific
+      oceans, then comes back up to the surface. This is the global
+      conveyor belt. It carries about 1.3 petawatts of heat from the equator
+      to the poles, which keeps Europe warm. If it stopped, Europe would
+      get much colder.
+    expected_band: B
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct description of density-driven circulation, North Atlantic
+      Deep Water formation, global conveyor belt, and heat transport.
+      Merit-level. Could be more precise about the role of brine rejection
+      and the 1.3 PW figure.
+  - id: gold_hydro_02
+    concept: hydrological_cycle_and_oceanography
+    question: >-
+      Calculate the residence time of water in the atmosphere given that the
+      atmospheric reservoir holds approximately 12,900 km3 and the total flux
+      is approximately 505,000 km3/yr.
+    student_answer: >-
+      Residence time = reservoir / flux = 12,900 / 505,000 = 0.0255 years.
+      0.0255 x 365 = 9.3 days.
+    expected_band: C
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct calculation and conversion to days. Merit-level. No
+      additional context about why the short residence time matters.
+  - id: gold_time_01
+    concept: earth_systems_and_geologic_time
+    question: >-
+      State the principle of superposition and identify the oldest layer in
+      an undisturbed sequence of three horizontal sedimentary layers.
+    student_answer: >-
+      The oldest layer is at the bottom because sediments are deposited
+      with newer ones on top of older ones.
+    expected_band: E
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct but minimal. Achieved-level. Should formally state the
+      principle name.
+  - id: gold_time_02
+    concept: earth_systems_and_geologic_time
+    question: >-
+      A mineral contains 25% parent isotope K-40 and 75% daughter isotope
+      Ar-40. The half-life of K-40 is 1.25 billion years. Calculate the age
+      of the mineral.
+    student_answer: >-
+      25% parent means 1/4 of the original is left. That is 2 half-lives
+      because 1/2 is left after one, and 1/4 after two. 2 x 1.25 = 2.5
+      billion years. The mineral is 2.5 billion years old, which is in the
+      Proterozoic Eon.
+    expected_band: B
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correct calculation, correctly identifies 2 half-lives, gives age and
+      eon. Merit-level. Could verify with the decay equation.
+  - id: gold_time_03
+    concept: earth_systems_and_geologic_time
+    question: >-
+      Explain how the Paleocene-Eocene Thermal Maximum (PETM, ~56 Ma)
+      demonstrates coupling of all four Earth system reservoirs.
+    student_answer: >-
+      At the PETM, a massive release of carbon, probably from methane
+      clathrates in ocean sediments (geosphere), entered the atmosphere as
+      CO2 (atmosphere). This caused global warming of 5-8 degrees C through
+      the greenhouse effect. The warmer and more CO2-rich atmosphere caused
+      more CO2 to dissolve in the oceans, lowering the pH (hydrosphere).
+      The warming and acidification caused mass extinction of deep-sea
+      organisms, especially benthic foraminifera (biosphere). So a
+      perturbation starting in the geosphere propagated through the
+      atmosphere, hydrosphere, and biosphere, showing all four reservoirs
+      are coupled.
+    expected_band: A
+    source: iKnow generated content pending official verification
+    notes: >-
+      Correctly identifies all four reservoirs and traces the causal chain
+      from carbon release through warming, acidification, and extinction.
+      Excellence-level answer.

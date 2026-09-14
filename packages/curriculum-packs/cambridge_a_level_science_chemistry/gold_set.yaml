@@ -1,17 +1,219 @@
 gold_set:
-- id: g01
-  concept: chemistry
-  question: State the number of protons, neutrons, and electrons in an atom of carbon-14
-    (atomic number 6).
-  student_answer: Protons = 6 (same as atomic number), electrons = 6 (neutral atom),
-    neutrons = 14 - 6 = 8.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: chemistry
-  question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ +
-    H₂O.'
-  student_answer: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each
-    side.
-  expected_band: A
-  source: iKnow-generated
+  - id: gold_atomic_01
+    concept: atomic_structure_and_periodicity
+    question: >-
+      The first ionisation energy of sulfur (Z = 16) is lower than that of
+      phosphorus (Z = 15), despite sulfur having a higher nuclear charge.
+      Explain this anomaly.
+    student_answer: >-
+      Sulfur has the configuration [Ne] 3s2 3p4. In the 3p sub-shell, one
+      orbital has a pair of electrons. These paired electrons experience
+      spin-pair repulsion, which makes one of them easier to remove.
+      Phosphorus is [Ne] 3s2 3p3 with all three 3p electrons in separate
+      orbitals (Hund's rule), so there is no spin-pair repulsion. Even though
+      sulfur has a higher nuclear charge, the spin-pair repulsion lowers its
+      first ionisation energy below that of phosphorus.
+    expected_band: A
+    source: '9701 syllabus Section 1.4 Ionisation energy'
+    notes: >-
+      Correct electronic configurations, identifies spin-pair repulsion as the
+      cause, references Hund's rule for phosphorus, and explains why higher
+      nuclear charge does not compensate. Excellence-level answer.
+  - id: gold_atomic_02
+    concept: atomic_structure_and_periodicity
+    question: >-
+      Write the electronic configuration of a neutral atom of chlorine
+      (Z = 17) using s, p notation.
+    student_answer: >-
+      1s2 2s2 2p6 3s2 3p5
+    expected_band: E
+    source: '9701 syllabus Section 1.3 Electrons, energy levels and atomic orbitals'
+    notes: >-
+      Correct configuration. Minimal answer, achieved-level only. No
+      explanation or context provided.
+  - id: gold_atomic_03
+    concept: atomic_structure_and_periodicity
+    question: >-
+      The successive ionisation energies of an element X are: 578, 1817,
+      2745, 11580, 14840, ... kJ/mol. Deduce the group number and identify X.
+    student_answer: >-
+      There is a big jump between the 3rd and 4th ionisation energies, so
+      there are 3 electrons in the outer shell. This means X is in Group 13.
+      The first three ionisation energies match aluminium (Z = 13).
+    expected_band: B
+    source: '9701 syllabus Section 1.4 Ionisation energy'
+    notes: >-
+      Correctly identifies the large jump, deduces 3 outer electrons, Group
+      13, and identifies aluminium. Good merit-level answer. Could improve by
+      explaining why the 4th electron is much harder to remove (inner shell,
+      less shielding).
+  - id: gold_bonding_01
+    concept: chemical_bonding_and_molecular_shape
+    question: >-
+      Predict the shape and bond angle of NH3 and explain why it differs from
+      the tetrahedral angle of 109.5 degrees.
+    student_answer: >-
+      NH3 is pyramidal with a bond angle of 107 degrees. Nitrogen has 3 bonding
+      pairs and 1 lone pair. The lone pair repels more than bonding pairs,
+      so it pushes the bonding pairs closer together, reducing the angle from
+      109.5 to 107 degrees.
+    expected_band: B
+    source: '9701 syllabus Section 3.5 Shapes of molecules'
+    notes: >-
+      Correct shape and angle. Explains lone pair repulsion. Good merit-level.
+      Could improve by specifying that the electron pairs arrange
+      tetrahedrally and that the molecular shape only considers atoms.
+  - id: gold_bonding_02
+    concept: chemical_bonding_and_molecular_shape
+    question: >-
+      Define ionic bonding and give one example of an ionic compound.
+    student_answer: >-
+      Ionic bonding is when atoms transfer electrons to form positive and
+      negative ions, and these ions are attracted to each other. An example
+      is NaCl.
+    expected_band: D
+    source: '9701 syllabus Section 3.2 Ionic bonding'
+    notes: >-
+      Partially correct. Should state "electrostatic attraction between
+      oppositely charged ions" rather than describing electron transfer.
+      Describes how ions form but not the bond definition. Low merit-level.
+  - id: gold_bonding_03
+    concept: chemical_bonding_and_molecular_shape
+    question: >-
+      Explain why ice is less dense than liquid water, with reference to
+      hydrogen bonding.
+    student_answer: >-
+      In ice, water molecules form hydrogen bonds that hold them in a rigid
+      hexagonal lattice. Each water molecule is bonded to four others, and
+      this creates open spaces in the structure. When ice melts, some
+      hydrogen bonds break and the molecules can pack more closely together,
+      so liquid water is denser. This is why ice floats on water and is
+      important for aquatic life because it insulates the water below.
+    expected_band: A
+    source: '9701 syllabus Section 3.6 Intermolecular forces, electronegativity and bond properties'
+    notes: >-
+      Excellent answer: describes the hexagonal lattice, four hydrogen bonds
+      per molecule, open structure, and the biological significance.
+      Excellence-level.
+  - id: gold_energetics_01
+    concept: chemical_energetics
+    question: >-
+      Calculate the enthalpy change for CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)
+      using bond energies: C-H = 413, O=O = 498, C=O = 799, O-H = 463 kJ/mol.
+    student_answer: >-
+      Bonds broken: 4 x C-H + 2 x O=O = 4(413) + 2(498) = 1652 + 996 = 2648
+      kJ. Bonds made: 2 x C=O + 4 x O-H = 2(799) + 4(463) = 1598 + 1852 =
+      3450 kJ. delta H = 2648 - 3450 = -802 kJ/mol. The reaction is
+      exothermic because more energy is released forming bonds than is
+      absorbed breaking them.
+    expected_band: A
+    source: '9701 syllabus Section 5.1 Enthalpy change'
+    notes: >-
+      Correct calculation with clear working. Identifies the reaction as
+      exothermic with explanation. Excellence-level. Could note that mean
+      bond energies are approximations.
+  - id: gold_energetics_02
+    concept: chemical_energetics
+    question: >-
+      Define exothermic and endothermic reactions and give one example of
+      each.
+    student_answer: >-
+      Exothermic gives out heat like burning. Endothermic takes in heat like
+      photosynthesis.
+    expected_band: D
+    source: '9701 syllabus Section 5.1 Enthalpy change'
+    notes: >-
+      Correct examples and general idea. Should state delta H is negative for
+      exothermic and positive for endothermic. Low merit-level.
+  - id: gold_equilibria_01
+    concept: chemical_equilibria
+    question: >-
+      For the equilibrium PCl5(g) <=> PCl3(g) + Cl2(g), delta H = +92 kJ/mol,
+      predict and explain the effect of (a) increasing temperature, (b) adding
+      a catalyst, and (c) increasing pressure on the position of equilibrium
+      and the value of Kc.
+    student_answer: >-
+      (a) Increasing temperature shifts equilibrium to the right because the
+      forward reaction is endothermic (absorbs heat). Kc increases because
+      more product forms at equilibrium.
+      (b) A catalyst has no effect on the position of equilibrium or Kc. It
+      speeds up both directions equally.
+      (c) Increasing pressure shifts equilibrium to the left because there
+      are 2 moles of gas on the right (PCl3 + Cl2) and only 1 mole on the
+      left (PCl5). Kc is unchanged because temperature is unchanged.
+    expected_band: A
+    source: '9701 syllabus Section 7.1 Chemical equilibria'
+    notes: >-
+      All three predictions correct with proper reasoning. Correctly states
+      Kc changes only with temperature. Excellence-level answer.
+  - id: gold_equilibria_02
+    concept: chemical_equilibria
+    question: >-
+      State Le Chatelier's principle.
+    student_answer: >-
+      If you change something in a system at equilibrium, it moves to try to
+      undo the change.
+    expected_band: E
+    source: '9701 syllabus Section 7.1 Chemical equilibria'
+    notes: >-
+      Informally correct but lacks precision. Should specify "position of
+      equilibrium moves to minimise the change". Achieved-level only.
+  - id: gold_kinetics_01
+    concept: reaction_kinetics
+    question: >-
+      Use the Boltzmann distribution to explain why a 10-degree increase in
+      temperature can approximately double the rate of a reaction.
+    student_answer: >-
+      The Boltzmann distribution shows the energies of molecules. The area
+      beyond Ea is the fraction that can react. When temperature goes up 10
+      degrees, the curve shifts right and more molecules have energy above Ea.
+      The tail of the curve is very sensitive to temperature, so the area
+      beyond Ea roughly doubles even though the average energy only goes up
+      a little. This means about twice as many molecules can react, so the
+      rate doubles.
+    expected_band: B
+    source: '9701 syllabus Section 8.2 Effect of temperature on reaction rates'
+    notes: >-
+      Good understanding of the Boltzmann distribution and the sensitivity of
+      the tail. Correctly explains the disproportionate rate increase.
+      Merit-level. Could be more precise about "average energy increases by
+      only about 3%" and reference effective collision frequency.
+  - id: gold_kinetics_02
+    concept: reaction_kinetics
+    question: >-
+      Define activation energy.
+    student_answer: >-
+      Activation energy is the minimum energy needed for a reaction to happen.
+    expected_band: E
+    source: '9701 syllabus Section 8.2 Effect of temperature on reaction rates'
+    notes: >-
+      Correct but minimal. Should specify "minimum energy required for a
+      collision to be effective" and reference units (kJ/mol). Achieved-level.
+  - id: gold_redox_01
+    concept: stoichiometry_and_redox
+    question: >-
+      In the reaction Cl2(g) + 2NaOH(aq) -> NaCl(aq) + NaClO(aq) + H2O(l),
+      assign oxidation numbers to chlorine in all species, identify the type
+      of reaction, and calculate the mass of NaClO produced from 142 g Cl2
+      with percentage yield 80.5%.
+    student_answer: >-
+      Cl2: 0. NaCl: -1. NaClO: +1. Chlorine is both oxidised and reduced so
+      this is disproportionation. Moles Cl2 = 142/71 = 2.0 mol, which gives
+      2.0 mol NaClO (1:1 ratio). Theoretical mass = 2.0 x 74.5 = 149 g.
+      Actual yield = 149 x 0.805 = 120 g.
+    expected_band: A
+    source: '9701 syllabus Section 6.1 Redox processes and Section 2.4 Reacting masses'
+    notes: >-
+      Correct oxidation numbers, correct identification of disproportionation,
+      correct stoichiometric calculation and percentage yield application.
+      Excellence-level answer.
+  - id: gold_redox_02
+    concept: stoichiometry_and_redox
+    question: >-
+      Calculate the number of moles in 34 g of NH3 (Mr = 17).
+    student_answer: >-
+      moles = 34/17 = 2
+    expected_band: E
+    source: '9701 syllabus Section 2.2 The mole and the Avogadro constant'
+    notes: >-
+      Correct calculation. Very minimal, achieved-level only. No units stated.

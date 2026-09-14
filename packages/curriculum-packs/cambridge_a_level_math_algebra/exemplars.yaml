@@ -1,13 +1,110 @@
 exemplars:
-- id: ex_algebra_high
-  concept: algebra
-  band: A*
-  question: Solve 3(x - 2) = 2x + 5 and explain each step.
-  answer: 'Expand: 3x - 6 = 2x + 5. Subtract 2x: x - 6 = 5. Add 6: x = 11. Check:
-    3(11 - 2) = 27 and 2(11) + 5 = 27, so the solution is correct.'
-- id: ex_algebra_mid
-  concept: algebra
-  band: B
-  question: Factorise x² + 5x + 6.
-  answer: 'Find two numbers that multiply to 6 and add to 5: 2 and 3. Therefore x²
-    + 5x + 6 = (x + 2)(x + 3).'
+  - id: alg-ex-01
+    concept: quadratics
+    band: E
+    question: >-
+      Solve the equation x² − 5x + 6 = 0.
+    answer: >-
+      x² − 5x + 6 = (x−2)(x−3) = 0, so x = 2 or x = 3.
+  - id: alg-ex-02
+    concept: quadratics
+    band: D
+    question: >-
+      Find the discriminant of 3x² + 2x + 1 = 0 and state the nature of the roots.
+    answer: >-
+      Δ = b²−4ac = 4−12 = −8 < 0. The equation has no real roots.
+  - id: alg-ex-03
+    concept: quadratics
+    band: C
+    question: >-
+      Find the range of values of k for which the equation 2x² + kx + 5 = 0 has
+      real roots.
+    answer: >-
+      Need Δ = k²−40 ≥ 0, so k² ≥ 40, i.e. k ≤ −2√10 or k ≥ 2√10.
+  - id: alg-ex-04
+    concept: quadratics
+    band: B
+    question: >-
+      Find the set of values of x for which f(x) = 6x − 2x² is decreasing.
+    answer: >-
+      f(x) = 6x − 2x² = −2(x²−3x) = −2(x−3/2)² + 9/2. This is a downward parabola
+      with vertex at x = 3/2. f is decreasing when x > 3/2.
+  - id: alg-ex-05
+    concept: quadratics
+    band: A
+    question: >-
+      Prove that for all real values of x, the expression 4x² + 12x + 11 is
+      always positive.
+    answer: >-
+      4x² + 12x + 11 = 4(x + 3/2)² + 2. Since (x+3/2)² ≥ 0 for all x, the
+      expression ≥ 2 > 0. Hence always positive.
+  - id: alg-ex-06
+    concept: functions
+    band: D
+    question: >-
+      Given f(x) = x² + 3 and g(x) = 2x − 1, find fg(2).
+    answer: >-
+      g(2) = 3. fg(2) = f(3) = 9 + 3 = 12.
+  - id: alg-ex-07
+    concept: functions
+    band: C
+    question: >-
+      f(x) = (2x+5)/3, x ∈ ℝ. Find f⁻¹(x) and verify that ff⁻¹(x) = x.
+    answer: >-
+      y = (2x+5)/3 → 3y = 2x+5 → x = (3y−5)/2. So f⁻¹(x) = (3x−5)/2.
+      ff⁻¹(x) = f((3x−5)/2) = (2·(3x−5)/2 + 5)/3 = (3x−5+5)/3 = x ✓
+  - id: alg-ex-08
+    concept: functions
+    band: A
+    question: >-
+      f(x) = (x²−4)/(x−2), x ≠ 2, and g(x) = x+1, x ∈ ℝ.
+      Explain why fg(x) is defined for all x, and find an expression for fg(x)
+      that is valid for all x.
+    answer: >-
+      fg(x) = f(g(x)) = f(x+1) = ((x+1)²−4)/((x+1)−2) = (x²+2x−3)/(x−1).
+      This is undefined at x=1 (since g(1)=2 and f is undefined at x=2).
+      However, for x≠1: (x²+2x−3)/(x−1) = (x+3)(x−1)/(x−1) = x+3.
+      So fg(x) = x+3 for all x≠1. The function cannot be defined at x=1
+      since it would require evaluating f at x=2 where f is undefined.
+  - id: alg-ex-09
+    concept: polynomials
+    band: C
+    question: >-
+      Given that (x−3) is a factor of P(x) = 2x³ − 9x² + 7x + 6, fully factorise P(x).
+    answer: >-
+      P(3) = 54−81+21+6 = 0 ✓. Dividing: P(x)/(x−3) = 2x²−3x−2 = (2x+1)(x−2).
+      So P(x) = (x−3)(2x+1)(x−2).
+  - id: alg-ex-10
+    concept: polynomials
+    band: B
+    question: >-
+      The polynomial P(x) = x⁴ − 5x³ + 7x² − 5x + 6 has roots x=2 and x=3.
+      Fully factorise P(x).
+    answer: >-
+      P(2) = 16−40+28−10+6 = 0 ✓. P(3) = 81−135+63−15+6 = 0 ✓.
+      Divide by (x−2)(x−3) = x²−5x+6: P(x)/(x²−5x+6) = x²+1.
+      So P(x) = (x−2)(x−3)(x²+1). The quadratic x²+1 has no real roots.
+  - id: alg-ex-11
+    concept: binomial_expansion
+    band: B
+    question: >-
+      Find the first three terms in the expansion of (1+2x)^(−1) and state the
+      range of validity.
+    answer: >-
+      (1+2x)^(−1) = 1 − 2x + 4x² − ... (using n=−1, replacing x with 2x).
+      Valid for |2x| < 1, i.e. |x| < 1/2.
+  - id: alg-ex-12
+    concept: binomial_expansion
+    band: A*
+    question: >-
+      Use the binomial expansion to approximate √(1.05) to 4 decimal places,
+      and estimate the error by considering the next term in the series.
+    answer: >-
+      √(1.05) = (1+0.05)^(1/2) = 1 + (1/2)(0.05) + (1/2)(−1/2)/2·(0.05)²
+      + (1/2)(−1/2)(−3/2)/6·(0.05)³ + ...
+      = 1 + 0.025 − 0.000625 + 0.000015625 − ...
+      Using three terms: 1 + 0.025 − 0.000625 = 1.024375 ≈ 1.0244.
+      The next term is +0.000015625, so the true value is approximately
+      1.024391, and the error from truncating at three terms is about 1.6×10⁻⁵.
+      True value: √1.05 = 1.024695... (to 6 d.p.) — more terms needed for
+      4 d.p. accuracy. Using four terms: 1.024390625 ≈ 1.0244 to 4 d.p. ✓

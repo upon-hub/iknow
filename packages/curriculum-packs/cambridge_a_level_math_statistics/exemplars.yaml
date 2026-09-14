@@ -1,15 +1,125 @@
 exemplars:
-- id: ex_statistics_high
-  concept: statistics
-  band: A*
-  question: Compare the mean and median as measures of centre, giving a situation
-    where one is preferable.
-  answer: The mean uses all data and is good for symmetric distributions. The median
-    is the middle value and is preferable when there are outliers or skewed data,
-    because it is not distorted by extreme values.
-- id: ex_statistics_mid
-  concept: statistics
-  band: B
-  question: A die is rolled. What is the probability of rolling an even number?
-  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
-    = 3/6 = 1/2.
+  - id: ex_data_E
+    concept: representation_of_data
+    band: E
+    question: >-
+      The marks of 7 students are: 12, 18, 15, 20, 15, 14, 19. Find the median
+      and the range.
+    answer: >-
+      Ordered: 12, 14, 15, 15, 18, 19, 20. Median (4th value) = 15.
+      Range = 20 - 12 = 8.
+  - id: ex_data_B
+    concept: representation_of_data
+    band: B
+    question: >-
+      A class of 20 students has mean mark 58 and standard deviation 10.
+      A 21st student joins with mark 80. Calculate the new mean and standard
+      deviation.
+    answer: >-
+      New mean = (20 * 58 + 80) / 21 = 1240 / 21 = 59.0 (3 sf).
+      Old sum of x^2 = 20 * (10^2 + 58^2) = 20 * 3464 = 69280.
+      New sum of x^2 = 69280 + 6400 = 75680.
+      New variance = (75680 - 1240^2/21) / 20 = (75680 - 73314.3) / 20 =
+      2365.7 / 20 = 118.3. New SD = 10.9 (3 sf).
+  - id: ex_perm_C
+    concept: permutations_combinations
+    band: C
+    question: >-
+      How many different arrangements of the letters of the word BANANA are
+      there?
+    answer: >-
+      BANANA has 6 letters: B appears 1, A appears 3, N appears 2.
+      Arrangements = 6! / (3! * 2!) = 720 / (6 * 2) = 60.
+  - id: ex_perm_A
+    concept: permutations_combinations
+    band: A
+    question: >-
+      A committee of 4 is chosen from 6 men and 4 women. How many committees
+      contain at least 2 women?
+    answer: >-
+      Total with at least 2 women = (4C2 * 6C2) + (4C3 * 6C1) + (4C4 * 6C0)
+      = (6 * 15) + (4 * 6) + (1 * 1) = 90 + 24 + 1 = 115.
+  - id: ex_prob_D
+    concept: probability
+    band: D
+    question: >-
+      A bag has 4 red and 6 blue balls. One ball is drawn at random. What is
+      the probability it is red?
+    answer: >-
+      P(red) = 4 / (4 + 6) = 4/10 = 2/5.
+  - id: ex_prob_B
+    concept: probability
+    band: B
+    question: >-
+      A bag contains 5 red and 3 blue balls. Two balls are drawn without
+      replacement. Find the probability that both are the same colour.
+    answer: >-
+      P(both red) = (5/8)(4/7) = 20/56. P(both blue) = (3/8)(2/7) = 6/56.
+      P(same colour) = 20/56 + 6/56 = 26/56 = 13/28.
+  - id: ex_drv_C
+    concept: discrete_random_variables
+    band: C
+    question: >-
+      X has distribution: P(X=0)=0.2, P(X=1)=0.5, P(X=2)=0.3. Find E(X) and
+      Var(X).
+    answer: >-
+      E(X) = 0(0.2) + 1(0.5) + 2(0.3) = 0 + 0.5 + 0.6 = 1.1.
+      E(X^2) = 0(0.2) + 1(0.5) + 4(0.3) = 0 + 0.5 + 1.2 = 1.7.
+      Var(X) = E(X^2) - [E(X)]^2 = 1.7 - 1.21 = 0.49.
+  - id: ex_drv_A
+    concept: discrete_random_variables
+    band: A
+    question: >-
+      X ~ B(10, 0.3). Find P(X >= 8) and determine the value of n such that
+      P(X >= 1) > 0.99 for X ~ B(n, 0.3).
+    answer: >-
+      P(X >= 8) = P(8) + P(9) + P(10).
+      P(8) = C(10,8)(0.3)^8(0.7)^2 = 45 * 0.00006561 * 0.49 = 0.001447.
+      P(9) = C(10,9)(0.3)^9(0.7)^1 = 10 * 0.000019683 * 0.7 = 0.0001378.
+      P(10) = (0.3)^10 = 0.0000059049.
+      P(X >= 8) = 0.001591 (4 sf).
+      For P(X >= 1) > 0.99: P(X = 0) < 0.01, so (0.7)^n < 0.01.
+      n * ln(0.7) < ln(0.01), n > ln(0.01)/ln(0.7) = 4.6052/0.3365 = 13.69.
+      So n >= 14.
+  - id: ex_normal_D
+    concept: normal_distribution
+    band: D
+    question: >-
+      X ~ N(50, 10^2). Find P(X < 50).
+    answer: >-
+      Since the mean is 50, P(X < 50) = 0.5 by symmetry of the normal
+      distribution.
+  - id: ex_normal_B
+    concept: normal_distribution
+    band: B
+    question: >-
+      X ~ N(100, 15^2). Find P(85 < X < 130).
+    answer: >-
+      Z1 = (85 - 100)/15 = -1.0. Z2 = (130 - 100)/15 = 2.0.
+      P = Phi(2.0) - Phi(-1.0) = 0.9772 - 0.1587 = 0.8186.
+  - id: ex_hyp_C
+    concept: sampling_hypothesis_testing
+    band: C
+    question: >-
+      A sample of 36 items from a normal population with known variance 25 has
+      mean 52. Test H0: mu = 50 against H1: mu != 50 at the 5% level.
+    answer: >-
+      z = (52 - 50) / (5 / sqrt(36)) = 2 / (5/6) = 2 / 0.8333 = 2.4.
+      Critical values at 5% two-tailed: z = +/- 1.96.
+      Since 2.4 > 1.96, reject H0. There is evidence at the 5% level that mu
+      differs from 50.
+  - id: ex_hyp_A
+    concept: sampling_hypothesis_testing
+    band: A
+    question: >-
+      A manufacturer claims mean mass is at least 200 g. A sample of 50 items
+      has mean 198.4 g and standard deviation 4.2 g. Test at the 5% level
+      whether the mean is less than 200 g, and calculate a 95% confidence
+      interval for the mean.
+    answer: >-
+      H0: mu = 200, H1: mu < 200 (one-tailed).
+      z = (198.4 - 200) / (4.2 / sqrt(50)) = -1.6 / 0.5940 = -2.693.
+      Critical value at 5% one-tailed: -1.645. Since -2.693 < -1.645, reject H0.
+      Evidence that mean mass is less than 200 g.
+      95% CI: 198.4 +/- 1.96 * 0.5940 = 198.4 +/- 1.164 = (197.2, 199.6).
+      200 is not in the CI, consistent with rejecting H0.

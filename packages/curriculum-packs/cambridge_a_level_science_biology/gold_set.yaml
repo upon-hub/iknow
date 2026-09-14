@@ -1,15 +1,237 @@
 gold_set:
-- id: g01
-  concept: biology
-  question: List three characteristics shared by all living organisms.
-  student_answer: Living organisms can respire, grow, reproduce, respond to stimuli,
-    excrete waste, move, and obtain nutrition. Any three of these are correct.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: biology
-  question: Describe the role of the cell membrane and the nucleus in an animal cell.
-  student_answer: The cell membrane controls what enters and leaves the cell. The
-    nucleus contains genetic material and controls the cell's activities.
-  expected_band: A
-  source: iKnow-generated
+  - id: gold_cell_01
+    concept: cell_structure_and_organelles
+    question: >-
+      An electron micrograph shows a cell with a cell wall, a large permanent
+      vacuole with tonoplast, chloroplasts, and no centrioles. Identify the
+      cell type and explain how each feature relates to its function.
+    student_answer: >-
+      This is a plant cell because it has a cell wall and chloroplasts. The
+      cell wall is made of cellulose and gives support. Chloroplasts do
+      photosynthesis. The vacuole stores water and waste.
+    expected_band: C
+    source: '9700 syllabus Topic 1, Sections 1.1-1.2'
+    notes: >-
+      Correct identification and basic function of features, but lacks detail
+      on tonoplast, the relationship between chloroplast structure and function,
+      and does not mention the significance of no centrioles. Merit-level
+      requires deeper structural-functional links.
+  - id: gold_cell_02
+    concept: cell_structure_and_organelles
+    question: >-
+      A spherical cell has a radius of 5 micrometres. Calculate its
+      surface-area-to-volume ratio. If the cell doubles in radius, calculate
+      the new SA:V ratio and explain why large cells require specialised
+      exchange surfaces.
+    student_answer: >-
+      SA:V = 3/r = 3/5 = 0.6. If the radius doubles to 10, SA:V = 3/10 = 0.3.
+      This halves the ratio. As cells get larger, volume increases faster
+      than surface area because volume is proportional to r cubed but surface
+      area is proportional to r squared. So exchange becomes inefficient and
+      the cell cannot get enough oxygen or nutrients or remove waste fast
+      enough through its surface alone. Large organisms need specialised
+      exchange surfaces like alveoli and villi to increase surface area.
+    expected_band: A
+    source: '9700 syllabus Topic 1, Sections 1.1-1.2'
+    notes: >-
+      Correct calculation, correct explanation of the mathematical basis
+      (r^3 vs r^2), and identifies the biological consequence with specific
+      examples. Excellence-level answer.
+  - id: gold_cell_03
+    concept: cell_structure_and_organelles
+    question: >-
+      Name two organelles found in a eukaryotic cell that are not found in a
+      prokaryotic cell and state one function of each.
+    student_answer: >-
+      Nucleus and mitochondria. The nucleus has the DNA and controls the cell.
+      Mitochondria do respiration to make ATP.
+    expected_band: E
+    source: '9700 syllabus Topic 1, Sections 1.1-1.2'
+    notes: >-
+      Basic identification and one-line function for each. Achieved-level only;
+      no structural detail, no comparison of prokaryotic features.
+  - id: gold_biomol_01
+    concept: biological_molecules
+    question: >-
+      Triglyceride A has three saturated fatty acid tails; triglyceride B has
+      three unsaturated fatty acid tails with cis double bonds. Predict which
+      triglyceride has a higher melting point and explain the molecular basis
+      for the difference.
+    student_answer: >-
+      Triglyceride A (saturated) has the higher melting point. Saturated fatty
+      acids have no double bonds, so the hydrocarbon chains are straight and
+      can pack tightly together. This means more van der Waals forces between
+      chains and more energy is needed to separate them, so the melting point
+      is higher. Unsaturated fatty acids have cis double bonds that cause
+      kinks in the chain, preventing tight packing, so there are fewer
+      intermolecular forces and less energy is needed to melt. This is why
+      animal fats (mostly saturated) are solid at room temperature while
+      vegetable oils (mostly unsaturated) are liquid.
+    expected_band: A
+    source: '9700 syllabus Topic 2 Biological molecules'
+    notes: >-
+      Thorough structural explanation linking absence of double bonds to
+      straight chains, tight packing, stronger van der Waals forces, and
+      higher melting point. Correct real-world application. Excellence-level.
+  - id: gold_biomol_02
+    concept: biological_molecules
+    question: >-
+      Describe the Biuret test and state what a positive result indicates.
+    student_answer: >-
+      You add Biuret reagent which is sodium hydroxide and copper sulfate.
+      If there is protein it goes purple. If not it stays blue.
+    expected_band: D
+    source: '9700 syllabus Topic 2 Biological molecules'
+    notes: >-
+      Correct reagent and colour change but very brief. No mention of peptide
+      bonds as the basis of the test, no explanation of why the colour changes.
+      Low merit-level answer.
+  - id: gold_biomol_03
+    concept: biological_molecules
+    question: >-
+      Explain how the structure of cellulose makes it suited to its function
+      as a structural component of plant cell walls.
+    student_answer: >-
+      Cellulose is made of beta glucose joined by 1,4 glycosidic bonds. Beta
+      glucose means each glucose is rotated 180 degrees, making straight chains.
+      These straight chains lie parallel and form hydrogen bonds between
+      them, creating microfibrils. The microfibrils have high tensile strength
+      and give the cell wall rigidity to withstand osmotic pressure.
+    expected_band: B
+    source: '9700 syllabus Topic 2 Biological molecules'
+    notes: >-
+      Good structural detail — beta-glucose, 1,4 bonds, 180 degree rotation,
+      straight chains, hydrogen bonding, microfibrils, tensile strength.
+      Solid merit-level answer. Could improve by mentioning the number of
+      hydrogen bonds or comparison with other polysaccharides.
+  - id: gold_enzyme_01
+    concept: enzyme_kinetics
+    question: >-
+      An enzyme has Km = 2 mM and Vmax = 80 micromol/min. A competitive
+      inhibitor is added that increases the apparent Km to 6 mM while Vmax
+      remains 80 micromol/min. Calculate the reaction rate at [S] = 6 mM
+      both with and without the inhibitor, and explain why Vmax is unchanged.
+    student_answer: >-
+      Without inhibitor: v = Vmax[S]/(Km+[S]) = 80 x 6 / (2+6) = 480/8 =
+      60 micromol/min. With inhibitor: v = 80 x 6 / (6+6) = 480/12 =
+      40 micromol/min. Vmax is unchanged because a competitive inhibitor
+      binds to the active site but can be outcompeted by substrate. At high
+      enough substrate concentration, all active sites are occupied by
+      substrate and the inhibitor cannot bind, so the maximum rate is the
+      same as without the inhibitor.
+    expected_band: A
+    source: '9700 syllabus Topic 3 Enzymes'
+    notes: >-
+      Correct calculations and clear explanation of competitive inhibition
+      mechanism. Explains the outcompetition principle. Excellence-level.
+  - id: gold_enzyme_02
+    concept: enzyme_kinetics
+    question: >-
+      Define the terms active site and denaturation as applied to enzymes.
+    student_answer: >-
+      The active site is where the substrate binds on the enzyme. Denaturation
+      is when the enzyme stops working because of heat or pH.
+    expected_band: E
+    source: '9700 syllabus Topic 3 Enzymes'
+    notes: >-
+      Minimal definitions. Active site answer lacks mention of 3D shape and
+      specificity. Denaturation answer lacks mention of structural change
+      and active site disruption. Achieved-level only.
+  - id: gold_membrane_01
+    concept: membrane_transport
+    question: >-
+      An animal cell with internal solute concentration 0.2 M NaCl is placed
+      in a 0.5 M NaCl solution. Describe and explain the effect on the cell.
+      Then predict what would happen if the same cell is placed in distilled
+      water.
+    student_answer: >-
+      In 0.5 M NaCl, the outside is more concentrated than inside, so water
+      leaves the cell by osmosis and the cell shrinks (crenation). In distilled
+      water, the outside has no solute so water enters the cell by osmosis and
+      the cell swells and bursts (lysis) because animal cells have no cell wall.
+    expected_band: B
+    source: '9700 syllabus Topic 4 Cell membranes and transport'
+    notes: >-
+      Correct prediction and explanation for both scenarios. Identifies
+      osmosis, crenation, lysis, and the absence of a cell wall in animal
+      cells. Good merit-level answer. Could improve by mentioning water
+      potential values.
+  - id: gold_membrane_02
+    concept: membrane_transport
+    question: >-
+      State what is meant by osmosis.
+    student_answer: >-
+      Osmosis is the diffusion of water through a membrane from where there
+      is more water to where there is less water.
+    expected_band: D
+    source: '9700 syllabus Topic 4 Cell membranes and transport'
+    notes: >-
+      Partially correct but imprecise. Should state "partially permeable
+      membrane" and "water potential gradient" rather than "more water" and
+      "less water". Low merit-level answer.
+  - id: gold_nucleic_01
+    concept: nucleic_acids_and_protein_synthesis
+    question: >-
+      A DNA template strand reads 3'-TAC GTC AGT TGG-5'. A substitution
+      changes the template codon GTC to GCC. Determine the original and
+      mutated mRNA sequences and amino acid sequences, and classify the
+      mutation type.
+    student_answer: >-
+      Original mRNA: 5'-AUG CAG UCA ACC-3'. Codons: Met, Gln, Ser, Thr.
+      Mutated template: 3'-TAC GCC AGT TGG-5', so mRNA: 5'-AUG CGG UCA ACC-3'.
+      Codons: Met, Arg, Ser, Thr. The second amino acid changes from Gln to
+      Arg. This is a missense mutation because one amino acid changes but the
+      reading frame is not affected, so the rest of the protein is unchanged.
+    expected_band: A
+    source: '9700 syllabus Topic 6 Nucleic acids and protein synthesis'
+    notes: >-
+      Correct mRNA derivation from both template strands, correct amino acid
+      identification, correct classification as missense, and correct
+      explanation of why only one amino acid is affected. Excellence-level.
+  - id: gold_nucleic_02
+    concept: nucleic_acids_and_protein_synthesis
+    question: >-
+      State the complementary base-pairing rules for DNA.
+    student_answer: >-
+      A pairs with T and G pairs with C.
+    expected_band: E
+    source: '9700 syllabus Topic 6 Nucleic acids and protein synthesis'
+    notes: >-
+      Correct but minimal. Should mention hydrogen bonds (2 for A-T, 3 for
+      G-C) and the antiparallel arrangement. Achieved-level only.
+  - id: gold_selection_01
+    concept: selection_and_evolution
+    question: >-
+      In a population of 2000 mice, 128 show the recessive albino phenotype
+      (aa). Assuming Hardy-Weinberg equilibrium, calculate the frequencies of
+      alleles A and a, and the expected numbers of each genotype. Then state
+      what type of selection operates if a predator preferentially hunts
+      albino mice, and predict what happens to allele a.
+    student_answer: >-
+      q^2 = 128/2000 = 0.064. q = 0.253. p = 0.747. Genotype frequencies:
+      AA = p^2 = 0.558, Aa = 2pq = 0.378, aa = q^2 = 0.064. Numbers:
+      AA = 1116, Aa = 756, aa = 128. Check: 1116+756+128 = 2000. If a
+      predator hunts albino mice, this is directional selection against the
+      recessive phenotype. The frequency of allele a will decrease over
+      generations because albino mice are removed from the population, reducing
+      the number of a alleles passed on.
+    expected_band: A
+    source: '9700 syllabus Topic 17 Selection and evolution'
+    notes: >-
+      Correct Hardy-Weinberg calculations, correct identification of
+      directional selection, and correct prediction of allele frequency
+      change with explanation. Excellence-level.
+  - id: gold_selection_02
+    concept: selection_and_evolution
+    question: >-
+      Define natural selection and state one condition necessary for it to
+      occur.
+    student_answer: >-
+      Natural selection is when the fittest survive and pass on their genes.
+      You need variation in the population.
+    expected_band: D
+    source: '9700 syllabus Topic 17 Selection and evolution'
+    notes: >-
+      Very brief definition. "Fittest" is vague — should specify phenotypes
+      better suited to the environment. Variation is correct but should
+      mention its source (mutation, recombination). Low merit-level answer.

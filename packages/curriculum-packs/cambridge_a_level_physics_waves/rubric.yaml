@@ -1,21 +1,134 @@
 criteria:
-- id: waves_conceptual_understanding
-  concept: waves
-  description: Demonstrate understanding of waves ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple waves ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 9702-A7.1
-  source_ref: Cambridge A-Level Physics; syllabus section 9702-A7.1; iKnow generated
-    content pending official verification
-- id: waves_problem_solving
-  concept: waves
-  description: Apply waves knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 9702-A7.1
-  source_ref: Cambridge A-Level Physics; syllabus section 9702-A7.1; iKnow generated
+- id: progressive_waves
+  concept: progressive_waves
+  description: >-
+    Understand and use the terms displacement, amplitude, phase difference,
+    period, frequency, wavelength and speed; derive and apply the wave
+    equation v = fλ and the intensity relation I ∝ A².
+  achieved: >-
+    States the wave equation v = fλ and calculates wavelength or frequency
+    given the other two quantities.
+  merit: >-
+    Relates intensity to amplitude (I ∝ A²), determines frequency and
+    amplitude from a CRO display, and interprets a displacement-distance
+    graph to extract wave properties.
+  excellence: >-
+    Derives the wave equation from first principles (speed = distance/time
+    with one wavelength per period), and solves multi-step problems
+    combining intensity, amplitude, and wave speed with correct unit
+    conversions and physical interpretation.
+  standard_code: 9702-7.1
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 7.1
+    (Progressive waves); iKnow generated content pending official verification
+- id: transverse_longitudinal
+  concept: transverse_longitudinal
+  description: >-
+    Compare transverse and longitudinal waves and analyse graphical
+    representations of each, including the identification of compressions
+    and rarefactions in longitudinal waves.
+  achieved: >-
+    States that transverse waves oscillate perpendicular to the direction
+    of propagation and longitudinal waves oscillate parallel to it.
+  merit: >-
+    Identifies compressions and rarefactions on a displacement-distance graph
+    of a longitudinal wave, and compares the graphical representations of
+    transverse and longitudinal waves with correct terminology.
+  excellence: >-
+    Analyses examples of both wave types (e.g. electromagnetic vs sound),
+    interprets displacement-distance and displacement-time graphs for each,
+    and explains why longitudinal waves cannot be polarised.
+  standard_code: 9702-7.2
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 7.2
+    (Transverse and longitudinal waves); iKnow generated content pending
+    official verification
+- id: doppler_effect
+  concept: doppler_effect
+  description: >-
+    Understand the Doppler effect for a moving source and stationary
+    observer, and apply the expression f₀ = f_sv/(v ± v_s) to calculate
+    observed frequency.
+  achieved: >-
+    States that the observed frequency changes when a source moves relative
+    to an observer and identifies whether the pitch increases or decreases.
+  merit: >-
+    Substitutes into f₀ = f_sv/(v ± v_s) for a source approaching or
+    receding, correctly choosing the sign, and solves for an unknown.
+  excellence: >-
+    Analyses a multi-step Doppler problem (e.g. finding source speed from
+    observed frequency shift), explains the physical origin of the effect
+    using wavefront diagrams, and justifies the sign convention.
+  standard_code: 9702-7.3
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 7.3
+    (Doppler effect for sound waves); iKnow generated content pending
+    official verification
+- id: polarisation_malus
+  concept: polarisation
+  description: >-
+    Understand that polarisation is a phenomenon associated with transverse
+    waves and apply Malus's law (I = I₀cos²θ) to calculate intensity after
+    transmission through one or more polarising filters.
+  achieved: >-
+    States that polarisation is a property of transverse waves and that a
+    polarising filter transmits only one plane of oscillation.
+  merit: >-
+    Applies Malus's law I = I₀cos²θ for a single filter at a given angle
+    and calculates the transmitted intensity with correct use of the
+    cosine-squared function.
+  excellence: >-
+    Solves a multi-step problem with two or more polarising filters at
+    different angles, tracking the intensity through each stage, and
+    explains why the first filter reduces unpolarised light intensity by
+    half while subsequent filters follow Malus's law.
+  standard_code: 9702-7.5
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 7.5
+    (Polarisation); iKnow generated content pending official verification
+- id: stationary_waves
+  concept: stationary_waves
+  description: >-
+    Explain the formation of stationary waves by superposition, identify
+    nodes and antinodes, and determine wavelength from node/antinode
+    spacing in experiments with strings, air columns, and microwaves.
+  achieved: >-
+    States that a stationary wave is formed by the superposition of two
+    waves travelling in opposite directions and identifies nodes and
+    antinodes.
+  merit: >-
+    Relates the distance between consecutive nodes to the wavelength
+    (node-to-node = λ/2) and determines the wavelength of a stationary
+    wave on a string or in an air column from given measurements.
+  excellence: >-
+    Analyses a stationary wave experiment (e.g. Melde's experiment or
+    resonance tube), determines the wavelength from multiple node
+    positions, and explains the boundary conditions at fixed and free
+    ends that determine which harmonics are possible.
+  standard_code: 9702-8.1
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus section 8.1
+    (Stationary waves); iKnow generated content pending official verification
+- id: interference_diffraction
+  concept: interference_diffraction
+  description: >-
+    Understand interference and coherence, apply the double-slit formula
+    λ = ax/D and the diffraction grating equation d sinθ = nλ, and explain
+    the conditions for observable interference fringes.
+  achieved: >-
+    States the principle of superposition and the condition for
+    constructive interference (path difference = nλ).
+  merit: >-
+    Applies λ = ax/D to find fringe spacing, wavelength, or slit
+    separation for a double-slit experiment, and uses d sinθ = nλ for a
+    diffraction grating to find the angle of a maximum.
+  excellence: >-
+    Designs or analyses a multi-step interference experiment, justifies
+    the coherence condition, compares double-slit and diffraction grating
+    patterns, and determines wavelength from fringe spacing with proper
+    error analysis and physical interpretation.
+  standard_code: 9702-8.3
+  source_ref: >-
+    Cambridge International AS & A Level Physics (9702), syllabus sections
+    8.2-8.4 (Diffraction, Interference, Diffraction grating); iKnow generated
     content pending official verification

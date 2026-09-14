@@ -1,15 +1,314 @@
 exemplars:
-- id: ex_waves_high
-  concept: waves
-  band: A*
-  question: A wave travels from air into glass. Its speed drops from 3.0 × 10⁸ m/s
-    to 2.0 × 10⁸ m/s. If its frequency is 6.0 × 10¹⁴ Hz, find its wavelength in glass.
-  answer: Frequency is constant, so λ_glass = v_glass / f = (2.0 × 10⁸) / (6.0 × 10¹⁴)
-    = 3.3 × 10⁻⁷ m (about 333 nm).
-- id: ex_waves_mid
-  concept: waves
-  band: B
-  question: Describe what happens when two crests of the same wave meet at the same
-    point.
-  answer: They undergo constructive interference, producing a larger crest because
-    the displacements add together.
+  - id: ex_pw_E
+    concept: progressive_waves
+    band: E
+    question: >-
+      A wave has frequency 500 Hz and wavelength 0.68 m. What is the wave
+      speed?
+    answer: >-
+      v = fλ = 500 × 0.68 = 340 m/s.
+  - id: ex_pw_C
+    concept: progressive_waves
+    band: C
+    question: >-
+      A CRO displays a sine wave with 4.0 divisions per cycle. The time-base
+      is 2.0 ms/div and the y-gain is 50 mV/div. The amplitude is 3.0
+      divisions. Find the frequency and amplitude.
+    answer: >-
+      Period T = 4.0 × 2.0 = 8.0 ms = 0.0080 s. Frequency f = 1/T = 125 Hz.
+      Amplitude = 3.0 × 50 = 150 mV = 0.15 V.
+  - id: ex_pw_B
+    concept: progressive_waves
+    band: B
+    question: >-
+      A wave has amplitude 1.5 mm and intensity 0.090 W/m². Find the intensity
+      if the amplitude increases to 4.5 mm, and find the period if the
+      frequency is 250 Hz.
+    answer: >-
+      Intensity ∝ amplitude². Ratio = (4.5/1.5)² = 9. New intensity =
+      0.090 × 9 = 0.81 W/m². Period T = 1/f = 1/250 = 0.0040 s = 4.0 ms.
+  - id: ex_pw_A
+    concept: progressive_waves
+    band: A
+    question: >-
+      A CRO shows 5.0 divisions per cycle with time-base 10 ms/div, and
+      amplitude 2.5 divisions with y-gain 20 mV/div. Find the frequency and
+      amplitude. If the wave's intensity is 0.40 W/m² and the amplitude is
+      then reduced by half, find the new intensity. Verify the wave equation
+      v = fλ if the wavelength is 68 m.
+    answer: >-
+      Period T = 5.0 × 10 = 50 ms = 0.050 s. Frequency f = 1/0.050 = 20 Hz.
+      Amplitude = 2.5 × 20 = 50 mV. New intensity = 0.40 × (1/2)² =
+      0.10 W/m². Wave speed v = fλ = 20 × 68 = 1360 m/s. Check: this is
+      consistent — a 20 Hz wave with 68 m wavelength has speed 1360 m/s,
+      which is plausible for a low-frequency sound in a dense medium.
+  - id: ex_pw_A_star
+    concept: progressive_waves
+    band: A*
+    question: >-
+      Derive the wave equation v = fλ from first principles and explain
+      why intensity is proportional to amplitude squared.
+    answer: >-
+      A wave travels one wavelength λ in one period T. Speed = distance/
+      time = λ/T. Since f = 1/T, v = λf. For intensity: the energy of a
+      wave is carried by the oscillating particles. Each particle has KE
+      = ½mv², where v is the particle velocity (not wave speed). The
+      maximum particle velocity is proportional to the amplitude A
+      (v_max = ωA), so KE ∝ A². Since the energy is transported at the
+      wave speed, the power per unit area (intensity) is proportional to
+      the energy, giving I ∝ A².
+  - id: ex_tl_E
+    concept: transverse_longitudinal
+    band: E
+    question: >-
+      Is a sound wave transverse or longitudinal?
+    answer: >-
+      Sound is a longitudinal wave — the particles oscillate parallel to
+      the direction of energy transfer.
+  - id: ex_tl_C
+    concept: transverse_longitudinal
+    band: C
+    question: >-
+      Compare transverse and longitudinal waves and state which can be
+      polarised.
+    answer: >-
+      Transverse: oscillation perpendicular to propagation (e.g. EM waves,
+      string waves). Longitudinal: oscillation parallel to propagation
+      (e.g. sound). Only transverse waves can be polarised because the
+      oscillation has a unique perpendicular plane that can be selected.
+      Longitudinal oscillations are along one axis, so no plane selection
+      is possible.
+  - id: ex_tl_B
+    concept: transverse_longitudinal
+    band: B
+    question: >-
+      A sound wave travels through air at 340 m/s with frequency 680 Hz.
+      Find the wavelength, sketch a displacement-distance graph, and label
+      a compression and a rarefaction. Explain why this wave cannot be
+      polarised.
+    answer: >-
+      λ = v/f = 340/680 = 0.50 m. On a displacement-distance graph, the
+      wave is sinusoidal. Compressions are where particles converge
+      (displacement is zero but the gradient points toward the centre),
+      and rarefactions are where particles spread apart. Sound cannot be
+      polarised because the oscillation is parallel to the direction of
+      travel — there is no unique perpendicular plane to select.
+  - id: ex_dop_E
+    concept: doppler_effect
+    band: E
+    question: >-
+      Does the observed frequency of a siren increase or decrease as the
+      source approaches you?
+    answer: >-
+      The observed frequency increases (higher pitch) as the source
+      approaches, because the wavefronts are compressed.
+  - id: ex_dop_C
+    concept: doppler_effect
+    band: C
+    question: >-
+      A police car siren emits at 1200 Hz. The car approaches a stationary
+      observer at 30 m/s. Speed of sound is 340 m/s. Find the observed
+      frequency.
+    answer: >-
+      f₀ = f_s v/(v − v_s) = 1200 × 340/(340 − 30) = 1200 × 340/310 =
+      1316 Hz. The observed frequency is higher because the source
+      approaches.
+  - id: ex_dop_B
+    concept: doppler_effect
+    band: B
+    question: >-
+      A train whistle emits at 800 Hz. The train approaches a stationary
+      observer at 25 m/s (speed of sound = 340 m/s). Find the observed
+      frequency approaching and receding.
+    answer: >-
+      Approaching: f₀ = 800 × 340/(340 − 25) = 800 × 340/315 = 863 Hz.
+      Receding: f₀ = 800 × 340/(340 + 25) = 800 × 340/365 = 745 Hz. The
+      approach gives a larger shift (+63 Hz) than the recede (−55 Hz)
+      because the frequency shift is not symmetric.
+  - id: ex_dop_A
+    concept: doppler_effect
+    band: A
+    question: >-
+      A whistle emits at 800 Hz. Find the speed the source must move toward
+      a stationary observer for the observed frequency to be 900 Hz. Speed
+      of sound is 340 m/s. Explain why the effect is not symmetric between
+      approach and recession.
+    answer: >-
+      Rearrange f₀ = f_s v/(v − v_s): v_s = v(1 − f_s/f₀) = 340(1 − 800/900)
+      = 340 × 0.111 = 37.8 m/s. The effect is not symmetric because the
+      formula is a ratio, not a linear shift. Approaching: f₀/f_s =
+      v/(v − v_s) > 1 (diverging to infinity as v_s → v). Receding:
+      f₀/f_s = v/(v + v_s) → 0 as v_s → ∞. The increase on approach is
+      always larger in absolute terms than the decrease on recession for
+      the same speed.
+  - id: ex_pol_E
+    concept: polarisation
+    band: E
+    question: >-
+      What is polarisation and which type of wave can be polarised?
+    answer: >-
+      Polarisation is the restriction of oscillation to a single plane.
+      Only transverse waves can be polarised.
+  - id: ex_pol_C
+    concept: polarisation
+    band: C
+    question: >-
+      Plane-polarised light of intensity I₀ passes through a polarising
+      filter with its axis at 30° to the plane of polarisation. Find the
+      transmitted intensity using Malus's law.
+    answer: >-
+      I = I₀cos²30° = I₀(0.866)² = 0.750I₀. Seventy-five percent of the
+      light is transmitted.
+  - id: ex_pol_B
+    concept: polarisation
+    band: B
+    question: >-
+      Plane-polarised light of intensity I₀ passes through two filters.
+      The first is at 25° to the incident polarisation, the second at 40°
+      to the first. Find the final intensity as a fraction of I₀.
+    answer: >-
+      After filter 1: I₁ = I₀cos²25° = 0.821I₀. After filter 2: I₂ =
+      0.821I₀ × cos²40° = 0.821 × 0.587 = 0.482I₀. The final intensity is
+      48.2% of the original.
+  - id: ex_pol_A_star
+    concept: polarisation
+    band: A*
+    question: >-
+      Plane-polarised light of intensity 200 W/m² passes through three
+      filters at 20°, then 45°, then 30° to the previous filter. Find the
+      intensity after each filter. If the second filter were at 90° to the
+      first, what would happen? Explain the physics of the "three-polariser
+      paradox" where adding a third filter between two crossed filters
+      allows light to pass.
+    answer: >-
+      I₁ = 200 × cos²20° = 200 × 0.883 = 176.4 W/m². I₂ = 176.4 ×
+      cos²45° = 176.4 × 0.500 = 88.2 W/m². I₃ = 88.2 × cos²30° = 88.2 ×
+      0.750 = 66.2 W/m². If filter 2 were at 90° to filter 1, I₂ = 0
+      (cos²90° = 0). The three-polariser paradox: two crossed filters
+      (0° and 90°) block all light. But inserting a third filter at 45°
+      between them allows light through. After the first filter (0°),
+      light is polarised at 0°. The 45° filter transmits cos²45° = 0.50.
+      Now the light is polarised at 45°. The 90° filter transmits
+      cos²45° = 0.50 again, giving 0.25I₀ total. The intermediate filter
+      re-polarises the light along a new axis, projecting the oscillation
+      onto a plane that the final filter can partially transmit.
+  - id: ex_sw_E
+    concept: stationary_waves
+    band: E
+    question: >-
+      What is a stationary wave and where do nodes and antinodes occur?
+    answer: >-
+      A stationary wave is formed when two waves of equal frequency and
+      amplitude travelling in opposite directions superpose. Nodes are
+      points of zero amplitude; antinodes are points of maximum amplitude.
+  - id: ex_sw_C
+    concept: stationary_waves
+    band: C
+    question: >-
+      A string of length 0.60 m fixed at both ends vibrates at its
+      fundamental frequency of 150 Hz. Find the wave speed and the
+      frequency of the second harmonic.
+    answer: >-
+      Fundamental: L = λ/2, so λ = 1.20 m. v = fλ = 150 × 1.20 = 180 m/s.
+      Second harmonic: f₂ = 2f₁ = 300 Hz. The string has one node at each
+      end and one antinode in the centre for the fundamental; the second
+      harmonic adds one internal node and two antinodes.
+  - id: ex_sw_B
+    concept: stationary_waves
+    band: B
+    question: >-
+      A resonance tube of length 0.85 m (closed at one end) has its first
+      resonance at 100 Hz. Find the speed of sound and the next resonance
+      frequency. State the boundary conditions.
+    answer: >-
+      Closed tube fundamental: L = λ/4, so λ = 4L = 3.40 m. v = fλ =
+      100 × 3.40 = 340 m/s. Boundary conditions: node at closed end,
+      antinode at open end. Next resonance is the third harmonic (only
+      odd harmonics for closed tube): f₃ = 3f₁ = 300 Hz, with L = 3λ/4.
+  - id: ex_sw_A
+    concept: stationary_waves
+    band: A
+    question: >-
+      A string of length 0.60 m fixed at both ends has its fundamental at
+      150 Hz. Find the wave speed, the frequencies of the first three
+      harmonics, and the node-to-node distance in the third harmonic.
+      Explain why only certain frequencies produce stationary waves.
+    answer: >-
+      Fundamental: L = λ/2, λ = 1.20 m, v = 150 × 1.20 = 180 m/s. f₁ =
+      150 Hz, f₂ = 300 Hz, f₃ = 450 Hz. Third harmonic: L = 3λ₃/2, so
+      λ₃ = 0.40 m, node-to-node = 0.20 m. Only frequencies where an
+      integer number of half-wavelengths fits exactly between the fixed
+      ends produce stationary waves (resonance condition L = nλ/2).
+      Other frequencies produce waves that do not match the boundary
+      conditions and destructively interfere.
+  - id: ex_int_E
+    concept: interference_diffraction
+    band: E
+    question: >-
+      State the condition for constructive interference.
+    answer: >-
+      Constructive interference occurs when the path difference from two
+      coherent sources equals an integer number of wavelengths: path
+      difference = nλ, where n = 0, 1, 2, ...
+  - id: ex_int_C
+    concept: interference_diffraction
+    band: C
+    question: >-
+      In a double-slit experiment, light of wavelength 590 nm produces
+      fringes with spacing 2.0 mm on a screen 1.5 m away. Find the slit
+      separation.
+    answer: >-
+      Using x = λD/a: a = λD/x = (590 × 10⁻⁹)(1.5)/(2.0 × 10⁻³) =
+      4.43 × 10⁻⁴ m = 0.443 mm.
+  - id: ex_int_B
+    concept: interference_diffraction
+    band: B
+    question: >-
+      A diffraction grating with 500 lines per mm is illuminated with light
+      of wavelength 590 nm. Find the angles of the first and second order
+      maxima, and the maximum order visible.
+    answer: >-
+      d = 1/500 mm = 2000 nm. First order: sinθ₁ = 590/2000 = 0.295,
+      θ₁ = 17.2°. Second order: sinθ₂ = 2(590)/2000 = 0.590, θ₂ = 36.2°.
+      Maximum order: n_max ≤ d/λ = 2000/590 = 3.39, so n_max = 3. Third
+      order: sinθ₃ = 3(590)/2000 = 0.885, θ₃ = 62.3°.
+  - id: ex_int_A
+    concept: interference_diffraction
+    band: A
+    question: >-
+      A diffraction grating with 300 lines per mm is illuminated with
+      633 nm light. Find the angles of the first two maxima, the maximum
+      order, and explain how the pattern changes if the grating is replaced
+      by one with 600 lines per mm. Compare the double-slit and grating
+      patterns.
+    answer: >-
+      d = 1/300 mm = 3333 nm. θ₁: sinθ₁ = 633/3333 = 0.190, θ₁ = 10.9°.
+      θ₂: sinθ₂ = 2(633)/3333 = 0.380, θ₂ = 22.3°. n_max ≤ 3333/633 =
+      5.27, so n_max = 5. With 600 lines/mm: d = 1667 nm, n_max = 1667/633
+      = 2.63, so n_max = 2. A finer grating (more lines/mm) spreads the
+      maxima further apart and reduces the maximum order. Double-slit:
+      broad, equally-spaced fringes of similar intensity. Grating: sharp,
+      widely-separated bright lines with dark gaps — higher resolution
+      because many slits reinforce constructive interference and cancel
+      destructive regions more effectively.
+  - id: ex_int_A_star
+    concept: interference_diffraction
+    band: A*
+    question: >-
+      Two coherent sources emit waves of wavelength 3.0 cm. A detector is
+      positioned 12 m from one source. The other source is 9.0 m from the
+      detector, at an angle. Determine whether the detector is at a maximum
+      or minimum of intensity. Then find the next position of a maximum if
+      the detector moves 1.5 cm further from the nearer source. Explain
+      the role of coherence.
+    answer: >-
+      Path difference = 12 − 9.0 = 3.0 m = 100 × 3.0 cm = 100λ. Since
+      100 is an integer, this is a constructive maximum. If the detector
+      moves 1.5 cm (λ/2) further from the nearer source, the new path
+      difference changes by 1.5 cm = λ/2, giving 100.5λ — a destructive
+      minimum. To reach the next maximum, the path difference must change
+      by one full wavelength: move 3.0 cm further from the nearer source
+      (or equivalently, change the path difference by λ). Coherence is
+      essential because the interference pattern is stable only if the
+      phase difference between the sources is constant — otherwise the
+      pattern would average out and no fringes would be visible.

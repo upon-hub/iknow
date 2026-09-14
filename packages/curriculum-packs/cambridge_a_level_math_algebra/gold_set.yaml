@@ -1,15 +1,116 @@
 gold_set:
-- id: g01
-  concept: algebra
-  question: Solve 2x + 5 = 13. Show your steps.
-  student_answer: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x =
-    4.'
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: algebra
-  question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
-  student_answer: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x -
-    6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-  expected_band: A
-  source: iKnow-generated
+  - id: alg-gold-01
+    concept: quadratics
+    question: >-
+      Find the set of real values of k for which the equation x² + (2k+1)x + 9 = 0
+      has no real roots.
+    student_answer: >-
+      Discriminant: (2k+1)² − 36 < 0 → 4k² + 4k + 1 − 36 < 0 → 4k² + 4k − 35 < 0.
+      Roots of 4k² + 4k − 35 = 0: k = (−4 ± √(16+560))/8 = (−4 ± 24)/8.
+      k = 5/2 or k = −7/2. So −7/2 < k < 5/2.
+    expected_band: A
+    source: '9709 §1.1'
+  - id: alg-gold-02
+    concept: quadratics
+    question: >-
+      Solve x² − 7x + 12 = 0.
+    student_answer: >-
+      x = 3 or x = 4.
+    expected_band: E
+    source: '9709 §1.1'
+  - id: alg-gold-03
+    concept: functions
+    question: >-
+      f(x) = 3x − 7, g(x) = x² + 2. Find fg(x) and f⁻¹(x).
+    student_answer: >-
+      fg(x) = f(x²+2) = 3(x²+2) − 7 = 3x² − 1.
+      f⁻¹(x): y = 3x−7 → x = (y+7)/3, so f⁻¹(x) = (x+7)/3.
+    expected_band: C
+    source: '9709 §1.2'
+  - id: alg-gold-04
+    concept: functions
+    question: >-
+      The function f(x) = x² − 4x + 7, x ∈ ℝ, is restricted to x ≥ 2 so that it
+      is one-to-one. Find f⁻¹(x) and state its domain.
+    student_answer: >-
+      Complete the square: f(x) = (x−2)² + 3. For x ≥ 2, x−2 ≥ 0, so
+      y = (x−2)² + 3 → (x−2)² = y−3 → x−2 = √(y−3) → x = 2 + √(y−3).
+      f⁻¹(x) = 2 + √(x−3). Domain: x ≥ 3 (the range of f for x ≥ 2).
+    expected_band: B
+    source: '9709 §1.2'
+  - id: alg-gold-05
+    concept: polynomials
+    question: >-
+      Given that (x+1) is a factor of P(x) = 2x³ + x² − 5x + 2, fully factorise
+      P(x).
+    student_answer: >-
+      P(−1) = −2+1+5+2 = 6 ≠ 0. So (x+1) is NOT a factor.
+      Actually, let me check x=−1 again: 2(−1)³ + (−1)² − 5(−1) + 2 = −2+1+5+2 = 6.
+      The statement is wrong; (x+1) is not a factor.
+    expected_band: D
+    source: '9709 §2.1'
+  - id: alg-gold-06
+    concept: polynomials
+    question: >-
+      The remainder when P(x) = x³ + ax² − 7x + 3 is divided by (x−1) is equal
+      to the remainder when P(x) is divided by (x+2). Find the value of a.
+    student_answer: >-
+      P(1) = 1+a−7+3 = a−3. P(−2) = −8+4a+14+3 = 4a+9.
+      Setting equal: a−3 = 4a+9 → −3a = 12 → a = −4.
+      Check: P(1) = −4−3 = −7, P(−2) = −16+9 = −7 ✓.
+    expected_band: B
+    source: '9709 §2.1'
+  - id: alg-gold-07
+    concept: partial_fractions
+    question: >-
+      Express (7x − 3)/((2x−1)(x+2)) in partial fractions.
+    student_answer: >-
+      A/(2x−1) + B/(x+2). 7x−3 = A(x+2) + B(2x−1).
+      x = 1/2: 7/2−3 = 5A/2 → 1/2 = 5A/2 → A = 1/5.
+      x = −2: −17 = −5B → B = 17/5.
+      Answer: 1/(5(2x−1)) + 17/(5(x+2)).
+    expected_band: C
+    source: '9709 §2.1'
+  - id: alg-gold-08
+    concept: partial_fractions
+    question: >-
+      Express (x³ + 2x² + 3)/(x²(x+1)) in partial fractions.
+    student_answer: >-
+      Improper fraction. Long division: x³+2x²+3 = 1·(x³+x²) + (x²+3), so
+      quotient is x+1, remainder is x²−x+3. Wait, let me redo:
+      x³+2x²+0x+3 ÷ (x²(x+1)) — first divide by (x+1): x³+2x²+3 = (x+1)(x²+x−1)+4.
+      So P = (x²+x−1)/(x²) + 4/(x²(x+1)) = 1 + 1/x − 1/x² + 4/(x²(x+1)).
+      Decompose 4/(x²(x+1)) = A/(x+1) + B/x + C/x²:
+      4 = Ax² + Bx(x+1) + C(x+1). x=0: C=4. x=−1: A=4. Compare x²: A+B=0 → B=−4.
+      Final: x+1 + 4/(x+1) − 4/x + 4/x². Wait — that overcounts.
+      Correct: (x³+2x²+3)/(x²(x+1)) = (x+1) + 4/(x²(x+1))
+      = (x+1) + 4/(x+1) − 4/x + 4/x².
+    expected_band: A
+    source: '9709 §2.1'
+  - id: alg-gold-09
+    concept: binomial_expansion
+    question: >-
+      Find the coefficient of x³ in the expansion of (1−3x)^(1/3).
+    student_answer: >-
+      (1−3x)^(1/3) = 1 + (1/3)(−3x) + (1/3)(−2/3)/2·(−3x)² + (1/3)(−2/3)(−5/3)/6·(−3x)³ + ...
+      = 1 − x − x² − 5x³/3 − ...
+      Coefficient of x³ = −5/3.
+    expected_band: B
+    source: '9709 §2.3'
+  - id: alg-gold-10
+    concept: binomial_expansion
+    question: >-
+      (a) Expand (4−x)^(3/2) in ascending powers of x up to and including the
+      term in x². (b) By substituting x = 0.1, find an approximation for
+      (3.9)^(3/2) to 4 decimal places.
+    student_answer: >-
+      (a) (4−x)^(3/2) = 4^(3/2)(1−x/4)^(3/2) = 8(1−x/4)^(3/2).
+      (1+u)^(3/2) = 1 + (3/2)u + (3/2)(1/2)/2·u² + ... = 1 + 3u/2 + 3u²/8 + ...
+      With u = −x/4: 8[1 + 3(−x/4)/2 + 3(−x/4)²/8 + ...]
+      = 8[1 − 3x/8 + 3x²/128 + ...]
+      = 8 − 3x + 3x²/16 + ...
+      (b) x=0.1: 8 − 0.3 + 3(0.01)/16 = 8 − 0.3 + 0.001875 = 7.701875.
+      Approximation: 7.7019 to 4 d.p.
+      True value: 3.9^1.5 = 7.7019... ✓
+    expected_band: A*
+    source: '9709 §2.3'

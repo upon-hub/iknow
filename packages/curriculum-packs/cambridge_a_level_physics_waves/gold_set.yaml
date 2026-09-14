@@ -1,17 +1,166 @@
 gold_set:
-- id: g01
-  concept: waves
-  question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave
-    speed.
-  student_answer: Using v = f λ, v = 4 × 2 = 8 m/s.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: waves
-  question: A wave travels from deep to shallow water and slows down. Explain what
-    happens to its wavelength and direction.
-  student_answer: Frequency is set by the source and does not change. Since v = f
-    λ, a decrease in speed means a decrease in wavelength. The change in speed at
-    the boundary causes the wave to bend (refract) towards the normal.
-  expected_band: A
-  source: iKnow-generated
+  - id: g01
+    concept: progressive_waves
+    question: >-
+      A wave has frequency 250 Hz and wavelength 1.36 m. Find the wave
+      speed, the period, and the intensity change factor if the amplitude
+      doubles.
+    student_answer: >-
+      v = fλ = 250 × 1.36 = 340 m/s. T = 1/f = 0.0040 s. Intensity ∝ A²,
+      so doubling amplitude gives 4× intensity.
+    expected_band: C
+    source: '9702 Section 7.1: wave equation and intensity (iKnow-authored)'
+  - id: g02
+    concept: progressive_waves
+    question: >-
+      A wave has frequency 500 Hz and wavelength 0.68 m. What is the wave
+      speed?
+    student_answer: >-
+      The wave speed is 500 times 0.68 which is 340.
+    expected_band: E
+    source: '9702 Section 7.1: wave equation (iKnow-authored, minimal response)'
+  - id: g03
+    concept: progressive_waves
+    question: >-
+      A CRO shows 5.0 divisions per cycle at 10 ms/div and amplitude 2.5
+      divisions at 20 mV/div. Find frequency, amplitude, and new intensity
+      if amplitude is halved from 0.40 W/m².
+    student_answer: >-
+      T = 50 ms, f = 20 Hz, amplitude = 50 mV. I_new = 0.40 × (1/2)² =
+      0.10 W/m². Check: v = fλ for consistency — if λ = 68 m then v =
+      1360 m/s.
+    expected_band: A
+    source: '9702 Section 7.1: CRO analysis and intensity (iKnow-authored)'
+  - id: g04
+    concept: transverse_longitudinal
+    question: >-
+      Compare a transverse wave on a string (50 Hz, 100 m/s) with a
+      longitudinal sound wave (50 Hz, 340 m/s). Find each wavelength and
+      state which can be polarised.
+    student_answer: >-
+      String: λ = v/f = 2.0 m (transverse, polarisable). Sound: λ = 340/50
+      = 6.8 m (longitudinal, not polarisable). Only transverse waves can
+      be polarised because the oscillation is perpendicular to propagation,
+      allowing plane selection.
+    expected_band: B
+    source: '9702 Section 7.2: transverse vs longitudinal (iKnow-authored)'
+  - id: g05
+    concept: doppler_effect
+    question: >-
+      A police siren emits at 1200 Hz. The car approaches at 30 m/s (sound
+      speed 340 m/s). Find the observed frequency approaching and receding.
+    student_answer: >-
+      Approaching: f₀ = 1200 × 340/310 = 1316 Hz. Receding: f₀ = 1200 ×
+      340/370 = 1103 Hz. Approach gives +116 Hz, recede gives −97 Hz —
+      not symmetric.
+    expected_band: B
+    source: '9702 Section 7.3: Doppler effect (iKnow-authored)'
+  - id: g06
+    concept: doppler_effect
+    question: >-
+      A whistle emits at 800 Hz. Find the source speed for observed
+      frequency of 900 Hz (approaching, sound speed 340 m/s).
+    student_answer: >-
+      v_s = v(1 − f_s/f₀) = 340(1 − 800/900) = 340 × 0.111 = 37.8 m/s.
+      Higher source speed gives higher observed frequency.
+    expected_band: A
+    source: '9702 Section 7.3: Doppler — find source speed (iKnow-authored)'
+  - id: g07
+    concept: polarisation
+    question: >-
+      Plane-polarised light of intensity 200 W/m² passes through three
+      filters at 20°, 45°, and 30° to the previous. Find the intensity
+      after each filter.
+    student_answer: >-
+      I₁ = 200cos²20° = 176.4 W/m². I₂ = 176.4cos²45° = 88.2 W/m².
+      I₃ = 88.2cos²30° = 66.2 W/m².
+    expected_band: B
+    source: '9702 Section 7.5: Malus law with multiple filters (iKnow-authored)'
+  - id: g08
+    concept: polarisation
+    question: >-
+      Plane-polarised light passes through two filters: first at 25°, then
+      at 40° to the first. Find the final intensity as a fraction of I₀.
+    student_answer: >-
+      I₁ = I₀cos²25° = 0.821I₀. I₂ = 0.821I₀cos²40° = 0.482I₀.
+    expected_band: C
+    source: '9702 Section 7.5: Malus law with two filters (iKnow-authored)'
+  - id: g09
+    concept: polarisation
+    question: >-
+      Explain the three-polariser paradox: two crossed filters block all
+      light, but inserting a third at 45° allows some through.
+    student_answer: >-
+      After filter 1 (0°): light is polarised at 0°. The 45° filter
+      transmits cos²45° = 0.50 and re-polarises at 45°. The 90° filter
+      then transmits cos²45° = 0.50, giving 0.25I₀ total. The intermediate
+      filter projects the oscillation onto a new axis that the final
+      filter can partially transmit. Without it, the 90° filter sees
+      light at 0° and transmits cos²90° = 0.
+    expected_band: A*
+    source: '9702 Section 7.5: polarisation physics (iKnow-authored)'
+  - id: g10
+    concept: stationary_waves
+    question: >-
+      A string of length 0.60 m fixed at both ends has fundamental at
+      150 Hz. Find the wave speed and the first three harmonic frequencies.
+    student_answer: >-
+      L = λ/2, λ = 1.20 m, v = 180 m/s. f₁ = 150, f₂ = 300, f₃ = 450 Hz.
+      Only integer half-wavelengths fit between the fixed ends.
+    expected_band: C
+    source: '9702 Section 8.1: stationary waves on string (iKnow-authored)'
+  - id: g11
+    concept: stationary_waves
+    question: >-
+      A closed resonance tube of length 0.85 m has first resonance at
+      100 Hz. Find the speed of sound and the next resonance frequency.
+    student_answer: >-
+      L = λ/4, λ = 3.40 m, v = 340 m/s. Closed tube only has odd harmonics,
+      so next is f₃ = 300 Hz. Node at closed end, antinode at open end.
+    expected_band: B
+    source: '9702 Section 8.1: resonance tube (iKnow-authored)'
+  - id: g12
+    concept: interference_diffraction
+    question: >-
+      In a double-slit experiment, 590 nm light produces fringes 2.0 mm
+      apart on a screen 1.5 m away. Find the slit separation.
+    student_answer: >-
+      a = λD/x = (590 × 10⁻⁹)(1.5)/(2.0 × 10⁻³) = 4.43 × 10⁻⁴ m = 0.443 mm.
+    expected_band: C
+    source: '9702 Section 8.3: double-slit formula (iKnow-authored)'
+  - id: g13
+    concept: interference_diffraction
+    question: >-
+      A diffraction grating with 300 lines/mm is illuminated with 633 nm
+      light. Find the first two maximum angles and the maximum order. What
+      happens with 600 lines/mm?
+    student_answer: >-
+      d = 3333 nm. θ₁ = arcsin(633/3333) = 10.9°. θ₂ = arcsin(1266/3333)
+      = 22.3°. n_max = 5. With 600 lines/mm: d = 1667 nm, n_max = 2. Finer
+      grating gives wider spread and fewer orders.
+    expected_band: A
+    source: '9702 Section 8.4: diffraction grating (iKnow-authored)'
+  - id: g14
+    concept: interference_diffraction
+    question: >-
+      Two coherent sources emit wavelength 3.0 cm. A detector is 12 m from
+      one and 9.0 m from the other. Is the detector at a maximum or minimum?
+      Find the next maximum position.
+    student_answer: >-
+      Path difference = 3.0 m = 100λ, constructive maximum. Moving λ/2 =
+      1.5 cm gives 100.5λ (minimum). Next maximum: move λ = 3.0 cm, giving
+      101λ. Coherence is essential — constant phase difference keeps the
+      interference pattern stable.
+    expected_band: A*
+    source: '9702 Section 8.3: path difference and coherence (iKnow-authored)'
+  - id: g15
+    concept: progressive_waves
+    question: >-
+      Derive the wave equation v = fλ from first principles and explain
+      why I ∝ A².
+    student_answer: >-
+      One wavelength passes in one period: v = λ/T = λf. Intensity ∝ A²
+      because particle KE = ½mv² with v_max = ωA, so energy per particle
+      ∝ A², and intensity (power/area) carries this energy at wave speed.
+    expected_band: A*
+    source: '9702 Section 7.1: derivation and intensity (iKnow-authored)'

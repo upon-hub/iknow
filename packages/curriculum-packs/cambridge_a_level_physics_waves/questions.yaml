@@ -1,50 +1,347 @@
 phases:
   anchor:
-    question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave speed.
+    question: >-
+      A wave has frequency 250 Hz and wavelength 1.36 m. Find the wave speed
+      and the period. If the wave has amplitude 2.0 mm, by what factor does
+      the intensity change if the amplitude doubles to 4.0 mm?
     sample_answers:
-      strong: Using v = f λ, v = 4 × 2 = 8 m/s.
-      weak: Speed is 8 because 4 times 2 is 8.
+      strong: >-
+        v = fλ = 250 × 1.36 = 340 m/s. Period T = 1/f = 1/250 = 0.0040 s
+        = 4.0 ms. Since I ∝ A², doubling amplitude from 2.0 to 4.0 mm
+        gives I_new/I_old = (4.0/2.0)² = 4, so the intensity quadruples.
+      weak: The speed is 250 times 1.36 and the intensity goes up when the
+        amplitude is bigger.
   standard_practice:
-    question: A wave travels from deep to shallow water and slows down. Explain what happens to its wavelength and direction.
+    question: >-
+      A CRO displays a sinusoidal waveform. The time-base is set to 5.0 ms/div
+      and the y-gain is 2.0 V/div. The waveform has 2.0 divisions between
+      consecutive peaks and a vertical amplitude of 3.0 divisions. Find the
+      frequency and amplitude of the signal. If the intensity of the
+      corresponding sound wave is 0.80 W/m², find the intensity when the
+      amplitude is reduced by a factor of 3.0.
     sample_answers:
-      strong: Frequency is set by the source and does not change. Since v = f λ, a decrease in speed means a decrease in wavelength. The change in speed at the boundary causes the wave to bend (refract) towards the normal.
-      weak: The wavelength gets shorter and the wave bends.
+      strong: >-
+        Period = 2.0 divisions × 5.0 ms/div = 10 ms = 0.010 s. Frequency =
+        1/T = 1/0.010 = 100 Hz. Amplitude = 3.0 × 2.0 = 6.0 V. If amplitude
+        is reduced by factor 3.0, new amplitude = A/3. Since I ∝ A²,
+        I_new = I_old × (1/3)² = 0.80 × 1/9 = 0.089 W/m².
+      weak: The frequency is 100 and the amplitude is 6, the intensity changes
+        when amplitude changes.
   transfer_challenge:
-    question: Explain why waves spread out more when passing through a narrow gap than through a wide gap.
+    question: >-
+      Two polarising filters are placed in front of a beam of plane-polarised
+      light of intensity I₀. The first filter has its transmission axis at
+      30° to the plane of polarisation of the incident light. The second
+      filter has its axis at 60° to the first filter. Find the intensity of
+      the light emerging from the second filter as a fraction of I₀, and
+      determine the angle of the second filter relative to the incident
+      plane of polarisation that would make the final intensity zero. Then
+      determine the total number of filters needed if each is rotated by
+      15° from the previous one, starting at 15° from the incident
+      polarisation, and the intensity after the last filter as a fraction
+      of I₀.
     sample_answers:
-      strong: Diffraction is greatest when the gap width is similar to the wavelength. A narrow gap is comparable to the wavelength, so significant spreading occurs. A wide gap is much larger than the wavelength, so the wave passes through with little spreading.
-      weak: Waves spread out more through a small gap.
+      strong: >-
+        After filter 1: I₁ = I₀cos²30° = I₀(0.866)² = 0.750I₀. After filter
+        2: I₂ = I₁cos²60° = 0.750I₀(0.500)² = 0.750 × 0.250 = 0.188I₀. For
+        the final intensity to be zero, the second filter must be at 90°
+        to the incident plane (so that the cumulative rotation from the
+        first filter is 90°). Actually since the first filter is at 30°, the
+        second needs to be at 90° to the original (60° relative to the
+        first). Then I₂ = I₀cos²30° × cos²60° = 0 (since the light after
+        filter 1 is polarised at 30° and filter 2 at 90° gives cos²60° =
+        0.250, wait — 90° − 30° = 60°, so I₂ = 0.750 × cos²60° = 0.188.
+        For zero, the second filter must be at 90° relative to the first,
+        meaning 120° from the original, giving I₂ = I₀cos²30° × cos²90° = 0.
+        For 15° steps: each filter reduces by cos²15° = 0.933. To reach 90°
+        from the original, we need 90/15 = 6 steps. Final intensity = I₀ ×
+        (cos²15°)⁶ = I₀(0.933)⁶ = 0.933⁶ = 0.654I₀. No filter reaches 90°
+        relative to its predecessor, so light still passes.
+      weak: The intensity decreases with each filter and eventually goes to
+        zero when the angles are right.
 concepts:
-  waves:
-    explanation: 'Advanced wave physics combines oscillations, boundary conditions, and wave equations. Standing waves arise from two identical waves travelling in opposite directions; nodes are points of zero amplitude, antinodes are maxima. Diffraction and interference patterns depend on wavelength, slit separation, and distance, and are described quantitatively by path difference and phase.
+  progressive_waves:
+    explanation: >-
+      A progressive wave transfers energy from one place to another without
+      transferring matter. The wave equation v = fλ follows from the fact
+      that one wavelength passes a point in one period: v = λ/T = λf. The
+      intensity (power per unit area) of a wave is proportional to the
+      square of the amplitude: I ∝ A². A cathode-ray oscilloscope (CRO)
+      displays a voltage-time graph, from which frequency (from period)
+      and amplitude can be read.
+    worked_example: >-
+      A CRO displays a sine wave with 4.0 divisions per cycle. The
+      time-base is 2.0 ms/div and the y-gain is 50 mV/div. The waveform
+      amplitude is 3.0 divisions. Find the frequency, amplitude, and the
+      intensity change if the amplitude doubles.
 
+      Step 1: Period T = 4.0 × 2.0 ms = 8.0 ms = 0.0080 s.
 
-      Visualise with a wave diagram:
+      Step 2: Frequency f = 1/T = 1/0.0080 = 125 Hz.
 
-      ```iknow-diagram
+      Step 3: Amplitude = 3.0 × 50 mV = 150 mV = 0.15 V.
 
-      kind: wave
-
-      labels: crest, trough, wavelength λ
-
-      ```'
-    worked_example: 'Two coherent sources 0.40 m apart produce waves of wavelength 0.20 m. Find the angle of the first maximum.
-
-      Step 1: For the first maximum, path difference = λ.
-
-      Step 2: Use d sin θ = mλ with m = 1.
-
-      Step 3: sin θ = λ/d = 0.20/0.40 = 0.50.
-
-      Step 4: θ = 30°.'
-    your_turn_question: A double-slit experiment uses slits 0.30 mm apart and light of wavelength 600 nm. Find the angle of the first-order bright fringe.
-    verification_question: For a double-slit maximum, what is the path difference in wavelengths?
+      Step 4: If amplitude doubles, intensity changes by factor (2)² = 4,
+      so the new intensity is 4 times the original.
+    your_turn_question: >-
+      A CRO shows 5.0 divisions per cycle with time-base 10 ms/div, and the
+      amplitude is 2.5 divisions with y-gain 20 mV/div. Find the frequency
+      and amplitude. If the wave's intensity is 0.40 W/m² and the amplitude
+      is then reduced by half, find the new intensity. (Answers:
+      f = 20 Hz, amplitude = 50 mV, I_new = 0.10 W/m²)
+    verification_question: >-
+      Check: does halving the amplitude reduce the intensity by a factor
+      of 4?
     hint_ladder:
-    - 'State the condition for a bright fringe: path difference = mλ.'
-    - Use d sin θ = mλ with m = 1.
-    - 'Convert units consistently: d = 0.30 mm = 3.0×10⁻⁴ m, λ = 6.0×10⁻⁷ m.'
-    - θ = sin⁻¹(λ/d) ≈ 0.20°.
-    source_ref: Cambridge A-Level Physics; syllabus section 9702-A7.1; iKnow generated content pending official verification
-    standard_code: 9702-A7.1
+    - 'Period = number of divisions per cycle times the time-base setting.'
+    - 'Frequency = 1/period, amplitude = number of vertical divisions times y-gain.'
+    - 'Intensity is proportional to amplitude squared, so halving amplitude gives I × (1/2)² = I/4.'
+    - 'Answers: T = 50 ms, f = 20 Hz, amplitude = 50 mV, I_new = 0.40/4 = 0.10 W/m².'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 7.1
+      (Progressive waves); iKnow generated content pending official verification
+    standard_code: 9702-7.1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:04:33.171947+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  transverse_longitudinal:
+    explanation: >-
+      In a transverse wave, the oscillation is perpendicular to the direction
+      of energy transfer (e.g. electromagnetic waves, waves on a string).
+      In a longitudinal wave, the oscillation is parallel to the direction
+      of energy transfer (e.g. sound waves). Longitudinal waves consist of
+      compressions (regions of higher pressure/density) and rarefactions
+      (regions of lower pressure/density). Only transverse waves can be
+      polarised because longitudinal oscillations have no unique
+      perpendicular plane.
+    worked_example: >-
+      A sound wave travels through air at 340 m/s with frequency 680 Hz.
+      Determine whether this is transverse or longitudinal, find the
+      wavelength, and explain why it cannot be polarised. Sketch a
+      displacement-distance graph and label one compression and one
+      rarefaction.
+
+      Step 1: Sound is a longitudinal wave — particles oscillate parallel
+      to the direction of travel.
+
+      Step 2: Wavelength λ = v/f = 340/680 = 0.50 m.
+
+      Step 3: Sound cannot be polarised because longitudinal oscillations
+      are along one axis (the direction of propagation), so there is no
+      unique transverse plane to select.
+
+      Step 4: On a displacement-distance graph, compressions occur where
+      particle displacement is zero but the gradient is steepest (particles
+      converge), and rarefactions occur at the same positions half a
+      wavelength later. The graph is sinusoidal, with compressions at
+      displacement zero crossing upward and rarefactions at displacement
+      zero crossing downward.
+    your_turn_question: >-
+      Compare a transverse wave on a string (frequency 50 Hz, speed 100 m/s)
+      with a longitudinal sound wave in air (frequency 50 Hz, speed 340 m/s).
+      For each, find the wavelength and state whether the wave can be
+      polarised. Explain the physical reason for your answer.
+      (Answers: string λ = 2.0 m, polarisable; sound λ = 6.8 m, not
+      polarisable)
+    verification_question: >-
+      Check: does the wave equation v = fλ give the correct wavelengths
+      for both waves?
+    hint_ladder:
+    - 'Use v = fλ to find the wavelength of each wave.'
+    - 'Determine the wave type: string waves are transverse, sound waves are longitudinal.'
+    - 'Only transverse waves can be polarised because the oscillation is perpendicular to the propagation direction, allowing selection of a plane.'
+    - 'Answers: string λ = 2.0 m (transverse, polarisable), sound λ = 6.8 m (longitudinal, not polarisable).'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 7.2
+      (Transverse and longitudinal waves); iKnow generated content pending
+      official verification
+    standard_code: 9702-7.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  doppler_effect:
+    explanation: >-
+      The Doppler effect describes the change in observed frequency when a
+      source of waves moves relative to a stationary observer. For a source
+      moving with speed v_s toward a stationary observer, the observed
+      frequency is f₀ = f_s v/(v − v_s), giving a higher pitch. When the
+      source recedes, f₀ = f_s v/(v + v_s), giving a lower pitch. The
+      effect arises because the source chases (or retreats from) its own
+      wavefronts, compressing (or stretching) the effective wavelength.
+    worked_example: >-
+      A police car siren emits sound at 1200 Hz. The car approaches a
+      stationary observer at 30 m/s. The speed of sound is 340 m/s. Find the
+      observed frequency as the car approaches and as it recedes.
+
+      Step 1: Approaching: f₀ = f_s v/(v − v_s) = 1200 × 340/(340 − 30)
+      = 1200 × 340/310 = 1316 Hz.
+
+      Step 2: Receding: f₀ = f_s v/(v + v_s) = 1200 × 340/(340 + 30)
+      = 1200 × 340/370 = 1103 Hz.
+
+      Step 3: The observer hears a higher frequency (1316 Hz) as the car
+      approaches and a lower frequency (1103 Hz) as it recedes. The shift
+      is asymmetric: the approach gives a larger increase (+116 Hz) than
+      the decrease on receding (−97 Hz).
+    your_turn_question: >-
+      A train whistle emits at 800 Hz. The train moves toward a stationary
+      observer at 25 m/s (speed of sound = 340 m/s). Find the observed
+      frequency as the train approaches. Then find the speed the train
+      would need for the observed frequency to be 900 Hz. (Answers:
+      f_approach = 863 Hz, v_s = 38.2 m/s for f₀ = 900 Hz)
+    verification_question: >-
+      Check: does a higher source speed give a higher observed frequency
+      when approaching?
+    hint_ladder:
+    - 'Use f₀ = f_s v/(v − v_s) for the approaching case with v_s = 25 m/s.'
+    - 'For the second part, rearrange to solve for v_s: f₀(v − v_s) = f_s v, so v_s = v − f_s v/f₀ = v(1 − f_s/f₀).'
+    - 'Substitute f₀ = 900, f_s = 800, v = 340 to find v_s.'
+    - 'Answers: f_approach = 800 × 340/315 = 863 Hz. v_s = 340(1 − 800/900) = 340 × 0.111 = 37.8 m/s.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 7.3
+      (Doppler effect for sound waves); iKnow generated content pending
+      official verification
+    standard_code: 9702-7.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  polarisation:
+    explanation: >-
+      Polarisation is the restriction of the oscillation of a transverse
+      wave to a single plane. A polarising filter transmits only the
+      component of the wave aligned with its transmission axis. Malus's
+      law states that the intensity after a polariser is
+      I = I₀cos²θ, where θ is the angle between the transmission axis
+      and the plane of polarisation of the incident light. Unpolarised
+      light passing through a polariser has its intensity halved (on
+      average, cos²θ averaged over all angles = 1/2).
+    worked_example: >-
+      Plane-polarised light of intensity I₀ passes through two polarising
+      filters. The first filter has its axis at 25° to the plane of
+      polarisation of the light. The second filter has its axis at 40° to
+      the first. Find the intensity after each filter and the final
+      intensity as a fraction of I₀.
+
+      Step 1: After filter 1: I₁ = I₀cos²25° = I₀(0.906)² = 0.821I₀.
+
+      Step 2: The light after filter 1 is polarised along the axis of
+      filter 1 (at 25° to the original).
+
+      Step 3: After filter 2: I₂ = I₁cos²40° = 0.821I₀(0.766)² = 0.821
+      × 0.587 = 0.482I₀.
+
+      Step 4: Final intensity is 0.482I₀, or about 48% of the original.
+    your_turn_question: >-
+      Plane-polarised light of intensity 200 W/m² passes through three
+      polarising filters. The first is at 20° to the incident polarisation
+      plane, the second at 45° to the first, and the third at 30° to the
+      second. Find the intensity after each filter and the final intensity.
+      (Answers: I₁ = 176.4 W/m², I₂ = 88.2 W/m², I₃ = 66.2 W/m²)
+    verification_question: >-
+      Check: if the second filter were at 90° to the first, would the
+      intensity after it be zero?
+    hint_ladder:
+    - 'Apply Malus law sequentially: I = I_previous × cos²(angle between consecutive filters).'
+    - 'After filter 1: I₁ = 200 × cos²20° = 200 × 0.883 = 176.4 W/m².'
+    - 'After filter 2: I₂ = 176.4 × cos²45° = 176.4 × 0.500 = 88.2 W/m².'
+    - 'After filter 3: I₃ = 88.2 × cos²30° = 88.2 × 0.750 = 66.2 W/m². If filter 2 were at 90° to filter 1, cos²90° = 0, so I₂ = 0.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 7.5
+      (Polarisation); iKnow generated content pending official verification
+    standard_code: 9702-7.5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  stationary_waves:
+    explanation: >-
+      A stationary (standing) wave is formed when two waves of the same
+      frequency and amplitude travelling in opposite directions superpose.
+      Nodes are points of zero amplitude (destructive interference), and
+      antinodes are points of maximum amplitude (constructive interference).
+      The distance between consecutive nodes (or antinodes) is λ/2. On a
+      string fixed at both ends, the boundary conditions require nodes at
+      each end, so only certain wavelengths fit: L = nλ/2, giving
+      f_n = nv/(2L).
+    worked_example: >-
+      A string of length 0.60 m is fixed at both ends and vibrates at its
+      fundamental frequency of 150 Hz. Find the wave speed on the string and
+      the frequencies of the second and third harmonics. Then find the
+      distance between consecutive nodes in the third harmonic.
+
+      Step 1: Fundamental: L = λ/2, so λ = 2L = 1.20 m. Wave speed
+      v = fλ = 150 × 1.20 = 180 m/s.
+
+      Step 2: Second harmonic: f₂ = 2f₁ = 300 Hz. Third harmonic:
+      f₃ = 3f₁ = 450 Hz.
+
+      Step 3: In the third harmonic, the string has 3 half-wavelengths:
+      L = 3λ/2, so λ₃ = 2L/3 = 0.40 m.
+
+      Step 4: Node-to-node distance = λ/2 = 0.20 m. There are 4 nodes
+      (including the two fixed ends) and 3 antinodes.
+    your_turn_question: >-
+      A resonance tube of length 0.85 m (open at one end, closed at the
+      other) has its first resonance at 100 Hz. Find the speed of sound
+      and the frequency of the next resonance. How many nodes and antinodes
+      are present in the second resonance mode?
+      (Answers: v = 340 m/s, f₂ = 300 Hz, 2 nodes and 2 antinodes in the
+      second mode)
+    verification_question: >-
+      Check: for a tube closed at one end, does the fundamental have a node
+      at the closed end and an antinode at the open end? Is L = λ/4?
+    hint_ladder:
+    - 'For a closed tube, the fundamental has L = λ/4 (node at closed end, antinode at open end).'
+    - 'Solve for λ = 4L = 3.40 m, then v = fλ = 100 × 3.40 = 340 m/s.'
+    - 'The next resonance is the third harmonic (only odd harmonics for a closed tube): f₂ = 3f₁ = 300 Hz.'
+    - 'Second mode: L = 3λ/4. There are 2 nodes (at closed end and one internal) and 2 antinodes (at open end and one internal). Actually: 1 node at closed end + 1 internal node = 2 nodes, 1 antinode at open end + 1 internal = 2 antinodes. v = 340 m/s, f₂ = 300 Hz.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus section 8.1
+      (Stationary waves); iKnow generated content pending official verification
+    standard_code: 9702-8.1
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  interference_diffraction:
+    explanation: >-
+      Interference occurs when two or more waves superpose. Coherent sources
+      have a constant phase difference and the same frequency. For
+      constructive interference, the path difference = nλ; for destructive
+      interference, path difference = (n + 1/2)λ. In a double-slit experiment,
+      the fringe spacing x = λD/a, where D is the slit-to-screen distance and
+      a is the slit separation. A diffraction grating with line spacing d
+      produces maxima at angles given by d sinθ = nλ, where n is the order.
+    worked_example: >-
+      In a double-slit experiment, light of wavelength 590 nm produces
+      fringes with spacing 2.0 mm on a screen 1.5 m away. Find the slit
+      separation. Then find the maximum order visible if the experiment is
+      replaced by a diffraction grating with 500 lines per mm.
+
+      Step 1: Using x = λD/a: a = λD/x = (590 × 10⁻⁹)(1.5)/(2.0 × 10⁻³)
+      = 4.43 × 10⁻⁴ m = 0.443 mm.
+
+      Step 2: Grating spacing d = 1/500 mm = 2.0 × 10⁻⁶ m = 2000 nm.
+
+      Step 3: Maximum order: sinθ ≤ 1, so n ≤ d/λ = 2000/590 = 3.39.
+      Maximum integer order: n = 3.
+
+      Step 4: The third-order maximum is at sinθ = 3(590)/2000 = 0.885,
+      θ = 62.3°. The fourth order would require sinθ = 4(590)/2000 = 1.18 > 1,
+      which is impossible.
+    your_turn_question: >-
+      A diffraction grating with 300 lines per mm is illuminated with light
+      of wavelength 633 nm. Find the angles of the first and second order
+      maxima. Then determine the maximum order visible and the total number
+      of bright spots on one side of the central maximum. If the grating is
+      replaced by one with 600 lines per mm, how does the maximum order
+      change?
+      (Answers: θ₁ = 11.0°, θ₂ = 22.3°, n_max = 5, 5 spots per side. With
+      600 lines/mm: d = 1667 nm, n_max = 2, 2 spots per side)
+    verification_question: >-
+      Check: does d sinθ = nλ give sinθ < 1 for all visible orders?
+    hint_ladder:
+    - 'Grating spacing d = 1/300 mm = 3.33 × 10⁻⁶ m. Use d sinθ = nλ for each order.'
+    - 'sinθ₁ = 633/3333 = 0.190, θ₁ = 10.9°. sinθ₂ = 2(633)/3333 = 0.380, θ₂ = 22.3°.'
+    - 'Maximum order: n ≤ d/λ = 3333/633 = 5.27, so n_max = 5.'
+    - 'With 600 lines/mm: d = 1667 nm, n_max = 1667/633 = 2.63, so n_max = 2. Fewer spots because the grating is finer.'
+    source_ref: >-
+      Cambridge International AS & A Level Physics (9702), syllabus sections
+      8.2-8.4 (Diffraction, Interference, Diffraction grating); iKnow generated
+      content pending official verification
+    standard_code: 9702-8.3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

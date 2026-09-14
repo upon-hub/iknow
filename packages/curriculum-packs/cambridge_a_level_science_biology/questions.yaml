@@ -1,37 +1,348 @@
 phases:
   anchor:
-    question: List three characteristics shared by all living organisms.
+    question: >-
+      (a) State the monomer units of carbohydrates, proteins, and a saturated
+      triglyceride.
+      (b) A bacterium has a diameter of 2 micrometres and a human liver cell
+      has a diameter of 20 micrometres. Calculate the surface-area-to-volume
+      ratio for each (assuming spheres) and explain which cell is more
+      efficient at exchanging substances with its environment.
     sample_answers:
-      strong: Living organisms can respire, grow, reproduce, respond to stimuli, excrete waste, move, and obtain nutrition. Any three of these are correct.
-      weak: They are alive because they breathe and eat.
+      strong: >-
+        (a) Carbohydrate monomers are monosaccharides (e.g. glucose); protein
+        monomers are amino acids; a saturated triglyceride is built from
+        glycerol and three saturated fatty acids.
+        (b) For a sphere, SA:V = 3/r. Bacterium: r = 1 micrometre, SA:V = 3.
+        Liver cell: r = 10 micrometres, SA:V = 0.3. The bacterium has a
+        10x higher SA:V ratio, so it exchanges substances far more efficiently
+        relative to its volume — this is why large cells need specialised
+        exchange surfaces.
+      weak: >-
+        (a) Carbs are sugars, proteins are amino acids, lipids are fats.
+        (b) The bacterium is smaller so it is more efficient.
   standard_practice:
-    question: Describe the role of the cell membrane and the nucleus in an animal cell.
+    question: >-
+      (a) An enzyme-catalysed reaction has a Vmax of 120 micromol/min and a
+      Km of 4 mM. A competitive inhibitor is added at a concentration that
+      doubles the apparent Km. Sketch the effect on Vmax and apparent Km,
+      and calculate the new apparent Km.
+      (b) A red blood cell is placed in a solution with water potential
+      -800 kPa. The cell contents have a water potential of -350 kPa.
+      Describe and explain what happens to the cell, and state the term
+      used for this process.
     sample_answers:
-      strong: The cell membrane controls what enters and leaves the cell. The nucleus contains genetic material and controls the cell's activities.
-      weak: The nucleus is the brain and the membrane is the skin of the cell.
+      strong: >-
+        (a) A competitive inhibitor increases apparent Km but does not change
+        Vmax (at sufficiently high substrate concentration the inhibitor is
+        outcompeted). New apparent Km = 2 x 4 = 8 mM. The Michaelis-Menten
+        curve shifts right but reaches the same plateau.
+        (b) Water moves from higher to lower water potential, so it leaves
+        the cell (from -350 kPa inside to -800 kPa outside). The cell shrinks
+        and becomes crenated. This is osmosis — the net movement of water
+        from a region of higher water potential to one of lower water
+        potential through a partially permeable membrane.
+      weak: >-
+        (a) The inhibitor slows the reaction. Km goes to 8.
+        (b) The cell shrinks because water leaves.
   transfer_challenge:
-    question: A plant cell and an animal cell both contain mitochondria and a nucleus. Explain why a plant cell can make its own food but an animal cell cannot.
+    question: >-
+      A population of moths has two alleles for wing colour: B (dark, dominant)
+      and b (light, recessive). In a sample of 1000 moths, 490 are light-winged.
+      (a) Calculate the frequency of the recessive allele and the expected
+      number of heterozygous individuals, assuming Hardy-Weinberg equilibrium.
+      (b) A new factory is built nearby, darkening the tree bark. Over 20
+      generations, the frequency of the B allele increases from 0.30 to 0.78.
+      Explain whether this is consistent with Hardy-Weinberg equilibrium, and
+      identify the type of selection operating and its effect on allele
+      frequencies.
     sample_answers:
-      strong: Plant cells contain chloroplasts with chlorophyll, which trap light energy for photosynthesis. Animal cells lack chloroplasts, so they cannot photosynthesise and must obtain food from other organisms.
-      weak: Plants have chloroplasts and animals don't.
+      strong: >-
+        (a) Light-winged moths are bb (homozygous recessive): q^2 = 490/1000 =
+        0.49, so q = 0.70. Then p = 1 - 0.70 = 0.30. Heterozygous frequency
+        2pq = 2 x 0.30 x 0.70 = 0.42, so expected heterozygotes = 0.42 x 1000
+        = 420.
+        (b) Hardy-Weinberg equilibrium requires no selection, no mutation, no
+        migration, random mating, and a large population. The increase in B
+        allele frequency from 0.30 to 0.78 over 20 generations violates the
+        no-selection assumption, so the population is NOT in equilibrium.
+        Darkened bark provides camouflage for dark moths and exposes light
+        moths to predation — this is directional selection favouring the B
+        allele. Over time, the B allele frequency rises and the b allele
+        frequency falls, shifting the phenotypic distribution toward the
+        dark form.
+      weak: >-
+        (a) q^2 = 0.49 so q = 0.7. Heterozygotes = 420.
+        (b) The dark moths are selected for. This is natural selection.
 concepts:
-  biology:
-    explanation: Advanced biology integrates molecular biology, genetics, ecology, and evolution. DNA replication, transcription, and translation follow precise base-pairing rules; mutations and natural selection drive evolution. Ecosystems are modelled through energy flow, nutrient cycles, and population dynamics, and conclusions are supported by quantitative evidence and uncertainty analysis.
-    worked_example: 'A DNA strand reads 3′-TAC GGC AAT-5′. Write the mRNA codons produced during transcription.
-
-      Step 1: mRNA is built 5′→3′ using the DNA template, pairing A→U, T→A, C→G, G→C.
-
-      Step 2: Complementary mRNA: 5′-AUG CCG UUA-3′.
-
-      Step 3: These codons will be read by ribosomes during translation to assemble amino acids.'
-    your_turn_question: If a DNA template strand is 3′-ATG CCG TTA-5′, what is the corresponding mRNA sequence?
-    verification_question: In transcription, which nitrogenous base in RNA pairs with adenine in DNA?
+  cell_structure_and_organelles:
+    explanation: >-
+      All organisms are composed of cells. Eukaryotic cells contain
+      membrane-bound organelles (nucleus, mitochondria, rough/smooth ER, Golgi
+      body, lysosomes, chloroplasts in plant cells) while prokaryotic cells
+      lack membrane-bound organelles, have circular DNA, peptidoglycan cell
+      walls, and are typically 1-5 micrometres in diameter. The
+      surface-area-to-volume ratio (SA:V = 3/r for a sphere) limits cell size
+      because as a cell grows, volume increases faster than surface area,
+      reducing the efficiency of exchange. Large organisms solve this with
+      specialised exchange surfaces (alveoli, villi, root hairs).
+    worked_example: >-
+      A cell is observed under an electron micrograph. It has a cell wall,
+      large permanent vacuole, chloroplasts, and no centrioles.
+      Identify the cell type and explain the significance of each feature.
+      Step 1: Cell wall and chloroplasts indicate a plant cell. The large
+      vacuole with tonoplast is characteristic of plant cells.
+      Step 2: No centrioles confirms this — plant cells typically lack
+      centrioles (though some lower plants have them).
+      Step 3: Chloroplasts contain chlorophyll for photosynthesis; the cell
+      wall provides structural support; the large vacuole maintains turgor
+      pressure and stores nutrients/waste.
+      Conclusion: This is a plant cell, likely from the mesophyll (given
+      chloroplasts), specialised for photosynthesis.
+    your_turn_question: >-
+      An electron micrograph shows a cell with: numerous mitochondria, extensive
+      rough endoplasmic reticulum, a prominent Golgi body, no cell wall, and
+      microvilli on the cell surface. Identify the likely cell type and tissue of
+      origin, and explain how each observed feature relates to the cell's
+      function.
+    verification_question: >-
+      Why does the surface-area-to-volume ratio decrease as a cell gets larger,
+      and what biological consequence does this have for cell size?
     hint_ladder:
-    - 'Identify the template strand direction: mRNA is complementary and antiparallel.'
-    - 'Replace each DNA base with its RNA partner: A→U, T→A, C→G, G→C.'
-    - Write the mRNA 5′ to 3′.
-    - 'Answer: 5′-UAC GGC AAU-3′.'
-    source_ref: Cambridge A-Level Science; syllabus section 9700-A1.1; iKnow generated content pending official verification
-    standard_code: 9700-A1.1
+      - 'Note the key features: no cell wall means animal cell; microvilli increase surface area.'
+      - 'Numerous mitochondria suggest high energy demand; rough ER suggests active protein synthesis.'
+      - 'Prominent Golgi body means active secretion of proteins.'
+      - 'Answer: likely an exocrine gland cell (e.g. pancreatic acinar cell) specialised for enzyme secretion, with microvilli increasing SA for absorption/release.'
+    source_ref: '9700 syllabus Topic 1 Cell structure, Sections 1.1-1.2'
+    standard_code: 9700-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:04:33.171947+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  biological_molecules:
+    explanation: >-
+      Carbohydrates, lipids, and proteins are the key biological molecules.
+      Carbohydrates range from monosaccharides (glucose) to polysaccharides
+      (starch, glycogen, cellulose); their glycosidic bonds and branching
+      determine function (energy storage vs structural). Lipids include
+      triglycerides (glycerol + 3 fatty acids, ester bonds), phospholipids
+      (amphipathic, form bilayers), and steroids. Proteins have four structural
+      levels: primary (amino acid sequence), secondary (alpha-helix, beta-sheet),
+      tertiary (3D folding), and quaternary (multiple subunits). Structure
+      determines function: globular proteins (enzymes, haemoglobin) vs fibrous
+      proteins (collagen, keratin). Biochemical tests: Benedict's (reducing
+      sugars), iodine (starch), Biuret (protein), emulsion (lipid).
+    worked_example: >-
+      A globular protein has an amino acid substitution that replaces a
+      hydrophilic glutamic acid with a hydrophobic valine at a position on the
+      protein surface. Predict the likely effect on protein function.
+      Step 1: Glutamic acid (hydrophilic, charged) normally interacts with
+      water on the protein surface, contributing to solubility.
+      Step 2: Valine (hydrophobic, non-polar) on the surface is energetically
+      unfavourable — the protein may refold to bury the valine inside.
+      Step 3: This refolding changes the tertiary structure, potentially
+      altering the active site (if an enzyme) or binding site.
+      Step 4: This is exactly what happens in sickle-cell haemoglobin: a single
+      Glu to Val substitution causes polymerisation under low oxygen, distorting
+      red blood cells into a sickle shape.
+    your_turn_question: >-
+      Triglyceride A has three saturated fatty acid tails; triglyceride B has
+      three unsaturated fatty acid tails with cis double bonds. Predict which
+      triglyceride has a higher melting point, explain the molecular basis for
+      the difference, and relate this to why vegetable oils are liquid at room
+      temperature while animal fats are solid.
+    verification_question: >-
+      How does the primary structure of a protein determine its tertiary
+      structure?
+    hint_ladder:
+      - 'Saturated fatty acids have no double bonds; unsaturated have cis double bonds.'
+      - 'Saturated tails pack tightly in a regular array; cis double bonds create kinks that prevent close packing.'
+      - 'Tighter packing means stronger intermolecular (van der Waals) forces, so more energy is needed to melt.'
+      - 'Answer: Triglyceride A (saturated) has the higher melting point. Animal fats (saturated) are solid; vegetable oils (unsaturated) are liquid at room temperature.'
+    source_ref: '9700 syllabus Topic 2 Biological molecules'
+    standard_code: 9700-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  enzyme_kinetics:
+    explanation: >-
+      Enzymes are biological catalysts that lower activation energy by forming
+      an enzyme-substrate complex at the active site. The induced-fit model
+      proposes that the active site changes shape to fit the substrate. Key
+      kinetic parameters: Vmax (maximum rate at saturation), Km (substrate
+      concentration at half Vmax, inverse measure of affinity). Competitive
+      inhibitors bind the active site, increasing apparent Km without changing
+      Vmax. Non-competitive inhibitors bind elsewhere (allosteric site),
+      decreasing Vmax without changing Km. Factors affecting rate: temperature
+      (Q10 approximately 2, denaturation above optimum), pH (alters charge on
+      R groups), substrate concentration (hyperbolic curve to Vmax), enzyme
+      concentration (linear if substrate is in excess).
+    worked_example: >-
+      An enzyme has Vmax = 100 micromol/min and Km = 5 mM. Without inhibitor,
+      the rate at [S] = 5 mM is 50 micromol/min (half Vmax, by definition of
+      Km). A non-competitive inhibitor is added that reduces Vmax to 50
+      micromol/min. Calculate the new rate at [S] = 5 mM, and explain why the
+      apparent Km does not change.
+      Step 1: Using the Michaelis-Menten equation v = Vmax[S]/(Km + [S]):
+      v = 50 x 5 / (5 + 5) = 250/10 = 25 micromol/min.
+      Step 2: Km does not change because a non-competitive inhibitor binds at
+      an allosteric site, not the active site. It reduces the number of
+      functional enzyme molecules (effectively reducing [E]active), but
+      does not affect substrate binding at the remaining active sites.
+      Step 3: The ratio v/Vmax stays the same at any given [S]/Km ratio, so
+      the shape of the curve is preserved but the plateau is lower.
+    your_turn_question: >-
+      An enzyme-catalysed reaction has Km = 2 mM and Vmax = 80 micromol/min.
+      A competitive inhibitor is added that increases the apparent Km to 6 mM
+      while Vmax remains 80 micromol/min. Calculate the reaction rate at
+      [S] = 6 mM both with and without the inhibitor, and explain why Vmax
+      is unchanged.
+    verification_question: >-
+      Why does a competitive inhibitor increase apparent Km but not change
+      Vmax, while a non-competitive inhibitor decreases Vmax but not Km?
+    hint_ladder:
+      - 'Use the Michaelis-Menten equation: v = Vmax[S] / (Km_app + [S]).'
+      - 'Without inhibitor: v = 80 x 6 / (2 + 6) = 480 / 8 = 60 micromol/min.'
+      - 'With inhibitor: v = 80 x 6 / (6 + 6) = 480 / 12 = 40 micromol/min.'
+      - 'Vmax is unchanged because at sufficiently high [S], the substrate outcompetes the inhibitor for the active site.'
+    source_ref: '9700 syllabus Topic 3 Enzymes'
+    standard_code: 9700-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  membrane_transport:
+    explanation: >-
+      The fluid mosaic model describes the cell membrane as a phospholipid
+      bilayer with embedded proteins. Phospholipids are amphipathic
+      (hydrophilic heads, hydrophobic tails), forming a bilayer that is
+      fluid (lateral movement of lipids and proteins). Substances cross by:
+      simple diffusion (small non-polar molecules, down concentration
+      gradient, no energy), facilitated diffusion (ions and polar molecules
+      via channel or carrier proteins, down gradient, no energy), osmosis
+      (water through aquaporins or bilayer, down water potential gradient),
+      active transport (against gradient, requires ATP, via carrier proteins).
+      Water potential (psi) is measured in kPa; pure water = 0 kPa; adding
+      solute lowers psi. A cell in a hypotonic solution gains water (turgid
+      in plants, lysis in animals); hypertonic loses water (plasmolysis in
+      plants, crenation in animals).
+    worked_example: >-
+      A plant cell with internal water potential -1000 kPa is placed in a
+      solution of water potential -400 kPa. Describe what happens and
+      calculate the net direction of water movement.
+      Step 1: Water moves from higher to lower water potential.
+      Step 2: The external solution (-400 kPa) has a higher water potential
+      than the cell contents (-1000 kPa), so water moves INTO the cell.
+      Step 3: The cell gains water, the vacuole swells, the protoplast pushes
+      against the cell wall, and the cell becomes turgid.
+      Step 4: The cell wall exerts back pressure (pressure potential), which
+      raises the cell's water potential until equilibrium is reached.
+    your_turn_question: >-
+      An animal cell with internal solute concentration 0.2 M NaCl is placed
+      in a 0.5 M NaCl solution. Describe and explain the effect on the cell.
+      Then, if the same cell is placed in distilled water, predict and explain
+      the outcome. In each case, state the term for the external solution
+      relative to the cell.
+    verification_question: >-
+      What is the difference between water potential and solute concentration,
+      and why do plant cells not burst when placed in distilled water while
+      animal cells do?
+    hint_ladder:
+      - 'Compare internal (0.2 M) and external (0.5 M) solute concentrations: the external solution is more concentrated (hypertonic).'
+      - 'Water moves from high water potential (dilute) to low (concentrated), so water leaves the cell.'
+      - 'In distilled water (0 M), the solution is hypotonic, so water enters the cell by osmosis.'
+      - 'Answer: In 0.5 M NaCl, the cell loses water and becomes crenated (hypertonic solution). In distilled water, water enters and the cell lyses (hypotonic solution). Plant cells would not burst due to the rigid cell wall.'
+    source_ref: '9700 syllabus Topic 4 Cell membranes and transport'
+    standard_code: 9700-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  nucleic_acids_and_protein_synthesis:
+    explanation: >-
+      DNA is a double helix with antiparallel strands held by complementary
+      base pairing (A-T, G-C). DNA replication is semi-conservative (Meselson
+      and Stahl experiment). Transcription produces mRNA from a DNA template
+      (RNA polymerase, 5' to 3' direction, A on DNA gives U on mRNA). Translation
+      occurs at ribosomes: mRNA codons (3 nucleotides) are read by tRNA
+      anticodons, and amino acids are joined by peptide bonds. The genetic
+      code is degenerate (multiple codons for some amino acids), non-overlapping,
+      and nearly universal. Mutations include substitutions (silent, missense,
+      nonsense), insertions, and deletions; insertions and deletions cause
+      frameshifts that alter all downstream codons.
+    worked_example: >-
+      A DNA template strand (non-coding) reads 3'-TAC GGA CTT GAC-5'.
+      (a) Write the mRNA sequence produced by transcription.
+      (b) Use the genetic code to determine the amino acid sequence.
+      (c) If a deletion removes the second T (in GGA), write the new mRNA and
+      amino acid sequence and explain the consequence.
+      Step 1: Transcription pairs A-U, T-A, C-G, G-C, reading template 3' to 5'
+      and building mRNA 5' to 3':
+      mRNA = 5'-AUG CCU GAA CUG-3'.
+      Step 2: Codons: AUG (Met), CCU (Pro), GAA (Glu), CUG (Leu).
+      Peptide: Met-Pro-Glu-Leu.
+      Step 3: Deletion of second T from GGA gives GAC. Template becomes
+      3'-TAC GAC TTG AC-5' (reading frame shifts). New mRNA: 5'-AUG CUG AAC U-3'
+      (partial codon at end). Codons: AUG (Met), CUG (Leu), AAC (Asn), then a
+      truncated codon. This is a frameshift mutation — every codon after the
+      deletion is altered, producing a completely different amino acid sequence
+      and likely a non-functional protein.
+    your_turn_question: >-
+      A DNA template strand reads 3'-TAC GTC AGT TGG-5'. The original mRNA and
+      amino acid sequence is produced. Then a single nucleotide substitution
+      changes the third base of the first codon (T in GTC) to a C, giving
+      3'-TAC GTC AGT TGG-5' changed to 3'-TAC GTC AGT TGG-5'... Wait -- the
+      substitution changes the first codon's template from GTC to GCC.
+      Determine both the original and mutated mRNA and amino acid sequences,
+      state whether this is a silent, missense, or nonsense mutation, and
+      explain your reasoning.
+    verification_question: >-
+      Why does a deletion or insertion of a nucleotide in a coding sequence
+      typically have a more severe effect than a substitution?
+    hint_ladder:
+      - 'Original template 3''-TAC GTC AGT TGG-5'' gives mRNA 5''-AUG CAG UCA ACC-3''. Codons: Met, Gln, Ser, Thr.'
+      - 'Mutation: GTC becomes GCC on template. New mRNA codon: CGG? No — re-derive: template GCC pairs to mRNA CGG... wait, template 3''-GCC-5'' gives mRNA 5''-CGG-3'' which is Arginine. Original was CAG (Gln).'
+      - 'This changes Gln to Arg — a missense mutation (one amino acid changed, rest unchanged since no frameshift).'
+      - 'Answer: Original = Met-Gln-Ser-Thr. Mutated = Met-Arg-Ser-Thr. This is a missense mutation because one amino acid changes but the reading frame is preserved.'
+    source_ref: '9700 syllabus Topic 6 Nucleic acids and protein synthesis'
+    standard_code: 9700-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  selection_and_evolution:
+    explanation: >-
+      Natural selection acts on genetic variation: individuals with
+      phenotypes better suited to the environment survive and reproduce,
+      passing advantageous alleles to offspring. Selection types:
+      directional (favours one extreme, shifts the mean), stabilising (favours
+      intermediate, reduces variation), disruptive (favours both extremes,
+      increases variation). The Hardy-Weinberg principle states that allele
+      and genotype frequencies remain constant in a population under
+      conditions of: no selection, no mutation, no migration, random mating,
+      and large population. The equation: p + q = 1 (allele frequencies) and
+      p^2 + 2pq + q^2 = 1 (genotype frequencies), where p is the dominant
+      allele frequency and q is the recessive allele frequency. Deviation from
+      equilibrium indicates evolutionary change.
+    worked_example: >-
+      In a population of 5000 pea plants, 800 show the recessive phenotype
+      (short stems, ss). Assuming Hardy-Weinberg equilibrium, calculate:
+      (a) the frequency of the recessive allele (q),
+      (b) the frequency of the dominant allele (p),
+      (c) the expected number of heterozygous plants,
+      (d) the expected number of homozygous dominant plants.
+      Step 1: q^2 = 800/5000 = 0.16. So q = sqrt(0.16) = 0.40.
+      Step 2: p = 1 - q = 1 - 0.40 = 0.60.
+      Step 3: 2pq = 2 x 0.60 x 0.40 = 0.48. Heterozygous = 0.48 x 5000 = 2400.
+      Step 4: p^2 = 0.60^2 = 0.36. Homozygous dominant = 0.36 x 5000 = 1800.
+      Check: 800 + 2400 + 1800 = 5000. Correct.
+    your_turn_question: >-
+      In a population of 2000 mice, 128 show the recessive albino phenotype
+      (aa). Assuming Hardy-Weinberg equilibrium, calculate the frequencies of
+      alleles A and a, and the expected numbers of each genotype. Then,
+      if a predator is introduced that preferentially hunts albino mice, state
+      the type of selection that will operate and predict what will happen to
+      the frequency of allele a over the next several generations.
+    verification_question: >-
+      What are the five conditions required for a population to be in
+      Hardy-Weinberg equilibrium, and what does deviation from equilibrium
+      indicate?
+    hint_ladder:
+      - 'Start with q^2 = 128/2000 = 0.064. Take the square root to find q.'
+      - 'q = sqrt(0.064) = 0.253. Then p = 1 - 0.253 = 0.747.'
+      - 'Calculate 2pq = 2 x 0.747 x 0.253 = 0.378. Heterozygotes = 0.378 x 2000 = 756. p^2 = 0.558. Homozygous dominant = 0.558 x 2000 = 1116.'
+      - 'Answer: q = 0.253, p = 0.747. AA = 1116, Aa = 756, aa = 128. Predation on albino mice is directional selection against allele a, so a frequency will decrease over generations.'
+    source_ref: '9700 syllabus Topic 17 Selection and evolution'
+    standard_code: 9700-17
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

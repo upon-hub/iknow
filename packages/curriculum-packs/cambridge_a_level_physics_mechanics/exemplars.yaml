@@ -1,55 +1,311 @@
-# Calibration exemplars — anchor answers at each band (A*-E scale).
-# SOURCE STATUS: PLACEHOLDER — replace with Cambridge examiner-report exemplars.
 exemplars:
-  - id: ex_kinematics_C
+  - id: ex_kin_E
+    concept: kinematics
+    band: E
+    question: >-
+      A car starts from rest and accelerates at 3.0 m/s² for 5.0 s. What is
+      its final speed?
+    answer: >-
+      v = u + at = 0 + 3.0 × 5.0 = 15 m/s.
+  - id: ex_kin_C
     concept: kinematics
     band: C
-    question: A car accelerates uniformly from 5 m/s to 25 m/s in 4.0 s. Find its acceleration and the distance travelled.
+    question: >-
+      A car decelerates uniformly from 24 m/s to rest in 48 m. Find its
+      deceleration and the time taken.
     answer: >-
-      a = (v - u) / t = (25 - 5) / 4.0 = 5.0 m/s². Using s = ut + ½at² =
-      5(4) + ½(5)(16) = 20 + 40 = 60 m. The car travels 60 m.
-
-  - id: ex_kinematics_A_star
+      Using v² = u² + 2as: 0 = 576 + 2a(48), so a = −576/96 = −6.0 m/s².
+      Using v = u + at: 0 = 24 − 6.0t, so t = 4.0 s. The deceleration is
+      6.0 m/s² and the time is 4.0 s.
+  - id: ex_kin_B
+    concept: kinematics
+    band: B
+    question: >-
+      A ball is thrown horizontally at 15 m/s from a cliff 45 m above the
+      sea. Find the time to hit the water, the horizontal distance from the
+      base, and the velocity at impact (magnitude and direction).
+    answer: >-
+      Vertical: s = ½gt² (u_y = 0), so 45 = ½(9.81)t², t = 3.03 s. Horizontal:
+      range = 15 × 3.03 = 45.4 m. At impact: v_y = gt = 9.81 × 3.03 =
+      29.7 m/s, v_x = 15 m/s. Magnitude = √(15² + 29.7²) = 33.3 m/s. Angle
+      below horizontal = arctan(29.7/15) = 63.5°.
+  - id: ex_kin_A
+    concept: kinematics
+    band: A
+    question: >-
+      A projectile is launched at 20 m/s at 35° above the horizontal from a
+      cliff 30 m above level ground. Find the maximum height above the launch
+      point, the total time of flight, the horizontal range, and the angle at
+      which it hits the ground.
+    answer: >-
+      Components: u_x = 16.4 m/s, u_y = 11.5 m/s. Max height: s = u_y²/(2g)
+      = 132/19.62 = 6.74 m. Time of flight (landing at y = −30): 4.905t² −
+      11.5t − 30 = 0, t = 3.91 s. Range = 16.4 × 3.91 = 64.1 m. Landing:
+      v_y = 11.5 − 9.81 × 3.91 = −26.8 m/s, v_x = 16.4 m/s. Angle below
+      horizontal = arctan(26.8/16.4) = 58.5°, steeper than launch because
+      gravity increases the vertical speed while horizontal speed stays
+      constant.
+  - id: ex_kin_A_star
     concept: kinematics
     band: A*
     question: >-
-      A projectile is launched at 20 m/s at 30° above the horizontal from ground
-      level. Find the maximum height and the range (take g = 9.81 m/s²).
+      A velocity-time graph shows a car accelerating from rest to 30 m/s in
+      10 s, then maintaining 30 m/s for 20 s, then decelerating to rest in
+      5.0 s. Calculate the total distance travelled and the average speed,
+      and explain how the graph's gradient relates to acceleration at each
+      stage.
     answer: >-
-      Horizontal and vertical components: u_x = 20cos30° = 17.3 m/s,
-      u_y = 20sin30° = 10.0 m/s. At max height v_y = 0, so v_y² = u_y² - 2gs
-      gives s = u_y²/(2g) = 100/19.62 = 5.09 m. Time of flight: t_up = u_y/g =
-      10.0/9.81 = 1.02 s, total flight = 2.04 s. Range = u_x · t = 17.3 × 2.04 =
-      35.3 m. Checks: 30° < 45° so range < max range; units and sig figs correct.
-
-  - id: ex_newton_D
+      Distance = area under the graph. Stage 1 (triangle): ½ × 10 × 30 =
+      150 m. Stage 2 (rectangle): 30 × 20 = 600 m. Stage 3 (triangle):
+      ½ × 5 × 30 = 75 m. Total = 825 m. Total time = 35 s. Average speed
+      = 825/35 = 23.6 m/s. The gradient of the v-t graph equals
+      acceleration: stage 1 gradient = 30/10 = 3.0 m/s² (positive,
+      accelerating), stage 2 gradient = 0 (constant speed), stage 3
+      gradient = −30/5 = −6.0 m/s² (negative, decelerating). The area
+      under the graph equals displacement because v = ds/dt, so integrating
+      v dt gives s.
+  - id: ex_newton_E
     concept: newtons_laws
-    band: D
-    question: A 2 kg block is pulled by a 10 N horizontal force on a frictionless surface. Find its acceleration.
-    answer: F = ma so a = F/m = 10/2 = 5. The acceleration is 5.
-
+    band: E
+    question: >-
+      A force of 20 N acts on a 4.0 kg object. What is its acceleration?
+    answer: >-
+      F = ma gives a = F/m = 20/4.0 = 5.0 m/s².
+  - id: ex_newton_C
+    concept: newtons_laws
+    band: C
+    question: >-
+      A 2.0 kg block on a frictionless 30° incline is released from rest.
+      Find its acceleration, the normal contact force, and the time to travel
+      5.0 m along the slope.
+    answer: >-
+      Component along slope = mg sin30°. Newton II: a = g sin30° = 9.81 ×
+      0.50 = 4.91 m/s². Normal force = mg cos30° = 2.0 × 9.81 × 0.866 =
+      17.0 N. Time: s = ½at² gives 5.0 = ½(4.91)t², t = √(10/4.91) = 1.43 s.
+      Mass cancels because both the driving force (mg sinθ) and inertia (ma)
+      are proportional to m.
   - id: ex_newton_B
     concept: newtons_laws
     band: B
     question: >-
-      A 3 kg block on a 30° frictionless incline is released from rest. Find its
-      acceleration down the slope (g = 9.81 m/s²).
+      A 3.0 kg block on a frictionless 30° incline is connected by a string
+      over a pulley to a hanging 2.0 kg mass. Find the acceleration and the
+      tension in the string.
     answer: >-
-      The component of weight parallel to the slope is mg sinθ. By Newton's second
-      law along the slope: a = g sinθ = 9.81 × sin30° = 9.81 × 0.5 = 4.91 m/s²
-      down the incline. The normal component (mg cosθ) is balanced by the contact
-      force so it does not affect motion along the slope.
-
-  - id: ex_momentum_E
+      For the 3.0 kg block, component down slope = 3.0 × 9.81 × sin30° =
+      14.7 N. For the 2.0 kg mass, weight = 19.6 N downward. The hanging
+      mass pulls the block up the slope; net driving force = 19.6 − 14.7
+      = 4.9 N. Total mass = 5.0 kg. a = 4.9/5.0 = 0.98 m/s². Tension:
+      T = m(g − a) = 2.0(9.81 − 0.98) = 17.7 N.
+  - id: ex_newton_A
+    concept: newtons_laws
+    band: A
+    question: >-
+      A 5.0 kg block on a frictionless horizontal surface is pulled by a
+      rope at 25° above the horizontal with a tension of 40 N. Find the
+      acceleration, the normal contact force, and compare the normal force to
+      the block's weight. Explain why the normal force differs from the weight.
+    answer: >-
+      Resolve tension: T_x = 40cos25° = 36.3 N, T_y = 40sin25° = 16.9 N.
+      Horizontal: a = T_x/m = 36.3/5.0 = 7.26 m/s². Vertical equilibrium:
+      N + T_y = mg, so N = mg − T_y = 5.0 × 9.81 − 16.9 = 49.1 − 16.9 =
+      32.2 N. The normal force is less than the weight (32.2 < 49.1 N)
+      because the upward vertical component of the tension supports part
+      of the weight, reducing what the surface must provide. If the rope
+      were horizontal, T_y = 0 and N = weight = 49.1 N.
+  - id: ex_mom_D
     concept: momentum
+    band: D
+    question: >-
+      State the principle of conservation of momentum and give one condition
+      required for it to apply.
+    answer: >-
+      Total momentum of a closed system is conserved (constant) provided no
+      external resultant force acts on the system.
+  - id: ex_mom_C
+    concept: momentum
+    band: C
+    question: >-
+      A 0.50 kg ball moving at 8.0 m/s collides head-on with a stationary
+      1.5 kg ball. After collision the 0.50 kg ball rebounds at 3.0 m/s.
+      Find the velocity of the 1.5 kg ball.
+    answer: >-
+      Momentum before = 0.50 × 8.0 = 4.0 kg·m/s. Momentum after = 0.50 ×
+      (−3.0) + 1.5v = −1.5 + 1.5v. Conservation: 4.0 = −1.5 + 1.5v, so
+      1.5v = 5.5, v = 3.67 m/s.
+  - id: ex_mom_B
+    concept: momentum
+    band: B
+    question: >-
+      A 2.0 kg cart moving at 6.0 m/s collides with a stationary 3.0 kg cart.
+      After the collision they stick together. Find the common velocity and
+      the fraction of kinetic energy lost.
+    answer: >-
+      Momentum before = 2.0 × 6.0 = 12 kg·m/s. After: (2.0 + 3.0)v = 12, so
+      v = 2.4 m/s. KE before = ½(2.0)(36) = 36 J. KE after = ½(5.0)(5.76)
+      = 14.4 J. Fraction lost = (36 − 14.4)/36 = 21.6/36 = 0.60, so 60%
+      of KE is lost. This is perfectly inelastic.
+  - id: ex_mom_A_star
+    concept: momentum
+    band: A*
+    question: >-
+      A 0.20 kg ball strikes a wall at 10 m/s at 30° to the normal and
+      rebounds at 8.0 m/s at 30° to the normal on the other side. Find the
+      impulse exerted by the wall on the ball, and determine whether kinetic
+      energy is conserved. Explain the role of Newton's third law.
+    answer: >-
+      Resolve velocity into components. Normal (perpendicular to wall):
+      u_n = 10cos30° = 8.66 m/s (toward wall, call negative), v_n =
+      8.0cos30° = 6.93 m/s (away from wall, positive). Parallel: u_p =
+      10sin30° = 5.0 m/s, v_p = 8.0sin30° = 4.0 m/s (assume unchanged).
+      Impulse = Δp = m(v_n − u_n) = 0.20(6.93 − (−8.66)) = 0.20 × 15.6
+      = 3.11 N·s, directed away from wall. KE before = ½(0.20)(100) =
+      10.0 J. KE after = ½(0.20)(64) = 6.4 J. KE is not conserved (6.4 <
+      10.0), so the collision is inelastic. By Newton's third law, the
+      impulse on the wall from the ball is equal in magnitude (3.11 N·s)
+      and opposite in direction (toward the wall). The wall's large mass
+      means its velocity change is negligible.
+  - id: ex_work_E
+    concept: work_energy
     band: E
-    question: A 2 kg cart moving at 3 m/s collides with a stationary 1 kg cart. They stick together. Find the final velocity.
-    answer: The carts join together and move at some speed after.
-
-  - id: ex_work_energy_C
+    question: >-
+      A force of 10 N moves an object 5.0 m in the direction of the force.
+      How much work is done?
+    answer: >-
+      W = Fs = 10 × 5.0 = 50 J.
+  - id: ex_work_C
     concept: work_energy
     band: C
-    question: A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m (g = 9.81 m/s²).
+    question: >-
+      A 0.20 kg ball is thrown upward at 12 m/s. Find the maximum height
+      reached, assuming air resistance is negligible.
     answer: >-
-      Loss of GPE = gain of KE: mgh = ½mv². So v = √(2gh) = √(2 × 9.81 × 2.0) =
-      √39.2 = 6.26 m/s. Mass cancels, confirming free-fall speed is independent of mass.
+      Energy conservation: ½mv² = mgh, so h = v²/(2g) = 144/(2 × 9.81) =
+      7.34 m. Alternatively using v² = u² + 2as with v = 0, a = −g:
+      h = 144/19.62 = 7.34 m.
+  - id: ex_work_B
+    concept: work_energy
+    band: B
+    question: >-
+      A 1500 kg car accelerates from 10 m/s to 25 m/s in 8.0 s on a level road
+      against a total resistive force of 500 N. Find the work done by the
+      engine and the average power output.
+    answer: >-
+      Change in KE = ½(1500)(625 − 100) = 393 750 J. Distance =
+      ½(10 + 25)(8.0) = 140 m. Work against resistance = 500 × 140 =
+      70 000 J. Total engine work = 393 750 + 70 000 = 463 750 J. Average
+      power = 463 750/8.0 = 57 970 W ≈ 58 kW. Engine force = 463 750/140
+      = 3313 N.
+  - id: ex_work_A
+    concept: work_energy
+    band: A
+    question: >-
+      A 70 kg runner covers 100 m in 12 s. The average resistive force
+      (air resistance + friction) is 40 N. Find the average power output,
+      and explain why the runner's actual metabolic power is greater than
+      this mechanical power.
+    answer: >-
+      Speed v = 100/12 = 8.33 m/s. Mechanical power = Fv = 40 × 8.33 =
+      333 W. Alternatively, work = 40 × 100 = 4000 J, power = 4000/12 =
+      333 W. The metabolic power is greater because: (1) muscles are not
+      100% efficient — much energy is lost as heat; (2) the runner also
+      does work to accelerate and decelerate limbs; (3) energy is spent
+      maintaining posture and balance; (4) the heart and lungs consume
+      energy. Typical running efficiency is about 20-25%, so the metabolic
+      power would be roughly 333/0.25 ≈ 1300 W.
+  - id: ex_eq_E
+    concept: forces_equilibrium
+    band: E
+    question: >-
+      State the principle of moments.
+    answer: >-
+      For a system in equilibrium, the sum of clockwise moments about any
+      pivot equals the sum of anticlockwise moments.
+  - id: ex_eq_C
+    concept: forces_equilibrium
+    band: C
+    question: >-
+      A uniform beam of weight 60 N and length 2.0 m is pivoted at its
+      centre. A 40 N weight hangs 0.50 m from the left end. What force applied
+      at the right end is needed for equilibrium?
+    answer: >-
+      Pivot at centre (1.0 m from each end). Clockwise moment: 40 × (1.0 −
+      0.50) = 40 × 0.50 = 20 N·m. Anticlockwise: F × 1.0. So F = 20 N
+      applied downward at the right end, or 20 N upward at the left side.
+      For equilibrium with F downward at the right: F × 1.0 = 40 × 0.50,
+      F = 20 N.
+  - id: ex_eq_B
+    concept: forces_equilibrium
+    band: B
+    question: >-
+      A uniform scaffold plank of weight 120 N and length 3.0 m rests on
+      two supports at its ends. A 200 N weight is placed 1.0 m from the left
+      end. Find the reaction force at each support.
+    answer: >-
+      Take moments about the left support. Clockwise: 200 × 1.0 + 120 × 1.5
+      = 200 + 180 = 380 N·m. Anticlockwise: R_right × 3.0. So R_right =
+      380/3.0 = 127 N. R_left = total load − R_right = 320 − 127 = 193 N.
+      Check: 193 + 127 = 320 N = 120 + 200. Confirmed.
+  - id: ex_eq_A
+    concept: forces_equilibrium
+    band: A
+    question: >-
+      A uniform beam of weight 80 N and length 2.0 m is pivoted at one end.
+      A 20 N weight hangs from the free end, and a vertical upward force F is
+      applied at 0.50 m from the pivot. Find F for equilibrium and the
+      reaction force at the pivot, including its direction.
+    answer: >-
+      Moments about pivot: clockwise = 80 × 1.0 + 20 × 2.0 = 80 + 40 = 120
+      N·m. Anticlockwise: F × 0.50. So F = 240 N. Force equilibrium:
+      R + F = 80 + 20 = 100 N. R = 100 − 240 = −140 N. The negative sign
+      means the pivot exerts a 140 N downward force. Physically, the large
+      upward force F at 0.50 m creates a tendency to rotate anticlockwise
+      that is balanced by the clockwise weights, but the net upward force
+      (240 N) exceeds the total downward load (100 N), so the pivot must
+      provide a 140 N downward reaction.
+  - id: ex_dp_E
+    concept: density_pressure
+    band: E
+    question: >-
+      A force of 200 N acts on an area of 0.50 m². What is the pressure?
+    answer: >-
+      p = F/A = 200/0.50 = 400 Pa.
+  - id: ex_dp_C
+    concept: density_pressure
+    band: C
+    question: >-
+      Find the pressure difference between the top and bottom of a 2.0 m
+      deep swimming pool (density of water = 1000 kg/m³, g = 9.81 m/s²).
+    answer: >-
+      Δp = ρgΔh = 1000 × 9.81 × 2.0 = 19 620 Pa ≈ 19.6 kPa. The pressure
+      at the bottom is about 19.6 kPa greater than at the surface.
+  - id: ex_dp_B
+    concept: density_pressure
+    band: B
+    question: >-
+      A wooden block of density 600 kg/m³ and volume 0.020 m³ floats in
+      water (density 1000 kg/m³). Find the fraction submerged and the
+      upthrust.
+    answer: >-
+      Weight = ρV g = 600 × 0.020 × 9.81 = 117.7 N. For floating, upthrust =
+      weight = 117.7 N. Upthrust = ρ_water × V_sub × g, so V_sub = 117.7/
+      (1000 × 9.81) = 0.012 m³. Fraction submerged = 0.012/0.020 = 0.60.
+      This equals the density ratio 600/1000 = 0.60.
+  - id: ex_dp_A_star
+    concept: density_pressure
+    band: A*
+    question: >-
+      A solid steel sphere of density 7800 kg/m³ and radius 0.040 m is fully
+      submerged in oil of density 900 kg/m³. Find the apparent weight. Then
+      determine what happens if the oil is replaced by mercury of density
+      13 600 kg/m³, and explain the physics.
+    answer: >-
+      Volume = 4/3 π(0.040)³ = 2.68 × 10⁻⁴ m³. Weight = 7800 × 2.68 ×
+      10⁻⁴ × 9.81 = 20.5 N. Upthrust in oil = 900 × 2.68 × 10⁻⁴ × 9.81
+      = 2.37 N. Apparent weight = 20.5 − 2.37 = 18.1 N. In mercury:
+      ρ_Hg (13 600) > ρ_steel (7800), so the sphere floats. Upthrust =
+      weight = 20.5 N, and apparent weight = 0. The fraction submerged
+      = 7800/13 600 = 0.574. The key physics: an object floats when the
+      fluid density exceeds the object density, because the weight of
+      fluid displaced (upthrust) can then equal the object's weight while
+      displacing less than the full volume.

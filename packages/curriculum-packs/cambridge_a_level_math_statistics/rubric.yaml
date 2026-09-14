@@ -1,21 +1,123 @@
 criteria:
-- id: statistics_conceptual_understanding
-  concept: statistics
-  description: Demonstrate understanding of statistics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 9709-A5.1
-  source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A5.1; iKnow generated
-    content pending official verification
-- id: statistics_problem_solving
-  concept: statistics
-  description: Apply statistics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 9709-A5.1
-  source_ref: Cambridge A-Level Mathematics; syllabus section 9709-A5.1; iKnow generated
-    content pending official verification
+  - id: representation_of_data
+    concept: representation_of_data
+    description: >-
+      Select suitable ways of presenting raw statistical data, draw and interpret
+      stem-and-leaf diagrams, box-and-whisker plots, histograms, and cumulative
+      frequency graphs, and use measures of central tendency and variation
+      (9709 Paper 5 Section 5.1).
+    achieved: >-
+      Calculates mean, median, mode, range, and interquartile range for a small
+      data set, and interprets a given stem-and-leaf diagram or box-and-whisker plot.
+    merit: >-
+      Constructs a cumulative frequency graph and uses it to estimate medians,
+      quartiles, and percentiles. Calculates standard deviation from raw or grouped
+      data, and compares two data sets using appropriate summary statistics.
+    excellence: >-
+      Uses coded totals to calculate mean and standard deviation for grouped
+      data, discusses advantages and disadvantages of different representations
+      in a given context, and justifies which measure of central tendency is
+      most appropriate for a data set with outliers or skewness.
+    standard_code: 9709-P5-5.1
+    source_ref: '9709 syllabus Section 5.1: "select a suitable way of presenting raw statistical data" and "use different measures of central tendency (mean, median, mode) and variation (range, interquartile range, standard deviation)"'
+  - id: permutations_combinations
+    concept: permutations_combinations
+    description: >-
+      Understand and apply permutations and combinations to solve problems
+      involving selections and arrangements of objects (9709 Paper 5 Section 5.2).
+    achieved: >-
+      Distinguishes between a permutation and a combination, and evaluates nPr
+      and nCr for given values of n and r.
+    merit: >-
+      Solves problems about arrangements of objects in a line, including cases
+      involving repetition or restriction (e.g. two particular people must or
+      must not stand next to each other).
+    excellence: >-
+      Solves multi-step problems combining permutations and combinations with
+      probability, including cases with repeated objects and multiple
+      restrictions, and justifies the choice of counting method.
+    standard_code: 9709-P5-5.2
+    source_ref: '9709 syllabus Section 5.2: "understand the terms permutation and combination, and solve simple problems involving selections" and "solve problems about arrangements of objects in a line"'
+  - id: probability
+    concept: probability
+    description: >-
+      Evaluate probabilities using enumeration, addition and multiplication rules,
+      understand exclusive and independent events, and calculate conditional
+      probabilities (9709 Paper 5 Section 5.3).
+    achieved: >-
+      Evaluates probabilities in simple cases by enumeration of equiprobable
+      elementary events, and uses the addition rule for mutually exclusive events.
+    merit: >-
+      Uses the multiplication rule for independent events, determines whether
+      two events are independent by comparing P(A intersection B) with P(A)P(B),
+      and calculates conditional probabilities in simple cases using tree
+      diagrams.
+    excellence: >-
+      Solves multi-step problems combining conditional probability with
+      permutations/combinations, interprets the result in context, and justifies
+      whether events are independent or exclusive using algebraic reasoning.
+    standard_code: 9709-P5-5.3
+    source_ref: '9709 syllabus Section 5.3: "evaluate probabilities in simple cases" and "calculate and use conditional probabilities in simple cases"'
+  - id: discrete_random_variables
+    concept: discrete_random_variables
+    description: >-
+      Draw up a probability distribution table for a discrete random variable X,
+      calculate E(X) and Var(X), and use the binomial and geometric distributions
+      (9709 Paper 5 Section 5.4).
+    achieved: >-
+      Draws up a probability distribution table for a simple discrete random
+      variable and verifies that probabilities sum to 1. Calculates E(X) for a
+      given distribution.
+    merit: >-
+      Calculates E(X), Var(X), and standard deviation for a discrete random
+      variable from its probability distribution table. Uses the formulae for
+      the binomial distribution B(n, p) to calculate probabilities and the
+      expectation and variance.
+    excellence: >-
+      Uses the binomial and geometric distributions in multi-step problems
+      involving conditions and inequalities (e.g. finding n such that a
+      probability exceeds a threshold), and interprets results in modelling
+      contexts with justification.
+    standard_code: 9709-P5-5.4
+    source_ref: '9709 syllabus Section 5.4: "draw up a probability distribution table relating to a given situation involving a discrete random variable X, and calculate E(X) and Var(X)" and "use formulae for probabilities for the binomial and geometric distributions"'
+  - id: normal_distribution
+    concept: normal_distribution
+    description: >-
+      Use a normal distribution to model a continuous random variable, standardise
+      using Z = (X - mu)/sigma, and solve problems involving probabilities and
+      unknown parameters (9709 Paper 5 Section 5.5).
+    achieved: >-
+      Standardises a normal variable using Z = (X - mu)/sigma and uses normal
+      distribution tables to find probabilities for a given value of x.
+    merit: >-
+      Solves problems involving finding P(X > x1) or a related probability given
+      values of mu and sigma, and finds a relationship between x1, mu, and sigma
+      given a probability.
+    excellence: >-
+      Uses the normal distribution as an approximation to the binomial
+      distribution with a continuity correction, solves multi-step problems
+      involving unknown parameters, and justifies the conditions for the
+      approximation to be valid (np > 5 and nq > 5).
+    standard_code: 9709-P5-5.5
+    source_ref: '9709 syllabus Section 5.5: "understand the use of a normal distribution to model a continuous random variable" and "recall conditions under which the normal distribution can be used as an approximation to the binomial distribution"'
+  - id: sampling_hypothesis_testing
+    concept: sampling_hypothesis_testing
+    description: >-
+      Understand sampling and estimation, calculate confidence intervals, and
+      carry out hypothesis tests for population means and proportions (9709 Paper 6
+      Sections 6.4 and 6.5).
+    achieved: >-
+      Distinguishes between a sample and a population, states what an unbiased
+      estimate is, and formulates a null and alternative hypothesis for a simple
+      scenario.
+    merit: >-
+      Calculates a confidence interval for a population mean from a large sample,
+      and carries out a hypothesis test concerning the population mean where the
+      population is normally distributed with known variance.
+    excellence: >-
+      Calculates and interprets Type I and Type II error probabilities in
+      specific situations, uses the Central Limit Theorem to justify
+      approximations, and discusses the validity of the test and its conclusions
+      in context with full justification.
+    standard_code: 9709-P6-6.5
+    source_ref: '9709 syllabus Section 6.4: "understand the distinction between a sample and a population" and Section 6.5: "understand the nature of a hypothesis test, the difference between one-tailed and two-tailed tests"'

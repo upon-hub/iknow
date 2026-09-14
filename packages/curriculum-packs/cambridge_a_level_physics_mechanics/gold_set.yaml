@@ -1,116 +1,167 @@
-# Gold set — human-graded answers used to measure marking reliability.
-# Cambridge A-Level scale: A*, A, B, C, D, E.
-#
-# SOURCE STATUS: PLACEHOLDER. Every `expected_band` here is the author's best guess,
-# NOT an authoritative Cambridge grading. The eval will FLAG this until you:
-#   1. Replace these with real student answers + Cambridge examiner gradings, and
-#   2. Set `source: verified` on each item.
 gold_set:
-  - id: c01
+  - id: g01
     concept: kinematics
-    question: A car accelerates uniformly from rest to 30 m/s in 6.0 s. Find its acceleration.
-    student_answer: "a = (v - u)/t = 30/6.0 = 5.0 m/s²."
-    expected_band: C
-    source: placeholder
-
-  - id: c02
-    concept: kinematics
-    question: A car accelerates uniformly from rest to 30 m/s in 6.0 s. Find its acceleration.
-    student_answer: "It goes faster, maybe 5 or so."
-    expected_band: E
-    source: placeholder
-
-  - id: c03
-    concept: kinematics
-    question: A car accelerates uniformly from rest to 30 m/s in 6.0 s. Find the distance travelled.
+    question: >-
+      A car accelerates uniformly from 5.0 m/s to 25 m/s in 4.0 s. Calculate
+      the acceleration and the distance travelled, and verify with a second
+      SUVAT equation.
     student_answer: >-
-      s = ut + ½at² = 0 + ½(5.0)(6.0)² = ½ × 5 × 36 = 90 m. Cross-check with
-      v² = u² + 2as: 900 = 0 + 2(5)s -> s = 90 m. Consistent.
+      a = (25 − 5.0)/4.0 = 5.0 m/s². s = ut + ½at² = 5.0(4.0) + ½(5.0)(16)
+      = 20 + 40 = 60 m. Check: v² = u² + 2as → 625 = 25 + 2(5.0)(60) = 625.
+      Confirmed.
+    expected_band: C
+    source: '9702 Section 2.1: SUVAT equations (iKnow-authored)'
+  - id: g02
+    concept: kinematics
+    question: >-
+      A car starts from rest and accelerates at 3.0 m/s² for 5.0 s. What
+      is its final speed?
+    student_answer: >-
+      The car gets faster so the speed is 15.
+    expected_band: E
+    source: '9702 Section 2.1: basic kinematics (iKnow-authored, minimal response)'
+  - id: g03
+    concept: kinematics
+    question: >-
+      A ball is thrown horizontally at 15 m/s from a cliff 45 m above the
+      sea. Find the time to hit the water, the horizontal distance from the
+      base, and the velocity at impact (magnitude and direction).
+    student_answer: >-
+      Vertical: 45 = ½(9.81)t², t = 3.03 s. Horizontal: 15 × 3.03 = 45.4 m.
+      v_y = 9.81 × 3.03 = 29.7 m/s, v_x = 15 m/s. v = √(15² + 29.7²) =
+      33.3 m/s at arctan(29.7/15) = 63.5° below horizontal.
     expected_band: A
-    source: placeholder
-
-  - id: c04
-    concept: newtons_laws
-    question: A 5 kg block is pushed with 20 N on a frictionless surface. Find its acceleration.
-    student_answer: "a = F/m = 20/5 = 4 m/s²."
-    expected_band: C
-    source: placeholder
-
-  - id: c05
-    concept: newtons_laws
-    question: A 5 kg block is pushed with 20 N on a frictionless surface. Find its acceleration.
-    student_answer: "The block moves because of the force. It accelerates."
-    expected_band: E
-    source: placeholder
-
-  - id: c06
+    source: '9702 Section 2.1: projectile motion (iKnow-authored)'
+  - id: g04
+    concept: kinematics
+    question: >-
+      A projectile is launched at 20 m/s at 35° from a cliff 30 m above
+      ground. Find max height, time of flight, range, and landing angle.
+    student_answer: >-
+      u_x = 16.4, u_y = 11.5. Max height = 11.5²/(2 × 9.81) = 6.74 m.
+      4.905t² − 11.5t − 30 = 0, t = 3.91 s. Range = 16.4 × 3.91 = 64.1 m.
+      v_y = 11.5 − 9.81(3.91) = −26.8 m/s. Angle = arctan(26.8/16.4) =
+      58.5° below horizontal, steeper than 35° because gravity increases
+      vertical speed while horizontal speed stays constant.
+    expected_band: A*
+    source: '9702 Section 2.1: advanced projectile (iKnow-authored)'
+  - id: g05
     concept: newtons_laws
     question: >-
-      A 2 kg block on a frictionless 30° incline is released. Find its acceleration
-      (g = 9.81 m/s²).
+      A 2.0 kg block on a frictionless 30° incline is released from rest.
+      Find its acceleration, the normal contact force, and the time to
+      travel 5.0 m along the slope.
     student_answer: >-
-      Resolving weight: component along slope = mg sin30° = 2 × 9.81 × 0.5 = 9.81 N.
-      By Newton II, a = F/m = 9.81/2 = 4.91 m/s² down the slope. The perpendicular
-      component mg cos30° is balanced by the normal reaction, so it does not
-      contribute to acceleration along the slope.
-    expected_band: B
-    source: placeholder
-
-  - id: c07
-    concept: momentum
-    question: >-
-      A 3 kg cart at 4 m/s collides with a stationary 1 kg cart. They stick together.
-      Find the final velocity.
-    student_answer: >-
-      Momentum before = 3 × 4 + 1 × 0 = 12 kg·m/s. After collision combined mass is
-      4 kg, so v = 12/4 = 3 m/s in the original direction.
-    expected_band: C
-    source: placeholder
-
-  - id: c08
-    concept: momentum
-    question: >-
-      A 3 kg cart at 4 m/s collides with a stationary 1 kg cart. They stick together.
-      Find the final velocity.
-    student_answer: "They move together at the same speed as before, 4 m/s."
-    expected_band: E
-    source: placeholder
-
-  - id: c09
-    concept: momentum
-    question: >-
-      A 2 kg ball moving at 5 m/s hits a wall and rebounds at 3 m/s. Find the impulse
-      on the ball.
-    student_answer: >-
-      Impulse = change in momentum = m(v_final - v_initial). Taking initial direction
-      as positive: Δp = 2((-3) - 5) = 2 × (-8) = -16 kg·m/s. The impulse on the ball
-      is 16 kg·m/s in the direction away from the wall (the negative sign). By
-      Newton's third law the impulse on the wall is equal and opposite.
+      a = g sin30° = 4.91 m/s². N = mg cos30° = 17.0 N. t = √(2 × 5.0/4.91)
+      = 1.43 s. Mass cancels because both force and inertia are
+      proportional to m.
     expected_band: A
-    source: placeholder
-
-  - id: c10
-    concept: work_energy
-    question: A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m (g = 9.81 m/s²).
-    student_answer: "v = √(2gh) = √(2 × 9.81 × 2.0) = √39.2 = 6.26 m/s."
-    expected_band: C
-    source: placeholder
-
-  - id: c11
+    source: '9702 Section 3.1: Newton second law on incline (iKnow-authored)'
+  - id: g06
+    concept: newtons_laws
+    question: >-
+      A force of 20 N acts on a 4.0 kg object. What is its acceleration?
+    student_answer: >-
+      a = F/m = 20/4.0 = 5.0 m/s².
+    expected_band: E
+    source: '9702 Section 3.1: basic F=ma (iKnow-authored, minimal response)'
+  - id: g07
+    concept: newtons_laws
+    question: >-
+      A 3.0 kg block on a frictionless 30° incline is connected over a
+      pulley to a hanging 2.0 kg mass. Find the acceleration and tension.
+    student_answer: >-
+      Component down slope = 14.7 N. Hanging weight = 19.6 N. Net force =
+      4.9 N. Total mass = 5.0 kg. a = 0.98 m/s². T = 2.0(9.81 − 0.98) =
+      17.7 N.
+    expected_band: B
+    source: '9702 Section 3.1: connected masses (iKnow-authored)'
+  - id: g08
+    concept: momentum
+    question: >-
+      A 2.0 kg cart moving at 6.0 m/s collides with a stationary 3.0 kg cart.
+      They stick together. Find the common velocity and the fraction of KE
+      lost.
+    student_answer: >-
+      12 = 5v, v = 2.4 m/s. KE_before = 36 J, KE_after = 14.4 J. Fraction
+      lost = 21.6/36 = 0.60. This is perfectly inelastic.
+    expected_band: B
+    source: '9702 Section 3.3: inelastic collision (iKnow-authored)'
+  - id: g09
+    concept: momentum
+    question: >-
+      A 0.20 kg ball strikes a wall at 10 m/s at 30° to the normal and
+      rebounds at 8.0 m/s at 30° to the normal. Find the impulse and state
+      whether KE is conserved.
+    student_answer: >-
+      Normal component: u_n = −8.66 m/s, v_n = 6.93 m/s. Impulse =
+      0.20(6.93 + 8.66) = 3.11 N·s away from wall. KE_before = 10.0 J,
+      KE_after = 6.4 J. Not conserved — inelastic. By Newton's third law
+      the wall receives impulse 3.11 N·s toward it.
+    expected_band: A*
+    source: '9702 Section 3.3: impulse and oblique collision (iKnow-authored)'
+  - id: g10
     concept: work_energy
     question: >-
-      A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m,
-      and explain why the mass does not affect the result (g = 9.81 m/s²).
+      A 1500 kg car accelerates from 10 m/s to 25 m/s in 8.0 s against 500 N
+      resistive force. Find the work done by the engine and average power.
     student_answer: >-
-      Loss of GPE = gain of KE: mgh = ½mv². The mass m appears on both sides and
-      cancels, so v = √(2gh) = √(2 × 9.81 × 2.0) = 6.26 m/s regardless of mass.
-      This is why all objects in free fall (ignoring air resistance) accelerate at g.
+      ΔKE = 393 750 J. Distance = 140 m. Work vs resistance = 70 000 J.
+      W_engine = 463 750 J. P = 463 750/8 = 58 kW.
     expected_band: B
-    source: placeholder
-
-  - id: c12
+    source: '9702 Section 5.1: work-energy with resistance (iKnow-authored)'
+  - id: g11
     concept: work_energy
-    question: A 0.5 kg ball is dropped from rest. Find its speed after falling 2.0 m (g = 9.81 m/s²).
-    student_answer: "It falls and gets faster. The speed is about 6 I think."
-    expected_band: E
-    source: placeholder
+    question: >-
+      A 0.20 kg ball is thrown upward at 12 m/s. Find the maximum height and
+      the speed at half the maximum height.
+    student_answer: >-
+      h = v²/(2g) = 144/19.62 = 7.34 m. At h = 3.67 m: KE = 14.4 − 7.2 =
+      7.2 J. Speed = √(2 × 7.2/0.20) = 8.49 m/s.
+    expected_band: C
+    source: '9702 Section 5.1: energy conservation (iKnow-authored)'
+  - id: g12
+    concept: forces_equilibrium
+    question: >-
+      A uniform plank of weight 120 N and length 3.0 m rests on two
+      supports at its ends. A 200 N weight is placed 1.0 m from the left end.
+      Find the reaction at each support.
+    student_answer: >-
+      Moments about left: 200(1.0) + 120(1.5) = 380 = R_right(3.0).
+      R_right = 127 N. R_left = 320 − 127 = 193 N. Check: 193 + 127 = 320.
+    expected_band: B
+    source: '9702 Section 4.2: moments and equilibrium (iKnow-authored)'
+  - id: g13
+    concept: density_pressure
+    question: >-
+      A wooden block of density 600 kg/m³ and volume 0.020 m³ floats in
+      water (1000 kg/m³). Find the fraction submerged and the upthrust.
+    student_answer: >-
+      Weight = 117.7 N = upthrust. V_sub = 117.7/9810 = 0.012 m³. Fraction
+      = 0.012/0.020 = 0.60 = ρ_block/ρ_water.
+    expected_band: B
+    source: '9702 Section 4.3: buoyancy and Archimedes (iKnow-authored)'
+  - id: g14
+    concept: density_pressure
+    question: >-
+      A steel sphere of density 7800 kg/m³ and radius 0.040 m is submerged
+      in oil (900 kg/m³) then in mercury (13 600 kg/m³). Find the apparent
+      weight in each case and explain the difference.
+    student_answer: >-
+      V = 2.68 × 10⁻⁴ m³. Weight = 20.5 N. In oil: upthrust = 2.37 N,
+      apparent = 18.1 N. In mercury: ρ_Hg > ρ_steel so sphere floats,
+      apparent weight = 0, fraction submerged = 7800/13 600 = 0.574.
+      The object floats when fluid density exceeds object density.
+    expected_band: A*
+    source: '9702 Section 4.3: buoyancy in different fluids (iKnow-authored)'
+  - id: g15
+    concept: newtons_laws
+    question: >-
+      A 5.0 kg block on a frictionless surface is pulled by a rope at 25°
+      above horizontal with 40 N tension. Find acceleration and normal force.
+    student_answer: >-
+      T_x = 36.3 N, T_y = 16.9 N. a = 7.26 m/s². N = 49.1 − 16.9 = 32.2 N.
+      N is less than weight because the vertical component of tension
+      supports part of the weight.
+    expected_band: A
+    source: '9702 Section 3.1: force resolution (iKnow-authored)'

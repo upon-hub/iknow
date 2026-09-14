@@ -1,17 +1,251 @@
 exemplars:
-- id: ex_earth_science_high
-  concept: earth_science
-  band: A*
-  question: Discuss how human activity and natural processes both contribute to changes
-    in atmospheric carbon dioxide levels.
-  answer: Natural processes such as respiration, decomposition, and volcanic activity
-    release CO₂, while photosynthesis removes it. Human activities, especially burning
-    fossil fuels and deforestation, have increased CO₂ levels rapidly since the industrial
-    revolution, enhancing the greenhouse effect.
-- id: ex_earth_science_mid
-  concept: earth_science
-  band: B
-  question: What is the greenhouse effect?
-  answer: Greenhouse gases in the atmosphere trap heat radiated from Earth's surface,
-    warming the planet. Without it Earth would be much colder, but increasing these
-    gases can cause extra warming.
+  - id: ex_plate_E
+    concept: plate_tectonics
+    band: E
+    question: >-
+      Name the three types of plate boundary and give one feature associated
+      with each.
+    answer: >-
+      Divergent boundary: mid-ocean ridge (e.g. Mid-Atlantic Ridge).
+      Convergent boundary: volcanic arc (e.g. Andes) or mountain belt
+      (e.g. Himalayas). Transform boundary: transform fault (e.g. San
+      Andreas Fault).
+  - id: ex_plate_C
+    concept: plate_tectonics
+    band: C
+    question: >-
+      Describe two pieces of evidence that support the theory of continental
+      drift.
+    answer: >-
+      (1) The fit of continental shelves: the east coast of South America
+      and the west coast of Africa match closely, especially when the
+      continental shelves (not the coastlines) are aligned. (2) Fossil
+      distributions: the fossil reptile Mesosaurus is found in both South
+      America and southern Africa, but not elsewhere — it could not have
+      crossed the current Atlantic Ocean. (3) Palaeomagnetic evidence:
+      symmetrical magnetic stripes of normal and reversed polarity on the
+      ocean floor, centred on mid-ocean ridges, prove sea-floor spreading.
+  - id: ex_plate_A
+    concept: plate_tectonics
+    band: A
+    question: >-
+      The Himalayas formed where the Indian Plate collided with the Eurasian
+      Plate. Both are continental plates. (a) Explain why there is no
+      subduction at this boundary. (b) Describe how the crust has been
+      modified by the collision.
+    answer: >-
+      (a) Both plates have continental crust (~2.7 g/cm3), which is less
+      dense than the underlying mantle (~3.3 g/cm3). Continental crust is
+      too buoyant to subduct. Before collision, the oceanic part of the
+      Indian Plate (the Tethys Ocean floor) subducted under Eurasia. Once
+      the continental part of the Indian Plate reached the trench, subduction
+      stopped because continental crust cannot sink into the mantle.
+      (b) The collision crumpled and thickened the crust to ~70 km under
+      Tibet (double the normal ~35 km). This thick, buoyant crust produced
+      the high elevation of the Himalayas and Tibetan Plateau. Shortening
+      is accommodated by folding and thrust faulting. India continues to
+      move north at ~5 cm/yr, so the mountains are still rising. The collision
+      began ~50 million years ago.
+  - id: ex_rock_E
+    concept: rock_cycle_and_rock_types
+    band: E
+    question: >-
+      Name the three main types of rock and describe how each forms.
+    answer: >-
+      Igneous rocks form from the cooling and solidification of magma
+      (intrusive, e.g. granite) or lava (extrusive, e.g. basalt).
+      Sedimentary rocks form from the compaction and cementation of
+      sediments (e.g. sandstone from sand, shale from clay). Metamorphic
+      rocks form when existing rocks are altered by heat and pressure
+      without melting (e.g. slate from shale, marble from limestone).
+  - id: ex_rock_C
+    concept: rock_cycle_and_rock_types
+    band: C
+    question: >-
+      Explain the difference in crystal size between granite and basalt,
+      and link this to their cooling rates and formation environments.
+    answer: >-
+      Granite is coarse-grained with large visible crystals of quartz,
+      feldspar, and mica. It forms when magma cools slowly deep underground
+      (intrusive), allowing time for crystals to grow large. Basalt is
+      fine-grained with crystals too small to see without magnification.
+      It forms when lava cools rapidly at the surface (extrusive), so
+      crystals do not have time to grow large. The key factor is cooling
+      rate: slow cooling produces large crystals, rapid cooling produces
+      small crystals.
+  - id: ex_rock_A
+    concept: rock_cycle_and_rock_types
+    band: A
+    question: >-
+      A geological cross-section shows horizontal sandstone layers cut by a
+      granite intrusion, with a contact metamorphic aureole around the
+      granite. A basalt dike cuts through both the sandstone and the
+      granite. Describe the sequence of geological events and the principles
+      used to determine the relative ages.
+    answer: >-
+      (1) Sandstone layers were deposited first (principle of superposition:
+      horizontal layers, undisturbed). (2) The granite intrusion cut
+      through the sandstone (principle of cross-cutting relationships: the
+      intrusion is younger than the rock it cuts). The heat from the
+      intrusion caused contact metamorphism, baking the surrounding
+      sandstone into hornfels (forming the aureole). (3) The basalt dike
+      cut through both the sandstone and the granite (cross-cutting:
+      the dike is younger than both). The dike is the youngest feature.
+      Order from oldest to youngest: sandstone deposition, granite
+      intrusion (with contact metamorphism), basalt dike.
+  - id: ex_atmos_E
+    concept: atmospheric_circulation
+    band: E
+    question: >-
+      Name the four main layers of the atmosphere from lowest to highest
+      and state one characteristic of each.
+    answer: >-
+      Troposphere: lowest layer, temperature decreases with altitude,
+      where weather occurs. Stratosphere: contains the ozone layer,
+      temperature increases with altitude due to UV absorption. Mesosphere:
+      temperature decreases with altitude, where meteors burn up.
+      Thermosphere: highest layer, temperature increases due to absorption
+      of high-energy radiation, where auroras occur.
+  - id: ex_atmos_C
+    concept: atmospheric_circulation
+    band: C
+    question: >-
+      Explain the three-cell model of global atmospheric circulation and how
+      the Coriolis effect creates prevailing wind belts.
+    answer: >-
+      Hadley cells (0-30 degrees): warm air rises at the equator, flows
+      poleward at altitude, and descends at ~30 degrees (creating subtropical
+      deserts like the Sahara). At the surface, air flows back toward the
+      equator; the Coriolis effect deflects this to the right in the
+      Northern Hemisphere, creating the NE trade winds. Ferrel cells
+      (30-60 degrees): indirect circulation where surface air flows
+      poleward; the Coriolis effect deflects it to the right, creating
+      the westerlies. Polar cells (60-90 degrees): cold air descends at the
+      poles and flows equatorward at the surface; deflected right to form
+      polar easterlies. The Coriolis effect (from Earth's rotation)
+      deflects all moving air to the right in the Northern Hemisphere and
+      left in the Southern Hemisphere.
+  - id: ex_atmos_Astar
+    concept: atmospheric_circulation
+    band: A*
+    question: >-
+      Explain why the UK has a mild, wet climate despite being at the same
+      latitude as cold regions of Canada. Reference atmospheric circulation,
+      ocean currents, and air masses in your answer.
+    answer: >-
+      The UK (~50-55 N) is in the Ferrel cell zone with prevailing
+      southwesterly winds. These winds carry warm, moist maritime air from
+      the Atlantic Ocean, which is warmed by the Gulf Stream and North
+      Atlantic Drift (part of the thermohaline circulation transporting heat
+      from the Caribbean). This warm ocean current makes the UK much warmer
+      than continental regions at the same latitude. The prevailing
+      westerlies bring frequent low-pressure systems (Atlantic depressions)
+      that produce rain year-round. Canada at the same latitude is
+      dominated by cold, dry continental air masses from the interior of
+      North America, with no warm ocean current to moderate temperatures.
+      The key difference: the UK is downwind of a warm ocean (maritime
+      climate), while Canada is downwind of a cold continent (continental
+      climate). The UK's climate is thus mild (winter average ~4 C, summer
+      ~16 C) and wet, while Canada at the same latitude has much colder
+      winters (~-20 C) and less precipitation.
+  - id: ex_hydro_E
+    concept: hydrological_cycle_and_oceanography
+    band: E
+    question: >-
+      List the main reservoirs of the hydrological cycle and name two
+      fluxes between them.
+    answer: >-
+      Reservoirs: oceans (97.5%), ice caps and glaciers (1.7%), groundwater
+      (0.7%), lakes and rivers (0.007%), atmosphere (0.001%). Two fluxes:
+      evaporation (ocean to atmosphere) and precipitation (atmosphere to
+      surface).
+  - id: ex_hydro_B
+    concept: hydrological_cycle_and_oceanography
+    band: B
+    question: >-
+      Explain what thermohaline circulation is, what drives it, and why it
+      is important for global climate.
+    answer: >-
+      Thermohaline circulation is the large-scale, deep-ocean circulation
+      driven by density differences created by temperature (thermo) and
+      salinity (haline). Cold, salty water is denser and sinks. In the
+      North Atlantic, warm surface water flows north, cools, and becomes
+      saltier (due to evaporation and brine rejection during sea ice
+      formation), then sinks as North Atlantic Deep Water. This deep water
+      flows south through the Atlantic, joins the Antarctic Bottom Water,
+      and circulates through the Indian and Pacific Oceans before
+      upwelling and returning at the surface — the global conveyor belt.
+      It transports about 1.3 petawatts of heat from the equator toward
+      the poles, moderating global climate. Without it, Europe would be
+      5-10 degrees C colder.
+  - id: ex_hydro_Astar
+    concept: hydrological_cycle_and_oceanography
+    band: A*
+    question: >-
+      (a) Calculate the residence time of water in the atmosphere, given
+      that the atmospheric reservoir holds ~12,900 km3 and the total flux
+      (evaporation + transpiration) is ~505,000 km3/yr.
+      (b) Explain how increasing atmospheric CO2 leads to ocean
+      acidification, and predict the effect on the carbonate compensation
+      depth and on organisms with CaCO3 shells.
+    answer: >-
+      (a) Residence time = reservoir / flux = 12,900 / 505,000 = 0.0255 yr
+      = 0.0255 x 365 = ~9.3 days.
+      (b) When atmospheric CO2 increases, more CO2 dissolves in seawater,
+      forming carbonic acid (H2CO3), which dissociates into H+ and HCO3-.
+      The H+ lowers pH (acidification). The H+ also reacts with carbonate
+      ions (CO3^2-) to form HCO3-, reducing the carbonate ion
+      concentration. With less CO3^2- available, the carbonate compensation
+      depth (CCD) — the depth below which CaCO3 dissolves faster than it
+      accumulates — becomes shallower (shoals). Organisms with CaCO3
+      shells (coccolithophores, foraminifera, pteropods, corals) find it
+      harder to precipitate and maintain their shells, especially in
+      deeper waters near the CCD. Shell growth slows, shells thin, and in
+      severe cases shells dissolve, threatening the food web that depends
+      on these organisms.
+  - id: ex_time_E
+    concept: earth_systems_and_geologic_time
+    band: E
+    question: >-
+      State the principle of superposition and identify the oldest layer
+      in an undisturbed sequence of three horizontal sedimentary layers.
+    answer: >-
+      The principle of superposition states that in an undisturbed sequence
+      of sedimentary rocks, the oldest layer is at the bottom and the
+      youngest is at the top. The oldest layer is the bottom layer.
+  - id: ex_time_B
+    concept: earth_systems_and_geologic_time
+    band: B
+    question: >-
+      A mineral contains 25% parent isotope K-40 and 75% daughter isotope
+      Ar-40. The half-life of K-40 is 1.25 billion years. Calculate the age
+      of the mineral and state which eon it was likely formed in.
+    answer: >-
+      The fraction of parent remaining is 25/100 = 0.25 = 1/4. This means
+      2 half-lives have elapsed (1/2 after one, 1/4 after two). Age =
+      2 x 1.25 = 2.50 billion years. This places the mineral in the
+      Proterozoic Eon (2.5-0.541 Ga).
+  - id: ex_time_Astar
+    concept: earth_systems_and_geologic_time
+    band: A*
+    question: >-
+      (a) A zircon crystal has a U-238 to Pb-206 ratio of 1:3 (parent:daughter).
+      The half-life of U-238 is 4.47 Ga. Calculate the age and comment on
+      the result.
+      (b) Explain how the Paleocene-Eocene Thermal Maximum (PETM, ~56 Ma)
+      demonstrates coupling of all four Earth system reservoirs.
+    answer: >-
+      (a) P:D = 1:3 means parent fraction = 1/(1+3) = 1/4 = 0.25. This is
+      2 half-lives: t = 2 x 4.47 = 8.94 Ga. This exceeds the age of Earth
+      (4.54 Ga), so such a zircon cannot exist on Earth — the scenario is
+      hypothetical and the student should note this inconsistency. A more
+      realistic zircon with P:D = 1:1 would give 4.47 Ga (Hadean Eon).
+      (b) At the PETM, a massive carbon release (geosphere — e.g.
+      methane clathrates from ocean sediments) entered the atmosphere as
+      CO2 (atmosphere), causing global warming of 5-8 degrees C. The
+      warmer, CO2-rich atmosphere increased ocean absorption of CO2,
+      lowering ocean pH (hydrosphere — ocean acidification). The warming
+      and acidification caused mass extinction of deep-sea benthic
+      foraminifera and disrupted marine ecosystems (biosphere). Thus a
+      perturbation in one reservoir (geosphere) propagated through all
+      four reservoirs: geosphere -> atmosphere -> hydrosphere -> biosphere.

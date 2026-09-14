@@ -1,15 +1,120 @@
 gold_set:
-- id: g01
-  concept: statistics
-  question: Calculate the mean of 5, 6, 8, 9, 12.
-  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: statistics
-  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-    one red and one blue marble in two draws without replacement.
-  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
-    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-  expected_band: A
-  source: iKnow-generated
+  - id: cas01
+    concept: representation_of_data
+    question: >-
+      The marks of 7 students are: 12, 18, 15, 20, 15, 14, 19. Find the median
+      and the range.
+    student_answer: >-
+      Median is 15 and range is 8.
+    expected_band: E
+    source: '9709 P5 Section 5.1: measures of central tendency (iKnow-authored)'
+  - id: cas02
+    concept: representation_of_data
+    question: >-
+      A class of 20 students has mean mark 58 and standard deviation 10. A 21st
+      student joins with mark 80. Calculate the new mean and standard deviation.
+    student_answer: >-
+      New mean = (20*58 + 80)/21 = 1240/21 = 59.0. Old sum of x^2 = 20*(10^2 +
+      58^2) = 69280. New sum of x^2 = 75680. New variance = (75680 - 1240^2/21)
+      / 20 = 118.3. New SD = 10.9.
+    expected_band: B
+    source: '9709 P5 Section 5.1: mean and standard deviation (iKnow-authored)'
+  - id: cas03
+    concept: permutations_combinations
+    question: >-
+      How many different arrangements of the letters of the word BANANA are
+      there?
+    student_answer: >-
+      6! / (3! * 2!) = 720 / 12 = 60.
+    expected_band: C
+    source: '9709 P5 Section 5.2: permutations with repetition (iKnow-authored)'
+  - id: cas04
+    concept: permutations_combinations
+    question: >-
+      A committee of 4 is chosen from 6 men and 4 women. How many committees
+      contain at least 2 women?
+    student_answer: >-
+      (4C2 * 6C2) + (4C3 * 6C1) + (4C4 * 6C0) = 90 + 24 + 1 = 115.
+    expected_band: A
+    source: '9709 P5 Section 5.2: combinations with restrictions (iKnow-authored)'
+  - id: cas05
+    concept: probability
+    question: >-
+      A bag has 4 red and 6 blue balls. One ball is drawn at random. What is
+      the probability it is red?
+    student_answer: >-
+      4/10 = 2/5.
+    expected_band: D
+    source: '9709 P5 Section 5.3: simple probability (iKnow-authored)'
+  - id: cas06
+    concept: probability
+    question: >-
+      Events A and B are such that P(A) = 0.6, P(B) = 0.5, and P(A|B) = 0.8.
+      Determine whether A and B are independent, and find P(A union B).
+    student_answer: >-
+      P(A|B) = 0.8 but P(A) = 0.6, so not independent. P(A and B) = P(A|B)*P(B)
+      = 0.8*0.5 = 0.4. P(A union B) = 0.6 + 0.5 - 0.4 = 0.7.
+    expected_band: B
+    source: '9709 P5 Section 5.3: conditional probability (iKnow-authored)'
+  - id: cas07
+    concept: discrete_random_variables
+    question: >-
+      X has distribution: P(X=0)=0.2, P(X=1)=0.5, P(X=2)=0.3. Find E(X) and
+      Var(X).
+    student_answer: >-
+      E(X) = 0(0.2) + 1(0.5) + 2(0.3) = 1.1. E(X^2) = 0 + 0.5 + 1.2 = 1.7.
+      Var(X) = 1.7 - 1.21 = 0.49.
+    expected_band: C
+    source: '9709 P5 Section 5.4: discrete random variables (iKnow-authored)'
+  - id: cas08
+    concept: discrete_random_variables
+    question: >-
+      X ~ B(10, 0.3). Find P(X >= 8) and determine the smallest n such that
+      P(X >= 1) > 0.99 for X ~ B(n, 0.3).
+    student_answer: >-
+      P(X >= 8) = P(8) + P(9) + P(10) = 0.001447 + 0.0001378 + 0.000005905 =
+      0.001591. For P(X >= 1) > 0.99: (0.7)^n < 0.01, so n > ln(0.01)/ln(0.7)
+      = 13.69. Thus n >= 14.
+    expected_band: A
+    source: '9709 P5 Section 5.4: binomial distribution (iKnow-authored)'
+  - id: cas09
+    concept: normal_distribution
+    question: >-
+      X ~ N(100, 15^2). Find P(85 < X < 130).
+    student_answer: >-
+      Z1 = (85-100)/15 = -1.0, Z2 = (130-100)/15 = 2.0. P = Phi(2.0) - Phi(-1.0)
+      = 0.9772 - 0.1587 = 0.8186.
+    expected_band: B
+    source: '9709 P5 Section 5.5: normal distribution (iKnow-authored)'
+  - id: cas10
+    concept: normal_distribution
+    question: >-
+      The lengths of fish are normally distributed. 20% are shorter than 8 cm
+      and 10% are longer than 18 cm. Find the mean and standard deviation.
+    student_answer: >-
+      From P(X < 8) = 0.20: z = -0.8416, so (8 - mu)/sigma = -0.8416.
+      From P(X > 18) = 0.10: z = 1.282, so (18 - mu)/sigma = 1.282.
+      Solving: 10 = 2.1236*sigma, sigma = 4.709, mu = 11.96.
+    expected_band: A*
+    source: '9709 P5 Section 5.5: finding parameters (iKnow-authored)'
+  - id: cas11
+    concept: sampling_hypothesis_testing
+    question: >-
+      A sample of 36 items from a normal population with known variance 25 has
+      mean 52. Test H0: mu = 50 against H1: mu != 50 at the 5% level.
+    student_answer: >-
+      z = (52 - 50)/(5/sqrt(36)) = 2/0.8333 = 2.4. Since 2.4 > 1.96, reject H0.
+    expected_band: C
+    source: '9709 P6 Section 6.5: hypothesis testing (iKnow-authored)'
+  - id: cas12
+    concept: sampling_hypothesis_testing
+    question: >-
+      A manufacturer claims mean mass is at least 200 g. A sample of 50 items
+      has mean 198.4 g and SD 4.2 g. Test at 5% whether the mean is less than
+      200 g, and calculate a 95% confidence interval.
+    student_answer: >-
+      H0: mu = 200, H1: mu < 200. z = (198.4 - 200)/(4.2/sqrt(50)) = -2.693.
+      Since -2.693 < -1.645, reject H0. 95% CI: 198.4 +/- 1.96*0.5940 =
+      (197.2, 199.6). 200 not in CI, consistent with rejecting H0.
+    expected_band: A
+    source: '9709 P6 Section 6.5: hypothesis testing and CI (iKnow-authored)'

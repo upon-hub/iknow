@@ -1,16 +1,284 @@
 exemplars:
-- id: ex_biology_high
-  concept: biology
-  band: A*
-  question: Explain the importance of surface area to volume ratio for single-celled
-    organisms.
-  answer: A high surface area to volume ratio allows efficient exchange of substances
-    with the environment. As a cell grows, its volume increases faster than its surface
-    area, limiting diffusion; this is why large organisms need specialised exchange
-    surfaces.
-- id: ex_biology_mid
-  concept: biology
-  band: B
-  question: State the function of mitochondria in a cell.
-  answer: Mitochondria carry out aerobic respiration, releasing energy from glucose
-    for the cell's activities.
+  - id: ex_cell_E
+    concept: cell_structure_and_organelles
+    band: E
+    question: >-
+      State one function of the nucleus and one function of a mitochondrion
+      in a eukaryotic cell.
+    answer: >-
+      The nucleus contains the cell's genetic material (DNA) and controls the
+      cell's activities. A mitochondrion is the site of aerobic respiration,
+      producing ATP for energy-requiring processes.
+  - id: ex_cell_C
+    concept: cell_structure_and_organelles
+    band: C
+    question: >-
+      Compare the structure of a prokaryotic cell with a eukaryotic cell,
+      giving two key structural differences.
+    answer: >-
+      Prokaryotic cells lack membrane-bound organelles (no nucleus, no
+      mitochondria), have circular DNA (not linear chromosomes), possess a
+      peptidoglycan cell wall, and are typically 1-5 micrometres in diameter.
+      Eukaryotic cells have membrane-bound organelles (nucleus, mitochondria,
+      ER, Golgi), linear DNA in chromosomes, and are typically 10-100
+      micrometres in diameter.
+  - id: ex_cell_A
+    concept: cell_structure_and_organelles
+    band: A
+    question: >-
+      A spherical cell has a radius of 5 micrometres. Calculate its
+      surface-area-to-volume ratio. If the cell doubles in radius, calculate
+      the new SA:V ratio and explain why large cells require specialised
+      exchange surfaces.
+    answer: >-
+      SA:V = 3/r. At r = 5 micrometres: SA:V = 3/5 = 0.6. At r = 10 micrometres:
+      SA:V = 3/10 = 0.3. Doubling the radius halves the SA:V ratio. As the
+      cell grows, volume (4/3 pi r^3) increases faster than surface area
+      (4 pi r^2), so exchange of gases, nutrients, and waste becomes
+      insufficient through the surface alone. Large organisms compensate with
+      specialised exchange surfaces (alveoli, villi) that increase total
+      surface area and maintain a short diffusion distance.
+  - id: ex_biomol_D
+    concept: biological_molecules
+    band: D
+    question: >-
+      Describe the Biuret test and state what a positive result indicates.
+    answer: >-
+      Add Biuret reagent (sodium hydroxide and copper sulfate) to the sample.
+      A positive result is a colour change from blue to purple/violet,
+      indicating the presence of protein (peptide bonds). No colour change
+      (stays blue) means protein is absent.
+  - id: ex_biomol_B
+    concept: biological_molecules
+    band: B
+    question: >-
+      Explain how the structure of cellulose makes it suited to its function
+      as a structural component of plant cell walls.
+    answer: >-
+      Cellulose is a polymer of beta-glucose molecules joined by 1,4 glycosidic
+      bonds. The beta orientation means each glucose unit is rotated 180
+      degrees relative to the next, producing a straight, unbranched chain.
+      These chains form hydrogen bonds between adjacent chains, creating
+      bundles (microfibrils) with enormous tensile strength. The parallel
+      arrangement and extensive hydrogen bonding give cellulose its structural
+      rigidity, resisting osmotic pressure and providing support for the plant
+      cell wall.
+  - id: ex_biomol_Astar
+    concept: biological_molecules
+    band: A*
+    question: >-
+      In sickle-cell anaemia, a single amino acid substitution replaces
+      glutamic acid (hydrophilic, charged) with valine (hydrophobic, non-polar)
+      at position 6 of the beta-globin chain. Explain at the molecular level
+      how this single substitution leads to the sickling of red blood cells
+      and why the symptoms are episodic (triggered by low oxygen).
+    answer: >-
+      The Glu6Val substitution places a hydrophobic valine on the surface of
+      the haemoglobin molecule (HbS) where a hydrophilic glutamic acid
+      normally sits. Under low oxygen conditions, HbS molecules polymerise:
+      the hydrophobic valine on one HbS molecule inserts into a hydrophobic
+      pocket on an adjacent deoxy-HbS molecule, forming long fibres. This
+      polymerisation distorts the red blood cell into a sickle shape, which
+      is rigid and cannot pass through narrow capillaries, causing blockages
+      and pain. Under normal oxygen, HbS remains in the oxy form where the
+      valine pocket interaction is less favourable, so polymerisation does
+      not occur and cells retain their normal biconcave shape. The episodic
+      nature reflects the oxygen-dependent equilibrium between soluble
+      oxy-HbS and polymerising deoxy-HbS.
+  - id: ex_enzyme_D
+    concept: enzyme_kinetics
+    band: D
+    question: >-
+      Define the terms active site and denaturation as applied to enzymes.
+    answer: >-
+      The active site is the region of an enzyme molecule where the substrate
+      binds and the catalysed reaction occurs. It has a specific 3D shape
+      determined by the enzyme's tertiary structure. Denaturation is the
+      change in the enzyme's 3D structure (including the active site) caused
+      by extremes of temperature or pH, resulting in loss of catalytic
+      activity because the substrate can no longer bind.
+  - id: ex_enzyme_B
+    concept: enzyme_kinetics
+    band: B
+    question: >-
+      An enzyme has Km = 3 mM and Vmax = 60 micromol/min. Calculate the
+      reaction rate at [S] = 6 mM. Then determine how the rate changes if a
+      non-competitive inhibitor reduces Vmax to 30 micromol/min while Km
+      stays at 3 mM.
+    answer: >-
+      Without inhibitor: v = Vmax[S]/(Km + [S]) = 60 x 6 / (3 + 6) = 360/9 =
+      40 micromol/min. With non-competitive inhibitor: v = 30 x 6 / (3 + 6) =
+      180/9 = 20 micromol/min. The rate is halved because the non-competitive
+      inhibitor effectively halves the number of active enzyme molecules. Km
+      is unchanged because substrate binding at remaining active sites is
+      unaffected.
+  - id: ex_enzyme_Astar
+    concept: enzyme_kinetics
+    band: A*
+    question: >-
+      Two inhibitors, X and Y, are tested on an enzyme with Km = 4 mM and
+      Vmax = 100 micromol/min. With inhibitor X at [S] = 4 mM, the rate drops
+      from 50 to 25 micromol/min and Vmax is unchanged. With inhibitor Y at
+      [S] = 4 mM, the rate drops from 50 to 40 micromol/min and Vmax drops
+      to 80 micromol/min. Identify each inhibitor type, determine the new
+      apparent Km for inhibitor X, and explain the molecular mechanism of
+      each.
+    answer: >-
+      Inhibitor X is competitive: Vmax is unchanged, only the apparent Km
+      increases. To find the new Km: without inhibitor, v = 50 = Vmax[S]/
+      (Km+[S]) = 100 x 4 / (Km + 4), giving Km = 4 mM (consistent). With X,
+      v = 25 = 100 x 4 / (Km_app + 4), so 25(Km_app + 4) = 400, Km_app + 4 =
+      16, Km_app = 12 mM (tripled). The competitive inhibitor binds reversibly
+      to the active site, competing with substrate. At high [S] the substrate
+      outcompetes the inhibitor, so Vmax is unchanged.
+      Inhibitor Y is non-competitive: Vmax decreases from 100 to 80 (20%
+      reduction). At [S] = 4 mM: without Y, v = 50. With Y, v = 80 x 4 /
+      (4 + 4) = 320/8 = 40 micromol/min (matches). Km remains 4 mM because
+      the inhibitor binds at an allosteric site, reducing the number of
+      functional enzyme molecules but not affecting substrate affinity of
+      the remaining active enzymes.
+  - id: ex_membrane_E
+    concept: membrane_transport
+    band: E
+    question: >-
+      State what is meant by osmosis.
+    answer: >-
+      Osmosis is the net movement of water molecules from a region of higher
+      water potential to a region of lower water potential through a
+      partially permeable membrane, down the water potential gradient.
+  - id: ex_membrane_C
+    concept: membrane_transport
+    band: C
+    question: >-
+      Describe three ways in which substances can cross a cell membrane
+      and state which require ATP.
+    answer: >-
+      (1) Simple diffusion: small non-polar molecules (e.g. O2, CO2) pass
+      directly through the phospholipid bilayer, down a concentration gradient.
+      No ATP required. (2) Facilitated diffusion: ions and polar molecules
+      pass through channel or carrier proteins, down a concentration gradient.
+      No ATP required. (3) Active transport: molecules or ions are moved
+      against their concentration gradient via carrier proteins (pumps).
+      ATP is required to provide energy for this process.
+  - id: ex_membrane_A
+    concept: membrane_transport
+    band: A
+    question: >-
+      An experiment investigates beetroot cell membrane permeability at
+      different temperatures. Pieces of beetroot are placed in distilled
+      water at 10, 20, 30, 40, 50, 60, and 70 degrees C for 10 minutes. The
+      absorbance of the water (at 460 nm) is measured. Predict the results
+      and explain the trend, including the molecular basis for any sharp
+      change observed.
+    answer: >-
+      At low temperatures (10-30 C), absorbance will be low and increase
+      gradually. At higher temperatures (40-70 C), absorbance will increase
+      sharply. Beetroot cells contain the red pigment betacyanin in their
+      vacuoles. At low temperatures, the membrane is intact and pigment
+      leakage is minimal. As temperature rises, the phospholipids gain
+      kinetic energy and become more fluid, increasing permeability.
+      Above approximately 40-50 C, the membrane proteins begin to denature
+      — the tertiary structure of integral and peripheral proteins
+      unravels, disrupting the fluid mosaic arrangement and creating gaps.
+      The tonoplast (vacuole membrane) also becomes permeable, releasing
+      large amounts of betacyanin. This causes the sharp rise in absorbance.
+      At 70 C, virtually all membranes are disrupted and maximum pigment
+      leakage occurs.
+  - id: ex_nucleic_E
+    concept: nucleic_acids_and_protein_synthesis
+    band: E
+    question: >-
+      State the complementary base-pairing rules for DNA.
+    answer: >-
+      Adenine (A) pairs with thymine (T) via two hydrogen bonds, and guanine
+      (G) pairs with cytosine (C) via three hydrogen bonds. In RNA, uracil
+      (U) replaces thymine and pairs with adenine.
+  - id: ex_nucleic_B
+    concept: nucleic_acids_and_protein_synthesis
+    band: B
+    question: >-
+      A DNA template strand reads 3'-TAC CCG GGA-5'. Write the mRNA
+      sequence produced during transcription and explain the directionality
+      of transcription.
+    answer: >-
+      mRNA = 5'-AUG GGC CCU-3'. Transcription proceeds in the 5' to 3'
+      direction on the new mRNA strand. The template (antisense) strand is
+      read 3' to 5' by RNA polymerase, which adds nucleotides to the 3' end
+      of the growing mRNA. Base pairing: A (DNA) pairs with U (mRNA), T pairs
+      with A, C pairs with G, G pairs with C.
+  - id: ex_nucleic_Astar
+    concept: nucleic_acids_and_protein_synthesis
+    band: A*
+    question: >-
+      A gene contains the coding strand 5'-ATG GGA CTT GAC TAA-3'. A mutation
+      deletes the third nucleotide (G in GGA). Write the original and mutated
+      mRNA sequences, determine both amino acid sequences, and explain why the
+      consequences of this deletion differ from a single nucleotide
+      substitution at the same position.
+    answer: >-
+      Original coding strand: 5'-ATG GGA CTT GAC TAA-3'.
+      Original mRNA: 5'-AUG GGA CUU GAC UAA-3'. Codons: Met-Gly-Leu-Asp-Stop.
+      After deletion of the third nucleotide (the first G of GGA), the coding
+      strand becomes 5'-ATG GAC TTG ACT AA-3'. Mutated mRNA:
+      5'-AUG GAC UUG ACU AA-3'. Codons: Met-Asp-Leu-Thr, then a partial codon
+      (AA) that may cause premature termination or read-through.
+      This is a frameshift mutation: every codon downstream of the deletion
+      is altered because the reading frame shifts by one nucleotide. In
+      contrast, a substitution at the same position would change only one
+      codon (e.g. GGA to GGA -> no change if synonymous, or to a different
+      amino acid if missense), leaving all downstream codons unchanged.
+      Frameshifts therefore tend to produce completely non-functional
+      proteins, while substitutions may be silent, missense, or nonsense
+      with varying severity.
+  - id: ex_selection_D
+    concept: selection_and_evolution
+    band: D
+    question: >-
+      Define natural selection and state one condition necessary for it to
+      occur.
+    answer: >-
+      Natural selection is the process by which organisms with phenotypes
+      better suited to their environment survive and reproduce more
+      successfully, passing on their advantageous alleles to offspring. One
+      necessary condition is variation in the population (generated by
+      mutation and/or recombination), so that some individuals possess
+      traits that confer a selective advantage.
+  - id: ex_selection_B
+    concept: selection_and_evolution
+    band: B
+    question: >-
+      In a population of 8000 rabbits, 200 are homozygous recessive (bb) for
+      a coat colour trait. Calculate the frequency of the dominant allele
+      (B) and the expected number of heterozygous rabbits, assuming
+      Hardy-Weinberg equilibrium.
+    answer: >-
+      q^2 = 200/8000 = 0.025. q = sqrt(0.025) = 0.158. p = 1 - 0.158 = 0.842.
+      Heterozygous frequency 2pq = 2 x 0.842 x 0.158 = 0.266. Expected
+      heterozygotes = 0.266 x 8000 = 2128. Homozygous dominant p^2 = 0.842^2
+      = 0.709; count = 0.709 x 8000 = 5672. Check: 200 + 2128 + 5672 = 8000.
+  - id: ex_selection_Astar
+    concept: selection_and_evolution
+    band: A*
+    question: >-
+      A population of beetles has allele frequencies B = 0.60 (green, dominant)
+      and b = 0.40 (brown, recessive). A new predator is introduced that
+      hunts visually, making brown beetles more cryptic on the dark bark
+      where they live. Over 50 generations, the frequency of b rises to 0.75.
+      (a) Calculate the initial and final genotype frequencies assuming
+      Hardy-Weinberg equilibrium, and explain whether the assumption is
+      valid. (b) Identify the type of selection and predict the long-term
+      outcome for both alleles if the selection pressure persists.
+    answer: >-
+      (a) Initial: p = 0.60, q = 0.40. p^2 = 0.36 (BB), 2pq = 0.48 (Bb),
+      q^2 = 0.16 (bb). Final: p = 0.25, q = 0.75. p^2 = 0.0625 (BB),
+      2pq = 0.375 (Bb), q^2 = 0.5625 (bb). The Hardy-Weinberg assumption is
+      NOT valid because the change in allele frequencies over 50 generations
+      violates the no-selection condition. The population is evolving under
+      selection pressure.
+      (b) This is directional selection favouring the brown phenotype (recessive
+      allele b). The selection pressure shifts the allele frequency
+      distribution toward the favoured extreme. If the pressure persists,
+      b will continue to rise and B will decline. Eventually, B may be lost
+      entirely (fixation of b), or the population may reach a new equilibrium
+      if the heterozygote has a fitness advantage (balancing selection), or
+      if mutation or migration reintroduces B.
