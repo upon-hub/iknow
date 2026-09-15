@@ -314,6 +314,27 @@ async def register_user(data: UserCreate) -> UserResponse:
             await db.commit()
         except aiosqlite.IntegrityError as exc:
             raise ValueError(f"email already registered: {data.email}") from exc
+
+    # Best-effort welcome email via the configured SMTP relay. Email failure
+    # must not block registration (mirrors the password-reset fallback).
+    from edututor_api.services.email import send_email
+    from edututor_api.services.smtp_health import smtp_configured
+
+    if smtp_configured():
+        try:
+            await send_email(
+                to_addr=user.email,
+                subject="Welcome to iKnow",
+                text_body=(
+                    f"Hi {user.name},\n\n"
+                    f"Your iKnow account has been created.\n\n"
+                    f"Sign in and pick your first course to get started. "
+                    f"If you have any questions, just reply to this email.\n"
+                ),
+            )
+        except Exception:  # noqa: BLE001 — email failure must not block registration
+            pass
+
     return user
 
 
