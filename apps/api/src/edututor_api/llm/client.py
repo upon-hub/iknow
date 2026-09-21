@@ -49,12 +49,30 @@ def _extract(pattern: re.Pattern[str], text: str) -> str | None:
     return match.group(1) if match and match.groups() else (match.group(0) if match else None)
 
 
+def _build_history_messages(
+    history: list[tuple[str, str]] | None,
+) -> list[dict[str, Any]]:
+    """Map a (role, content) history list to provider chat-message dicts.
+
+    ``history`` holds prior turns *without* the current user prompt; the caller
+    appends the live prompt as the final user message.
+    """
+    if not history:
+        return []
+    return [{"role": role, "content": content} for role, content in history]
+
+
 @runtime_checkable
 class LLMClient(Protocol):
     """Minimal surface the marking pipeline needs."""
 
     async def complete(
-        self, *, system: str, prompt: str, model: str
+        self,
+        *,
+        system: str,
+        prompt: str,
+        model: str,
+        history: list[tuple[str, str]] | None = None,
     ) -> str: ...
 
     async def complete_json(
@@ -72,13 +90,22 @@ class AnthropicClient:
         self._temperature = temperature
         self._max_tokens = max_tokens
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+    async def complete(
+        self,
+        *,
+        system: str,
+        prompt: str,
+        model: str,
+        history: list[tuple[str, str]] | None = None,
+    ) -> str:
+        messages = _build_history_messages(history)
+        messages.append({"role": "user", "content": prompt})
         resp = await self._client.messages.create(
             model=model,
             max_tokens=self._max_tokens,
             temperature=self._temperature,
             system=system,
-            messages=[{"role": "user", "content": prompt}],
+            messages=messages,  # type: ignore[arg-type]
         )
         return "".join(block.text for block in resp.content if block.type == "text")
 
@@ -109,15 +136,22 @@ class OpenAIClient:
         self._temperature = temperature
         self._max_tokens = max_tokens
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+    async def complete(
+        self,
+        *,
+        system: str,
+        prompt: str,
+        model: str,
+        history: list[tuple[str, str]] | None = None,
+    ) -> str:
+        messages = [{"role": "system", "content": system}]
+        messages.extend(_build_history_messages(history))
+        messages.append({"role": "user", "content": prompt})
         resp = await self._client.chat.completions.create(
             model=model,
             max_tokens=self._max_tokens,
             temperature=self._temperature,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": prompt},
-            ],
+            messages=messages,  # type: ignore[arg-type]
         )
         return resp.choices[0].message.content or ""
 
@@ -162,16 +196,23 @@ class AzureChatClient:
         self._temperature = temperature
         self._max_tokens = max_tokens
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+    async def complete(
+        self,
+        *,
+        system: str,
+        prompt: str,
+        model: str,
+        history: list[tuple[str, str]] | None = None,
+    ) -> str:
         def _call() -> Any:
+            messages = [{"role": "system", "content": system}]
+            messages.extend(_build_history_messages(history))
+            messages.append({"role": "user", "content": prompt})
             return self._client.chat.completions.create(
                 model=model,
                 max_completion_tokens=self._max_tokens,
                 temperature=self._temperature,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": prompt},
-                ],
+                messages=messages,  # type: ignore[arg-type]
             )
 
         resp = await asyncio.to_thread(_call)
@@ -261,7 +302,14 @@ class StubLLMClient:
         self._handlers = handlers
         self.calls: list[tuple[str, str, str]] = []  # (model, system, prompt)
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+    async def complete(
+        self,
+        *,
+        system: str,
+        prompt: str,
+        model: str,
+        history: list[tuple[str, str]] | None = None,
+    ) -> str:
         result = await self.complete_json(system=system, prompt=prompt, model=model)
         for key in ("response", "answer", "content", "reply", "text"):
             value = result.get(key)

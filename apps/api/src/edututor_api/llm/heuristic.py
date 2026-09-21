@@ -149,7 +149,14 @@ class HeuristicLLMClient:
         self.grade_model = grade_model
         self.calls: list[tuple[str, str, str]] = []
 
-    async def complete(self, *, system: str, prompt: str, model: str) -> str:
+    async def complete(
+        self,
+        *,
+        system: str,
+        prompt: str,
+        model: str,
+        history: list[tuple[str, str]] | None = None,
+    ) -> str:
         """Offline, deterministic chat response for demo/tutor mode without secrets."""
         self.calls.append((model, system, prompt))
         lowered = prompt.lower()

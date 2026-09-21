@@ -2631,17 +2631,32 @@ async function startChat(packId, focusConcept, { resuming } = {}) {
     await loadPackMemory(packId);
     const res = await api('/api/chat/start', { method:'POST', body:JSON.stringify({ pack_id: packId, concept_id: focusConcept || undefined }) });
     chatSessionId = res.session_id;
-    let welcome;
-    if (resuming && focusConcept) {
-      welcome = `Welcome back. You were working on ${conceptTitle(focusConcept)}. Ready to pick up where you left off?`;
-    } else if (resuming) {
-      welcome = res.welcome || `Welcome back. Ready to continue where you left off?`;
-    } else if (focusConcept) {
-      welcome = `Let\'s focus on ${conceptTitle(focusConcept)}. I\'ve already mapped this as a gap — we\'ll build from there.`;
-    } else {
-      welcome = res.welcome || 'I\'m ready. What would you like to work on?';
+    // Load the persisted transcript for this pack so switching courses (or
+    // reloading) restores the conversation instead of starting blank.
+    let historyLoaded = false;
+    try {
+      const hist = await api(`/api/chat/${encodeURIComponent(packId)}/history`);
+      const persisted = (hist.messages || []).map(m => ({ role: m.role, content: m.content, concept_id: m.concept_id }));
+      if (persisted.length) {
+        chatMessages = persisted;
+        historyLoaded = true;
+      }
+    } catch (e) {
+      // History endpoint unavailable — fall through to a fresh welcome.
     }
-    chatMessages = [{ role:'assistant', content: welcome }];
+    if (!historyLoaded) {
+      let welcome;
+      if (resuming && focusConcept) {
+        welcome = `Welcome back. You were working on ${conceptTitle(focusConcept)}. Ready to pick up where you left off?`;
+      } else if (resuming) {
+        welcome = res.welcome || `Welcome back. Ready to continue where you left off?`;
+      } else if (focusConcept) {
+        welcome = `Let's focus on ${conceptTitle(focusConcept)}. I've already mapped this as a gap — we'll build from there.`;
+      } else {
+        welcome = res.welcome || `I'm ready. What would you like to work on?`;
+      }
+      chatMessages = [{ role:'assistant', content: welcome }];
+    }
     persistActiveCourse();
     renderChat();
   } catch (e) {

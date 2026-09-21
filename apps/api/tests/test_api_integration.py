@@ -28,9 +28,11 @@ def client(
     monkeypatch.delenv("LLM_PROVIDER", raising=False)
     import edututor_api.main as main
     from edututor_api.auth.service import init_auth
+    from edututor_api.storage.chat_store import JsonlChatStore
     from edututor_api.storage.event_store import JsonlEventStore
 
     main._store = JsonlEventStore(tmp_path / "events.jsonl")
+    main._chat_store = JsonlChatStore(tmp_path / "chat_history.jsonl")
     main._sessions.clear()
     # Point auth DB at a temp file and force a fresh schema init.
     init_auth(db_path=tmp_path / "users.db", secret="test-secret")

@@ -70,6 +70,7 @@ from edututor_api.services.mastery_engine import project_concept
 from edututor_api.services.rollup_engine import build_weekly_rollup
 from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.services.smtp_health import check_smtp_reachable
+from edututor_api.storage.chat_store import ChatMessage, JsonlChatStore
 from edututor_api.storage.event_store import JsonlEventStore
 
 DEFAULT_PACK_ID = "ncea_l1_physics_waves"
@@ -215,7 +216,11 @@ _llm, _model_chat, _model_extract, _model_grade, _is_live, _provider_name = buil
 _vision_client = build_vision_client()
 _registry = PackRegistry()  # loads every pack under packages/curriculum-packs/
 _store = JsonlEventStore(DATA_DIR / "events.jsonl")
+_chat_store = JsonlChatStore(DATA_DIR / "chat_history.jsonl")
 _sessions: dict[str, Session] = {}
+
+# Number of prior chat turns fed back to the LLM as conversation context.
+_CHAT_HISTORY_TURNS = 10
 
 # Auth: point the SQLite store + JWT secret at the configured values.
 init_auth(db_path=settings.auth_db_path, secret=settings.session_secret)
@@ -1291,6 +1296,26 @@ async def chat_turn(
     if req.concept_id and req.concept_id in pack.concepts:
         concept_id = req.concept_id
     content = pack.content_for(concept_id)
+    # Load prior turns for this (student, pack) so the tutor keeps context, and
+    # so the conversation survives subject switches / reloads.
+    history_messages = await _chat_store.read_history(
+        student_id=session.student_id,
+        pack_id=pack.pack_id,
+        limit=_CHAT_HISTORY_TURNS,
+    )
+    history: list[tuple[str, str]] = [
+        (m.role, m.content) for m in history_messages
+    ]
+    # Persist the incoming user message so the transcript is durable.
+    await _chat_store.append(
+        ChatMessage(
+            student_id=session.student_id,
+            pack_id=pack.pack_id,
+            concept_id=concept_id,
+            role="user",
+            content=req.message,
+        )
+    )
     learner_state = (await compute_learner_state(
         student_id=session.student_id,
         pack=pack,
@@ -1309,9 +1334,19 @@ async def chat_turn(
     intent = classify_intent(req.message)
     concept_title = concept_id.replace("_", " ").title()
     if req.mode == "chat" and intent == "greeting":
+        greeting_reply = rule_fallback(intent, concept_title)
+        await _chat_store.append(
+            ChatMessage(
+                student_id=session.student_id,
+                pack_id=pack.pack_id,
+                concept_id=concept_id,
+                role="assistant",
+                content=greeting_reply,
+            )
+        )
         return ChatMessageResponse(
             role="assistant",
-            content=rule_fallback(intent, concept_title),
+            content=greeting_reply,
             mode=req.mode,
             concept_id=concept_id,
             hint_index=None,
@@ -1320,7 +1355,10 @@ async def chat_turn(
     reply_text = "I'm having trouble thinking through that right now. Try rephrasing?"
     try:
         reply_text = await _llm.complete(
-            system=system_prompt, prompt=user_message, model=_model_chat
+            system=system_prompt,
+            prompt=user_message,
+            model=_model_chat,
+            history=history,
         )
     except Exception as exc:
         _log_error(
@@ -1361,6 +1399,16 @@ async def chat_turn(
     if content and req.mode == "hint":
         concept_events = await _store.read_all(concept_id=concept_id, student_id=session.student_id)
         hint_index = len(concept_events) % max(1, len(content.hint_ladder))
+    # Persist the assistant reply (post marker-parse, with the final concept id).
+    await _chat_store.append(
+        ChatMessage(
+            student_id=session.student_id,
+            pack_id=pack.pack_id,
+            concept_id=concept_id,
+            role="assistant",
+            content=reply_text,
+        )
+    )
     return ChatMessageResponse(
         role="assistant",
         content=reply_text,
@@ -1599,6 +1647,31 @@ async def chat_memory(
     assert pack is not None
     state = await compute_learner_state(student_id=user.id, pack=pack, store=_store)
     return state.model_dump(mode="json")
+
+
+@app.get("/api/chat/{pack_id}/history")
+async def chat_history(
+    pack_id: str,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> dict[str, Any]:
+    """Persisted chat transcript for this student on a pack, oldest-first.
+
+    Lets the frontend re-render a scrollable conversation when the student
+    switches back to a course (or reloads the page), so history is no longer
+    lost on subject switch.
+    """
+    messages = await _chat_store.read_history(student_id=user.id, pack_id=pack_id)
+    return {
+        "pack_id": pack_id,
+        "messages": [
+            {
+                "role": m.role,
+                "content": m.content,
+                "concept_id": m.concept_id,
+            }
+            for m in messages
+        ],
+    }
 
 
 @app.get("/api/parent/{student_id}/concepts")
