@@ -1,50 +1,216 @@
 phases:
   anchor:
-    question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate the acceleration.
+    question: >-
+      (a) A car accelerates uniformly from rest to 24 m/s in 8.0 s. Calculate
+      its acceleration and the distance travelled.
+      (b) A 2.0 kg object is pushed with a net force of 10 N. What is its
+      acceleration?
     sample_answers:
-      strong: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-      weak: Acceleration is 2 because 10 divided by 5 is 2.
+      strong: >-
+        (a) a = (v - u)/t = (24 - 0)/8.0 = 3.0 m/s^2. Distance s = ut + 1/2*a*t^2
+        = 0 + 1/2*3.0*64 = 96 m. (Alternatively s = (u+v)/2 * t = 12 * 8 = 96 m.)
+        (b) F = ma, so a = F/m = 10/2.0 = 5.0 m/s^2.
+      weak: >-
+        (a) a = 3 m/s^2, s = 96 m. (b) a = 5 m/s^2.
   standard_practice:
-    question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
+    question: >-
+      (a) A 3.0 kg ball moving at 4.0 m/s collides head-on with a stationary
+      5.0 kg ball. After the collision, the 3.0 kg ball moves at 1.0 m/s in
+      the opposite direction. Find the velocity of the 5.0 kg ball after the
+      collision, and determine whether the collision is elastic.
+      (b) A 500 g block is placed on a rough incline at 30 degrees to the
+      horizontal. The coefficient of kinetic friction is 0.20. Calculate the
+      acceleration of the block as it slides down the incline.
+      (c) A 1500 kg car climbs a hill of vertical height 50 m in 30 s at
+      constant speed. Calculate the minimum power output of the engine,
+      ignoring friction.
     sample_answers:
-      strong: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction of the force.
-      weak: Acceleration is 2 m/s² because 10 divided by 5 is 2.
+      strong: >-
+        (a) Conservation of momentum: 3.0(4.0) + 5.0(0) = 3.0(-1.0) + 5.0(v).
+        12 = -3 + 5v. 5v = 15. v = 3.0 m/s in the original direction.
+        KE before = 1/2(3)(16) + 0 = 24 J. KE after = 1/2(3)(1) + 1/2(5)(9) =
+        1.5 + 22.5 = 24 J. Since KE is conserved, the collision is elastic.
+        (b) Forces along incline: component of weight = mg*sin(30) = 0.5*9.81*0.5
+        = 2.45 N (down slope). Normal force = mg*cos(30) = 0.5*9.81*0.866 =
+        4.25 N. Friction = mu*N = 0.20*4.25 = 0.85 N (up slope, opposing motion).
+        Net force = 2.45 - 0.85 = 1.60 N. a = F/m = 1.60/0.5 = 3.2 m/s^2.
+        (c) GPE gained = mgh = 1500*9.81*50 = 735750 J. Power = energy/time =
+        735750/30 = 24525 W approx 24.5 kW.
+      weak: >-
+        (a) v = 3 m/s, collision is elastic. (b) a = 3.2 m/s^2. (c) P = 24.5 kW.
   transfer_challenge:
-    question: Explain why a passenger in a braking car feels pushed forward, using Newton's laws.
+    question: >-
+      A 0.40 kg ball is dropped from a height of 5.0 m onto a smooth horizontal
+      floor and rebounds to a height of 3.2 m. Calculate (a) the velocity of
+      the ball just before impact, (b) the velocity just after impact, (c) the
+      impulse exerted by the floor on the ball, (d) the kinetic energy lost in
+      the collision, and (e) the average force exerted by the floor if the
+      contact time is 0.020 s.
     sample_answers:
-      strong: The car brakes and slows down, but the passenger tends to keep moving forward at constant velocity because of inertia (Newton's first law). The seatbelt exerts a backward force to accelerate the passenger with the car.
-      weak: The passenger keeps moving forward because of momentum.
+      strong: >-
+        (a) Using v^2 = u^2 + 2as with u = 0, a = 9.81, s = 5.0: v^2 = 2(9.81)(5.0)
+        = 98.1. v = sqrt(98.1) = 9.90 m/s downward.
+        (b) On rebound, the ball rises 3.2 m. v^2 = 2*9.81*3.2 = 62.78. v = 7.92
+        m/s upward.
+        (c) Taking upward as positive: impulse = delta(p) = m(v_after - v_before)
+        = 0.40(7.92 - (-9.90)) = 0.40(17.82) = 7.13 N*s upward.
+        (d) KE before = 1/2(0.40)(9.90)^2 = 19.6 J. KE after = 1/2(0.40)(7.92)^2
+        = 12.55 J. Energy lost = 19.6 - 12.55 = 7.05 J.
+        (e) Average force = impulse/time = 7.13/0.020 = 356 N upward.
+      weak: >-
+        (a) 9.9 m/s. (b) 7.9 m/s. (c) 7.1 Ns. (d) About 7 J. (e) About 356 N.
 concepts:
-  mechanics:
-    explanation: 'Mechanics links kinematics and dynamics through Newton’s laws and energy. SUVAT equations describe uniformly accelerated motion; work done, kinetic energy, and potential energy explain changes without tracking every force. Momentum is conserved in collisions when no external force acts, which lets us predict final velocities from initial ones.
-
-
-      Force diagram:
-
-      ```iknow-diagram
-
-      kind: fbd
-
-      objects: box
-
-      forces: push 8N right, weight down, normal up
-
-      ```'
-    worked_example: 'A 0.50 kg ball is thrown upwards at 8 m/s. Find the maximum height reached (g = 10 m/s²).
-
-      Step 1: At maximum height, final velocity v = 0.
-
-      Step 2: Use v² = u² + 2as with a = −g = −10 m/s².
-
-      Step 3: 0 = 8² + 2(−10)s → 0 = 64 − 20s → s = 3.2 m.'
-    your_turn_question: A car of mass 800 kg accelerates from rest to 20 m/s. Calculate the gain in kinetic energy.
-    verification_question: In the absence of external forces, what quantity is always conserved in a collision?
+  kinematics_suvat:
+    explanation: >-
+      For motion with constant acceleration, the SUVAT equations apply:
+      v = u + at, s = ut + 1/2*a*t^2, v^2 = u^2 + 2as, s = (u+v)/2 * t.
+      Here u = initial velocity, v = final velocity, a = acceleration, s =
+      displacement, t = time. On a displacement-time graph, gradient = velocity.
+      On a velocity-time graph, gradient = acceleration and area under the
+      graph = displacement.
+    worked_example: >-
+      A car accelerates uniformly from rest to 24 m/s in 8.0 s. Find the
+      acceleration and distance travelled.
+      Step 1: a = (v - u)/t = (24 - 0)/8.0 = 3.0 m/s^2.
+      Step 2: s = ut + 1/2*a*t^2 = 0 + 1/2(3.0)(64) = 96 m.
+    your_turn_question: >-
+      A stone is thrown vertically upward at 15 m/s from ground level. Taking
+      g = 9.81 m/s^2, find the maximum height reached and the time to return
+      to the ground.
+    verification_question: >-
+      On a velocity-time graph, what does the area under the graph represent,
+      and what does the gradient represent?
     hint_ladder:
-    - Kinetic energy is ½mv².
-    - Initial KE = 0 because the car starts from rest.
-    - Final KE = ½ × 800 × 20².
-    - ΔKE = 160 000 J = 160 kJ.
-    source_ref: Cambridge AS Physics; syllabus section 9702-1.1; iKnow generated content pending official verification
-    standard_code: 9702-1.1
+      - 'At maximum height, v = 0. Use v^2 = u^2 + 2as with u = 15, a = -9.81.'
+      - '0 = 225 - 2(9.81)s, so s = 225/19.62 = 11.47 m.'
+      - 'For total time: t = 2u/g = 2(15)/9.81.'
+      - 'Answer: max height approx 11.5 m, total time approx 3.06 s.'
+    source_ref: '9702 syllabus Topic 1: equations of motion, displacement-time and velocity-time graphs'
+    standard_code: 9702-AS-T1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  newtons_laws:
+    explanation: >-
+      Newton's First Law: an object remains at rest or in uniform motion unless
+      acted on by a resultant force. Second Law: F = ma (force = mass times
+      acceleration), or more generally F = dp/dt. Third Law: for every action
+      there is an equal and opposite reaction. Free body diagrams isolate an
+      object and show all forces acting on it. For systems of connected bodies,
+      apply F = ma to the whole system or to individual components.
+    worked_example: >-
+      Two masses, 2.0 kg and 3.0 kg, are connected by a light string over a
+      frictionless pulley. Find the acceleration and the tension in the string.
+      Step 1: For the 3.0 kg mass (descending): 3.0g - T = 3.0a.
+      Step 2: For the 2.0 kg mass (rising): T - 2.0g = 2.0a.
+      Step 3: Adding: 3.0g - 2.0g = 5.0a, so g = 5.0a, a = g/5 = 9.81/5 = 1.96 m/s^2.
+      Step 4: T = 2.0g + 2.0a = 2.0(9.81) + 2.0(1.96) = 19.62 + 3.92 = 23.5 N.
+    your_turn_question: >-
+      A 5.0 kg block on a frictionless horizontal surface is pulled by a force
+      of 30 N at 30 degrees above the horizontal. Find the acceleration of the
+      block and the normal contact force.
+    verification_question: >-
+      In a connected-body problem, when is it more efficient to apply F = ma to
+      the whole system rather than to individual bodies?
+    hint_ladder:
+      - 'Resolve the force: horizontal component = 30*cos(30) = 25.98 N.'
+      - 'Vertical component = 30*sin(30) = 15 N (upward, reduces normal force).'
+      - 'Acceleration: a = 25.98/5.0 = 5.20 m/s^2.'
+      - 'Normal force: N = mg - 15 = 49.05 - 15 = 34.05 N.'
+    source_ref: '9702 syllabus Topic 2: Newton''s laws, free body diagrams'
+    standard_code: 9702-AS-T2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  momentum_impulse:
+    explanation: >-
+      Momentum p = mv. Impulse = F*delta_t = delta(p) = m(v - u). In any
+      collision or explosion where no external force acts, total momentum is
+      conserved: m1*u1 + m2*u2 = m1*v1 + m2*v2. An elastic collision conserves
+      both momentum and kinetic energy. An inelastic collision conserves
+      momentum but not kinetic energy. A perfectly inelastic collision is one
+      where the bodies stick together after impact.
+    worked_example: >-
+      A 3.0 kg ball at 4.0 m/s collides with a stationary 5.0 kg ball. After
+      collision the 3.0 kg ball moves at 1.0 m/s in the opposite direction.
+      Find the velocity of the 5.0 kg ball.
+      Step 1: Conservation of momentum: 3.0(4.0) + 5.0(0) = 3.0(-1.0) + 5.0(v).
+      Step 2: 12 = -3 + 5v. Step 3: 5v = 15, v = 3.0 m/s.
+    your_turn_question: >-
+      A 0.15 kg cricket ball moving at 20 m/s is hit straight back at 30 m/s.
+      The bat is in contact with the ball for 0.010 s. Find the impulse and
+      the average force exerted on the ball.
+    verification_question: >-
+      How can you determine whether a collision is elastic or inelastic from
+      the kinetic energies before and after?
+    hint_ladder:
+      - 'Impulse = delta(p) = m(v - u). Take the incoming direction as positive.'
+      - 'Impulse = 0.15(-30 - 20) = 0.15(-50) = -7.5 N*s (opposing the original motion).'
+      - 'The magnitude of the impulse is 7.5 N*s.'
+      - 'Average force = impulse/time = 7.5/0.010 = 750 N.'
+    source_ref: '9702 syllabus Topic 2: conservation of momentum, impulse'
+    standard_code: 9702-AS-T2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  forces_equilibrium:
+    explanation: >-
+      A body is in equilibrium when the resultant force is zero (sum of force
+      components in any direction = 0) and the resultant moment is zero (sum
+      of clockwise moments = sum of anticlockwise moments about any point).
+      The moment of a force = F * d, where d is the perpendicular distance from
+      the pivot to the line of action of the force. On an inclined plane at
+      angle theta, the component of weight along the slope is mg*sin(theta) and
+      the normal component is mg*cos(theta).
+    worked_example: >-
+      A uniform beam of length 3.0 m and weight 40 N rests on two supports, one
+      at each end. A 20 N weight is placed 1.0 m from the left end. Find the
+      reaction forces at each support.
+      Step 1: Total downward force = 40 + 20 = 60 N. So R1 + R2 = 60.
+      Step 2: Taking moments about the left support:
+        Clockwise: 20(1.0) + 40(1.5) = 20 + 60 = 80 N*m.
+        Anticlockwise: R2(3.0).
+      Step 3: 3.0*R2 = 80, so R2 = 26.7 N. R1 = 60 - 26.7 = 33.3 N.
+    your_turn_question: >-
+      A uniform ladder of length 5.0 m and weight 200 N leans against a smooth
+      vertical wall at 60 degrees to the horizontal. Find the normal force
+      from the wall and the normal force from the ground.
+    verification_question: >-
+      When solving a ladder problem, why do you need to consider both force
+      equilibrium and moment equilibrium?
+    hint_ladder:
+      - 'Forces: horizontal equilibrium gives N_wall = F_friction (at ground).'
+      - 'Moments about the base: N_wall * (5*sin60) = 200 * (2.5*cos60).'
+      - 'N_wall * 4.33 = 200 * 1.25 = 250. N_wall = 250/4.33 = 57.7 N.'
+      - 'Vertical: N_ground = 200 N (weight). N_wall = 57.7 N.'
+    source_ref: '9702 syllabus Topic 3: forces, moments, equilibrium'
+    standard_code: 9702-AS-T3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  energy_power:
+    explanation: >-
+      Work done W = F * d * cos(theta), where theta is the angle between the
+      force and displacement. Kinetic energy KE = 1/2 * m * v^2. Gravitational
+      potential energy GPE = mgh. Power P = W/t = Fv (for constant velocity).
+      Efficiency = (useful energy output / total energy input) * 100%. The
+      principle of conservation of energy states that energy cannot be created
+      or destroyed, only transformed. In mechanical systems with friction, some
+      energy is converted to thermal energy.
+    worked_example: >-
+      A 1500 kg car climbs a hill of vertical height 50 m in 30 s at constant
+      speed. Find the minimum power output of the engine.
+      Step 1: GPE gained = mgh = 1500 * 9.81 * 50 = 735750 J.
+      Step 2: Power = energy/time = 735750/30 = 24525 W approx 24.5 kW.
+    your_turn_question: >-
+      A 1000 kg car is travelling at 20 m/s when the brakes are applied. The
+      coefficient of kinetic friction between the tyres and the road is 0.50.
+      Using the work-energy theorem, find the stopping distance.
+    verification_question: >-
+      How does the work-energy theorem relate the work done by friction to the
+      change in kinetic energy of a braking vehicle?
+    hint_ladder:
+      - 'KE = 1/2(1000)(20)^2 = 200000 J. This must be dissipated by friction.'
+      - 'Friction force = mu*N = 0.50 * 1000 * 9.81 = 4905 N.'
+      - 'Work done by friction = F * d = 4905 * d = 200000.'
+      - 'Answer: d = 200000/4905 = 40.8 m.'
+    source_ref: '9702 syllabus Topic 4: work, energy, power, efficiency'
+    standard_code: 9702-AS-T4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

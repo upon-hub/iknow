@@ -1,18 +1,27 @@
 pack_id: ib_myp_mathematics_linear
+schema_version: 2
 credential_schema: ib_v2024
-cluster: linear_relationships
 subject: math
 level: myp
-title: IB MYP Mathematics — Linear Relationships
-description: Junior-level IB mathematics for equations, graph reading, and proportional reasoning.
-source: IB MYP Mathematics guide; iKnow generated content pending official verification
-last_updated: '2026-08-17'
+cluster: linear
+title: 'IB MYP Mathematics — Linear Functions and Direct Proportion'
+description: >-
+  IB MYP Mathematics (Years 1-5) linear functions strand. Covers linear
+  functions of the form y = mx + c, gradient (slope) and intercepts, graphing
+  linear functions, parallel and perpendicular lines, solving simultaneous
+  linear equations graphically and algebraically, and direct proportion
+  (y = kx). Calibrated to MYP assessment criteria A, B, C, and D. Anchor
+  targets band 3-4, standard practice band 5-6, transfer challenge band 7
+  (modelling real-life linear relationships with justification).
+source: "IB MYP Mathematics Guide (2021 onward) — Criteria A, B, C, D; linear functions strand topics: gradient, intercepts, graphing, simultaneous equations, direct proportion"
+license: educational_use
+last_updated: '2026-09-10'
 band_descriptors:
-  1: Band 1 - Emerging with support.
-  2: Band 2 - Basic recall and partial steps.
-  3: Band 3 - Secure one-step reasoning.
-  4: Band 4 - Clear multi-step routine work.
-  5: Band 5 - Strong application with explanation.
-  6: Band 6 - Consistent accuracy across contexts.
-  7: Band 7 - Confident, precise, and flexible reasoning.
+  '1': 'Minimal: identifies a linear graph or computes a gradient with no coherent method.'
+  '2': 'Limited: plots points or reads a graph with frequent errors. Little interpretation.'
+  '3': 'Adequate: graphs y = mx + c, computes gradient and intercepts, and solves simple linear equations with correct working.'
+  '4': 'Solid: interprets gradient and intercept in context, solves simultaneous equations, and identifies parallel lines.'
+  '5': 'Good: models real-life situations with linear functions, determines the equation from data, and solves simultaneous equations in context.'
+  '6': 'Very good: analyses linear models critically, compares slopes and intercepts across representations, and solves multi-step problems with clear justification.'
+  '7': 'Excellent: uses extended-abstract reasoning to construct, compare, and evaluate linear models for complex real-life contexts, justifying model choice and limitations.'
 status: ready

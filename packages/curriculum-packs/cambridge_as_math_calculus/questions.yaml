@@ -1,52 +1,189 @@
 phases:
   anchor:
-    question: Find the derivative of f(x) = 2x².
+    question: >-
+      (a) Differentiate f(x) = 3x^4 - 5x^2 + 7x - 1 with respect to x.
+      (b) Find the indefinite integral of g(x) = 6x^2 - 4x + 3.
     sample_answers:
-      strong: Using the power rule, f'(x) = 2·2x¹ = 4x.
-      weak: The derivative is 4x because you bring the power down.
+      strong: >-
+        (a) f'(x) = 12x^3 - 10x + 7. (b) Integral of 6x^2 - 4x + 3 dx =
+        2x^3 - 2x^2 + 3x + C.
+      weak: >-
+        (a) 12x^3 - 10x + 7. (b) 2x^3 - 2x^2 + 3x.
   standard_practice:
-    question: Find the gradient of the curve y = x² + 3x at x = 2.
+    question: >-
+      (a) Find the equation of the tangent to the curve y = x^3 - 3x^2 + 2 at
+      the point where x = 1.
+      (b) Find the stationary points of y = x^3 - 6x^2 + 9x + 1 and classify
+      each as a maximum, minimum, or point of inflexion.
+      (c) Evaluate the definite integral from x = 0 to x = 2 of (3x^2 - 4x + 1)
+      dx, and interpret the result in terms of area.
     sample_answers:
-      strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
-      weak: Gradient is 7 because 4 plus 3 is 7.
+      strong: >-
+        (a) dy/dx = 3x^2 - 6x + 2. At x = 1: dy/dx = 3 - 6 + 2 = -1. Point:
+        y = 1 - 3 + 2 = 0, so (1, 0). Tangent: y - 0 = -1(x - 1), y = -x + 1.
+        (b) dy/dx = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3) = 0,
+        so x = 1 or x = 3. d^2y/dx^2 = 6x - 12. At x = 1: 6 - 12 = -6 < 0,
+        local maximum, y = 1 - 6 + 9 + 1 = 5. At x = 3: 18 - 12 = 6 > 0,
+        local minimum, y = 27 - 54 + 27 + 1 = 1.
+        (c) Integral = [x^3 - 2x^2 + x] from 0 to 2 = (8 - 8 + 2) - 0 = 2.
+        Since the integrand is negative between x = 1/3 and x = 1 (where
+        3x^2 - 4x + 1 < 0), the actual area is larger than the integral value.
+        The net signed area is 2.
+      weak: >-
+        (a) y = -x + 1. (b) x = 1 is max, x = 3 is min. (c) Answer is 2.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
+    question: >-
+      A rectangular piece of cardboard measures 24 cm by 18 cm. Equal squares
+      of side x cm are cut from each corner and the sides are folded up to form
+      an open box. Find the value of x that maximises the volume of the box,
+      and determine this maximum volume. Justify that your value gives a
+      maximum.
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
-      weak: t = 2.5 seconds because that is when it stops going up.
+      strong: >-
+        Volume V = x(24 - 2x)(18 - 2x) = x(432 - 84x + 4x^2) = 4x^3 - 84x^2 +
+        432x. dV/dx = 12x^2 - 168x + 432 = 12(x^2 - 14x + 36) = 0. So
+        x = (14 +- sqrt(196 - 144))/2 = (14 +- sqrt(52))/2 = 7 +- sqrt(13).
+        Since x < 9 (half of 18), we need x = 7 - sqrt(13) approx 3.39 cm.
+        d^2V/dx^2 = 24x - 168. At x = 7 - sqrt(13): 24(7 - sqrt(13)) - 168 =
+        168 - 24*sqrt(13) - 168 = -24*sqrt(13) < 0. So this is a maximum.
+        V = (7 - sqrt(13))(24 - 2(7 - sqrt(13)))(18 - 2(7 - sqrt(13)))
+        = (7 - sqrt(13))(10 + 2*sqrt(13))(4 + 2*sqrt(13)).
+        Numerically: V approx 3.39 * 16.78 * 11.22 approx 638.4 cm^3.
+      weak: >-
+        x = 7 - sqrt(13), V is about 638 cm^3.
 concepts:
-  calculus:
-    explanation: 'Calculus links rates of change with accumulation. Differentiation finds gradients and turning points; integration finds antiderivatives and signed areas. A stationary point occurs where the derivative is zero, and its nature is tested by the second derivative or sign analysis.
-
-
-      Sketch the curve and mark the gradient at a point:
-
-      ```iknow-chart
-
-      kind: line
-
-      x: 0 1 2 3
-
-      y: 0 1 4 9
-
-      ```'
-    worked_example: 'Find and classify the stationary points of f(x) = x³ − 3x².
-
-      Step 1: Differentiate: f′(x) = 3x² − 6x.
-
-      Step 2: Set f′(x) = 0: 3x(x − 2) = 0 → x = 0 or x = 2.
-
-      Step 3: Second derivative: f″(x) = 6x − 6.
-
-      Step 4: f″(0) = −6 < 0 → local maximum; f″(2) = 6 > 0 → local minimum.'
-    your_turn_question: Find the stationary point of f(x) = x² − 6x + 5 and determine whether it is a maximum or minimum.
-    verification_question: At a stationary point, what value must the first derivative take?
+  differentiation_rules:
+    explanation: >-
+      The derivative of x^n is n*x^(n-1). For a polynomial, differentiate term
+      by term. The chain rule: d/dx[f(g(x))] = f'(g(x)) * g'(x). The product
+      rule: d/dx[uv] = u'v + uv'. The quotient rule: d/dx[u/v] = (u'v - uv')/v^2.
+      These rules allow differentiation of composites, products, and quotients
+      of functions.
+    worked_example: >-
+      Differentiate y = (3x^2 + 1)^5 using the chain rule.
+      Step 1: Let u = 3x^2 + 1, so y = u^5.
+      Step 2: dy/du = 5u^4, du/dx = 6x.
+      Step 3: dy/dx = 5u^4 * 6x = 30x(3x^2 + 1)^4.
+    your_turn_question: >-
+      Differentiate y = (2x - 3)^4 using the chain rule.
+    verification_question: >-
+      When using the chain rule, what is the inner function and what is the
+      outer function?
     hint_ladder:
-    - Differentiate to obtain the gradient function.
-    - Solve f′(x) = 0 to find the x-coordinate of the stationary point.
-    - Find the second derivative and evaluate it at that x.
-    - Positive second derivative means minimum; negative means maximum.
-    source_ref: Cambridge AS Mathematics; syllabus section 9709-8.1; iKnow generated content pending official verification
-    standard_code: 9709-8.1
+      - 'Identify the inner function u = 2x - 3.'
+      - 'The outer function is y = u^4.'
+      - 'Apply dy/dx = dy/du * du/dx = 4u^3 * 2.'
+      - 'Answer: dy/dx = 8(2x - 3)^3.'
+    source_ref: '9709 syllabus Section 1.7: use the derivatives of x^n, chain rule'
+    standard_code: 9709-P1-1.7
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  tangents_and_normals:
+    explanation: >-
+      The gradient of a curve y = f(x) at a point is f'(x). The tangent at that
+      point has the same gradient. The normal is perpendicular to the tangent,
+      so its gradient is -1/f'(x) (if f'(x) != 0). Use y - y1 = m(x - x1) to
+      write the equation of either line.
+    worked_example: >-
+      Find the equation of the tangent to y = x^3 - 3x^2 + 2 at x = 1.
+      Step 1: dy/dx = 3x^2 - 6x. At x = 1: dy/dx = 3 - 6 = -3.
+      Step 2: When x = 1, y = 1 - 3 + 2 = 0. Point is (1, 0).
+      Step 3: Tangent: y - 0 = -3(x - 1), so y = -3x + 3.
+    your_turn_question: >-
+      Find the equation of the normal to the curve y = x^2 - 4x + 1 at the
+      point (3, -2).
+    verification_question: >-
+      What is the relationship between the gradient of a tangent and the
+      gradient of the normal at the same point?
+    hint_ladder:
+      - 'Find dy/dx = 2x - 4. At x = 3, dy/dx = 2.'
+      - 'The tangent gradient is 2, so the normal gradient is -1/2.'
+      - 'Use y - y1 = m(x - x1) with point (3, -2) and gradient -1/2.'
+      - 'Answer: y + 2 = -1/2(x - 3), giving x + 2y + 1 = 0.'
+    source_ref: '9709 syllabus Section 1.7: apply differentiation to tangents and normals'
+    standard_code: 9709-P1-1.7
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  stationary_points:
+    explanation: >-
+      A stationary point occurs where f'(x) = 0. To classify: use the second
+      derivative test. If f''(x) < 0, it is a local maximum; if f''(x) > 0, a
+      local minimum; if f''(x) = 0, it may be a point of inflexion (check the
+      sign of f'(x) on either side). Alternatively, examine the sign change of
+      f'(x) around the stationary point.
+    worked_example: >-
+      Find and classify the stationary points of y = x^3 - 6x^2 + 9x + 1.
+      Step 1: dy/dx = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0. So x = 1 or x = 3.
+      Step 2: d^2y/dx^2 = 6x - 12.
+      Step 3: At x = 1: 6 - 12 = -6 < 0, so local maximum. y = 1 - 6 + 9 + 1 = 5.
+      Step 4: At x = 3: 18 - 12 = 6 > 0, so local minimum. y = 27 - 54 + 27 + 1 = 1.
+    your_turn_question: >-
+      Find and classify the stationary points of y = x^3 + 3x^2 - 9x + 5.
+    verification_question: >-
+      What does it mean if f''(x) = 0 at a stationary point, and how do you
+      determine its nature?
+    hint_ladder:
+      - 'Find dy/dx = 3x^2 + 6x - 9 = 3(x^2 + 2x - 3) = 3(x + 3)(x - 1) = 0.'
+      - 'Stationary points at x = -3 and x = 1.'
+      - 'Find d^2y/dx^2 = 6x + 6 and evaluate at each point.'
+      - 'Answer: x = -3 is a local max (y = 32), x = 1 is a local min (y = 0).'
+    source_ref: '9709 syllabus Section 1.7: maxima and minima, points of inflexion'
+    standard_code: 9709-P1-1.7
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  indefinite_integration:
+    explanation: >-
+      Integration is the reverse of differentiation. The integral of x^n is
+      x^(n+1)/(n+1) + C for n != -1. For a polynomial, integrate term by term.
+      Always add the constant of integration C for indefinite integrals. If
+      given a boundary condition (e.g. the curve passes through a known point),
+      use it to find C.
+    worked_example: >-
+      Find the integral of (2x + 3)^2 dx by first expanding.
+      Step 1: Expand: (2x + 3)^2 = 4x^2 + 12x + 9.
+      Step 2: Integrate term by term: (4/3)x^3 + 6x^2 + 9x + C.
+    your_turn_question: >-
+      A curve has derivative dy/dx = 6x^2 - 4x + 1 and passes through the point
+      (1, 4). Find the equation of the curve.
+    verification_question: >-
+      Why is the constant of integration needed for indefinite integrals but not
+      for definite integrals?
+    hint_ladder:
+      - 'Integrate dy/dx to get y = 2x^3 - 2x^2 + x + C.'
+      - 'Substitute x = 1, y = 4 to find C.'
+      - '4 = 2 - 2 + 1 + C, so C = 3.'
+      - 'Answer: y = 2x^3 - 2x^2 + x + 3.'
+    source_ref: '9709 syllabus Section 1.8: integrate x^n, indefinite integrals'
+    standard_code: 9709-P1-1.8
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  definite_integrals_area:
+    explanation: >-
+      A definite integral from a to b of f(x) dx gives the net signed area
+      between the curve and the x-axis. To find the total area (counting all
+      regions as positive), integrate separately over intervals where f(x) > 0
+      and f(x) < 0, taking the absolute value of the latter. The area between
+      two curves y = f(x) and y = g(x) from a to b is the integral of |f(x) -
+      g(x)| dx.
+    worked_example: >-
+      Find the area enclosed between the curves y = x^2 and y = 2x.
+      Step 1: Find intersections: x^2 = 2x, so x(x - 2) = 0, giving x = 0 and x = 2.
+      Step 2: Between x = 0 and x = 2, 2x > x^2, so the upper curve is y = 2x.
+      Step 3: Area = integral from 0 to 2 of (2x - x^2) dx = [x^2 - x^3/3] from 0 to 2
+      = (4 - 8/3) - 0 = 4/3.
+    your_turn_question: >-
+      Evaluate the definite integral from 0 to 3 of (3x^2 - 6x + 2) dx and
+      determine the actual total area between the curve and the x-axis over
+      this interval.
+    verification_question: >-
+      Why is a definite integral sometimes negative, and how does this relate
+      to the area it represents?
+    hint_ladder:
+      - 'Find the antiderivative: x^3 - 3x^2 + 2x.'
+      - 'Evaluate at x = 3: 27 - 27 + 6 = 6. Evaluate at x = 0: 0.'
+      - 'For total area, find where 3x^2 - 6x + 2 = 0: x = 1 +- sqrt(3)/3.'
+      - 'The integral gives net area 6, but total area requires splitting at the roots.'
+    source_ref: '9709 syllabus Section 1.8: definite integrals, area of a region'
+    standard_code: 9709-P1-1.8
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

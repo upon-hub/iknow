@@ -1,17 +1,81 @@
 gold_set:
 - id: g01
   concept: electricity
-  question: A resistor has 6 V across it and 2 A flowing through it. Calculate its
-    resistance.
-  student_answer: Using Ohm's law, R = V / I = 6 V / 2 A = 3 Ω. The resistance is
-    3 ohms.
+  question: >-
+    A resistor has 6 V across it and 2 A flowing through it. Calculate its resistance.
+  student_answer: >-
+    R = V / I = 6 V / 2 A = 3 Ω.
   expected_band: '6'
   source: iKnow-generated
 - id: g02
   concept: electricity
-  question: Two 4 Ω resistors are connected in series to a 12 V battery. Calculate
-    the current in the circuit.
-  student_answer: Total resistance in series = 4 Ω + 4 Ω = 8 Ω. Current I = V / R
-    = 12 V / 8 Ω = 1.5 A.
+  question: >-
+    Two 4 Ω resistors are connected in series to a 12 V battery. Calculate the current in the circuit.
+  student_answer: >-
+    Total R = 8 Ω; I = V / R = 12 / 8 = 1.5 A.
   expected_band: '6'
+  source: iKnow-generated
+- id: g03
+  concept: electricity
+  question: >-
+    A 9 V battery drives a current of 3 A through a 3 Ω resistor. Find the power dissipated.
+  student_answer: >-
+    P = VI = 9 V * 3 A = 27 W.
+  expected_band: '6'
+  source: iKnow-generated
+- id: g04
+  concept: electricity
+  question: >-
+    In a parallel circuit with two 6 Ω branches across a 12 V source, what is the total current?
+  student_answer: >-
+    1/R_total = 1/6 + 1/6 = 1/3 → R_total = 3 Ω; I_total = 12 / 3 = 4 A.
+  expected_band: '6'
+  source: iKnow-generated
+- id: g05
+  concept: electricity
+  question: >-
+    If a circuit has V = 12 V and I = 2 A, what is the resistance?
+  student_answer: >-
+    R = V / I = 12 / 2 = 6 Ω.
+  expected_band: '5'
+  source: iKnow-generated
+- id: g06
+  concept: electricity
+  question: >-
+    A circuit contains three resistors in parallel: 2 Ω, 4 Ω, and 6 Ω across 12 V. Compute I_total.
+  student_answer: >-
+    1/R_total = 1/2 + 1/4 + 1/6 = 11/12 → R_total ≈ 1.09 Ω; I_total ≈ 12 / 1.09 ≈ 11 A.
+  expected_band: '6'
+  source: iKnow-generated
+- id: g07
+  concept: electricity
+  question: >-
+    A series circuit has R1 = 4 Ω, R2 = 4 Ω, R3 = 2 Ω with V = 18 V. Find the current and the voltage drop across each resistor.
+  student_answer: >-
+    R_total = 10 Ω; I = 18/10 = 1.8 A. V1 = I*R1 = 7.2 V, V2 = 7.2 V, V3 = 3.6 V.
+  expected_band: '7'
+  source: iKnow-generated
+- id: g08
+  concept: electricity
+  question: >-
+    A 9 V source powers a resistor such that P = 9 W. What is the resistance if the current is 1 A?
+  student_answer: >-
+    P = VI, so V = P/I = 9 V; R = V / I = 9 / 1 = 9 Ω.
+  expected_band: '3'
+  source: iKnow-generated
+- id: g09
+  concept: electricity
+  question: >-
+    Two resistors in parallel are 3 Ω and 9 Ω, connected to a 12 V source. Find the current through each and total current.
+  student_answer: >-
+    I1 = 12/3 = 4 A; I2 = 12/9 = 1.33 A; I_total ≈ 5.33 A.
+  expected_band: '5'
+  source: iKnow-generated
+- id: g10
+  concept: electricity
+  question: >-
+    A circuit with a 12 V source and a 12 Ω resistor has a fault: you measure 0.5 A current. What is the effective resistance?
+  student_answer: >-
+    R = V / I = 12 / 0.5 = 24 Ω.
+  expected_band: '4'
   source: iKnow-generated

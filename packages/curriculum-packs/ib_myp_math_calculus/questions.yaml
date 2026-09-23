@@ -1,50 +1,227 @@
 phases:
   anchor:
-    question: Find the derivative of f(x) = 2x².
+    question: >-
+      The gradient of a curve at a point can be estimated by drawing a tangent.
+      For the function f(x) = x^2, estimate the gradient at x = 3 by calculating
+      the gradient of the secant line through the points where x = 3 and x = 3.01,
+      and explain why this is a good approximation.
     sample_answers:
-      strong: Using the power rule, f'(x) = 2·2x¹ = 4x.
-      weak: The derivative is 4x because you bring the power down.
+      strong: >-
+        f(3) = 9, f(3.01) = 9.0601. Gradient = (9.0601 - 9) / (3.01 - 3) =
+        0.0601 / 0.01 = 6.01. As the second point gets closer to x = 3, the
+        secant gradient approaches the tangent gradient. The true gradient at
+        x = 3 is f'(3) = 2(3) = 6, so 6.01 is very close.
+      weak: >-
+        The gradient is about 6.
   standard_practice:
-    question: Find the gradient of the curve y = x² + 3x at x = 2.
+    question: >-
+      (a) Differentiate f(x) = 3x^4 - 5x^2 + 2x - 7 and evaluate f'(2).
+      (b) Find the coordinates of all stationary points of f(x) = x^3 - 6x^2 +
+      9x - 1 and classify each as a maximum or minimum.
     sample_answers:
-      strong: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is 7.
-      weak: Gradient is 7 because 4 plus 3 is 7.
+      strong: >-
+        (a) f'(x) = 12x^3 - 10x + 2. f'(2) = 12(8) - 10(2) + 2 = 96 - 20 + 2
+        = 78.
+        (b) f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3).
+        Stationary points at x = 1 and x = 3.
+        f(1) = 1 - 6 + 9 - 1 = 3, so point (1, 3).
+        f(3) = 27 - 54 + 27 - 1 = -1, so point (3, -1).
+        f''(x) = 6x - 12. f''(1) = 6 - 12 = -6 < 0, so (1, 3) is a local maximum.
+        f''(3) = 18 - 12 = 6 > 0, so (3, -1) is a local minimum.
+      weak: >-
+        (a) f'(x) = 12x^3 - 10x + 2, f'(2) = 78. (b) x = 1 and x = 3.
   transfer_challenge:
-    question: A ball's height is h(t) = 5t - t² metres. Find the time when the ball reaches its maximum height and explain why it is a maximum.
+    question: >-
+      A farmer has 200 metres of fencing to enclose a rectangular field next to
+      a straight river. The river forms one side of the field, so fencing is
+      needed for only three sides (two widths and one length). (a) Write an
+      expression for the area A in terms of the width w. (b) Find the dimensions
+      that maximise the area. (c) Justify that your answer gives a maximum, and
+      discuss whether this model is realistic — what factors might the farmer
+      need to consider beyond maximising area?
     sample_answers:
-      strong: Velocity v(t) = dh/dt = 5 - 2t. At maximum height, velocity is 0, so 5 - 2t = 0 gives t = 2.5 s. The second derivative is -2, which is negative, confirming a maximum.
-      weak: t = 2.5 seconds because that is when it stops going up.
+      strong: >-
+        (a) Let width = w (perpendicular to river), length = l (parallel to
+        river). Fencing: 2w + l = 200, so l = 200 - 2w.
+        Area A = w * l = w(200 - 2w) = 200w - 2w^2.
+        (b) dA/dw = 200 - 4w = 0, so w = 50. Then l = 200 - 100 = 100.
+        Dimensions: 50 m by 100 m. Maximum area = 5000 m^2.
+        (c) d^2A/dw^2 = -4 < 0, confirming a maximum. The model assumes a flat
+        field, straight river, uniform fencing, and no constraints on shape.
+        In reality, the farmer might consider cost of fencing vs land value,
+        access routes, irregular river bank, crop yield per square metre, and
+        zoning regulations. The model gives the theoretical optimum but real
+        decisions involve trade-offs.
+      weak: >-
+        w = 50, l = 100.
 concepts:
-  calculus:
-    explanation: 'Calculus is the mathematics of change. Differentiation tells us the gradient, or steepness, of a curve at any point. For a power term xⁿ, the derivative is n·xⁿ⁻¹. Integration goes the other way: it builds the original function back from its gradient, and can find areas under curves.
-
-
-      Sketch the curve and mark the gradient at a point:
-
-      ```iknow-chart
-
-      kind: line
-
-      x: 0 1 2 3
-
-      y: 0 1 4 9
-
-      ```'
-    worked_example: 'Differentiate f(x) = 4x³.
-
-      Step 1: Identify n = 3 and coefficient 4.
-
-      Step 2: Apply the power rule: f′(x) = 3·4·x³⁻¹ = 12x².
-
-      Step 3: Interpret: when x = 2, the gradient is 12·2² = 48.'
-    your_turn_question: Find the derivative of f(x) = 5x² and evaluate it at x = 3.
-    verification_question: What does the derivative f′(x) represent on the graph of y = f(x)?
+  gradients_of_curves:
+    explanation: >-
+      The gradient of a curve at a point is the gradient of the tangent line at
+      that point. We estimate it by computing the gradient of a secant line
+      through two nearby points on the curve. As the two points get closer
+      together, the secant gradient approaches the tangent gradient — this is
+      the idea of a limit.
+    worked_example: >-
+      For f(x) = x^2, estimate the gradient at x = 3 using the secant through
+      x = 3 and x = 3.01.
+      Step 1: f(3) = 9, f(3.01) = 9.0601.
+      Step 2: Gradient = (9.0601 - 9) / (3.01 - 3) = 0.0601 / 0.01 = 6.01.
+      Step 3: The true gradient (derivative) at x = 3 is 2x = 6. The secant
+      gives 6.01, which is very close — the approximation improves as the
+      points get closer.
+    your_turn_question: >-
+      For f(x) = x^2 + 3x, estimate the gradient at x = 2 using the secant
+      through x = 2 and x = 2.001.
+    verification_question: >-
+      Why does the secant gradient get closer to the tangent gradient as the two
+      points move closer together?
     hint_ladder:
-    - Sketch y = 5x²; the gradient is positive and increases as x moves away from 0.
-    - 'Use the power rule: bring the exponent down and reduce it by 1.'
-    - f′(x) = 10x.
-    - At x = 3 the gradient is 30.
-    source_ref: IB MYP Mathematics guide; framework reference MYP-A.2; iKnow generated content pending official verification
-    standard_code: MYP-A.2
+      - 'Evaluate f(2) and f(2.001).'
+      - 'Apply the gradient formula: (f(x2) - f(x1)) / (x2 - x1).'
+      - "Compare your result to the derivative f'(x) = 2x + 3 evaluated at x = 2."
+      - "Answer: f(2) = 10, f(2.001) = 10.007001. Gradient ≈ 7.001, close to f'(2) = 7."
+    source_ref: IB MYP Mathematics Guide, Criterion A — gradients and rates of change
+    standard_code: MYP-MATH-A
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  rates_of_change:
+    explanation: >-
+      An average rate of change is the change in a quantity over a time interval,
+      calculated as (change in y) / (change in x). An instantaneous rate of
+      change is the rate at a specific moment — the derivative. In real life,
+      speed is an instantaneous rate of change of distance with respect to time.
+      Average speed is the total distance divided by total time.
+    worked_example: >-
+      A ball is dropped. Its height after t seconds is h(t) = 20 - 5t^2 metres.
+      Find the average speed between t = 1 and t = 2, and the instantaneous
+      speed at t = 1.
+      Step 1: h(1) = 15, h(2) = 0. Average speed = (15 - 0) / (1 - 2) = -15 m/s
+      (downward). Actually: (0 - 15) / (2 - 1) = -15 m/s. Magnitude 15 m/s.
+      Step 2: h'(t) = -10t. At t = 1: h'(1) = -10 m/s. Instantaneous speed is
+      10 m/s downward.
+    your_turn_question: >-
+      The temperature of a cooling drink is T(t) = 80 - 4t + 0.1t^2 degrees
+      Celsius after t minutes. Find the average rate of temperature change
+      between t = 5 and t = 10, and the instantaneous rate at t = 5.
+    verification_question: >-
+      What is the difference between average rate of change and instantaneous
+      rate of change, and how is each calculated?
+    hint_ladder:
+      - 'Compute T(5) and T(10) for the average rate.'
+      - 'Average rate = (T(10) - T(5)) / (10 - 5).'
+      - 'For instantaneous rate, differentiate T(t) and substitute t = 5.'
+      - 'Answer: T(5) = 62.5, T(10) = 50. Avg = -2.5 deg/min. T''(t) = -4 + 0.2t, T''(5) = -3 deg/min.'
+    source_ref: IB MYP Mathematics Guide, Criterion D — rates of change in context
+    standard_code: MYP-MATH-D
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  power_rule:
+    explanation: >-
+      The power rule states that if f(x) = x^n, then f'(x) = nx^(n-1). For a
+      polynomial, differentiate each term separately: the derivative of
+      ax^n is anx^(n-1), and the derivative of a constant is 0. This gives the
+      gradient function — f'(x) tells you the gradient of y = f(x) at any point.
+    worked_example: >-
+      Differentiate f(x) = 3x^4 - 5x^2 + 2x - 7.
+      Step 1: d/dx(3x^4) = 12x^3.
+      Step 2: d/dx(-5x^2) = -10x.
+      Step 3: d/dx(2x) = 2.
+      Step 4: d/dx(-7) = 0.
+      Step 5: f'(x) = 12x^3 - 10x + 2.
+    your_turn_question: >-
+      Differentiate g(x) = 4x^5 - 2x^3 + 6x - 3 and evaluate g'(1).
+    verification_question: >-
+      What is the derivative of a constant term, and why?
+    hint_ladder:
+      - 'Apply the power rule to each term: multiply by the power, then reduce the power by 1.'
+      - 'The derivative of a constant is 0.'
+      - 'Combine all the differentiated terms.'
+      - 'Answer: g''(x) = 20x^4 - 6x^2 + 6. g''(1) = 20 - 6 + 6 = 20.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — introductory differentiation
+    standard_code: MYP-MATH-A
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  turning_points:
+    explanation: >-
+      A stationary point (turning point) occurs where the derivative is zero:
+      f'(x) = 0. To classify it as a maximum or minimum, use the second
+      derivative test: if f''(x) < 0 it is a maximum, if f''(x) > 0 it is a
+      minimum. Alternatively, examine the sign of f'(x) on either side of the
+      stationary point.
+    worked_example: >-
+      Find and classify the stationary points of f(x) = x^3 - 6x^2 + 9x - 1.
+      Step 1: f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3). Set to 0: x = 1 or 3.
+      Step 2: f(1) = 1 - 6 + 9 - 1 = 3, f(3) = 27 - 54 + 27 - 1 = -1.
+      Step 3: f''(x) = 6x - 12. f''(1) = -6 < 0 → maximum at (1, 3).
+      f''(3) = 6 > 0 → minimum at (3, -1).
+    your_turn_question: >-
+      Find and classify all stationary points of f(x) = x^3 - 3x^2 - 9x + 5.
+    verification_question: >-
+      How does the second derivative test distinguish between a maximum and a
+      minimum?
+    hint_ladder:
+      - "Differentiate and set f'(x) = 0 to find stationary points."
+      - 'Evaluate f(x) at each stationary point to find the y-coordinates.'
+      - "Use the second derivative f''(x) to classify each point."
+      - "Answer: f'(x) = 3x^2 - 6x - 9 = 0 → x = 3 or x = -1. f(3) = -22, f(-1) = 10. f''(x) = 6x - 6. f''(3) = 12 > 0 → min (3, -22). f''(-1) = -12 < 0 → max (-1, 10)."
+    source_ref: IB MYP Mathematics Guide, Criterion B — investigating patterns in functions
+    standard_code: MYP-MATH-B
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  optimisation:
+    explanation: >-
+      Optimisation uses calculus to find the maximum or minimum of a quantity in
+      a real-life context. The steps are: (1) identify what to maximise/minimise,
+      (2) write it as a function of one variable, (3) differentiate and set to
+      zero, (4) solve for the variable, (5) verify it is a max or min using the
+      second derivative, (6) interpret in context.
+    worked_example: >-
+      A rectangle has a perimeter of 40 cm. Find the dimensions that maximise
+      the area.
+      Step 1: Let width = w, length = l. Perimeter: 2w + 2l = 40, so l = 20 - w.
+      Step 2: Area A = w(20 - w) = 20w - w^2.
+      Step 3: dA/dw = 20 - 2w = 0, so w = 10.
+      Step 4: l = 20 - 10 = 10. So the rectangle is 10 cm by 10 cm (a square).
+      Step 5: d^2A/dw^2 = -2 < 0, confirming a maximum. Max area = 100 cm^2.
+    your_turn_question: >-
+      An open-top box is made by cutting square corners of side x from a 30 cm
+      by 30 cm sheet of cardboard and folding up the sides. Find the value of x
+      that maximises the volume.
+    verification_question: >-
+      Why must you check the second derivative (or sign change) after finding a
+      stationary point in an optimisation problem?
+    hint_ladder:
+      - 'The box has length and width (30 - 2x) and height x.'
+      - 'Volume V = x(30 - 2x)^2. Expand and differentiate.'
+      - 'Set dV/dx = 0 and solve for x.'
+      - 'Answer: V = x(900 - 120x + 4x^2) = 900x - 120x^2 + 4x^3. dV/dx = 900 - 240x + 12x^2 = 0. Divide by 12: x^2 - 20x + 75 = 0. (x - 5)(x - 15) = 0. x = 5 (x = 15 is not possible since 2x > 30). Check: d^2V/dx^2 = -240 + 24x. At x = 5: -240 + 120 = -120 < 0, maximum. x = 5 cm.'
+    source_ref: IB MYP Mathematics Guide, Criterion D — applying calculus in real-life contexts
+    standard_code: MYP-MATH-D
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  tangent_lines:
+    explanation: >-
+      The derivative f'(a) gives the gradient of the tangent to the curve
+      y = f(x) at the point where x = a. Using the gradient and the point
+      (a, f(a)), the equation of the tangent line is y - f(a) = f'(a)(x - a),
+      which can be rearranged to y = mx + c form.
+    worked_example: >-
+      Find the equation of the tangent to f(x) = x^2 + 3x at x = 2.
+      Step 1: f(2) = 4 + 6 = 10. Point is (2, 10).
+      Step 2: f'(x) = 2x + 3. f'(2) = 7. Gradient is 7.
+      Step 3: y - 10 = 7(x - 2), so y = 7x - 14 + 10 = 7x - 4.
+    your_turn_question: >-
+      Find the equation of the tangent to f(x) = 2x^2 - 5x + 1 at x = 3.
+    verification_question: >-
+      What information do you need to write the equation of a tangent line to a
+      curve?
+    hint_ladder:
+      - 'Find the y-coordinate by evaluating f(3).'
+      - "Find the gradient by differentiating and evaluating f'(3)."
+      - 'Use point-gradient form: y - y1 = m(x - x1).'
+      - "Answer: f(3) = 18 - 15 + 1 = 4. f'(x) = 4x - 5, f'(3) = 7. y - 4 = 7(x - 3), so y = 7x - 17."
+    source_ref: IB MYP Mathematics Guide, Criterion A — tangents and derivatives
+    standard_code: MYP-MATH-A
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

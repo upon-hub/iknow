@@ -4,19 +4,26 @@ credential_schema: ib_v2024
 subject: math
 level: myp
 cluster: algebra
-title: IB MYP Mathematics — Algebra
-description: IB MYP Algebra topic covering linear equations, expansion, factorisation,
-  and forming and solving equations from word problems.
-source: IB MYP Mathematics framework, Number and Algebra strand; iKnow generated content
-  pending official verification
+title: IB MYP Mathematics — Algebraic Expressions, Equations, and Patterns
+description: >-
+  IB MYP Mathematics (Years 1-5) algebra strand. Covers simplifying and
+  manipulating algebraic expressions, solving linear equations, factorising
+  quadratic and simple polynomial expressions, and investigating patterns and
+  sequences. Calibrated to MYP assessment criteria A (Knowing & understanding),
+  B (Investigating patterns), C (Communicating), and D (Applying mathematics
+  in real-life contexts). Anchor questions target band 3-4 (basic procedural
+  fluency), standard practice targets band 5-6 (relational reasoning across
+  two or more algebraic techniques), and transfer challenge targets band 7
+  (extended-abstract problem solving in unfamiliar real-life contexts).
+source: "IB MYP Mathematics Guide (2021 onward) — Criteria A, B, C, D; algebra strand topics: algebraic expressions, equations, factorisation, sequences and patterns"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  '1': 'Band 1: minimal or irrelevant response.'
-  '2': 'Band 2: limited, partially relevant response.'
-  '3': 'Band 3: some relevant knowledge with significant gaps.'
-  '4': 'Band 4: adequate understanding of basic algebraic content.'
-  '5': 'Band 5: good understanding and application in familiar contexts.'
-  '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
-  '7': 'Band 7: sophisticated, accurate, and insightful response.'
+  '1': 'Minimal: produces isolated fragments with no coherent algebraic reasoning. Rarely uses correct notation.'
+  '2': 'Limited: simplifies a simple expression or solves a one-step equation with frequent errors. Little working shown.'
+  '3': 'Adequate: simplifies expressions, solves linear equations, and factorises simple quadratics with correct working. Communicates adequately.'
+  '4': 'Solid: applies multiple algebraic techniques reliably (expand, factorise, solve) and communicates clearly with correct notation.'
+  '5': 'Good: uses relational thinking — links factorisation to equation solving, generalises patterns into algebraic rules. Working is complete and organised.'
+  '6': 'Very good: investigates patterns systematically, justifies algebraic conjectures, and applies algebra to multi-step problems with clear reasoning.'
+  '7': 'Excellent: uses extended-abstract reasoning to model unfamiliar real-life situations algebraically, justifies solutions rigorously, and communicates with precision and insight.'
 status: ready

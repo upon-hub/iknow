@@ -1,21 +1,96 @@
 criteria:
-- id: statistics_conceptual_understanding
-  concept: statistics
-  description: Demonstrate understanding of statistics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 9709-5.1
-  source_ref: Cambridge AS Mathematics; syllabus section 9709-5.1; iKnow generated
-    content pending official verification
-- id: statistics_problem_solving
-  concept: statistics
-  description: Apply statistics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 9709-5.1
-  source_ref: Cambridge AS Mathematics; syllabus section 9709-5.1; iKnow generated
-    content pending official verification
+  - id: data_representation
+    concept: data_representation
+    description: >-
+      Calculate measures of central tendency and dispersion (mean, median, mode,
+      standard deviation, variance, quartiles, percentiles) and interpret
+      histograms and cumulative frequency curves (9709 S1 Section 5.1).
+    achieved: >-
+      Calculates the mean and median of a small data set and states the range.
+    merit: >-
+      Calculates the standard deviation (using the formula sigma = sqrt(sum((x-xbar)^2)/n))
+      and interquartile range from a data set or frequency table, and interprets
+      the result.
+    excellence: >-
+      Constructs or interprets a cumulative frequency diagram or histogram with
+      correct frequency density, and uses it to estimate the median, quartiles,
+      or percentiles of a grouped data set with full justification.
+    standard_code: 9709-S1-5.1
+    source_ref: '9709 syllabus Section 5.1: "calculate measures of central tendency and dispersion ... include standard deviation and variance"'
+  - id: permutations_combinations
+    concept: permutations_combinations
+    description: >-
+      Use permutations nPr and combinations nCr to count arrangements and
+      selections, including cases with restrictions and repetitions (9709 S1
+      Section 5.2).
+    achieved: >-
+      Evaluates nPr or nCr for given values of n and r, and solves a simple
+      counting problem (e.g. number of ways to arrange 5 distinct books in a
+      row).
+    merit: >-
+      Solves a counting problem with a restriction (e.g. two specific items
+      must be adjacent, or a committee must include at least 2 women), with
+      correct application of nCr or nPr.
+    excellence: >-
+      Solves a multi-step counting problem involving combined restrictions
+      (e.g. arranging letters with repeated characters AND a constraint), or
+      determines the number of distinguishable arrangements of a multiset, with
+      full justification.
+    standard_code: 9709-S1-5.2
+    source_ref: '9709 syllabus Section 5.2: "arrangements of n objects ... including cases with repetition and restriction"'
+  - id: probability_rules
+    concept: probability_rules
+    description: >-
+      Use addition and multiplication rules of probability, tree diagrams, and
+      conditional probability to solve problems (9709 S1 Section 5.3).
+    achieved: >-
+      States P(A or B) = P(A) + P(B) - P(A and B) for two events, and applies
+      it to a simple problem with given probabilities.
+    merit: >-
+      Uses a tree diagram to solve a multi-step probability problem (e.g. two
+      draws without replacement), correctly applying the multiplication rule
+      along branches.
+    excellence: >-
+      Uses the conditional probability formula P(A|B) = P(A and B)/P(B) in a
+      problem where P(A|B) must be found from given information, with clear
+      identification of the reduced sample space.
+    standard_code: 9709-S1-5.3
+    source_ref: '9709 syllabus Section 5.3: "use addition and multiplication rules ... and conditional probability"'
+  - id: discrete_random_variables
+    concept: discrete_random_variables
+    description: >-
+      Determine and use the probability distribution of a discrete random
+      variable, including calculating E(X) and Var(X) (9709 S1 Section 5.4).
+    achieved: >-
+      Verifies that a given probability distribution sums to 1 and calculates
+      E(X) for a simple distribution.
+    merit: >-
+      Calculates E(X) and Var(X) for a discrete random variable, including
+      using Var(X) = E(X^2) - [E(X)]^2, and finds the distribution from a
+      given context (e.g. throwing dice).
+    excellence: >-
+      Solves a multi-step problem involving a discrete random variable — e.g.
+      finds the distribution of Y = aX + b and uses it to compute E(Y) and
+      Var(Y), or determines an unknown probability from given E(X) and
+      constraints, with full working.
+    standard_code: 9709-S1-5.4
+    source_ref: '9709 syllabus Section 5.4: "use formulae for E(X) and Var(X) ... and use E(aX + b) = aE(X) + b"'
+  - id: normal_distribution
+    concept: normal_distribution
+    description: >-
+      Standardise a normal variable Z = (X - mu)/sigma, use symmetry properties,
+      and find probabilities using normal distribution tables (9709 S1 Section
+      5.5).
+    achieved: >-
+      Standardises a normal variable Z = (X - mu)/sigma for given values, and
+      looks up a probability from the normal table for a positive z-value.
+    merit: >-
+      Finds P(X < x) or P(X > x) for a normal variable using standardisation and
+      the symmetry property P(Z > z) = 1 - P(Z < z), with correct use of the
+      normal table.
+    excellence: >-
+      Solves a problem requiring inverse standardisation — e.g. given P(X > a)
+      = p, finds the value of a or the mean/standard deviation — or uses the
+      symmetry to find P(a < X < b) with full working.
+    standard_code: 9709-S1-5.5
+    source_ref: '9709 syllabus Section 5.5: "standardise a normal variable ... use normal distribution tables ... and use symmetry properties"'

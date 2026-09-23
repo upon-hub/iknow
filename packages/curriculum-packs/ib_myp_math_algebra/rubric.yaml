@@ -1,24 +1,49 @@
 criteria:
-- id: algebra_conceptual_understanding
-  concept: algebra
-  description: Demonstrate understanding of algebraic expressions, equations, and
-    patterns.
-  achieved: Recalls and applies a simple algebraic procedure such as collecting like
-    terms or solving a one-step equation.
-  merit: Explains the steps used to simplify an expression or solve an equation in
-    a familiar context.
-  excellence: Synthesises multiple algebraic ideas to generalise a pattern or explain
-    an unfamiliar result.
-  standard_code: MYP-A.1
-  source_ref: IB MYP Mathematics guide, Number and Algebra strand, pattern and generalisation
-- id: algebra_problem_solving
-  concept: algebra
-  description: Apply algebra to solve problems and model situations.
-  achieved: Follows a given procedure to solve a simple linear equation or expand
-    a bracket.
-  merit: Selects and applies appropriate algebraic techniques correctly to solve multi-step
-    problems.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: MYP-A.2
-  source_ref: IB MYP Mathematics guide, Number and Algebra strand, equations and models
+  - id: simplifying_expressions
+    concept: simplifying_expressions
+    description: Simplify algebraic expressions by collecting like terms and using index laws.
+    achieved: Simplifies a straightforward expression by collecting like terms with correct signs.
+    merit: Simplifies expressions involving index laws and brackets, showing all working.
+    excellence: Simplifies complex expressions systematically, justifying each step and checking the result by substitution.
+    standard_code: MYP-MATH-A
+    source_ref: IB MYP Mathematics Guide, Criterion A (Knowing & understanding) — algebraic expressions
+  - id: linear_equations
+    concept: linear_equations
+    description: Solve linear equations, including those with brackets and fractions.
+    achieved: Solves a two-step linear equation with correct working.
+    merit: Solves linear equations with brackets or fractions, checking the solution by substitution.
+    excellence: Sets up and solves a linear equation from a real-life context, justifying the solution in context.
+    standard_code: MYP-MATH-A
+    source_ref: IB MYP Mathematics Guide, Criterion A — linear equations
+  - id: factorisation
+    concept: factorisation
+    description: Factorise algebraic expressions, including common factors and quadratic trinomials.
+    achieved: Factorises by removing a common factor or factorises a simple quadratic (x^2 + bx + c).
+    merit: Factorises quadratic trinomials (ax^2 + bx + c) and uses factorisation to solve equations.
+    excellence: Factorises in multi-step problems, connecting factorisation to roots of equations and justifying the method chosen.
+    standard_code: MYP-MATH-A
+    source_ref: IB MYP Mathematics Guide, Criterion A — factorisation
+  - id: expanding_brackets
+    concept: expanding_brackets
+    description: Expand brackets including the product of two binomials and perfect squares.
+    achieved: Expands a single bracket correctly, e.g. 3(x + 4) = 3x + 12.
+    merit: Expands the product of two binomials (x + a)(x + b) and identifies special products (perfect square, difference of squares).
+    excellence: Expands and simplifies complex expressions involving nested brackets, justifying the distributive law at each step.
+    standard_code: MYP-MATH-A
+    source_ref: IB MYP Mathematics Guide, Criterion A — expanding brackets
+  - id: patterns_and_sequences
+    concept: patterns_and_sequences
+    description: Investigate number patterns and express the nth term algebraically.
+    achieved: Extends a simple number pattern and describes the rule in words.
+    merit: Finds an algebraic expression for the nth term of a linear or simple quadratic sequence and verifies it.
+    excellence: Investigates a non-routine pattern, conjectures and proves a general formula, and communicates the reasoning clearly.
+    standard_code: MYP-MATH-B
+    source_ref: IB MYP Mathematics Guide, Criterion B (Investigating patterns) — sequences and generalisations
+  - id: real_life_algebra
+    concept: real_life_algebra
+    description: Formulate and solve algebraic models for real-life situations.
+    achieved: Translates a simple word problem into a linear equation and solves it.
+    merit: Formulates an algebraic model for a multi-step real-life problem, solves it, and interprets the result in context.
+    excellence: Models an unfamiliar real-life situation algebraically, evaluates the model's assumptions, and communicates the solution with full justification.
+    standard_code: MYP-MATH-D
+    source_ref: IB MYP Mathematics Guide, Criterion D (Applying mathematics in real-life contexts) — algebraic modelling

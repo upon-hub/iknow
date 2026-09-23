@@ -1,21 +1,49 @@
 criteria:
-- id: mechanics_conceptual_understanding
-  concept: mechanics
-  description: Demonstrate understanding of mechanics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple mechanics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: MYP-C.1
-  source_ref: IB MYP Physics guide; framework reference MYP-C.1; iKnow generated content
-    pending official verification
-- id: mechanics_problem_solving
-  concept: mechanics
-  description: Apply mechanics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: MYP-C.1
-  source_ref: IB MYP Physics guide; framework reference MYP-C.1; iKnow generated content
-    pending official verification
+  - id: motion_kinematics
+    concept: motion_kinematics
+    description: Calculate and interpret speed, velocity, and acceleration using formulas and motion graphs.
+    achieved: Calculates speed, velocity, or acceleration using v = d/t and a = (v-u)/t with correct units.
+    merit: Interprets distance-time and velocity-time graphs, including calculating acceleration from gradient and distance from area.
+    excellence: Analyses complex motion situations using graphs and equations, justifying the choice of method and evaluating assumptions.
+    standard_code: MYP-PHY-A
+    source_ref: IB MYP Sciences Guide, Criterion A — motion, kinematics
+  - id: forces_newtons_laws
+    concept: forces_newtons_laws
+    description: Apply Newton's laws of motion to solve force problems.
+    achieved: Applies F = ma to calculate force, mass, or acceleration in a simple situation.
+    merit: Applies Newton's laws to multi-step problems involving friction, weight, and normal contact force.
+    excellence: Analyses real-life situations using Newton's laws, identifies action-reaction pairs, and evaluates the role of friction and air resistance.
+    standard_code: MYP-PHY-A
+    source_ref: IB MYP Sciences Guide, Criterion A — forces, Newton's laws
+  - id: energy_conservation
+    concept: energy_conservation
+    description: Calculate kinetic and potential energy and apply conservation of energy.
+    achieved: Calculates kinetic energy (KE = 1/2 mv^2) and gravitational potential energy (PE = mgh) with correct units.
+    merit: Applies conservation of energy to solve problems involving energy transfers between KE and PE.
+    excellence: Analyses energy transformations in real-life systems, accounts for energy losses, and evaluates the efficiency of the system.
+    standard_code: MYP-PHY-D
+    source_ref: IB MYP Sciences Guide, Criterion D — energy, conservation
+  - id: work_power_efficiency
+    concept: work_power_efficiency
+    description: Calculate work done, power, and efficiency of simple machines.
+    achieved: Calculates work (W = Fd) and power (P = W/t) with correct units.
+    merit: Calculates efficiency = useful output / total input, and explains energy losses in a simple machine.
+    excellence: Evaluates the efficiency of a real-life machine, identifies sources of energy loss, and proposes improvements with justification.
+    standard_code: MYP-PHY-D
+    source_ref: IB MYP Sciences Guide, Criterion D — work, power, efficiency
+  - id: motion_graphs
+    concept: motion_graphs
+    description: Interpret and construct distance-time and velocity-time graphs.
+    achieved: Reads values from a distance-time or velocity-time graph and identifies constant speed and acceleration.
+    merit: Constructs motion graphs from data and calculates acceleration from gradient and distance from area under a velocity-time graph.
+    excellence: Analyses complex motion graphs, relates them to physical situations, and communicates the analysis with precision.
+    standard_code: MYP-PHY-C
+    source_ref: IB MYP Sciences Guide, Criterion C (Communicating) — motion graphs
+  - id: friction_gravity
+    concept: friction_gravity
+    description: Explain the effects of friction, gravity, and air resistance on motion.
+    achieved: Identifies friction, gravity, and air resistance as forces and calculates weight (W = mg).
+    merit: Explains how friction and air resistance affect motion, and distinguishes between static and kinetic friction.
+    excellence: Evaluates the role of friction and air resistance in real-life situations, and discusses situations where they are beneficial or detrimental.
+    standard_code: MYP-PHY-B
+    source_ref: IB MYP Sciences Guide, Criterion B — friction, gravity, air resistance

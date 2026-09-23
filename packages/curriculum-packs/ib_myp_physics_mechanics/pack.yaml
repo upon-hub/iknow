@@ -1,22 +1,27 @@
 pack_id: ib_myp_physics_mechanics
 schema_version: 2
 credential_schema: ib_v2024
-subject: science
+subject: physics
 level: myp
 cluster: mechanics
-title: IB MYP Physics — Mechanics
-description: IB MYP Physics Mechanics topic covering motion, forces, Newton's laws,
-  energy, and momentum in physical systems.
-source: IB MYP Physics guide; framework reference MYP-C.1; iKnow generated content
-  pending official verification
+title: 'IB MYP Physics — Motion, Forces, Energy, and Work'
+description: >-
+  IB MYP Physics (Years 1-5) mechanics strand. Covers motion (speed, velocity,
+  acceleration, distance-time and velocity-time graphs), forces (Newton's laws,
+  weight, friction, balanced and unbalanced forces), energy (kinetic, potential,
+  conservation of energy), and work (work done, power, efficiency). Calibrated
+  to MYP assessment criteria A, B, C, and D. Anchor targets band 3-4, standard
+  practice band 5-6, transfer challenge band 7 (real-life mechanics problems
+  with multi-step reasoning and model evaluation).
+source: "IB MYP Sciences Guide / Physics — Criteria A, B, C, D; mechanics topics: motion, forces, Newton's laws, energy, work, power, efficiency"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  '1': 'Band 1: minimal or irrelevant response.'
-  '2': 'Band 2: limited, partially relevant response.'
-  '3': 'Band 3: some relevant knowledge with significant gaps.'
-  '4': 'Band 4: adequate understanding of basic content.'
-  '5': 'Band 5: good understanding and application in familiar contexts.'
-  '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
-  '7': 'Band 7: sophisticated, accurate, and insightful response.'
+  '1': 'Minimal: recalls a formula or unit with no coherent application.'
+  '2': 'Limited: computes speed or force with frequent errors. Little interpretation.'
+  '3': 'Adequate: calculates speed, acceleration, force, and energy using correct formulas with correct units.'
+  '4': "Solid: interprets motion graphs, applies Newton's laws to simple situations, and calculates work and power with clear working."
+  '5': 'Good: analyses multi-step mechanics problems, applies conservation of energy, and calculates efficiency with correct reasoning.'
+  '6': 'Very good: evaluates assumptions in mechanics models, compares energy transformations, and solves multi-step problems with clear justification.'
+  '7': 'Excellent: uses extended-abstract reasoning to analyse real-life mechanics situations, evaluates model limitations, and communicates findings with precision and insight.'
 status: ready

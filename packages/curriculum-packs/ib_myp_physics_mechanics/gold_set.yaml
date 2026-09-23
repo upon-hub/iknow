@@ -1,15 +1,75 @@
 gold_set:
-- id: g01
-  concept: mechanics
-  question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-    the acceleration.
-  student_answer: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
+- id: m_me_3
+  concept: motion_kinematics
+  question: >-
+    A car accelerates from rest to 20 m/s in 5 s. Find acceleration and distance.
+  student_answer: >-
+    a = 4 m/s^2. d = 50 m.
+  expected_band: '5'
+  source: IB MYP Physics – motion
+- id: m_forces_4
+  concept: forces_newtons_laws
+  question: >-
+    A 5 kg block on a frictionless horizontal surface is pushed with 6 N. Find acceleration and velocity after 3 s from rest.
+  student_answer: >-
+    a = 1.2 m/s^2. v = 3.6 m/s.
+  expected_band: '4'
+  source: IB MYP Physics – forces
+- id: m_energy_6
+  concept: energy_conservation
+  question: >-
+    A 1.5 kg ball is thrown up with 12 m/s. Maximum height?
+  student_answer: >-
+    h ≈ 7.35 m.
   expected_band: '6'
-  source: iKnow-generated
-- id: g02
-  concept: mechanics
-  question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
-  student_answer: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction
-    of the force.
-  expected_band: '6'
-  source: iKnow-generated
+  source: IB MYP Physics – energy
+- id: m_work_4
+  concept: work_power_efficiency
+  question: >-
+    A machine does 600 J useful work while consuming 900 J energy. Efficiency?
+  student_answer: >-
+    66.7%.
+  expected_band: '4'
+  source: IB MYP Physics – work/power
+- id: m_motion_3
+  concept: motion_graphs
+  question: >-
+    Identify rest vs constant speed on a distance-time graph.
+  student_answer: >-
+    Rest = flat; constant speed = rising straight line.
+  expected_band: '3'
+  source: IB MYP Physics – graphs
+- id: m_motion_7
+  concept: motion_graphs
+  question: >-
+    Velocity-time graph: rising then flat. Describe motion, distance, model limitations.
+  student_answer: >-
+    Distance = area under v-t; model ignores friction, air resistance, and energy losses.
+  expected_band: '7'
+  source: IB MYP Physics – graphs
+- id: m_thermal_1
+  concept: friction_gravity
+  question: >-
+    Explain terminal velocity concept and the balance of forces.
+  student_answer: >-
+    Terminal velocity occurs when drag equals weight, net force = 0, velocity stops increasing.
+  expected_band: '5'
+  source: IB MYP Physics – forces/drag
+- id: m_tbd_4
+  concept: graphing_linear
+  band: '4'
+  question: >-
+    Graph y = 2x + 1 and y = -x + 5. Find intersection.
+  student_answer: >-
+    Intersection at x = 2, y = 5.
+  expected_band: '4'
+  source: IB MYP Physics – graphs
+- id: m_tbd_7
+  concept: energy_conservation
+  band: '7'
+  question: >-
+    A 2 kg block slides down a frictionless track from 5 m. Find speed at bottom.
+  student_answer: >-
+    v = sqrt(2gh) ≈ 9.9 m/s.
+  expected_band: '7'
+  source: IB MYP Physics – energy

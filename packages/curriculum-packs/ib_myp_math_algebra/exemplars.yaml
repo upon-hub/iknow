@@ -1,14 +1,118 @@
 exemplars:
-- id: ex_linear_6
-  concept: algebra
-  band: '6'
-  question: Solve 4(x - 3) = 2x + 6.
-  answer: 'Expand: 4x - 12 = 2x + 6. Subtract 2x: 2x - 12 = 6. Add 12: 2x = 18. Divide
-    by 2: x = 9.'
-- id: ex_word_5
-  concept: algebra
-  band: '5'
-  question: Three consecutive numbers add to 42. Let the smallest be n and find the
-    numbers.
-  answer: n + (n + 1) + (n + 2) = 42, so 3n + 3 = 42, 3n = 39, n = 13. The numbers
-    are 13, 14, 15.
+  - id: ex_simplify_3
+    concept: simplifying_expressions
+    band: '3'
+    question: >-
+      Simplify 3(2x - 5) + 4(x + 1) - 2x.
+    answer: >-
+      Expand: 6x - 15 + 4x + 4 - 2x. Collect like terms: 8x - 11.
+  - id: ex_simplify_5
+    concept: simplifying_expressions
+    band: '5'
+    question: >-
+      Expand and simplify (2x + 3)^2 - (2x - 1)(2x + 1).
+    answer: >-
+      (2x + 3)^2 = 4x^2 + 12x + 9. (2x - 1)(2x + 1) = 4x^2 - 1.
+      Difference: 4x^2 + 12x + 9 - 4x^2 + 1 = 12x + 10.
+  - id: ex_linear_4
+    concept: linear_equations
+    band: '4'
+    question: >-
+      Solve 3(x - 4) = 2(x + 5).
+    answer: >-
+      Expand: 3x - 12 = 2x + 10. Subtract 2x: x - 12 = 10. Add 12: x = 22.
+      Check: 3(18) = 54 = 2(27). ✓
+  - id: ex_linear_6
+    concept: linear_equations
+    band: '6'
+    question: >-
+      Solve (2x + 1)/3 - (x - 2)/4 = 1, showing all working and checking the
+      solution.
+    answer: >-
+      Multiply by 12: 4(2x + 1) - 3(x - 2) = 12. Expand: 8x + 4 - 3x + 6 = 12.
+      Simplify: 5x + 10 = 12. So 5x = 2, x = 2/5. Check: (2(2/5) + 1)/3 - ((2/5)
+      - 2)/4 = (4/5 + 1)/3 - (-8/5)/4 = (9/5)/3 - (-8/20) = 3/5 + 2/5 = 1. ✓
+  - id: ex_factor_3
+    concept: factorisation
+    band: '3'
+    question: >-
+      Factorise x^2 + 7x + 12.
+    answer: >-
+      Find two numbers that multiply to 12 and add to 7: 3 and 4.
+      x^2 + 7x + 12 = (x + 3)(x + 4).
+  - id: ex_factor_6
+    concept: factorisation
+    band: '6'
+    question: >-
+      Factorise 2x^2 + 7x + 3 and use the result to solve 2x^2 + 7x + 3 = 0.
+    answer: >-
+      ac = 6. Numbers multiplying to 6 and adding to 7: 6 and 1.
+      Split: 2x^2 + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).
+      Solutions: x = -1/2 or x = -3.
+  - id: ex_expand_4
+    concept: expanding_brackets
+    band: '4'
+    question: >-
+      Expand and simplify (2x + 3)(x - 5).
+    answer: >-
+      2x^2 - 10x + 3x - 15 = 2x^2 - 7x - 15.
+  - id: ex_expand_5
+    concept: expanding_brackets
+    band: '5'
+    question: >-
+      Expand and simplify (3x - 2)^2, identifying the special product.
+    answer: >-
+      This is a perfect square: (3x)^2 - 2(3x)(2) + (2)^2 = 9x^2 - 12x + 4.
+  - id: ex_patterns_5
+    concept: patterns_and_sequences
+    band: '5'
+    question: >-
+      Find a formula for the nth term of 5, 8, 11, 14, 17, ... and verify it
+      for the first three terms.
+    answer: >-
+      First differences: 3, 3, 3, 3 — constant, so arithmetic. d = 3, a = 5.
+      nth term = 5 + (n-1)(3) = 3n + 2. Check: n=1 gives 5 ✓, n=2 gives 8 ✓,
+      n=3 gives 11 ✓.
+  - id: ex_patterns_7
+    concept: patterns_and_sequences
+    band: '7'
+    question: >-
+      The number of tiles in a growing pattern is 1, 5, 11, 19, 29, ...
+      Find a formula for the nth term, prove it works, and predict the 20th
+      term.
+    answer: >-
+      First differences: 4, 6, 8, 10. Second differences: 2, 2, 2 — constant,
+      so quadratic. Let T(n) = an^2 + bn + c. From n=1: a + b + c = 1.
+      n=2: 4a + 2b + c = 5. n=3: 9a + 3b + c = 11. Subtract: 3a + b = 4 and
+      5a + b = 6. Subtract: 2a = 2, a = 1. Then b = 1, c = -1. T(n) = n^2 + n
+      - 1. Check: 1+1-1=1 ✓, 4+2-1=5 ✓, 9+3-1=11 ✓. T(20) = 400 + 20 - 1 = 419.
+  - id: ex_realife_6
+    concept: real_life_algebra
+    band: '6'
+    question: >-
+      A phone plan charges $15/month plus $0.10 per text. Another plan charges
+      $25/month plus $0.05 per text. Find the number of texts for which both
+      plans cost the same, and determine which is cheaper for 200 texts.
+    answer: >-
+      Plan A: C_A = 15 + 0.10n. Plan B: C_B = 25 + 0.05n.
+      Set equal: 15 + 0.10n = 25 + 0.05n. 0.05n = 10, n = 200.
+      At n = 200, both cost $35. For fewer than 200 texts, Plan A is cheaper.
+      For more than 200 texts, Plan B is cheaper.
+  - id: ex_realife_7
+    concept: real_life_algebra
+    band: '7'
+    question: >-
+      A concert venue sells tickets at $50 (standard) and $80 (premium). The
+      venue holds 5000 people and the promoter wants revenue of at least
+      $300,000. What is the minimum number of premium tickets that must be sold?
+      Justify your answer and discuss whether the model is realistic.
+    answer: >-
+      Let p = number of premium tickets, s = number of standard tickets.
+      Constraints: s + p ≤ 5000, 50s + 80p ≥ 300,000.
+      To minimise p, maximise s: s = 5000 - p.
+      50(5000 - p) + 80p ≥ 300,000. 250,000 - 50p + 80p ≥ 300,000.
+      30p ≥ 50,000, p ≥ 1666.67, so p ≥ 1667.
+      With p = 1667, s = 3333: revenue = 50(3333) + 80(1667) = 166,650 + 133,360
+      = $300,010. The model assumes all tickets sell; in reality, demand is
+      uncertain and the mix of standard vs premium is influenced by pricing
+      strategy and audience preferences.

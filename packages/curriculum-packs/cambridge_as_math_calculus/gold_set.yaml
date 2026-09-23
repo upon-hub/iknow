@@ -1,14 +1,89 @@
 gold_set:
-- id: g01
-  concept: calculus
-  question: Find the derivative of f(x) = 2x².
-  student_answer: Using the power rule, f'(x) = 2·2x¹ = 4x.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: calculus
-  question: Find the gradient of the curve y = x² + 3x at x = 2.
-  student_answer: dy/dx = 2x + 3. At x = 2, dy/dx = 2(2) + 3 = 7. The gradient is
-    7.
-  expected_band: A
-  source: iKnow-generated
+  - id: cac01
+    concept: differentiation_rules
+    question: >-
+      Differentiate y = (2x - 3)^4 using the chain rule.
+    student_answer: >-
+      Let u = 2x - 3, y = u^4. dy/dx = 4u^3 * 2 = 8(2x - 3)^3.
+    expected_band: C
+    source: '9709 P1 Section 1.7: chain rule (iKnow-authored)'
+  - id: cac02
+    concept: tangents_and_normals
+    question: >-
+      Find the equation of the normal to y = x^2 - 4x + 1 at (3, -2).
+    student_answer: >-
+      dy/dx = 2x - 4, at x = 3 gradient is 2. Normal gradient = -1/2.
+      y + 2 = -1/2(x - 3), so x + 2y + 1 = 0.
+    expected_band: B
+    source: '9709 P1 Section 1.7: normals (iKnow-authored)'
+  - id: cac03
+    concept: stationary_points
+    question: >-
+      Find and classify the stationary points of y = x^3 + 3x^2 - 9x + 5.
+    student_answer: >-
+      dy/dx = 3(x+3)(x-1) = 0, x = -3 or x = 1. d^2y/dx^2 = 6x + 6.
+      At x = -3: -12 < 0, local max (y = 32). At x = 1: 12 > 0, local min (y = 0).
+    expected_band: B
+    source: '9709 P1 Section 1.7: stationary points (iKnow-authored)'
+  - id: cac04
+    concept: indefinite_integration
+    question: >-
+      A curve has dy/dx = 6x^2 - 4x + 1 and passes through (1, 4). Find y.
+    student_answer: >-
+      y = 2x^3 - 2x^2 + x + C. At (1,4): C = 3. So y = 2x^3 - 2x^2 + x + 3.
+    expected_band: B
+    source: '9709 P1 Section 1.8: integration with boundary condition (iKnow-authored)'
+  - id: cac05
+    concept: definite_integrals_area
+    question: >-
+      Find the area enclosed between y = x^2 and y = 2x.
+    student_answer: >-
+      Intersections at x = 0 and x = 2. Area = integral 0 to 2 of (2x - x^2) dx
+      = [x^2 - x^3/3] = 4 - 8/3 = 4/3.
+    expected_band: B
+    source: '9709 P1 Section 1.8: area between curves (iKnow-authored)'
+  - id: cac06
+    concept: stationary_points
+    question: >-
+      A 24 cm by 18 cm card has squares of side x cut from corners to form an
+      open box. Find x for maximum volume and justify.
+    student_answer: >-
+      V = x(24-2x)(18-2x). dV/dx = 12(x^2 - 14x + 36) = 0, x = 7 - sqrt(13).
+      d^2V/dx^2 = 24x - 168 < 0 at x = 7 - sqrt(13), confirming maximum.
+    expected_band: A
+    source: '9709 P1 Section 1.7: optimisation (iKnow-authored)'
+  - id: cac07
+    concept: tangents_and_normals
+    question: >-
+      Find the equations of the two tangents to y = x^2 - 4 passing through
+      the origin.
+    student_answer: >-
+      Tangent at x = a: y = 2ax - a^2 - 4. Through (0,0): a^2 = 4, a = +-2.
+      Tangents: y = 4x - 8 and y = -4x - 8.
+    expected_band: A
+    source: '9709 P1 Section 1.7: tangents (iKnow-authored)'
+  - id: cac08
+    concept: differentiation_rules
+    question: >-
+      Differentiate f(x) = 3x^4 - 5x^2 + 7x - 1.
+    student_answer: >-
+      12x^3 - 10x + 7.
+    expected_band: E
+    source: '9709 P1 Section 1.7: power rule (iKnow-authored, minimal working)'
+  - id: cac09
+    concept: definite_integrals_area
+    question: >-
+      Evaluate the integral from 0 to 2 of (3x^2 - 4x + 1) dx.
+    student_answer: >-
+      [x^3 - 2x^2 + x] from 0 to 2 = 2 - 0 = 2.
+    expected_band: E
+    source: '9709 P1 Section 1.8: definite integrals (iKnow-authored, no interpretation)'
+  - id: cac10
+    concept: definite_integrals_area
+    question: >-
+      Find the total area between y = 3x^2 - 6x + 2 and the x-axis from 0 to 3.
+    student_answer: >-
+      Roots at x = 1 +- sqrt(3)/3. Split into three regions. The net integral
+      is 6, but total area requires absolute values, giving approximately 7.
+    expected_band: A*
+    source: '9709 P1 Section 1.8: area with sign changes (iKnow-authored)'

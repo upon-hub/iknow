@@ -1,13 +1,78 @@
 exemplars:
-- id: ex_electricity_high
+- id: ex_electricity_band1
   concept: electricity
-  band: '7'
-  question: Calculate the effective resistance of two 6 Ω resistors in parallel and
-    the current drawn from a 12 V battery.
-  answer: 1/R_total = 1/6 + 1/6 = 2/6 = 1/3, so R_total = 3 Ω. Current I = V / R =
-    12 / 3 = 4 A.
-- id: ex_electricity_mid
+  band: '1'
+  question: >-
+    Define current and give a simple example of its flow in a circuit.
+  answer: >-
+    Current is the rate of flow of electric charge. Example: with a 6 V battery across a 3 Ω resistor, I = V/R = 2 A.
+- id: ex_electricity_band2
+  concept: electricity
+  band: '2'
+  question: >-
+    Explain how a resistor affects current in a circuit.
+  answer: >-
+    A resistor limits current; higher resistance reduces current for a fixed voltage.
+- id: ex_electricity_band3
+  concept: electricity
+  band: '3'
+  question: >-
+    In a circuit with two resistors in series: R1 = 4 Ω, R2 = 6 Ω, connected to 12 V. Compute I.
+  answer: >-
+    R_total = 4 + 6 = 10 Ω; I = 12/10 = 1.2 A.
+- id: ex_electricity_band4
   concept: electricity
   band: '4'
-  question: State the rule for the current in a series circuit.
-  answer: The current is the same at all points in a series circuit.
+  question: >-
+    A 12 V source powers two 6 Ω resistors in parallel. Find I_total and I_each.
+  answer: >-
+    R_total = 3 Ω; I_total = 12/3 = 4 A; I_each = 12/6 = 2 A.
+- id: ex_electricity_band5
+  concept: electricity
+  band: '5'
+  question: >-
+    Circuit with V = 9 V and two branches: R1 = 3 Ω, R2 = 6 Ω. Compute I_total and branch currents.
+  answer: >-
+    R_total = 2 Ω; I_total = 9/2 = 4.5 A; I1 = 9/3 = 3 A; I2 = 9/6 = 1.5 A.
+- id: ex_electricity_band6
+  concept: electricity
+  band: '6'
+  question: >-
+    Three parallel branches: 2 Ω, 4 Ω, 6 Ω across 12 V. Find I_total and each branch current.
+  answer: >-
+    R_total = 12/11 ≈ 1.09 Ω; I_total ≈ 11 A; I1 = 12/2 = 6 A; I2 = 12/4 = 3 A; I3 = 12/6 = 2 A.
+- id: ex_electricity_band7
+  concept: electricity
+  band: '7'
+  question: >-
+    Mixed circuit: 9 V source with R_series = 4 Ω and R_par = (2 Ω || 6 Ω). Compute total current and brief reasoning.
+  answer: >-
+    R_par = (2*6)/(2+6) = 1.5 Ω; R_total = 4 + 1.5 = 5.5 Ω; I_total = 9/5.5 ≈ 1.64 A; explain energy distribution qualitatively.
+- id: ex_electricity_band1b
+  concept: electricity
+  band: '1'
+  question: >-
+    What is the unit of electric current?
+  answer: >-
+    Ampere (A).
+- id: ex_electricity_band3b
+  concept: electricity
+  band: '3'
+  question: >-
+    If V = 6 V and R = 2 Ω, what is I?
+  answer: >-
+    I = V/R = 3 A.
+- id: ex_electricity_band5b
+  concept: electricity
+  band: '5'
+  question: >-
+    Two resistors in parallel: R1 = 4 Ω, R2 = 8 Ω across 12 V. Find I_total and branch currents.
+  answer: >-
+    R_total = (4*8)/(4+8) = 32/12 ≈ 2.667 Ω; I_total ≈ 12/2.667 ≈ 4.5 A; I1 = 12/4 = 3 A; I2 = 12/8 = 1.5 A.
+- id: ex_electricity_band3c
+  concept: electricity
+  band: '3'
+  question: >-
+    In a circuit with a 9 V source and R = 3 Ω, compute I and P.
+  answer: >-
+    I = 9/3 = 3 A; P = VI = 9×3 = 27 W.

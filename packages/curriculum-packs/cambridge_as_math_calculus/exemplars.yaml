@@ -1,13 +1,102 @@
 exemplars:
-- id: ex_calculus_high
-  concept: calculus
-  band: A*
-  question: Find and classify the stationary points of y = x³ - 3x².
-  answer: dy/dx = 3x² - 6x = 3x(x - 2). Stationary points at x = 0 and x = 2. d²y/dx²
-    = 6x - 6. At x = 0, second derivative is -6 (maximum). At x = 2, second derivative
-    is +6 (minimum).
-- id: ex_calculus_mid
-  concept: calculus
-  band: B
-  question: Integrate 4x dx.
-  answer: ∫4x dx = 2x² + C, where C is the constant of integration.
+  - id: ex_diff_E
+    concept: differentiation_rules
+    band: E
+    question: >-
+      Differentiate f(x) = 3x^4 - 5x^2 + 7x - 1.
+    answer: >-
+      f'(x) = 12x^3 - 10x + 7.
+  - id: ex_diff_B
+    concept: differentiation_rules
+    band: B
+    question: >-
+      Differentiate y = (3x^2 + 1)^5 using the chain rule.
+    answer: >-
+      Let u = 3x^2 + 1. dy/dx = 5u^4 * 6x = 30x(3x^2 + 1)^4.
+  - id: ex_tan_C
+    concept: tangents_and_normals
+    band: C
+    question: >-
+      Find the equation of the tangent to y = x^3 - 3x^2 + 2 at x = 1.
+    answer: >-
+      dy/dx = 3x^2 - 6x. At x = 1: gradient = -3, point = (1, 0).
+      Tangent: y = -3x + 3.
+  - id: ex_norm_B
+    concept: tangents_and_normals
+    band: B
+    question: >-
+      Find the equation of the normal to y = x^2 - 4x + 1 at (3, -2).
+    answer: >-
+      dy/dx = 2x - 4. At x = 3: gradient = 2. Normal gradient = -1/2.
+      y + 2 = -1/2(x - 3), giving x + 2y + 1 = 0.
+  - id: ex_sp_C
+    concept: stationary_points
+    band: C
+    question: >-
+      Find and classify the stationary points of y = x^3 - 6x^2 + 9x + 1.
+    answer: >-
+      dy/dx = 3(x-1)(x-3) = 0, so x = 1 or x = 3. d^2y/dx^2 = 6x - 12.
+      At x = 1: -6 < 0, local max (5). At x = 3: 6 > 0, local min (1).
+  - id: ex_sp_A
+    concept: stationary_points
+    band: A
+    question: >-
+      A rectangular card 24 cm by 18 cm has squares of side x cut from each
+      corner to form an open box. Find x for maximum volume.
+    answer: >-
+      V = x(24-2x)(18-2x) = 4x^3 - 84x^2 + 432x. dV/dx = 12(x^2 - 14x + 36) = 0,
+      x = 7 +- sqrt(13). Take x = 7 - sqrt(13) approx 3.39 (since x < 9).
+      d^2V/dx^2 = 24x - 168 < 0 at this x, confirming maximum.
+  - id: ex_int_E
+    concept: indefinite_integration
+    band: E
+    question: >-
+      Find the indefinite integral of 6x^2 - 4x + 3.
+    answer: >-
+      2x^3 - 2x^2 + 3x + C.
+  - id: ex_int_B
+    concept: indefinite_integration
+    band: B
+    question: >-
+      A curve has dy/dx = 6x^2 - 4x + 1 and passes through (1, 4). Find y.
+    answer: >-
+      y = 2x^3 - 2x^2 + x + C. At (1, 4): 4 = 2 - 2 + 1 + C, C = 3.
+      So y = 2x^3 - 2x^2 + x + 3.
+  - id: ex_def_C
+    concept: definite_integrals_area
+    band: C
+    question: >-
+      Evaluate the integral from 0 to 2 of (3x^2 - 4x + 1) dx.
+    answer: >-
+      [x^3 - 2x^2 + x] from 0 to 2 = (8 - 8 + 2) - 0 = 2. Net signed area = 2.
+  - id: ex_area_B
+    concept: definite_integrals_area
+    band: B
+    question: >-
+      Find the area enclosed between y = x^2 and y = 2x.
+    answer: >-
+      Intersections: x = 0 and x = 2. Between these, 2x > x^2.
+      Area = integral from 0 to 2 of (2x - x^2) dx = [x^2 - x^3/3] from 0 to 2
+      = 4 - 8/3 = 4/3.
+  - id: ex_area_A
+    concept: definite_integrals_area
+    band: A
+    question: >-
+      Find the total area between y = 3x^2 - 6x + 2 and the x-axis from x = 0
+      to x = 3.
+    answer: >-
+      Roots: x = 1 +- sqrt(3)/3 approx 0.423 and 1.577. The curve is positive
+      on [0, 0.423], negative on [0.423, 1.577], positive on [1.577, 3].
+      Total area = |integral 0 to 0.423| + |integral 0.423 to 1.577| +
+      |integral 1.577 to 3|. Numerically approx 0.385 + 0.577 + 6.038 approx
+      6.99 square units.
+  - id: ex_tan_A
+    concept: tangents_and_normals
+    band: A
+    question: >-
+      Find the equations of the two tangents to y = x^2 - 4 that pass through
+      the origin.
+    answer: >-
+      Tangent at x = a: y = (2a)(x - a) + a^2 - 4 = 2ax - a^2 - 4.
+      Passing through (0, 0): 0 = -a^2 - 4, so a^2 = 4, a = +- 2.
+      At a = 2: y = 4x - 8. At a = -2: y = -4x - 8.

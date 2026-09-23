@@ -1,15 +1,51 @@
 exemplars:
-- id: ex_waves_high
+- id: ex_wave_E1
   concept: waves
-  band: A*
-  question: A wave travels from air into glass. Its speed drops from 3.0 × 10⁸ m/s
-    to 2.0 × 10⁸ m/s. If its frequency is 6.0 × 10¹⁴ Hz, find its wavelength in glass.
-  answer: Frequency is constant, so λ_glass = v_glass / f = (2.0 × 10⁸) / (6.0 × 10¹⁴)
-    = 3.3 × 10⁻⁷ m (about 333 nm).
-- id: ex_waves_mid
+  band: E
+  question: Define a wave and give one example of a wave phenomenon.
+  answer: A wave is a transfer of energy with a repeating pattern; example: light wave.
+- id: ex_wave_D1
+  concept: waves
+  band: D
+  question: What is meant by the wavelength of a wave?
+  answer: The distance between consecutive crests (or troughs) of a wave.
+- id: ex_wave_D2
+  concept: waves
+  band: D
+  question: State the relation between speed, frequency and wavelength.
+  answer: v = f λ
+- id: ex_wave_C1
+  concept: waves
+  band: C
+  question: What happens to speed when light enters a denser medium?
+  answer: Speed decreases; wavelength decreases; frequency remains constant.
+- id: ex_wave_B1
   concept: waves
   band: B
-  question: Describe what happens when two crests of the same wave meet at the same
-    point.
-  answer: They undergo constructive interference, producing a larger crest because
-    the displacements add together.
+  question: Explain reflection and refraction qualitatively.
+  answer: Reflection reverses direction at the boundary; refraction changes direction due to speed change.
+- id: ex_wave_B2
+  concept: waves
+  band: B
+  question: What is diffraction?
+  answer: The spreading of waves when they pass through a slit or around obstacles.
+- id: ex_wave_A1
+  concept: waves
+  band: A
+  question: A wave with frequency f passes from air into water; discuss how speed, wavelength and direction change.
+  answer: Speed decreases in water; wavelength decreases; direction changes (refraction) toward the normal.
+- id: ex_wave_A2
+  concept: waves
+  band: A
+  question: Describe how interference leads to constructive and destructive patterns.
+  answer: When waves align crest-to-crest, they add (constructive); crest-to-trough cancels (destructive).
+- id: ex_wave_Astar
+  concept: waves
+  band: A*
+  question: Explain the conditions under which a wave will experience total internal reflection.
+  answer: When crossing from denser to rarer medium and angle of incidence exceeds critical angle, total internal reflection occurs.
+- id: ex_wave_E2
+  concept: waves
+  band: E
+  question: Briefly describe the difference between a transverse and a longitudinal wave.
+  answer: Transverse: displacement perpendicular to motion; longitudinal: displacement along the direction of travel.

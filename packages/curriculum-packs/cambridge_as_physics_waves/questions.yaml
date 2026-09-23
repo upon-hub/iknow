@@ -1,48 +1,50 @@
 phases:
   anchor:
-    question: A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave speed.
+    question: >-
+      A water wave has frequency 4 Hz and wavelength 2 m. Calculate the wave speed.
     sample_answers:
-      strong: Using v = f λ, v = 4 × 2 = 8 m/s.
-      weak: Speed is 8 because 4 times 2 is 8.
+      strong: >-
+        v = f * lambda = 4 * 2 = 8 m/s.
+      weak: >-
+        The speed is 8 m/s.
   standard_practice:
-    question: A wave travels from deep to shallow water and slows down. Explain what happens to its wavelength and direction.
+    question: >-
+      A wave travels from deep to shallow water and slows down. Explain what happens to
+      its wavelength and direction.
     sample_answers:
-      strong: Frequency is set by the source and does not change. Since v = f λ, a decrease in speed means a decrease in wavelength. The change in speed at the boundary causes the wave to bend (refract) towards the normal.
-      weak: The wavelength gets shorter and the wave bends.
+      strong: >-
+        Frequency remains constant; speed decreases, so wavelength decreases. Refraction
+        occurs as the wave changes direction at the boundary.
+      weak: >-
+        Wavelength gets shorter and the ray bends.
   transfer_challenge:
-    question: Explain why waves spread out more when passing through a narrow gap than through a wide gap.
+    question: >-
+      Explain why waves spread out more when passing through a narrow gap than through a wide gap.
     sample_answers:
-      strong: Diffraction is greatest when the gap width is similar to the wavelength. A narrow gap is comparable to the wavelength, so significant spreading occurs. A wide gap is much larger than the wavelength, so the wave passes through with little spreading.
-      weak: Waves spread out more through a small gap.
+      strong: >-
+        Diffraction is greatest when gap width is on the order of the wavelength; a small gap
+        causes greater spreading than a large gap.
+      weak: >-
+        Narrow gaps cause more spreading.
 concepts:
   waves:
-    explanation: 'Wave behaviour follows conservation of energy and boundary conditions. At a fixed end, reflection inverts the pulse; at a free end, it does not. Refraction changes wavelength because speed changes while frequency is determined by the source. Two-source interference produces patterns of constructive and destructive superposition depending on path difference.
-
-
-      Visualise with a wave diagram:
-
-      ```iknow-diagram
-
-      kind: wave
-
-      labels: crest, trough, wavelength λ
-
-      ```'
-    worked_example: 'Light of wavelength 600 nm in air enters glass of refractive index 1.5. Find the wavelength in glass.
-
-      Step 1: Frequency is unchanged, so v_glass / v_air = λ_glass / λ_air = 1/n.
-
-      Step 2: λ_glass = λ_air / n = 600 nm / 1.5 = 400 nm.
-
-      Step 3: The speed in glass is also reduced by the same factor.'
-    your_turn_question: A water wave of wavelength 4 cm moves from deep water into shallow water where its speed halves. Find the new wavelength.
-    verification_question: When a wave slows down entering a new medium, does its wavelength increase or decrease?
+    explanation: >-
+      Wave properties: speed v, frequency f, wavelength lambda; v = f lambda. When a wave
+      crosses a boundary, its speed and wavelength change while frequency stays constant. Diffraction
+      and interference arise from superposition of wavefronts; boundary conditions govern reflection and refraction.
+    worked_example: >-
+      Light of wavelength 600 nm in air enters glass of refractive index 1.5. Wavelength in glass:
+      lambda_glass = lambda_air / n = 600 nm / 1.5 = 400 nm.
+    your_turn_question: >-
+      A water wave of wavelength 4 cm moves from deep water into shallow water where its speed halves. Find the new wavelength.
+    verification_question: >-
+      If a wave slows down across a boundary and the frequency is unchanged, what happens to the wavelength?
     hint_ladder:
-    - 'Identify what stays constant: frequency is set by the source.'
-    - Use v = fλ; if v halves and f is constant, λ must also halve.
-    - New wavelength = 4 cm / 2 = 2 cm.
-    - Sketch wavefronts closer together in the slower medium.
-    source_ref: Cambridge AS Physics; syllabus section 9702-7.1; iKnow generated content pending official verification
-    standard_code: 9702-7.1
+      - 'Frequency is constant across media.'
+      - 'v = f lambda; if v halves, lambda must halve as well.'
+      - 'Compute lambda_new = v_new / f.'
+      - 'Answer: 2 cm.'
+    source_ref: '9702-8 Cambridge AS Physics Waves (Section 8)' 
+    standard_code: 9702-8
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'

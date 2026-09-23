@@ -1,39 +1,104 @@
 phases:
   anchor:
-    question: State the number of protons, neutrons, and electrons in an atom of carbon-14 (atomic number 6).
+    question: Describe the atomic structure and how it determines properties of elements.
     sample_answers:
-      strong: Protons = 6 (same as atomic number), electrons = 6 (neutral atom), neutrons = 14 - 6 = 8.
-      weak: Carbon has 6 protons and 6 electrons.
+      strong: Protons, neutrons, and electrons; electrons arranged in shells/orbitals; atomic number = protons.
+      weak: Atoms have particles; not sure about electron shells.
   standard_practice:
-    question: 'Balance the equation for the combustion of methane: CH₄ + O₂ → CO₂ + H₂O.'
+    question: Balance the following equation: H2 + O2 -> H2O.
     sample_answers:
-      strong: CH₄ + 2O₂ → CO₂ + 2H₂O. There are 1 C, 4 H, and 4 O atoms on each side.
-      weak: CH₄ + O₂ → CO₂ + H₂O because the atoms are the same.
+      strong: 2H2 + O2 -> 2H2O
+      weak: H2 + O2 -> H2O
   transfer_challenge:
-    question: A student says all atoms of an element have the same mass. Explain why this is not always true.
+    question: Explain why mass is conserved in a chemical reaction.
     sample_answers:
-      strong: Atoms of the same element have the same number of protons, but they can have different numbers of neutrons. These are isotopes, so they have different masses but the same chemical properties.
-      weak: Isotopes have different numbers of neutrons.
+      strong: Atoms are conserved; the number of each type of atom is the same on both sides of a balanced equation.
+      weak: Mass doesn\'t disappear; atoms are rearranged.
 concepts:
-  chemistry:
-    explanation: Chemistry studies matter, its composition, and the changes it undergoes. Atoms are made of protons, neutrons, and electrons; elements contain only one type of atom, while compounds contain atoms of different elements chemically bonded. Chemical equations must be balanced to show atoms are conserved in a reaction.
-    worked_example: 'Balance the equation H₂ + O₂ → H₂O.
-
-      Step 1: Count atoms on each side: left has 2 H and 2 O; right has 2 H and 1 O.
-
-      Step 2: Place a 2 in front of H₂O: H₂ + O₂ → 2H₂O.
-
-      Step 3: Now right has 4 H, so place 2 in front of H₂: 2H₂ + O₂ → 2H₂O.
-
-      Step 4: Check: 4 H and 2 O on each side. ✓'
-    your_turn_question: Balance the equation Mg + O₂ → MgO.
-    verification_question: In a balanced chemical equation, what is conserved on both sides?
+  atomic_structure:
+    explanation: Atoms consist of protons, neutrons, and electrons; the nucleus holds protons and neutrons; electrons occupy orbitals. Atomic number defines identity; mass number defines total nucleons.
+    worked_example: 'Identify protons, neutrons, and electrons in 12C (6 protons, 6 neutrons; 6 electrons for neutral atom).'
+    your_turn_question: 'How many protons, neutrons, and electrons are in 14C?'
+    verification_question: 'If an atom is neutral, what is the relation between protons and electrons?'
     hint_ladder:
-    - Count atoms of each element on both sides.
-    - Add coefficients to balance the oxygen first.
-    - Then adjust magnesium to match.
-    - 'Answer: 2Mg + O₂ → 2MgO.'
+      - 'Protons = atomic number.'
+      - 'Neutrons = mass number - atomic number.'
+      - 'Electrons = protons for neutral atoms.'
     source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
-    standard_code: MYP-C.5
+    standard_code: MYP-CHEM-1
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  bonding:
+    explanation: Distinguish ionic and covalent bonding; relate to lattice structure and molecular properties.
+    worked_example: 'NaCl (ionic) vs. H2O (covalent). Ionic forms giant lattice; covalent forms discrete molecules.'
+    your_turn_question: 'Compare mp and conductivity trends for ionic vs covalent compounds.'
+    verification_question: 'What property most clearly differentiates ionic from covalent substances?' 
+    hint_ladder:
+      - 'Ionic bonds form lattice structures with strong electrostatic forces.'
+      - 'Covalent bonds involve sharing electrons within discrete molecules.'
+      - 'Melting point and electrical conductivity in solids differ as a result.'
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    standard_code: MYP-CHEM-2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  chemical_reactions:
+    explanation: Types of chemical reactions and balancing; conservation of mass.
+    worked_example: 'Balance Fe + O2 -> Fe2O3. Final: 4Fe + 3O2 -> 2Fe2O3.'
+    your_turn_question: 'Balance: Mg + O2 -> MgO.'
+    verification_question: 'Why is mass conserved in a chemical reaction when the equation is balanced?' 
+    hint_ladder:
+      - 'Count atoms of each element on both sides.'
+      - 'Balance one element at a time.'
+      - 'Verify all elements balance.'
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    standard_code: MYP-CHEM-3
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  stoichiometry:
+    explanation: Use mole concept and molar masses to relate masses to moles and vice versa.
+    worked_example: 'If 24 g of Mg reacts with O2 to form MgO, compute moles and products.'
+    your_turn_question: 'Calculate the moles of H2O produced from 6 g H2 and 32 g O2 in the reaction 2H2 + O2 -> 2H2O.'
+    verification_question: 'What is the limiting reagent and why is it important in stoichiometry?' 
+    hint_ladder:
+      - 'Convert masses to moles using molar masses.'
+      - 'Use mole ratios from balanced equations.'
+      - 'Check limiting reagent and compute product amounts.'
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    standard_code: MYP-CHEM-4
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  energetics:
+    explanation: Endothermic vs exothermic processes; enthalpy changes and bond energies.
+    worked_example: 'Combustion of methane: CH4 + 2O2 -> CO2 + 2H2O; energy release/demand sign indicated.'
+    your_turn_question: 'Explain why bond breaking requires energy and bond formation releases energy.'
+    verification_question: 'How can you tell if a reaction is exothermic from enthalpy change sign?' 
+    hint_ladder:
+      - 'Bonds broken require energy; bonds formed release energy.'
+      - 'If energy released > energy absorbed, overall exothermic.'
+      - 'Check signs and units.'
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    standard_code: MYP-CHEM-5
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  acids_bases:
+    explanation: pH, indicators, and neutralisation basics.
+    worked_example: 'Calculate pH considerations for a simple titration.'
+    your_turn_question: 'What is the pH of a neutral solution and how does it change with strong acid addition?' 
+    verification_question: 'What determines the strength of an acid or base in water?' 
+    hint_ladder:
+      - 'pH scale measures acidity; 7 is neutral.'
+      - 'Strong acids/bases dissociate completely.'
+      - 'Titration principles link volume to concentration.'
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    standard_code: MYP-CHEM-6
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+band_descriptors:
+  '1': 'Minimal understanding; fragmented ideas.'
+  '2': 'Limited understanding; some correct elements but many gaps.'
+  '3': 'Adequate understanding with some application.'
+  '4': 'Solid understanding with clear reasoning.'
+  '5': 'Good understanding with contextual links.'
+  '6': 'Very good understanding with coherent explanations.'
+  '7': 'Excellent understanding with extended reasoning in unfamiliar contexts.'
+status: ready

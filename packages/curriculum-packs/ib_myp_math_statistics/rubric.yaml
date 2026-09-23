@@ -1,21 +1,49 @@
 criteria:
-- id: statistics_conceptual_understanding
-  concept: statistics
-  description: Demonstrate understanding of statistics ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple statistics ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: MYP-A.3
-  source_ref: IB MYP Mathematics guide; framework reference MYP-A.3; iKnow generated
-    content pending official verification
-- id: statistics_problem_solving
-  concept: statistics
-  description: Apply statistics knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: MYP-A.3
-  source_ref: IB MYP Mathematics guide; framework reference MYP-A.3; iKnow generated
-    content pending official verification
+  - id: central_tendency
+    concept: central_tendency
+    description: Calculate and interpret mean, median, and mode for data sets.
+    achieved: Computes the mean, median, and mode of a small data set with correct working.
+    merit: Selects the most appropriate measure of central tendency for a given data set and justifies the choice.
+    excellence: Compares measures of central tendency across data sets, explains the effect of outliers, and communicates the analysis with precision.
+    standard_code: MYP-MATH-A
+    source_ref: IB MYP Mathematics Guide, Criterion A — statistics, measures of central tendency
+  - id: data_displays
+    concept: data_displays
+    description: Construct and interpret bar charts, histograms, pie charts, and stem-and-leaf plots.
+    achieved: Constructs a bar chart or pie chart from a given data set with correct labels.
+    merit: Interprets a histogram or stem-and-leaf plot and extracts key information such as modal class and median.
+    excellence: Critically evaluates graphical representations, identifies misleading graphs, and recommends the most appropriate display for a given purpose.
+    standard_code: MYP-MATH-C
+    source_ref: IB MYP Mathematics Guide, Criterion C (Communicating) — data display
+  - id: data_collection
+    concept: data_collection
+    description: Design data collection methods and identify sources of bias.
+    achieved: Identifies appropriate data collection methods (survey, experiment, observation) for a simple question.
+    merit: Designs a data collection method and identifies potential sources of bias or sampling error.
+    excellence: Designs a data collection investigation, evaluates its limitations, and proposes improvements with full justification.
+    standard_code: MYP-MATH-B
+    source_ref: IB MYP Mathematics Guide, Criterion B (Investigating patterns) — data collection design
+  - id: basic_probability
+    concept: basic_probability
+    description: Calculate probabilities for single events using sample spaces.
+    achieved: Lists a sample space and calculates the probability of a simple event.
+    merit: Calculates probabilities for complementary events and uses the addition rule for mutually exclusive events.
+    excellence: Solves multi-step probability problems, justifies the use of rules, and communicates the reasoning clearly.
+    standard_code: MYP-MATH-A
+    source_ref: IB MYP Mathematics Guide, Criterion A — probability
+  - id: combined_events
+    concept: combined_events
+    description: Calculate probabilities for combined events using tree diagrams and two-way tables.
+    achieved: Completes a tree diagram or two-way table for a simple situation and reads off a probability.
+    merit: Uses tree diagrams to calculate probabilities for two sequential events, distinguishing independent and dependent events.
+    excellence: Models an unfamiliar real-life probability situation using tree diagrams or tables, justifies the independence assumption, and evaluates the model.
+    standard_code: MYP-MATH-D
+    source_ref: IB MYP Mathematics Guide, Criterion D — probability in real-life contexts
+  - id: measures_of_spread
+    concept: measures_of_spread
+    description: Calculate and interpret range, interquartile range, and box plots.
+    achieved: Computes the range of a data set and identifies quartiles.
+    merit: Constructs a box plot and interprets the interquartile range in context.
+    excellence: Compares data sets using box plots and measures of spread, justifying conclusions about variability and central tendency.
+    standard_code: MYP-MATH-A
+    source_ref: IB MYP Mathematics Guide, Criterion A — measures of spread

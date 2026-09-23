@@ -1,15 +1,112 @@
 exemplars:
-- id: ex_statistics_high
-  concept: statistics
-  band: '7'
-  question: Compare the mean and median as measures of centre, giving a situation
-    where one is preferable.
-  answer: The mean uses all data and is good for symmetric distributions. The median
-    is the middle value and is preferable when there are outliers or skewed data,
-    because it is not distorted by extreme values.
-- id: ex_statistics_mid
-  concept: statistics
-  band: '4'
-  question: A die is rolled. What is the probability of rolling an even number?
-  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
-    = 3/6 = 1/2.
+  - id: ex_ct_3
+    concept: central_tendency
+    band: '3'
+    question: >-
+      Scores: 45, 52, 58, 63, 63, 71, 78, 85. Find mean, median, mode, range.
+    answer: >-
+      Mean = 515/8 = 64.375. Median = (63+63)/2 = 63. Mode = 63. Range = 85-45 = 40.
+  - id: ex_ct_6
+    concept: central_tendency
+    band: '6'
+    question: >-
+      A class of 20 has mean score 72. A 21st student scores 92. Find the new
+      mean and explain why it changes by less than 1 point.
+    answer: >-
+      Old total = 1440. New total = 1532. New mean = 1532/21 ≈ 72.95. The
+      change is small because 92 is averaged across 21 students, not 1. The
+      impact of one outlier diminishes as sample size grows.
+  - id: ex_dd_4
+    concept: data_displays
+    band: '4'
+    question: >-
+      Survey results: Maths 8, Science 10, English 7, History 5. Construct a
+      bar chart and state which subject is most popular.
+    answer: >-
+      Bar chart with x-axis (subjects) and y-axis (frequency 0-10). Bars:
+      Maths=8, Science=10, English=7, History=5. Science is most popular (10).
+  - id: ex_dd_5
+    concept: data_displays
+    band: '5'
+    question: >-
+      A pie chart shows 30% Maths, 25% Science, 25% English, 20% History. If
+      200 students were surveyed, how many chose Science?
+    answer: >-
+      25% of 200 = 0.25 × 200 = 50 students chose Science.
+  - id: ex_dc_5
+    concept: data_collection
+    band: '5'
+    question: >-
+      A student surveys only their friends about cafeteria food. Identify two
+      sources of bias and suggest an improvement.
+    answer: >-
+      Bias 1: Friend group may share similar opinions (selection bias). Bias 2:
+      Only surveyed at lunch — students who avoid the cafeteria are excluded.
+      Improvement: Randomly sample from each year level.
+  - id: ex_dc_7
+    concept: data_collection
+    band: '7'
+    question: >-
+      Design a study to test whether a homework app improves test scores.
+      Discuss potential sources of bias.
+    answer: >-
+      Randomised controlled trial: 60 students randomly assigned to app vs
+      traditional homework. Pre-test and post-test both groups. Compare gains.
+      Bias: non-compliance, Hawthorne effect, teacher awareness. Mitigate with
+      blinding, intention-to-treat analysis, and standardised tests.
+  - id: ex_bp_3
+    concept: basic_probability
+    band: '3'
+    question: >-
+      A fair die is rolled. Find P(rolling a number greater than 4).
+    answer: >-
+      Sample space {1,2,3,4,5,6}. Favourable {5,6}. P(>4) = 2/6 = 1/3.
+  - id: ex_bp_5
+    concept: basic_probability
+    band: '5'
+    question: >-
+      A bag has 5 red, 3 blue, 2 green marbles. Find P(not red) and
+      P(blue or green).
+    answer: >-
+      Total = 10. P(not red) = 5/10 = 1/2. P(blue or green) = 3/10 + 2/10 =
+      5/10 = 1/2.
+  - id: ex_ce_6
+    concept: combined_events
+    band: '6'
+    question: >-
+      A bag has 4 red, 6 blue balls. Two drawn without replacement. Find
+      P(both same colour).
+    answer: >-
+      P(R,R) = (4/10)(3/9) = 12/90. P(B,B) = (6/10)(5/9) = 30/90.
+      P(same) = 42/90 = 7/15 ≈ 0.467.
+  - id: ex_ce_7
+    concept: combined_events
+    band: '7'
+    question: >-
+      A weather app says there is a 60% chance of rain each day for two
+      independent days. Find the probability it rains on at least one day, and
+      discuss whether the independence assumption is reasonable.
+    answer: >-
+      P(no rain, no rain) = 0.4 × 0.4 = 0.16. P(at least one rain) = 1 - 0.16
+      = 0.84. Independence may not hold: weather systems persist, so rain on
+      one day increases the chance of rain the next. The 0.84 is an upper
+      bound if events are positively correlated.
+  - id: ex_ms_5
+    concept: measures_of_spread
+    band: '5'
+    question: >-
+      Data: 3, 5, 7, 8, 10, 12, 14, 15, 18. Find range, Q1, Q3, IQR.
+    answer: >-
+      Range = 15. Median = 10. Q1 = 6, Q3 = 14.5. IQR = 8.5.
+  - id: ex_ms_6
+    concept: measures_of_spread
+    band: '6'
+    question: >-
+      Two classes have the same mean test score of 70. Class A has IQR 8, Class
+      B has IQR 20. Compare the two classes and explain which measure reveals
+      this difference.
+    answer: >-
+      Class A has much less variability — most students scored close to 70.
+      Class B has a wide spread — some much higher and some much lower. The IQR
+      reveals this difference that the mean alone hides. Class A is more
+      consistent; Class B is more variable.

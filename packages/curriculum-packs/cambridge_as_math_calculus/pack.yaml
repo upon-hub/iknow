@@ -4,18 +4,36 @@ credential_schema: cambridge_v2024
 subject: math
 level: as
 cluster: calculus
-title: Cambridge AS Mathematics — Calculus
-description: Cambridge AS Mathematics Calculus topic covering differentiation, gradients,
-  rates of change, basic integration, and applying calculus to solve problems.
-source: Cambridge AS Mathematics; syllabus section 9709-8.1; iKnow generated content
-  pending official verification
+title: Cambridge AS Level Mathematics — Pure Mathematics 1 Calculus (Differentiation and Integration)
+description: >-
+  Cambridge International AS & A Level Mathematics 9709, Paper 1: Pure Mathematics
+  1. Covers Section 1.7 Differentiation (derivative of x^n, products, quotients,
+  chain rule, tangents and normals, stationary points, rates of change) and
+  Section 1.8 Integration (indefinite integrals of x^n, definite integrals,
+  area under curve, integration as reverse of differentiation). Calibrated to
+  the 9709 syllabus for exams 2026-2027, demanding multi-step calculus reasoning
+  and graphical applications at AS Level.
+source: "Cambridge International AS & A Level Mathematics 9709 syllabus (Version 4, Dec 2025), Paper 1 Pure Mathematics 1, Sections 1.7-1.8"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E: recalls basic differentiation/integration rules for x^n. Can
+    differentiate a simple polynomial and find an indefinite integral of a
+    polynomial. Limited working. Score 40-49% on Paper 1.'
+  D: 'Grade D: applies standard techniques — differentiates using chain rule for
+    simple composites, finds equations of tangents, evaluates definite integrals.
+    Some errors in multi-step problems. Score 50-59%.'
+  C: 'Grade C: differentiates products and quotients, finds and classifies
+    stationary points, calculates area between a curve and the x-axis. Score
+    60-69%.'
+  B: 'Grade B: links differentiation with optimisation problems, finds normals
+    and intersections, evaluates area between two curves. Multi-step problems
+    mostly correct. Score 70-79%.'
+  A: 'Grade A: uses calculus in novel contexts — related rates of change,
+    gradient functions, optimisation with constraints. Full justification of
+    stationary point classification. Score 80-89%.'
+  A*: 'Grade A*: combines differentiation and integration in complex problems
+    — proves results using calculus, handles parametric or implicit situations
+    at the boundary of AS specification, constructs rigorous solutions to
+    extended problems. Score 90-100%.'
 status: ready

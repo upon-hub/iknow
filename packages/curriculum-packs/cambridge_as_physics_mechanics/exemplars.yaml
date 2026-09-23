@@ -1,15 +1,104 @@
 exemplars:
-- id: ex_mechanics_high
-  concept: mechanics
-  band: A*
-  question: A ball is thrown vertically upward at 12 m/s. Calculate the maximum height
-    reached (take g = 10 m/s²) and explain the energy change.
-  answer: 'At max height final velocity is 0. Using v² = u² + 2as with v = 0, u =
-    12, a = -10: 0 = 144 - 20s, so s = 7.2 m. Kinetic energy decreases and gravitational
-    potential energy increases; total mechanical energy is conserved if air resistance
-    is ignored.'
-- id: ex_mechanics_mid
-  concept: mechanics
-  band: B
-  question: A bicycle travels 100 m at a steady speed of 5 m/s. How long does it take?
-  answer: time = distance / speed = 100 / 5 = 20 s.
+  - id: ex_kin_E
+    concept: kinematics_suvat
+    band: E
+    question: >-
+      A car accelerates uniformly from rest to 24 m/s in 8.0 s. Find a and s.
+    answer: >-
+      a = (24-0)/8.0 = 3.0 m/s^2. s = 1/2(3.0)(64) = 96 m.
+  - id: ex_kin_C
+    concept: kinematics_suvat
+    band: C
+    question: >-
+      A stone is thrown upward at 15 m/s. Find max height and total time (g = 9.81).
+    answer: >-
+      At max height v = 0. v^2 = u^2 - 2gs: 0 = 225 - 19.62s, s = 11.47 m.
+      Total time = 2u/g = 30/9.81 = 3.06 s.
+  - id: ex_nlw_B
+    concept: newtons_laws
+    band: B
+    question: >-
+      Two masses (2.0 kg, 3.0 kg) connected over a frictionless pulley. Find a
+      and T.
+    answer: >-
+      3g - T = 3a, T - 2g = 2a. Adding: g = 5a, a = 1.96 m/s^2.
+      T = 2(9.81) + 2(1.96) = 23.5 N.
+  - id: ex_nlw_C
+    concept: newtons_laws
+    band: C
+    question: >-
+      A 5.0 kg block pulled by 30 N at 30 degrees above horizontal on a
+      frictionless surface. Find a and N.
+    answer: >-
+      Horizontal: F_x = 30*cos(30) = 25.98 N. a = 25.98/5.0 = 5.20 m/s^2.
+      Vertical: N = mg - 30*sin(30) = 49.05 - 15 = 34.05 N.
+  - id: ex_mom_C
+    concept: momentum_impulse
+    band: C
+    question: >-
+      3.0 kg ball at 4.0 m/s hits stationary 5.0 kg ball. 3.0 kg rebounds at
+      1.0 m/s. Find 5.0 kg velocity and check if elastic.
+    answer: >-
+      12 = -3 + 5v, v = 3.0 m/s. KE before = 24 J, KE after = 1.5 + 22.5 = 24 J.
+      Elastic.
+  - id: ex_mom_B
+    concept: momentum_impulse
+    band: B
+    question: >-
+      0.15 kg ball at 20 m/s hit back at 30 m/s, contact 0.010 s. Find impulse
+      and average force.
+    answer: >-
+      Impulse = 0.15(-30-20) = -7.5 N*s. Magnitude 7.5 N*s.
+      Force = 7.5/0.010 = 750 N.
+  - id: ex_feq_C
+    concept: forces_equilibrium
+    band: C
+    question: >-
+      Uniform beam 3.0 m, weight 40 N, on two end supports. 20 N weight 1.0 m
+      from left. Find reactions.
+    answer: >-
+      R1 + R2 = 60. Moments about left: 20(1) + 40(1.5) = R2(3).
+      80 = 3R2, R2 = 26.7 N, R1 = 33.3 N.
+  - id: ex_feq_A
+    concept: forces_equilibrium
+    band: A
+    question: >-
+      Uniform ladder 5.0 m, 200 N, at 60 degrees to horizontal against smooth
+      wall. Find normal forces.
+    answer: >-
+      Moments about base: N_wall * 5*sin(60) = 200 * 2.5*cos(60).
+      N_wall * 4.33 = 250. N_wall = 57.7 N. N_ground = 200 N (vertical).
+  - id: ex_ep_C
+    concept: energy_power
+    band: C
+    question: >-
+      1500 kg car climbs 50 m vertical height in 30 s. Find minimum power.
+    answer: >-
+      GPE = 1500 * 9.81 * 50 = 735750 J. Power = 735750/30 = 24.5 kW.
+  - id: ex_ep_B
+    concept: energy_power
+    band: B
+    question: >-
+      1000 kg car at 20 m/s brakes with mu = 0.50. Find stopping distance.
+    answer: >-
+      KE = 200000 J. Friction = 0.50 * 1000 * 9.81 = 4905 N.
+      d = 200000/4905 = 40.8 m.
+  - id: ex_mom_A
+    concept: momentum_impulse
+    band: A
+    question: >-
+      0.40 kg ball dropped from 5.0 m, rebounds to 3.2 m. Find impulse, energy
+      lost, and average force if contact time is 0.020 s.
+    answer: >-
+      v_before = sqrt(2*9.81*5) = 9.90 m/s down. v_after = sqrt(2*9.81*3.2) =
+      7.92 m/s up. Impulse = 0.40(7.92+9.90) = 7.13 N*s. KE lost = 19.6 -
+      12.55 = 7.05 J. Force = 7.13/0.020 = 356 N.
+  - id: ex_kin_B
+    concept: kinematics_suvat
+    band: B
+    question: >-
+      A train decelerates uniformly from 30 m/s to rest in 200 m. Find the
+      deceleration and the time taken.
+    answer: >-
+      v^2 = u^2 + 2as: 0 = 900 + 2a(200), a = -2.25 m/s^2.
+      t = (v-u)/a = (0-30)/(-2.25) = 13.3 s.

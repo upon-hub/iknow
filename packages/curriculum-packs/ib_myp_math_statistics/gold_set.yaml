@@ -1,15 +1,89 @@
 gold_set:
-- id: g01
-  concept: statistics
-  question: Calculate the mean of 5, 6, 8, 9, 12.
-  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
-  expected_band: '6'
-  source: iKnow-generated
-- id: g02
-  concept: statistics
-  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-    one red and one blue marble in two draws without replacement.
-  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
-    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-  expected_band: '6'
-  source: iKnow-generated
+  - id: s01
+    concept: central_tendency
+    question: >-
+      Scores: 45, 52, 58, 63, 63, 71, 78, 85. Find mean, median, mode, range.
+    student_answer: >-
+      Mean = 515/8 = 64.375. Median = 63. Mode = 63. Range = 40.
+    expected_band: '4'
+    source: IB MYP Mathematics Guide, Criterion A — central tendency
+  - id: s02
+    concept: central_tendency
+    question: >-
+      A class of 20 has mean 72. A 21st student scores 92. Find the new mean.
+    student_answer: >-
+      Total = 1440 + 92 = 1532. New mean = 1532/21 ≈ 72.95.
+    expected_band: '5'
+    source: IB MYP Mathematics Guide, Criterion A — mean calculation
+  - id: s03
+    concept: basic_probability
+    question: >-
+      A bag has 5 red, 3 blue, 2 green marbles. Find P(not red).
+    student_answer: >-
+      P(not red) = 5/10 = 1/2.
+    expected_band: '3'
+    source: IB MYP Mathematics Guide, Criterion A — probability
+  - id: s04
+    concept: combined_events
+    question: >-
+      Bag: 4 red, 6 blue. Two drawn without replacement. P(both same colour)?
+    student_answer: >-
+      P(R,R) + P(B,B) = (4/10)(3/9) + (6/10)(5/9) = 12/90 + 30/90 = 42/90 = 7/15.
+    expected_band: '6'
+    source: IB MYP Mathematics Guide, Criterion D — combined events
+  - id: s05
+    concept: measures_of_spread
+    question: >-
+      Data: 3, 5, 7, 8, 10, 12, 14, 15, 18. Find range and IQR.
+    student_answer: >-
+      Range = 15. Q1 = 6, Q3 = 14.5, IQR = 8.5.
+    expected_band: '5'
+    source: IB MYP Mathematics Guide, Criterion A — spread
+  - id: s06
+    concept: data_collection
+    question: >-
+      Design a study to test whether a homework app improves scores. Discuss
+      bias.
+    student_answer: >-
+      Randomised controlled trial: 60 students randomly assigned to app vs
+      traditional. Pre-test and post-test. Compare gains. Bias: non-compliance,
+      Hawthorne effect, teacher awareness. Mitigate with blinding and
+      intention-to-treat.
+    expected_band: '7'
+    source: IB MYP Mathematics Guide, Criterion B — investigation design
+  - id: s07
+    concept: combined_events
+    question: >-
+      60% chance of rain each day for two independent days. P(at least one day
+      of rain)?
+    student_answer: >-
+      P(no rain both) = 0.4 × 0.4 = 0.16. P(at least one) = 1 - 0.16 = 0.84.
+      Independence may not hold — weather systems persist.
+    expected_band: '7'
+    source: IB MYP Mathematics Guide, Criterion D — probability reasoning
+  - id: s08
+    concept: central_tendency
+    question: >-
+      Find the mean of 45, 52, 58, 63, 63, 71, 78, 85.
+    student_answer: >-
+      About 64.
+    expected_band: '2'
+    source: iKnow-generated (estimate, no working)
+  - id: s09
+    concept: data_displays
+    question: >-
+      A pie chart shows 25% Science out of 200 students. How many chose
+      Science?
+    student_answer: >-
+      25% of 200 = 50 students.
+    expected_band: '4'
+    source: IB MYP Mathematics Guide, Criterion C — pie chart interpretation
+  - id: s10
+    concept: measures_of_spread
+    question: >-
+      Two classes: same mean 70. Class A IQR 8, Class B IQR 20. Compare.
+    student_answer: >-
+      Class A is more consistent (IQR 8), Class B is more variable (IQR 20).
+      Same mean hides the spread difference; IQR reveals it.
+    expected_band: '6'
+    source: IB MYP Mathematics Guide, Criterion A — comparing spread

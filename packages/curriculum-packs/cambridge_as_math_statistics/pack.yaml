@@ -4,18 +4,36 @@ credential_schema: cambridge_v2024
 subject: math
 level: as
 cluster: statistics
-title: Cambridge AS Mathematics — Statistics
-description: Cambridge AS Mathematics Statistics topic covering data collection, representation,
-  measures of centre and spread, probability, and interpretation.
-source: Cambridge AS Mathematics; syllabus section 9709-5.1; iKnow generated content
-  pending official verification
+title: Cambridge AS Level Mathematics — Probability & Statistics 1 (Data, Probability, Distributions)
+description: >-
+  Cambridge International AS & A Level Mathematics 9709, Paper 5: Probability &
+  Statistics 1. Covers Section 5.1 Representation of data (histograms, cumulative
+  frequency, measures of central tendency and dispersion), Section 5.2
+  Permutations and combinations, Section 5.3 Probability (addition and
+  multiplication rules, conditional probability), Section 5.4 Discrete random
+  variables (probability distributions, E(X) and Var(X)), and Section 5.5 Normal
+  distribution (standardisation, symmetry properties, finding probabilities
+  using tables). Calibrated to 9709 syllabus for exams 2026-2027.
+source: "Cambridge International AS & A Level Mathematics 9709 syllabus (Version 4, Dec 2025), Paper 5 Probability & Statistics 1, Sections 5.1-5.5"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E: recalls basic statistical measures (mean, median, mode). Can
+    calculate a simple mean and read a basic probability from a table. Score
+    40-49% on Paper 5.'
+  D: 'Grade D: calculates standard deviation and quartiles, uses basic
+    permutation/combination formulas, applies the addition rule for mutually
+    exclusive events. Score 50-59%.'
+  C: 'Grade C: constructs and interprets histograms and cumulative frequency
+    diagrams, applies conditional probability, computes E(X) and Var(X) for a
+    discrete distribution. Score 60-69%.'
+  B: 'Grade B: solves multi-step probability problems using tree diagrams and
+    conditional probability, standardises normal variables and uses symmetry to
+    find probabilities. Score 70-79%.'
+  A: 'Grade A: combines concepts — e.g. finds Var(X) from a coded variable,
+    solves normal distribution problems requiring inverse standardisation, uses
+    combinations in non-trivial probability contexts. Score 80-89%.'
+  A*: 'Grade A*: demonstrates extended abstract thinking — derives distributions
+    from complex scenarios, combines normal approximation with continuity
+    correction, constructs rigorous probability arguments. Score 90-100%.'
 status: ready

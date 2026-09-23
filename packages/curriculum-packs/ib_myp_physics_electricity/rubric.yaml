@@ -1,21 +1,49 @@
 criteria:
-- id: electricity_conceptual_understanding
-  concept: electricity
-  description: Demonstrate understanding of electricity and magnetism ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple electricity and magnetism ideas to explain or predict
-    in an unfamiliar or extended context.
-  standard_code: MYP-C.2
-  source_ref: IB MYP Physics guide; framework reference MYP-C.2; iKnow generated content
-    pending official verification
-- id: electricity_problem_solving
-  concept: electricity
-  description: Apply electricity and magnetism knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: MYP-C.2
-  source_ref: IB MYP Physics guide; framework reference MYP-C.2; iKnow generated content
-    pending official verification
+  - id: voltage_current_resistance_understanding
+    concept: electricity
+    description: Demonstrate understanding of voltage, current, resistance and how they relate using Ohm's law in simple circuit contexts.
+    achieved: Recalls V = IR and describes a basic relationship in a straightforward circuit.
+    merit: Explains how changing V, I, or R affects the other variables and links to a real circuit.
+    excellence: Applies Ohm's law to multi-component circuits and explains reasoning clearly.
+    standard_code: MYP-C.2
+    source_ref: iKnow generated content pending official verification
+  - id: ohms_law_application
+    concept: ohms_law
+    description: Apply Ohm's law to solve for any one variable in simple circuits.
+    achieved: Solves a one-step problem (e.g., given V and R, find I).
+    merit: Solves a two-step problem (e.g., calculate I and P).
+    excellence: Integrates unit checks and justifies steps in a real-world context.
+    standard_code: MYP-C.2
+    source_ref: iKnow generated content pending official verification
+  - id: series_circuit_analysis
+    concept: circuitry
+    description: Analyze series circuits and explain why current is the same through all components.
+    achieved: States that current is the same in a series circuit.
+    merit: Computes total R and I for a given V in a series circuit.
+    excellence: Interprets results in terms of energy transfer and safety.
+    standard_code: MYP-C.2
+    source_ref: iKnow generated content pending official verification
+  - id: parallel_circuit_analysis
+    concept: circuitry
+    description: Analyze parallel circuits and explain how branch currents sum to total current.
+    achieved: Identifies that voltage is the same across all branches.
+    merit: Calculates total R for simple parallel configurations and the total current.
+    excellence: Compares series vs parallel behaviors and justifies conclusions.
+    standard_code: MYP-C.2
+    source_ref: iKnow generated content pending official verification
+  - id: measurement_and_data
+    concept: measurement
+    description: Describe measurement techniques and data interpretation for circuits.
+    achieved: Describes basic measurement with a multimeter or ammeter.
+    merit: Explains error sources and how to improve data reliability.
+    excellence: Proposes a small investigation to compare predictions with measurements.
+    standard_code: MYP-C.2
+    source_ref: iKnow generated content pending official verification
+  - id: safety_and_health
+    concept: safety
+    description: Recognise safety considerations when working with electricity and circuits.
+    achieved: Identifies basic safety practices.
+    merit: Explains hazard reduction and safe experimental setup.
+    excellence: Justifies safe practice in a realistic investigation.
+    standard_code: MYP-C.2
+    source_ref: iKnow generated content pending official verification

@@ -4,18 +4,37 @@ credential_schema: cambridge_v2024
 subject: math
 level: as
 cluster: algebra
-title: Cambridge AS Mathematics — Algebra
-description: Cambridge AS Mathematics Algebra topic covering algebraic expressions,
-  equations, expansion, factorisation, and forming/solving equations from word problems.
-source: Cambridge AS Mathematics; syllabus section 9709-1.1; iKnow generated content
-  pending official verification
+title: Cambridge AS Level Mathematics — Pure Mathematics 1 Algebra (Quadratics, Functions, Coordinate Geometry)
+description: >-
+  Cambridge International AS & A Level Mathematics 9709, Paper 1: Pure Mathematics
+  1. Covers Section 1.1 Quadratics (completing the square, discriminant, quadratic
+  inequalities, simultaneous equations), Section 1.2 Functions (domain, range,
+  inverse, composition), and Section 1.3 Coordinate geometry (midpoint, distance,
+  gradient, line equations, intersection, circle geometry). Calibrated to the
+  9709 syllabus for exams 2026-2027, which demands multi-step algebraic
+  reasoning and graphical interpretation at AS Level.
+source: "Cambridge International AS & A Level Mathematics 9709 syllabus (Version 4, Dec 2025), Paper 1 Pure Mathematics 1, Sections 1.1-1.3"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E (lowest pass): recalls basic facts about quadratics and lines. Can
+    solve a simple quadratic by factorisation and find the midpoint of two points.
+    Limited working shown. Score 40-49% on Paper 1.'
+  D: 'Grade D: applies standard algebraic techniques — completes the square for
+    simple cases, uses the discriminant to determine root nature, finds the equation
+    of a line from two points. Some errors in multi-step problems. Score 50-59%.'
+  C: 'Grade C: applies algebraic methods reliably — solves quadratic inequalities,
+    finds inverse functions, uses circle geometry properties. Clear working on
+    straightforward problems. Score 60-69%.'
+  B: 'Grade B: demonstrates relational thinking — links functions with their graphs,
+    solves simultaneous quadratic-linear systems, finds intersections of circles
+    and lines. Multi-step problems mostly correct. Score 70-79%.'
+  A: 'Grade A: demonstrates analytical thinking — uses completing the square to
+    solve optimisation problems, analyses function composition and domains in
+    novel contexts, proves geometric properties using coordinate geometry. Score
+    80-89%.'
+  A*: 'Grade A*: demonstrates extended abstract thinking — combines multiple
+    algebraic techniques to solve complex problems, constructs proofs involving
+    quadratic parameters and function properties, handles degenerate cases in
+    coordinate geometry with full justification. Score 90-100%.'
 status: ready

@@ -1,16 +1,106 @@
 exemplars:
-  - id: e01
-    concept: equations
-    band: 1
-    question: Solve 3x + 5 = 20.
-    answer: 3x = 15, so x = 5.
-  - id: e02
-    concept: graphs
-    band: 4
-    question: A line passes through (0, 2) and (4, 10). Find the gradient.
-    answer: gradient = (10 - 2) / (4 - 0) = 2.
-  - id: e03
-    concept: proportionality
-    band: 6
-    question: If 5 notebooks cost 15 dollars, how much do 8 notebooks cost?
-    answer: One notebook costs 3 dollars, so 8 cost 24 dollars.
+  - id: ex_gi_3
+    concept: gradient_intercept
+    band: '3'
+    question: >-
+      A line passes through (1, 3) and (5, 11). Find the gradient and equation.
+    answer: >-
+      m = (11-3)/(5-1) = 2. y - 3 = 2(x-1), y = 2x + 1. y-intercept = 1.
+  - id: ex_gi_5
+    concept: gradient_intercept
+    band: '5'
+    question: >-
+      A phone plan costs $15/month plus $0.10 per text. Write the linear
+      function and find the cost for 200 texts.
+    answer: >-
+      C = 0.10t + 15. C(200) = 0.10(200) + 15 = $35. The $15 is the fixed
+      monthly fee (y-intercept) and $0.10 is the per-text rate (gradient).
+  - id: ex_gl_3
+    concept: graphing_linear
+    band: '3'
+    question: >-
+      Graph y = 2x - 4 by finding the intercepts.
+    answer: >-
+      y-intercept: x=0, y=-4, point (0,-4). x-intercept: y=0, 2x=4, x=2,
+      point (2,0). Draw the line through these points.
+  - id: ex_gl_5
+    concept: graphing_linear
+    band: '5'
+    question: >-
+      Graph y = 2x + 1 and y = -x + 7 on the same axes. Find the intersection
+      point and state whether the lines are parallel.
+    answer: >-
+      Not parallel (gradients 2 and -1). Set equal: 2x + 1 = -x + 7, 3x = 6,
+      x = 2, y = 5. Intersection at (2, 5).
+  - id: ex_se_4
+    concept: simultaneous_equations
+    band: '4'
+    question: >-
+      Solve: 2x + y = 7 and x - y = 2.
+    answer: >-
+      Add: 3x = 9, x = 3. Substitute: 3 - y = 2, y = 1. Solution (3, 1).
+  - id: ex_se_6
+    concept: simultaneous_equations
+    band: '6'
+    question: >-
+      A cinema charges $12 for adults and $8 for children. A group of 25 people
+      pays $232. How many adults and children are in the group?
+    answer: >-
+      Let a = adults, c = children. a + c = 25, 12a + 8c = 232.
+      From first: c = 25 - a. Substitute: 12a + 8(25-a) = 232,
+      12a + 200 - 8a = 232, 4a = 32, a = 8. c = 17. 8 adults, 17 children.
+      Check: 8(12) + 17(8) = 96 + 136 = 232. Correct.
+  - id: ex_dp_4
+    concept: direct_proportion
+    band: '4'
+    question: >-
+      5 kg of apples cost $12. Find the cost of 8 kg assuming direct proportion.
+    answer: >-
+      k = 12/5 = 2.4. C = 2.4 × 8 = $19.20.
+  - id: ex_dp_6
+    concept: direct_proportion
+    band: '6'
+    question: >-
+      A car covers 120 km in 1.5 hours at constant speed. Write the equation
+      relating distance to time, and find the distance in 4 hours. Explain why
+      this is direct proportion.
+    answer: >-
+      Speed k = 120/1.5 = 80 km/h. d = 80t. d(4) = 320 km. This is direct
+      proportion because d = kt with no fixed offset — when t = 0, d = 0.
+      The graph passes through the origin.
+  - id: ex_lm_5
+    concept: linear_modelling
+    band: '5'
+    question: >-
+      A water tank has 500 L. Water drains at 20 L/min. Write a model for V
+      after t minutes, and find when the tank is empty.
+    answer: >-
+      V = 500 - 20t. Empty when V = 0: 500 = 20t, t = 25 minutes.
+  - id: ex_lm_7
+    concept: linear_modelling
+    band: '7'
+    question: >-
+      Two taxi companies: A charges $3 flagfall + $2.50/km. B charges $5 + $2/km.
+      Find the break-even distance, state which is cheaper for what distances,
+      and discuss model limitations.
+    answer: >-
+      A: C_A = 2.50d + 3. B: C_B = 2.00d + 5. Set equal: 0.50d = 2, d = 4 km.
+      At 4 km both charge $13. For d < 4 km, A is cheaper. For d > 4 km, B is
+      cheaper. Model assumes constant per-km rate, no tolls, surge pricing,
+      or minimum fares. Real pricing may not be perfectly linear.
+  - id: ex_pp_4
+    concept: parallel_perpendicular
+    band: '4'
+    question: >-
+      Find the equation of the line through (3, 4) parallel to y = 2x - 5.
+    answer: >-
+      Parallel: m = 2. y - 4 = 2(x - 3), y = 2x - 2.
+  - id: ex_pp_6
+    concept: parallel_perpendicular
+    band: '6'
+    question: >-
+      Find the equation of the line through (2, 5) perpendicular to y = 3x + 1,
+      and find where it crosses the x-axis.
+    answer: >-
+      Perpendicular: m = -1/3. y - 5 = -1/3(x - 2), y = -1/3 x + 17/3.
+      x-intercept: set y = 0, 1/3 x = 17/3, x = 17. Point (17, 0).

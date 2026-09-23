@@ -4,19 +4,24 @@ credential_schema: ib_v2024
 subject: math
 level: myp
 cluster: statistics
-title: IB MYP Mathematics — Statistics
-description: IB MYP Mathematics Statistics topic covering data collection, representation,
-  measures of centre and spread, probability, and interpretation.
-source: IB MYP Mathematics guide; framework reference MYP-A.3; iKnow generated content
-  pending official verification
+title: 'IB MYP Mathematics — Statistics and Probability'
+description: >-
+  IB MYP Mathematics (Years 1-5) statistics and probability strand. Covers data
+  collection methods, measures of central tendency (mean, median, mode) and
+  spread, graphical representation of data (bar charts, histograms, pie charts,
+  stem-and-leaf plots), and basic probability including sample spaces, combined
+  events, and tree diagrams. Calibrated to MYP assessment criteria A, B, C, and
+  D. Anchor targets band 3-4, standard practice band 5-6, transfer challenge
+  band 7 (real-life data analysis and probability reasoning with justification).
+source: "IB MYP Mathematics Guide (2021 onward) — Criteria A, B, C, D; statistics strand topics: data collection, measures of central tendency, charts, probability"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  '1': 'Band 1: minimal or irrelevant response.'
-  '2': 'Band 2: limited, partially relevant response.'
-  '3': 'Band 3: some relevant knowledge with significant gaps.'
-  '4': 'Band 4: adequate understanding of basic content.'
-  '5': 'Band 5: good understanding and application in familiar contexts.'
-  '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
-  '7': 'Band 7: sophisticated, accurate, and insightful response.'
+  '1': 'Minimal: produces isolated fragments about data or probability with no coherent reasoning.'
+  '2': 'Limited: computes a simple average or reads a chart with frequent errors. Little interpretation.'
+  '3': 'Adequate: calculates mean, median, mode, and range, constructs basic charts, and computes simple probabilities with correct working.'
+  '4': 'Solid: selects appropriate measures of central tendency, interprets charts, and calculates probabilities for single events with clear working.'
+  '5': 'Good: compares data sets using measures of spread, analyses bias in data collection, and calculates probabilities for combined events using tree diagrams or tables.'
+  '6': 'Very good: interprets data critically, evaluates graphical representations for misleading features, and uses probability reasoning to solve multi-step problems.'
+  '7': 'Excellent: uses extended-abstract reasoning to design data collection, critically analyse real-life data, and model probability situations with full justification and insight.'
 status: ready

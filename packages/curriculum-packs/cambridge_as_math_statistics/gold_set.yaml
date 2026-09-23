@@ -1,15 +1,84 @@
 gold_set:
-- id: g01
-  concept: statistics
-  question: Calculate the mean of 5, 6, 8, 9, 12.
-  student_answer: Sum = 40, count = 5, mean = 40 / 5 = 8.
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: statistics
-  question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing
-    one red and one blue marble in two draws without replacement.
-  student_answer: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red)
-    = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-  expected_band: A
-  source: iKnow-generated
+  - id: cas01
+    concept: data_representation
+    question: >-
+      Find the standard deviation of {2, 4, 6, 8, 10}.
+    student_answer: >-
+      Mean = 6. Squared deviations sum to 40. Variance = 40/5 = 8.
+      SD = sqrt(8) = 2*sqrt(2) approx 2.83.
+    expected_band: C
+    source: '9709 S1 Section 5.1: standard deviation (iKnow-authored)'
+  - id: cas02
+    concept: permutations_combinations
+    question: >-
+      How many distinct arrangements of the letters in MISSISSIPPI?
+    student_answer: >-
+      11!/(4! * 4! * 2!) = 34650.
+    expected_band: B
+    source: '9709 S1 Section 5.2: arrangements with repetition (iKnow-authored)'
+  - id: cas03
+    concept: permutations_combinations
+    question: >-
+      Committee of 4 from 6 men and 5 women, at least 3 women. How many?
+    student_answer: >-
+      C(5,3)*C(6,1) + C(5,4)*C(6,0) = 60 + 5 = 65.
+    expected_band: B
+    source: '9709 S1 Section 5.2: combinations with restriction (iKnow-authored)'
+  - id: cas04
+    concept: probability_rules
+    question: >-
+      60% study Maths, 40% Physics, 25% both. P(Physics|Maths) = ?
+    student_answer: >-
+      P(P|M) = 0.25/0.60 = 5/12 approx 0.417.
+    expected_band: B
+    source: '9709 S1 Section 5.3: conditional probability (iKnow-authored)'
+  - id: cas05
+    concept: discrete_random_variables
+    question: >-
+      P(X=0)=0.2, P(X=1)=p, P(X=2)=q, P(X=3)=0.15, E(X)=1.5. Find p, q.
+    student_answer: >-
+      p + q = 0.65, p + 2q = 1.05. So q = 0.40, p = 0.25.
+    expected_band: B
+    source: '9709 S1 Section 5.4: E(X) and solving for unknowns (iKnow-authored)'
+  - id: cas06
+    concept: normal_distribution
+    question: >-
+      X ~ N(168, 49). Find P(X > 180).
+    student_answer: >-
+      Z = 12/7 approx 1.714. P(Z > 1.714) = 1 - 0.9568 = 0.0432.
+    expected_band: B
+    source: '9709 S1 Section 5.5: normal distribution (iKnow-authored)'
+  - id: cas07
+    concept: normal_distribution
+    question: >-
+      Apples: N(150, 400). Find w such that P(X > w) = 0.10.
+    student_answer: >-
+      P(Z < z) = 0.90, z = 1.282. w = 150 + 1.282(20) = 175.6 g.
+    expected_band: A
+    source: '9709 S1 Section 5.5: inverse standardisation (iKnow-authored)'
+  - id: cas08
+    concept: data_representation
+    question: >-
+      Find the mean and median of {3, 7, 8, 12, 15, 15, 18}.
+    student_answer: >-
+      Mean is 78/7, median is 12.
+    expected_band: E
+    source: '9709 S1 Section 5.1: basic measures (iKnow-authored, minimal working)'
+  - id: cas09
+    concept: probability_rules
+    question: >-
+      Bag of 5 red, 3 green. Two drawn without replacement. P(both same colour)?
+    student_answer: >-
+      P(RR) = 20/56, P(GG) = 6/56. Total = 26/56 = 13/28.
+    expected_band: C
+    source: '9709 S1 Section 5.3: tree diagram probability (iKnow-authored)'
+  - id: cas10
+    concept: normal_distribution
+    question: >-
+      Apples: N(150, 400). Small < 130g, medium 130-170g, large > 170g. Find
+      percentages and expected medium from 5000 apples.
+    student_answer: >-
+      Small: P(Z < -1) = 15.87%. Large: P(Z > 1) = 15.87%.
+      Medium: 68.26%. Expected medium: 3413.
+    expected_band: A*
+    source: '9709 S1 Section 5.5: normal distribution multi-part (iKnow-authored)'

@@ -1,74 +1,214 @@
-anchor:
-  question: Solve 4x + 7 = 31, then check the answer by substituting it back into the equation.
-  sample_answers:
-    strong: '4x = 24 so x = 6. Check: 4(6) + 7 = 24 + 7 = 31, so the solution is correct.'
-    weak: x = 6 because 31 minus 7 is 24 and 24 divided by 4 is 6.
-standard_practice:
-  question: A taxi fare is modelled by C = 2.50t + 4, where t is the number of kilometres. Explain the
-    gradient and intercept, then calculate the cost for 8 km.
-  sample_answers:
-    strong: The gradient 2.50 means the cost increases by $2.50 per kilometre. The intercept 4 means there
-      is a fixed start fee of $4. For 8 km, C = 2.50(8) + 4 = 24.
-    weak: It starts at 4 and goes up by 2.5 each kilometre, so 8 km costs 24.
-transfer_challenge:
-  question: Two internet plans are given by A = 18 + 0.6n and B = 10 + 1.2n, where n is the number of
-    gigabytes used. Explain which plan is cheaper for light users and find the point where the plans cost
-    the same.
-  sample_answers:
-    strong: 'Plan B is cheaper for light use because it has the lower fixed fee. Set the expressions equal:
-      18 + 0.6n = 10 + 1.2n. Then 8 = 0.6n, so n = 13.33... GB. After that point Plan A becomes cheaper
-      because its rate per GB is lower.'
-    weak: One plan is cheaper at first and they match somewhere around 13 GB.
+phases:
+  anchor:
+    question: >-
+      A line passes through the points (1, 3) and (5, 11).
+      (a) Find the gradient of the line.
+      (b) Write the equation of the line in the form y = mx + c.
+      (c) What is the y-intercept?
+    sample_answers:
+      strong: >-
+        (a) m = (11 - 3) / (5 - 1) = 8 / 4 = 2.
+        (b) y - 3 = 2(x - 1), so y = 2x + 1.
+        (c) The y-intercept is 1 (the point (0, 1)).
+      weak: >-
+        The gradient is 2.
+  standard_practice:
+    question: >-
+      (a) A phone plan costs a $15 monthly fee plus $0.10 per text message.
+      Write a linear function for the total monthly cost C in terms of the
+      number of texts t. Find the cost for 200 texts.
+      (b) Solve the simultaneous equations: 3x + 2y = 12 and x - y = 1.
+    sample_answers:
+      strong: >-
+        (a) C = 0.10t + 15. For 200 texts: C = 0.10(200) + 15 = 20 + 15 = $35.
+        (b) From x - y = 1: x = y + 1. Substitute: 3(y+1) + 2y = 12,
+        3y + 3 + 2y = 12, 5y = 9, y = 9/5 = 1.8. x = 2.8.
+        Solution: x = 2.8, y = 1.8. Check: 3(2.8) + 2(1.8) = 8.4 + 3.6 = 12. Correct.
+      weak: >-
+        (a) C = 0.1t + 15, cost is 35. (b) x = 3, y = 1.
+  transfer_challenge:
+    question: >-
+      Two taxi companies charge: Company A: $3 flagfall + $2.50 per km.
+      Company B: $5 flagfall + $2.00 per km.
+      (a) Write linear functions for the cost of each company in terms of
+      distance d (km).
+      (b) Find the distance at which both companies charge the same amount.
+      (c) For what distances is each company cheaper?
+      (d) Discuss factors other than cost that might influence the choice of
+      taxi company, and explain why a linear model may not be perfectly accurate.
+    sample_answers:
+      strong: >-
+        (a) A: C_A = 2.50d + 3. B: C_B = 2.00d + 5.
+        (b) Set equal: 2.50d + 3 = 2.00d + 5. 0.50d = 2, d = 4 km.
+        At 4 km, both charge 2.50(4) + 3 = $13.
+        (c) For d < 4 km, Company A is cheaper (lower flagfall). For d > 4 km,
+        Company B is cheaper (lower per-km rate).
+        (d) Factors: waiting time, traffic, route quality, availability, safety,
+        payment methods. The linear model assumes a constant per-km rate, but
+        real pricing may include minimum fares, surge pricing, tolls, or
+        rounding. The model is a useful approximation but not exact.
+      weak: >-
+        A is cheaper for short trips.
 concepts:
-  equations:
-    explanation: An equation states that two expressions are equal. Solve it by performing the same operation
-      on both sides to isolate the unknown.
-    worked_example: 'Solve 4x - 7 = 13.
-
-      Step 1: add 7 to both sides: 4x = 20.
-
-      Step 2: divide by 4: x = 5.'
-    your_turn_question: 'Solve 3x + 2 = 17 (answer: x = 5).'
-    verification_question: Does 3(5) + 2 = 17?
+  gradient_intercept:
+    explanation: >-
+      The gradient (slope) of a line measures its steepness: m = (change in y) /
+      (change in x) = (y2 - y1) / (x2 - x1). The y-intercept is the value of y
+      when x = 0, denoted c in y = mx + c. A positive gradient means the line
+      rises left-to-right; a negative gradient means it falls.
+    worked_example: >-
+      Find the gradient and y-intercept of the line through (2, 5) and (6, 13).
+      Step 1: m = (13 - 5) / (6 - 2) = 8 / 4 = 2.
+      Step 2: y - 5 = 2(x - 2), so y = 2x + 1.
+      Step 3: The y-intercept is c = 1.
+    your_turn_question: >-
+      A line passes through (0, 4) and (3, 13). Find the gradient, the equation,
+      and the y-intercept.
+    verification_question: >-
+      What does the gradient of a linear function tell you about the
+      relationship between the variables?
     hint_ladder:
-    - Subtract 2 from both sides.
-    - 3x = 15.
-    - Divide both sides by 3.
-    - 'Answer: x = 5.'
-    source_ref: IB MYP Mathematics guide, framework reference MYP-A (Algebra); iKnow generated content
-      pending official verification
-    standard_code: MYP-A.1
+      - 'Use m = (y2 - y1) / (x2 - x1) with the two given points.'
+      - 'Once you have m, substitute one point into y = mx + c to find c.'
+      - 'The y-intercept is the value of c.'
+      - 'Answer: m = (13-4)/(3-0) = 3. y = 3x + 4. y-intercept = 4.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — gradient and intercept
+    standard_code: MYP-MATH-A
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  graphs:
-    explanation: A graph shows the relationship between two variables. For a straight line y = mx + c,
-      m is the gradient (steepness) and c is the y-intercept (where it crosses the y-axis).
-    worked_example: For y = 3x - 2, the gradient is 3 and the y-intercept is -2.
-    your_turn_question: 'Find the gradient and y-intercept of y = 4x + 1 (answers: 4 and 1).'
-    verification_question: Does the coefficient of x give the gradient?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  graphing_linear:
+    explanation: >-
+      To graph y = mx + c, plot the y-intercept (0, c) and use the gradient to
+      find a second point: move m units up (or down) for every 1 unit right.
+      Alternatively, find both intercepts: set x = 0 for the y-intercept and
+      y = 0 for the x-intercept. Two lines are parallel if they have the same
+      gradient.
+    worked_example: >-
+      Graph y = 2x - 4.
+      Step 1: y-intercept is (0, -4).
+      Step 2: Gradient = 2, so from (0, -4) move 1 right and 2 up to (1, -2).
+      Step 3: Draw the line through (0, -4) and (1, -2).
+      Step 4: x-intercept: set y = 0, 2x = 4, x = 2. Point (2, 0).
+    your_turn_question: >-
+      Graph y = -3x + 6 by finding both the x-intercept and y-intercept, and
+      describe the slope direction.
+    verification_question: >-
+      How can you tell from the equation whether a line slopes upwards or
+      downwards from left to right?
     hint_ladder:
-    - What is the form of a straight line?
-    - y = mx + c.
-    - Identify m and c.
-    - 'Answers: m = 4, c = 1.'
-    source_ref: IB MYP Mathematics guide, framework reference MYP-A (Linear relationships); iKnow generated
-      content pending official verification
-    standard_code: MYP-A.2
+      - 'Set x = 0 to find the y-intercept and y = 0 to find the x-intercept.'
+      - 'Plot the two intercepts and draw the line through them.'
+      - 'The sign of m tells you the slope direction.'
+      - 'Answer: y-intercept (0, 6), x-intercept (2, 0). Negative gradient, so the line slopes downward from left to right.'
+    source_ref: IB MYP Mathematics Guide, Criterion C — graphing linear functions
+    standard_code: MYP-MATH-C
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
-  proportionality:
-    explanation: Two quantities are directly proportional if one is a constant multiple of the other (y
-      = kx). Their graph is a straight line through the origin, and doubling one doubles the other.
-    worked_example: If y is proportional to x and y = 12 when x = 3, then k = 12/3 = 4, so y = 4x.
-    your_turn_question: 'If y is proportional to x and y = 20 when x = 5, find y when x = 8 (answer: 32).'
-    verification_question: Does y = 4x give 32 when x = 8?
+    verified_at: '2026-09-10T00:00:00+00:00'
+  simultaneous_equations:
+    explanation: >-
+      Simultaneous equations are two linear equations with two unknowns. Solve
+      by substitution (express one variable in terms of the other and
+      substitute), elimination (add or subtract equations to eliminate one
+      variable), or graphically (the intersection point is the solution). The
+      solution is the pair (x, y) satisfying both equations.
+    worked_example: >-
+      Solve: 2x + y = 7 and x - y = 2.
+      Step 1: Add the equations: (2x + y) + (x - y) = 7 + 2, so 3x = 9, x = 3.
+      Step 2: Substitute into x - y = 2: 3 - y = 2, y = 1.
+      Step 3: Solution: x = 3, y = 1. Check: 2(3) + 1 = 7. Correct.
+    your_turn_question: >-
+      Solve the simultaneous equations: 3x + 2y = 12 and x - y = 1.
+    verification_question: >-
+      How can you check that your solution to a pair of simultaneous equations
+      is correct?
     hint_ladder:
-    - Find the constant k = y/x.
-    - k = 20/5 = 4.
-    - Use y = 4x with x = 8.
-    - 'Answer: y = 32.'
-    source_ref: IB MYP Mathematics guide, framework reference MYP-A (Proportional reasoning); iKnow generated
-      content pending official verification
-    standard_code: MYP-A.3
+      - 'From x - y = 1, express x = y + 1.'
+      - 'Substitute into 3x + 2y = 12 to get an equation in y only.'
+      - 'Solve for y, then find x.'
+      - 'Answer: x = 2.8, y = 1.8. Check: 3(2.8) + 2(1.8) = 8.4 + 3.6 = 12.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — simultaneous equations
+    standard_code: MYP-MATH-A
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-17T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  direct_proportion:
+    explanation: >-
+      Two quantities are directly proportional if y = kx, where k is the
+      constant of proportionality. The graph passes through the origin (0, 0)
+      and has gradient k. If y doubles when x doubles, the relationship is
+      direct proportion. Unlike y = mx + c, direct proportion has no
+      y-intercept (c = 0).
+    worked_example: >-
+      If 5 kg of apples cost $12, find the cost of 8 kg assuming direct
+      proportion.
+      Step 1: Find k: C = k × m. 12 = k × 5, k = 2.4.
+      Step 2: C = 2.4 × 8 = $19.20.
+    your_turn_question: >-
+      A car travels at a constant speed. It covers 120 km in 1.5 hours. Find
+      the equation relating distance d to time t, and find the distance covered
+      in 4 hours.
+    verification_question: >-
+      What is the difference between a linear relationship y = mx + c and a
+      direct proportion y = kx?
+    hint_ladder:
+      - 'Speed = distance / time gives the constant k.'
+      - 'Write d = kt with the value of k you find.'
+      - 'Substitute t = 4 to find the distance.'
+      - 'Answer: k = 120/1.5 = 80. d = 80t. d(4) = 320 km.'
+    source_ref: IB MYP Mathematics Guide, Criterion D — direct proportion
+    standard_code: MYP-MATH-D
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  linear_modelling:
+    explanation: >-
+      A linear model represents a real-life situation where a quantity changes
+      at a constant rate. Identify the fixed cost (y-intercept) and the rate of
+      change (gradient). Write the equation, then use it to predict values.
+      Consider whether the model is reasonable — does the linear relationship
+      hold for all values, or only within a range?
+    worked_example: >-
+      A gym charges $30 joining fee plus $25 per month. Write a model for total
+      cost C after m months, and find the cost after 12 months.
+      Step 1: C = 25m + 30.
+      Step 2: C(12) = 25(12) + 30 = 300 + 30 = $330.
+    your_turn_question: >-
+      A water tank contains 500 litres. Water drains out at 20 litres per
+      minute. Write a linear model for the volume V after t minutes, and find
+      when the tank will be empty.
+    verification_question: >-
+      What assumptions are made when using a linear model for a real-life
+      situation, and when might these assumptions break down?
+    hint_ladder:
+      - 'The initial volume is the y-intercept; the drain rate is the gradient (negative).'
+      - 'Write V = 500 - 20t.'
+      - 'Set V = 0 to find when the tank is empty.'
+      - 'Answer: V = 500 - 20t. Empty when 500 - 20t = 0, t = 25 minutes.'
+    source_ref: IB MYP Mathematics Guide, Criterion D — linear modelling
+    standard_code: MYP-MATH-D
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  parallel_perpendicular:
+    explanation: >-
+      Parallel lines have the same gradient: m1 = m2. Perpendicular lines have
+      gradients that multiply to -1: m1 × m2 = -1 (or m2 = -1/m1). To find the
+      equation of a parallel or perpendicular line through a given point, use
+      the gradient relationship and substitute the point into y = mx + c.
+    worked_example: >-
+      Find the equation of the line through (3, 4) parallel to y = 2x - 5.
+      Step 1: Parallel means same gradient: m = 2.
+      Step 2: y - 4 = 2(x - 3), so y = 2x - 2.
+      Step 3: The perpendicular gradient would be -1/2.
+    your_turn_question: >-
+      Find the equation of the line through (2, 5) perpendicular to
+      y = 3x + 1.
+    verification_question: >-
+      If line A has gradient 4, what is the gradient of a line perpendicular to
+      line A?
+    hint_ladder:
+      - 'The perpendicular gradient is the negative reciprocal: m2 = -1/m1.'
+      - 'For m1 = 3, m2 = -1/3.'
+      - 'Use y - y1 = m2(x - x1) with the given point.'
+      - 'Answer: m2 = -1/3. y - 5 = -1/3(x - 2), so y = -1/3 x + 2/3 + 5 = -1/3 x + 17/3.'
+    source_ref: IB MYP Mathematics Guide, Criterion B — parallel and perpendicular lines
+    standard_code: MYP-MATH-B
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

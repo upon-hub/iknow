@@ -1,13 +1,85 @@
 gold_set:
-- id: g01
-  concept: algebra
-  question: Solve 3x + 5 = 20.
-  student_answer: 3x = 15, so x = 5.
-  expected_band: '6'
-  source: iKnow-generated
-- id: g02
-  concept: algebra
-  question: Expand and simplify 2(x + 4) - 3x.
-  student_answer: 2x + 8 - 3x = -x + 8.
-  expected_band: '5'
-  source: iKnow-generated
+  - id: m01
+    concept: simplifying_expressions
+    question: >-
+      Simplify 3(2x - 5) + 4(x + 1) - 2x.
+    student_answer: >-
+      Expand: 6x - 15 + 4x + 4 - 2x. Collect: (6x + 4x - 2x) + (-15 + 4) = 8x - 11.
+    expected_band: '4'
+    source: IB MYP Mathematics Guide, Criterion A — algebraic expressions
+  - id: m02
+    concept: linear_equations
+    question: >-
+      Solve 3(x - 4) = 2(x + 5).
+    student_answer: >-
+      3x - 12 = 2x + 10, so x = 22. Check: 3(18) = 54 = 2(27). Correct.
+    expected_band: '4'
+    source: IB MYP Mathematics Guide, Criterion A — linear equations
+  - id: m03
+    concept: factorisation
+    question: >-
+      Factorise 2x^2 + 7x + 3 and solve 2x^2 + 7x + 3 = 0.
+    student_answer: >-
+      (2x + 1)(x + 3) = 0, so x = -1/2 or x = -3.
+    expected_band: '5'
+    source: IB MYP Mathematics Guide, Criterion A — factorisation
+  - id: m04
+    concept: patterns_and_sequences
+    question: >-
+      Find the nth term of 5, 8, 11, 14, 17, ...
+    student_answer: >-
+      d = 3, a = 5, so nth term = 3n + 2. Verified for n=1,2,3.
+    expected_band: '5'
+    source: IB MYP Mathematics Guide, Criterion B — sequences
+  - id: m05
+    concept: real_life_algebra
+    question: >-
+      A taxi charges $4 flagfall plus $2.50/km. A trip costs $24. How many km?
+    student_answer: >-
+      4 + 2.50d = 24, so d = 8 km. Check: 4 + 20 = 24.
+    expected_band: '4'
+    source: IB MYP Mathematics Guide, Criterion D — real-life modelling
+  - id: m06
+    concept: real_life_algebra
+    question: >-
+      A venue holds 5000. Standard tickets $50, premium $80. Revenue target
+      $300,000. Find the minimum number of premium tickets.
+    student_answer: >-
+      50(5000-p) + 80p ≥ 300,000. 30p ≥ 50,000. p ≥ 1667. Check: 50(3333) +
+      80(1667) = $300,010. Model assumes full sellout; in reality demand varies.
+    expected_band: '7'
+    source: IB MYP Mathematics Guide, Criterion D — extended modelling
+  - id: m07
+    concept: patterns_and_sequences
+    question: >-
+      Tiles pattern: 1, 5, 11, 19, 29, ... Find nth term and T(20).
+    student_answer: >-
+      Second differences constant at 2, so quadratic. T(n) = n^2 + n - 1.
+      T(20) = 419.
+    expected_band: '7'
+    source: IB MYP Mathematics Guide, Criterion B — quadratic sequences
+  - id: m08
+    concept: simplifying_expressions
+    question: >-
+      Simplify 3(2x - 5) + 4(x + 1) - 2x.
+    student_answer: >-
+      8x - 11.
+    expected_band: '2'
+    source: iKnow-generated (answer only, no working)
+  - id: m09
+    concept: expanding_brackets
+    question: >-
+      Expand and simplify (2x + 3)(x - 5).
+    student_answer: >-
+      2x^2 - 7x - 15.
+    expected_band: '3'
+    source: IB MYP Mathematics Guide, Criterion A — expanding
+  - id: m10
+    concept: linear_equations
+    question: >-
+      Solve (2x + 1)/3 - (x - 2)/4 = 1.
+    student_answer: >-
+      Multiply by 12: 4(2x+1) - 3(x-2) = 12. 8x + 4 - 3x + 6 = 12. 5x = 2.
+      x = 2/5. Checked by substitution.
+    expected_band: '6'
+    source: IB MYP Mathematics Guide, Criterion A — equations with fractions

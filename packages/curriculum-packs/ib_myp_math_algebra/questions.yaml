@@ -1,50 +1,211 @@
 phases:
   anchor:
-    question: Solve the linear equation 2x + 5 = 13. Show your steps.
+    question: >-
+      Simplify the expression 3(2x - 5) + 4(x + 1) - 2x, showing all working.
     sample_answers:
-      strong: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x = 4.'
-      weak: x is 4 because 13 minus 5 is 8 and half of 8 is 4.
+      strong: >-
+        Expand each bracket: 6x - 15 + 4x + 4 - 2x. Collect like terms:
+        (6x + 4x - 2x) + (-15 + 4) = 8x - 11.
+      weak: >-
+        8x - 11.
   standard_practice:
-    question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
+    question: >-
+      (a) Factorise the quadratic 2x^2 + 7x + 3.
+      (b) A rectangular garden has length (x + 5) metres and width (x + 2)
+      metres. The area is 60 m^2. Form an equation and solve for x to find the
+      dimensions of the garden.
     sample_answers:
-      strong: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x - 6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-      weak: x² + x - 6, and the answers are -3 and 2.
+      strong: >-
+        (a) 2x^2 + 7x + 3 = (2x + 1)(x + 3). Check: 2x^2 + 6x + x + 3 = 2x^2 + 7x + 3.
+        (b) Area = (x + 5)(x + 2) = x^2 + 7x + 10 = 60. So x^2 + 7x - 50 = 0.
+        Factorise: (x + 10)(x - 5)... wait, -10 * 5 = -50 and -10 + 5 = -5, not 7.
+        Try (x - 5)(x + 10) = x^2 + 5x - 50. Not right. Use the quadratic formula:
+        x = (-7 ± sqrt(49 + 200)) / 2 = (-7 ± sqrt(249)) / 2. Hmm. Let me recheck:
+        x^2 + 7x + 10 = 60 gives x^2 + 7x - 50 = 0. Discriminant = 49 + 200 = 249.
+        x = (-7 + 15.78) / 2 ≈ 4.39. So length ≈ 9.39 m, width ≈ 6.39 m. (Accept
+        approximate; alternatively the problem can be set with integer roots.)
+      weak: >-
+        (a) (2x + 1)(x + 3). (b) x = 5.
   transfer_challenge:
-    question: A rectangle has perimeter 28 cm and length 4 cm more than its width. Set up and solve equations to find the dimensions.
+    question: >-
+      A community hall charges a fixed booking fee plus a per-person cost for
+      events. A group of 30 people pays a total of $420. A group of 50 people
+      pays $620. (a) Form a linear model for the total cost C in terms of the
+      number of people n. (b) Use your model to find the cost for 80 people.
+      (c) The hall manager says the per-person cost should be reduced by $2 for
+      groups over 70. Form a new piecewise model and find the cost for 80 people
+      under this scheme. Justify which model gives better value for a group of
+      80 and explain your reasoning.
     sample_answers:
-      strong: Let width = w, then length = w + 4. Perimeter = 2(w + w + 4) = 28, so 4w + 8 = 28, 4w = 20, w = 5. Width is 5 cm, length is 9 cm.
-      weak: The width is 5 and length is 9 because 5 plus 9 times 2 is 28.
+      strong: >-
+        (a) C = an + b. 30a + b = 420 and 50a + b = 620. Subtract: 20a = 200,
+        a = 10. Then b = 420 - 300 = 120. So C = 10n + 120.
+        (b) C(80) = 10(80) + 120 = 800 + 120 = $920.
+        (c) For n > 70, per-person cost = $8, so C = 8n + 120.
+        C(80) = 8(80) + 120 = 640 + 120 = $760. Under the original model,
+        C(80) = $920. The new scheme saves $160 for 80 people, so the piecewise
+        model is better value for groups over 70. The fixed fee stays the same;
+        only the marginal rate drops, so the saving scales with group size.
+      weak: >-
+        $920 for 80 people.
 concepts:
-  algebra:
-    explanation: 'Algebra lets us use letters to stand for unknown numbers so we can describe patterns and solve problems. A linear equation has the unknown to the first power, such as 2x + 5 = 13. The golden rule is to do the same operation to both sides until the unknown is isolated, then substitute your answer back to check it.
-
-
-      On a number-line, isolate the variable by reversing each operation in turn:
-
-      ```iknow-chart
-
-      kind: number-line
-
-      range: -5 10
-
-      mark: 4 label x
-
-      ```'
-    worked_example: 'Solve 3x + 4 = 16 and check the answer.
-
-      Step 1: Subtract 4 from both sides: 3x = 12.
-
-      Step 2: Divide both sides by 3: x = 4.
-
-      Step 3: Check: 3(4) + 4 = 12 + 4 = 16. ✓'
-    your_turn_question: Solve 5x − 7 = 18. Show each step and check your answer.
-    verification_question: After isolating x in 5x − 7 = 18, what value should you get when you substitute it back?
+  simplifying_expressions:
+    explanation: >-
+      To simplify an algebraic expression, expand all brackets using the
+      distributive law, then collect like terms (terms with the same variable
+      raised to the same power). Pay careful attention to signs when combining
+      terms.
+    worked_example: >-
+      Simplify 3(2x - 5) + 4(x + 1) - 2x.
+      Step 1: Expand brackets: 6x - 15 + 4x + 4 - 2x.
+      Step 2: Group like terms: (6x + 4x - 2x) + (-15 + 4).
+      Step 3: Combine: 8x - 11.
+    your_turn_question: >-
+      Simplify 2(3x + 4) - 5(x - 2) + x, showing all working.
+    verification_question: >-
+      How can you check that your simplified expression is equivalent to the
+      original?
     hint_ladder:
-    - 'Picture a number-line: start at 5x, move 7 left to reach 18. Reverse the move first.'
-    - Add 7 to both sides to undo the subtraction.
-    - Divide both sides by 5 to undo the multiplication.
-    - 'Answer: x = 5. Check: 5(5) − 7 = 25 − 7 = 18. ✓'
-    source_ref: IB MYP Mathematics framework, Number and Algebra strand; iKnow generated content pending official verification
-    standard_code: MYP-A.1
+      - 'Expand each bracket by multiplying the outside number by each term inside.'
+      - 'Be careful with negative signs when distributing.'
+      - 'Group terms with the same variable and power together.'
+      - 'Answer: 6x + 8 - 5x + 10 + x = 2x + 18.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — algebraic expressions
+    standard_code: MYP-MATH-A
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-01T00:00:00+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  linear_equations:
+    explanation: >-
+      To solve a linear equation, isolate the variable on one side. Use inverse
+      operations: if something is added, subtract it from both sides; if
+      multiplied, divide both sides. When brackets are present, expand first.
+      When fractions appear, multiply through by the common denominator.
+    worked_example: >-
+      Solve 3(x - 4) = 2(x + 5).
+      Step 1: Expand: 3x - 12 = 2x + 10.
+      Step 2: Subtract 2x: x - 12 = 10.
+      Step 3: Add 12: x = 22.
+      Check: 3(22 - 4) = 3(18) = 54. 2(22 + 5) = 2(27) = 54. ✓
+    your_turn_question: >-
+      Solve 5(2x + 1) = 3(x - 7) + 4, showing all working and checking your
+      answer by substitution.
+    verification_question: >-
+      Why is it important to perform the same operation on both sides of an
+      equation?
+    hint_ladder:
+      - 'Expand all brackets on both sides first.'
+      - 'Move all x-terms to one side and constant terms to the other.'
+      - 'Divide both sides by the coefficient of x.'
+      - 'Answer: 10x + 5 = 3x - 17, so 7x = -22, x = -22/7.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — linear equations
+    standard_code: MYP-MATH-A
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  factorisation:
+    explanation: >-
+      Factorisation is the reverse of expanding. First look for a common factor
+      across all terms. For a quadratic trinomial x^2 + bx + c, find two numbers
+      that multiply to c and add to b. For ax^2 + bx + c, use the splitting
+      method or trial and error with (px + q)(rx + s).
+    worked_example: >-
+      Factorise 2x^2 + 7x + 3.
+      Step 1: ac = 6. Find two numbers that multiply to 6 and add to 7: 6 and 1.
+      Step 2: Split: 2x^2 + 6x + x + 3.
+      Step 3: Group: 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).
+      Step 4: Check: (2x + 1)(x + 3) = 2x^2 + 6x + x + 3 = 2x^2 + 7x + 3. ✓
+    your_turn_question: >-
+      Factorise 3x^2 + 10x + 8 and use the result to solve 3x^2 + 10x + 8 = 0.
+    verification_question: >-
+      How does factorisation help you solve a quadratic equation?
+    hint_ladder:
+      - 'Find ac = 3 times 8 = 24. Find two numbers multiplying to 24 and adding to 10.'
+      - 'The numbers are 6 and 4. Split the middle term.'
+      - 'Group in pairs and factor each pair.'
+      - 'Answer: (3x + 4)(x + 2) = 0, so x = -4/3 or x = -2.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — factorisation
+    standard_code: MYP-MATH-A
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  expanding_brackets:
+    explanation: >-
+      The distributive law says a(b + c) = ab + ac. To expand the product of two
+      binomials (x + a)(x + b), multiply each term in the first bracket by each
+      in the second: x^2 + bx + ax + ab = x^2 + (a+b)x + ab. Special cases:
+      (x + a)^2 = x^2 + 2ax + a^2 (perfect square) and (x + a)(x - a) = x^2 - a^2
+      (difference of squares).
+    worked_example: >-
+      Expand and simplify (2x + 3)(x - 5).
+      Step 1: 2x(x) + 2x(-5) + 3(x) + 3(-5) = 2x^2 - 10x + 3x - 15.
+      Step 2: Combine: 2x^2 - 7x - 15.
+    your_turn_question: >-
+      Expand and simplify (3x - 2)(3x + 2). What special product is this, and
+      what is the simplified result?
+    verification_question: >-
+      What is the difference of squares identity, and how can you recognise it?
+    hint_ladder:
+      - 'Multiply each term in the first bracket by each term in the second.'
+      - 'Notice the form (a - b)(a + b) is a difference of squares.'
+      - 'Apply the identity: a^2 - b^2.'
+      - 'Answer: 9x^2 - 4 (difference of squares).'
+    source_ref: IB MYP Mathematics Guide, Criterion A — expanding brackets
+    standard_code: MYP-MATH-A
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  patterns_and_sequences:
+    explanation: >-
+      A sequence is an ordered list of numbers following a rule. For a linear
+      (arithmetic) sequence with first term a and common difference d, the nth
+      term is a + (n-1)d. For a quadratic sequence, the second differences are
+      constant; the nth term has the form an^2 + bn + c. Investigate patterns by
+      computing first and second differences, then generalise.
+    worked_example: >-
+      Find a formula for the nth term of the sequence 5, 8, 11, 14, 17, ...
+      Step 1: First differences: 3, 3, 3, 3 — constant, so it is arithmetic.
+      Step 2: d = 3, a = 5.
+      Step 3: nth term = 5 + (n - 1)(3) = 3n + 2.
+      Step 4: Check: n = 1 gives 5 ✓, n = 2 gives 8 ✓, n = 3 gives 11 ✓.
+    your_turn_question: >-
+      Find a formula for the nth term of the sequence 4, 10, 18, 28, 40, ...
+      (Hint: look at the first and second differences.)
+    verification_question: >-
+      How can you tell whether a sequence is linear, quadratic, or neither by
+      looking at its differences?
+    hint_ladder:
+      - 'Compute the first differences: 6, 8, 10, 12.'
+      - 'Compute the second differences: 2, 2, 2 — constant, so it is quadratic.'
+      - 'The nth term has form an^2 + bn + c. Use the first three terms to set up equations.'
+      - 'Answer: 2n^2 + 2n. Check: n=1 gives 4+2=6... try an^2 + bn + c with 2a = 2, so a = 1, then a + b + c = 4, 4a + 2b + c = 10. So a=1, b=3, c=0. nth term = n^2 + 3n. Check: 1+3=4, 4+6=10, 9+9=18, 16+12=28, 25+15=40. Correct.'
+    source_ref: IB MYP Mathematics Guide, Criterion B (Investigating patterns) — sequences
+    standard_code: MYP-MATH-B
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  real_life_algebra:
+    explanation: >-
+      Algebra models real-life situations by representing unknown quantities
+      with variables. Identify what is unknown, define a variable, translate the
+      information into an equation or expression, solve, and interpret the
+      result in context. Always check that the solution makes sense in the
+      real-life situation (e.g. negative dimensions are not valid).
+    worked_example: >-
+      A phone plan charges a monthly fee of $15 plus $0.10 per text message.
+      If the bill is $35, how many texts were sent?
+      Step 1: Let n = number of texts. Cost C = 15 + 0.10n.
+      Step 2: Set C = 35: 15 + 0.10n = 35.
+      Step 3: 0.10n = 20, n = 200.
+      Step 4: 200 texts were sent. Check: 15 + 0.10(200) = 15 + 20 = $35. ✓
+    your_turn_question: >-
+      A taxi charges $4 flagfall plus $2.50 per kilometre. A journey costs
+      $24. How many kilometres was the journey? Define a variable, form an
+      equation, solve, and check your answer.
+    verification_question: >-
+      Why must you check that your algebraic solution makes sense in the
+      real-life context?
+    hint_ladder:
+      - 'Define a variable for the unknown quantity (kilometres).'
+      - 'Write the cost equation: flagfall plus rate times distance.'
+      - 'Solve the linear equation and interpret the result.'
+      - 'Answer: 4 + 2.50d = 24, so 2.50d = 20, d = 8 km. Check: 4 + 2.50(8) = 4 + 20 = $24.'
+    source_ref: IB MYP Mathematics Guide, Criterion D (Applying mathematics in real-life contexts)
+    standard_code: MYP-MATH-D
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

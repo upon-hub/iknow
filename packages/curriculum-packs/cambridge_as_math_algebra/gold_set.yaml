@@ -1,15 +1,91 @@
 gold_set:
-- id: g01
-  concept: algebra
-  question: Solve 2x + 5 = 13. Show your steps.
-  student_answer: 'Subtract 5 from both sides: 2x = 8. Divide both sides by 2: x =
-    4.'
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: algebra
-  question: Expand and simplify (x + 3)(x - 2). Hence solve x² + x - 6 = 0.
-  student_answer: (x + 3)(x - 2) = x² - 2x + 3x - 6 = x² + x - 6. Setting x² + x -
-    6 = 0 gives (x + 3)(x - 2) = 0, so x = -3 or x = 2.
-  expected_band: A
-  source: iKnow-generated
+  - id: caa01
+    concept: completing_the_square
+    question: >-
+      Write 2x^2 + 8x - 3 in the form a(x + b)^2 + c, and hence find the
+      minimum value of the function.
+    student_answer: >-
+      2(x^2 + 4x) - 3 = 2((x + 2)^2 - 4) - 3 = 2(x + 2)^2 - 8 - 3 = 2(x + 2)^2
+      - 11. The minimum value is -11 at x = -2.
+    expected_band: B
+    source: '9709 P1 Section 1.1: completing the square (iKnow-authored)'
+  - id: caa02
+    concept: discriminant_analysis
+    question: >-
+      Find the values of k for which x^2 + (k+2)x + 4 = 0 has equal roots.
+    student_answer: >-
+      (k+2)^2 - 16 = 0, so k^2 + 4k - 12 = 0, (k+6)(k-2) = 0, k = -6 or k = 2.
+    expected_band: B
+    source: '9709 P1 Section 1.1: discriminant (iKnow-authored)'
+  - id: caa03
+    concept: discriminant_analysis
+    question: >-
+      The line y = 2x + k is tangent to the circle x^2 + y^2 - 4x + 2y - 20 = 0.
+      Find the possible values of k.
+    student_answer: >-
+      Substituting gives 5x^2 + 4kx + (k^2 + 2k - 20) = 0. Discriminant = 0:
+      16k^2 - 20(k^2 + 2k - 20) = 0, k^2 + 10k - 100 = 0, k = -5 +- 5*sqrt(5).
+    expected_band: A*
+    source: '9709 P1 Section 1.1/1.3: discriminant and circle (iKnow-authored)'
+  - id: caa04
+    concept: quadratic_inequalities
+    question: >-
+      Solve the inequality 2x^2 + 5x - 3 > 0.
+    student_answer: >-
+      (2x - 1)(x + 3) = 0 gives x = 1/2 or x = -3. Since a > 0, the expression
+      is positive outside the roots. Solution: x < -3 or x > 1/2.
+    expected_band: C
+    source: '9709 P1 Section 1.1: quadratic inequalities (iKnow-authored)'
+  - id: caa05
+    concept: functions_and_inverses
+    question: >-
+      f(x) = (3x - 1)/(x + 2), x != -2. Find f^{-1}(x) and state its domain.
+    student_answer: >-
+      y = (3x - 1)/(x + 2), y(x + 2) = 3x - 1, x(y - 3) = -(1 + 2y),
+      f^{-1}(x) = -(2x + 1)/(x - 3), x != 3.
+    expected_band: A
+    source: '9709 P1 Section 1.2: inverse functions (iKnow-authored)'
+  - id: caa06
+    concept: coordinate_geometry_lines
+    question: >-
+      Show that the points A(1, 2), B(4, 6), and C(7, 10) are collinear.
+    student_answer: >-
+      Gradient AB = 4/3, gradient BC = 4/3. Same gradient and shared point B
+      means collinear.
+    expected_band: B
+    source: '9709 P1 Section 1.3: gradient and collinearity (iKnow-authored)'
+  - id: caa07
+    concept: circle_geometry
+    question: >-
+      A circle has centre (1, 3) and radius 5. The point R(4, 7) lies on the
+      circle. Find the equation of the tangent at R.
+    student_answer: >-
+      Radius gradient = 4/3, tangent gradient = -3/4. y - 7 = -3/4(x - 4),
+      so 3x + 4y = 40.
+    expected_band: B
+    source: '9709 P1 Section 1.3: tangent to circle (iKnow-authored)'
+  - id: caa08
+    concept: completing_the_square
+    question: >-
+      Write x^2 + 10x + 3 in completed-square form.
+    student_answer: >-
+      (x + 5)^2 - 22.
+    expected_band: E
+    source: '9709 P1 Section 1.1: completing the square (iKnow-authored, minimal working)'
+  - id: caa09
+    concept: quadratic_inequalities
+    question: >-
+      Solve y = 2x - 1 and y = x^2 - 4x + 3 simultaneously.
+    student_answer: >-
+      2x - 1 = x^2 - 4x + 3, x^2 - 6x + 4 = 0, x = 3 +- sqrt(5).
+      Points: (3 + sqrt(5), 5 + 2*sqrt(5)) and (3 - sqrt(5), 5 - 2*sqrt(5)).
+    expected_band: B
+    source: '9709 P1 Section 1.1: simultaneous equations (iKnow-authored)'
+  - id: caa10
+    concept: functions_and_inverses
+    question: >-
+      f(x) = 2x + 5, g(x) = x^2, x >= 0. Find fg(x) and state its domain.
+    student_answer: >-
+      fg(x) = 2x^2 + 5.
+    expected_band: E
+    source: '9709 P1 Section 1.2: composition (iKnow-authored, no domain stated)'

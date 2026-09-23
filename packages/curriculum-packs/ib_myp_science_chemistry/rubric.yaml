@@ -1,21 +1,71 @@
+# Expanded 5-6 criteria for IB MYP Chemistry (questions.yaml will reference these)
 criteria:
-- id: chemistry_conceptual_understanding
-  concept: chemistry
-  description: Demonstrate understanding of chemistry ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple chemistry ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: MYP-C.5
-  source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content
-    pending official verification
-- id: chemistry_problem_solving
-  concept: chemistry
-  description: Apply chemistry knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: MYP-C.5
-  source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content
-    pending official verification
+  - id: atomic_structure
+    concept: atomic_structure
+    description: Understanding atomic structure, isotopes, ions, and electron configuration.
+    achieved: Recalls basic facts about atoms.
+    merit: Describes isotopes and ions and links to periodic trends.
+    excellence: Integrates multiple ideas to explain advanced topics (ionisation, shell structure).
+    standard_code: MYP-CHEM-1
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  - id: bonding_ionic_vs_covalent
+    concept: bonding
+    description: Distinguish ionic and covalent bonding and link to properties.
+    achieved: Identifies bonding types with basic properties.
+    merit: Compares bond types and explains property trends.
+    excellence: Applies bonding to explain real-world materials and their properties.
+    standard_code: MYP-CHEM-2
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  - id: chemical_reactions_balancing
+    concept: chemical_reactions
+    description: Balance equations and apply conservation of mass.
+    achieved: Balances simple equations.
+    merit: Balances more complex equations and explains the process.
+    excellence: Solves multi-step balancing with justification and checks.
+    standard_code: MYP-CHEM-3
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  - id: stoichiometry
+    concept: stoichiometry
+    description: Use mole concept, molar mass, and reaction calculations.
+    achieved: Performs basic mole-mass calculations.
+    merit: Applies mole ratios in multi-step problems.
+    excellence: Solves complex stoichiometry with checks and units.
+    standard_code: MYP-CHEM-4
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  - id: energetics_and_reaction_rate
+    concept: energetics
+    description: Energy changes in reactions and basic reaction rates.
+    achieved: Identifies exo/endothermic and basic energy changes.
+    merit: Relates energy change to bond-breaking/bond-forming.
+    excellence: Applies energetics to simple rate concepts and closed systems.
+    standard_code: MYP-CHEM-5
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  - id: acids_bases_green_chemistry
+    concept: acids_bases
+    description: Acids, bases, pH, and indicators; neutralisation basics.
+    achieved: Defines acids/bases and neutralisation.
+    merit: Performs simple titration-style calculations and pH reasoning.
+    excellence: Applies acid-base concepts to real-world contexts (buffering, environmental).
+    standard_code: MYP-CHEM-6
+    source_ref: IB MYP Science guide; framework reference MYP-C.5; iKnow generated content pending official verification
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+band_descriptors:
+  '1': 'Minimal understanding; fragmented ideas.'
+  '2': 'Limited understanding; some correct elements but many gaps.'
+  '3': 'Adequate understanding with some application.'
+  '4': 'Solid understanding with clear reasoning.'
+  '5': 'Good understanding with contextual links.'
+  '6': 'Very good understanding with coherent explanations.'
+  '7': 'Excellent understanding with extended reasoning in unfamiliar contexts.'
+status: ready

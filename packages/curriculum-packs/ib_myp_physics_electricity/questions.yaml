@@ -16,37 +16,106 @@ phases:
       weak: There are more paths for the current so the resistance is less.
 concepts:
   electricity:
-    explanation: 'Electricity in circuits is described by voltage, current, and resistance. Voltage is the push that drives charge around the circuit; current is the rate of flow of charge; resistance opposes that flow. Ohm’s law links them: V = IR. In a series circuit the current is the same everywhere; in a parallel circuit the voltage across each branch is the same.
-
-
-      Reference circuit diagram:
-
-      ```iknow-diagram
-
-      kind: circuit
-
-      nodes: battery 12V, resistor R
-
-      edges: battery → resistor
-
-      ```'
-    worked_example: 'A 12 V battery is connected to a 4 Ω resistor. Find the current.
-
-      Step 1: Write Ohm’s law: V = IR.
-
-      Step 2: Rearrange: I = V/R.
-
-      Step 3: Substitute: I = 12/4 = 3 A.
-
-      Step 4: The current is 3 coulombs per second through the resistor.'
-    your_turn_question: A 9 V battery drives a current of 0.5 A through a resistor. Calculate the resistance.
-    verification_question: In Ohm’s law V = IR, which quantity represents the “push” on the charges?
+    explanation: 'Electricity in circuits is described by voltage, current, and resistance. Voltage is the push that drives charge around the circuit; current is the rate of flow of charge; resistance opposes that flow. Ohm’s law links them: V = IR. In a series circuit the current is the same everywhere; in a parallel circuit the voltage across each branch is the same.'
+    worked_example: 'A 12 V battery is connected to a 4 Ω resistor. Find the current.'
+    your_turn_question: 'A 9 V battery drives a current of 0.5 A through a resistor. Calculate the resistance.'
+    verification_question: 'How can you check your calculated current experimentally using a multimeter?'
     hint_ladder:
-    - Draw a simple circuit with a battery and one resistor.
-    - 'Write Ohm’s law: V = IR.'
-    - Rearrange to R = V/I.
-    - 'Substitute V = 9 V and I = 0.5 A: R = 18 Ω.'
-    source_ref: IB MYP Physics guide; framework reference MYP-C.2; iKnow generated content pending official verification
+      - 'Use Ohm’s law: V = IR.'
+      - 'Rearrange to R = V / I if needed.'
+      - 'Plug in the given V and I to compute R.'
+      - 'State your final answer with units (Ω).' 
+    source_ref: iKnow generated content pending official verification
     standard_code: MYP-C.2
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  current:
+    explanation: >-
+      'Current is the rate at which charge flows through a circuit. It is measured in amperes (A).'
+    worked_example: >-
+      'Find I when V = 6 V and R = 3 Ω: I = V/R = 6/3 = 2 A.'
+    your_turn_question: >-
+      'A 12 V battery is connected to a 2 Ω resistor. What is the current?'
+    verification_question: >-
+      'If the resistance doubles while voltage stays the same, what happens to the current? Explain with calculation.'
+    hint_ladder:
+      - 'Recall V = IR and rearrange to I = V / R.'
+      - 'Compute the current for the given values.'
+      - 'Check units: V/Ω = A.'
+      - 'State the numerical result clearly.'
+    source_ref: iKnow generated content pending official verification
+    standard_code: MYP-C.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  resistance:
+    explanation: >-
+      'Resistance is a property that opposes current flow. It is influenced by material, temperature, and geometry.'
+    worked_example: >-
+      'Calculate R for V = 9 V and I = 3 A: R = V / I = 9 / 3 = 3 Ω.'
+    your_turn_question: >-
+      'A 5 Ω resistor is connected to a 20 V source. What is the current?'
+    verification_question: >-
+      'What happens to R if you double the length but keep material and cross-sectional area the same?' 
+    hint_ladder:
+      - 'Use V = IR to connect R to V and I.'
+      - 'Compute R from given V and I.'
+      - 'Interpret the result in ohms (Ω).'
+      - 'Summarise in one sentence.'
+    source_ref: iKnow generated content pending official verification
+    standard_code: MYP-C.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  series:
+    explanation: >-
+      'Series circuits have the same current through every component; the total resistance is the sum.'
+    worked_example: >-
+      'Two resistors 4 Ω and 6 Ω in series with a 20 V source: R_total = 10 Ω, I = 20/10 = 2 A.'
+    your_turn_question: >-
+      'Three resistors 2 Ω, 3 Ω, 5 Ω in series with 6 V; find I.'
+    verification_question: >-
+      'If one resistor changes, how does the current and voltage distribution change?' 
+    hint_ladder:
+      - 'Sum the resistances to get R_total.'
+      - 'Use I = V / R_total.'
+      - 'Apply Ohm’s law to each component if needed.'
+      - 'State the final current with units.'
+    source_ref: iKnow generated content pending official verification
+    standard_code: MYP-C.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  parallel:
+    explanation: >-
+      'In parallel circuits, the voltage across each branch is the same; currents add and total resistance decreases.'
+    worked_example: >-
+      'Two 6 Ω branches in parallel across 12 V: 1/R_total = 1/6 + 1/6 = 1/3 → R_total = 3 Ω; I_total = 12/3 = 4 A.'
+    your_turn_question: >-
+      'Three parallel branches: 4 Ω, 6 Ω, and 12 Ω across a 12 V source. Find I_total and V across each branch.'
+    verification_question: >-
+      'Explain why R_total < smallest branch resistance.'
+    hint_ladder:
+      - 'Compute 1/R_total as sum of 1/R_i.'
+      - 'Invert to get R_total.'
+      - 'Use V = IR to find I_total.'
+      - 'Discuss distribution of current among branches.'
+    source_ref: iKnow generated content pending official verification
+    standard_code: MYP-C.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  power:
+    explanation: >-
+      'Power in circuits (P) can be found with P = VI or P = I^2 R or P = V^2 / R.'
+    worked_example: >-
+      'A 9 V battery drives 2 A through a resistor: P = VI = 9×2 = 18 W.'
+    your_turn_question: >-
+      'A circuit has V = 12 V, I = 3 A. Find the power dissipated in the resistor.'
+    verification_question: >-
+      'If current doubles in a circuit with the same resistance, what happens to power?'
+    hint_ladder:
+      - 'Use P = VI or P = I^2 R or P = V^2 / R as needed.'
+      - 'Compute the missing variable first if necessary.'
+      - 'Check units: watts (W).'
+      - 'Summarise the result clearly.'
+    source_ref: iKnow generated content pending official verification
+    standard_code: MYP-C.2
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

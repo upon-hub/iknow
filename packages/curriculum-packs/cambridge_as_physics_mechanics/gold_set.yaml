@@ -1,15 +1,87 @@
 gold_set:
-- id: g01
-  concept: mechanics
-  question: A car travelling at 20 m/s accelerates uniformly to 30 m/s in 5 s. Calculate
-    the acceleration.
-  student_answer: a = (v - u) / t = (30 - 20) / 5 = 10 / 5 = 2 m/s².
-  expected_band: A
-  source: iKnow-generated
-- id: g02
-  concept: mechanics
-  question: A 5 kg box is pushed with a net force of 10 N. Calculate its acceleration.
-  student_answer: Using F = ma, a = F / m = 10 N / 5 kg = 2 m/s² in the direction
-    of the force.
-  expected_band: A
-  source: iKnow-generated
+  - id: cpm01
+    concept: kinematics_suvat
+    question: >-
+      A stone is thrown upward at 15 m/s. Find max height and total time
+      (g = 9.81).
+    student_answer: >-
+      v^2 = u^2 - 2gs: 0 = 225 - 19.62s, s = 11.47 m. t = 2u/g = 3.06 s.
+    expected_band: C
+    source: '9702 AS Topic 1: SUVAT (iKnow-authored)'
+  - id: cpm02
+    concept: newtons_laws
+    question: >-
+      Two masses (2.0 kg, 3.0 kg) over a frictionless pulley. Find a and T.
+    student_answer: >-
+      3g - T = 3a, T - 2g = 2a. Adding: g = 5a, a = 1.96 m/s^2.
+      T = 23.5 N.
+    expected_band: B
+    source: '9702 AS Topic 2: connected bodies (iKnow-authored)'
+  - id: cpm03
+    concept: momentum_impulse
+    question: >-
+      3.0 kg at 4.0 m/s hits stationary 5.0 kg, rebounds at 1.0 m/s. Find 5.0 kg
+      velocity, is collision elastic?
+    student_answer: >-
+      12 = -3 + 5v, v = 3.0 m/s. KE before = 24 J, KE after = 24 J. Elastic.
+    expected_band: B
+    source: '9702 AS Topic 2: momentum conservation (iKnow-authored)'
+  - id: cpm04
+    concept: energy_power
+    question: >-
+      1000 kg car at 20 m/s, mu = 0.50. Find stopping distance.
+    student_answer: >-
+      KE = 200000 J. Friction = 4905 N. d = 200000/4905 = 40.8 m.
+    expected_band: B
+    source: '9702 AS Topic 4: work-energy (iKnow-authored)'
+  - id: cpm05
+    concept: forces_equilibrium
+    question: >-
+      Uniform ladder 5.0 m, 200 N, at 60 degrees against smooth wall. Find
+      normal forces.
+    student_answer: >-
+      N_wall * 4.33 = 250. N_wall = 57.7 N. N_ground = 200 N.
+    expected_band: A
+    source: '9702 AS Topic 3: ladder equilibrium (iKnow-authored)'
+  - id: cpm06
+    concept: momentum_impulse
+    question: >-
+      0.40 kg ball dropped from 5.0 m, rebounds to 3.2 m, contact 0.020 s. Find
+      impulse, energy lost, average force.
+    student_answer: >-
+      Impulse = 0.40(7.92+9.90) = 7.13 N*s. KE lost = 7.05 J. Force = 356 N.
+    expected_band: A
+    source: '9702 AS Topic 2: impulse and energy (iKnow-authored)'
+  - id: cpm07
+    concept: kinematics_suvat
+    question: >-
+      A car accelerates from rest to 24 m/s in 8.0 s. Find a and s.
+    student_answer: >-
+      a = 3.0 m/s^2, s = 96 m.
+    expected_band: E
+    source: '9702 AS Topic 1: basic SUVAT (iKnow-authored, minimal working)'
+  - id: cpm08
+    concept: newtons_laws
+    question: >-
+      5.0 kg block pulled by 30 N at 30 degrees on frictionless surface. Find a.
+    student_answer: >-
+      a = 30*cos(30)/5.0 = 5.20 m/s^2.
+    expected_band: C
+    source: '9702 AS Topic 2: Newton''s second law (iKnow-authored)'
+  - id: cpm09
+    concept: energy_power
+    question: >-
+      1500 kg car climbs 50 m in 30 s at constant speed. Find minimum power.
+    student_answer: >-
+      P = mgh/t = 1500*9.81*50/30 = 24.5 kW.
+    expected_band: C
+    source: '9702 AS Topic 4: power (iKnow-authored)'
+  - id: cpm10
+    concept: kinematics_suvat
+    question: >-
+      A train decelerates from 30 m/s to rest in 200 m. Find deceleration and
+      time taken.
+    student_answer: >-
+      a = -2.25 m/s^2, t = 13.3 s.
+    expected_band: B
+    source: '9702 AS Topic 1: SUVAT two-step (iKnow-authored)'

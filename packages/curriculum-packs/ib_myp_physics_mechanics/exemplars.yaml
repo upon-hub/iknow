@@ -1,15 +1,73 @@
 exemplars:
-- id: ex_mechanics_high
-  concept: mechanics
-  band: '7'
-  question: A ball is thrown vertically upward at 12 m/s. Calculate the maximum height
-    reached (take g = 10 m/s²) and explain the energy change.
-  answer: 'At max height final velocity is 0. Using v² = u² + 2as with v = 0, u =
-    12, a = -10: 0 = 144 - 20s, so s = 7.2 m. Kinetic energy decreases and gravitational
-    potential energy increases; total mechanical energy is conserved if air resistance
-    is ignored.'
-- id: ex_mechanics_mid
-  concept: mechanics
+- id: mex_03
+  concept: motion_kinematics
+  band: '3'
+  question: >-
+    A car accelerates from rest to 20 m/s in 5 s. Find the acceleration and distance traveled.
+  answer: >-
+    a = (20-0)/5 = 4 m/s^2. d = 1/2 (0+20) * 5 = 50 m.
+- id: mex_04
+  concept: forces_newtons_laws
   band: '4'
-  question: A bicycle travels 100 m at a steady speed of 5 m/s. How long does it take?
-  answer: time = distance / speed = 100 / 5 = 20 s.
+  question: >-
+    A 5 kg block on a frictionless horizontal surface is pushed with 6 N, find acceleration
+    and the resulting velocity after 3 s if it started from rest.
+  answer: >-
+    a = 6/5 = 1.2 m/s^2. v = 0 + 1.2*3 = 3.6 m/s.
+- id: mex_05
+  concept: motion_kinematics
+  band: '5'
+  question: >-
+    A cyclist starts from rest and accelerates uniformly to 10 m/s in 4 s. Find the distance traveled
+    and the final velocity after 6 s.
+  answer: >-
+    a = (10-0)/4 = 2.5 m/s^2. d1 = 1/2(0+10)4 = 20 m. v(6) = 0 + 2.5*6 = 15 m/s.
+- id: mex_06
+  concept: energy_conservation
+  band: '6'
+  question: >-
+    A 1.5 kg ball is thrown straight up with speed 12 m/s. What is its maximum height?
+  answer: >-
+    h = u^2/(2g) = 144 / 19.6 ≈ 7.35 m.
+- id: mex_07
+  concept: motion_graphs
+  band: '7'
+  question: >-
+    A velocity-time graph consists of a rising line from t=0 to t=5 s, then a horizontal line from t=5 s to t=10 s. Describe the motion, compute total distance, and assess the model's limitations.
+  answer: >-
+    Distance = area under v-t: triangle (0-5s) + rectangle (5-10s). Limitations: assumes no friction/drag, constant mass.
+- id: mex_08
+  concept: work_power_efficiency
+  band: '6'
+  question: >-
+    A machine does 600 J of useful work while consuming 900 J of energy. Calculate its efficiency.
+  answer: >-
+    Efficiency = 600/900 = 2/3 = 66.7%.
+- id: mex_09
+  concept: energy_conservation
+  band: '6'
+  question: >-
+    A 0.5 kg ball is dropped from 8 m. How fast is it going on impact? (g = 9.8)
+  answer: >-
+    v = sqrt(2gh) = sqrt(2*9.8*8) ≈ 12.53 m/s.
+- id: mex_10
+  concept: direct_proportion
+  band: '5'
+  question: >-
+    Doubling flour from 200 g to 400 g; original recipe uses 300 ml water per 200 g. What is water for 400 g flour?
+  answer: >-
+    Water scales with flour. For 400 g flour, water = 600 ml.
+- id: mex_11
+  concept: direct_proportion
+  band: '5'
+  question: >-
+    A car travels 120 km in 1.5 hours. Write distance-time equation and find distance in 4 hours.
+  answer: >-
+    Speed = 120/1.5 = 80 km/h. d = 80t. d(4) = 320 km.
+- id: mex_12
+  concept: graphing_linear
+  band: '5'
+  question: >-
+    Graph y = 2x + 3 and y = x - 1 on the same axes. Find intersection.
+  answer: >-
+    Solve 2x+3 = x-1 -> x = -4, y = -5. Intersection at (-4, -5).

@@ -1,31 +1,88 @@
 gold_set:
-  - id: g01
-    concept: equations
-    question: Solve 4x - 7 = 25.
-    student_answer: 4x = 32, so x = 8.
-    expected_band: 4
-    source: placeholder
-  - id: g02
-    concept: equations
-    question: Solve 4x - 7 = 25.
-    student_answer: x = 8.
-    expected_band: 2
-    source: placeholder
-  - id: g03
-    concept: graphs
-    question: What does the y-intercept of a graph tell you?
-    student_answer: It tells you where the line crosses the y-axis.
-    expected_band: 4
-    source: placeholder
-  - id: g04
-    concept: proportionality
-    question: If 3 drinks cost 9 dollars, how much do 7 drinks cost?
-    student_answer: "7 drinks cost 21 dollars because one drink is 3 dollars."
-    expected_band: 5
-    source: placeholder
-  - id: g05
-    concept: proportionality
-    question: If 3 drinks cost 9 dollars, how much do 7 drinks cost?
-    student_answer: "21."
-    expected_band: 2
-    source: placeholder
+  - id: l01
+    concept: gradient_intercept
+    question: >-
+      A line passes through (1, 3) and (5, 11). Find the gradient and equation.
+    student_answer: >-
+      m = (11-3)/(5-1) = 2. y = 2x + 1. y-intercept = 1.
+    expected_band: '4'
+    source: IB MYP Mathematics Guide, Criterion A — gradient and intercept
+  - id: l02
+    concept: simultaneous_equations
+    question: >-
+      A cinema charges $12/adult, $8/child. 25 people pay $232 total. How many
+      adults and children?
+    student_answer: >-
+      a + c = 25, 12a + 8c = 232. c = 25-a, 12a + 200 - 8a = 232, 4a = 32,
+      a = 8, c = 17. Check: 96 + 136 = 232. 8 adults, 17 children.
+    expected_band: '6'
+    source: IB MYP Mathematics Guide, Criterion A — simultaneous equations
+  - id: l03
+    concept: direct_proportion
+    question: >-
+      A car covers 120 km in 1.5 hours at constant speed. Find the equation
+      and distance in 4 hours.
+    student_answer: >-
+      k = 80, d = 80t, d(4) = 320 km.
+    expected_band: '5'
+    source: IB MYP Mathematics Guide, Criterion D — direct proportion
+  - id: l04
+    concept: linear_modelling
+    question: >-
+      Two taxi companies: A = $3 + $2.50/km, B = $5 + $2/km. Find break-even
+      distance and discuss model limitations.
+    student_answer: >-
+      2.50d + 3 = 2.00d + 5, d = 4 km. A cheaper for d < 4, B for d > 4.
+      Model assumes constant rates, no tolls or surge pricing. Real pricing
+      may include minimum fares and rounding.
+    expected_band: '7'
+    source: IB MYP Mathematics Guide, Criterion D — linear modelling
+  - id: l05
+    concept: parallel_perpendicular
+    question: >-
+      Find the line through (2, 5) perpendicular to y = 3x + 1.
+    student_answer: >-
+      m = -1/3. y - 5 = -1/3(x - 2), y = -1/3 x + 17/3.
+    expected_band: '6'
+    source: IB MYP Mathematics Guide, Criterion B — perpendicular lines
+  - id: l06
+    concept: graphing_linear
+    question: >-
+      Graph y = 2x + 1 and y = -x + 7. Find the intersection.
+    student_answer: >-
+      Set equal: 2x + 1 = -x + 7, 3x = 6, x = 2, y = 5. Intersection (2, 5).
+      Lines are not parallel (different gradients).
+    expected_band: '5'
+    source: IB MYP Mathematics Guide, Criterion C — graphing
+  - id: l07
+    concept: gradient_intercept
+    question: >-
+      Find the gradient of the line through (0, 4) and (3, 13).
+    student_answer: >-
+      m = 3.
+    expected_band: '3'
+    source: IB MYP Mathematics Guide, Criterion A — gradient
+  - id: l08
+    concept: gradient_intercept
+    question: >-
+      Find the gradient of the line through (1, 2) and (5, 10).
+    student_answer: >-
+      About 2.
+    expected_band: '2'
+    source: iKnow-generated (estimate, no working)
+  - id: l09
+    concept: linear_modelling
+    question: >-
+      A water tank has 500 L, drains at 20 L/min. When is it empty?
+    student_answer: >-
+      V = 500 - 20t. Empty when 500 - 20t = 0, t = 25 minutes.
+    expected_band: '5'
+    source: IB MYP Mathematics Guide, Criterion D — linear modelling
+  - id: l10
+    concept: simultaneous_equations
+    question: >-
+      Solve: 2x + y = 7 and x - y = 2.
+    student_answer: >-
+      Add: 3x = 9, x = 3. y = 1. Check: 2(3) + 1 = 7. Correct.
+    expected_band: '4'
+    source: IB MYP Mathematics Guide, Criterion A — simultaneous equations

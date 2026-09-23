@@ -4,18 +4,37 @@ credential_schema: cambridge_v2024
 subject: physics
 level: as
 cluster: mechanics
-title: Cambridge AS Physics — Mechanics
-description: Cambridge AS Physics Mechanics topic covering motion, forces, Newton's
-  laws, energy, and momentum in physical systems.
-source: Cambridge AS Physics; syllabus section 9702-1.1; iKnow generated content pending
-  official verification
+title: Cambridge AS Level Physics — Mechanics (Kinematics, Dynamics, Forces, Energy, Momentum)
+description: >-
+  Cambridge International AS & A Level Physics 9702, AS Level. Covers Topic 1
+  Kinematics (equations of motion, displacement-time and velocity-time graphs),
+  Topic 2 Dynamics (Newton's laws, momentum, impulse), Topic 3 Forces (types of
+  forces, equilibrium, turning effects, centre of gravity), and Topic 4 Work,
+  Energy and Power (conservation of energy, efficiency, gravitational potential
+  energy, kinetic energy, power). Calibrated to 9702 syllabus for exams
+  2025-2027, demanding multi-step problem solving and graphical interpretation
+  at AS Level.
+source: "Cambridge International AS & A Level Physics 9702 syllabus (Version 1, Sept 2022), AS Level Topics 1-4"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  E: 'Grade E: basic recall of some relevant ideas.'
-  D: 'Grade D: limited understanding of straightforward concepts.'
-  C: 'Grade C: sound understanding of core content and routine procedures.'
-  B: 'Grade B: confident application in familiar and some unfamiliar contexts.'
-  A: 'Grade A: thorough, accurate, and well-reasoned responses.'
-  A*: 'Grade A*: sophisticated, coherent synthesis and evaluation in demanding contexts.'
+  E: 'Grade E (lowest pass): recalls basic equations of motion and definitions
+    of velocity, acceleration, force. Can solve a single-step SUVAT problem.
+    Score 40-49%.'
+  D: 'Grade D: applies Newton''s laws to simple systems, calculates work done
+    and kinetic energy, interprets velocity-time graphs for basic quantities.
+    Score 50-59%.'
+  C: 'Grade C: applies conservation of momentum in collisions, resolves forces
+    on inclined planes, calculates power and efficiency. Clear working on
+    standard problems. Score 60-69%.'
+  B: 'Grade B: combines energy conservation with kinematics in multi-step
+    problems, analyses motion on inclined planes with friction, interprets
+    complex graphs quantitatively. Score 70-79%.'
+  A: 'Grade A: demonstrates analytical thinking — solves problems requiring
+    simultaneous application of dynamics and energy, analyses two-body systems,
+    handles non-standard situations with full justification. Score 80-89%.'
+  A*: 'Grade A*: demonstrates extended abstract thinking — combines momentum,
+    energy, and kinematics in complex multi-body scenarios, proves results
+    about motion, handles degenerate cases (e.g. inelastic collisions with
+    energy loss calculations). Score 90-100%.'
 status: ready

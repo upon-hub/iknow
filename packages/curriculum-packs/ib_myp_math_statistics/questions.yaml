@@ -1,48 +1,225 @@
 phases:
   anchor:
-    question: Calculate the mean of 5, 6, 8, 9, 12.
+    question: >-
+      The test scores of 8 students are: 45, 52, 58, 63, 63, 71, 78, 85.
+      Calculate the mean, median, mode, and range. Show all working.
     sample_answers:
-      strong: Sum = 40, count = 5, mean = 40 / 5 = 8.
-      weak: Mean is 8 because 40 divided by 5 is 8.
+      strong: >-
+        Mean = (45 + 52 + 58 + 63 + 63 + 71 + 78 + 85) / 8 = 515 / 8 = 64.375.
+        Median: with 8 values, average of 4th and 5th = (63 + 63) / 2 = 63.
+        Mode = 63 (appears twice). Range = 85 - 45 = 40.
+      weak: >-
+        Mean is about 64. Median is 63.
   standard_practice:
-    question: A bag contains 3 red and 7 blue marbles. Find the probability of drawing one red and one blue marble in two draws without replacement.
+    question: >-
+      (a) A class of 20 students has a mean test score of 72. A 21st student
+      joins with a score of 92. Find the new mean.
+      (b) A bag contains 4 red and 6 blue balls. Two balls are drawn without
+      replacement. Draw a tree diagram and find the probability that both are
+      the same colour.
     sample_answers:
-      strong: P(red then blue) = (3/10) × (7/9) = 21/90 = 7/30. P(blue then red) = (7/10) × (3/9) = 21/90 = 7/30. Total = 7/30 + 7/30 = 7/15.
-      weak: Probability is 7/15 because there are 21 ways out of 90 for each order.
+      strong: >-
+        (a) Total for 20 students = 20 × 72 = 1440. New total = 1440 + 92 = 1532.
+        New mean = 1532 / 21 ≈ 72.95.
+        (b) Tree: First draw: P(R) = 4/10, P(B) = 6/10.
+        Second draw (no replacement):
+        P(R|R) = 3/9, P(B|R) = 6/9, P(R|B) = 4/9, P(B|B) = 5/9.
+        P(both same) = P(R,R) + P(B,B) = (4/10)(3/9) + (6/10)(5/9)
+        = 12/90 + 30/90 = 42/90 = 7/15 ≈ 0.467.
+      weak: >-
+        (a) 73. (b) About 0.5.
   transfer_challenge:
-    question: A student's marks are 64, 72, 58, 80, 75. Explain why the mean might not be the best measure of their typical performance.
+    question: >-
+      A school is investigating whether a new homework app improves student
+      performance. They compare test scores of 30 students who used the app
+      regularly (mean 78, IQR 12) with 30 students who did not (mean 71, IQR 18).
+      (a) What conclusions can you draw from these statistics? (b) What
+      additional information would you need to determine whether the app caused
+      the improvement? (c) Design a study that would more reliably test the
+      app's effectiveness, and discuss potential sources of bias.
     sample_answers:
-      strong: The mean is (64+72+58+80+75)/5 = 69.8. The low mark of 58 pulls the mean down; the median (72) may better represent typical performance because it is not affected by the outlier.
-      weak: The mean is 69.8 which is lower than most marks.
+      strong: >-
+        (a) The app users have a higher mean (78 vs 71) and less variability
+        (IQR 12 vs 18), suggesting more consistent and higher performance.
+        However, this is an observational comparison, not a controlled
+        experiment, so we cannot conclude the app caused the difference.
+        (b) We need to know: Were the groups similar before the app? Were
+        students self-selected (motivated students chose to use the app)? Were
+        the tests the same? Were other factors controlled (teacher, time of
+        day, prior ability)?
+        (c) A randomised controlled trial: randomly assign 60 students to two
+        groups. One uses the app, the other uses traditional homework. Pre-test
+        both groups to establish baselines. Post-test after a fixed period.
+        Compare gains. Potential bias: non-compliance (students don't use the
+        app), Hawthorne effect (knowing they are studied changes behaviour),
+        and teacher awareness affecting grading. Blinding and intention-to-treat
+        analysis can mitigate these.
+      weak: >-
+        The app works because the mean is higher.
 concepts:
-  statistics:
-    explanation: 'Statistics is the study of data: how to collect it, display it, summarise it, and interpret it fairly. Key summaries are the mean, median, and mode for centre, and the range for spread. Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain).
-
-
-      Summarise data in a table:
-
-      ```iknow-table
-
-      | Value | 5 | 8 | 9 | 12 | 16 |
-
-      |-------|---|---|---|---|---|
-
-      ```'
-    worked_example: 'Find the mean and range of 5, 8, 9, 12, 16.
-
-      Step 1: Sum = 5 + 8 + 9 + 12 + 16 = 50.
-
-      Step 2: Mean = 50 ÷ 5 = 10.
-
-      Step 3: Range = largest − smallest = 16 − 5 = 11.'
-    your_turn_question: Calculate the mean and range of 7, 11, 13, 18, 21.
-    verification_question: Does the mean always have to be one of the data values?
+  central_tendency:
+    explanation: >-
+      The mean is the sum of all values divided by the count. The median is the
+      middle value when data is ordered (or the average of two middle values for
+      an even count). The mode is the most frequent value. The mean is affected
+      by outliers, the median is not, and the mode is useful for categorical
+      data.
+    worked_example: >-
+      Find the mean, median, and mode of: 45, 52, 58, 63, 63, 71, 78, 85.
+      Step 1: Mean = (45 + 52 + 58 + 63 + 63 + 71 + 78 + 85) / 8 = 515 / 8
+      = 64.375.
+      Step 2: Median: 8 values, so average of 4th and 5th = (63 + 63) / 2 = 63.
+      Step 3: Mode = 63 (appears twice, all others once).
+    your_turn_question: >-
+      The ages of 7 people in a group are: 14, 15, 15, 16, 17, 17, 17. Find
+      the mean, median, and mode. Which measure best represents the typical age?
+    verification_question: >-
+      Which measure of central tendency is most affected by an outlier, and why?
     hint_ladder:
-    - Add all values to find the total.
-    - Divide the total by the number of values to get the mean.
-    - Subtract the smallest value from the largest to get the range.
-    - Mean = 14; range = 14.
-    source_ref: IB MYP Mathematics guide; framework reference MYP-A.3; iKnow generated content pending official verification
-    standard_code: MYP-A.3
+      - 'Sum all values and divide by the count for the mean.'
+      - 'Order the data and find the middle value for the median.'
+      - 'Identify the most frequent value for the mode.'
+      - 'Answer: Mean = 111/7 ≈ 15.86. Median = 16. Mode = 17. Median or mode may be more representative given the skew.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — central tendency
+    standard_code: MYP-MATH-A
     verified_by: iknow-qc-phase-2a
-    verified_at: '2026-08-02T09:06:00.979844+00:00'
+    verified_at: '2026-09-10T00:00:00+00:00'
+  data_displays:
+    explanation: >-
+      Bar charts compare categories, histograms show frequency distributions of
+      continuous data, pie charts show proportions of a whole, and stem-and-leaf
+      plots preserve individual values while showing distribution shape. Choose
+      the display based on data type and the message you want to communicate.
+    worked_example: >-
+      A survey of 30 students asked their favourite subject: Maths 8, Science 10,
+      English 7, History 5. Construct a bar chart.
+      Step 1: Draw axes — x-axis: subjects, y-axis: frequency (0 to 10).
+      Step 2: Draw bars: Maths = 8, Science = 10, English = 7, History = 5.
+      Step 3: Label axes and give the chart a title.
+    your_turn_question: >-
+      The heights (cm) of 15 students are: 155, 158, 160, 162, 162, 165, 167,
+      168, 170, 172, 172, 175, 178, 180, 182. Construct a stem-and-leaf plot
+      and describe the shape of the distribution.
+    verification_question: >-
+      When is a histogram more appropriate than a bar chart?
+    hint_ladder:
+      - 'Use the tens digit as the stem and units digit as the leaf.'
+      - 'Order the leaves within each stem.'
+      - 'Describe symmetry, skew, or clustering.'
+      - 'Answer: Stem 15: 5,8. Stem 16: 0,2,2,5,7,8. Stem 17: 0,2,2,5,8. Stem 18: 0,2. The distribution is roughly symmetric.'
+    source_ref: IB MYP Mathematics Guide, Criterion C — data display
+    standard_code: MYP-MATH-C
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  data_collection:
+    explanation: >-
+      Data can be collected by survey (asking), observation (watching), or
+      experiment (controlling variables). A sample should be representative of
+      the population. Bias occurs when some members are systematically
+      over- or under-represented. Random sampling reduces bias.
+    worked_example: >-
+      A school wants to know students' opinions on cafeteria food. A student
+      surveys only their friends at lunch. Identify the source of bias.
+      Step 1: The sample is the student's friend group — not random.
+      Step 2: Friends may share similar opinions, and only students at lunch
+      are surveyed (some may avoid the cafeteria).
+      Step 3: This is sampling bias — the sample does not represent the whole
+      population. A better approach: randomly select students from each year
+      level.
+    your_turn_question: >-
+      A researcher wants to estimate the average time students spend on homework.
+      They survey students in the library on a Wednesday afternoon. Identify
+      two sources of bias and suggest an improvement.
+    verification_question: >-
+      Why is random sampling generally better than convenience sampling?
+    hint_ladder:
+      - 'Consider who is in the library and when — is this representative?'
+      - 'Students in the library may be more studious than average.'
+      - 'Wednesday afternoon may not represent other days.'
+      - 'Answer: Bias 1: Library-goers may study more. Bias 2: Only one day sampled. Improvement: Random sample across all year levels and days.'
+    source_ref: IB MYP Mathematics Guide, Criterion B — data collection design
+    standard_code: MYP-MATH-B
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  basic_probability:
+    explanation: >-
+      Probability measures how likely an event is, from 0 (impossible) to 1
+      (certain). P(event) = favourable outcomes / total outcomes. The sample
+      space lists all possible outcomes. Complementary events satisfy P(A) +
+      P(not A) = 1. Mutually exclusive events cannot both occur, so P(A or B) =
+      P(A) + P(B).
+    worked_example: >-
+      A fair die is rolled. Find P(rolling a number greater than 4).
+      Step 1: Sample space = {1, 2, 3, 4, 5, 6}.
+      Step 2: Favourable outcomes = {5, 6} — that is 2 outcomes.
+      Step 3: P(>4) = 2/6 = 1/3.
+    your_turn_question: >-
+      A bag has 5 red, 3 blue, and 2 green marbles. One marble is drawn at
+      random. Find P(not red) and P(blue or green).
+    verification_question: >-
+      What is the relationship between P(A) and P(not A)?
+    hint_ladder:
+      - 'Count the total number of marbles.'
+      - 'P(not red) = 1 - P(red). Or count non-red directly.'
+      - 'For P(blue or green), the events are mutually exclusive, so add their probabilities.'
+      - 'Answer: Total = 10. P(not red) = 5/10 = 1/2. P(blue or green) = 3/10 + 2/10 = 5/10 = 1/2.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — probability
+    standard_code: MYP-MATH-A
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  combined_events:
+    explanation: >-
+      For combined events, tree diagrams show all possible outcomes branch by
+      branch. Multiply along branches for P(A and B). For independent events,
+      the second branch probabilities are the same regardless of the first
+      outcome. For dependent events (without replacement), the second branch
+      probabilities change.
+    worked_example: >-
+      A bag has 4 red and 6 blue balls. Two are drawn without replacement.
+      Find P(both same colour).
+      Step 1: First draw: P(R) = 4/10, P(B) = 6/10.
+      Step 2: Second draw: P(R|R) = 3/9, P(B|B) = 5/9.
+      Step 3: P(both same) = P(R,R) + P(B,B) = (4/10)(3/9) + (6/10)(5/9)
+      = 12/90 + 30/90 = 42/90 = 7/15.
+    your_turn_question: >-
+      A fair coin is flipped twice. Draw a tree diagram and find P(at least one
+      head).
+    verification_question: >-
+      How do you calculate P(A and B) using a tree diagram?
+    hint_ladder:
+      - 'Draw branches for H and T on the first flip, then again on the second.'
+      - 'Multiply along each path to find the probability of each outcome.'
+      - 'P(at least one head) = 1 - P(T,T).'
+      - 'Answer: P(T,T) = 1/4. P(at least one H) = 1 - 1/4 = 3/4.'
+    source_ref: IB MYP Mathematics Guide, Criterion D — combined probability
+    standard_code: MYP-MATH-D
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'
+  measures_of_spread:
+    explanation: >-
+      The range is the difference between the maximum and minimum values. The
+      interquartile range (IQR) is Q3 - Q1, showing the spread of the middle
+      50% of data. A box plot displays the minimum, Q1, median, Q3, and maximum,
+      giving a visual summary of spread and centre. IQR is less affected by
+      outliers than the range.
+    worked_example: >-
+      Find the range and IQR for: 3, 5, 7, 8, 10, 12, 14, 15, 18.
+      Step 1: Range = 18 - 3 = 15.
+      Step 2: Median (Q2) = 10 (5th value of 9).
+      Step 3: Q1 = median of lower half {3, 5, 7, 8} = (5+7)/2 = 6.
+      Step 4: Q3 = median of upper half {12, 14, 15, 18} = (14+15)/2 = 14.5.
+      Step 5: IQR = 14.5 - 6 = 8.5.
+    your_turn_question: >-
+      The number of goals scored by a team in 11 matches: 0, 1, 1, 2, 2, 2, 3,
+      3, 4, 5, 7. Find the range, Q1, Q3, and IQR, and construct a box plot.
+    verification_question: >-
+      Why is the IQR sometimes preferred over the range as a measure of spread?
+    hint_ladder:
+      - 'The range is max minus min.'
+      - 'Q1 is the median of the lower half; Q3 is the median of the upper half.'
+      - 'IQR = Q3 - Q1. Draw the box plot with five-number summary.'
+      - 'Answer: Range = 7. Median = 2. Q1 = 1, Q3 = 4. IQR = 3. Box plot: 0---[1, 2, 4]---7.'
+    source_ref: IB MYP Mathematics Guide, Criterion A — measures of spread
+    standard_code: MYP-MATH-A
+    verified_by: iknow-qc-phase-2a
+    verified_at: '2026-09-10T00:00:00+00:00'

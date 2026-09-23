@@ -1,21 +1,69 @@
 criteria:
-- id: waves_conceptual_understanding
-  concept: waves
-  description: Demonstrate understanding of waves ideas.
-  achieved: Recalls and states one relevant definition, fact, or basic procedure.
-  merit: Explains how the key idea applies in a familiar context with linked reasoning.
-  excellence: Synthesises multiple waves ideas to explain or predict in an unfamiliar
-    or extended context.
-  standard_code: 9702-7.1
-  source_ref: Cambridge AS Physics; syllabus section 9702-7.1; iKnow generated content
-    pending official verification
-- id: waves_problem_solving
-  concept: waves
-  description: Apply waves knowledge to solve problems.
-  achieved: Follows a given procedure with some accuracy in a straightforward problem.
-  merit: Selects and applies appropriate procedures correctly in a multi-step problem.
-  excellence: Chooses efficient strategies, justifies reasoning, and communicates
-    solutions clearly in unfamiliar contexts.
-  standard_code: 9702-7.1
-  source_ref: Cambridge AS Physics; syllabus section 9702-7.1; iKnow generated content
-    pending official verification
+  - id: waves_conceptual_understanding
+    concept: waves
+    description: >-
+      Demonstrate understanding of wave properties, boundary behavior and graphs of wave
+      motion. Connect speed, frequency and wavelength and explain qualitative changes when
+      crossing media (9702-8).
+    achieved: >-
+      Recalls key wave concepts and explains basic relationships (v = f λ) with correct
+      wording.
+    merit: >-
+      Applies wave relationships to a multi-step problem involving media change and visits
+      a second medium with correct reasoning.
+    excellence: >-
+      Integrates multiple waves concepts (speed, frequency, wavelength, boundary effects) to
+      explain a novel scenario with justification.
+    standard_code: 9702-8
+    source_ref: 'Cambridge AS Physics 9702 Waves — Section 8: Waves and wave speed (AS level)'
+  - id: wave_definition_and_measurement
+    concept: waves
+    description: >-
+      Define a wave, period, frequency, speed and wavelength; explain how to measure these
+      quantities and how they relate in practical experiments.
+    achieved: >-
+      States definitions and basic measurement relationships with minimal calculation.
+    merit: >-
+      Performs a simple measurement-based calculation (e.g., compute speed from measured f and λ).
+    excellence: >-
+      Interprets a data set to extract f, λ and v and discusses measurement uncertainties.
+    standard_code: 9702-8
+    source_ref: 'Cambridge AS Physics 9702 Waves — Section 8 (measurement and definitions)'
+  - id: boundary_behaviour
+    concept: boundary_behaviour
+    description: >-
+      Explain reflection, refraction and how velocity change affects wavelength and direction.
+    achieved: >-
+      Describes reflection/refraction qualitatively; states that frequency remains constant across media.
+    merit: >-
+      Predicts change in wavelength when moving to a slower/faster medium and explains bending (refraction).
+    excellence: >-
+      Applies boundary concepts to a multi-step problem with sketch/direction reasoning.
+    standard_code: 9702-8
+    source_ref: 'Cambridge AS Physics 9702 Waves — Boundary behavior (Section 8)'
+  - id: wave_interference_and_diffraction
+    concept: interference_diffraction
+    description: >-
+      Outline interference and diffraction concepts and how they produce patterns and
+      changes in amplitude and intensity.
+    achieved: >-
+      Correctly describes constructive/destructive interference in simple setups.
+    merit: >-
+      Explains diffraction through a single slit and relates to wavelength scale relative to slit.
+    excellence: >-
+      Connects interference/diffraction to real-world experiments and qualitative data evaluation.
+    standard_code: 9702-8
+    source_ref: 'Cambridge AS Physics 9702 Waves — Interference & Diffraction (Section 8)'
+  - id: wave_equation_and_graphs
+    concept: graphs_and_equations
+    description: >-
+      Use the wave equation relationships to interpret graphs of displacement vs. time and
+      displacement vs. position; relate to speed and wavelength.
+    achieved: >-
+      Interprets simple wave graphs and states relationships between quantities.
+    merit: >-
+      Uses v = f λ to interpret a graph and extract a quantity from it.
+    excellence: >-
+      Explains how a change in medium shifts the graph and justifies with calculations.
+    standard_code: 9702-8
+    source_ref: 'Cambridge AS Physics 9702 Waves — Graphs and the wave equation (Section 8)'

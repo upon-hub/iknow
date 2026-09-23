@@ -4,19 +4,25 @@ credential_schema: ib_v2024
 subject: math
 level: myp
 cluster: calculus
-title: IB MYP Mathematics — Calculus
-description: IB MYP Mathematics Calculus topic covering differentiation, gradients,
-  rates of change, basic integration, and applying calculus to solve problems.
-source: IB MYP Mathematics guide; framework reference MYP-A.2; iKnow generated content
-  pending official verification
+title: 'IB MYP Mathematics — Introductory Calculus: Gradients, Rates of Change, and Basic Differentiation'
+description: >-
+  IB MYP Mathematics (Years 4-5) introductory calculus strand. Covers gradients
+  of curves, average and instantaneous rates of change, the concept of a limit,
+  basic differentiation of polynomial functions using the power rule, and
+  applications to finding turning points and optimisation. Calibrated to MYP
+  assessment criteria A (Knowing & understanding), B (Investigating patterns),
+  C (Communicating), and D (Applying mathematics in real-life contexts).
+  Anchor questions target band 3-4, standard practice targets band 5-6, and
+  transfer challenge targets band 7 (real-life optimisation with justification).
+source: "IB MYP Mathematics Guide (2021 onward) — Criteria A, B, C, D; calculus strand topics: gradients, rates of change, introductory differentiation"
 license: educational_use
-last_updated: '2026-08-01'
+last_updated: '2026-09-10'
 band_descriptors:
-  '1': 'Band 1: minimal or irrelevant response.'
-  '2': 'Band 2: limited, partially relevant response.'
-  '3': 'Band 3: some relevant knowledge with significant gaps.'
-  '4': 'Band 4: adequate understanding of basic content.'
-  '5': 'Band 5: good understanding and application in familiar contexts.'
-  '6': 'Band 6: thorough understanding with effective reasoning in unfamiliar contexts.'
-  '7': 'Band 7: sophisticated, accurate, and insightful response.'
+  '1': 'Minimal: produces isolated fragments about gradients with no coherent reasoning. Rarely uses correct notation.'
+  '2': 'Limited: computes a gradient between two points or reads a rate from a graph with frequent errors.'
+  '3': 'Adequate: calculates average rates of change, differentiates simple polynomials, and identifies stationary points with correct working.'
+  '4': 'Solid: differentiates polynomials reliably, finds gradients at a point, and interprets the meaning of the derivative in context.'
+  '5': 'Good: uses differentiation to find turning points and classify them, and connects rates of change to real-life contexts with clear reasoning.'
+  '6': 'Very good: applies differentiation to optimisation problems, justifies the nature of stationary points, and communicates with precision.'
+  '7': 'Excellent: uses extended-abstract reasoning to model unfamiliar real-life optimisation problems with calculus, evaluates assumptions, and communicates with insight.'
 status: ready

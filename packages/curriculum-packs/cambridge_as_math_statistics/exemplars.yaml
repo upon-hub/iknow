@@ -1,15 +1,91 @@
 exemplars:
-- id: ex_statistics_high
-  concept: statistics
-  band: A*
-  question: Compare the mean and median as measures of centre, giving a situation
-    where one is preferable.
-  answer: The mean uses all data and is good for symmetric distributions. The median
-    is the middle value and is preferable when there are outliers or skewed data,
-    because it is not distorted by extreme values.
-- id: ex_statistics_mid
-  concept: statistics
-  band: B
-  question: A die is rolled. What is the probability of rolling an even number?
-  answer: Even numbers are 2, 4, 6. There are 3 favourable outcomes out of 6, so probability
-    = 3/6 = 1/2.
+  - id: ex_data_E
+    concept: data_representation
+    band: E
+    question: >-
+      Find the mean, median, and mode of {3, 7, 8, 12, 15, 15, 18}.
+    answer: >-
+      Mean = 78/7 approx 11.14. Median = 12. Mode = 15.
+  - id: ex_data_C
+    concept: data_representation
+    band: C
+    question: >-
+      Find the standard deviation of {2, 4, 6, 8, 10}.
+    answer: >-
+      Mean = 6. Variance = (16+4+0+4+16)/5 = 8. SD = sqrt(8) = 2*sqrt(2) approx 2.83.
+  - id: ex_perm_C
+    concept: permutations_combinations
+    band: C
+    question: >-
+      How many distinct arrangements of the letters in MISSISSIPPI are there?
+    answer: >-
+      11!/(1! * 4! * 4! * 2!) = 39916800/1152 = 34650.
+  - id: ex_perm_B
+    concept: permutations_combinations
+    band: B
+    question: >-
+      A committee of 3 is chosen from 5 men and 4 women. At least 2 women are
+      required. How many committees?
+    answer: >-
+      Case 1 (2W, 1M): C(4,2)*C(5,1) = 30. Case 2 (3W, 0M): C(4,3)*C(5,0) = 4.
+      Total = 34.
+  - id: ex_prob_C
+    concept: probability_rules
+    band: C
+    question: >-
+      A bag has 5 red and 3 green balls. Two drawn without replacement. P(both
+      same colour)?
+    answer: >-
+      P(RR) = (5/8)(4/7) = 20/56. P(GG) = (3/8)(2/7) = 6/56.
+      Total = 26/56 = 13/28.
+  - id: ex_prob_B
+    concept: probability_rules
+    band: B
+    question: >-
+      60% study Maths, 40% study Physics, 25% study both. P(Physics|Maths) = ?
+    answer: >-
+      P(P|M) = P(P and M)/P(M) = 0.25/0.60 = 5/12 approx 0.417.
+  - id: ex_drv_C
+    concept: discrete_random_variables
+    band: C
+    question: >-
+      P(X=1)=0.3, P(X=2)=0.5, P(X=3)=0.2. Find E(X) and Var(X).
+    answer: >-
+      E(X) = 0.3 + 1.0 + 0.6 = 1.9. E(X^2) = 0.3 + 2.0 + 1.8 = 4.1.
+      Var(X) = 4.1 - 3.61 = 0.49.
+  - id: ex_drv_B
+    concept: discrete_random_variables
+    band: B
+    question: >-
+      P(X=0)=0.2, P(X=1)=p, P(X=2)=q, P(X=3)=0.15, E(X)=1.5. Find p and q.
+    answer: >-
+      p + q = 0.65, p + 2q = 1.05. So q = 0.40, p = 0.25.
+  - id: ex_norm_C
+    concept: normal_distribution
+    band: C
+    question: >-
+      X ~ N(50, 16). Find P(X > 54).
+    answer: >-
+      Z = (54-50)/4 = 1. P(Z > 1) = 1 - 0.8413 = 0.1587.
+  - id: ex_norm_B
+    concept: normal_distribution
+    band: B
+    question: >-
+      Heights: N(168, 49). P(X > 180) = ?
+    answer: >-
+      Z = (180-168)/7 approx 1.714. P(Z > 1.714) = 1 - 0.9568 = 0.0432.
+  - id: ex_norm_A
+    concept: normal_distribution
+    band: A
+    question: >-
+      Apples: N(150, 400). Find w such that P(X > w) = 0.10.
+    answer: >-
+      P(Z < (w-150)/20) = 0.90, so z = 1.282. w = 150 + 1.282(20) = 175.6 g.
+  - id: ex_data_B
+    concept: data_representation
+    band: B
+    question: >-
+      Find the standard deviation and IQR of {5, 8, 12, 15, 20}.
+    answer: >-
+      Mean = 12. Variance = (49+16+0+9+64)/5 = 27.6. SD = sqrt(27.6) approx 5.25.
+      Q1 = 8, Q3 = 15, IQR = 7.
