@@ -69,7 +69,7 @@ def test_pack_detail_returns_band_schema(client: TestClient) -> None:
     assert body["credential_schema"] == "cambridge_v2024"
     codes = [b["code"] for b in body["bands"]]
     assert codes == ["E", "D", "C", "B", "A", "A*"]
-    assert body["band_descriptors"]["A*"].startswith("Grade A*")
+    assert body["band_descriptors"]["A*"].startswith("A*")
 
 
 def test_ib_pack_detail(client: TestClient) -> None:
@@ -154,8 +154,8 @@ def test_session_with_math_pack(client: TestClient) -> None:
         ).json()
         assert start["pack_id"] == "ncea_l1_math_linear"
         assert start["credential_schema"] == "ncea_v2024"
-        assert "solve 4(x - 3)" in start["question"].lower()
-        assert "check your answer" in start["question"].lower()
+        # Anchor question now covers linear-relationship gradient/equation work.
+        assert "gradient" in start["question"].lower()
 
         turn = client.post(
             f"/api/session/{start['session_id']}/turn",

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from fastapi.testclient import TestClient
@@ -53,7 +53,7 @@ def ready_pack_id(client: TestClient) -> Iterator[str]:
 
 
 def _register_student(client: TestClient, email: str = "student@example.com") -> dict[str, Any]:
-    return client.post(
+    resp = client.post(
         "/auth/register",
         json={
             "email": email,
@@ -61,7 +61,8 @@ def _register_student(client: TestClient, email: str = "student@example.com") ->
             "name": "Test Student",
             "role": "student",
         },
-    ).json()
+    )
+    return cast(dict[str, Any], resp.json())
 
 
 def test_chat_turns_persist_and_are_read_back(client: TestClient, ready_pack_id: str) -> None:

@@ -260,15 +260,15 @@ def test_pack_concepts_endpoint_lists_concepts(client: TestClient) -> None:
     assert body["status"] == "ready"
     assert "qc_gate_url" in body
     concepts = {c["concept_id"]: c for c in body["concepts"]}
-    assert "wave_speed" in concepts
-    assert "refraction" in concepts
-    assert "reflection" in concepts
-    assert "diffraction" in concepts
-    assert "superposition" in concepts
+    assert "wave_energy_transfer" in concepts
+    assert "sound_energy" in concepts
+    assert "light_energy" in concepts
+    assert "wave_energy_dissipation" in concepts
+    assert "wave_power" in concepts
     # New Phase 2a fields are exposed even when null.
-    assert "standard_code" in concepts["wave_speed"]
-    assert "source_ref" in concepts["wave_speed"]
-    assert "verified_by" in concepts["wave_speed"]
+    assert "standard_code" in concepts["wave_energy_transfer"]
+    assert "source_ref" in concepts["wave_energy_transfer"]
+    assert "verified_by" in concepts["wave_energy_transfer"]
 
 
 def test_diagnostic_endpoints_require_student(client: TestClient, ready_pack_id: str) -> None:
@@ -283,36 +283,36 @@ def test_diagnostic_flow_produces_gap_map(client: TestClient, ready_pack_id: str
     _register_student(client)
     fetch = client.get(f"/api/diagnostic/{ready_pack_id}").json()
     assert fetch["pack_id"] == ready_pack_id
-    assert "wave_speed" in fetch["questions"]
+    assert "wave_energy_transfer" in fetch["questions"]
 
     # Submit one strong and one weak answer, leave the rest blank.
     answers = {
-        "wave_speed": "v = f λ = 2 × 3 = 6 m/s",
+        "wave_energy_transfer": "Energy transfers through the wave, not matter",
     }
     result = client.post(
         f"/api/diagnostic/{ready_pack_id}", json={"answers": answers}
     ).json()
     assert result["pack_id"] == ready_pack_id
     assert "concept_states" in result
-    assert "wave_speed" in result["concept_states"]
+    assert "wave_energy_transfer" in result["concept_states"]
     assert result["next_focus"] is not None
     # Unanswered concepts stay untouched/weak.
     assert any(c in result["untouched_concepts"] for c in fetch["concepts"])
     _register_student(client)
     fetch = client.get("/api/diagnostic/ncea_l1_physics_waves").json()
     assert fetch["pack_id"] == "ncea_l1_physics_waves"
-    assert "wave_speed" in fetch["questions"]
+    assert "wave_energy_transfer" in fetch["questions"]
 
     # Submit one strong and one weak answer, leave the rest blank.
     answers = {
-        "wave_speed": "v = f λ = 2 × 3 = 6 m/s",
+        "wave_energy_transfer": "Energy transfers through the wave, not matter",
     }
     result = client.post(
         "/api/diagnostic/ncea_l1_physics_waves", json={"answers": answers}
     ).json()
     assert result["pack_id"] == "ncea_l1_physics_waves"
     assert "concept_states" in result
-    assert "wave_speed" in result["concept_states"]
+    assert "wave_energy_transfer" in result["concept_states"]
     assert result["next_focus"] is not None
     # Unanswered concepts stay untouched/weak.
     assert any(c in result["untouched_concepts"] for c in fetch["concepts"])
@@ -373,20 +373,20 @@ def test_placeholder_gate_blocks_authored_pack_until_formal_ready_status(
 
 
 def test_pack_concept_detail_returns_micro_lesson(client: TestClient, ready_pack_id: str) -> None:
-    body = client.get(f"/api/pack/{ready_pack_id}/concept/wave_speed").json()
-    assert body["concept_id"] == "wave_speed"
+    body = client.get(f"/api/pack/{ready_pack_id}/concept/wave_energy_transfer").json()
+    assert body["concept_id"] == "wave_energy_transfer"
     assert "explanation" in body
     assert "worked_example" in body
     assert "your_turn_question" in body
     assert "hint_ladder" in body
-    assert body["source_ref"].startswith("NCEA")
-    body = client.get("/api/pack/ncea_l1_physics_waves/concept/wave_speed").json()
-    assert body["concept_id"] == "wave_speed"
+    assert body["source_ref"].startswith(("NCEA", "NZQA"))
+    body = client.get("/api/pack/ncea_l1_physics_waves/concept/wave_energy_transfer").json()
+    assert body["concept_id"] == "wave_energy_transfer"
     assert "explanation" in body
     assert "worked_example" in body
     assert "your_turn_question" in body
     assert "hint_ladder" in body
-    assert body["source_ref"].startswith("NCEA")
+    assert body["source_ref"].startswith(("NCEA", "NZQA"))
 
 
 def test_chat_memory_returns_learner_state(client: TestClient, ready_pack_id: str) -> None:
@@ -410,15 +410,15 @@ def test_chat_memory_returns_learner_state(client: TestClient, ready_pack_id: st
 
 def test_chat_practice_returns_hint_ladder(client: TestClient, ready_pack_id: str) -> None:
     _register_student(client)
-    body = client.get(f"/api/chat/practice/{ready_pack_id}/wave_speed").json()
+    body = client.get(f"/api/chat/practice/{ready_pack_id}/wave_energy_transfer").json()
     assert body["found"] is True
-    assert body["concept_id"] == "wave_speed"
+    assert body["concept_id"] == "wave_energy_transfer"
     assert body["hint_ladder"]
     assert "source_ref" in body
     _register_student(client)
-    body = client.get("/api/chat/practice/ncea_l1_physics_waves/wave_speed").json()
+    body = client.get("/api/chat/practice/ncea_l1_physics_waves/wave_energy_transfer").json()
     assert body["found"] is True
-    assert body["concept_id"] == "wave_speed"
+    assert body["concept_id"] == "wave_energy_transfer"
     assert body["hint_ladder"]
     assert "source_ref" in body
 
@@ -448,15 +448,15 @@ def test_chat_start_honours_selected_concept(client: TestClient, ready_pack_id: 
     _register_student(client)
     start = client.post(
         "/api/chat/start",
-        json={"pack_id": ready_pack_id, "concept_id": "refraction"},
+        json={"pack_id": ready_pack_id, "concept_id": "sound_energy"},
     ).json()
-    assert start["concept_id"] == "refraction"
+    assert start["concept_id"] == "sound_energy"
     _register_student(client)
     start = client.post(
         "/api/chat/start",
-        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "refraction"},
+        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "sound_energy"},
     ).json()
-    assert start["concept_id"] == "refraction"
+    assert start["concept_id"] == "sound_energy"
 
 
 def test_chat_start_falls_back_when_concept_invalid(client: TestClient, ready_pack_id: str) -> None:
@@ -465,13 +465,13 @@ def test_chat_start_falls_back_when_concept_invalid(client: TestClient, ready_pa
         "/api/chat/start",
         json={"pack_id": ready_pack_id, "concept_id": "not_a_real_concept"},
     ).json()
-    assert start["concept_id"] == "wave_speed"
+    assert start["concept_id"] == "wave_energy_transfer"
     _register_student(client)
     start = client.post(
         "/api/chat/start",
         json={"pack_id": "ncea_l1_physics_waves", "concept_id": "not_a_real_concept"},
     ).json()
-    assert start["concept_id"] == "wave_speed"
+    assert start["concept_id"] == "wave_energy_transfer"
 
 
 def test_chat_start_rejects_placeholder_pack(client: TestClient, draft_pack_id: str) -> None:
@@ -512,20 +512,22 @@ def test_chat_start_returns_concept_sequence(client: TestClient, ready_pack_id: 
     assert "concepts" in start
     assert "concept_index" in start
     assert start["concepts"] == [
-        "wave_speed", "refraction", "reflection", "diffraction", "superposition",
+        "wave_energy_transfer", "sound_energy", "light_energy",
+        "wave_energy_dissipation", "wave_power",
     ]
     assert start["concept_index"] == 0
-    assert start["concept_id"] == "wave_speed"
+    assert start["concept_id"] == "wave_energy_transfer"
     _register_student(client)
     start = client.post(
         "/api/chat/start",
-        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "refraction"},
+        json={"pack_id": "ncea_l1_physics_waves", "concept_id": "sound_energy"},
     ).json()
     assert start["concepts"] == [
-        "wave_speed", "refraction", "reflection", "diffraction", "superposition",
+        "wave_energy_transfer", "sound_energy", "light_energy",
+        "wave_energy_dissipation", "wave_power",
     ]
     assert start["concept_index"] == 1
-    assert start["concept_id"] == "refraction"
+    assert start["concept_id"] == "sound_energy"
 
 
 def test_chat_start_concept_index_for_last_concept(client: TestClient, ready_pack_id: str) -> None:
@@ -533,11 +535,11 @@ def test_chat_start_concept_index_for_last_concept(client: TestClient, ready_pac
     _register_student(client)
     start = client.post(
         "/api/chat/start",
-        json={"pack_id": ready_pack_id, "concept_id": "superposition"},
+        json={"pack_id": ready_pack_id, "concept_id": "wave_power"},
     ).json()
     assert start["concept_index"] == 4
-    assert start["concept_id"] == "superposition"
-    assert start["concepts"][-1] == "superposition"
+    assert start["concept_id"] == "wave_power"
+    assert start["concepts"][-1] == "wave_power"
 
 
 def test_parse_advance_marker_advances_to_next() -> None:
@@ -722,7 +724,7 @@ def test_chat_logs_llm_failure(
     # (not the raw provider error), and the failure is still logged.
     assert body["content"].strip()
     assert "provider refused" not in body["content"]
-    assert "Wave Speed" in body["content"]  # fallback names the active concept
+    assert "Wave Energy Transfer" in body["content"]  # fallback names the active concept
     assert any("iknow.error" in rec.message for rec in caplog.records)
 
 
