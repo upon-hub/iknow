@@ -909,6 +909,7 @@ let authSubmitting = false;
 let activePackMemory = null;
 let activeConcept = null;
 let activePracticeQuestion = null;
+let pendingGradedQuestion = false;
 let onboardingState = { selected_packs: [], visibleSubjects: [], visibleSystems: [], backToHome: true };
 let browseState = { step: 'subjects', subject: null, system: null, level: null };
 
@@ -2839,6 +2840,7 @@ function renderChat() {
           <button class="attach-btn" aria-label="Upload or take a photo" title="Upload or take a photo" onclick="openImagePicker(event)">+</button>
           <textarea id="chatInput" placeholder="Message iKnow or paste a screenshot…" oninput="autoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
           <button class="btn accent" id="sendBtn" onclick="sendChat()">Send</button>
+          ${pendingGradedQuestion ? `<button class="btn accent" id="gradeBtn" onclick="submitGradedAnswer()">Submit for grading</button>` : ''}
         </div>
         <div class="attach-hint">Paste a screenshot or photo of homework for step-by-step help.</div>
       </div>
@@ -3009,7 +3011,54 @@ async function startGradedPractice(conceptId) {
     prompt = `Practice question: ${q.question}\n\nShow your working and explain your thinking step by step.`;
     if (q.first_step) prompt += `\n\nFirst step hint: ${q.first_step}`;
   }
+  pendingGradedQuestion = true;
   usePrompt(prompt);
+  renderChat();
+}
+
+async function submitGradedAnswer() {
+  // Explicit "submit for grading": send the current composer text with
+  // mode=answer so the backend grades the pending your-turn question and emits
+  // an AttemptEvent. Mirrors sendChat() but tags the turn as an answer.
+  const input = $('chatInput');
+  if (!input || !chatSessionId) return;
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  autoGrow(input);
+  chatMessages.push({ role:'user', content:text });
+  chatMessages.push({ role:'assistant', content:'Grading…' });
+  renderChat();
+  const turnIndex = chatMessages.length - 1;
+  const doSend = () => safeFetch(`/api/chat/${chatSessionId}`, {
+    method:'POST',
+    body:JSON.stringify({ message:text, concept_id: activeConcept, mode:'answer' })
+  });
+  try {
+    const res = await doSend();
+    chatMessages[turnIndex] = { role:'assistant', content:res.content || 'I could not grade that — try again.' };
+    if (res.grade) pendingGradedQuestion = false;
+    _syncConceptFromResponse(res);
+  } catch (e) {
+    if (e.body && e.body.session_expired) {
+      try {
+        const start = await safeFetch('/api/chat/start', {
+          method:'POST',
+          body:JSON.stringify({ pack_id: activeCourse.pack_id, concept_id: activeConcept })
+        });
+        chatSessionId = start.session_id;
+        const res = await doSend();
+        chatMessages[turnIndex] = { role:'assistant', content:res.content || 'I could not grade that — try again.' };
+        if (res.grade) pendingGradedQuestion = false;
+        _syncConceptFromResponse(res);
+      } catch (e2) {
+        chatMessages[turnIndex] = makeRetryBubble(text);
+      }
+    } else {
+      chatMessages[turnIndex] = makeRetryBubble(text);
+    }
+  }
+  renderChat();
 }
 
 function showFirstStep() {

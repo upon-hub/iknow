@@ -63,6 +63,15 @@ class TurnResult:
 
 
 @dataclass
+class ChatGradeResult:
+    """Outcome of grading one chat-posed answer (no state-machine advance)."""
+
+    band: int
+    band_code: str
+    reasoning: str
+
+
+@dataclass
 class Session:
     """In-memory session state. Graded turns are persisted as events; this object is
     just the cursor through the state machine for one sitting."""
@@ -80,6 +89,12 @@ class Session:
     session_id: str = field(default_factory=lambda: uuid.uuid4().hex)
     phase: Phase = Phase.OPEN
     question_shown_at: datetime | None = field(default=None, repr=False)
+    # Chat-grading pending state: when the tutor poses a your-turn question in the
+    # chat flow, record it so a later explicit "submit for grading" can be scored
+    # against the right concept without relying on the anchor/standard/transfer
+    # state machine (which chat does not drive).
+    pending_question: str | None = field(default=None, repr=False)
+    pending_concept: str | None = field(default=None, repr=False)
 
     def _advance(self) -> Phase:
         idx = _PHASE_ORDER.index(self.phase)
@@ -133,6 +148,57 @@ class Session:
             band_code=self.pack.band_definition.code_of(result.band),
             reasoning=result.reasoning,
             next_phase=self._advance(),
+        )
+
+    async def submit_chat_answer(self, question: str, student_answer: str) -> ChatGradeResult:
+        """Grade one answer posed inside the chat flow.
+
+        Unlike :meth:`submit`, this does NOT drive the anchor/standard/transfer
+        state machine (chat has no such phases). It always grades against the
+        Explain hurdle — chat your-turn questions ask the student to show their
+        reasoning step by step — and emits the same append-only ``AttemptEvent``
+        the rest of the pipeline uses, so the parent report picks it up with no
+        extra wiring. The event must be all-or-nothing: if ``mark_answer`` raises,
+        nothing is appended.
+        """
+        result = await mark_answer(
+            question=question,
+            student_answer=student_answer,
+            criteria=self.pack.criteria_for(self.concept_id),
+            band_descriptors=self.pack.band_descriptors,
+            exemplars=self.pack.exemplars_for(self.concept_id),
+            llm=self.llm,
+            model_extract=self.model_extract,
+            model_grade=self.model_grade,
+            band_def=self.pack.band_definition,
+            schema_name=self.pack.credential_schema,
+        )
+
+        now = datetime.now(UTC)
+        time_spent_seconds: int | None = None
+        if self.question_shown_at is not None:
+            time_spent_seconds = max(0, int((now - self.question_shown_at).total_seconds()))
+
+        await self.store.append(
+            AttemptEvent(
+                student_id=self.student_id,
+                concept_id=self.concept_id,
+                hurdle=Hurdle.EXPLAIN,
+                band=result.band,
+                schema_name=self.pack.credential_schema,
+                surface=self.surface,
+                session_id=self.session_id,
+                timestamp=now,
+                provider_name=self.provider_name,
+                model_name=self.model_name,
+                time_spent_seconds=time_spent_seconds,
+            )
+        )
+        self.question_shown_at = now
+        return ChatGradeResult(
+            band=result.band,
+            band_code=self.pack.band_definition.code_of(result.band),
+            reasoning=result.reasoning,
         )
 
     def open(self) -> Phase:

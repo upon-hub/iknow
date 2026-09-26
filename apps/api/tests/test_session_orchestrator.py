@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 from pathlib import Path
 from typing import Any
 
@@ -89,5 +90,65 @@ def test_append_only_store_accumulates(tmp_path: Path) -> None:
         s2.open()
         await s2.submit("q", "a")
         assert len(await store.read_all()) == 2
+
+    asyncio.run(go())
+
+
+def test_submit_chat_answer_emits_explain_event(tmp_path: Path) -> None:
+    async def go() -> None:
+        s = _session(tmp_path)
+        # No state machine: submit_chat_answer must work without open()/advance.
+        result = await s.submit_chat_answer("q", "a")
+        assert result.band_code == "E"
+        events = await s.store.read_all()
+        assert len(events) == 1
+        e = events[0]
+        assert e.hurdle is Hurdle.EXPLAIN
+        assert e.concept_id == s.concept_id
+        assert e.band == result.band
+
+    asyncio.run(go())
+
+
+def test_submit_chat_answer_does_not_advance_state(tmp_path: Path) -> None:
+    async def go() -> None:
+        s = _session(tmp_path)
+        s.open()  # -> ANCHOR
+        await s.submit_chat_answer("q", "a")
+        # Chat grading must NOT drive the anchor/standard/transfer state machine.
+        assert s.phase is Phase.ANCHOR
+
+    asyncio.run(go())
+
+
+def test_submit_chat_answer_is_all_or_nothing_on_grade_failure(tmp_path: Path) -> None:
+    async def go() -> None:
+        def grade_fail(_s: str, _p: str) -> dict[str, Any]:
+            raise RuntimeError("grader down")
+
+        pack = load_pack("ncea_l1_physics_waves")
+        s = Session(
+            student_id="s",
+            concept_id=pack.criteria[0].concept,
+            pack=pack,
+            llm=StubLLMClient(
+                {
+                    "ex": lambda _s, _p: {
+                        "evidence": [
+                            {"criterion_id": "x", "status": "met", "justification": "ok"}
+                        ]
+                    },
+                    "gr": grade_fail,
+                }
+            ),
+            store=JsonlEventStore(tmp_path / "events.jsonl"),
+            model_extract="ex",
+            model_grade="gr",
+            surface=Surface.CHAT,
+        )
+        with contextlib.suppress(RuntimeError):
+            await s.submit_chat_answer("q", "a")
+        # A failed grade must NOT emit a half event.
+        assert len(await s.store.read_all()) == 0
 
     asyncio.run(go())

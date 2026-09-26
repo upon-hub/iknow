@@ -295,6 +295,10 @@ class ChatMessageResponse(BaseModel):
     hint_index: int | None = None
     practice: dict[str, Any] | None = None
     session_expired: bool = False
+    # Chat-grading feedback. Populated only when mode == "answer": the band the
+    # student's submission earned, plus the tutor's reasoning. The raw mastery
+    # score is NEVER included here (CLAUDE.md invariant — students see band only).
+    grade: dict[str, Any] | None = None
 
 
 class ReadyCheckResponse(BaseModel):
@@ -1316,6 +1320,55 @@ async def chat_turn(
             content=req.message,
         )
     )
+    if req.mode == "answer" and session.pending_question is not None:
+        # Explicit "submit for grading". Grade the pending your-turn question
+        # against the Explain hurdle and emit an AttemptEvent so the parent
+        # report picks it up. If grading fails, fall through to a normal chat
+        # reply rather than grading an empty prompt.
+        pending_concept = session.pending_concept
+        if pending_concept and pending_concept in pack.concepts:
+            session.concept_id = pending_concept
+            concept_id = pending_concept
+        try:
+            grade = await session.submit_chat_answer(
+                session.pending_question, req.message
+            )
+        except Exception as exc:
+            _log_error(
+                "grade_error",
+                str(exc),
+                pack_id=pack.pack_id,
+                concept_id=concept_id,
+                student_id=session.student_id,
+                status_code=502,
+            )
+            grade = None
+        if grade is not None:
+            feedback = (
+                f"Thanks for showing your working. This one came out at "
+                f"**{grade.band_code}** level.\n\n{grade.reasoning}"
+            )
+            session.pending_question = None
+            session.pending_concept = None
+            await _chat_store.append(
+                ChatMessage(
+                    student_id=session.student_id,
+                    pack_id=pack.pack_id,
+                    concept_id=concept_id,
+                    role="assistant",
+                    content=feedback,
+                )
+            )
+            return ChatMessageResponse(
+                role="assistant",
+                content=feedback,
+                mode="answer",
+                concept_id=concept_id,
+                grade={
+                    "band_code": grade.band_code,
+                    "reasoning": grade.reasoning,
+                },
+            )
     learner_state = (await compute_learner_state(
         student_id=session.student_id,
         pack=pack,
@@ -1396,6 +1449,11 @@ async def chat_turn(
             "hint_ladder": content.hint_ladder,
             "source_ref": content.source_ref,
         }
+        # Record the pending your-turn question so a later explicit "submit for
+        # grading" can be scored against the right concept.
+        if content.your_turn_question:
+            session.pending_question = content.your_turn_question
+            session.pending_concept = concept_id
     if content and req.mode == "hint":
         concept_events = await _store.read_all(concept_id=concept_id, student_id=session.student_id)
         hint_index = len(concept_events) % max(1, len(content.hint_ladder))

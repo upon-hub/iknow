@@ -40,7 +40,7 @@ def _azure_models() -> tuple[str, str, str]:
     grade = (
         os.getenv("AZURE_FOUNDRY_MODEL_GRADE")
         or os.getenv("AZURE_FOUNDRY_MODEL")
-        or "gpt-5.5"
+        or "gpt-5.4-mini"
     )
     return chat, extract, grade
 
