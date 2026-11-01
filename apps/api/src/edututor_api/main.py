@@ -640,6 +640,33 @@ Visual-explanation rule — use the iKnow rich-content DSL:
       on the following lines, columns separated by '|'.
   - ```iknow-pie
       Use for part-whole data. Put label=value on each line.
+  - ```iknow-figure
+      Use for an interactive figure the student can manipulate to discover a
+      relationship themselves (predict → try → observe → explain → transfer).
+      Each figure has sliders and a predict-then-check question with a live
+      readout. Set // kind=<one of the kinds below> | caption=... on the first
+      line (only `speed` is ever needed as an extra parameter, for waves):
+      - kind=wave — transverse wave, amplitude + frequency sliders, live
+        wavelength (λ) and period (T). Set // kind=wave | speed=3 (m/s).
+        Teaches λ = v/f and that λ and f are inverse.
+      - kind=force — block on an incline, mass + slope-angle sliders, live net
+        force F = m·g·sinθ and acceleration a = g·sinθ. Teaches that a is
+        independent of mass.
+      - kind=circuit — series circuit, voltage + resistance sliders, live
+        current I = V/R on an ammeter. Teaches Ohm law (I inverse to R).
+      - kind=power — electrical power, voltage + current sliders, a bulb whose
+        brightness shows P = V·I. Teaches P = V·I.
+      - kind=body — 3D heart anatomy, yaw + pitch + cutaway sliders. The student
+        rotates the heart in 3D and drags cutaway to reveal the four chambers
+        (right atrium, right ventricle, left atrium, left ventricle) and the
+        aorta. Teaches pulmonary vs systemic circulation and which ventricle has
+        the thickest wall. Use // kind=body (or // kind=heart / // kind=anatomy).
+      - kind=meeting — two objects A and B moving toward each other, speed
+        sliders, live meeting time t = d/(vA+vB). Teaches relative speed.
+      Pick the kind that matches the concept (waves → wave, forces/incline →
+      force, electricity/Ohm → circuit, power → power, heart/anatomy → body,
+      distance/rate problems → meeting). Use these so the student changes one
+      thing and sees one effect instead of just reading a formula.
 - Math-specific rule: If the student asks you to "draw the chart" or "draw a
   number line" for an equation, DO NOT ask for the equation again. Either use
   the equation from the current context, or say "I need the equation" only once

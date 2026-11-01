@@ -85,3 +85,91 @@
   stroke-width: 2;
   fill: none;
 }
+
+/* Interactive figures (predict → try → observe → explain → transfer) */
+.iknow-figure {
+  margin: 0.8em 0;
+  padding: 14px;
+  border: 1px solid var(--line-strong, #d3d1c8);
+  border-radius: 14px;
+  background: var(--surface-soft, #f4f3ef);
+}
+.iknow-figure-svg {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e6e4dd);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.iknow-figure-svg svg { display: block; width: 100%; height: auto; }
+.iknow-figure-controls { display: grid; gap: 10px; }
+.iknow-figure-controls label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #1b1c1e);
+}
+.iknow-figure-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent, #0f766e);
+}
+.iknow-figure-val {
+  font-weight: 650;
+  color: var(--accent, #0f766e);
+  font-variant-numeric: tabular-nums;
+}
+.iknow-figure-readout {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink, #1b1c1e);
+  font-variant-numeric: tabular-nums;
+}
+.iknow-figure-predict, .iknow-figure-transfer { margin-top: 12px; }
+.iknow-figure-q { font-size: 13px; color: var(--ink, #1b1c1e); margin-bottom: 8px; }
+.iknow-figure-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.iknow-figure-opts button {
+  border: 1px solid var(--line-strong, #d3d1c8);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #1b1c1e);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.iknow-figure-opts button:hover {
+  border-color: var(--accent, #0f766e);
+  background: var(--accent-light, rgba(15, 118, 110, 0.12));
+}
+.iknow-figure-feedback, .iknow-figure-feedback2 {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.iknow-figure-feedback.ok, .iknow-figure-feedback2.ok { background: #e3f4ec; color: #1c6b4a; }
+.iknow-figure-feedback.bad, .iknow-figure-feedback2.bad { background: #fdecea; color: #a3342a; }
+.iknow-figure-caption { margin-top: 10px; font-size: 12px; color: var(--muted, #5f6369); }
+.iknow-figure .hidden { display: none !important; }
+
+/* Predict-first gating: sliders locked until the student commits to a prediction */
+.iknow-figure-controls.gated input[type="range"] { opacity: 0.45; pointer-events: none; }
+.iknow-figure-controls.gated::before {
+  content: "Predict first — the controls are locked";
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, #5f6369);
+  margin-bottom: 4px;
+}
+.iknow-figure-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent, #0f766e);
+}
+

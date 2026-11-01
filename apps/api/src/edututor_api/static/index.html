@@ -3559,5 +3559,19 @@ function toggleTheme() {
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="/static/rich-content.js"></script>
+<script>
+  // Delegated handlers for interactive figures rendered by rich-content.js.
+  // Figures are injected into the DOM as HTML strings; the listener routes
+  // slider/button events back to the figure model via iKnowRichContent.
+  (function () {
+    function dispatch(e) {
+      if (window.iKnowRichContent && window.iKnowRichContent.handleFigureEvent) {
+        window.iKnowRichContent.handleFigureEvent(e);
+      }
+    }
+    document.addEventListener('input', dispatch);
+    document.addEventListener('click', dispatch);
+  })();
+</script>
 
 </body>
