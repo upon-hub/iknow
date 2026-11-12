@@ -8,13 +8,13 @@
 <style>
   :root {
     color-scheme: light;
-    --bg:#f6f6f3;
+    --bg:#f7f5ef;
     --surface:#ffffff;
-    --surface-soft:#f4f3ef;
-    --ink:#1b1c1e;
-    --muted:#5f6369;
-    --line:#e6e4dd;
-    --line-strong:#d3d1c8;
+    --surface-soft:#f3f0e8;
+    --ink:#1c1b18;
+    --muted:#6b655a;
+    --line:#e8e2d6;
+    --line-strong:#d5cdbd;
     --accent:#0f766e;
     --accent-light:rgba(15,118,110,.12);
     --accent-dim:rgba(15,118,110,.08);
@@ -23,15 +23,24 @@
     --radius:16px;
     --shadow:0 20px 60px rgba(31,35,40,.08);
   }
+  [data-tone="cool"] {
+    --bg:#f7f7f8;
+    --surface:#ffffff;
+    --surface-soft:#f4f4f5;
+    --ink:#202123;
+    --muted:#6e6e80;
+    --line:#e5e7eb;
+    --line-strong:#d4d4d8;
+  }
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg:#0d0d0e;
-    --surface:#161618;
-    --surface-soft:#1f1f22;
-    --ink:#f3f3f2;
-    --muted:#9ba0a7;
-    --line:#2a2a2e;
-    --line-strong:#3e3e44;
+    --bg:#131210;
+    --surface:#1b1a17;
+    --surface-soft:#24221e;
+    --ink:#f2efe9;
+    --muted:#9b948a;
+    --line:#2d2b26;
+    --line-strong:#3d3a34;
     --accent:#34d4ba;
     --accent-light:rgba(52,212,186,.18);
     --accent-dim:rgba(52,212,186,.12);
@@ -39,18 +48,28 @@
     --danger:#ff7b72;
     --shadow:0 24px 70px rgba(0,0,0,.35);
   }
+  [data-theme="dark"][data-tone="cool"] {
+    --bg:#0d0d0e;
+    --surface:#161618;
+    --surface-soft:#1f1f22;
+    --ink:#f3f3f2;
+    --muted:#9ba0a7;
+    --line:#2a2a2e;
+    --line-strong:#3e3e44;
+  }
   * { box-sizing:border-box; }
   html { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
   html, body { min-height:100%; height:100%; }
   body {
     margin:0;
-    font:14.5px/1.55 "Inter", "SF Pro Display", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font:16px/1.6 "Inter", "SF Pro Display", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background:var(--bg);
     color:var(--ink);
     letter-spacing:-0.01em;
   }
   button, input, textarea, select { font:inherit; }
   button { cursor:pointer; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .hidden { display:none !important; }
 
   .subject-head {
@@ -420,10 +439,10 @@
   .head-actions { flex:0 0 auto; display:flex; align-items:center; gap:8px; margin-left:auto; }
   .messages { flex:1 1 auto; overflow-y:auto; min-height:0; padding:28px max(24px, calc((100% - 780px)/2)); display:flex; flex-direction:column; gap:18px; }
   .msg { display:flex; gap:12px; align-items:flex-start; max-width:860px; margin:0 auto; width:100%; }
-  .avatar { width:30px; height:30px; border-radius:9px; flex:0 0 auto; display:grid; place-items:center; font-weight:700; font-size:13px; background:var(--surface-soft); color:var(--muted); }
-  .msg.user { flex-direction:row-reverse; }
-  .msg.user .avatar { background:var(--ink); color:white; }
-  .bubble { max-width:720px; background:transparent; color:var(--ink); white-space:pre-wrap; padding:2px 0; }
+  .assistant-mark { width:26px; height:26px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center; font-weight:800; font-size:11px; letter-spacing:-.02em; background:var(--accent); color:var(--accent-ink); margin-top:4px; box-shadow:0 1px 6px rgba(31,35,40,.12); }
+  .msg.user { justify-content:flex-end; }
+  .bubble { max-width:720px; background:transparent; color:var(--ink); white-space:pre-wrap; padding:2px 0; font-size:16px; line-height:1.6; }
+  .msg.user .bubble { background:var(--accent-light); border:1px solid var(--accent-dim); color:var(--ink); border-radius:18px; padding:11px 15px; }
   .message-media { margin-top:10px; }
   .message-media img { display:block; max-width:320px; width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 8px 24px rgba(31,35,40,.08); }
   .composer-wrap { flex:0 0 auto; padding:16px max(18px, calc((100% - 820px)/2)) 20px; border-top:1px solid var(--line); background:var(--bg); }
@@ -441,7 +460,36 @@
   .attach-btn:hover { border-color:var(--line-strong); color:var(--ink); }
   .attach-btn:active { transform:scale(.96); }
   #imageInput { display:none; }
-  .attach-hint { font-size:12px; color:var(--muted); padding:4px 0 0 4px; }
+  .send-btn {
+    width:42px; height:42px; border-radius:50%; border:0;
+    background:var(--accent); color:var(--accent-ink);
+    display:grid; place-items:center; font-size:20px; line-height:1;
+    flex:0 0 auto; cursor:pointer; padding:0 0 1px;
+    transition: background .15s ease, transform .1s ease, opacity .15s ease;
+  }
+  .send-btn:hover { filter:brightness(1.08); }
+  .send-btn:active { transform:scale(.94); }
+  .send-btn:disabled { opacity:.4; cursor:not-allowed; }
+  .head-menu { position:relative; }
+  .head-more {
+    width:34px; height:34px; border-radius:10px; border:1px solid var(--line);
+    background:var(--surface); color:var(--muted); display:grid; place-items:center;
+    font-size:18px; line-height:1; cursor:pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .head-more:hover { background:var(--surface-soft); border-color:var(--line-strong); color:var(--ink); }
+  .head-menu-pop {
+    display:none; position:absolute; right:0; top:calc(100% + 6px); z-index:50;
+    min-width:180px; background:var(--surface); border:1px solid var(--line);
+    border-radius:12px; padding:6px; box-shadow:var(--shadow);
+  }
+  .head-menu.open .head-menu-pop { display:block; }
+  .head-menu-pop button {
+    width:100%; text-align:left; background:transparent; border:0; color:var(--ink);
+    padding:9px 10px; font-size:13px; cursor:pointer; border-radius:8px;
+    transition: background .12s ease;
+  }
+  .head-menu-pop button:hover { background:var(--surface-soft); }
   .back-row { margin-bottom:16px; }
   .system-list { display:grid; gap:24px; margin-top:22px; }
   .system-block { text-align:left; }
@@ -1913,7 +1961,8 @@ function renderStudentShell(content, opts = {}) {
         <div class="sidebar-footer">
           ${profileHtml}
           <div class="controls">
-            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">${localStorage.getItem('iknow-theme') === 'dark' ? '☀️' : '🌙'}</button>
+            <button class="theme-toggle" id="toneToggle" onclick="toggleTone()" aria-label="Toggle color tone" title="Color tone: warm/cool">${document.documentElement.getAttribute('data-tone') === 'cool' ? '⚪' : '🟠'}</button>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Light/dark">${localStorage.getItem('iknow-theme') === 'dark' ? '☀️' : '🌙'}</button>
             <button class="collapse-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">${sidebarHidden ? '→' : '←'}</button>
           </div>
         </div>
@@ -2827,8 +2876,13 @@ function renderChat() {
           <div class="chat-sub">${escapeHtml(sub)}${activeConcept ? ` · focusing on ${escapeHtml(conceptTitle(activeConcept))}` : ''}</div>
         </div>
         <div class="head-actions">
-          <button class="btn secondary small" onclick="refreshMemory()">Refresh progress</button>
-          <button class="btn secondary small" onclick="showStudentHome()">Change course</button>
+          <div class="head-menu" id="headMenu">
+            <button class="head-more" onclick="toggleHeadMenu(event)" aria-label="More actions">⋯</button>
+            <div class="head-menu-pop">
+              <button onclick="refreshMemory()">Refresh progress</button>
+              <button onclick="showStudentHome()">Change course</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="messages" id="messages">
@@ -2839,10 +2893,9 @@ function renderChat() {
           <input id="imageInput" type="file" accept="image/*" onchange="handleImageSelect(this)" />
           <button class="attach-btn" aria-label="Upload or take a photo" title="Upload or take a photo" onclick="openImagePicker(event)">+</button>
           <textarea id="chatInput" placeholder="Message iKnow or paste a screenshot…" oninput="autoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
-          <button class="btn accent" id="sendBtn" onclick="sendChat()">Send</button>
+          <button class="send-btn" id="sendBtn" onclick="sendChat()" aria-label="Send" title="Send">↑</button>
           ${pendingGradedQuestion ? `<button class="btn accent" id="gradeBtn" onclick="submitGradedAnswer()">Submit for grading</button>` : ''}
         </div>
-        <div class="attach-hint">Paste a screenshot or photo of homework for step-by-step help.</div>
       </div>
     </div>
   `);
@@ -2854,11 +2907,12 @@ function renderChat() {
 }
 
 function renderMessage(message) {
-  const who = message.role === 'user' ? 'You' : 'iK';
+  const isUser = message.role === 'user';
+  const mark = isUser ? '' : '<div class="assistant-mark">iK</div>';
   if (message.fallbackHtml) {
     return `
       <div class="msg assistant">
-        <div class="avatar">${who}</div>
+        <div class="assistant-mark">iK</div>
         <div class="bubble">${message.fallbackHtml}</div>
       </div>
     `;
@@ -2866,12 +2920,12 @@ function renderMessage(message) {
   const raw = message.content || '';
   // For user messages, keep plain escaped text so pasted LaTeX stays literal.
   // For assistant, render Markdown + LaTeX.
-  const html = message.role === 'user'
+  const html = isUser
     ? escapeHtml(raw).replace(/\n/g, '<br>')
     : formatTutorReply(raw);
   return `
-    <div class="msg ${message.role === 'user' ? 'user' : 'assistant'}">
-      <div class="avatar">${who}</div>
+    <div class="msg ${isUser ? 'user' : 'assistant'}">
+      ${mark}
       <div class="bubble">${html}${message.imageUrl ? `<div class="message-media"><img src="${escapeHtml(message.imageUrl)}" alt="Homework image" /></div>` : ''}</div>
     </div>
   `;
@@ -3521,6 +3575,7 @@ function applyTheme() {
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const theme = saved || (prefersDark ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', theme);
+  applyTone();
   const btn = document.getElementById('themeToggle');
   if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
 }
@@ -3532,11 +3587,38 @@ function toggleTheme() {
   const btn = document.getElementById('themeToggle');
   if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
 }
+function applyTone() {
+  const tone = localStorage.getItem('iknow-tone') || 'warm';
+  if (tone === 'cool') document.documentElement.setAttribute('data-tone', 'cool');
+  else document.documentElement.removeAttribute('data-tone');
+  const btn = document.getElementById('toneToggle');
+  if (btn) btn.textContent = tone === 'cool' ? '⚪' : '🟠';
+}
+function toggleTone() {
+  const current = document.documentElement.getAttribute('data-tone') === 'cool' ? 'cool' : 'warm';
+  const next = current === 'cool' ? 'warm' : 'cool';
+  localStorage.setItem('iknow-tone', next);
+  applyTone();
+}
+function toggleHeadMenu(e) {
+  e.stopPropagation();
+  const menu = document.getElementById('headMenu');
+  if (!menu) return;
+  const willOpen = !menu.classList.contains('open');
+  closeAllHeadMenus();
+  if (willOpen) menu.classList.add('open');
+}
+function closeAllHeadMenus() {
+  document.querySelectorAll('.head-menu.open').forEach(m => m.classList.remove('open'));
+}
 
 (async function init() {
   try {
     console.log('iknow init start');
     applyTheme();
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.head-menu')) closeAllHeadMenus();
+    });
     // Close mobile drawers when user resizes back to desktop
     window.addEventListener('resize', () => {
       if (!isMobileLayout()) closeMobilePanels();
