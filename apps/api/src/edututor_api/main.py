@@ -67,6 +67,7 @@ from edututor_api.services.chat_router import classify_intent, rule_fallback
 from edututor_api.services.digest import render_html, render_text
 from edututor_api.services.marking import mark_answer
 from edututor_api.services.mastery_engine import project_concept
+from edututor_api.services.question_router import heuristic_route
 from edututor_api.services.rollup_engine import build_weekly_rollup
 from edututor_api.services.session_orchestrator import Phase, Session
 from edututor_api.services.smtp_health import check_smtp_reachable
@@ -285,6 +286,23 @@ class ChatMessageRequest(BaseModel):
     message: str
     mode: str = "chat"  # chat | hint | explain | practice
     concept_id: str | None = None
+
+
+class RouteRequest(BaseModel):
+    question: str
+
+
+class RouteResponse(BaseModel):
+    pack_id: str
+    concept_id: str
+    subject: str
+    subject_label: str
+    cluster: str
+    cluster_label: str
+    system_label: str
+    level: int | str
+    is_selected: bool
+    method: str  # "heuristic" | "llm"
 
 
 class ChatMessageResponse(BaseModel):
@@ -1295,6 +1313,128 @@ async def chat_start(
         concepts=concepts,
         concept_index=concept_index,
     )
+
+
+def _route_response(
+    pack: CurriculumPack, concept_id: str, method: str, is_selected: bool
+) -> RouteResponse:
+    """Build a route result for a matched pack."""
+    curriculum = _pack_curriculum(pack) or pack.credential_schema
+    return RouteResponse(
+        pack_id=pack.pack_id,
+        concept_id=concept_id,
+        subject=pack.subject,
+        subject_label=_subject_label(pack.subject),
+        cluster=pack.cluster,
+        cluster_label=_normalise_cluster(pack.cluster),
+        system_label=_system_label(curriculum),
+        level=pack.level,
+        is_selected=is_selected,
+        method=method,
+    )
+
+
+async def _llm_route(question: str, packs: list[CurriculumPack]) -> dict[str, Any] | None:
+    """LLM classifier fallback for questions the heuristic can't place.
+
+    Returns ``{"pack_id", "concept_id"}`` or ``None`` on any failure, so the
+    caller can degrade gracefully to a sensible default.
+    """
+    options = []
+    for p in packs:
+        concepts = [c.replace("_", " ").title() for c in (p.concepts or [])][:6]
+        options.append(
+            {
+                "pack_id": p.pack_id,
+                "subject": _subject_label(p.subject),
+                "cluster": _normalise_cluster(p.cluster),
+                "system": _system_label(_pack_curriculum(p) or p.credential_schema),
+                "level": p.level,
+                "concepts": concepts,
+            }
+        )
+    prompt = (
+        "A student asked this question: \"\"\"\n"
+        f"{question}\n"
+        "\"\"\"\n\n"
+        "Choose the single best curriculum pack to answer it, from this list:\n"
+        f"{options}\n\n"
+        "Reply with ONLY a JSON object with two keys: "
+        "\"pack_id\" (one of the listed ids) and \"concept_id\" (one of that "
+        "pack's concepts, or the empty string if none clearly match). "
+        "Prefer the pack whose subject/cluster/concepts best match the "
+        "question. Do not include any other text."
+    )
+    try:
+        result = await _llm.complete_json(
+            system="You classify student questions.",
+            prompt=prompt,
+            model=_model_extract,
+        )
+    except Exception as exc:  # noqa: BLE001 — degrade gracefully
+        _log_error("route_llm_failed", f"{str(exc)} | q={question[:200]}")
+        return None
+    pack_id = str(result.get("pack_id", "")).strip()
+    concept_id = str(result.get("concept_id", "")).strip()
+    pack = _registry.get(pack_id)
+    if pack is None:
+        return None
+    if concept_id not in pack.concepts:
+        concept_id = pack.concepts[0] if pack.concepts else ""
+    return {"pack_id": pack_id, "concept_id": concept_id}
+
+
+@app.post("/api/chat/route", response_model=RouteResponse)
+async def route_question(
+    req: RouteRequest,
+    user: UserResponse = Depends(current_user),  # noqa: B008
+) -> RouteResponse:
+    """Free-ask entry point: classify a question to the best course and concept.
+
+    Prefers the student's already-selected packs (the "memory" prior), then
+    falls back to the full ready catalogue, then an LLM classifier. This is what
+    lets a student just type a question instead of picking a subject first.
+    """
+    if user.role != "student":
+        raise HTTPException(status_code=403, detail="students only")
+    question = (req.question or "").strip()
+    if not question:
+        raise HTTPException(status_code=400, detail="Question is empty")
+
+    from edututor_api.auth.service import get_student_profile
+
+    try:
+        profile = await get_student_profile(user)
+        selected_ids = list(profile.get("selected_pack_ids", []))
+    except Exception:  # noqa: BLE001
+        selected_ids = []
+
+    ready = [p for p in _registry.all() if p.status == "ready"]
+    # Order: selected packs first so the heuristic prior is strongest, then all.
+    ordered = sorted(
+        ready, key=lambda p: (p.pack_id not in selected_ids, p.pack_id)
+    )
+
+    hit = heuristic_route(question, ordered, selected_ids)
+    if hit is not None:
+        pack = _registry.require(hit["pack_id"])
+        return _route_response(pack, hit["concept_id"], "heuristic", hit["is_selected"])
+
+    # Heuristic was unsure — ask the model to place the question.
+    llm_hit = await _llm_route(question, ready)
+    if llm_hit is not None:
+        pack = _registry.require(llm_hit["pack_id"])
+        return _route_response(pack, llm_hit["concept_id"], "llm", pack.pack_id in selected_ids)
+
+    # Last resort: the student's first selected ready pack, else the default.
+    fallback_id = next((pid for pid in selected_ids if pid in {p.pack_id for p in ready}), None)
+    if fallback_id is None:
+        fallback_id = _default_ready_pack_id()
+    if fallback_id is None:
+        raise HTTPException(status_code=400, detail="No course is ready yet")
+    pack = _registry.require(fallback_id)
+    concept_id = pack.concepts[0] if pack.concepts else ""
+    return _route_response(pack, concept_id, "llm", fallback_id in selected_ids)
 
 
 @app.post("/api/chat/{session_id}", response_model=None)

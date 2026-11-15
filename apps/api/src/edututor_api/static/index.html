@@ -937,6 +937,62 @@
   }
   .katex-display { margin: .6em 0 !important; }
   .katex { font-size: 1.06em; }
+
+  /* Free-ask composer on the student home screen */
+  .home-ask {
+    display:flex; align-items:flex-end; gap:10px; max-width:620px; margin:26px auto 0;
+    background:var(--surface); border:1px solid var(--line); border-radius:22px;
+    padding:8px 8px 8px 18px; box-shadow:0 8px 30px rgba(31,35,40,.06);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .home-ask:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+  .home-ask textarea {
+    flex:1; border:0; outline:0; resize:none; background:transparent; min-height:46px;
+    max-height:150px; padding:10px 0; font-size:16px; font-family:inherit; color:var(--ink);
+  }
+  .home-ask .send-btn { flex:0 0 auto; }
+
+  /* Restrained lesson-path (Claude-like card list) — overrides the boxed list */
+  .progress-pane { background:var(--surface-soft); border-left:1px solid var(--line); padding:22px 18px; overflow-y:auto; height:100%; }
+  .progress-head { margin-bottom:18px; }
+  .progress-title { font-weight:650; font-size:16px; letter-spacing:-.01em; line-height:1.3; }
+  .progress-meta { color:var(--muted); font-size:12px; margin-top:2px; }
+  .concept-path-header { font-size:11px; font-weight:600; color:var(--muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:.05em; }
+  .concept-path { display:grid; gap:4px; }
+  .concept-path-item {
+    display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+    border:1px solid transparent; border-radius:12px; padding:9px 11px;
+    background:transparent; cursor:pointer;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .concept-path-item:hover { background:var(--surface); }
+  .concept-path-num {
+    flex:0 0 auto; width:20px; text-align:right; color:var(--muted);
+    font-size:11px; font-weight:600; font-variant-numeric:tabular-nums;
+  }
+  .concept-path-body { flex:1 1 auto; min-width:0; }
+  .concept-path-title { font-size:13.5px; font-weight:550; line-height:1.35; color:var(--ink); }
+  .concept-path-hint { font-size:11px; color:var(--muted); margin-top:1px; }
+  .concept-path-state {
+    flex:0 0 auto; display:flex; align-items:center; gap:5px;
+    font-size:11px; color:var(--muted); font-weight:500; background:none; padding:0;
+  }
+  .concept-path-state::before {
+    content:''; width:7px; height:7px; border-radius:50%; background:#b6b8c0; flex:0 0 auto;
+  }
+  .concept-path-state.state-owned::before { background:#2f9e44; }
+  .concept-path-state.state-consolidating::before { background:#e8a33d; }
+  .concept-path-state.state-risk::before { background:#e05c5c; }
+  .concept-path-state.state-untouched::before { background:#b6b8c0; }
+  [data-theme="dark"] .concept-path-state.state-owned::before { background:#7ee08a; }
+  [data-theme="dark"] .concept-path-state.state-consolidating::before { background:#f0c94c; }
+  [data-theme="dark"] .concept-path-state.state-risk::before { background:#ff9a9a; }
+  [data-theme="dark"] .concept-path-state.state-untouched::before { background:#6b6b70; }
+  .concept-path-item.current { background:var(--accent-dim); border-color:var(--accent-light); }
+  .concept-path-item.current .concept-path-num { color:var(--accent); font-weight:700; }
+  .concept-path-item.current .concept-path-title { font-weight:650; }
+  .concept-path-item.current .concept-path-hint { color:var(--accent); font-weight:600; }
+  .concept-path-item.next .concept-path-hint { color:var(--accent); font-weight:600; }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 </head>
@@ -1989,7 +2045,11 @@ function showStudentHome() {
   renderStudentShell(`
     <div class="empty-state">
       <h2>What do you want to understand today?</h2>
-      <p>Pick a subject and course. You can mix NCEA, Cambridge, and IB, and different year levels, all on one profile.</p>
+      <p>Just type a question — I'll work out the subject and open the right course for you.</p>
+      <div class="home-ask">
+        <textarea id="homeAskInput" placeholder="Ask anything… e.g. how does the heart pump blood?" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAnything();}"></textarea>
+        <button class="send-btn" onclick="askAnything()" aria-label="Ask" title="Ask">↑</button>
+      </div>
       <div class="quick-grid">
         ${allSubjects.map(subject => {
           const subjectLabel = subject.label || _subjectLabel(subject.subject);
@@ -2005,6 +2065,8 @@ function showStudentHome() {
       </div>
     </div>
   `, { noProgress: true });
+  const askInput = $('homeAskInput');
+  if (askInput) askInput.focus();
 }
 
 function showOnboarding() {
@@ -2643,7 +2705,28 @@ function _renderNotReady(packId, reason) {
   `);
 }
 
-async function startChat(packId, focusConcept, { resuming } = {}) {
+async function askAnything() {
+  const input = $('homeAskInput');
+  const text = (input ? input.value : '').trim();
+  if (!text) return;
+  if (input) input.value = '';
+  renderStudentShell(`<div class="empty-state"><p>Finding the right course…</p></div>`);
+  try {
+    const route = await api('/api/chat/route', { method:'POST', body:JSON.stringify({ question: text }) });
+    await startChat(route.pack_id, route.concept_id || undefined, { entryQuestion: text });
+  } catch (e) {
+    _logClientError('ask_route_failed', { message: e.message });
+    renderStudentShell(`
+      <div class="empty-state">
+        <h2>I couldn't place that question.</h2>
+        <p>${escapeHtml(e.message)}</p>
+        <button class="btn secondary" onclick="showStudentHome()">Back to courses</button>
+      </div>
+    `, { noProgress: true });
+  }
+}
+
+async function startChat(packId, focusConcept, { resuming, entryQuestion } = {}) {
   activeCourse = courses.find(c => c.pack_id === packId) || null;
   activeConcept = focusConcept || null;
   chatSessionId = null;
@@ -2694,7 +2777,7 @@ async function startChat(packId, focusConcept, { resuming } = {}) {
     } catch (e) {
       // History endpoint unavailable — fall through to a fresh welcome.
     }
-    if (!historyLoaded) {
+    if (!historyLoaded && !entryQuestion) {
       let welcome;
       if (resuming && focusConcept) {
         welcome = `Welcome back. You were working on ${conceptTitle(focusConcept)}. Ready to pick up where you left off?`;
@@ -2709,6 +2792,9 @@ async function startChat(packId, focusConcept, { resuming } = {}) {
     }
     persistActiveCourse();
     renderChat();
+    if (entryQuestion) {
+      await submitMessage(entryQuestion);
+    }
   } catch (e) {
     _logClientError('chat_open_failed', { pack_id: packId, message: e.message });
     renderStudentShell(`
@@ -2879,6 +2965,7 @@ function renderChat() {
           <div class="head-menu" id="headMenu">
             <button class="head-more" onclick="toggleHeadMenu(event)" aria-label="More actions">⋯</button>
             <div class="head-menu-pop">
+              <button onclick="showStudentHome()">✨ New question</button>
               <button onclick="refreshMemory()">Refresh progress</button>
               <button onclick="showStudentHome()">Change course</button>
             </div>
@@ -3222,13 +3309,8 @@ function _syncConceptFromResponse(res) {
   }
 }
 
-async function sendChat() {
-  const input = $('chatInput');
-  if (!input || !chatSessionId) return;
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = '';
-  autoGrow(input);
+async function submitMessage(text) {
+  if (!chatSessionId) return;
   chatMessages.push({ role:'user', content:text });
   chatMessages.push({ role:'assistant', content:'Thinking…' });
   renderChat();
@@ -3260,6 +3342,16 @@ async function sendChat() {
     }
   }
   renderChat();
+}
+
+function sendChat() {
+  const input = $('chatInput');
+  if (!input || !chatSessionId) return;
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  autoGrow(input);
+  submitMessage(text);
 }
 
 function retryLastChat(text) {
