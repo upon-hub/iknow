@@ -8,29 +8,29 @@
 <style>
   :root {
     color-scheme: light;
-    --bg:#f7f5ef;
+    --bg:#f0f9ff;
     --surface:#ffffff;
-    --surface-soft:#f3f0e8;
-    --ink:#1c1b18;
-    --muted:#6b655a;
-    --line:#e8e2d6;
-    --line-strong:#d5cdbd;
-    --accent:#0f766e;
-    --accent-light:rgba(15,118,110,.12);
-    --accent-dim:rgba(15,118,110,.08);
+    --surface-soft:#e8f4fd;
+    --ink:#0f172a;
+    --muted:#475569;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --accent:#0ea5e9;
+    --accent-light:rgba(14,165,233,.14);
+    --accent-dim:rgba(14,165,233,.10);
     --accent-ink:#ffffff;
     --danger:#c41c1c;
     --radius:16px;
     --shadow:0 20px 60px rgba(31,35,40,.08);
   }
   [data-tone="cool"] {
-    --bg:#f7f7f8;
+    --bg:#f8fafc;
     --surface:#ffffff;
-    --surface-soft:#f4f4f5;
-    --ink:#202123;
-    --muted:#6e6e80;
-    --line:#e5e7eb;
-    --line-strong:#d4d4d8;
+    --surface-soft:#f1f5f9;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
   }
   [data-theme="dark"] {
     color-scheme: dark;
@@ -41,10 +41,10 @@
     --muted:#9b948a;
     --line:#2d2b26;
     --line-strong:#3d3a34;
-    --accent:#34d4ba;
-    --accent-light:rgba(52,212,186,.18);
-    --accent-dim:rgba(52,212,186,.12);
-    --accent-ink:#081211;
+    --accent:#38bdf8;
+    --accent-light:rgba(56,189,248,.20);
+    --accent-dim:rgba(56,189,248,.14);
+    --accent-ink:#082f49;
     --danger:#ff7b72;
     --shadow:0 24px 70px rgba(0,0,0,.35);
   }
@@ -196,7 +196,7 @@
     z-index:100;
   }
   .mobile-header .brand { display:flex; align-items:center; gap:8px; }
-  .mobile-header .mark { width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:#202123; color:white; font-weight:800; font-size:13px; }
+  .mobile-header .mark { width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; font-weight:800; font-size:13px; }
   .mobile-header .brand-title { font-size:14px; font-weight:700; }
   .mobile-header .mobile-controls { display:flex; align-items:center; gap:8px; }
   .mobile-header .icon-btn {
@@ -241,7 +241,7 @@
   .sidebar-top .brand { display:flex; align-items:center; gap:8px; min-width:0; }
   .sidebar-top .mark {
     width:32px; height:32px; border-radius:9px; display:grid; place-items:center;
-    background:#202123; color:white; font-weight:800; letter-spacing:-.03em;
+    background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; font-weight:800; letter-spacing:-.03em;
     flex:0 0 auto;
   }
   .sidebar-top .brand-title { font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -533,8 +533,8 @@
   .state-Owned, .state-Mastered { background:#e3f4ec; color:#1c6b4a; }
   .state-Growing { background:#fdf1d7; color:#9a6b1c; }
   .state-Started { background:#e3ecfb; color:#2a55a8; }
-  .state-Untouched { background:#efeae3; color:#7a6f63; }
-  .pending-note { background:var(--accent-soft, #fcf2e6); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--muted); margin-top:10px; }
+  .state-Untouched { background:#f1f5f9; color:#64748b; }
+  .pending-note { background:var(--accent-soft, #e0f2fe); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--muted); margin-top:10px; }
   .parent-wrap .msg { display:block; font-size:13px; font-weight:700; min-height:20px; }
   .parent-wrap .msg.error { color:var(--danger); }
   .parent-wrap .msg.ok { color:var(--accent); }
@@ -801,6 +801,8 @@
     .app-shell.mobile-sidebar-open .sidebar { transform:translateX(0); }
     .sidebar-close { display:grid; }
     .app-shell .sidebar-top { border-bottom:1px solid var(--line); }
+    .app-shell .sidebar-top .brand { display:none; }
+    .app-shell .sidebar-top { justify-content:flex-end; }
     .app-shell .collapse-toggle { display:none; }
     .app-shell .sidebar-footer { padding:10px 12px; }
 
@@ -2017,7 +2019,7 @@ function renderStudentShell(content, opts = {}) {
         <div class="sidebar-footer">
           ${profileHtml}
           <div class="controls">
-            <button class="theme-toggle" id="toneToggle" onclick="toggleTone()" aria-label="Toggle color tone" title="Color tone: warm/cool">${document.documentElement.getAttribute('data-tone') === 'cool' ? '⚪' : '🟠'}</button>
+            <button class="theme-toggle" id="toneToggle" onclick="toggleTone()" aria-label="Toggle color tone" title="Color tone: warm/cool">${document.documentElement.getAttribute('data-tone') === 'cool' ? '❄' : '🌤'}</button>
             <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Light/dark">${localStorage.getItem('iknow-theme') === 'dark' ? '☀️' : '🌙'}</button>
             <button class="collapse-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">${sidebarHidden ? '→' : '←'}</button>
           </div>
