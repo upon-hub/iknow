@@ -3102,6 +3102,14 @@ async function refreshMemory() {
   if (!activeCourse || !activeCourse.pack_id) return;
   await loadPackMemory(activeCourse.pack_id);
   renderChat();
+  // Surface the refreshed lesson path so the action is visibly acknowledged
+  if (isMobileLayout()) {
+    const shell = document.querySelector('.app-shell');
+    if (shell && document.querySelector('.progress-pane')) {
+      shell.classList.add('mobile-progress-open');
+      shell.classList.remove('mobile-sidebar-open');
+    }
+  }
 }
 
 async function loadPracticeQuestion() {
