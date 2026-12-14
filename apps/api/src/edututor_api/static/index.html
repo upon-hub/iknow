@@ -1018,6 +1018,9 @@ let activePracticeQuestion = null;
 let pendingGradedQuestion = false;
 let onboardingState = { selected_packs: [], visibleSubjects: [], visibleSystems: [], backToHome: true };
 let browseState = { step: 'subjects', subject: null, system: null, level: null };
+// Per-device UI cosmetics kept in memory only (not localStorage/sessionStorage,
+// per CLAUDE.md) — resets to the default each page load.
+let sidebarHidden = false;
 
 const $ = (id) => document.getElementById(id);
 
@@ -1677,11 +1680,12 @@ function doLogout() {
   window.__registerData = null;
   window.__authRole = 'student';
   authMode = 'login';
+  sidebarHidden = false;
+  document.documentElement.removeAttribute('data-tone');
   // Reset theme to system preference on logout
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const theme = prefersDark ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('iknow-theme', theme);
   const btn = document.getElementById('themeToggle');
   if (btn) btn.textContent = prefersDark ? '☀️' : '🌙';
   showAuth('login');
@@ -1814,7 +1818,7 @@ function toggleSidebar() {
   const wasHidden = shell.classList.contains('sidebar-hidden');
   shell.classList.toggle('sidebar-hidden');
   const hidden = !wasHidden;
-  localStorage.setItem('iknow-sidebar-hidden', hidden ? 'true' : 'false');
+  sidebarHidden = hidden;
   const toggle = shell.querySelector('.collapse-toggle');
   if (toggle) toggle.textContent = hidden ? '→' : '←';
   // Re-render sidebar so initial/code badges update
@@ -1931,7 +1935,6 @@ function renderSidebar(activeCourseForHighlight) {
     return { subject, subjectCourses };
   });
   const active = activeCourseForHighlight || activeCourse;
-  const sidebarHidden = localStorage.getItem('iknow-sidebar-hidden') === 'true';
   const coursesHtml = subjectItems.map(({subject, subjectCourses}) => {
     const subjectLabel = subject.label || _subjectLabel(subject.subject);
     return `
@@ -1957,7 +1960,6 @@ function renderSidebar(activeCourseForHighlight) {
 
 function renderStudentShell(content, opts = {}) {
   const hasProgress = !!activeCourse && !opts.noProgress;
-  const sidebarHidden = localStorage.getItem('iknow-sidebar-hidden') === 'true';
 
   const progressHtml = hasProgress ? `
     <aside class="progress-pane">
@@ -2020,7 +2022,7 @@ function renderStudentShell(content, opts = {}) {
           ${profileHtml}
           <div class="controls">
             <button class="theme-toggle" id="toneToggle" onclick="toggleTone()" aria-label="Toggle color tone" title="Color tone: warm/cool">${document.documentElement.getAttribute('data-tone') === 'cool' ? '❄' : '🌤'}</button>
-            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Light/dark">${localStorage.getItem('iknow-theme') === 'dark' ? '☀️' : '🌙'}</button>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Light/dark">${document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'}</button>
             <button class="collapse-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">${sidebarHidden ? '→' : '←'}</button>
           </div>
         </div>
@@ -3673,9 +3675,10 @@ async function changeParentPassword() {
 }
 
 function applyTheme() {
-  const saved = localStorage.getItem('iknow-theme');
+  // No persistence (localStorage/sessionStorage are forbidden per CLAUDE.md):
+  // every load starts from the OS/browser preference, same as a first visit.
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const theme = saved || (prefersDark ? 'dark' : 'light');
+  const theme = prefersDark ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', theme);
   applyTone();
   const btn = document.getElementById('themeToggle');
@@ -3685,12 +3688,10 @@ function toggleTheme() {
   const current = document.documentElement.getAttribute('data-theme') || 'light';
   const next = current === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('iknow-theme', next);
   const btn = document.getElementById('themeToggle');
   if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
 }
-function applyTone() {
-  const tone = localStorage.getItem('iknow-tone') || 'warm';
+function applyTone(tone = 'warm') {
   if (tone === 'cool') document.documentElement.setAttribute('data-tone', 'cool');
   else document.documentElement.removeAttribute('data-tone');
   const btn = document.getElementById('toneToggle');
@@ -3699,8 +3700,7 @@ function applyTone() {
 function toggleTone() {
   const current = document.documentElement.getAttribute('data-tone') === 'cool' ? 'cool' : 'warm';
   const next = current === 'cool' ? 'warm' : 'cool';
-  localStorage.setItem('iknow-tone', next);
-  applyTone();
+  applyTone(next);
 }
 function toggleHeadMenu(e) {
   e.stopPropagation();
