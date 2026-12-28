@@ -14,6 +14,11 @@ services:
     ports:
       - "${PORT:-8000}:8000"
     environment:
+      # Required: signs login tokens. 32+ random chars, e.g. `openssl rand -hex 32`.
+      # Changing it logs everyone out. Never use the default from the code.
+      SESSION_SECRET: "${SESSION_SECRET:?Set SESSION_SECRET (32+ random chars) in the repo-root .env}"
+      # "production" enables secure cookies (needs HTTPS) and refuses unsafe secrets.
+      ENVIRONMENT: "${ENVIRONMENT:-development}"
       # Optional: set to enable live Claude grading. Leave empty for offline demo.
       ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
       AZURE_FOUNDRY_API_KEY: "${AZURE_FOUNDRY_API_KEY:-}"
