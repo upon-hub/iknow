@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# Public placeholder: this repo is open source, so anyone can read this value.
+DEFAULT_SESSION_SECRET = "dev-only-change-me-in-production"
+MIN_SESSION_SECRET_LENGTH = 32
+
 
 class Settings(BaseSettings):
     """Runtime settings. The API key is optional so the stub path and the metrics
@@ -41,7 +45,7 @@ class Settings(BaseSettings):
 
     # Auth / S1.
     environment: str = "development"  # "production" enables secure cookies
-    session_secret: str = "dev-only-change-me-in-production"
+    session_secret: str = DEFAULT_SESSION_SECRET  # set SESSION_SECRET outside development
     auth_db_path: str = "data/users.db"
 
     # Admin access: comma-separated list of emails that may use the admin console.
@@ -59,6 +63,27 @@ class Settings(BaseSettings):
     smtp_user: str | None = None
     smtp_password: str | None = None
     smtp_from: str | None = None
+
+
+def check_session_secret(environment: str, secret: str) -> list[str]:
+    """Guard the JWT signing secret.
+
+    In production, refuse the public default or a short secret: anyone could forge a
+    login token for any account. Elsewhere, return warnings so the server still starts
+    for local demos but the log says plainly that the secret is unsafe.
+    """
+    problems: list[str] = []
+    if secret == DEFAULT_SESSION_SECRET:
+        problems.append("SESSION_SECRET is the public default from the repo")
+    elif len(secret) < MIN_SESSION_SECRET_LENGTH:
+        problems.append(f"SESSION_SECRET is shorter than {MIN_SESSION_SECRET_LENGTH} characters")
+    if problems and environment == "production":
+        raise RuntimeError(
+            "Refusing to start: "
+            + "; ".join(problems)
+            + ". Set SESSION_SECRET to 32+ random characters."
+        )
+    return problems
 
 
 settings = Settings()

@@ -58,7 +58,7 @@ from edututor_api.auth.service import (
     unlink_child,
     update_child_courses,
 )
-from edututor_api.config import settings
+from edututor_api.config import check_session_secret, settings
 from edututor_api.curriculum.pack import CurriculumPack, PackRegistry
 from edututor_api.llm.provider import build_llm, build_vision_client
 from edututor_api.models.domain import ConceptContent, GradeBand, compute_learner_state
@@ -224,6 +224,9 @@ _sessions: dict[str, Session] = {}
 _CHAT_HISTORY_TURNS = 10
 
 # Auth: point the SQLite store + JWT secret at the configured values.
+# Refuses to start in production with the public default secret; warns elsewhere.
+for _problem in check_session_secret(settings.environment, settings.session_secret):
+    logging.getLogger(__name__).warning("Unsafe auth config: %s", _problem)
 init_auth(db_path=settings.auth_db_path, secret=settings.session_secret)
 
 app.include_router(auth_router)
